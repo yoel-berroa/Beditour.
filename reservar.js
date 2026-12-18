@@ -82,9 +82,16 @@
       if(!response.ok||!saved?.ok||!saved.reference){note.textContent=saved?.message||'No pudimos verificar tu solicitud. Vuelve a intentar con los mismos datos.';return}
       done=true;
       const status=({pending:'Pendiente de confirmación',confirmed:'Confirmada',cancelled:'Cancelada',completed:'Completada'})[saved.reservation_status];
-      const method=body.payment_method==='card'?'Tarjeta':'Efectivo';
+      const method=body.payment_method==='paypal'?'PayPal':body.payment_method==='card'?'Tarjeta':'Efectivo';
       $('bt-code').textContent=saved.reference;
       $('bt-detail').textContent=[title+' · '+body.excursion_date.split('-').reverse().join('/'), 'Personas: '+saved.passenger_count+' · '+usd(saved.total_usd),'Reserva: '+status,'Pago: '+method+' · '+(saved.payment_status==='paid'?'Ejecutado':'Pendiente')].join('\n');
+      const pp=$('bt-pay-online');
+      pp.hidden=!saved.paypal_link;
+      if(saved.paypal_link){
+        pp.href='https://beditours.com/pago#'+saved.paypal_link;
+        pp.textContent=saved.reservation_status==='confirmed'?'Continuar a PayPal':'Consultar estado y enlace de pago';
+        $('bt-detail').textContent+='\n'+(boat?'Adelanto del 40 %: '+usd(saved.total_usd*2/5)+' · Saldo: '+usd(saved.total_usd*3/5):'Pago completo tras la confirmación.')+'\nGuarda el enlace privado para pagar una vez confirmada la disponibilidad.';
+      }
       $('bt-contact').href='https://wa.me/18299772410?text='+encodeURIComponent('Hola, Beditour. Quiero dar seguimiento a mi reserva '+saved.reference+' de '+title+'.');
       form.hidden=true;$('bt-receipt').hidden=false;start.textContent='Ver mi solicitud';
       show();

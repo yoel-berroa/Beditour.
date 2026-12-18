@@ -5,3 +5,9 @@
 @media(max-width:760px){body .tour-fixed{padding-right:80px;gap:6px}.tour-fixed~.bt-whatsapp{bottom:calc(10px + env(safe-area-inset-bottom,0px));width:49px;height:49px}.tour-fixed~footer{padding-bottom:32px!important}.tour-fixed .fixed-price span{font-size:11px}}
 @media(max-width:460px){.tour-fixed .bt-price-short{display:inline}.tour-fixed .bt-price-long{display:none}.tour-fixed .fixed-price strong{font-size:17px}.tour-fixed .fixed-price{min-width:0}.tour-fixed a{padding:13px 12px}}
 @media(max-width:360px){body .tour-fixed{padding-left:8px;padding-right:66px}.tour-fixed~.bt-whatsapp{right:8px;width:45px;height:45px}}
+
+#bt-paypal-option[hidden],#bt-pay-online[hidden]{display:none!important}
+#bt-paypal-option{grid-column:1/-1;align-items:flex-start}
+#bt-paypal-option strong{color:#093977;font-style:italic;font-size:17px}
+#bt-pay-online{display:block;font:700 16px/1.4 system-ui;box-sizing:border-box;max-width:100%;padding:14px;text-align:center;background:#ffcf48;color:#082859;border-radius:12px;text-decoration:none;margin:12px 0}
+#bt-pay-online:focus-visible{outline:3px solid #075c57;outline-offset:3px}

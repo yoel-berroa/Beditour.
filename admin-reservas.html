@@ -6,20 +6,14 @@
 <section id="dashboard" hidden><div class="dashboard-title"><div><h1>Reservas de Beditour</h1><p>Todas las excursiones. Marca el pago como ejecutado solo cuando hayas verificado el cobro.</p></div><button type="button" id="logout" class="secondary">Cerrar sesión</button></div><details class="sandbox-panel delivery-help"><summary>Avisos por correo y WhatsApp</summary>
 <p>Revisa el estado de cada canal en la reserva. «Aceptado por el proveedor» indica que el proveedor recibió la solicitud de envío. La entrega al cliente puede tardar o fallar. Actualiza la lista para ver los cambios.</p>
 <p>Los botones de contacto abren un borrador para que lo revises y lo envíes. Guarda cualquier cambio de estado antes de preparar el mensaje. Si el aviso está en proceso o necesita revisión, verifica el envío antes de escribir de nuevo.</p>
-<h3>Activar los avisos para nuevas reservas</h3>
-<p>Guarda las credenciales únicamente en <a href="https://supabase.com/dashboard/project/hgiiutdstgqdorvdoyww/functions/secrets" target="_blank" rel="noopener noreferrer">los secretos del servidor</a>. Cada canal se activa por separado. Revisa las tarifas del proveedor antes de activarlo.</p>
-<p><strong>Correo electrónico.</strong> Valida el remitente en <a href="https://app.brevo.com/" target="_blank" rel="noopener noreferrer">Brevo</a>. Guarda la dirección verificada en <code>BEDITOUR_FROM_EMAIL</code> y la clave de API en <code>BEDITOUR_BREVO_KEY</code>.</p>
-<p><strong>WhatsApp.</strong> Conecta el número de Beditour a la plataforma de <a href="https://business.facebook.com/" target="_blank" rel="noopener noreferrer">Meta</a> y solicita la aprobación de una plantilla de utilidad en español con siete variables de texto en este orden.</p>
-<blockquote>Beditour recibió tu reserva {{1}} para {{2}} el {{3}}. Personas en el grupo {{4}}. Estado de la reserva {{5}}. Total {{6}}. Método de pago {{7}}. El pago está pendiente. Guarda el código para el seguimiento.</blockquote>
-<p>Guarda el identificador del número en <code>BEDITOUR_WA_NUMBER_ID</code>, el token en <code>BEDITOUR_WA_TOKEN</code> y el nombre de la plantilla aprobada en <code>BEDITOUR_WA_TEMPLATE</code>. El idioma predeterminado es <code>es</code>. Si el código aprobado es otro, guárdalo en <code>BEDITOUR_WA_LANGUAGE</code>. Solo se envían mensajes de WhatsApp a quienes lo autoricen.</p>
-<p>Haz una reserva de prueba con tus datos y comprueba la recepción en cada canal. Las reservas anteriores no generan envíos retroactivos.</p></details>
+<h3>Confirmaciones y cobros</h3><p>Los avisos son manuales. Confirma la disponibilidad y guarda el estado antes de compartir un enlace privado con el cliente. PayPal registra el total en excursiones regulares y el anticipo del 40 % en privadas. En las privadas, marca el pago completo solo cuando hayas recibido el saldo.</p></details>
 <section class="capacity-panel" aria-labelledby="capacity-heading"><h2 id="capacity-heading">Disponibilidad · Isla Saona</h2><p class="small">Configura el cupo total por fecha, compartido por todos los lugares de salida. Cuenta también los niños y bebés.</p><form id="capacity-form"><div class="capacity-grid"><label for="capacity-date">Fecha de excursión<input id="capacity-date" type="date" required></label><label for="capacity-limit">Cupo total<input id="capacity-limit" type="number" min="0" max="10000" step="1" placeholder="Sin configurar" required></label></div><div class="capacity-stats"><div class="capacity-stat"><strong id="capacity-booked">—</strong>Plazas reservadas</div><div class="capacity-stat"><strong id="capacity-free">—</strong>Plazas disponibles</div></div><label class="capacity-switch"><input id="capacity-open" type="checkbox">Aceptar reservas para esta fecha</label><div class="capacity-actions"><button id="capacity-refresh" type="button" class="secondary">Consultar fecha</button><button id="capacity-save" type="submit" class="primary" disabled>Guardar disponibilidad</button></div></form><p id="capacity-status" class="notice" role="status" aria-live="polite"></p></section><details class="sandbox-panel" id="sandbox-admin"><summary>Pagos de prueba · PayPal Sandbox</summary><p class="sandbox-info">Estas pruebas no representan pagos ni reservas reales y no descuentan cupos.</p><button type="button" id="sandbox-admin-refresh" class="secondary">Actualizar pruebas</button><p id="sandbox-admin-status" class="notice" role="status"></p><div id="sandbox-admin-list"></div></details><div class="toolbar"><label class="filter-label">Estado de reserva<select id="status-filter"><option value="">Todas</option><option value="pending">Pendientes</option><option value="confirmed">Confirmadas</option><option value="completed">Completadas</option><option value="cancelled">Canceladas</option></select></label><label class="filter-label">Estado del pago<select id="payment-filter"><option value="">Todos</option><option value="pending">Pendiente</option><option value="paid">Ejecutado</option></select></label><button type="button" id="refresh" class="secondary">Actualizar reservas</button></div><p id="admin-status" class="notice" role="status"></p><div id="reservation-list" class="list"></div><div class="pagination" id="pagination" hidden><button id="prev" class="secondary">Anterior</button><span id="page-count" class="small"></span><button id="next" class="secondary">Siguiente</button></div></section></main>
 <script>
 const BASE="https://hgiiutdstgqdorvdoyww.supabase.co",KEY="sb_publishable_PeOTc5L7tKs969yJ5WwDeg_BQxC4V1p";
 const e=id=>document.getElementById(id);
 let session=null, offset=0, loading=false, capacityState=null,capacityVersion=0,capacityBusy=false;
 const statuses={pending:"Pendiente de confirmación",confirmed:"Confirmada",completed:"Completada",cancelled:"Cancelada"},payments={pending:"Pendiente",paid:"Ejecutado"};
-const cols="id,reference,excursion,passenger_count,group_size,hotel_zone,buggy_shift,buggy_double,buggy_family,whatsapp_opt_in_at,email_notice,whatsapp_notice,excursion_date,origin,adults,children,infants,adult_rate_usd,child_rate_usd,total_usd,customer_name,whatsapp,email,pickup,notes,payment_method,reservation_status,payment_status,created_at,updated_at";
+const cols="id,reference,paypal_link,paypal_state,paypal_order_id,paypal_capture_id,paypal_received_usd,paypal_received_at,excursion,passenger_count,group_size,hotel_zone,buggy_shift,buggy_double,buggy_family,whatsapp_opt_in_at,email_notice,whatsapp_notice,excursion_date,origin,adults,children,infants,adult_rate_usd,child_rate_usd,total_usd,customer_name,whatsapp,email,pickup,notes,payment_method,reservation_status,payment_status,created_at,updated_at";
 function notice(id,message,error=false){e(id).textContent=message;e(id).classList.toggle("error",error)}
 async function api(path,{method="GET",body=null,token=null,prefer=null}={}){
  const headers={apikey:KEY,"Content-Type":"application/json"};
@@ -95,7 +89,7 @@ function selector(title,options,selected){const label=mk("label","",title),s=mk(
 function card(r){
  const article=mk("article","reservation"),head=mk("div","reservation-head"),left=mk("div"),right=mk("div");
  left.append(mk("div","reference",r.reference),mk("h3","",r.customer_name),mk("span","status-pill",statuses[r.reservation_status]||r.reservation_status));right.append(mk("div","amount","US"+String.fromCharCode(36)+r.total_usd),mk("div","small",payments[r.payment_status]||r.payment_status));head.append(left,right);article.append(head);
- const method=({cash:"Efectivo",card:"Tarjeta",pickup:"En la recogida (anterior)",online:"En línea (anterior)"})[r.payment_method]||"No indicado";
+ const method=r.paypal_link?"PayPal":({cash:"Efectivo",card:"Tarjeta",pickup:"En la recogida (anterior)",online:"En línea (anterior)"})[r.payment_method]||"No indicado";
  const notices={legacy:"Registro anterior",unconfigured:"Sin configurar",declined:"Sin autorización",queued:"En proceso",sending:"En proceso",accepted:"Aceptado por el proveedor",failed:"Falló el envío",unknown:"Revisar con el proveedor"};
  const dl=mk("dl","reservation-details");
  field(dl,"Excursión",r.excursion);field(dl,"Fecha",dateLabel(r.excursion_date));
@@ -105,15 +99,38 @@ function card(r){
  field(dl,"Hotel o dirección",r.pickup,true);if(r.hotel_zone)field(dl,"Zona",r.hotel_zone,true);
  field(dl,"WhatsApp",r.whatsapp);field(dl,"Correo electrónico",r.email||"No indicado");
  field(dl,"Método de pago",method);field(dl,"Estado del pago",payments[r.payment_status]);
+ const privateLink=r.paypal_link?"https://beditours.com/pago#"+r.paypal_link:"";
+ const canLink=privateLink&&r.reservation_status==="confirmed"&&r.payment_status!=="paid"&&!r.paypal_received_usd;
+ const reviewing=["capturing","pending","review"].includes(r.paypal_state);
+ if(privateLink){
+   const ppStates={creating:"Preparando",created:"Esperando aprobación",capturing:"Verificando",pending:"Pendiente en PayPal",review:"Revisión necesaria",paid:"Recibido"};
+   field(dl,"PayPal",ppStates[r.paypal_state]||"Sin iniciar");
+   if(r.paypal_order_id)field(dl,"Orden de PayPal",r.paypal_order_id);
+   if(r.paypal_capture_id)field(dl,"Transacción de PayPal",r.paypal_capture_id);
+   if(r.paypal_received_usd){
+     field(dl,"Recibido por PayPal","US$"+r.paypal_received_usd);
+     field(dl,"Saldo por cobrar","US$"+(r.payment_status==="paid"?0:r.total_usd-r.paypal_received_usd));
+   }
+ }
  field(dl,"Aviso por WhatsApp",notices[r.whatsapp_notice]||"Sin registro");
  field(dl,"Aviso por correo",notices[r.email_notice]||"Sin registro");
  if(r.notes)field(dl,"Observaciones",r.notes,true);article.append(dl);
- const controls=mk("div","edit-controls"),res=selector("Estado de reserva",statuses,r.reservation_status),pay=selector("Estado del pago",payments,r.payment_status);controls.append(res.label,pay.label);article.append(controls);
+ const controls=mk("div","edit-controls"),res=selector("Estado de reserva",statuses,r.reservation_status),pay=selector("Estado del pago",payments,r.payment_status);if(reviewing)res.s.disabled=pay.s.disabled=true;else if(r.paypal_state==="paid"&&r.paypal_received_usd===r.total_usd)pay.s.disabled=true;controls.append(res.label,pay.label);article.append(controls);
  const actions=mk("div","edit-actions"),save=mk("button","primary","Guardar estado");
- const msg=["Hola, te escribimos de Beditour sobre tu reserva "+r.reference+".",r.excursion+" · "+dateLabel(r.excursion_date),"Personas: "+r.passenger_count,"Reserva: "+statuses[r.reservation_status],"Total: US$"+r.total_usd,"Pago: "+method+" · "+payments[r.payment_status],"Puedes responder a este mensaje para darle seguimiento."].join("\n");
+ const msg=["Hola, te escribimos de Beditour sobre tu reserva "+r.reference+".",r.excursion+" · "+dateLabel(r.excursion_date),"Personas: "+r.passenger_count,"Reserva: "+statuses[r.reservation_status],"Total: US$"+r.total_usd,"Pago: "+method+" · "+payments[r.payment_status],...(r.paypal_received_usd?["Recibido por PayPal US$"+r.paypal_received_usd,"Saldo pendiente US$"+(r.payment_status==="paid"?0:r.total_usd-r.paypal_received_usd)]:[]),...(canLink&&!reviewing?["Enlace privado para pagar tu reserva",privateLink]:[]),"Puedes responder a este mensaje para darle seguimiento."].join("\n");
  if(r.whatsapp_opt_in_at){const phone=mk("a","secondary","Escribir por WhatsApp");phone.href="https://wa.me/"+String(r.whatsapp).replace(/[^0-9]/g,"")+"?text="+encodeURIComponent(msg);phone.target="_blank";phone.rel="noopener noreferrer";actions.append(phone)}
  if(r.email){const mail=mk("a","secondary","Escribir por correo");mail.href="mailto:"+encodeURIComponent(r.email).replace("%40","@")+"?subject="+encodeURIComponent("Beditour · Reserva "+r.reference)+"&body="+encodeURIComponent(msg);actions.append(mail)}
- save.type="button";actions.append(save);article.append(actions);
+ save.type="button";save.disabled=reviewing;actions.append(save);
+ if(canLink&&!reviewing){
+  const copy=mk("button","secondary","Copiar enlace de pago");copy.type="button";
+  copy.onclick=async()=>{try{await navigator.clipboard.writeText(privateLink);copy.textContent="Enlace copiado"}catch{notice("admin-status","Copia el enlace desde el borrador del mensaje.",true)}};
+  actions.append(copy);
+ }
+ if(reviewing){
+   const reconcile=mk("button","secondary","Consultar PayPal");reconcile.type="button";
+   reconcile.onclick=async()=>{reconcile.disabled=true;try{await api("/functions/v1/paypal-live",{method:"POST",token:session,body:{action:"status",link:r.paypal_link}});await loadReservations()}catch{notice("admin-status","Verifica el estado de la orden en PayPal antes de continuar.",true)}finally{reconcile.disabled=false}};
+   actions.append(reconcile);
+ }article.append(actions);
  save.addEventListener("click",async()=>{if(!session)return;save.disabled=true;save.textContent="Guardando…";try{await api("/rest/v1/beditour_reservations?id=eq."+encodeURIComponent(r.id),{method:"PATCH",token:session,prefer:"return=minimal",body:{reservation_status:res.s.value,payment_status:pay.s.value}});notice("admin-status","Estado actualizado.");await Promise.all([loadReservations(),loadCapacity()])}catch(err){if(err.status===401)showLogin("La sesión venció. Inicia sesión nuevamente.");else notice("admin-status",err.message.includes("BEDITOUR_NO_AVAILABILITY")?"No se puede reactivar: la fecha está cerrada o no quedan suficientes plazas.":"No se pudo actualizar el estado.",true)}finally{save.disabled=false;save.textContent="Guardar estado"}});
  return article;
 }
