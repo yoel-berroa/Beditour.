@@ -1,0 +1,29 @@
+#saona #bt-start,.bt-panel .bt-action{display:block;width:100%;padding:14px;background:#075c57;color:white;border:1px solid #075c57;font-size:16px;font-weight:750;border-radius:12px;text-align:center;line-height:1.3;text-decoration:none;margin:10px 0}
+#saona #quote{background:#fff!important;color:#075c57!important;border-color:#bad6cd!important}
+#saona #bt-start:disabled,.bt-panel button:disabled{cursor:not-allowed;opacity:.52}
+.bt-panel{background:white;border:1px solid #dce8e5;border-radius:20px;margin:20px 0;padding:clamp(14px,4vw,24px);scroll-margin-top:12px}
+.bt-panel h2{margin:0 0 14px;font-size:clamp(24px,5vw,32px);line-height:1.2}
+.bt-panel p{font-size:14px;color:#456562;line-height:1.5;margin:12px 0}
+.bt-panel .bt-summary{padding:14px 16px;background:#e9f5f1;border-radius:12px;color:#075c57;line-height:1.55;font-size:15px;font-weight:650;white-space:pre-line}
+.bt-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.bt-fields label{font-size:14px;font-weight:650;min-width:0}
+.bt-fields input{width:100%;display:block;min-width:0;font:400 16px system-ui;color:inherit;border-radius:10px;padding:12px;border:1px solid #b7d2ca;background:#fff;margin-top:6px;min-height:47px}
+.bt-fields .wide{grid-column:1/-1}
+.bt-fields small,.bt-panel small{font-weight:400;color:#486765;line-height:1.4;display:block;margin-top:4px}
+.bt-payment{border:0;padding:0;min-width:0;margin:20px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bt-payment legend{font-weight:750;padding:0;margin-bottom:9px}
+.bt-payment label{display:flex;align-items:center;gap:8px;font-weight:650;border:1px solid #c7dbd6;border-radius:12px;padding:13px 10px;cursor:pointer}
+.bt-payment label:has(:checked){background:#edf8f4;border-color:#075c57}
+.bt-payment input,.bt-opt input{width:18px;height:18px;flex:none;accent-color:#075c57;margin:0}
+.bt-opt{font:500 14px/1.5 system-ui;display:flex;gap:9px;align-items:flex-start;margin-top:16px;cursor:pointer}
+.bt-opt input{margin-top:2px}
+.bt-panel [role=status]{color:#8c3224;font-weight:650}
+.bt-panel .bt-link{color:#075c57;font-weight:700;display:inline-block;padding:10px 0}
+.bt-panel :focus-visible,#bt-start:focus-visible{outline:3px solid #168c82;outline-offset:3px}
+.bt-panel .bt-code{font-weight:800;font-size:21px;letter-spacing:.03em;color:#075c57;overflow-wrap:anywhere}
+.bt-panel [hidden],.bt-panel[hidden],.payment-choice[hidden]{display:none!important}
+@media(max-width:540px){.bt-fields{grid-template-columns:minmax(0,1fr)}.bt-payment label{font-size:14px}}
+#bt-start[hidden]{display:none!important}
+.bt-panel input,.bt-panel,.bt-panel .bt-action{box-sizing:border-box}
+.bt-panel button,#bt-start{cursor:pointer}
+.bt-panel input,.bt-panel button{scroll-margin-bottom:100px}
