@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://beditour.yoelberroa59.workers.dev/sitemap.xml
