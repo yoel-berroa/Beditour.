@@ -39,7 +39,7 @@
   function update(){
     if(busy||done)return;
     const {valid}=quote();
-    start.disabled=submit.disabled=!valid;
+    start.disabled=!valid;submit.disabled=!valid||date.validity.customError;
     $('bt-status').textContent=valid?'':(buggy?'Elige un turno y al menos un vehículo arriba.':'Revisa las cantidades de personas en el cotizador.');
   }
   function show(){
@@ -57,6 +57,7 @@
     panel.scrollIntoView({behavior:'smooth',block:'start'});
   }
   start.addEventListener('click',show);
+  if(!boat){date.addEventListener('input',update);date.addEventListener('change',update)}
   controls.addEventListener('change',update);
   controls.querySelectorAll('.qty-btn,.vehicle-btn').forEach(button=>button.addEventListener('click',update));
   form.addEventListener('submit',async event=>{
