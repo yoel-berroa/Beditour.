@@ -1,0 +1,7 @@
+.bt-whatsapp{position:fixed;right:max(22px,env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:30;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;padding:11px 18px 11px 13px;background:#087850;color:white!important;text-decoration:none!important;font:700 15px/1 system-ui,sans-serif;border-radius:999px;border:2px solid white;box-shadow:0 4px 16px #032f3140}
+.bt-whatsapp:hover{background:#065b40}.bt-whatsapp:focus-visible{outline:3px solid #143b40;outline-offset:3px}
+.bt-price-short{display:none}footer{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+@media(max-width:1100px){.bt-whatsapp{width:52px;height:52px;padding:0;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:#07885b}.bt-whatsapp span{display:none}}
+@media(max-width:760px){body .tour-fixed{padding-right:80px;gap:6px}.tour-fixed~.bt-whatsapp{bottom:calc(10px + env(safe-area-inset-bottom,0px));width:49px;height:49px}.tour-fixed~footer{padding-bottom:32px!important}.tour-fixed .fixed-price span{font-size:11px}}
+@media(max-width:460px){.tour-fixed .bt-price-short{display:inline}.tour-fixed .bt-price-long{display:none}.tour-fixed .fixed-price strong{font-size:17px}.tour-fixed .fixed-price{min-width:0}.tour-fixed a{padding:13px 12px}}
+@media(max-width:360px){body .tour-fixed{padding-left:8px;padding-right:66px}.tour-fixed~.bt-whatsapp{right:8px;width:45px;height:45px}}
