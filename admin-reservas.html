@@ -26,15 +26,17 @@
 #growth .growth-grid strong{font-variant-numeric:tabular-nums}
 #growth .growth-scroll{max-width:100%}
 #growth .growth-block h3{font-size:16px;margin:16px 0 8px}
-</style><script src="/crecimiento.js" defer></script></head>
+</style><script src="/crecimiento.js" defer></script><style>#delivery .growth-grid strong{display:block;font-size:20px;color:#095e57}#delivery .growth-grid div{overflow-wrap:anywhere}.reservation details{padding:12px 0}.reservation details input{max-width:100%;box-sizing:border-box}.reservation summary{cursor:pointer;font-weight:700}#reservation-list{scroll-margin-top:90px}</style></head>
 <body><header><strong>Beditour</strong><span>Administración de reservas</span></header><main>
 <section id="login" class="login-card"><h1>Panel de reservas</h1><p>Accede con el correo autorizado de Beditour.</p><form id="login-form"><label for="login-email">Correo electrónico<input id="login-email" type="email" autocomplete="username" required></label><label for="login-password">Contraseña<input id="login-password" type="password" autocomplete="current-password" required></label><button type="submit" class="primary" id="login-button">Iniciar sesión</button><button type="button" class="secondary" id="signup-button">Activar mi acceso por primera vez</button></form><p class="small">Para activar tu acceso, usa tu correo autorizado y crea una contraseña de al menos 10 caracteres. Confirma el correo de verificación y vuelve a esta página.</p><p id="login-status" class="notice" role="status"></p></section>
 <section id="dashboard" hidden><div class="dashboard-title"><div><h1>Reservas de Beditour</h1><p>Todas las excursiones. Marca el pago como ejecutado solo cuando hayas verificado el cobro.</p></div><button type="button" id="logout" class="secondary">Cerrar sesión</button></div><div id="crecimiento"></div><details id="growth" class="capacity-panel"><summary>Beditours AI 2.0 · Centro de control</summary>
 <div class="edit-actions"><button id="growth-refresh" type="button" class="secondary">Actualizar métricas</button><span id="growth-info" class="small" role="status"></span></div>
-<div id="growth-body"></div></details><details class="sandbox-panel delivery-help"><summary>Avisos por correo y WhatsApp</summary>
-<p>Revisa el estado de cada canal en la reserva. «Aceptado por el proveedor» indica que el proveedor recibió la solicitud de envío. La entrega al cliente puede tardar o fallar. Actualiza la lista para ver los cambios.</p>
-<p>Los botones de contacto abren un borrador para que lo revises y lo envíes. Guarda cualquier cambio de estado antes de preparar el mensaje. Si el aviso está en proceso o necesita revisión, verifica el envío antes de escribir de nuevo.</p>
-<h3>Confirmaciones y cobros</h3><p>Si aparece «Sin configurar», envía el mensaje con los botones de contacto. Las solicitudes privadas tienen un enlace de seguimiento. El pago se habilita al aprobar una embarcación para la fecha solicitada o acordada. PayPal registra el total en excursiones regulares y el anticipo del 40 % en privadas. En las privadas, marca el pago completo solo cuando hayas recibido el saldo.</p></details>
+<div id="growth-body"></div></details><details id="delivery" class="sandbox-panel delivery-help" open><summary>Notificaciones y recogidas</summary>
+<div class="edit-actions"><button type="button" id="nt-refresh" class="secondary">Actualizar avisos</button><a href="https://t.me/BeditoursReservasBot" target="_blank" rel="noopener noreferrer" class="secondary">Abrir Telegram</a></div>
+<p id="nt-info" class="small" role="status"></p><div class="growth-grid" id="nt-counters"></div><div id="nt-providers"></div>
+<p class="small">Aceptado indica que el proveedor recibió la solicitud. La entrega y apertura requieren evidencia adicional. Telegram no comunica la lectura. Los límites de correo incluyen los intentos reservados por el sistema y se calculan en UTC.</p>
+<p class="small">Abre «Contacto e historial» en cada ficha para registrar la recogida y consultar los tres envíos. El botón de WhatsApp abre un borrador editable.</p>
+</details><div id="nt-filter" hidden><button id="nt-all" type="button" class="secondary">Ver todas las reservas</button></div>
 <section class="capacity-panel" id="rules">
 <h2>Horarios y fechas</h2>
 <p class="small">El cierre se aplica el día anterior, en hora de República Dominicana. Reabrir quita el bloqueo manual y mantiene los horarios, días de salida y cupos.</p>
@@ -68,11 +70,11 @@ async function api(path,{method="GET",body=null,token=null,prefer=null}={}){
  if(!response.ok){const err=new Error(data?.msg||data?.message||data?.error_description||"No se pudo completar la solicitud.");err.status=response.status;throw err}
  return data;
 }
-function showLogin(message=""){session=null;window.clearGrowth?.();settings=null;clearInvitation();e("rule-summary").textContent=e("rule-blocks").textContent="";offset=0;e("sandbox-admin-list").replaceChildren();e("sandbox-admin").open=false;capacityState=null;capacityVersion++;capacityBusy=false;e("reservation-list").replaceChildren();e("dashboard").hidden=true;e("login").hidden=false;e("login-password").value="";notice("login-status",message,!!message)}
+function showLogin(message=""){session=null;for(const key of ["nt-counters","nt-info","nt-providers"])e(key).replaceChildren();window.clearGrowth?.();settings=null;clearInvitation();e("rule-summary").textContent=e("rule-blocks").textContent="";offset=0;e("sandbox-admin-list").replaceChildren();e("sandbox-admin").open=false;capacityState=null;capacityVersion++;capacityBusy=false;e("reservation-list").replaceChildren();e("dashboard").hidden=true;e("login").hidden=false;e("login-password").value="";notice("login-status",message,!!message)}
 async function enter(token){
  const allowed=await api("/rest/v1/rpc/beditour_admin_access",{method:"POST",token,body:{}});
  if(allowed!==true){try{await api("/auth/v1/logout",{method:"POST",token})}catch{}throw new Error("Este correo no tiene acceso al panel de Beditour.")}
- session=token;e("login-password").value="";e("login").hidden=true;e("dashboard").hidden=false;window.openGrowth?.();offset=0;e("capacity-date").value=todayCapacity();e("capacity-date").min=todayCapacity();await readRules();await Promise.all([loadReservations(),loadCapacity()]);
+ session=token;e("login-password").value="";e("login").hidden=true;e("dashboard").hidden=false;window.openGrowth?.();ntRefresh();offset=0;e("capacity-date").value=todayCapacity();e("capacity-date").min=todayCapacity();await readRules();await Promise.all([loadReservations(),loadCapacity()]);
 }
 e("login-form").addEventListener("submit",async evt=>{
  evt.preventDefault();if(!e("login-form").reportValidity())return;
@@ -244,8 +246,80 @@ function privateActions(article,r,reviewing){
  wrap.append(buttons,note);article.append(wrap);
 }
 
+const ntCall=p=>api('/rest/v1/rpc/bt_notify_manage',{method:'POST',body:{p},token:session});
+const ntLabels={pending:'Pendiente',sending:'En envío',quota:'En espera de cuota',review:'Revisar antes de reenviar',failed:'Fallida',accepted:'Aceptada',manual:'Reenvío solicitado',telegram:'Telegram',admin:'Correo administrativo',client:'Correo del cliente',delivered:'Entregada',confirmed:'Entrega confirmada',opened:'Apertura registrada',bounced:'Rebotada',suppressed:'Suprimida'};
+const ntTime=t=>t?new Date(t).toLocaleString('es-DO',{timeZone:'America/Santo_Domingo'}):'—';
+let ntRef=new URLSearchParams(location.search).get('reserva')||'';
+if(!/^BED-[A-F0-9]{12}$/.test(ntRef))ntRef='';
+async function ntRefresh(){
+ const token=session;if(!token)return;
+ try{
+  const d=await ntCall({op:'stats'});if(session!==token)return;
+  const q=d.quota,grid=e('nt-counters');grid.replaceChildren();
+  for(const [title,num] of Object.entries({'Reservas':d.bookings,'Con seguimiento':d.tracked,'Correo admin':d.admin,'Correo cliente':d.client,'Telegram':d.telegram,'Entregas verificadas':d.delivered,'Aperturas registradas':d.opened,'Correos rechazados':d.rejected,'Pendientes':d.pending,'Fallidas':d.failed,'Revisar':d.review,'Reintentos':d.retry,'Tiempo medio':d.seconds==null?'—':d.seconds+' s','Correo diario':q.day+' / 100','Correo mensual':q.month+' / 3000','Base de datos':d.size+' MiB'})){
+   const block=mk('div','',title);block.append(mk('strong','',String(num)));grid.append(block);
+  }
+  const out=e('nt-providers');out.replaceChildren();
+  for(const ch of ['admin','client','telegram']){
+   const p=d.providers?.[ch];out.append(mk('p','small',ntLabels[ch]+' · '+(p?ntLabels[p[0]]+' '+(p[1]||'')+' · '+ntTime(p[2]):'Sin envíos registrados')));
+  }
+  out.append(mk('p','small','Webhook Telegram '+(q.hook?'activo':'por revisar')+' · Comprobación '+ntTime(q.checked)+(q.events?'':' · Resend sin lectura de eventos. Las entregas manuales requieren confirmación.')));
+  const warn=q.day>=80||q.month>=2400||d.size>=380||d.review||d.failed||!q.active||!q.hook;
+  notice('nt-info',(warn?'Revisa las cuotas y los canales. ':'')+'Actualizado '+ntTime(Date.now())+' · Hora dominicana',!!warn);
+ }catch{if(session===token)notice('nt-info','No se pudieron consultar los avisos.',true)}
+}
+function ntRecord(r){
+ const box=mk('details','delivery-help'),title=mk('summary','','Contacto e historial'),body=mk('div');
+ box.append(title,body);
+ async function read(){
+  if(!session||!box.open)return;
+  body.replaceChildren(mk('p','','Consultando…'));
+  try{
+   const d=await ntCall({op:'record',ref:r.reference}),c=d.contact||{};
+   body.replaceChildren();
+   const group=mk('div','capacity-grid');
+   function input(title,type,value,max){
+    const label=mk('label','',title),el=mk('input');el.type=type;
+    if(type==='checkbox'){el.checked=!!value;el.style.width='22px'}else el.value=value||'';
+    if(max)el.maxLength=max;label.append(el);group.append(label);return el;
+   }
+   const contact=input('Contactado · '+ntTime(c.contacted),'checkbox',c.contacted);
+   const time=input('Recogida (hora RD)','time',c.pickup_time?.slice(0,5));
+   const meeting=input('Punto confirmado','text',c.meeting,200);
+   const memo=input('Observaciones internas','text',c.memo,800);
+   const save=mk('button','primary','Guardar seguimiento'),status=mk('p','small');
+   save.type='button';save.onclick=async()=>{
+    save.disabled=true;try{
+     await ntCall({op:'edit',ref:r.reference,contact:contact.checked,time:time.value,meeting:meeting.value,memo:memo.value,rev:c.rev||0});
+     await read();body.prepend(mk('p','small','Seguimiento guardado.'));
+    }catch{status.textContent='No se guardó. Vuelve a abrir la ficha para comprobar si hubo cambios.';save.disabled=false}
+   };
+   body.append(group,save,status);
+   if(!d.jobs)body.append(mk('p','small','Sin envíos del nuevo sistema.'));
+   for(const j of d.jobs||[]){
+    const sub=mk('details',''),label=mk('summary','',ntLabels[j.channel]+' · '+(ntLabels[j.event]||ntLabels[j.state])+' · '+j.attempts+' intento(s)');
+    sub.append(label);
+    for(const [when,state,why] of j.history||[])sub.append(mk('p','small',[ntTime(when),ntLabels[state]||state,why].filter(Boolean).join(' · ')));
+    if(['failed','review'].includes(j.state)){
+     const retry=mk('button','secondary','Reintentar este aviso');retry.type='button';
+     retry.onclick=async()=>{
+      if(!confirm('Comprueba que el destinatario no lo recibió. El reenvío podría duplicar un mensaje. ¿Reenviar?'))return;
+      retry.disabled=true;
+      try{await ntCall({op:'retry',ref:r.reference,channel:j.channel,confirm:'yes'});await read();ntRefresh()}catch{status.textContent='Comprueba el estado antes de reintentar.'}
+     };sub.append(retry);
+    }
+    body.append(sub);
+   }
+  }catch{body.textContent='No se pudo leer el seguimiento. Cierra y vuelve a abrir.'}
+ }
+ box.ontoggle=read;if(ntRef===r.reference)box.open=true;return box;
+}
+e('nt-refresh').onclick=ntRefresh;
+e('nt-all').onclick=()=>{ntRef='';history.replaceState(null,'',location.pathname);offset=0;loadReservations()};
+setInterval(()=>{if(session&&!document.hidden&&e('delivery').open)ntRefresh()},60000);
+
 function card(r){
- const stage=stages[r.availability]||statuses[r.reservation_status];
+ const stage=r.reservation_status==="confirmed"&&r.payment_method==="online"&&r.payment_status==="pending"&&!r.paypal_received_usd?"Pago pendiente":stages[r.availability]||statuses[r.reservation_status];
  const article=mk("article","reservation"),head=mk("div","reservation-head"),left=mk("div"),right=mk("div");
  left.append(mk("div","reference",r.reference),mk("h3","",r.customer_name),mk("span","status-pill",r.reservation_status==="completed"?"Completada":stage||r.reservation_status));right.append(mk("div","amount","US"+String.fromCharCode(36)+r.total_usd),mk("div","small",payments[r.payment_status]||r.payment_status));head.append(left,right);article.append(head);
  const method=r.availability?"Anticipo del 40 % en línea":r.paypal_link?"PayPal":({cash:"Efectivo",card:"Tarjeta",pickup:"En la recogida (anterior)",online:"En línea (anterior)"})[r.payment_method]||"No indicado";
@@ -275,9 +349,6 @@ function card(r){
  if(r.proposed_date)field(dl,"Fecha propuesta",dateLabel(r.proposed_date));
  if(r.vessel)field(dl,"Embarcación",r.vessel);
  if(r.availability)field(dl,"Anticipo del 40 %","US$"+r.total_usd*2/5);
- const ownerNotice=r.availability==="requested";
- field(dl,ownerNotice?"WhatsApp al administrador":"Aviso por WhatsApp",notices[ownerNotice?r.owner_wa_notice:r.whatsapp_notice]||"Sin registro");
- field(dl,ownerNotice?"Correo al administrador":"Aviso por correo",notices[r.email_notice]||"Sin registro");
  if(r.notes)field(dl,"Observaciones",r.notes,true);article.append(dl);
  const controls=mk("div","edit-controls"),res=selector("Estado de reserva",statuses,r.reservation_status),pay=selector("Estado del pago",payments,r.payment_status);if(reviewing)res.s.disabled=pay.s.disabled=true;else if(r.paypal_state==="paid"&&r.paypal_received_usd===r.total_usd)pay.s.disabled=true;const locked=!!r.availability&&r.availability!=="secured";
  if(!locked){
@@ -301,15 +372,16 @@ function card(r){
    actions.append(reconcile);
  }article.append(actions);
  save.addEventListener("click",async()=>{if(!session)return;save.disabled=true;save.textContent="Guardando…";try{await api("/rest/v1/beditour_reservations?id=eq."+encodeURIComponent(r.id),{method:"PATCH",token:session,prefer:"return=minimal",body:{reservation_status:res.s.value,payment_status:pay.s.value}});notice("admin-status","Estado actualizado.");await Promise.all([loadReservations(),loadCapacity()])}catch(err){if(err.status===401)showLogin("La sesión venció. Inicia sesión nuevamente.");else notice("admin-status",err.message.includes("BEDITOUR_NO_AVAILABILITY")?"Esta fecha está cerrada o no quedan suficientes plazas.":"No se pudo actualizar el estado.",true)}finally{save.disabled=false;save.textContent="Guardar estado"}});
- return article;
+ article.append(ntRecord(r));return article;
 }
 async function loadReservations(){if(!session||loading)return;loading=true;e("refresh").disabled=true;notice("admin-status","Cargando reservas…");try{
  const params=new URLSearchParams({select:cols,order:"created_at.desc",limit:"51",offset:String(offset)});
  const paid=e("payment-filter").value;if(paid)params.set("payment_status","eq."+paid);const filter=e("status-filter").value;if(filter==="private")params.set("availability","in.(requested,proposed)");else if(filter==="approved")params.set("availability","eq.approved");else if(filter==="late")params.set("late","eq.true");else if(filter)params.set("reservation_status","eq."+filter);
+ e("nt-filter").hidden=!ntRef;if(ntRef){for(const k of ["reservation_status","availability","late","payment_status"])params.delete(k);params.set("reference","eq."+ntRef);params.set("offset","0")}
  const rows=await api("/rest/v1/beditour_reservations?"+params,{token:session});if(!Array.isArray(rows))throw new Error("Respuesta inválida");
  const list=e("reservation-list");list.replaceChildren();const page=rows.slice(0,50);
  if(!page.length)list.append(mk("p","empty","No hay reservas en esta vista."));else for(const r of page)list.append(card(r));
- e("pagination").hidden=offset===0&&rows.length<=50;e("prev").disabled=offset===0;e("next").disabled=rows.length<=50;e("page-count").textContent="Página "+(Math.floor(offset/50)+1);
+ if(ntRef&&page.length)list.scrollIntoView({block:"start"});e("pagination").hidden=offset===0&&rows.length<=50;e("prev").disabled=offset===0;e("next").disabled=rows.length<=50;e("page-count").textContent="Página "+(Math.floor(offset/50)+1);
  notice("admin-status",page.length===1?"1 reserva en esta página.":page.length+" reservas en esta página.");
  }catch(err){e("reservation-list").replaceChildren();if(err.status===401||err.status===403)showLogin("No se pudo comprobar tu acceso. Inicia sesión nuevamente.");else notice("admin-status","No se pudieron cargar las reservas. Inténtalo nuevamente.",true)}finally{loading=false;e("refresh").disabled=false}}
 e("refresh").addEventListener("click",loadReservations);for(const id of ["payment-filter","status-filter"])e(id).addEventListener("change",()=>{offset=0;loadReservations()});e("prev").addEventListener("click",()=>{offset=Math.max(0,offset-50);loadReservations()});e("next").addEventListener("click",()=>{offset+=50;loadReservations()});
