@@ -4,15 +4,32 @@
 #rules select,#rules input,.private-controls input:not([type=checkbox]){width:100%;min-width:0;display:block;padding:11px 9px;background:white;border:1px solid #c6dcd6;border-radius:10px;font:inherit;color:inherit;margin-top:6px}
 #rules summary{font-weight:650;cursor:pointer;margin:16px 0 10px}#rules .capacity-grid{align-items:center}#rules .edit-actions button,.private-controls .edit-actions button{min-width:min(150px,100%)}.private-controls{padding-top:10px;border-top:1px solid #e7efec}.private-controls .capacity-switch input{flex:none}#invitation{margin-top:12px}
 </style><style>
-#growth{padding:16px 18px;border-top:4px solid #128677}#growth summary{cursor:pointer;font-weight:700;color:#075c57;line-height:1.4}
+#growth,#crecimiento{scroll-margin-top:90px}#growth{padding:16px 18px;border-top:4px solid #128677}#growth summary{cursor:pointer;font-weight:700;color:#075c57;line-height:1.4}
 #growth>summary{font-size:19px}.growth-block{border-top:1px solid #dce8e5;padding:14px 0}.growth-block>summary{font-size:16px}.growth-block details{padding:9px 0;overflow-wrap:anywhere}.growth-scroll{overflow:auto;margin:14px 0}
 #growth table{width:100%;font-size:13px;text-align:left;border-collapse:collapse;line-height:1.5}#growth td,#growth th{vertical-align:top;min-width:88px;max-width:330px;overflow-wrap:anywhere;padding:10px;border-bottom:1px solid #e8efed}#growth th{background:#eaf5f1;color:#075c57}#growth a{color:#075c57}
 .growth-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(142px,100%),1fr))}.growth-grid div{padding:13px;background:#f0f7f5;border-radius:13px}.growth-grid span{font-size:13px}.growth-grid strong{display:block;font-size:22px;color:#075c57;margin-bottom:4px}.growth-buttons{display:flex;gap:6px;flex-wrap:wrap}#growth .secondary{padding:8px 10px;font-size:13px}
 @media(max-width:520px){#growth{padding:12px}.growth-grid{grid-template-columns:1fr 1fr}#growth td,#growth th{min-width:82px}}
+
+#growth,#growth-body,.growth-block{min-width:0;max-width:100%;box-sizing:border-box}
+#growth .bt-tag{letter-spacing:.1em;font-size:12px;font-weight:800;color:#075c57;margin:22px 0 12px}
+#growth .bt-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:12px;margin:14px 0}
+#growth .bt-series{margin:0;min-width:0;padding:14px;border:1px solid #d3e5e1;border-radius:14px;background:#fff}
+#growth figcaption{font-weight:700;font-size:14px;color:#123e44}
+#growth output{display:block;font-weight:650;font-size:13px;line-height:1.6;margin-top:6px;color:#075c57}
+#growth .bt-bars{display:flex;align-items:end;gap:1px;height:95px;margin:12px 0 4px;border-bottom:1px solid #bdcfce;background:repeating-linear-gradient(0deg,transparent,transparent 30px,#eef4f3 31px)}
+#growth .bt-bars button{display:flex;align-items:end;justify-content:center;flex:1;min-width:0;width:auto;max-width:44px;height:100%;padding:0 1px;min-height:0;border:0;background:none;border-radius:0}
+#growth .bt-bars button:focus-visible{outline:2px solid #b35319}
+#growth .bt-bars button:hover{background:#dbece9}
+#growth .bt-bars span{width:100%;border-radius:4px 4px 0 0}
+#growth .bt-axis{display:flex;justify-content:space-between;color:#465e61;font-size:11px}
+#growth .growth-grid div{min-width:0;overflow-wrap:anywhere}
+#growth .growth-grid strong{font-variant-numeric:tabular-nums}
+#growth .growth-scroll{max-width:100%}
+#growth .growth-block h3{font-size:16px;margin:16px 0 8px}
 </style><script src="/crecimiento.js" defer></script></head>
 <body><header><strong>Beditour</strong><span>Administración de reservas</span></header><main>
 <section id="login" class="login-card"><h1>Panel de reservas</h1><p>Accede con el correo autorizado de Beditour.</p><form id="login-form"><label for="login-email">Correo electrónico<input id="login-email" type="email" autocomplete="username" required></label><label for="login-password">Contraseña<input id="login-password" type="password" autocomplete="current-password" required></label><button type="submit" class="primary" id="login-button">Iniciar sesión</button><button type="button" class="secondary" id="signup-button">Activar mi acceso por primera vez</button></form><p class="small">Para activar tu acceso, usa tu correo autorizado y crea una contraseña de al menos 10 caracteres. Confirma el correo de verificación y vuelve a esta página.</p><p id="login-status" class="notice" role="status"></p></section>
-<section id="dashboard" hidden><div class="dashboard-title"><div><h1>Reservas de Beditour</h1><p>Todas las excursiones. Marca el pago como ejecutado solo cuando hayas verificado el cobro.</p></div><button type="button" id="logout" class="secondary">Cerrar sesión</button></div><div id="crecimiento"></div><details id="growth" class="capacity-panel"><summary>Beditours AI 2.0 · Crecimiento orgánico</summary>
+<section id="dashboard" hidden><div class="dashboard-title"><div><h1>Reservas de Beditour</h1><p>Todas las excursiones. Marca el pago como ejecutado solo cuando hayas verificado el cobro.</p></div><button type="button" id="logout" class="secondary">Cerrar sesión</button></div><div id="crecimiento"></div><details id="growth" class="capacity-panel"><summary>Beditours AI 2.0 · Centro de control</summary>
 <div class="edit-actions"><button id="growth-refresh" type="button" class="secondary">Actualizar métricas</button><span id="growth-info" class="small" role="status"></span></div>
 <div id="growth-body"></div></details><details class="sandbox-panel delivery-help"><summary>Avisos por correo y WhatsApp</summary>
 <p>Revisa el estado de cada canal en la reserva. «Aceptado por el proveedor» indica que el proveedor recibió la solicitud de envío. La entrega al cliente puede tardar o fallar. Actualiza la lista para ver los cambios.</p>

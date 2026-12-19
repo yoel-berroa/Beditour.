@@ -1,12 +1,15 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 from urllib.parse import urlparse
-import os
+import os,json
 # Local browser fixture, never included in the public site or persisted in Supabase.
 d={'config':{'enabled':True},'runs':[],'metrics':{'windows':[dict(n=30,visits=0,bookings=0,converted=0,forms=0,received=0)]},'usage':{'bytes':0,'signals':0,'dispatch':0,'hourly':0,'fetches':0}}
+if os.getenv('AGGREGATES'):
+ d=json.loads(Path(os.environ['AGGREGATES']).read_text())
+width=int(os.getenv('WIDTH','390'))
 with sync_playwright() as w:
  b=w.chromium.launch(executable_path=os.getenv('CHROMIUM'))
- ctx=b.new_context(viewport={'width':390,'height':850},locale='es-DO')
+ ctx=b.new_context(viewport={'width':width,'height':850},locale='es-DO')
  ctx.add_init_script("Object.defineProperty(navigator, 'webdriver', {get:()=>false});Object.defineProperty(navigator,'userAgent',{get:()=> 'TestMobile'});")
  err=[];seen=[]
  p=ctx.new_page();p.set_default_timeout(7000)
@@ -30,9 +33,21 @@ with sync_playwright() as w:
  ctx.route('**/*',mock)
  p.goto('https://beditours.com/admin-reservas#crecimiento')
  p.fill('#login-email','qa@example.invalid');p.fill('#login-password','qa-test-only');p.click('#login-button')
- p.locator('.growth-grid').wait_for()
- assert p.locator('.growth-block').first.locator('tbody tr').count()==6
+ p.locator('.growth-grid').first.wait_for()
+ assert p.locator('.growth-block').filter(has_text='Estado de los seis motores').first.locator('tbody tr').count()==6
  assert not seen
+ assert p.evaluate('document.body.scrollWidth<=innerWidth+1')
+ assert p.locator('.bt-series').count()>=4
+ if d.get('insights',{}).get('ops'):
+  bars=p.locator('.bt-series').first.locator('button')
+  assert bars.count()==len(d['insights']['ops'])
+  bars.first.click()
+  assert p.locator('.bt-series output').first.inner_text()==bars.first.get_attribute('aria-label')
+  for details in p.locator('.growth-block').all():
+   if not details.evaluate('el=>el.open'):details.locator('summary').first.click()
+  assert p.evaluate('document.body.scrollWidth<=innerWidth+1')
+  p.locator('#growth').evaluate('el=>el.scrollIntoView()')
+  if os.getenv('CAPTURE'):p.screenshot(path=os.environ['CAPTURE'])
  print('dashboard',p.locator('#growth-info').inner_text(),p.evaluate('document.body.scrollWidth'),flush=True)
  p.click('#logout');assert p.locator('#growth-body').inner_text()==''
  p.goto('https://beditours.com/guias?token=dummy#secret')
@@ -40,6 +55,14 @@ with sync_playwright() as w:
  p.get_by_text('Permitir medición',exact=True).click()
  p.locator('#guia-cta').filter(has_text='Comparar').wait_for()
  assert seen[0]['page']=='/guias' and 'dummy' not in str(seen)
+ p.get_by_text('Cambiar elección',exact=True).click()
+ p.get_by_text('Ahora no',exact=True).click()
+ assert 'Comparar excursiones y precios' not in p.locator('#guia-cta').inner_text()
+ p.goto('https://beditours.com/guias?gclid=dummy')
+ p.get_by_text('Cambiar elección',exact=True).click()
+ p.get_by_text('Permitir medición',exact=True).click()
+ p.locator('#guia-cta').filter(has_text='Comparar').wait_for()
+ assert seen[-1]['channel']=='paid' and 'dummy' not in str(seen)
  for n in ['guia-samana-o-santo-domingo','guia-recogida-punta-cana-bayahibe']:
   p.goto('https://beditours.com/'+n)
   assert p.locator('table').count()==1

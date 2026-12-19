@@ -1,3 +1,5 @@
+import {decideAB,demand,editorial,intelligence,featureDraft} from "./analysis.ts";
+import {providers,compareOffer} from "./sources.ts";
 // Autonomous hourly controller. Only pg_cron can mint a valid ticket.
 // No generative API or writes to public pages, orders, inventory, or payment functions.
 const site="https://beditours.com";
@@ -36,20 +38,25 @@ async function google(date:string,send:(u:string,b:RequestInit)=>Promise<Respons
  }
  const totals=(await query([]))[0]||null;
  const queries=(await query(["query","page"])).filter((r:Data)=>safeQuery(r.keys[0])&&routes.some(p=>site+p===r.keys[1])).slice(0,20);
+ const countries=(await query(["country"])).filter((r:Data)=>/^[a-z]{3}$/i.test(r.keys?.[0])).slice(0,12).map((r:Data)=>({country:r.keys[0],impressions:r.impressions,clicks:r.clicks}));
  const index:Data[]=[];
  for(const p of routes){
    const r=await send("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
     {method:"POST",headers,body:JSON.stringify({siteUrl:property,inspectionUrl:site+p})});
-   if(!r.ok)break;
+   if(!r.ok){await r.body?.cancel();break;}
    const v=(await r.json()).inspectionResult?.indexStatusResult;
    if(v?.verdict)index.push({page:p,verdict:v.verdict});
  }
- return {...range,totals,queries,index,checked:date};
+ return {...range,totals,queries,index,countries,checked:date,inspectionComplete:index.length===routes.length};
 }
 export async function cycle(c:Data,fetcher:typeof fetch=fetch){
+ const verified=new Set<string>();
  const start=Date.now(),tasks:Data[]=[],changes:Data[]=[],failures:string[]=[],audit:Data[]=[],crawled=new Map<string,string>();
  let calls=0,incomplete=false;
  const prev=c.previous||{},m=c.metrics,win=m.windows.find((w:Data)=>w.n===30);
+ const trends=demand(c.comparisons||[]);
+ const pressure=c.storageBytes>=350000000;
+ const watch:string[]=(c.watch||[]).map((k:string)=>k.slice(5).split(" · ")[0]);
  const trend=win.comparable&&win.prior>=100&&win.visits>=100?Math.max(-8,Math.min(8,Math.round(500*(win.previous_bookings/win.prior-win.bookings/win.visits)))):0;
  const send=(url:string,init:RequestInit={})=>{
   if(calls>=65||Date.now()-start>80000)throw Error("limit");
@@ -58,9 +65,11 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  };
  function task(engine:string,code:string,name:string,why:string,impact=3,intent=3,effort=2,risk=1,quality=3,competition=3,confidence="Media"){
   const prior=c.memory?.find((t:Data)=>t.code===code);
-  const conversion=win.visits>=100?Math.min(5,Math.round(win.converted/win.visits*100)):1;
+  const conversion=win.visits>=100?Math.min(5,Math.round((win.converted||0)/win.visits*100)):1;
   const fatigue=prior?.state==="deferred"?30:prior?.state==="resolved"?18:0;
-  const score=Math.max(1,Math.min(100,Math.round(17+impact*8+intent*5+quality*4+conversion*2-effort*3-risk*4-competition*2-fatigue+(engine==="CRO"?trend:0))));
+  const shift=trends.find(x=>name.includes(x.page)&&x.page!=="/"&&x.advice!=="Mantener seguimiento");
+  const boost=shift&&((engine==="CRO"&&shift.advice==="Revisar embudo")||engine==="SEO")?7:0;
+  const score=Math.max(1,Math.min(100,Math.round(17+boost+impact*8+intent*5+quality*4+conversion*2-effort*3-risk*4-competition*2-fatigue+(engine==="CRO"?trend:0))));
   if(!tasks.some(t=>t.code===code))tasks.push({engine,code,label:name,why,score,confidence,impact,intent,effort,risk,quality,competition,conversion});
  }
  function change(engine:string,action:string,before:any,after:any,hypothesis:string,outcome:string,next:string,confidence="Media",impact:number|null=null){
@@ -73,12 +82,14 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
      const r=await send(site+path,{method:head?"HEAD":"GET",headers:{"User-Agent":"Beditours-Health/2.0 (+https://beditours.com/)"}});
      if(r.status===200){
       if(!head){const s=await r.text();if(s.length>220000)throw Error("size");crawled.set(path,s)}
+      else await r.body?.cancel();
+      verified.add(path);
       return;
      }
      await r.body?.cancel();
      if(r.status>=500&&i===0){await pause(400);continue}
      failures.push(path+" · HTTP "+r.status);
-     if(!head)incomplete=true;
+     incomplete=true;
      return;
     }catch{if(i===0)await pause(400)}
    }
@@ -102,6 +113,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
   const h1=Array.from(main.matchAll(/<h1\b[^>]*>(.*?)<\/h1>/gis),x=>label(x[1]));
   const canonical=h.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
   const content=normalize(visible(main));
+  if(p.startsWith("/guia-")&&(title.length>78||desc.length<65||desc.length>175))task("SEO","snippet:"+p,"Revisar título y descripción de "+p,"Ajustar la respuesta a la intención. Verificar el CTR y conservar el contenido útil.",2,3,1);
   for(const place of places)if(content.includes(normalize(place)))coverage[place]=(coverage[place]||0)+1;
   for(const [kind,value] of [["título",title],["descripción",desc],["H1",h1[0]||""]]){
     const id=kind+"|"+normalize(value);
@@ -113,7 +125,10 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
   const ld=Array.from(h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi),x=>x[1]);
   try{
    if(!ld.length)throw Error();
-   for(const raw of ld){const v=JSON.parse(raw);if(!v["@context"]||!(v["@type"]||v["@graph"]))throw Error();schemas++;
+   for(const raw of ld){const v=JSON.parse(raw);if(!v["@context"]||!(v["@type"]||v["@graph"]))throw Error();const nodes:Data[]=v["@graph"]||[v];
+    if(!Array.isArray(nodes)||!nodes.some(n=>n.url===site+p||n.mainEntityOfPage===site+p))throw Error();
+    if(p.startsWith("/guia-")&&!nodes.some(n=>n["@type"]==="Article"&&n.headline&&n.description&&n.mainEntityOfPage===site+p))throw Error();
+    schemas++;
     if(raw.includes("/#organization"))entities++}
   }catch{failures.push(p+" · datos estructurados")}
   const img=Array.from(main.matchAll(/<img\b[^>]*>/gi),x=>x[0]);
@@ -128,39 +143,93 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
     if(!routes.includes(target)&&!["/pago","/admin-reservas"].includes(target))assets.add(target);
    }catch{failures.push(p+" · enlace no válido")}
   }
-  if(p.startsWith("/guia-"))textset.set(p,new Set(content.split(" ").filter(t=>t.length>4)));
+  if(p.startsWith("/guia-")){
+    textset.set(p,new Set(content.split(" ").filter(t=>t.length>4)));
+    const linksInGuide=new Set(Array.from(main.matchAll(/href="([^"]+)"/g),x=>x[1].split("#")[0]));
+    const related=[["saona","/isla-saona"],["catalina","/isla-catalina"],["samana","/samana"],["santo domingo","/santo-domingo"],["macao","/buggy"]];
+    const match=related.find(([word,path])=>content.includes(word)&&!linksInGuide.has(path)&&crawled.has(path));
+    if(match)task("SEO","link:"+p,"Valorar enlace desde "+p+" a "+match[1],"El destino se menciona sin enlace directo. Incluir solo si facilita la decisión.",2,3,1);
+  }
   const topic=p==="/"?title.split("|")[0].trim():h1[0]||title;
   const commercial=routes.indexOf(p)>0&&routes.indexOf(p)<8;
-  keywords.push({phrase:commercial?("excursión "+topic+" "+(content.includes("punta cana")?"desde Punta Cana":"desde Bayahíbe")):topic,
-   page:p,intent:commercial?"Reserva":p==="/guias"?"Exploración":"Comparación",origin:"Hipótesis editorial"});
-  audit.push({page:p,title,questions:q.length,images:img.length,canonical:canonical===site+p});
+  const intent=commercial?"Reserva":p==="/guias"||p==="/"?"Exploración":p.includes("recogida")?"Transporte":p.includes("que-ver")?"Información":"Comparación";
+  const headline=topic.replace(/^excursi[oó]n (a )?/i,"");
+  const origin=/desde |salida /i.test(headline)?"":content.includes("punta cana")?" desde Punta Cana":content.includes("bayahibe")?" desde Bayahíbe":"";
+  keywords.push({phrase:commercial?("excursión "+headline+origin):topic,
+   page:p,intent,origin:"Hipótesis editorial"});
+  audit.push({page:p,title,inbound:0,questions:q.length,images:img.length,canonical:canonical===site+p});
  }
  for(const p of routes.slice(1))if(!inbound.has(p))failures.push(p+" · sin enlace de entrada");
  for(const [a,x] of textset)for(const [b,y] of textset)if(b>a){
    const overlap=[...x].filter(w=>y.has(w)).length/Math.max(1,new Set([...x,...y]).size);
    if(overlap>0.63)failures.push(a+" · revisar solapamiento con "+b);
  }
- const all=[...assets].sort(),offset=(new Date(c.slot).getTime()/3600000*12)%Math.max(1,all.length);
- const sample=uniq([...all.filter(i=>!i.startsWith("/assets/")),...all.concat(all).slice(offset,offset+12)]).slice(0,20);
+ for(const row of audit)row.inbound=inbound.get(row.page)||0;
+ const all=[...assets].sort(),pool=all.filter(i=>i.startsWith("/assets/"));
+ const urgent=watch.filter(p=>all.includes(p)),interval=pressure?6:urgent.length||prev.issues?.length?1:3;
+ const rotate=!prev.rotation||Date.parse(c.slot)-Date.parse(prev.rotation)>=interval*3600000;
+ const startIndex=(prev.offset||0)%Math.max(1,pool.length);
+ const sample=uniq([...urgent,...all.filter(i=>!i.startsWith("/assets/")),...(rotate?pool.concat(pool).slice(startIndex,startIndex+12):[])]).slice(0,20);
  await batch(sample,true);
+ const advanced=rotate?pool.concat(pool).slice(startIndex,startIndex+12).filter(p=>sample.includes(p)).length:0;
+ const offset=(startIndex+advanced)%Math.max(1,pool.length);
+ const rotation=rotate?c.slot:prev.rotation;
+ if(verified.has("/sitemap.xml"))verified.add("sitemap.xml");
+ if(verified.has("/robots.txt"))verified.add("robots.txt");
  const issues=uniq(failures).slice(0,18);
+ if(failures.length>18)incomplete=true;
  for(const msg of issues)task("SEO","tech:"+msg,"Revisar "+msg,"Hallazgo del sondeo propio. Confirmar antes de modificar.",5,5,1,1,5,1,"Alta");
  if(unsized)task("SEO","images","Reservar espacio para imágenes",unsized+" etiquetas sin dimensiones explícitas",3,2,1);
- let gsc=prev.gsc||null,gscError=false;
- if(c.daily)try{gsc=await google(c.date,send)}catch{gscError=true}
- if(!gsc||gscError)task("SEO","gsc","Conectar Search Console en modo lectura","La etiqueta de verificación por sí sola no da acceso a consultas, posiciones ni indexación.",5,4,2,2,5);
+ let gsc=prev.gsc||null,gscError=prev.gscError||false;
+ const refresh=(c.daily||prev.release!=="2.1")&&!pressure;
+ if(refresh)try{gsc=await google(c.date,send);gscError=!!gsc&&!gsc.inspectionComplete}catch{gscError=true}
+ const external=refresh?await providers(c.date,send,env):prev.external||null;
+ const research=intelligence(c.inputs||[],c.date);
+ // Recheck the public reference weekly. A differing price is a review signal only.
+ let benchmark=prev.benchmark||null;
+ const dueMarket=!benchmark?.checked||Date.parse(c.slot)-Date.parse(benchmark.checked)>=7*86400000;
+ if(!pressure&&dueMarket&&research.offers.some(x=>x.host==="canoa.tours")&&calls<=61){
+  try{
+   const next=await compareOffer(send,c.slot);
+   const prior=benchmark?.usd??research.offers.find(x=>x.host==="canoa.tours")?.usd;
+   benchmark={...next,previous:prior??null};
+   if(prior&&prior!==next.usd)change("SEO","Cambio en oferta pública",prior,next.usd,"Validar si se mantiene el mismo recorrido","Precio externo diferente","Comparar inclusiones sin cambiar tarifas");
+  }catch{benchmark={checked:c.slot,status:"unverified",usd:null}}
+ }
+ if(benchmark?.status==="unverified")task("SEO","market:verify","Verificar de nuevo la oferta externa de Samaná","La fuente no permitió confirmar el importe o su política de acceso cambió.",2,3,2);
+ const draft=await editorial(c,crawled,issues,send);
+ const feature=pressure?null:featureDraft(crawled,issues,m);
+ if(feature&&prev.feature?.title!==feature.title)change("AEO","Borrador privado",null,feature.title,"Elegir entre dos rutas diferentes","Contraste de dos fichas públicas","Requiere revisión para una URL nueva");
+ if(!feature&&prev.feature)change("AEO","Retirar borrador",prev.feature.title,null,"Proteger el contenido","Cambió la evidencia o el control de calidad","Verificar antes de reutilizar");
+ if(draft.quality==="review"||draft.quality==="cooldown")task("AEO","editorial:samana","Revisar la temporada de ballenas en la guía de Samaná",draft.reason,4,4,1,2,5);
+ if(draft.quality==="hold")task("AEO","official:samana","Revalidar fuente de Samaná",draft.reason,4,3,1,2,4);
+ if("verified" in draft&&!draft.verified&&draft.quality==="hold"&&draft.checked===c.slot)
+   change("AEO","Validación pendiente",null,"hold","Contrastar el dato con Turismo","No se pudo validar la vigencia","Bloquear publicación y volver a comprobar");
+ const providerErrors=["cf","ga4","bing"].filter(k=>external?.[k]?.status==="error");
+ if(providerErrors.length)task("Central","providers","Verificar acceso de lectura",providerErrors.join(", "),4,3,2);
+ if(research.offers.length>=2&&research.offers.some(x=>x.pickup==="Separada"))
+    task("LSEO","compare:pickup","Comparar la recogida y el embarque antes de reservar","Hay ofertas externas con traslado separado. Detallar las diferencias de recorrido sin equiparar tarifas ni modificar el catálogo.",3,4,2);
+ const articleCount=audit.filter(a=>a.page.startsWith("/guia-")&&a.canonical&&!issues.some(i=>i.startsWith(a.page+" · datos estructurados"))).length;
+ for(const t of trends)if(t.advice!=="Mantener seguimiento"){
+    const sales=t.advice==="Revisar embudo";
+    task(sales?"CRO":"SEO","demand:"+t.page,t.advice+" en "+t.page,t.was+" → "+t.now+" sesiones en dos semanas consecutivas. Cambio en la tasa de registro "+t.forms+" puntos porcentuales.",4,4,2);
+ }
+ if(c.weekly&&trends.length)change("Central","Prioridades por página",prev.trends||[],trends,"Comparar ventanas completas","Prioridades recalculadas","Validar la señal la próxima semana");
+ if(draft.quality!==prev.editorial?.quality&&draft.quality!=="missing")change("AEO","Control editorial",prev.editorial?.quality||null,draft.quality,draft.topic,draft.reason,"Revisión de fuente y de calendario");
+ if(interval!==prev.interval&&prev.interval)change("Central","Frecuencia de recursos",prev.interval,interval,"Revisar antes los fallos conocidos","Intervalo de rotación en horas","Seguir comprobando las páginas cada hora");
+ if(!gsc||gscError)task("SEO","gsc","Revisar la API de Search Console","La propiedad de dominio y el acceso de lectura del servidor se comprueban por separado.",5,4,2,2,5);
  const positions=new Map<string,string>();
- for(const r of gsc?.queries||[]){
+ for(const r of gscError?[]:gsc?.queries||[]){
    const [query,url]=r.keys;const p=url.slice(site.length);
    if(positions.has(query)&&positions.get(query)!==p)task("SEO","overlap:"+query,"Revisar la intención de dos páginas",query+" aparece en "+p+" y "+positions.get(query));
    positions.set(query,p);
    if(r.impressions>=40&&r.position>3&&r.position<=18&&r.ctr<0.04)task("SEO","query:"+query,"Mejorar la respuesta y el título en "+p,query+" · "+r.impressions+" impresiones. Posición accesible como indicio, competencia desconocida.",4,4,2,1,4,2);
  }
- const evidence:Data[]=c.inputs||[],find=(kind:string)=>evidence.filter(x=>x.kind===kind);
+ const evidence:Data[]=(c.inputs||[]).filter((x:Data)=>x.observed<=c.date&&Date.parse(c.date)-Date.parse(x.observed)<=30*86400000),find=(kind:string)=>evidence.filter(x=>x.kind===kind);
  const competitors=find("organic"),faq=find("question"),reviews=find("review");
  const themes=uniq(reviews.map(r=>r.topic)).map(t=>({topic:t,n:reviews.filter(r=>r.topic===t).length}));
  const gaps=faq.filter(x=>!questions.some(y=>normalize(y)===normalize(x.topic)));
- for(const q of gaps.slice(0,3))task("AEO","answer:"+q.topic,"Evaluar respuesta a «"+q.topic+"»","Necesidad observada en "+new URL(q.url).hostname+". Verificar con el catálogo propio.",3,4,2,1,4);
+ for(const q of gaps.filter(x=>x.topic!==draft.topic).slice(0,3))task("AEO","answer:"+q.topic,"Evaluar respuesta a «"+q.topic+"»","Necesidad observada en "+new URL(q.url).hostname+". Verificar con el catálogo propio.",3,4,2,1,4);
  if(!find("ai_citation").length)task("GEO","citations","Verificar citas externas antes de contabilizarlas","Una visita con referente de IA no prueba una cita.",2,2,2);
  if(!entities||entities<audit.length)task("GEO","identity","Vincular todas las guías a la entidad comercial","Identificador de organización ausente en parte del inventario.",3,3,1);
  for(const place of places)if(!coverage[place])task("LSEO","local:"+place,"Revisar cobertura de "+place,"Añadir valor práctico si existe una ruta real.");
@@ -176,21 +245,20 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  if(langs[0]?.visits>=50)task("LSEO","lang:"+langs[0].lang,"Preparar adaptación para "+langs[0].lang,"Idioma de navegador con "+langs[0].visits+" sesiones. Comprobar demanda de búsqueda antes de publicar.");
  const ab=m.ab||[],sampleSize=m.pages?.find((x:Data)=>x.page==="/guias")?.visits||0;
  let experiment="wait",decision="Muestra insuficiente";
- if(!c.experiment&&sampleSize>=400){
+ if(!c.experiment&&sampleSize>=400&&!pressure&&!issues.length&&!c.stop){
    experiment="start";decision="Asignación aleatoria de dos textos en Guías";
    change("CRO","Activar prueba en Guías",null,"A/B","Un enlace más concreto puede facilitar la exploración.",decision,"Evaluar una vez a los 30 días");
  }else if(c.experiment&&!c.stop){
    decision="Prueba en curso";experiment="running";
-   if(Date.now()-Date.parse(c.experiment)>=30*86400000){
-    const [a,b]=["A","B"].map(id=>ab.find((r:Data)=>r.arm===id));
-    experiment="stop";decision="Sin conclusión por tamaño muestral";
-    if([a,b].every(x=>x?.sample>=400&&x.clicks>=10&&x.sample-x.clicks>=10)){
-      const p=(a.clicks+b.clicks)/(a.sample+b.sample),z=(a.clicks/a.sample-b.clicks/b.sample)/Math.sqrt(p*(1-p)*(1/a.sample+1/b.sample));
-      decision=Math.abs(z)>2.576?"Revisar variante "+(z>0?"A":"B")+" con mayor tasa de clics":"Diferencia no concluyente";
-    }
+   const [a,b]=["A","B"].map(id=>ab.find((r:Data)=>r.arm===id));
+   const comparison=decideAB(a,b);
+   const guard=!!issues.find(i=>i.startsWith("/guias ·"))||pressure||
+     (comparison.z!==null&&comparison.z>=3.5&&b.clicks/b.sample<a.clicks/a.sample*0.7);
+   if(guard||Date.now()-Date.parse(c.experiment)>=30*86400000){
+    experiment="stop";decision=guard?"Prueba suspendida por protección. Se restaura el enlace original":comparison.decision;
     change("CRO","Cerrar prueba de CTA","A/B",ab,"Comparar clics en el enlace del catálogo.",decision,"Revisar antes de publicar un ganador");
    }
- }else if(c.stop){experiment="done";decision=prev.decision||"Finalizada"}
+ }else if(c.stop){experiment="done";decision=["done","stop"].includes(prev.experiment)?prev.decision:"Detenida por el administrador"}
  if(experiment==="wait")task("CRO","ab","Esperar tráfico suficiente para probar el enlace de Guías",sampleSize+" de 400 sesiones medidas en 30 días.",2,3,1);
  if(c.weekly)change("Central","Evaluación semanal",prev.summary||null,{visits:win.visits,bookings:win.bookings,trend},
    "Priorizar la reducción del abandono si cae la conversión observada.",win.comparable?"Asociación temporal, sin atribución causal":"Historial en formación","Comparar periodos completos",win.comparable?"Media":"Baja",win.comparable?win.bookings-win.previous_bookings:null);
@@ -198,12 +266,15 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  const snapshot={at:c.slot,questions:uniq(questions).length,covered:Object.keys(coverage).length,competitors:competitors.length,topics:themes,mentions:find("mention").length,
   citations:find("ai_citation").length,aiCompetitors:find("ai_competitor").length,reviews:reviews.length,competitorReviews:find("competitor_review").length,
   directories:find("directory").length,unanswered:gaps.length};
- if(c.daily)change("Central","Revisión diaria",prev.daily?.at||null,snapshot,"Cubrir preguntas y destinos con evidencia.","Se revisaron fuentes disponibles","Validar oportunidades sin duplicar páginas");
+ const updateDaily=c.daily||!prev.daily||prev.release!=="2.1"||JSON.stringify(prev.research)!==JSON.stringify(research)||prev.daily.unanswered!==gaps.length;
+ if(updateDaily)change("Central","Revisión diaria",prev.daily?.at||null,snapshot,"Cubrir preguntas y destinos con evidencia.","Se revisaron fuentes disponibles","Validar oportunidades sin duplicar páginas");
  const summary={visits:win.visits,bookings:win.bookings,issues:issues.length,pages:audit.length};
  if(JSON.stringify(prev.issues)!==JSON.stringify(issues))change("SEO","Auditoría de incidencias",prev.issues||[],issues,"Facilitar el rastreo","Cambios observados","Verificar tras despliegues","Alta");
- return {state:issues.length||gscError?"partial":"ok",error:issues[0]||(gscError?"Search Console no respondió":null),calls,incomplete,issues,
+ const error=issues[0]||(gscError?"Search Console incompleto":providerErrors.length?"Revisar fuente externa":null);
+ return {state:error?"partial":"ok",error,calls,incomplete,issues,verified:[...verified],release:"2.1",articleCount,
+  rotation,offset,interval,trends,external,research,benchmark,feature,editorial:draft,pressure,
   tasks:tasks.sort((a,b)=>b.score-a.score).slice(0,45),changes,summary,audit,locs:locs.length,links,assets:sample.length,assetPool:all.length,schemas,unsized,
-  coverage,keywords,gsc,gscError,experiment,decision,daily:c.daily?snapshot:prev.daily,weekly:c.weekly?c.slot:prev.weekly,monthly:c.monthly?c.slot:prev.monthly};
+  coverage,keywords,gsc,gscError,experiment,decision,daily:updateDaily?snapshot:prev.daily,weekly:c.weekly?c.slot:prev.weekly,monthly:c.monthly?c.slot:prev.monthly};
 }
 export async function serve(req:Request){
  if(req.method!=="POST")return new Response(null,{status:405});
@@ -214,9 +285,9 @@ export async function serve(req:Request){
   if(typeof ticket!=="string"||!/^[a-f0-9-]{36}$/.test(ticket))return new Response(null,{status:400});
   const c=await rpc("claim",{p_ticket:ticket});
   if(!c)return new Response(null,{status:403});
-  let result:Data;
-  try{result=await cycle(c)}
-  catch{result={state:"error",error:"Ciclo incompleto. Revisar disponibilidad y límites.",calls:65}}
+  let result:Data,attempts=0;
+  try{result=await cycle(c,(url,init)=>{attempts++;return fetch(url,init)})}
+  catch{result={state:"error",error:"Ciclo incompleto. Revisar disponibilidad y límites.",calls:attempts}}
   const ok=await rpc("finish",{p_ticket:ticket,p_result:result});
   return new Response(null,{status:ok?204:409});
  }catch{return new Response(null,{status:500})}

@@ -7,11 +7,18 @@
  const storage='beditours.analitica.1',id='beditours.visita.1';
  let choice,sid,started=false;
  try{choice=localStorage.getItem(storage);sid=sessionStorage.getItem(id)}catch{return}
+ const since=id+'.start';
+ try{
+   const t=Number(sessionStorage.getItem(since));
+   if(sid&&(!t||Date.now()-t>=21600000||Date.now()<t)){sid=null;sessionStorage.removeItem(id)}
+ }catch{return}
  const api='https://hgiiutdstgqdorvdoyww.supabase.co/rest/v1/rpc/beditour_signal';
  const key='sb_publishable_PeOTc5L7tKs969yJ5WwDeg_BQxC4V1p';
  const lang=navigator.language.toLowerCase().slice(0,2);
  const channel=()=>{
-   if(/^(cpc|ppc|paid|paid_social)$/i.test(new URLSearchParams(location.search).get('utm_medium')||''))return 'paid';
+   const tags=new URLSearchParams(location.search);
+   if(['gclid','gbraid','wbraid','msclkid','dclid','gad_source'].some(k=>tags.has(k))||
+     /^(cpc|ppc|paid|paid[-_ ]?(social|search|shopping|video)|display|cpm|cpa|sem|sponsored|retargeting)$/i.test(tags.get('utm_medium')||''))return 'paid';
    if(!document.referrer)return 'direct';
    const h=new URL(document.referrer).hostname.toLowerCase();
    if(h===location.hostname)return 'direct';
@@ -37,6 +44,7 @@
     if(r.ok)return await r.json();
    }catch{/* Never interrupt a booking. */}
  }
+ const ctaEl=document.getElementById('guia-cta'),originalCTA=ctaEl?.textContent;
  const box=document.createElement('div'),notice=document.createElement('p'),options=document.createElement('div');
  box.style.cssText='font:14px/1.45 system-ui;max-width:760px;margin:14px auto;padding:12px;color:#143b40;background:#f2faf7;border-radius:12px;text-align:center';
  const button=(text,cb)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=cb;
@@ -53,8 +61,9 @@
  }
  function choose(v){
   choice=v;
-  try{localStorage.setItem(storage,v);if(v==='no'){sessionStorage.removeItem(id);sid=null}}catch{return}
+  try{localStorage.setItem(storage,v);if(v==='no'){sessionStorage.removeItem(id);sessionStorage.removeItem(since);sid=null}}catch{return}
   render();if(v==='yes')start();
+  else if(originalCTA&&ctaEl)ctaEl.textContent=originalCTA;
  }
  box.append(notice,options);
  const footer=document.querySelector('footer');
@@ -62,10 +71,10 @@
  footer.append(box);render();
  function start(){
   try{
-   if(!sid){sid=crypto.randomUUID();sessionStorage.setItem(id,sid)}
-   const ready=send('view');
+   if(!sid){sid=crypto.randomUUID();sessionStorage.setItem(id,sid);sessionStorage.setItem(since,String(Date.now()))}
+   const ready=send('view'),initialSid=sid;
    const cta=document.getElementById('guia-cta');
-   if(cta)ready.then(v=>{if(v?.arm==='B')cta.textContent='Comparar excursiones y precios'});
+   if(cta)ready.then(v=>{if(choice==='yes'&&initialSid===sid&&v?.arm==='B')cta.textContent='Comparar excursiones y precios'});
    if(started)return;started=true;
    const step=(event,extra)=>ready.then(()=>send(event,extra));
    document.addEventListener('click',e=>{

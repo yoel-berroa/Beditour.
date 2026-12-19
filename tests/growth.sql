@@ -48,5 +48,41 @@ begin
  if public.beditour_growth_finish(k,'{"state":"ok"}') then raise exception 'duplicate'; end if;
 end $$;
 reset role;
+
+-- Verify proof of a re-check, an incident reopening and the weekly publication gate.
+do $$ declare
+ k uuid:=gen_random_uuid(); base text:=repeat('a',40); future timestamptz:=now()+interval '2 years';
+ payload jsonb:='{"state":"ok","calls":1,"tasks":[],"changes":[],"issues":[],"verified":["/"],"incomplete":false,"release":"2.1"}';
+begin
+ if (bt_growth.insights()#>>'{organic,visits}')::int is null then raise exception 'source'; end if;
+ if bt_growth.reserve_edit('/guia-samana-o-santo-domingo',base) then raise exception 'gate'; end if;
+ insert into bt_growth.tasks(code,label,details,engine,priority) values('tech:/assets/test-only.webp · HTTP 404','qa','{}','SEO',95);
+ update bt_growth.tasks set last_seen=now()-interval '1 day' where code like 'tech:/assets/test-only%';
+ insert into bt_growth.runs(slot,state,attempt,ticket,started) values(future,'running',1,k,now());
+ perform public.beditour_growth_finish(k,payload);
+ if not exists(select 1 from bt_growth.tasks where code like 'tech:/assets/test-only%' and state='open') then raise exception 'unverified resolution'; end if;
+ k:=gen_random_uuid();
+ insert into bt_growth.runs(slot,state,attempt,ticket,started) values(future+interval '1 hour','running',1,k,now());
+ update bt_growth.tasks set last_seen=now()-interval '1 day' where code like 'tech:/assets/test-only%';
+ perform public.beditour_growth_finish(k,payload||'{"verified":["/assets/test-only.webp"]}'::jsonb);
+ if not exists(select 1 from bt_growth.tasks where code like 'tech:/assets/test-only%' and state='resolved') then raise exception 'unresolved'; end if;
+ k:=gen_random_uuid();
+ insert into bt_growth.runs(slot,state,attempt,ticket,started) values(future+interval '2 hours','running',1,k,now());
+ perform public.beditour_growth_finish(k,payload||'{"state":"partial","tasks":[{"engine":"SEO","code":"tech:/assets/test-only.webp · HTTP 404","label":"qa","score":95}]}'::jsonb);
+ if not exists(select 1 from bt_growth.tasks where code like 'tech:/assets/test-only%' and state='open') then raise exception 'no reopen'; end if;
+ begin
+  insert into bt_growth.readings(source,clicks,impressions,period_end) values('google',100,5,current_date);
+  raise exception 'bad reading accepted';
+ exception when check_violation then null;
+ end;
+ k:=gen_random_uuid();
+ insert into bt_growth.runs(slot,state,attempt,ticket,started) values(future+interval '3 hours','running',1,k,now());
+ update bt_growth.log set at=at-interval '10 days' where after_state ? 'commit' or action='Reserva editorial';
+ perform public.beditour_growth_finish(k,payload||jsonb_build_object('editorial',jsonb_build_object('quality','review','topic','qa controlled example','page','/guia-samana-o-santo-domingo','source','https://es.godominicanrepublic.com/que-hacer/santuario-de-mamiferos-marinos','draft',repeat('x',160))));
+ if bt_growth.reserve_edit('/guia-saona-o-catalina',base) then raise exception 'wrong route'; end if;
+ if not bt_growth.reserve_edit('/guia-samana-o-santo-domingo',base) then raise exception 'eligible'; end if;
+ if bt_growth.reserve_edit('/guia-samana-o-santo-domingo',base) then raise exception 'duplicate'; end if;
+end $$;
+
 select 'OK' verified, count(*) test_sessions from bt_growth.sessions where sid=current_setting('test.sid')::uuid;
 rollback;
