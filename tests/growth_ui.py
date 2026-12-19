@@ -46,6 +46,14 @@ with sync_playwright() as w:
   for details in p.locator('.growth-block').all():
    if not details.evaluate('el=>el.open'):details.locator('summary').first.click()
   assert p.evaluate('document.body.scrollWidth<=innerWidth+1')
+  report=d['insights'].get('inspection')
+  if report:
+   detail=p.locator('details').filter(has=p.get_by_text('Ver el diagnóstico de cada página',exact=True)).last
+   detail.locator('summary').first.click()
+   assert detail.locator('tbody tr').count()==len(report['verdicts'])
+   assert detail.get_by_text('Indexada',exact=True).count()==list(report['verdicts'].values()).count('PASS')
+   assert p.evaluate('document.body.scrollWidth<=innerWidth+1')
+   print('inspection breakdown',len(report['verdicts']))
   p.locator('#growth').evaluate('el=>el.scrollIntoView()')
   if os.getenv('CAPTURE'):p.screenshot(path=os.environ['CAPTURE'])
  print('dashboard',p.locator('#growth-info').inner_text(),p.evaluate('document.body.scrollWidth'),flush=True)

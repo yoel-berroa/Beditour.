@@ -72,6 +72,23 @@
   out.append(t);
   const network=block('Fuentes externas y cobertura',true);
   if(r.sitemap)network.append(text('Google procesó el sitemap y descubrió '+fmt(r.sitemap.discovered)+' páginas. Lectura del '+time(r.sitemap.observed)+'. Indexación y descubrimiento son métricas distintas.'));
+  const inspection=i.inspection,verdicts=Object.entries(inspection?.verdicts||{});
+  if(verdicts.length){
+    const count=k=>verdicts.filter(([,v])=>v===k).length,confirmed=count('PASS');
+    const names={PASS:'Indexada',UNKNOWN:'Google no reconoce la URL',DISCOVERED:'Descubierta, sin indexar',CRAWLED:'Rastreada, sin indexar',FAIL:'Error de indexación',NEUTRAL:'Sin confirmación',PARTIAL:'Resultado parcial',VERDICT_UNSPECIFIED:'Sin veredicto'};
+    network.append(mk('h3','','Indexación de las páginas inspeccionadas'));
+    metrics(network,[['Indexadas',confirmed+' de '+verdicts.length],['Por confirmar',fmt(verdicts.length-confirmed)]]);
+    network.append(text('Lectura del '+inspection.day+' · '+(inspection.origin==='api'?'API de Search Console':'Inspección individual en Search Console')+'. Si el mapa se procesó hace poco, el estado de cada página puede tardar en actualizarse.'));
+    const detail=mk('details');detail.append(mk('summary','','Ver el diagnóstico de cada página'));
+    table(detail,['Página','Resultado de Google'],verdicts.sort((a,b)=>Number(a[1]==='PASS')-Number(b[1]==='PASS')||a[0].localeCompare(b[0])).map(([url,v])=>{
+     const anchor=mk('a','',url==='/'?'Portada':url.slice(1).replaceAll('-',' '));
+     if(/^\/[a-z0-9-]*$/.test(url)){anchor.href=url;anchor.target='_blank';anchor.rel='noopener noreferrer'}
+     return [anchor,names[v]||'Sin confirmación']
+    }));
+    network.append(detail);
+    if(i.coverage?.length>1)chart(network,'URL con indexación confirmada por día de inspección',i.coverage,'indexed',day)
+  }
+
   if(snapshot)network.append(text('Cloudflare · lectura del panel del '+time(snapshot.observed)+' para las 24 horas previas. Incluye tráfico técnico y automatizado. El recuento de visitas de red no identifica clientes.'));
   if(snapshot)metrics(network,[['Solicitudes aprox.',snapshot.requests_k!=null?fmt(snapshot.requests_k*1000):NA],['Transferencia',snapshot.mb!=null?fmt(snapshot.mb)+' MB':NA],['Visitas de red',fmt(snapshot.visits)],['Caché',snapshot.cache_pct!=null?fmt(snapshot.cache_pct)+' %':NA]]);
   const state={ok:'Lectura válida',missing:'Sin credenciales',error:'Falló la lectura',empty:'Sin resultados'};
@@ -157,7 +174,9 @@
   }));
   const search=block('Visibilidad, consultas y rastreo');
   search.append(text(g?'Search Console del '+g.startDate+' al '+g.endDate+(l.gscError?' · No se pudo actualizar la última lectura':''):'API de Search Console pendiente de autorización. Las palabras propuestas proceden del contenido de la web.'));
-  table(search,['Indexación confirmada','Impresiones','Clics','CTR','Posición media'],[[g?.index?.length?g.index.filter(x=>x.verdict==='PASS').length+' de '+g.index.length:NA,fmt(g?.totals?.impressions),fmt(g?.totals?.clicks),pct(g?.totals?.clicks,g?.totals?.impressions),fmt(g?.totals?.position)]]);
+  const record=d.insights?.inspection,lastVerdicts=Object.values(record?.verdicts||{});
+  const fallback=lastVerdicts.length?lastVerdicts.filter(v=>v==='PASS').length+' de '+lastVerdicts.length+' · '+record.day:NA;
+  table(search,['Indexación confirmada','Impresiones','Clics','CTR','Posición media'],[[g?.index?.length?g.index.filter(x=>x.verdict==='PASS').length+' de '+g.index.length:fallback,fmt(g?.totals?.impressions),fmt(g?.totals?.clicks),pct(g?.totals?.clicks,g?.totals?.impressions),fmt(g?.totals?.position)]]);
   if(g?.index?.length)table(search,['URL inspeccionada','Veredicto de Google'],g.index.map(x=>[x.page,x.verdict]));
   search.append(mk('h3','','Consultas posicionadas'));
   table(search,['Consulta','Página','Impresiones','Clics','Posición'],g?.queries?.map(x=>[...x.keys,fmt(x.impressions),fmt(x.clicks),fmt(x.position)]));
