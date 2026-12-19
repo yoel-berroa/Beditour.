@@ -12,6 +12,7 @@ figure img {
 .guide-card {
   width: 100%;
   min-width: 0;
+  margin: 0;
 }
 
 .guide-card img {
