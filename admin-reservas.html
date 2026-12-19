@@ -247,7 +247,7 @@ function privateActions(article,r,reviewing){
 }
 
 const ntCall=p=>api('/rest/v1/rpc/bt_notify_manage',{method:'POST',body:{p},token:session});
-const ntLabels={pending:'Pendiente',sending:'En envío',quota:'En espera de cuota',review:'Revisar antes de reenviar',failed:'Fallida',accepted:'Aceptada',manual:'Reenvío solicitado',telegram:'Telegram',admin:'Correo administrativo',client:'Correo del cliente',delivered:'Entregada',confirmed:'Entrega confirmada',opened:'Apertura registrada',bounced:'Rebotada',suppressed:'Suprimida'};
+const ntLabels={pending:'Pendiente',sending:'En envío',quota:'En espera de cuota',review:'Revisar antes de reenviar',failed:'Fallida',accepted:'Aceptada',manual:'Reenvío solicitado',telegram:'Telegram',admin:'Correo administrativo',client:'Correo del cliente',delivered:'Entregada',confirmed:'Entrega confirmada',opened:'Apertura registrada',bounced:'Rebotada',suppressed:'Suprimida',clicked:'Clic registrado',complained:'Queja registrada'};
 const ntTime=t=>t?new Date(t).toLocaleString('es-DO',{timeZone:'America/Santo_Domingo'}):'—';
 let ntRef=new URLSearchParams(location.search).get('reserva')||'';
 if(!/^BED-[A-F0-9]{12}$/.test(ntRef))ntRef='';
@@ -263,7 +263,7 @@ async function ntRefresh(){
   for(const ch of ['admin','client','telegram']){
    const p=d.providers?.[ch];out.append(mk('p','small',ntLabels[ch]+' · '+(p?ntLabels[p[0]]+' '+(p[1]||'')+' · '+ntTime(p[2]):'Sin envíos registrados')));
   }
-  out.append(mk('p','small','Webhook Telegram '+(q.hook?'activo':'por revisar')+' · Comprobación '+ntTime(q.checked)+(q.events?'':' · Resend sin lectura de eventos. Las entregas manuales requieren confirmación.')));
+  out.append(mk('p','small','Webhook Telegram '+(q.hook?'activo':'por revisar')+' · Comprobación '+ntTime(q.checked)+(q.events?'':' · Sin eventos automáticos de Resend. Registra la recepción solo si el destinatario la confirma.')));
   const warn=q.day>=80||q.month>=2400||d.size>=380||d.review||d.failed||!q.active||!q.hook;
   notice('nt-info',(warn?'Revisa las cuotas y los canales. ':'')+'Actualizado '+ntTime(Date.now())+' · Hora dominicana',!!warn);
  }catch{if(session===token)notice('nt-info','No se pudieron consultar los avisos.',true)}
@@ -300,6 +300,14 @@ function ntRecord(r){
     const sub=mk('details',''),label=mk('summary','',ntLabels[j.channel]+' · '+(ntLabels[j.event]||ntLabels[j.state])+' · '+j.attempts+' intento(s)');
     sub.append(label);
     for(const [when,state,why] of j.history||[])sub.append(mk('p','small',[ntTime(when),ntLabels[state]||state,why].filter(Boolean).join(' · ')));
+    if(j.channel!=='telegram'&&j.state==='accepted'&&!j.event){
+     const mark=mk('button','secondary','Registrar recepción verificada');mark.type='button';
+     mark.onclick=async()=>{
+      if(!confirm('¿El destinatario confirmó que recibió este correo? El registro quedará identificado como manual.'))return;
+      mark.disabled=true;
+      try{await ntCall({op:'attest',ref:r.reference,channel:j.channel});await read();ntRefresh()}catch{status.textContent='Actualiza la ficha para verificar la recepción.'}
+     };sub.append(mark);
+    }
     if(['failed','review'].includes(j.state)){
      const retry=mk('button','secondary','Reintentar este aviso');retry.type='button';
      retry.onclick=async()=>{

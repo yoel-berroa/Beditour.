@@ -1,0 +1,160 @@
+const env=k=>Deno.env.get(k)?.trim()||"";
+const rawToken=env("TELEGRAM_BOT_TOKEN"),rawChat=env("TELEGRAM_CHAT_ID");
+const token=rawToken.replace(/[\s\u200B-\u200F\uFEFF]/g,"").replace(/%3A/ig,":").replace(/：/g,":").match(/(?:^|\D)([0-9]{5,15}:[A-Za-z0-9_-]{30,60})(?![\w-])/)?.[1]||"";
+const chat=rawChat.match(/^(?:(?:TELEGRAM_CHAT_ID|Id)\s*[:=]\s*)?["']?([1-9]\d{4,15})["']?$/i)?.[1]||"";
+const resend=env("RESEND_API_KEY");
+const root=env("SUPABASE_URL"), sender="Beditours <reservas@beditours.com>";
+async function db(name,body={}){
+ const key=env("SUPABASE_SERVICE_ROLE_KEY");
+ const r=await fetch(root+"/rest/v1/rpc/bt_notify_"+name,{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify(body),signal:AbortSignal.timeout(6500)});
+ if(!r.ok){const code=(await r.json().catch(()=>({}))).code;throw Error("rpc_"+name+"_"+r.status+"_"+(/^[A-Z0-9]+$/.test(code)?code:"error"))}
+ const content=await r.text();return content?JSON.parse(content):null;
+}
+async function provider(url,body,headers={}){
+ try{
+  const r=await fetch(url,{method:body?"POST":"GET",headers:{"Content-Type":"application/json",...headers},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(8500),redirect:"error"});
+  const data=await r.json().catch(()=>({}));
+  return {status:r.status,ok:r.ok,data,wait:Number(r.headers.get("retry-after"))||data.parameters?.retry_after,quota:Object.fromEntries([...r.headers].filter(([k,v])=>/quota|ratelimit/.test(k)&&/^[0-9.]+$/.test(v)))};
+ }catch{return {status:0,ok:false,data:{}}}
+}
+const tg=(op,data={})=>provider("https://api.telegram.org/bot"+token+"/"+op,data);
+const mail=(path,body=null,key="")=>provider("https://api.resend.com/"+path,body,{Authorization:"Bearer "+resend,...(key?{"Idempotency-Key":key}:{})});
+const bot=p=>db("bot",{p}),manage=p=>db("manage",{p});
+async function hookSecret(){
+ const data=new TextEncoder().encode("beditours-webhook-v1:"+token+":"+env("SUPABASE_SERVICE_ROLE_KEY"));
+ return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",data)),b=>b.toString(16).padStart(2,"0")).join("");
+}
+function stats(s){
+ return ["Reservas: "+s.bookings+" · Con seguimiento: "+s.tracked,"Correo aceptado · Admin "+s.admin+" · Clientes "+s.client,"Telegram aceptado: "+s.telegram+" · Webhook "+(s.quota.hook?"activo":"por revisar"),"Pendientes: "+s.pending+" · Fallos: "+s.failed+" · Revisar: "+s.review,"Entregas verificadas: "+s.delivered+" · Rechazos: "+s.rejected,"Uso conservador Resend: "+s.quota.day+"/100 día · "+s.quota.month+"/3000 mes","Base de datos: "+s.size+" MiB"].join("\n");
+}
+
+const site="https://beditours.com",panel=site+"/admin-reservas", link=ref=>panel+"?reserva="+encodeURIComponent(ref);
+const money=x=>"US$"+Number(x).toLocaleString("en-US");
+const clean=(s,len=250)=>String(s??"").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g," ").trim().slice(0,len);
+const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const day=s=>s.split("-").reverse().join("/");
+const rd=s=>new Date(s).toLocaleString("es-DO",{timeZone:"America/Santo_Domingo",hour12:false});
+const dictionaries={
+es:["Hola","Código","Excursión","Fecha","Hotel o punto de encuentro","Pasajeros","Turno","Total","Anticipo recibido","Saldo pendiente","Método de pago","Estado de la reserva","Efectivo","Tarjeta","Disponibilidad pendiente","Pago pendiente","Confirmada","Cancelada","Completada","Nuestro equipo se pondrá en contacto contigo personalmente a través de WhatsApp para comunicarte la hora exacta de recogida desde tu hotel o punto de encuentro.","Hola, {n}. Te contactamos de Beditours con relación a tu reserva para {t} del día {d}. Queremos coordinar la hora exacta de recogida desde tu hotel o punto de encuentro.","Recibimos tu solicitud","Salida","Pago","Pagado","Pendiente","Dobles","Familiares","Pendiente de confirmación","Lancha privada","Barco privado"],
+en:["Hello","Code","Tour","Date","Hotel or meeting point","Passengers","Time slot","Total","Deposit received","Balance due","Payment method","Booking status","Cash","Card","Awaiting availability","Awaiting payment","Confirmed","Cancelled","Completed","Our team will contact you personally via WhatsApp to let you know the exact pickup time at your hotel or meeting point.","Hello, {n}. This is Beditours regarding your booking for {t} on {d}. We would like to arrange the exact pickup time at your hotel or meeting point.","We received your booking request","Departure","Payment","Paid","Pending","Double","Family","Awaiting confirmation","Private speedboat","Private boat"],
+fr:["Bonjour","Code","Excursion","Date","Hôtel ou point de rencontre","Passagers","Créneau","Total","Acompte reçu","Solde dû","Mode de paiement","État de la réservation","Espèces","Carte","Disponibilité à vérifier","Paiement en attente","Confirmée","Annulée","Terminée","Notre équipe vous contactera personnellement sur WhatsApp pour vous communiquer l’heure exacte de prise en charge à votre hôtel ou au point de rencontre.","Bonjour, {n}. Beditours vous contacte au sujet de votre réservation pour {t} du {d}. Nous souhaitons convenir de l’heure exacte de prise en charge à votre hôtel ou au point de rencontre.","Nous avons reçu votre demande","Départ","Paiement","Payé","En attente","Doubles","Familiaux","En attente de confirmation","Vedette privée","Bateau privé"],
+pt:["Olá","Código","Passeio","Data","Hotel ou ponto de encontro","Passageiros","Turno","Total","Sinal recebido","Saldo pendente","Forma de pagamento","Estado da reserva","Dinheiro","Cartão","Aguardando disponibilidade","Aguardando pagamento","Confirmada","Cancelada","Concluída","Nossa equipe entrará em contato pessoalmente pelo WhatsApp para informar o horário exato de saída do hotel ou ponto de encontro.","Olá, {n}. Aqui é a Beditours. Sobre sua reserva para {t} no dia {d}, queremos combinar o horário exato de saída do hotel ou ponto de encontro.","Recebemos sua solicitação","Saída","Pagamento","Pago","Pendente","Duplos","Familiares","Aguardando confirmação","Lancha privativa","Barco privativo"],
+it:["Ciao","Codice","Escursione","Data","Hotel o punto di incontro","Passeggeri","Turno","Totale","Acconto ricevuto","Saldo dovuto","Metodo di pagamento","Stato della prenotazione","Contanti","Carta","Disponibilità da verificare","In attesa di pagamento","Confermata","Annullata","Conclusa","Il nostro team ti contatterà personalmente su WhatsApp per comunicarti l’orario esatto del prelievo in hotel o al punto di incontro.","Ciao, {n}. Ti scriviamo da Beditours per la tua prenotazione per {t} del {d}. Vorremmo concordare l’orario esatto del prelievo in hotel o al punto di incontro.","Abbiamo ricevuto la tua richiesta","Partenza","Pagamento","Pagato","In sospeso","Doppi","Familiari","In attesa di conferma","Motoscafo privato","Barca privata"],
+de:["Hallo","Code","Ausflug","Datum","Hotel oder Treffpunkt","Gäste","Zeitfenster","Gesamt","Anzahlung erhalten","Restbetrag","Zahlungsart","Buchungsstatus","Bar","Karte","Verfügbarkeit wird geprüft","Zahlung ausstehend","Bestätigt","Storniert","Abgeschlossen","Unser Team wird dich persönlich per WhatsApp kontaktieren, um dir die genaue Abholzeit am Hotel oder Treffpunkt mitzuteilen.","Hallo, {n}. Hier ist Beditours. Zu deiner Buchung für {t} am {d} möchten wir die genaue Abholzeit am Hotel oder Treffpunkt vereinbaren.","Wir haben deine Anfrage erhalten","Abfahrt","Zahlung","Bezahlt","Ausstehend","Doppelsitzer","Familienfahrzeuge","Bestätigung ausstehend","Privates Schnellboot","Privates Boot"]
+};
+const tour=(x,l)=>x.tour==="Lancha privada"?l[29]:x.tour==="Barco privado"?l[30]:x.tour;
+function whatsapp(x){
+ const l=dictionaries[x.lang]||dictionaries.es;
+ if(!/^\+[1-9]\d{6,14}$/.test(x.phone))return null;
+ const msg=l[20].replace(/\{([ntd])\}/g,(_,k)=>({n:clean(x.customer),t:tour(x,l),d:day(x.date)})[k]);
+ return "https://wa.me/"+x.phone.slice(1)+"?text="+encodeURIComponent(msg);
+}
+function details(x,admin){
+ const l=admin?dictionaries.es:dictionaries[x.lang]||dictionaries.es;
+ const status=x.status==="cancelled"||x.availability==="rejected"?17:x.status==="completed"?18:
+ x.availability&&["requested","proposed"].includes(x.availability)?14:x.method==="online"&&x.paid!=="paid"&&!x.received?15:x.status==="confirmed"?16:28;
+ const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email,254)],["Idioma",x.lang],["Autorización WhatsApp",x.consent?"Sí":"Sin marcar"]]:[]),
+ [l[2],tour(x,l)],[l[22],x.origin],[l[3],day(x.date)],[l[4],clean(x.pickup)],...(admin&&x.zone?[["Zona",clean(x.zone)]]:[]),
+ [l[5],x.size||x.people],...(admin&&!x.size?[["Adultos y niños de 9+",x.adults],["Niños 4–8",x.children],["Niños 0–3",x.infants]]:[]),
+ ...(x.shift?[[l[26],x.double],[l[27],x.family],[l[6],x.shift]]:[]),
+ [l[7],money(x.total)],[l[8],money(x.availability?x.deposit:0)],[l[9],money(Math.max(0,x.total-x.received))],
+ [l[10],x.method==="online"?"PayPal":x.method==="card"?l[13]:l[12]],[l[23],x.paid==="paid"?l[24]:l[25]],[l[11],l[status]],
+ ...(admin?[["Observaciones",clean(x.notes,500)||"—"],["Registro (RD)",rd(x.created)]]:[])];
+ return {rows,l};
+}
+const plain=rows=>rows.map(([k,v])=>k+": "+v).join("\n");
+function buttons(x){
+ const ref=x.reference,wa=whatsapp(x);
+ return {inline_keyboard:[...(wa?[[{text:"💬 Contactar cliente por WhatsApp",url:wa}]]:[]),
+ [{text:"📋 Ver reserva completa",url:link(ref)}],
+ [{text:"✅ Marcar como contactado",callback_data:"contact:"+ref}],
+ [{text:"🕐 Registrar hora de recogida",callback_data:"time:"+ref}],
+ [{text:"📍 Confirmar punto de encuentro",callback_data:"meeting:"+ref}],
+ [{text:"Menú",callback_data:"menu"}]]};
+}
+function envelope(x,admin,to){
+ const {rows,l}=details(x,admin),title=admin?"Nueva reserva":l[21];
+ const intro=admin?"Beditours":l[0]+", "+clean(x.customer)+".";
+ const note=admin?"WhatsApp abre un borrador. Revisa la autorización de contacto antes de escribir.":l[19];
+ const actions=admin?[["Contactar por WhatsApp",whatsapp(x)],["Ver reserva completa",link(x.reference)]]:[["WhatsApp · +1 829 977 2410","https://wa.me/18299772410"],["beditours.com",site]];
+ const parts=actions.filter(a=>a[1]);
+ const html='<div style="background:#eff8f6;padding:14px;font:16px/1.5 Arial,sans-serif;color:#143c42"><div style="max-width:560px;margin:auto;background:white;border-radius:16px;overflow:hidden"><div style="background:#064e52;color:white;padding:20px;font-weight:bold;font-size:25px"><span style="color:#f6ce76">☀</span> Beditours</div><div style="padding:20px"><h2>'+esc(title)+'</h2><p>'+esc(intro)+'</p><table style="border-collapse:collapse;width:100%;font-size:15px">'+rows.map(([k,v])=>'<tr><td style="padding:7px 4px;border-bottom:1px solid #deeeea">'+esc(k)+'</td><td style="padding:7px 4px;border-bottom:1px solid #deeeea;overflow-wrap:anywhere"><b>'+esc(v)+'</b></td></tr>').join("")+'</table><p>'+esc(note)+'</p>'+parts.map(([k,v])=>'<a style="text-decoration:none;display:inline-block;color:white;background:#087567;border-radius:10px;padding:12px;margin:4px" href="'+esc(v)+'">'+esc(k)+'</a>').join("")+'</div></div></div>';
+ return {from:sender,to:[to],subject:(x.customer==="Prueba Controlada"?"[PRUEBA] ":"")+"Beditours · "+title+" · "+x.reference,html,text:[title,intro,plain(rows),note,...parts.map(a=>a.join(" "))].join("\n\n")};
+}
+async function sendOne(lane,email){
+ const j=await db("claim",{lane});if(!j)return false;
+ const x=j.data,t=j.channel==="telegram",admin=j.channel==="admin",to=admin?email:x.email;
+ const valid=t?token&&chat:/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(to||"");
+ const res=!valid?{status:422,data:{}}:t?
+  await tg("sendMessage",{chat_id:chat,text:(x.customer==="Prueba Controlada"?"🧪 PRUEBA SIN COBRO\n":"")+"🔔 NUEVA RESERVA — BEDITOURS\n\n"+plain(details(x,true).rows),reply_markup:buttons(x),link_preview_options:{is_disabled:true},protect_content:true}):
+  await mail("emails",envelope(x,admin,to),j.key);
+ const provider=t?res.data.result?.message_id:res.data.id;
+ const success=!!(res.ok&&provider),uncertain=!res.status||res.status>=500||res.ok&&!provider;
+ const quota=["daily_quota_exceeded","monthly_quota_exceeded"].includes(res.data.name);
+ const state=success?"accepted":quota?"quota":uncertain&&t?"review":uncertain||[408,409,429,401,403].includes(res.status)?"pending":"failed";
+ const issue=success?null:quota?res.data.name:uncertain?"uncertain":res.status===422?"rejected":"http_"+res.status;
+ const p={lease:j.lease,state,issue,provider:success?String(provider):null,wait:Math.ceil(res.wait||0),day:res.quota?.["x-resend-daily-quota"],month:res.quota?.["x-resend-monthly-quota"]};
+ await db("done",{p}).catch(()=>db("done",{p}));
+ return success;
+}
+async function alertOwner(email){
+ const a=await bot({op:"alert"});if(!a)return;
+ const text="⚠️ Revisa los avisos de Beditours\n"+stats(a)+"\n"+panel;
+ const r=await tg("sendMessage",{chat_id:chat,text});
+ if(!r.ok&&await bot({op:"alert_mail"}))await mail("emails",{from:sender,to:[email],subject:"Beditours · Revisar notificaciones",text},"warning-"+Math.floor(Date.now()/21600000));
+}
+async function health(install){
+ const url=root+"/functions/v1/beditours-operations";
+ const [h,me,who]=await Promise.all([tg("getWebhookInfo"),tg("getMe"),tg("getChat",{chat_id:chat})]);
+ const valid=me.data.result?.username==="BeditoursReservasBot"&&who.data.result?.type==="private"&&String(who.data.result.id)===chat;
+ if(!valid||!h.ok||h.data.result.url&&h.data.result.url!==url){
+  await bot({op:"health",hook:false});return {hook:false,other:!!h.data.result?.url};
+ }
+ let installed;
+ if(install&&!h.data.result.url){
+  const r=await tg("setWebhook",{url,secret_token:await hookSecret(),allowed_updates:["message","callback_query"],max_connections:1,drop_pending_updates:false});
+  installed=r.data.ok;
+  await tg("setMyCommands",{scope:{type:"chat",chat_id:chat},commands:[{command:"menu",description:"Centro de operaciones"},{command:"hoy",description:"Salidas de hoy"},{command:"manana",description:"Salidas de mañana"},{command:"estado",description:"Estado de notificaciones"},{command:"seo",description:"Beditours AI 2.0"}]});
+ }
+ const info=(await tg("getWebhookInfo")).data.result;
+ const hook=info?.url===url;
+ let guides;
+ try{
+  const page=await fetch(site+"/guias",{signal:AbortSignal.timeout(4500)});
+  if(page.ok)guides=[...new Set([...(await page.text()).matchAll(/href="(\/guia-[a-z0-9-]+)"/g)].map(x=>x[1]))].slice(0,35);
+ }catch{}
+ await bot({op:"health",hook,guides});
+ return {hook,installed,waiting:info?.pending_update_count,problem:!!info?.last_error_date,guides:guides?.length};
+}
+async function work(job){
+ if(["install","health"].includes(job.kind)){
+  const r=await health(job.kind==="install");if(job.kind==="health")await alertOwner(job.email);return r;
+ }
+ if(job.kind!=="drain")return {error:"invalid"};
+ const jobs=await Promise.allSettled([sendOne("telegram",job.email),(async()=>{let n=0;for(let i=0;i<3;i++){if(await sendOne("mail",job.email))n++}return n})()]);
+ await alertOwner(job.email);
+ return {results:jobs.map(j=>j.status==="fulfilled"?j.value:"error")};
+}
+
+async function dispatch(ticket){
+ if(!/^[0-9a-f-]{36}$/.test(ticket))return new Response(null,{status:400});
+ const job=await db("call",{ticket});
+ if(!job)return new Response(null,{status:403});
+ let report;
+ try{
+  report=await work(job);
+ }catch(e){report={error:/^rpc_[a-z]+_\d+_[a-zA-Z0-9]+$/.test(e.message)?e.message:e.name}}
+ await db("call",{ticket,report});
+ return new Response(null,{status:report.error?502:204});
+}
+
+Deno.serve(async req=>{
+ const end=status=>new Response(null,{status});
+ if(req.method!=="POST")return end(405);
+ try{
+  if(Number(req.headers.get("content-length"))>16384)return end(413);
+  const raw=await req.text();
+  if(raw.length>16384)return end(413);
+  return await dispatch(JSON.parse(raw).dispatch);
+ }catch{return end(400)}
+});
