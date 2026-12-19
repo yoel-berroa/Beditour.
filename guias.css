@@ -1,0 +1,20 @@
+/* Las dimensiones HTML describen el archivo. El ancho disponible define la altura. */
+.guide-card img,
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+}
+
+.guide-card {
+  width: 100%;
+  min-width: 0;
+}
+
+.guide-card img {
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
