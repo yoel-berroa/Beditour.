@@ -4,6 +4,11 @@
   const tour=panel.dataset.tour, title=document.querySelector('main h1').textContent.trim();
   const boat=tour==='lancha-privada'||tour==='barco-privado', buggy=tour==='buggy';
   const people=$('bt-count'), date=boat?$('date'):$('bt-date'), pickup=boat?$('hotel'):$('bt-pickup');
+  function buttonText(){
+    if(boat)return 'Solicitar disponibilidad';
+    return form.querySelector('input[name="payment_method"]:checked')?.value==='paypal'?'Reservar y continuar a PayPal':'Confirmar reserva';
+  }
+  form.addEventListener('change',()=>{if(!busy&&!done)submit.textContent=buttonText()});
   const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santo_Domingo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const key='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhnaWl1dGRzdGdxZG9ydmRveXd3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1NjgyOTksImV4cCI6MjExMzE0NDI5OX0.-J0Ci45Z8U0Q6fyJoRl8EfWAQ3srT_QG5S38OkfE9GY';
   const api='https://hgiiutdstgqdorvdoyww.supabase.co/functions/v1/create-reservation';
@@ -83,27 +88,38 @@
       if(!response.ok||!saved?.ok||!saved.reference){note.textContent=saved?.message||'No pudimos verificar tu solicitud. Vuelve a intentar con los mismos datos.';return}
       done=true;
       window.dispatchEvent(new CustomEvent("bt-registered",{detail:{proof:last.id,ref:saved.reference}}));
-      const status=saved.paypal_link?'Pago pendiente':({pending:'Pendiente de confirmación',confirmed:'Confirmada',cancelled:'Cancelada',completed:'Completada'})[saved.reservation_status];
-      const method=body.payment_method==='paypal'?'PayPal':body.payment_method==='card'?'Tarjeta':'Efectivo';
+      const status=saved.paypal_link&&saved.payment_status!=='paid'?'Pago pendiente':({pending:'Pendiente de confirmación',confirmed:'Confirmada',cancelled:'Cancelada',completed:'Completada'})[saved.reservation_status];
+      const method=body.payment_method==='paypal'?'PayPal':'Efectivo';
       $('bt-code').textContent=saved.reference;
       $('bt-detail').textContent=[title+' · '+body.excursion_date.split('-').reverse().join('/'), 'Personas: '+saved.passenger_count+' · '+usd(saved.total_usd),'Reserva: '+status,'Pago: '+method+' · '+(saved.payment_status==='paid'?'Ejecutado':'Pendiente')].join('\n');
       if(boat){
         $('bt-detail').textContent=[title+' · '+body.excursion_date.split('-').reverse().join('/'),'Personas: '+saved.passenger_count+' · '+usd(saved.total_usd),
-        'Sin cobro. Anticipo del 40 % después de aprobar la disponibilidad: '+usd(saved.total_usd*2/5)+'.','Guarda el enlace de seguimiento para consultar la respuesta y acceder al pago si se aprueba.'].join('\n');
-        if(saved.tracking){$('bt-track').href='/pago#solicitud='+saved.tracking;$('bt-track').hidden=false}
-      }
-      const pp=$('bt-pay-online');
-      pp.hidden=!saved.paypal_link;
-      if(saved.paypal_link){
-        pp.href='https://beditours.com/pago#'+saved.paypal_link;
-        pp.textContent=saved.reservation_status==='confirmed'?'Continuar a PayPal':'Consultar estado y enlace de pago';
-        $('bt-detail').textContent+='\n'+(boat?'Adelanto del 40 %: '+usd(saved.total_usd*2/5)+' · Saldo: '+usd(saved.total_usd*3/5):'Pago completo tras la confirmación.')+'\nGuarda el enlace privado para pagar una vez confirmada la disponibilidad.';
+          'Anticipo al aprobar la fecha (40 %): '+usd(saved.total_usd*2/5),'Saldo tras el anticipo (60 %): '+usd(saved.total_usd*3/5)].join('\n');
+        if(saved.tracking){
+          const track=$('bt-track'),copy=$('bt-copy-track');
+          track.href='/pago#solicitud='+saved.tracking;track.hidden=false;
+          if(copy){
+            copy.hidden=false;copy.onclick=async()=>{
+              try{await navigator.clipboard.writeText(track.href);copy.textContent='Enlace copiado'}
+              catch{copy.textContent='Abre el enlace y cópialo desde tu navegador'}
+            };
+          }
+        }
+      }else{
+        const pp=$('bt-pay-online');
+        pp.hidden=!saved.paypal_link;
+        if(saved.paypal_link){
+          pp.href='/pago#'+saved.paypal_link;
+          pp.textContent=saved.payment_status==='paid'?'Ver el pago':'Pagar el total · '+usd(saved.total_usd);
+          if(saved.payment_status!=='paid')$('bt-detail').textContent+='\nPuedes pagar ahora. Si se interrumpe el proceso, vuelve a este enlace para continuar.';
+        }
       }
       $('bt-contact').href='https://wa.me/18299772410?text='+encodeURIComponent('Hola, Beditour. Quiero dar seguimiento a mi reserva '+saved.reference+' de '+title+'.');
-      form.hidden=true;$('bt-receipt').hidden=false;start.textContent='Ver mi solicitud';
+      form.hidden=true;$('bt-receipt').hidden=false;start.textContent=boat?'Ver mi solicitud':'Ver mi reserva';
       show();
+      if(!boat&&body.payment_method==='paypal')window.btStartOnline?.(saved);
     }catch{note.textContent='No pudimos comprobar si la solicitud se guardó. Reintenta con los mismos datos para evitar duplicados.'}
-    finally{busy=false;enabled.forEach(n=>n.disabled=false);submit.textContent=boat?'Solicitar disponibilidad':'Confirmar reserva';if(done){controls.querySelectorAll('input,button,select').forEach(n=>n.disabled=n!==start)}else updateAfterFailure()}
+    finally{busy=false;enabled.forEach(n=>n.disabled=false);submit.textContent=buttonText();if(done){controls.querySelectorAll('input,button,select').forEach(n=>n.disabled=n!==start)}else updateAfterFailure()}
   });
   function updateAfterFailure(){const message=$('bt-status').textContent;update();$('bt-status').textContent=message}
   $('bt-again').addEventListener('click',e=>{e.preventDefault();location.reload()});

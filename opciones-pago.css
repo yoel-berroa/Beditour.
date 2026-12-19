@@ -1,0 +1,14 @@
+/* Payment choices in regular booking forms */
+.bt-panel .bt-payment{grid-template-columns:minmax(0,1fr);margin-bottom:16px}
+.bt-panel .bt-payment label{align-items:flex-start;gap:11px;padding:14px}
+.bt-panel .bt-payment label input{margin-top:2px}
+.bt-panel .bt-payment small{font-size:14px;font-weight:400}
+#bt-paypal-option strong{color:#143b40;font:700 16px/1.35 system-ui}
+#bt-paypal-option small{font-size:14px;line-height:1.45}
+#bt-paypal-option:has(:checked){border-color:#08786f;background:#edf8f4}
+#bt-payment-state{color:#486764;font:400 14px/1.4 system-ui;margin:6px 0}
+#bt-payment-retry,#bt-copy-track,#bt-track{border:1px solid #a7ccc3;padding:11px 14px;text-align:center;background:white;color:#075c57;border-radius:12px;font:650 15px/1.4 system-ui;cursor:pointer}
+#bt-track{display:block;text-decoration:none;color:white;background:#075c57}
+#bt-copy-track{display:block;margin:10px auto;width:100%}
+#bt-payment-retry[hidden],#bt-payment-state[hidden],#bt-track[hidden],#bt-copy-track[hidden]{display:none!important}
+#bt-track:focus-visible,#bt-copy-track:focus-visible,#bt-payment-retry:focus-visible{outline:3px solid #075c57;outline-offset:2px}

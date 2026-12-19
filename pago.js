@@ -9,16 +9,43 @@
     if(!res.ok||!data?.ok)throw new Error(data?.message||"No pudimos consultar el pago. Vuelve a comprobar el estado.");
     return data;
   };
+  // Continuation is a one-time hint in this tab. Amount and eligibility always come from the server.
+  const intentKey="bt-paypal-start/";
+  const valid=k=>typeof k==="string"&&/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(k);
   const chooser=byId("bt-paypal-option");
   if(chooser){
-    const check=()=>api({action:"config"}).then(data=>{
-      if(!data.enabled)return;
-      const input=chooser.querySelector("input");
-      if(chooser.closest("form")?.hidden===false&&chooser.closest("form").querySelector("button[type=submit]")?.dataset.wasDisabled!==undefined)return;
-      input.disabled=false; chooser.hidden=false;
-    }).catch(()=>{});
+    const radio=chooser.querySelector("input");
+    const form=chooser.closest("form");
     const opener=byId("bt-start")||byId("reserve");
-    if(opener)opener.addEventListener("click",()=>{if(chooser.hidden)check()});
+    const feedback=byId("bt-payment-state");
+    const retry=byId("bt-payment-retry");
+    let checking=false;
+    async function check(){
+      if(checking||!chooser.hidden)return;
+      checking=true;
+      feedback.hidden=false;retry.hidden=true;
+      feedback.textContent="Comprobando el pago en línea…";
+      try{
+        const data=await api({action:"config"});
+        if(!data.enabled)throw Error();
+        if(form.hidden||form.querySelector("button[type=submit]")?.disabled&&form.querySelector("input[value=cash]")?.disabled){
+          feedback.hidden=true;
+          return;
+        }
+        radio.disabled=false;chooser.hidden=false;feedback.hidden=true;
+      }catch{
+        feedback.textContent="No se pudo habilitar PayPal. Puedes volver a intentar o elegir efectivo.";
+        retry.hidden=false;
+      }finally{checking=false}
+    }
+    opener?.addEventListener("click",check);
+    retry.onclick=check;
+    window.btStartOnline=saved=>{
+      if(!valid(saved.paypal_link)||saved.availability!=null||saved.reservation_status!=="confirmed"||saved.payment_status!=="pending")return;
+      try{sessionStorage.setItem(intentKey+saved.paypal_link,String(Date.now()))}catch{}
+      // Keep the receipt and payment link accessible with the browser's Back button.
+      location.assign("/pago#"+saved.paypal_link);
+    };
     return;
   }
   if(!byId("check-payment"))return;
@@ -26,7 +53,6 @@
   const params=new URLSearchParams(location.search);
   const returning=params.get("paypal"),order=params.get("token");
   const ref=location.hash.slice(1);
-  const valid=k=>typeof k==="string"&&/^[0-9a-f-]{36}$/.test(k);
   const storage="bt-payment/";
   let verifiedReturn=false,link=valid(ref)?ref:"", approved="",retry="",working=false;
   const action=byId("pay-now"),update=byId("check-payment"),info=byId("message");
@@ -43,6 +69,12 @@
     document.querySelector('main h1').textContent='Disponibilidad de tu excursión';
     update.textContent='Actualizar solicitud';
     const wa=document.querySelector('.bt-whatsapp');
+    let watch;
+    byId('payment-help').textContent='Guarda este enlace. Cuando confirmemos la embarcación para tu fecha, aquí podrás pagar el 40 %.';
+    const reloadPayment=key=>{
+      clearInterval(watch);
+      location.replace('/pago?paso=anticipo#'+key);
+    };
     async function check(){
       if(update.disabled)return;
       update.disabled=true;
@@ -51,18 +83,19 @@
         const d=await res.json();
         if(!res.ok||!d?.ok)throw Error();
         const date=v=>v.split('-').reverse().join('/');
-        const labels={requested:'Solicitud pendiente de disponibilidad. No se ha realizado ningún cobro.',
+        const labels={requested:'Estamos revisando la disponibilidad de la embarcación. Aún no tienes que pagar.',
           proposed:'Te proponemos el '+(d.proposal?date(d.proposal):'')+'. Responde por WhatsApp para acordar el cambio. No se ha cobrado nada.',
           rejected:'Solicitud cerrada sin cobro. Puedes consultarnos por otras fechas.',
           secured:'Reserva confirmada. Anticipo recibido de US$'+d.received+'. Conserva tu referencia.'};
-        if(d.availability==='approved'&&valid(d.link)){location.replace('/pago#'+d.link);location.reload();return}
+        if(d.availability==='approved'&&valid(d.link)){reloadPayment(d.link);return}
+        if(['secured','rejected'].includes(d.availability)){clearInterval(watch);byId('payment-help').textContent='Conserva el código de tu solicitud.'}
         tell(d.reference+' · '+date(d.date)+' · '+labels[d.availability]);
         if(wa)wa.href='https://wa.me/18299772410?text='+encodeURIComponent('Hola, Beditour. Sobre mi solicitud '+d.reference+(d.proposal?', quiero responder a la propuesta para el '+date(d.proposal):', quisiera consultar la disponibilidad.'));
       }catch{tell('No pudimos consultar la solicitud. Conserva tu referencia y vuelve a intentarlo.')}
       finally{update.disabled=false}
     }
     update.onclick=check;
-    const watch=setInterval(()=>{if(!document.hidden)check()},60000);
+    watch=setInterval(()=>{if(!document.hidden)check()},60000);
     setTimeout(()=>clearInterval(watch),15*60000);
     check();return;
   }
@@ -87,15 +120,15 @@
     const complete=d.payment==="paid"||d.received>0;
     const unresolved=["capturing","pending","review"].includes(d.state);
     action.hidden=!d.can_pay||complete||unresolved;
-    action.textContent="Pagar "+money(d.amount)+" con PayPal"+(d.deposit?" o tarjeta si está disponible":"");
+    action.textContent="Pagar "+money(d.amount)+" con PayPal";
     if(d.reservation==="cancelled")return tell("Reserva cancelada. Si realizaste un pago, contacta con Beditour con tu referencia.");
-    if(d.payment==="paid")return tell("Pago completo registrado. Conserva el código de tu reserva.");
+    if(d.payment==="paid")return tell("Reserva confirmada y pagada. Conserva tu código de reserva.");
     if(d.received)return tell("Reserva confirmada. Anticipo recibido. Queda por pagar "+money(d.total-d.received)+". Conserva tu código.");
     if(unresolved)return tell("Estamos verificando el pago. No vuelvas a pagar. Consulta el estado o escribe a Beditour.");
     if(d.availability==="approved")return tell(d.can_pay?"Disponibilidad aprobada. Tu reserva se confirma al verificar el anticipo del 40 %. PayPal mostrará los métodos habilitados.":"El pago no está disponible. Consulta el plazo con Beditour por WhatsApp.");
-    if(d.reservation==="pending")return tell("Esperando confirmación de disponibilidad. Guarda este enlace para pagar cuando Beditour confirme tu reserva.");
-    if(!d.can_pay)return tell("El pago en línea no está disponible para esta reserva. Escríbenos por WhatsApp.");
-    tell((returning==="cancelado"?"Saliste de PayPal. Tu reserva sigue registrada. ":"")+"Reserva confirmada. Revisa el importe y continúa a PayPal para autorizar el pago.");
+    if(d.deposit&&d.reservation==="pending")return tell("Esperando confirmación de disponibilidad. Guarda este enlace para pagar cuando Beditour confirme tu reserva.");
+    if(!d.can_pay)return tell("El pago no está disponible. Comprueba la fecha y actualiza el estado antes de volver a intentarlo.");
+    tell((returning==="cancelado"?"Saliste de PayPal. Tu reserva sigue registrada. ":"")+"Puedes pagar el total ahora. No necesitas aprobación de Beditours. PayPal te mostrará la opción de tarjeta si está disponible.");
   };
   // Retry verification only. A status query never sends a capture request.
   let verificationTimer,checks=0;
@@ -112,7 +145,7 @@
       }
       if(d.url&&d.order){
         const u=new URL(d.url);
-        if(u.protocol!=="https:"||!["www.paypal.com","paypal.com"].includes(u.hostname)||u.searchParams.get("token")!==d.order)throw Error("Enlace de PayPal no válido.");
+        if(u.protocol!=="https:"||u.port||u.username||u.password||!["www.paypal.com","paypal.com"].includes(u.hostname)||u.searchParams.get("token")!==d.order)throw Error("Enlace de PayPal no válido.");
         try{sessionStorage.setItem(storage+d.order,link);if(sessionStorage.getItem(storage+d.order)!==link)throw Error()}catch{throw Error("Permite el almacenamiento de sesión en tu navegador para continuar con PayPal.")}
         action.hidden=true;tell("Abriendo PayPal…");location.assign(u.href);return;
       }
@@ -122,6 +155,7 @@
       }
       if(kind==="capture"&&d.state==="capturing")retry=token;
       if(d.received||d.payment==="paid"){approved=retry="";if(token)try{sessionStorage.removeItem(storage+token)}catch{}}
+      return d;
     }catch(e){
       action.hidden=true;
       if(kind==="capture")retry=token;
@@ -132,5 +166,17 @@
   action.onclick=()=>run(approved?"capture":"create",approved);
   addEventListener("pageshow",evt=>{if(evt.persisted)run("status")});
   if(returning==="regreso"&&order&&verifiedReturn)run("capture",order);
-  else run("status");
+  else {
+    let fresh=false;
+    try{
+      const created=Number(sessionStorage.getItem(intentKey+link));
+      sessionStorage.removeItem(intentKey+link);
+      const age=Date.now()-created;
+      fresh=!returning&&created>0&&age>=0&&age<90000;
+    }catch{}
+    run("status").then(d=>{
+      if(fresh&&d?.can_pay&&d.deposit===false&&d.availability==null&&d.reservation==="confirmed"&&
+         d.payment==="pending"&&!d.state&&!d.received&&d.amount===d.total&&d.total>0)run("create");
+    });
+  }
 })();
