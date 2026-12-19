@@ -61,7 +61,10 @@
       }catch{tell('No pudimos consultar la solicitud. Conserva tu referencia y vuelve a intentarlo.')}
       finally{update.disabled=false}
     }
-    update.onclick=check;check();return;
+    update.onclick=check;
+    const watch=setInterval(()=>{if(!document.hidden)check()},60000);
+    setTimeout(()=>clearInterval(watch),15*60000);
+    check();return;
   }
   if(!link){
     tell("Abre el enlace privado de tu reserva. Si ya pasaste por PayPal, consulta con Beditour antes de intentar otro pago.");
@@ -94,13 +97,19 @@
     if(!d.can_pay)return tell("El pago en línea no está disponible para esta reserva. Escríbenos por WhatsApp.");
     tell((returning==="cancelado"?"Saliste de PayPal. Tu reserva sigue registrada. ":"")+"Reserva confirmada. Revisa el importe y continúa a PayPal para autorizar el pago.");
   };
+  // Retry verification only. A status query never sends a capture request.
+  let verificationTimer,checks=0;
   async function run(kind,token){
     if(working)return;
+    clearTimeout(verificationTimer);
     working=true;update.disabled=action.disabled=true;
     tell(kind==="create"?"Preparando la orden de PayPal…":"Verificando el estado del pago…");
     try{
       const d=await api({action:kind,link,order:token});
       view(d);
+      if(['pending','capturing'].includes(d.state)&&!d.received&&checks++<8){
+        verificationTimer=setTimeout(()=>{if(!document.hidden)run('status')},15000);
+      }
       if(d.url&&d.order){
         const u=new URL(d.url);
         if(u.protocol!=="https:"||!["www.paypal.com","paypal.com"].includes(u.hostname)||u.searchParams.get("token")!==d.order)throw Error("Enlace de PayPal no válido.");

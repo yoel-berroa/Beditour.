@@ -10,7 +10,7 @@
   const key='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhnaWl1dGRzdGdxZG9ydmRveXd3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1NjgyOTksImV4cCI6MjExMzE0NDI5OX0.-J0Ci45Z8U0Q6fyJoRl8EfWAQ3srT_QG5S38OkfE9GY';
   const endpoint='https://hgiiutdstgqdorvdoyww.supabase.co/functions/v1/saona-availability';
   const invite=new URLSearchParams(location.hash.slice(1)).get('ultima');
-  let policy,anchor,stamp,loading=false,refreshDialog=()=>{},initial=true;
+  let policy,anchor,stamp,retries=0,loading=false,refreshDialog=()=>{},initial=true;
   const zone='America/Santo_Domingo';
   const iso=d=>d.toISOString().slice(0,10);
   const at=s=>new Date(s+'T00:00:00Z');
@@ -44,16 +44,20 @@
     loading=true;
     try{
       const response=await fetch(endpoint,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},
-        body:JSON.stringify({calendar:true,tour:slug,invite}),cache:'no-store',signal:AbortSignal.timeout(10000)});
+        body:JSON.stringify({calendar:true,tour:slug,invite}),cache:'no-store',signal:AbortSignal.timeout(18000)});
       const result=await response.json();
       if(!response.ok||!result.ok||!result.clock||!result.cutoff||!Array.isArray(result.blocked))throw Error();
-      anchor=Date.parse(result.clock+'Z');stamp=performance.now();policy=result;
+      anchor=Date.parse(result.clock+'Z');stamp=performance.now();policy=result;retries=0;
       if(initial&&waiver())field.value=policy.special;
       initial=false;
       const [h,m]=policy.cutoff.split(':').map(Number);
       deadline.textContent='Cierre el día anterior a las '+(h%12||12)+':'+String(m).padStart(2,'0')+(h>=12?' p. m.':' a. m.')+' (hora dominicana).'+
         (invite?(waiver()?' Invitación de última hora para el '+policy.special.split('-').reverse().join('/')+'.':' La invitación no está disponible.'):'');
-    }catch{policy=null;deadline.textContent='No se pudo consultar el horario. Vuelve a abrir el calendario o consulta por WhatsApp.'}
+    }catch{
+      policy=null;
+      deadline.textContent='No se pudo consultar el horario. Vuelve a abrir el calendario o consulta por WhatsApp.';
+      if(retries++<2)setTimeout(()=>{if(!policy)refresh()},3000);
+    }
     finally{
       loading=false;
       const previous=field.validationMessage;
