@@ -1,0 +1,69 @@
+"""Run at project root. Validates and optionally refreshes sitemap.xml and robots.txt.
+Use --write only after a review of the declared editorial inventory.
+"""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit
+import re, json, sys
+from xml.etree import ElementTree as XML
+origin='https://beditours.com'
+class Page(HTMLParser):
+ def __init__(self,filename):
+  super().__init__()
+  self.filename=filename
+  self.s=filename.read_text()
+  self.tags=[]
+  self.feed(self.s)
+  self.path='/' if filename.stem=='index' else '/'+filename.stem
+  self.url=origin+self.path
+  self.lang=self.first('html').get('lang','')
+  self.alts={a.get('hreflang'):a.get('href') for a in self.get('link') if a.get('rel')=='alternate' and a.get('hreflang')}
+  self.title=re.search(r'<title>(.*?)</title>',self.s,re.S)[1]
+  self.desc=next(a['content'] for a in self.get('meta') if a.get('name')=='description')
+  self.ids=set(a.get('id') for _,a in self.tags)
+ def handle_starttag(self,tag,attrs):self.tags.append((tag,dict(attrs)))
+ def get(self,tag):return [a for t,a in self.tags if t==tag]
+ def first(self,tag):return self.get(tag)[0]
+ def check(self):
+  assert len(self.get('h1'))==1 and self.title and self.desc and self.lang,self.path
+  assert [t.get('href') for t in self.get('link') if t.get('rel')=='canonical']==[self.url],self.url
+  assert not any('noindex' in a.get('content','') for a in self.get('meta') if a.get('name')=='robots'),self.path
+  structured=re.findall(r'<script type="application/ld\+json">(.*?)</script>',self.s,re.S)
+  assert structured and all(json.loads(j).get('@context')=='https://schema.org' for j in structured)
+  for img in self.get('img'):
+   assert 'alt' in img and int(img['width'])>0 and int(img['height'])>0,(self.path,img)
+  for a in self.get('a'):
+   u=urlsplit(urljoin(self.url,a.get('href','')))
+   if u.netloc!='beditours.com' or u.path.startswith('/assets/') or u.path in ['/admin-reservas','/pago']:continue
+   assert u.path in pages,(self.path,u.path)
+   if u.fragment:assert u.fragment in pages[u.path].ids,(self.path,u.fragment)
+  if self.alts:
+   assert self.alts.get(self.lang)==self.url and 'x-default' in self.alts
+   for lang,url in self.alts.items():
+    target=pages[urlsplit(url).path]
+    assert target.url==url and (lang=='x-default' or target.lang==lang) and target.alts==self.alts
+pages={p.path:p for p in (Page(f) for f in sorted(Path('.').glob('*.html')) if f.stem not in ('admin-reservas','pago','404'))}
+for p in pages.values():p.check()
+assert len({p.title for p in pages.values()})==len(pages)
+assert len({p.desc for p in pages.values()})==len(pages)
+for name in ['pago','admin-reservas']:
+ h=Path(name+'.html').read_text()
+ assert 'noindex' in h and '/medicion.js' not in h
+inventory=set(json.loads(re.search(r'const routes=(\[.*?\]);',Path('supabase/functions/growth-cycle/controller.ts').read_text())[1]))
+assert set(pages)==inventory
+sitemap=Path('sitemap.xml')
+robots=Path('robots.txt')
+policy='User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n'
+if '--write' in sys.argv:
+ ns='http://www.sitemaps.org/schemas/sitemap/0.9'
+ root=XML.Element('urlset',xmlns=ns)
+ for path in sorted(pages):
+  XML.SubElement(XML.SubElement(root,'url'),'loc').text=origin+path
+ XML.indent(root)
+ sitemap.write_text('<?xml version="1.0" encoding="UTF-8"?>\n'+XML.tostring(root,encoding='unicode')+'\n')
+ if robots.exists() and robots.read_text().strip()!=policy.strip():raise ValueError('Custom robots policy requires manual review')
+ robots.write_text(policy)
+locs=[i.text for i in XML.parse(sitemap).findall('.//{*}loc')]
+assert sorted(locs)==sorted(p.url for p in pages.values())
+assert robots.read_text().strip()==policy.strip()
+print(len(pages),'public pages validated; no private routes in sitemap')
