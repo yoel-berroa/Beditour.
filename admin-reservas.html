@@ -1,19 +1,38 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://hgiiutdstgqdorvdoyww.supabase.co; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Reservas | Beditour</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#f5f9f7;color:#143b40;font:16px system-ui,sans-serif}header{display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;border-bottom:1px solid #dce8e5;padding:19px max(5%,calc((100% - 1000px)/2));position:sticky;top:0;z-index:2}header strong{font-size:26px;letter-spacing:-1px}header span{font-size:14px;color:#526b6b}main{max-width:1040px;margin:auto;padding:22px}h1{font-size:clamp(29px,6vw,42px);letter-spacing:-1px;margin:12px 0 10px;line-height:1.12}h2{font-size:22px;margin:0}h3{font-size:20px;margin:0;line-height:1.3}p{line-height:1.5;margin:8px 0}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}a{color:#075c57}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #08786f;outline-offset:3px}[hidden]{display:none!important}.login-card{max-width:480px;margin:35px auto;background:white;border:1px solid #dce8e5;border-radius:22px;padding:26px}.login-card p{color:#526b6b}.login-card label,.filter-label{display:block;font-size:14px;font-weight:650;margin-top:16px}.login-card input,.filter-label select{width:100%;display:block;padding:12px;border:1px solid #c6dcd6;border-radius:10px;margin-top:6px;background:white;color:#143b40;min-width:0}.primary,.secondary{background:#075c57;color:white;border:1px solid #075c57;border-radius:11px;padding:12px 16px;font-weight:700;min-height:44px;text-align:center;text-decoration:none}.secondary{background:white;border-color:#c6dcd6;color:#075c57}.login-card .primary,.login-card .secondary{display:block;width:100%;margin-top:12px}.notice{padding:12px;background:#edf5f2;border-radius:10px;color:#143b40;font-size:14px;margin:14px 0}.notice:empty{display:none}.notice.error{background:#fdf0ed;color:#923926}.small{font-size:13px;color:#526b6b}.dashboard-title{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}.dashboard-title p{font-size:14px;color:#526b6b}.toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap;background:white;border:1px solid #dce8e5;border-radius:16px;padding:14px;margin:20px 0}.toolbar .filter-label{margin:0;flex:1;min-width:160px}.list{display:grid;gap:14px}.reservation{border:1px solid #dce8e5;border-radius:18px;background:#fff;padding:19px}.reservation-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.reference{color:#526b6b;font-size:12px;font-weight:700;overflow-wrap:anywhere}.amount{font-size:24px;font-weight:800;color:#075c57;white-space:nowrap}.status-pill{display:inline-block;background:#edf5f2;color:#075c57;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:700;margin-top:5px}.reservation-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 20px;margin:16px 0}.reservation-details div{min-width:0;overflow-wrap:anywhere}.reservation-details dt{font-size:12px;color:#526b6b;font-weight:650;margin-bottom:3px}.reservation-details dd{margin:0;line-height:1.4}.reservation-details .wide{grid-column:1/-1}.edit-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border-top:1px solid #e7efec;padding-top:14px}.edit-controls label{font-size:13px;font-weight:700;min-width:0}.edit-controls select{width:100%;display:block;border-radius:9px;padding:10px;background:white;border:1px solid #c6dcd6;color:#143b40;margin-top:5px}.edit-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}.edit-actions .secondary,.edit-actions .primary{flex:1}.pagination{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:20px 0}.empty{padding:30px 15px;text-align:center;background:#fff;border:1px solid #dce8e5;border-radius:16px;color:#526b6b}@media(max-width:600px){main{padding:16px}.login-card{margin:20px auto;padding:20px}.reservation{padding:15px}.reservation-details{gap:10px}.status-pill{font-size:12px}.toolbar{align-items:stretch}.toolbar .secondary{width:100%}}.capacity-panel{background:#fff;border:1px solid #dce8e5;border-radius:18px;padding:18px;margin:20px 0}.capacity-panel h2{margin-bottom:6px}.capacity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.capacity-grid label{display:block;font-size:14px;font-weight:650}.capacity-grid input[type=date],.capacity-grid input[type=number]{display:block;width:100%;min-width:0;margin:5px 0 0;padding:11px;border:1px solid #c6dcd6;border-radius:10px;color:#143b40;background:#fff}.capacity-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}.capacity-stat{background:#edf5f2;border-radius:12px;padding:12px;font-size:13px;color:#526b6b}.capacity-stat strong{display:block;font-size:25px;color:#075c57}.capacity-switch{display:flex;align-items:center;gap:9px;margin:14px 0;font-weight:650}.capacity-switch input{width:20px;height:20px;accent-color:#075c57}.capacity-actions{display:flex;gap:10px;flex-wrap:wrap}.capacity-actions button{flex:1}@media(max-width:420px){.capacity-grid{grid-template-columns:1fr}.capacity-panel{padding:14px}}.sandbox-panel{background:#fff;border:1px solid #e6cf9f;border-radius:18px;padding:16px;margin:20px 0}.sandbox-panel summary{font-size:20px;font-weight:750;color:#143b40;cursor:pointer}.sandbox-panel .sandbox-info{font-size:14px;color:#785022}.sandbox-order{border:1px solid #e7e5dc;border-radius:13px;background:#fafaf7;padding:12px;margin-top:9px}.sandbox-order-head{display:flex;justify-content:space-between;align-items:start;gap:10px;flex-wrap:wrap}.sandbox-order .small{overflow-wrap:anywhere}.sandbox-status{display:inline-block;background:#fff4db;color:#784b17;border-radius:16px;font-size:12px;padding:4px 8px;font-weight:700}.sandbox-paid{background:#e2f1e9;color:#075c57}</style><style>.delivery-help{overflow-wrap:anywhere;line-height:1.55;font-size:15px;border-color:#c0dfd8}.delivery-help summary{font-size:17px}.delivery-help a{color:#075c57;text-decoration:underline}.delivery-help blockquote{background:#ebf6f3;border-radius:12px;padding:12px;margin:10px 0}.edit-actions a.secondary{min-width:145px;text-align:center}.edit-actions button.primary{min-width:135px}</style></head>
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f9f7;color:#143b40;font:16px system-ui,sans-serif}header{display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;border-bottom:1px solid #dce8e5;padding:19px max(5%,calc((100% - 1000px)/2));position:sticky;top:0;z-index:2}header strong{font-size:26px;letter-spacing:-1px}header span{font-size:14px;color:#526b6b}main{max-width:1040px;margin:auto;padding:22px}h1{font-size:clamp(29px,6vw,42px);letter-spacing:-1px;margin:12px 0 10px;line-height:1.12}h2{font-size:22px;margin:0}h3{font-size:20px;margin:0;line-height:1.3}p{line-height:1.5;margin:8px 0}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}a{color:#075c57}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #08786f;outline-offset:3px}[hidden]{display:none!important}.login-card{max-width:480px;margin:35px auto;background:white;border:1px solid #dce8e5;border-radius:22px;padding:26px}.login-card p{color:#526b6b}.login-card label,.filter-label{display:block;font-size:14px;font-weight:650;margin-top:16px}.login-card input,.filter-label select{width:100%;display:block;padding:12px;border:1px solid #c6dcd6;border-radius:10px;margin-top:6px;background:white;color:#143b40;min-width:0}.primary,.secondary{background:#075c57;color:white;border:1px solid #075c57;border-radius:11px;padding:12px 16px;font-weight:700;min-height:44px;text-align:center;text-decoration:none}.secondary{background:white;border-color:#c6dcd6;color:#075c57}.login-card .primary,.login-card .secondary{display:block;width:100%;margin-top:12px}.notice{padding:12px;background:#edf5f2;border-radius:10px;color:#143b40;font-size:14px;margin:14px 0}.notice:empty{display:none}.notice.error{background:#fdf0ed;color:#923926}.small{font-size:13px;color:#526b6b}.dashboard-title{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}.dashboard-title p{font-size:14px;color:#526b6b}.toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap;background:white;border:1px solid #dce8e5;border-radius:16px;padding:14px;margin:20px 0}.toolbar .filter-label{margin:0;flex:1;min-width:160px}.list{display:grid;gap:14px}.reservation{border:1px solid #dce8e5;border-radius:18px;background:#fff;padding:19px}.reservation-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.reference{color:#526b6b;font-size:12px;font-weight:700;overflow-wrap:anywhere}.amount{font-size:24px;font-weight:800;color:#075c57;white-space:nowrap}.status-pill{display:inline-block;background:#edf5f2;color:#075c57;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:700;margin-top:5px}.reservation-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 20px;margin:16px 0}.reservation-details div{min-width:0;overflow-wrap:anywhere}.reservation-details dt{font-size:12px;color:#526b6b;font-weight:650;margin-bottom:3px}.reservation-details dd{margin:0;line-height:1.4}.reservation-details .wide{grid-column:1/-1}.edit-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border-top:1px solid #e7efec;padding-top:14px}.edit-controls label{font-size:13px;font-weight:700;min-width:0}.edit-controls select{width:100%;display:block;border-radius:9px;padding:10px;background:white;border:1px solid #c6dcd6;color:#143b40;margin-top:5px}.edit-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}.edit-actions .secondary,.edit-actions .primary{flex:1}.pagination{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:20px 0}.empty{padding:30px 15px;text-align:center;background:#fff;border:1px solid #dce8e5;border-radius:16px;color:#526b6b}@media(max-width:600px){main{padding:16px}.login-card{margin:20px auto;padding:20px}.reservation{padding:15px}.reservation-details{gap:10px}.status-pill{font-size:12px}.toolbar{align-items:stretch}.toolbar .secondary{width:100%}}.capacity-panel{background:#fff;border:1px solid #dce8e5;border-radius:18px;padding:18px;margin:20px 0}.capacity-panel h2{margin-bottom:6px}.capacity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.capacity-grid label{display:block;font-size:14px;font-weight:650}.capacity-grid input[type=date],.capacity-grid input[type=number]{display:block;width:100%;min-width:0;margin:5px 0 0;padding:11px;border:1px solid #c6dcd6;border-radius:10px;color:#143b40;background:#fff}.capacity-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}.capacity-stat{background:#edf5f2;border-radius:12px;padding:12px;font-size:13px;color:#526b6b}.capacity-stat strong{display:block;font-size:25px;color:#075c57}.capacity-switch{display:flex;align-items:center;gap:9px;margin:14px 0;font-weight:650}.capacity-switch input{width:20px;height:20px;accent-color:#075c57}.capacity-actions{display:flex;gap:10px;flex-wrap:wrap}.capacity-actions button{flex:1}@media(max-width:420px){.capacity-grid{grid-template-columns:1fr}.capacity-panel{padding:14px}}.sandbox-panel{background:#fff;border:1px solid #e6cf9f;border-radius:18px;padding:16px;margin:20px 0}.sandbox-panel summary{font-size:20px;font-weight:750;color:#143b40;cursor:pointer}.sandbox-panel .sandbox-info{font-size:14px;color:#785022}.sandbox-order{border:1px solid #e7e5dc;border-radius:13px;background:#fafaf7;padding:12px;margin-top:9px}.sandbox-order-head{display:flex;justify-content:space-between;align-items:start;gap:10px;flex-wrap:wrap}.sandbox-order .small{overflow-wrap:anywhere}.sandbox-status{display:inline-block;background:#fff4db;color:#784b17;border-radius:16px;font-size:12px;padding:4px 8px;font-weight:700}.sandbox-paid{background:#e2f1e9;color:#075c57}</style><style>.delivery-help{overflow-wrap:anywhere;line-height:1.55;font-size:15px;border-color:#c0dfd8}.delivery-help summary{font-size:17px}.delivery-help a{color:#075c57;text-decoration:underline}.delivery-help blockquote{background:#ebf6f3;border-radius:12px;padding:12px;margin:10px 0}.edit-actions a.secondary{min-width:145px;text-align:center}.edit-actions button.primary{min-width:135px}</style><style>
+#rules select,#rules input,.private-controls input:not([type=checkbox]){width:100%;min-width:0;display:block;padding:11px 9px;background:white;border:1px solid #c6dcd6;border-radius:10px;font:inherit;color:inherit;margin-top:6px}
+#rules summary{font-weight:650;cursor:pointer;margin:16px 0 10px}#rules .capacity-grid{align-items:center}#rules .edit-actions button,.private-controls .edit-actions button{min-width:min(150px,100%)}.private-controls{padding-top:10px;border-top:1px solid #e7efec}.private-controls .capacity-switch input{flex:none}#invitation{margin-top:12px}
+</style></head>
 <body><header><strong>Beditour</strong><span>Administración de reservas</span></header><main>
 <section id="login" class="login-card"><h1>Panel de reservas</h1><p>Accede con el correo autorizado de Beditour.</p><form id="login-form"><label for="login-email">Correo electrónico<input id="login-email" type="email" autocomplete="username" required></label><label for="login-password">Contraseña<input id="login-password" type="password" autocomplete="current-password" required></label><button type="submit" class="primary" id="login-button">Iniciar sesión</button><button type="button" class="secondary" id="signup-button">Activar mi acceso por primera vez</button></form><p class="small">Para activar tu acceso, usa tu correo autorizado y crea una contraseña de al menos 10 caracteres. Confirma el correo de verificación y vuelve a esta página.</p><p id="login-status" class="notice" role="status"></p></section>
 <section id="dashboard" hidden><div class="dashboard-title"><div><h1>Reservas de Beditour</h1><p>Todas las excursiones. Marca el pago como ejecutado solo cuando hayas verificado el cobro.</p></div><button type="button" id="logout" class="secondary">Cerrar sesión</button></div><details class="sandbox-panel delivery-help"><summary>Avisos por correo y WhatsApp</summary>
 <p>Revisa el estado de cada canal en la reserva. «Aceptado por el proveedor» indica que el proveedor recibió la solicitud de envío. La entrega al cliente puede tardar o fallar. Actualiza la lista para ver los cambios.</p>
 <p>Los botones de contacto abren un borrador para que lo revises y lo envíes. Guarda cualquier cambio de estado antes de preparar el mensaje. Si el aviso está en proceso o necesita revisión, verifica el envío antes de escribir de nuevo.</p>
-<h3>Confirmaciones y cobros</h3><p>Los avisos son manuales. Confirma la disponibilidad y guarda el estado antes de compartir un enlace privado con el cliente. PayPal registra el total en excursiones regulares y el anticipo del 40 % en privadas. En las privadas, marca el pago completo solo cuando hayas recibido el saldo.</p></details>
-<section class="capacity-panel" aria-labelledby="capacity-heading"><h2 id="capacity-heading">Disponibilidad · Isla Saona</h2><p class="small">Configura el cupo total por fecha, compartido por todos los lugares de salida. Cuenta también los niños y bebés. El 25 de diciembre y el 1 de enero las salidas están cerradas todos los años.</p><form id="capacity-form"><div class="capacity-grid"><label for="capacity-date">Fecha de excursión<input id="capacity-date" type="date" required></label><label for="capacity-limit">Cupo total<input id="capacity-limit" type="number" min="0" max="10000" step="1" placeholder="Sin configurar" required></label></div><div class="capacity-stats"><div class="capacity-stat"><strong id="capacity-booked">—</strong>Plazas reservadas</div><div class="capacity-stat"><strong id="capacity-free">—</strong>Plazas disponibles</div></div><label class="capacity-switch"><input id="capacity-open" type="checkbox">Aceptar reservas para esta fecha</label><div class="capacity-actions"><button id="capacity-refresh" type="button" class="secondary">Consultar fecha</button><button id="capacity-save" type="submit" class="primary" disabled>Guardar disponibilidad</button></div></form><p id="capacity-status" class="notice" role="status" aria-live="polite"></p></section><details class="sandbox-panel" id="sandbox-admin"><summary>Pagos de prueba · PayPal Sandbox</summary><p class="sandbox-info">Estas pruebas no representan pagos ni reservas reales y no descuentan cupos.</p><button type="button" id="sandbox-admin-refresh" class="secondary">Actualizar pruebas</button><p id="sandbox-admin-status" class="notice" role="status"></p><div id="sandbox-admin-list"></div></details><div class="toolbar"><label class="filter-label">Estado de reserva<select id="status-filter"><option value="">Todas</option><option value="pending">Pendientes</option><option value="confirmed">Confirmadas</option><option value="completed">Completadas</option><option value="cancelled">Canceladas</option></select></label><label class="filter-label">Estado del pago<select id="payment-filter"><option value="">Todos</option><option value="pending">Pendiente</option><option value="paid">Ejecutado</option></select></label><button type="button" id="refresh" class="secondary">Actualizar reservas</button></div><p id="admin-status" class="notice" role="status"></p><div id="reservation-list" class="list"></div><div class="pagination" id="pagination" hidden><button id="prev" class="secondary">Anterior</button><span id="page-count" class="small"></span><button id="next" class="secondary">Siguiente</button></div></section></main>
+<h3>Confirmaciones y cobros</h3><p>Si aparece «Sin configurar», envía el mensaje con los botones de contacto. Las solicitudes privadas tienen un enlace de seguimiento. El pago se habilita al aprobar una embarcación para la fecha solicitada o acordada. PayPal registra el total en excursiones regulares y el anticipo del 40 % en privadas. En las privadas, marca el pago completo solo cuando hayas recibido el saldo.</p></details>
+<section class="capacity-panel" id="rules">
+<h2>Horarios y fechas</h2>
+<p class="small">El cierre se aplica el día anterior, en hora de República Dominicana. Reabrir quita el bloqueo manual y mantiene los horarios, días de salida y cupos.</p>
+<div class="capacity-grid"><label>Excursión<select id="rule-tour"></select></label>
+<label>Hora de cierre<input type="time" required id="rule-time"></label></div>
+<div class="edit-actions"><button class="primary" id="rule-save" type="button">Guardar hora de cierre</button></div>
+<p class="small" id="rule-summary"></p>
+<div class="capacity-grid"><label>Fecha de la excursión<input type="date" id="rule-date" required></label><div><strong id="rule-state"></strong><p class="small" id="rule-blocks"></p></div></div>
+<div class="edit-actions"><button class="secondary" type="button" id="rule-block">Bloquear fecha</button><button class="secondary" type="button" id="rule-reopen">Reabrir fecha</button></div>
+<details><summary>Reservas de última hora</summary>
+<p class="small">Tras el cierre, genera un enlace individual para la fecha seleccionada. Se puede usar una vez, durante una hora como máximo y hasta el fin del día de la excursión. No abre la fecha al público. Las privadas siguen sujetas a tu aprobación.</p>
+<button class="secondary" type="button" id="rule-invite">Generar enlace de última hora</button>
+<div id="invitation" hidden><label>Enlace de un solo uso<input id="invite-link" readonly></label><button class="secondary" type="button" id="invite-copy">Copiar enlace</button></div>
+</details>
+<p role="status" class="notice" id="rule-status"></p>
+</section>
+<section class="capacity-panel" aria-labelledby="capacity-heading"><h2 id="capacity-heading">Disponibilidad · Isla Saona</h2><p class="small">Configura el cupo total por fecha, compartido por todos los lugares de salida. Cuenta también los niños y bebés. El 25 de diciembre y el 1 de enero las salidas están cerradas todos los años.</p><form id="capacity-form"><div class="capacity-grid"><label for="capacity-date">Fecha de excursión<input id="capacity-date" type="date" required></label><label for="capacity-limit">Cupo total<input id="capacity-limit" type="number" min="0" max="10000" step="1" placeholder="Sin configurar" required></label></div><div class="capacity-stats"><div class="capacity-stat"><strong id="capacity-booked">—</strong>Plazas reservadas</div><div class="capacity-stat"><strong id="capacity-free">—</strong>Plazas disponibles</div></div><label class="capacity-switch"><input id="capacity-open" type="checkbox">Aceptar reservas para esta fecha</label><div class="capacity-actions"><button id="capacity-refresh" type="button" class="secondary">Consultar fecha</button><button id="capacity-save" type="submit" class="primary" disabled>Guardar disponibilidad</button></div></form><p id="capacity-status" class="notice" role="status" aria-live="polite"></p></section><details class="sandbox-panel" id="sandbox-admin"><summary>Pagos de prueba · PayPal Sandbox</summary><p class="sandbox-info">Estas pruebas no representan pagos ni reservas reales y no descuentan cupos.</p><button type="button" id="sandbox-admin-refresh" class="secondary">Actualizar pruebas</button><p id="sandbox-admin-status" class="notice" role="status"></p><div id="sandbox-admin-list"></div></details><div class="toolbar"><label class="filter-label">Estado de reserva<select id="status-filter"><option value="">Todas</option><option value="pending">Pendientes</option><option value="private">Solicitudes privadas</option><option value="approved">Anticipo pendiente</option><option value="late">Última hora</option><option value="confirmed">Confirmadas</option><option value="completed">Completadas</option><option value="cancelled">Canceladas</option></select></label><label class="filter-label">Estado del pago<select id="payment-filter"><option value="">Todos</option><option value="pending">Pendiente</option><option value="paid">Ejecutado</option></select></label><button type="button" id="refresh" class="secondary">Actualizar reservas</button></div><p id="admin-status" class="notice" role="status"></p><div id="reservation-list" class="list"></div><div class="pagination" id="pagination" hidden><button id="prev" class="secondary">Anterior</button><span id="page-count" class="small"></span><button id="next" class="secondary">Siguiente</button></div></section></main>
 <script>
 const BASE="https://hgiiutdstgqdorvdoyww.supabase.co",KEY="sb_publishable_PeOTc5L7tKs969yJ5WwDeg_BQxC4V1p";
 const e=id=>document.getElementById(id);
 let session=null, offset=0, loading=false, capacityState=null,capacityVersion=0,capacityBusy=false;
 const statuses={pending:"Pendiente de confirmación",confirmed:"Confirmada",completed:"Completada",cancelled:"Cancelada"},payments={pending:"Pendiente",paid:"Ejecutado"};
-const cols="id,reference,paypal_link,paypal_state,paypal_order_id,paypal_capture_id,paypal_received_usd,paypal_received_at,excursion,passenger_count,group_size,hotel_zone,buggy_shift,buggy_double,buggy_family,whatsapp_opt_in_at,email_notice,whatsapp_notice,excursion_date,origin,adults,children,infants,adult_rate_usd,child_rate_usd,total_usd,customer_name,whatsapp,email,pickup,notes,payment_method,reservation_status,payment_status,created_at,updated_at";
+const cols="availability,vessel,proposed_date,late,owner_wa_notice,id,reference,paypal_link,paypal_state,paypal_order_id,paypal_capture_id,paypal_received_usd,paypal_received_at,excursion,passenger_count,group_size,hotel_zone,buggy_shift,buggy_double,buggy_family,whatsapp_opt_in_at,email_notice,whatsapp_notice,excursion_date,origin,adults,children,infants,adult_rate_usd,child_rate_usd,total_usd,customer_name,whatsapp,email,pickup,notes,payment_method,reservation_status,payment_status,created_at,updated_at";
 function notice(id,message,error=false){e(id).textContent=message;e(id).classList.toggle("error",error)}
 async function api(path,{method="GET",body=null,token=null,prefer=null}={}){
  const headers={apikey:KEY,"Content-Type":"application/json"};
@@ -24,11 +43,11 @@ async function api(path,{method="GET",body=null,token=null,prefer=null}={}){
  if(!response.ok){const err=new Error(data?.msg||data?.message||data?.error_description||"No se pudo completar la solicitud.");err.status=response.status;throw err}
  return data;
 }
-function showLogin(message=""){session=null;offset=0;e("sandbox-admin-list").replaceChildren();e("sandbox-admin").open=false;capacityState=null;capacityVersion++;capacityBusy=false;e("reservation-list").replaceChildren();e("dashboard").hidden=true;e("login").hidden=false;e("login-password").value="";notice("login-status",message,!!message)}
+function showLogin(message=""){session=null;settings=null;clearInvitation();e("rule-summary").textContent=e("rule-blocks").textContent="";offset=0;e("sandbox-admin-list").replaceChildren();e("sandbox-admin").open=false;capacityState=null;capacityVersion++;capacityBusy=false;e("reservation-list").replaceChildren();e("dashboard").hidden=true;e("login").hidden=false;e("login-password").value="";notice("login-status",message,!!message)}
 async function enter(token){
  const allowed=await api("/rest/v1/rpc/beditour_admin_access",{method:"POST",token,body:{}});
  if(allowed!==true){try{await api("/auth/v1/logout",{method:"POST",token})}catch{}throw new Error("Este correo no tiene acceso al panel de Beditour.")}
- session=token;e("login-password").value="";e("login").hidden=true;e("dashboard").hidden=false;offset=0;e("capacity-date").value=todayCapacity();e("capacity-date").min=todayCapacity();await Promise.all([loadReservations(),loadCapacity()]);
+ session=token;e("login-password").value="";e("login").hidden=true;e("dashboard").hidden=false;offset=0;e("capacity-date").value=todayCapacity();e("capacity-date").min=todayCapacity();await readRules();await Promise.all([loadReservations(),loadCapacity()]);
 }
 e("login-form").addEventListener("submit",async evt=>{
  evt.preventDefault();if(!e("login-form").reportValidity())return;
@@ -87,10 +106,124 @@ function mk(tag,cls,text){const node=document.createElement(tag);if(cls)node.cla
 function field(dl,title,value,wide=false){const wrap=mk("div",wide?"wide":"");wrap.append(mk("dt","",title),mk("dd","",value||"—"));dl.append(wrap)}
 function dateLabel(value){const parts=String(value).split("-");if(parts.length===3)return parts[2]+"/"+parts[1]+"/"+parts[0];return value||"—"}
 function selector(title,options,selected){const label=mk("label","",title),s=mk("select");for(const [key,value] of Object.entries(options)){const option=mk("option","",value);option.value=key;option.selected=key===selected;s.append(option)}label.append(s);return {label,s}}
+const tours={'Isla Saona':'isla-saona','Isla Catalina':'isla-catalina','Santo Domingo':'santo-domingo','Samaná':'samana','Buggy':'buggy','Lancha privada':'lancha-privada','Barco privado':'barco-privado'};
+const stages={requested:'Pendiente de disponibilidad',proposed:'Fecha propuesta',approved:'Aprobada · falta el anticipo',secured:'Anticipo verificado',rejected:'Rechazada'};
+const tourField=e('rule-tour'),dayField=e('rule-date'),timeField=e('rule-time');
+let settings=null;
+for(const [name,slug] of Object.entries(tours))tourField.add(new Option(slug==='buggy'?'Buggies':name,name));
+const manage=cmd=>api('/rest/v1/rpc/beditour_manage',{token:session,method:'POST',body:{cmd}});
+function explain(error){
+ const messages={BEDITOUR_CLOSED:'Fecha cerrada. Revisa el calendario o autoriza expresamente la última hora si corresponde.',
+ BEDITOUR_NOT_LATE:'El enlace solo se genera después del cierre, para una fecha sin bloqueo manual y con salida.',
+ BEDITOUR_STALE:'La solicitud cambió. Actualiza las reservas antes de continuar.',
+ BEDITOUR_VESSEL_REQUIRED:'Usa el código de la unidad con letras y números.',
+ BEDITOUR_VESSEL_TYPE:'La unidad ya pertenece a otro tipo de embarcación.',
+ BEDITOUR_CHECK_PAYPAL_FIRST:'Verifica el pago en PayPal antes de continuar.',
+ beditour_occupied_vessel:'Esta embarcación ya está apartada en esa fecha. Selecciona otra unidad o propone otra fecha.'};
+ for(const [key,value] of Object.entries(messages))if(error.message.includes(key))return value;
+ return 'No se pudo realizar el cambio. Actualiza la página y comprueba el estado.';
+}
+function clearInvitation(){e('invitation').hidden=true;e('invite-link').value=''}
+function ruleState(){
+ clearInvitation();notice('rule-status','');
+ if(!settings)return;
+ const tour=tourField.value,days=settings.blocks.filter(b=>b.tour===tour).map(b=>b.date);
+ const blocked=days.includes(dayField.value);
+ e('rule-block').disabled=blocked;e('rule-reopen').disabled=!blocked;
+ e('rule-invite').disabled=blocked;
+ e('rule-state').textContent=blocked?'Fecha bloqueada':'Sin bloqueo manual';
+ e('rule-blocks').textContent=days.length?'Bloqueos de esta excursión · '+days.map(dateLabel).join(', '):'';
+}
+function pickTour(){timeField.value=settings?.hours[tourField.value]||'';ruleState()}
+tourField.onchange=pickTour;dayField.onchange=ruleState;
+async function readRules(){
+ const token=session;
+ try{
+   const state=await manage({action:'read'});
+   if(!token||session!==token)return;
+   settings=state;
+   dayField.min=todayCapacity();if(!dayField.value)dayField.value=dayField.min;
+   e('rule-summary').textContent=Object.keys(tours).map(k=>k+' '+state.hours[k]).join(' · ');
+   pickTour();
+ }catch(err){if(err.status===401)showLogin('Sesión vencida.');else notice('rule-status','No se pudo leer el calendario. Vuelve a iniciar sesión.',true)}
+}
+async function saveRule(action){
+ if(!session||!settings||!(action==='cutoff'?timeField:dayField).reportValidity())return;
+ const tour=tourField.value,date=dayField.value,time=timeField.value,token=session;
+ const controls=[...e('rules').querySelectorAll('input,select,button')].filter(c=>!c.disabled);
+ controls.forEach(c=>c.disabled=true);clearInvitation();
+ notice('rule-status','Guardando…');
+ try{
+   const result=await manage({action,tour,...(action==='cutoff'?{time}:{date})});
+   if(session!==token)return;
+   if(action==='invite'){
+    e('invite-link').value='https://beditours.com/'+tours[tour]+'#ultima='+result.token;
+    e('invitation').hidden=false;
+    notice('rule-status','Enlace privado válido hasta '+new Date(result.expires).toLocaleString('es-DO',{timeZone:'America/Santo_Domingo'})+' (RD).');
+   }else{
+    await readRules();
+    notice('rule-status',action==='cutoff'?'Hora de cierre actualizada.':action==='block'?'Fecha bloqueada.':'Bloqueo manual retirado.');
+   }
+ }catch(err){if(err.status===401)showLogin('Sesión vencida.');else notice('rule-status',explain(err),true)}
+ finally{
+  controls.forEach(c=>c.disabled=false);
+  const blocked=settings?.blocks.some(b=>b.tour===tour&&b.date===date);
+  e('rule-block').disabled=e('rule-invite').disabled=!!blocked;e('rule-reopen').disabled=!blocked;
+ }
+}
+e('rule-save').onclick=()=>saveRule('cutoff');
+for(const action of ['block','reopen','invite'])e('rule-'+action).onclick=()=>saveRule(action);
+e('invite-copy').onclick=async()=>{try{await navigator.clipboard.writeText(e('invite-link').value);notice('rule-status','Enlace copiado.')}catch{e('invite-link').select()}};
+function privateActions(article,r,reviewing){
+ const approved=r.availability==='approved';
+ if(!['requested','proposed','approved'].includes(r.availability)||reviewing)return;
+ const wrap=mk('div','private-controls'),inputs=mk('div','capacity-grid'),buttons=mk('div','edit-actions'),note=mk('p','notice');
+ note.setAttribute('role','status');
+ const vessel=mk('input'),alternative=mk('input'),late=mk('input');
+ const when=r.proposed_date||r.excursion_date;
+ if(!approved){
+   const label=mk('label','','Código único de embarcación'),list=mk('datalist');
+   list.id='units-'+r.id;vessel.setAttribute('list',list.id);vessel.maxLength=40;vessel.autocomplete='off';vessel.placeholder='Matrícula o código permanente';
+   for(const v of settings?.vessels||[])if(v.tour===r.excursion)list.append(new Option(v.code,v.code));
+   label.append(vessel,list);
+   const date=mk('label','','Proponer otra fecha');alternative.type='date';alternative.min=todayCapacity();date.append(alternative);
+   inputs.append(label,date);
+   const consent=mk('label','capacity-switch');late.type='checkbox';consent.append(late,'Autorizar como última hora si ya pasó el cierre');
+   wrap.append(mk('p','small','Usa siempre el mismo código para la misma unidad. Al aprobar, el sistema registra el código y aparta la unidad hasta recibir el anticipo o rechazar la solicitud.'),inputs,consent);
+ }
+ const add=(title,action,cls)=>{
+  const button=mk('button',cls,title);button.type='button';buttons.append(button);
+  button.onclick=async()=>{
+   const cmd={action,id:r.id,version:r.updated_at};
+   if(action==='approve'){
+    const code=vessel.value.toUpperCase().replace(/[ ._-]/g,'');
+    if(!/^[A-Z0-9]{1,40}$/.test(code)){note.textContent='Introduce una matrícula o código con letras y números.';vessel.focus();return}
+    if(!confirm('¿Confirmas la disponibilidad de '+code+' para el '+dateLabel(when)+(r.proposed_date?' y que el cliente aceptó la nueva fecha':'')+'? Se habilitará el anticipo de US$'+r.total_usd*2/5+'.'))return;
+    Object.assign(cmd,{date:when,vessel:code,late:late.checked});
+   }else if(action==='propose'){
+    if(!alternative.value||!alternative.reportValidity()){note.textContent='Elige una fecha alternativa.';return}
+    cmd.date=alternative.value;
+   }else if(!confirm('¿Rechazar la solicitud '+r.reference+' y dejar sin efecto su enlace de pago?'))return;
+   buttons.querySelectorAll('button').forEach(b=>b.disabled=true);
+   note.textContent='Guardando…';
+   try{await manage(cmd);await readRules();await loadReservations()}
+   catch(err){if(err.status===401)showLogin('Sesión vencida.');else{note.classList.add('error');note.textContent=explain(err)}}
+   finally{buttons.querySelectorAll('button').forEach(b=>b.disabled=false)}
+  };
+ };
+ if(!approved){
+   add('Aprobar para el '+dateLabel(when),'approve','primary');
+   add('Proponer fecha','propose','secondary');
+ }
+ add(approved?'Rechazar y liberar unidad':'Rechazar','reject','secondary');
+ wrap.append(buttons,note);article.append(wrap);
+}
+
 function card(r){
+ const stage=stages[r.availability]||statuses[r.reservation_status];
  const article=mk("article","reservation"),head=mk("div","reservation-head"),left=mk("div"),right=mk("div");
- left.append(mk("div","reference",r.reference),mk("h3","",r.customer_name),mk("span","status-pill",statuses[r.reservation_status]||r.reservation_status));right.append(mk("div","amount","US"+String.fromCharCode(36)+r.total_usd),mk("div","small",payments[r.payment_status]||r.payment_status));head.append(left,right);article.append(head);
- const method=r.paypal_link?"PayPal":({cash:"Efectivo",card:"Tarjeta",pickup:"En la recogida (anterior)",online:"En línea (anterior)"})[r.payment_method]||"No indicado";
+ left.append(mk("div","reference",r.reference),mk("h3","",r.customer_name),mk("span","status-pill",r.reservation_status==="completed"?"Completada":stage||r.reservation_status));right.append(mk("div","amount","US"+String.fromCharCode(36)+r.total_usd),mk("div","small",payments[r.payment_status]||r.payment_status));head.append(left,right);article.append(head);
+ const method=r.availability?"Anticipo del 40 % en línea":r.paypal_link?"PayPal":({cash:"Efectivo",card:"Tarjeta",pickup:"En la recogida (anterior)",online:"En línea (anterior)"})[r.payment_method]||"No indicado";
  const notices={legacy:"Registro anterior",unconfigured:"Sin configurar",declined:"Sin autorización",queued:"En proceso",sending:"En proceso",accepted:"Aceptado por el proveedor",failed:"Falló el envío",unknown:"Revisar con el proveedor"};
  const dl=mk("dl","reservation-details");
  field(dl,"Excursión",r.excursion);field(dl,"Fecha",dateLabel(r.excursion_date));
@@ -101,7 +234,7 @@ function card(r){
  field(dl,"WhatsApp",r.whatsapp);field(dl,"Correo electrónico",r.email||"No indicado");
  field(dl,"Método de pago",method);field(dl,"Estado del pago",payments[r.payment_status]);
  const privateLink=r.paypal_link?"https://beditours.com/pago#"+r.paypal_link:"";
- const canLink=privateLink&&r.reservation_status==="confirmed"&&r.payment_status!=="paid"&&!r.paypal_received_usd;
+ const canLink=privateLink&&(r.availability?r.availability==="approved":r.reservation_status==="confirmed")&&r.payment_status!=="paid"&&!r.paypal_received_usd;
  const reviewing=["capturing","pending","review"].includes(r.paypal_state);
  if(privateLink){
    const ppStates={creating:"Preparando",created:"Esperando aprobación",capturing:"Verificando",pending:"Pendiente en PayPal",review:"Revisión necesaria",paid:"Recibido"};
@@ -113,15 +246,25 @@ function card(r){
      field(dl,"Saldo por cobrar","US$"+(r.payment_status==="paid"?0:r.total_usd-r.paypal_received_usd));
    }
  }
- field(dl,"Aviso por WhatsApp",notices[r.whatsapp_notice]||"Sin registro");
- field(dl,"Aviso por correo",notices[r.email_notice]||"Sin registro");
+ if(r.late)field(dl,"Modalidad","Última hora");
+ if(r.proposed_date)field(dl,"Fecha propuesta",dateLabel(r.proposed_date));
+ if(r.vessel)field(dl,"Embarcación",r.vessel);
+ if(r.availability)field(dl,"Anticipo del 40 %","US$"+r.total_usd*2/5);
+ const ownerNotice=r.availability==="requested";
+ field(dl,ownerNotice?"WhatsApp al administrador":"Aviso por WhatsApp",notices[ownerNotice?r.owner_wa_notice:r.whatsapp_notice]||"Sin registro");
+ field(dl,ownerNotice?"Correo al administrador":"Aviso por correo",notices[r.email_notice]||"Sin registro");
  if(r.notes)field(dl,"Observaciones",r.notes,true);article.append(dl);
- const controls=mk("div","edit-controls"),res=selector("Estado de reserva",statuses,r.reservation_status),pay=selector("Estado del pago",payments,r.payment_status);if(reviewing)res.s.disabled=pay.s.disabled=true;else if(r.paypal_state==="paid"&&r.paypal_received_usd===r.total_usd)pay.s.disabled=true;controls.append(res.label,pay.label);article.append(controls);
+ const controls=mk("div","edit-controls"),res=selector("Estado de reserva",statuses,r.reservation_status),pay=selector("Estado del pago",payments,r.payment_status);if(reviewing)res.s.disabled=pay.s.disabled=true;else if(r.paypal_state==="paid"&&r.paypal_received_usd===r.total_usd)pay.s.disabled=true;const locked=!!r.availability&&r.availability!=="secured";
+ if(!locked){
+  if(r.availability)for(const option of res.s.options)option.disabled=!["confirmed","completed"].includes(option.value);
+  controls.append(res.label,pay.label);article.append(controls);
+ }
+ privateActions(article,r,reviewing);
  const actions=mk("div","edit-actions"),save=mk("button","primary","Guardar estado");
- const msg=["Hola, te escribimos de Beditour sobre tu reserva "+r.reference+".",r.excursion+" · "+dateLabel(r.excursion_date),"Personas: "+r.passenger_count,"Reserva: "+statuses[r.reservation_status],"Total: US$"+r.total_usd,"Pago: "+method+" · "+payments[r.payment_status],...(r.paypal_received_usd?["Recibido por PayPal US$"+r.paypal_received_usd,"Saldo pendiente US$"+(r.payment_status==="paid"?0:r.total_usd-r.paypal_received_usd)]:[]),...(canLink&&!reviewing?["Enlace privado para pagar tu reserva",privateLink]:[]),"Puedes responder a este mensaje para darle seguimiento."].join("\n");
+ const msg=["Hola, te escribimos de Beditour sobre tu reserva "+r.reference+".",r.excursion+" · "+dateLabel(r.excursion_date),"Personas: "+r.passenger_count,"Reserva: "+stage,...(r.proposed_date?["Te proponemos el "+dateLabel(r.proposed_date)+". Responde a este mensaje para acordar el cambio."]:[]),...(r.availability==="approved"?["Para confirmar, paga el anticipo del 40 % de US$"+r.total_usd*2/5+"."]:[]),...(r.availability==="secured"?["Tu reserva está confirmada."]:[]),"Total: US$"+r.total_usd,"Pago: "+method+" · "+payments[r.payment_status],...(r.paypal_received_usd?["Recibido por PayPal US$"+r.paypal_received_usd,"Saldo pendiente US$"+(r.payment_status==="paid"?0:r.total_usd-r.paypal_received_usd)]:[]),...(canLink&&!reviewing?["Enlace privado para pagar tu reserva",privateLink]:[]),"Puedes responder a este mensaje para darle seguimiento."].join("\n");
  if(r.whatsapp_opt_in_at){const phone=mk("a","secondary","Escribir por WhatsApp");phone.href="https://wa.me/"+String(r.whatsapp).replace(/[^0-9]/g,"")+"?text="+encodeURIComponent(msg);phone.target="_blank";phone.rel="noopener noreferrer";actions.append(phone)}
  if(r.email){const mail=mk("a","secondary","Escribir por correo");mail.href="mailto:"+encodeURIComponent(r.email).replace("%40","@")+"?subject="+encodeURIComponent("Beditour · Reserva "+r.reference)+"&body="+encodeURIComponent(msg);actions.append(mail)}
- save.type="button";save.disabled=reviewing;actions.append(save);
+ save.type="button";save.disabled=reviewing;if(!locked)actions.append(save);
  if(canLink&&!reviewing){
   const copy=mk("button","secondary","Copiar enlace de pago");copy.type="button";
   copy.onclick=async()=>{try{await navigator.clipboard.writeText(privateLink);copy.textContent="Enlace copiado"}catch{notice("admin-status","Copia el enlace desde el borrador del mensaje.",true)}};
@@ -137,7 +280,7 @@ function card(r){
 }
 async function loadReservations(){if(!session||loading)return;loading=true;e("refresh").disabled=true;notice("admin-status","Cargando reservas…");try{
  const params=new URLSearchParams({select:cols,order:"created_at.desc",limit:"51",offset:String(offset)});
- const paid=e("payment-filter").value;if(paid)params.set("payment_status","eq."+paid);const filter=e("status-filter").value;if(filter)params.set("reservation_status","eq."+filter);
+ const paid=e("payment-filter").value;if(paid)params.set("payment_status","eq."+paid);const filter=e("status-filter").value;if(filter==="private")params.set("availability","in.(requested,proposed)");else if(filter==="approved")params.set("availability","eq.approved");else if(filter==="late")params.set("late","eq.true");else if(filter)params.set("reservation_status","eq."+filter);
  const rows=await api("/rest/v1/beditour_reservations?"+params,{token:session});if(!Array.isArray(rows))throw new Error("Respuesta inválida");
  const list=e("reservation-list");list.replaceChildren();const page=rows.slice(0,50);
  if(!page.length)list.append(mk("p","empty","No hay reservas en esta vista."));else for(const r of page)list.append(card(r));

@@ -38,6 +38,31 @@
     }
     if(returning||location.search)history.replaceState(null,"","/pago"+(link?"#"+link:""));
   }catch{}
+  const track=new URLSearchParams(ref).get('solicitud');
+  if(!link&&valid(track)){
+    document.querySelector('main h1').textContent='Disponibilidad de tu excursión';
+    update.textContent='Actualizar solicitud';
+    const wa=document.querySelector('.bt-whatsapp');
+    async function check(){
+      if(update.disabled)return;
+      update.disabled=true;
+      try{
+        const res=await fetch(endpoint.replace('paypal-live','saona-availability'),{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({track}),signal:AbortSignal.timeout(12000)});
+        const d=await res.json();
+        if(!res.ok||!d?.ok)throw Error();
+        const date=v=>v.split('-').reverse().join('/');
+        const labels={requested:'Solicitud pendiente de disponibilidad. No se ha realizado ningún cobro.',
+          proposed:'Te proponemos el '+(d.proposal?date(d.proposal):'')+'. Responde por WhatsApp para acordar el cambio. No se ha cobrado nada.',
+          rejected:'Solicitud cerrada sin cobro. Puedes consultarnos por otras fechas.',
+          secured:'Reserva confirmada. Anticipo recibido de US$'+d.received+'. Conserva tu referencia.'};
+        if(d.availability==='approved'&&valid(d.link)){location.replace('/pago#'+d.link);location.reload();return}
+        tell(d.reference+' · '+date(d.date)+' · '+labels[d.availability]);
+        if(wa)wa.href='https://wa.me/18299772410?text='+encodeURIComponent('Hola, Beditour. Sobre mi solicitud '+d.reference+(d.proposal?', quiero responder a la propuesta para el '+date(d.proposal):', quisiera consultar la disponibilidad.'));
+      }catch{tell('No pudimos consultar la solicitud. Conserva tu referencia y vuelve a intentarlo.')}
+      finally{update.disabled=false}
+    }
+    update.onclick=check;check();return;
+  }
   if(!link){
     tell("Abre el enlace privado de tu reserva. Si ya pasaste por PayPal, consulta con Beditour antes de intentar otro pago.");
     update.hidden=true;return;
@@ -59,11 +84,12 @@
     const complete=d.payment==="paid"||d.received>0;
     const unresolved=["capturing","pending","review"].includes(d.state);
     action.hidden=!d.can_pay||complete||unresolved;
-    action.textContent="Pagar "+money(d.amount)+" con PayPal";
+    action.textContent="Pagar "+money(d.amount)+" con PayPal"+(d.deposit?" o tarjeta si está disponible":"");
     if(d.reservation==="cancelled")return tell("Reserva cancelada. Si realizaste un pago, contacta con Beditour con tu referencia.");
     if(d.payment==="paid")return tell("Pago completo registrado. Conserva el código de tu reserva.");
-    if(d.received)return tell("Anticipo recibido. Queda por pagar "+money(d.total-d.received)+". Conserva tu código.");
+    if(d.received)return tell("Reserva confirmada. Anticipo recibido. Queda por pagar "+money(d.total-d.received)+". Conserva tu código.");
     if(unresolved)return tell("Estamos verificando el pago. No vuelvas a pagar. Consulta el estado o escribe a Beditour.");
+    if(d.availability==="approved")return tell(d.can_pay?"Disponibilidad aprobada. Tu reserva se confirma al verificar el anticipo del 40 %. PayPal mostrará los métodos habilitados.":"El pago no está disponible. Consulta el plazo con Beditour por WhatsApp.");
     if(d.reservation==="pending")return tell("Esperando confirmación de disponibilidad. Guarda este enlace para pagar cuando Beditour confirme tu reserva.");
     if(!d.can_pay)return tell("El pago en línea no está disponible para esta reserva. Escríbenos por WhatsApp.");
     tell((returning==="cancelado"?"Saliste de PayPal. Tu reserva sigue registrada. ":"")+"Reserva confirmada. Revisa el importe y continúa a PayPal para autorizar el pago.");

@@ -1,0 +1,108 @@
+const siteOrigins=["https://beditours.com","https://beditour.yoelberroa59.workers.dev"];
+const table="/rest/v1/beditour_reservations";
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const dateReg=/^\d{4}-\d{2}-\d{2}$/;
+const dateRD=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santo_Domingo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const text=(x:unknown)=>typeof x==="string"?x.trim():"";
+function dateValid(s:string){if(!dateReg.test(s))return false;const d=new Date(s+"T00:00:00Z");return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===s&&s>=dateRD()}
+function validInt(v:unknown){return Number.isInteger(v)&&Number(v)>=0&&Number(v)<=1000}
+async function keyedHash(value:string,secret:string){const enc=new TextEncoder();const key=await crypto.subtle.importKey("raw",enc.encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);const result=await crypto.subtle.sign("HMAC",key,enc.encode(value));return Array.from(new Uint8Array(result),b=>b.toString(16).padStart(2,"0")).join("")}
+const catalog = {
+ "isla-saona": "Isla Saona", "isla-catalina": "Isla Catalina", "santo-domingo": "Santo Domingo",
+ "samana": "Samaná", "buggy": "Buggy", "barco-privado": "Barco privado", "lancha-privada": "Lancha privada"
+};
+function quote(b:any){
+ const slug = b.tour === undefined ? "isla-saona" : text(b.tour);
+ if(!Object.hasOwn(catalog,slug))return null;
+ const excursion=catalog[slug as keyof typeof catalog], origin=text(b.origin);
+ const fields:any={excursion,origin,adults:0,children:0,infants:0,adult_rate_usd:0,child_rate_usd:0,extra_usd:0,group_size:null,buggy_double:null,buggy_family:null,buggy_shift:null,hotel_zone:null};
+ if(slug==="buggy"){
+   const {buggy_double:d,buggy_family:f,buggy_shift:s,group_size:g}=b;
+   if(origin!=="Punta Cana"||![d,f,g].every(validInt)||d>100||f>100||d+f===0||![1,2,3].includes(s)||g<1)return null;
+   return {...fields,buggy_double:d,buggy_family:f,buggy_shift:s,group_size:g,extra_usd:75*d+120*f};
+ }
+ if(slug==="lancha-privada"||slug==="barco-privado"){
+   const g=b.group_size, launch=slug==="lancha-privada", zone=text(b.hotel_zone);
+   if(origin!=="Bayahibe"||!validInt(g)||g<(launch?2:1)||g>(launch?16:60)||zone.length>120)return null;
+   const rate=launch?[1050,1995,2995,3995][Math.ceil(g/4)-1]:[2565,3675,4785,5895,6995,7995][Math.ceil(g/10)-1];
+   return {...fields,group_size:g,extra_usd:rate,hotel_zone:zone||null};
+ }
+ const {adults:a,children:c,infants:i}=b;
+ const saona=slug==="isla-saona", sd=origin==="Santo Domingo", sam=slug==="samana";
+ if(![a,c,i].every(validInt)||a+c<1||a+c+i>(saona?1000:999)||!["Punta Cana","Bayahibe","Santo Domingo"].includes(origin))return null;
+ if((sd&&(!saona||a+c<6))||(sam&&origin!=="Punta Cana"))return null;
+ return {...fields,adults:a,children:c,infants:i,adult_rate_usd:sam?125:sd?95:65,child_rate_usd:sam?70:sd?65:45,extra_usd:!saona&&origin==="Bayahibe"?30:0};
+}
+const result=(r:any)=>({ok:true,tracking:r.tracking_key||null,availability:r.availability,paypal_link:r.availability?null:r.paypal_link||null,reference:r.reference,total_usd:r.total_usd,passenger_count:r.passenger_count,reservation_status:r.reservation_status,payment_status:r.payment_status,email_notice:r.email_notice,whatsapp_notice:r.whatsapp_notice});
+Deno.serve(async(req:Request)=>{
+ const reqOrigin=req.headers.get("origin");
+ if(reqOrigin && !siteOrigins.includes(reqOrigin)) return new Response(JSON.stringify({ok:false,message:"Origen no autorizado."}),{status:403,headers:{"Content-Type":"application/json; charset=utf-8","Vary":"Origin","Cache-Control":"no-store"}});
+ const origin=reqOrigin || siteOrigins[0];
+ const cors={"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Vary":"Origin","Cache-Control":"no-store"};
+ const json=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json; charset=utf-8"}});
+ if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors});
+ if(req.method!=="POST")return json({ok:false,message:"Método no permitido."},405);
+ try{
+   const raw=await req.text();
+   if(raw.length>10000)return json({ok:false,message:"Solicitud demasiado larga."},413);
+   let b;try{b=JSON.parse(raw)}catch{return json({ok:false,message:"Solicitud inválida."},400)}
+   if(!b||typeof b!=="object"||Array.isArray(b)||text(b.website))return json({ok:false,message:"No se pudo registrar la solicitud."},400);
+   const request_id=text(b.request_id), excursion_date=text(b.excursion_date), price=quote(b);
+   if(!uuid.test(request_id)||!dateValid(excursion_date)||!price)return json({ok:false,message:"Revisa la excursión, la fecha, la salida y el tamaño del grupo."},400);
+   const customer_name=text(b.customer_name).replace(/\s+/g," "),pickup=text(b.pickup),notes=text(b.notes)||null;
+   const email=text(b.email).toLowerCase(),whatsapp=text(b.whatsapp).replace(/[\s().-]/g,"");
+   const boat=["Lancha privada","Barco privado"].includes(price.excursion);
+   const isPayPal=!boat&&b.payment_method==="paypal";
+   if(["availability","vessel","late","paypal_state","paypal_link","paypal_received_usd","total_usd","extra_usd","tracking_key"].some(k=>Object.hasOwn(b,k)))
+     return json({ok:false,message:"No se pueden indicar tarifas, unidades ni estados."},400);
+   const late_token=b.invite||null;
+   if(late_token&&!uuid.test(late_token))return json({ok:false,message:"Invitación inválida."},400);
+   const payment_method=boat?"online":isPayPal?"online":b.payment_method==="pickup"?"cash":text(b.payment_method);
+   if((!boat&&!isPayPal&&!["cash","card"].includes(payment_method))||Object.hasOwn(b,"payment_status")||Object.hasOwn(b,"reservation_status"))return json({ok:false,message:"Elige un método de pago disponible. El estado del pago lo registra Beditour."},400);
+   if(customer_name.length>100||customer_name.split(" ").filter(x=>/\p{L}/u.test(x)).length<2)return json({ok:false,message:"Escribe tu nombre completo con apellido."},400);
+   if(!/^\+[1-9][0-9]{6,14}$/.test(whatsapp)||email.length>254||!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)||pickup.length<2||pickup.length>200|| (notes&&notes.length>500))return json({ok:false,message:"Revisa el correo, el WhatsApp con código de país y el hotel o dirección."},400);
+   const consent=b.whatsapp_opt_in===true;
+   if(isPayPal&&(!Deno.env.get("PAYPAL_LIVE_CLIENT_ID")?.trim()||!Deno.env.get("PAYPAL_LIVE_CLIENT_SECRET")?.trim()))return json({ok:false,message:"PayPal no está disponible en este momento. Elige otro método de pago."},503);
+   const key=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"),root=Deno.env.get("SUPABASE_URL");
+   if(!key||!root)throw new Error("Config");
+   const headers={apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"};
+   const db=async(params:Record<string,string>,method="GET",body?:unknown)=>{
+     const r=await fetch(root+table+"?"+new URLSearchParams(params),{method,headers:{...headers,Prefer:method==="PATCH"?"return=minimal":"return=representation"},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(6500)});
+     const data=await r.json().catch(()=>null);
+     if(!r.ok)throw {status:r.status,code:data?.code,issue:data?.message};
+     return data;
+   };
+   const info={...price,late_token,excursion_date,customer_name,email,whatsapp,pickup,notes,payment_method};
+   const replay=async()=>{
+     const [saved]=await db({request_id:"eq."+request_id,select:"*",limit:"1"});
+     if(!saved)return null;
+     const same=Object.entries(info).every(([k,v])=>saved[k]===v||(k==="payment_method"&&v==="cash"&&saved[k]==="pickup"))&&!!saved.whatsapp_opt_in_at===consent;
+     return same?json(result(saved)):json({ok:false,message:"Este código ya se usó para otra reserva."},409);
+   };
+   const previous=await replay();if(previous)return previous;
+   const pre=await fetch(root+"/rest/v1/rpc/beditour_window",{method:"POST",headers,body:JSON.stringify({p_tour:price.excursion,p_date:excursion_date,p_token:late_token}),signal:AbortSignal.timeout(6000)});
+   if(!pre.ok)throw Error("calendar");
+   const rule=await pre.json();
+   const closed=()=>json({ok:false,code:"NO_AVAILABILITY",message:"Fecha cerrada. Elige otra fecha o consulta por WhatsApp para última hora."},409);
+   if(rule.reason||(late_token&&rule.special!==excursion_date))return closed();
+   const ip=(req.headers.get("cf-connecting-ip")||req.headers.get("x-forwarded-for")?.split(",")[0]||"phone:"+whatsapp).trim().slice(0,128);
+   const rate_key=await keyedHash(ip,key);
+   const since=new Date(Date.now()-15*60*1000).toISOString();
+   const limits:[string,string,number][]=[["whatsapp",whatsapp,5],["email",email,5],["rate_key",rate_key,20]];
+   const exceeded=await Promise.all(limits.map(async([k,v,limit])=>(await db({select:"id",[k]:"eq."+v,created_at:"gte."+since,limit:String(limit)})).length>=limit));
+   if(exceeded.some(Boolean))return json({ok:false,message:"Hay varias solicitudes recientes. Espera unos minutos o contacta con Beditour."},429);
+   const row={...info,request_id,rate_key,...(isPayPal?{paypal_link:crypto.randomUUID()}:{}),reservation_status:boat?"pending":"confirmed",payment_status:"pending",
+    whatsapp_opt_in_at:consent?new Date().toISOString():null,email_notice:"unconfigured",whatsapp_notice:consent?"unconfigured":"declined"};
+   let saved;
+   try{[saved]=await db({select:"tracking_key,availability,paypal_link,reference,total_usd,passenger_count,reservation_status,payment_status,email_notice,whatsapp_notice"},"POST",row)}
+   catch(e:any){
+     if(e?.code==="23505"){const prev=await replay();if(prev)return prev}
+     if(["BEDITOUR_CLOSED","BEDITOUR_INVALID_INVITATION"].includes(e?.issue))return closed();
+     if(e?.issue==="BEDITOUR_NO_AVAILABILITY")return json({ok:false,code:"NO_AVAILABILITY",message:"No quedan plazas suficientes. Cambia la fecha o el tamaño del grupo."},409);
+     throw e;
+   }
+   if(!saved?.reference)throw new Error("Missing reservation");
+
+   return json(result(saved),201);
+ }catch(e:any){console.error("Reservation error",Number(e?.status)||500);return json({ok:false,message:"No pudimos verificar la reserva. Reintenta sin cambiar los datos."},500)}
+});

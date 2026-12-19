@@ -1,0 +1,145 @@
+// PayPal Orders v2. A private reservation link never grants a change to the price or passenger list.
+const base="https://api-m.paypal.com";
+const site="https://beditours.com";
+const app=Deno.env.get("PAYPAL_LIVE_CLIENT_ID")?.trim();
+const secret=Deno.env.get("PAYPAL_LIVE_CLIENT_SECRET")?.trim();
+const dbKey=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const dbRoot=Deno.env.get("SUPABASE_URL")!+"/rest/v1/beditour_reservations";
+const idOK=(s:any)=>typeof s==="string"&&/^[A-Z0-9]{8,40}$/.test(s);
+const uuid=(s:any)=>typeof s==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(s);
+const cols="availability,reference,excursion,excursion_date,total_usd,reservation_status,payment_status,paypal_order_id,paypal_attempt,paypal_state,paypal_received_usd";
+const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santo_Domingo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+let authCache:any=null;
+let availableAfter=0;
+async function credential(){
+ if(!app||!secret){console.warn("PayPal Live: missing configuration");return null}
+ if(app===secret||app.length<30||secret.length<30){console.warn("PayPal Live: invalid configuration");return null}
+ if(Date.now()<availableAfter)return null;
+ if(authCache&&authCache.expires>Date.now())return authCache.token;
+ const r=await fetch(base+"/v1/oauth2/token",{method:"POST",headers:{Authorization:"Basic "+btoa(app+":"+secret),"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=client_credentials",signal:AbortSignal.timeout(7000)});
+ if(!r.ok){console.warn("PayPal Live: authentication HTTP",r.status);availableAfter=Date.now()+45000;return null}
+ const a=await r.json();
+ if(!a.access_token||!a.scope?.includes("payments")){console.warn("PayPal Live: payment scope unavailable");return null}
+ console.info("PayPal Live: authenticated");
+ authCache={token:a.access_token,expires:Date.now()+Math.min(1800,Math.max(0,a.expires_in-100))*1000};
+ return authCache.token;
+}
+async function paypal(path:string,body?:unknown,requestId?:string){
+ const token=await credential();if(!token)throw Error("Unavailable");
+ const headers:Record<string,string>={Authorization:"Bearer "+token,"Content-Type":"application/json",Prefer:"return=representation"};
+ if(requestId)headers["PayPal-Request-Id"]=requestId;
+ const r=await fetch(base+"/v2/checkout/orders"+path,{method:body?"POST":"GET",headers,body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(12000)});
+ if(r.status===401)authCache=null;
+ const d=await r.json().catch(()=>null);
+ if(!r.ok||!d)throw Error("PayPal "+r.status);
+ return d;
+}
+function approval(order:any){
+ const link=order.links?.find((l:any)=>["payer-action","approve"].includes(l.rel))?.href;
+ if(!link)return null;
+ const u=new URL(link);
+ return u.protocol==="https:"&&["www.paypal.com","paypal.com"].includes(u.hostname)&&!u.port&&!u.username&&!u.password&&u.searchParams.get("token")===order.id?u.href:null;
+}
+Deno.serve(async(req:Request)=>{
+ const origin=req.headers.get("origin");
+ const headers={"Access-Control-Allow-Origin":site,"Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info","Access-Control-Allow-Methods":"POST, OPTIONS","Cache-Control":"no-store","Vary":"Origin","Content-Type":"application/json; charset=utf-8"};
+ const reply=(o:object,status=200)=>new Response(JSON.stringify(o),{status,headers});
+ const fail=(message:string,status=400)=>reply({ok:false,message},status);
+ if(origin&&origin!==site)return fail("Origen no permitido.",403);
+ if(req.method==="OPTIONS")return new Response(null,{status:204,headers});
+ if(req.method!=="POST")return fail("Método no permitido.",405);
+ try{
+  const raw=await req.text();if(raw.length>1500)return fail("Datos incorrectos.");
+  const b=JSON.parse(raw),act=b?.action;
+  if(act==="config")return reply({ok:true,enabled:!!(await credential())});
+  if(!uuid(b?.link)||!["status","create","capture"].includes(act))return fail("Enlace de pago incorrecto.");
+  const db=async(filters:Record<string,string>={},patch?:object)=>{
+   const q=new URLSearchParams({paypal_link:"eq."+b.link,payment_method:"eq.online",select:cols,...filters});
+   const r=await fetch(dbRoot+"?"+q,{method:patch?"PATCH":"GET",headers:{apikey:dbKey,Authorization:"Bearer "+dbKey,"Content-Type":"application/json",Prefer:"return=representation"},body:patch?JSON.stringify(patch):undefined,signal:AbortSignal.timeout(7500)});
+   if(!r.ok)throw Error("Storage");
+   const rows=await r.json();return rows[0];
+  };
+  let row=await db();if(!row)return fail("Enlace no válido. Solicita el enlace de tu reserva a Beditour.",404);
+  const privateTour=["Barco privado","Lancha privada"].includes(row.excursion);
+  const amount=privateTour?row.total_usd*2/5:row.total_usd;
+  if(!Number.isSafeInteger(amount)||amount<=0)return fail("Consulta el importe con Beditour.",409);
+  const allowed=async()=>{
+   const r=await fetch(dbRoot.replace(/beditour_reservations$/,"rpc/beditour_payable"),{method:"POST",headers:{apikey:dbKey,Authorization:"Bearer "+dbKey,"Content-Type":"application/json"},body:JSON.stringify({p_link:b.link}),signal:AbortSignal.timeout(6000)});
+   if(!r.ok)throw Error("calendar");
+   return await r.json()===true;
+  };
+  const inWindow=row.paypal_state!=="paid"&&await allowed();
+  const ready=()=>inWindow&&(privateTour?(row.availability==="approved"&&row.reservation_status==="pending"):row.reservation_status==="confirmed")&&row.payment_status==="pending"&&row.excursion_date>=today()&&!row.paypal_received_usd;
+  const checkout=()=>ready()&&![ "pending","capturing","review","paid"].includes(row.paypal_state);
+  const result=(extra:object={})=>reply({ok:true,reference:row.reference,excursion:row.excursion,date:row.excursion_date,total:row.total_usd,deposit:privateTour,availability:row.availability,amount,received:row.paypal_received_usd||0,reservation:row.reservation_status,payment:row.payment_status,state:row.paypal_state,can_pay:checkout()&&!!app&&!!secret,...extra});
+  const change=async(patch:object,charge=false)=>{
+   const filters:Record<string,string>={paypal_state:row.paypal_state?"eq."+row.paypal_state:"is.null",paypal_attempt:row.paypal_attempt?"eq."+row.paypal_attempt:"is.null"};
+   if(charge)Object.assign(filters,{...(privateTour?{availability:"eq.approved"}:{}),reservation_status:privateTour?"eq.pending":"eq.confirmed",payment_status:"eq.pending",excursion_date:"gte."+today(),total_usd:"eq."+row.total_usd});
+   const updated=await db(filters,patch);if(!updated){row=await db();return false}
+   row=updated;return true;
+  };
+  const matches=(money:any)=>money?.currency_code==="USD"&&typeof money.value==="string"&&/^\d+(\.\d{1,2})?$/.test(money.value)&&Number(money.value)===amount;
+  const verify=(o:any)=>o.id===row.paypal_order_id&&o.intent==="CAPTURE"&&o.purchase_units?.length===1&&o.purchase_units[0].reference_id===row.reference&&o.purchase_units[0].custom_id===row.reference&&matches(o.purchase_units[0].amount);
+  async function reconcile(o:any){
+   if(!verify(o))throw Error("Order mismatch");
+   const captures=o.purchase_units[0].payments?.captures||[];
+   if(!captures.length){
+    if(o.status==="COMPLETED")await change({paypal_state:"review"});
+    return;
+   }
+   const cap=captures[0];
+   if(captures.length!==1||!matches(cap.amount)||!idOK(cap.id)){await change({paypal_state:"review"});return}
+   if(cap.status==="COMPLETED"&&o.status==="COMPLETED"){
+    await change({...(privateTour?{availability:"secured",reservation_status:"confirmed"}:{}),paypal_state:"paid",paypal_capture_id:cap.id,paypal_received_usd:amount,paypal_received_at:new Date().toISOString(),payment_status:privateTour?"pending":"paid"});
+   }else if(cap.status==="PENDING"||cap.status==="COMPLETED"){
+    if(row.paypal_state!=="pending")await change({paypal_state:"pending"});
+   }else await change({paypal_state:"review"});
+  }
+  if(row.paypal_state==="paid"||row.paypal_state==="review"||row.payment_status==="paid")return result();
+  if(act==="status"){
+   if(["capturing","pending"].includes(row.paypal_state)&&idOK(row.paypal_order_id))await reconcile(await paypal("/"+row.paypal_order_id));
+   return result();
+  }
+  if(!ready()&&act==="capture"&&["capturing","pending"].includes(row.paypal_state)&&b.order===row.paypal_order_id&&idOK(b.order)){await reconcile(await paypal("/"+b.order));return result()}
+  if(!ready())return fail("No se puede pagar esta reserva. Verifica la disponibilidad y el horario con Beditour.",409);
+  if(!await credential())return fail("PayPal aún no está disponible. Contacta con Beditour.",503);
+  if(act==="create"){
+   if(!checkout())return result();
+   if(row.paypal_state==="created"){
+    const existing=await paypal("/"+row.paypal_order_id);
+    if(!verify(existing))throw Error("Mismatch");
+    if(existing.purchase_units[0].payments?.captures?.length){await reconcile(existing);return result()}
+    if(existing.status==="APPROVED")return result({approved:existing.id});
+    if(approval(existing)&&["CREATED","PAYER_ACTION_REQUIRED","SAVED"].includes(existing.status))return result({url:approval(existing),order:existing.id});
+    if(existing.status!=="VOIDED")return fail("La orden requiere revisión. Contacta con Beditour.",409);
+    if(!await change({paypal_state:"creating",paypal_order_id:null,paypal_attempt:crypto.randomUUID()},true))return result();
+   }
+   if(!row.paypal_state&&!await change({paypal_state:"creating",paypal_attempt:crypto.randomUUID()},true))return result();
+   if(row.paypal_state!=="creating")return result();
+   const order=await paypal("",{intent:"CAPTURE",purchase_units:[{reference_id:row.reference,custom_id:row.reference,invoice_id:row.reference+"-"+row.paypal_attempt,
+     description:(privateTour?"Anticipo del 40% · ":"")+row.excursion+" · "+row.excursion_date,
+     amount:{currency_code:"USD",value:amount.toFixed(2)}}],
+     payment_source:{paypal:{experience_context:{brand_name:"Beditour",shipping_preference:"NO_SHIPPING",user_action:"PAY_NOW",return_url:site+"/pago?paypal=regreso",cancel_url:site+"/pago?paypal=cancelado"}}}},"o-"+row.paypal_attempt);
+   const url=approval(order);
+   if(!idOK(order.id)||!url)throw Error("No approval link");
+   if(!await change({paypal_state:"created",paypal_order_id:order.id},true)&&row.paypal_order_id!==order.id)return result();
+   return checkout()?result({url,order:order.id}):result();
+  }
+  if(!idOK(b.order)||b.order!==row.paypal_order_id)return fail("La orden no coincide con la reserva.",409);
+  const path="/"+row.paypal_order_id;
+  const approved=await paypal(path);
+  if(!verify(approved))return fail("La orden no coincide con el importe de la reserva.",409);
+  if(approved.purchase_units[0].payments?.captures?.length||approved.status==="COMPLETED"){await reconcile(approved);return result()}
+  if(row.paypal_state==="pending")return result();
+  if(approved.status!=="APPROVED")return fail("PayPal todavía no ha aprobado la operación.",409);
+  if(!await allowed())return fail("El plazo ha terminado. Consulta con Beditour.",409);
+  if(row.paypal_state==="created"){
+   if(!await change({paypal_state:"capturing"},true))return result();
+  }else if(row.paypal_state!=="capturing")return result();
+  // One provider request identifier per order, including recovery after a lost response.
+  try{await paypal(path+"/capture",{},"p-"+row.paypal_attempt)}catch{ /* Read the order before reporting any payment. */ }
+  const checked=await paypal(path);
+  await reconcile(checked);
+  return result();
+ }catch{return fail("No pudimos verificar la operación. Actualiza el estado antes de volver a intentar el pago.",503)}
+});

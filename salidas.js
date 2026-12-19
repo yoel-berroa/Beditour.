@@ -6,21 +6,66 @@
   const field=root.querySelector('input[type=date]');
   const trigger=root.querySelector('button');
   const notice=root.querySelector('[data-aviso]');
-  const now=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santo_Domingo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const boat=slug==='lancha-privada'||slug==='barco-privado';
+  const key='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhnaWl1dGRzdGdxZG9ydmRveXd3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1NjgyOTksImV4cCI6MjExMzE0NDI5OX0.-J0Ci45Z8U0Q6fyJoRl8EfWAQ3srT_QG5S38OkfE9GY';
+  const endpoint='https://hgiiutdstgqdorvdoyww.supabase.co/functions/v1/saona-availability';
+  const invite=new URLSearchParams(location.hash.slice(1)).get('ultima');
+  let policy,anchor,stamp,loading=false,refreshDialog=()=>{},initial=true;
+  const zone='America/Santo_Domingo';
   const iso=d=>d.toISOString().slice(0,10);
   const at=s=>new Date(s+'T00:00:00Z');
+  // Server sends Dominican wall time. Use a monotonic clock, independent of the visitor's time zone.
+  const clock=()=>new Date(anchor+performance.now()-stamp);
+  const now=()=>policy?iso(clock()):new Intl.DateTimeFormat('en-CA',{timeZone:zone}).format(new Date());
+  const waiver=()=>policy?.special&&Date.parse(policy.expires)>clock().getTime()+4*3600000;
+  window.bookingInvite=()=>waiver()&&field.value===policy.special?invite:null;
+  const deadline=document.createElement('small'),wa=document.createElement('a');
+  deadline.className='sal-help';deadline.textContent='Consultando el cierre de reservas…';
+  wa.textContent='Consultar disponibilidad de última hora por WhatsApp';
+  wa.target='_blank';wa.rel='noopener noreferrer';wa.style.cssText='display:block;color:#075c57;font-size:14px;margin-top:6px;text-decoration:underline';
+  root.append(deadline,wa);
   function reason(s){
     if(!s)return '';
-    if(s<field.min)return 'Elige una fecha de hoy en adelante.';
+    if(!policy)return 'Esperando el calendario de Beditour. Vuelve a intentarlo en unos segundos.';
+    if(s<now())return 'La fecha ya pasó. Elige otra fecha.';
+    if(policy.blocked.includes(s))return 'Fecha bloqueada. Elige otra fecha.';
     const md=s.slice(5);
-    if(md==='12-25'||md==='01-01')return 'No hay salidas el '+(md==='12-25'?'25 de diciembre':'1 de enero')+'. Elige otra fecha.';
+    if(!boat&&(md==='12-25'||md==='01-01'))return 'Sin salidas en esta fecha. Elige otra fecha.';
     const day=at(s).getUTCDay();
     if(slug==='isla-catalina'&&(day===0||day===6))return 'Isla Catalina sale de lunes a viernes. Elige otro día.';
     if(slug==='samana'&&day===0)return 'Samaná no tiene salidas los domingos. Elige otro día.';
+    if(waiver()&&s===policy.special)return '';
+    const limit=Date.parse(s+'T'+policy.cutoff+':00Z')-86400000;
+    if(clock().getTime()>=limit)return 'Cerró la reserva para esta fecha. Elige otra o consulta por WhatsApp.';
     return '';
+  }
+  async function refresh(){
+    if(loading||document.hidden)return;
+    loading=true;
+    try{
+      const response=await fetch(endpoint,{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},
+        body:JSON.stringify({calendar:true,tour:slug,invite}),cache:'no-store',signal:AbortSignal.timeout(10000)});
+      const result=await response.json();
+      if(!response.ok||!result.ok||!result.clock||!result.cutoff||!Array.isArray(result.blocked))throw Error();
+      anchor=Date.parse(result.clock+'Z');stamp=performance.now();policy=result;
+      if(initial&&waiver())field.value=policy.special;
+      initial=false;
+      const [h,m]=policy.cutoff.split(':').map(Number);
+      deadline.textContent='Cierre el día anterior a las '+(h%12||12)+':'+String(m).padStart(2,'0')+(h>=12?' p. m.':' a. m.')+' (hora dominicana).'+
+        (invite?(waiver()?' Invitación de última hora para el '+policy.special.split('-').reverse().join('/')+'.':' La invitación no está disponible.'):'');
+    }catch{policy=null;deadline.textContent='No se pudo consultar el horario. Vuelve a abrir el calendario o consulta por WhatsApp.'}
+    finally{
+      loading=false;
+      const previous=field.validationMessage;
+      validate();refreshDialog();
+      if(field.value&&(previous!==field.validationMessage||!field.dataset.checked)){
+        field.dataset.checked='1';field.dispatchEvent(new Event('change',{bubbles:true}));
+      }
+    }
   }
   function validate(){
     field.min=now();
+    wa.href='https://wa.me/18299772410?text='+encodeURIComponent('Hola, Beditour. ¿Hay disponibilidad de última hora para '+document.querySelector('main h1').textContent.trim()+(field.value?' el '+field.value.split('-').reverse().join('/'):'')+'?');
     const problem=reason(field.value);
     field.setCustomValidity(problem);
     if(problem)field.setAttribute('aria-invalid','true');else field.removeAttribute('aria-invalid');
@@ -29,17 +74,28 @@
   }
   field.addEventListener('input',validate);
   field.addEventListener('change',validate);
-  field.form.addEventListener('reset',()=>queueMicrotask(validate));
-  field.form.addEventListener('submit',event=>{
+  const form=field.form||document.getElementById('bt-form');
+  form.addEventListener('reset',()=>queueMicrotask(validate));
+  form.addEventListener('submit',event=>{
     if(validate()){event.preventDefault();event.stopImmediatePropagation();field.reportValidity()}
   },true);
-  window.addEventListener('pageshow',validate);
+  window.addEventListener('pageshow',refresh);
+  document.addEventListener('visibilitychange',refresh);
+  setInterval(()=>{if(!document.hidden&&(field.value||document.querySelector('.salidas-modal[open]')))refresh()},60000);
+  setInterval(()=>{
+    if(document.hidden||!policy)return;
+    if(field.value&&reason(field.value)!==(field.validity.customError?field.validationMessage:'')){
+      validate();field.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+    if(clock().getUTCSeconds()===0)refreshDialog();
+  },1000);
+  refresh();
   validate();
   if(!window.HTMLDialogElement||!HTMLDialogElement.prototype.showModal)return;
   const dlg=document.createElement('dialog');
   dlg.className='salidas-modal';
   dlg.setAttribute('aria-labelledby','salidas-title');
-  dlg.innerHTML='<div class="sal-head"><h2 id="salidas-title">Fecha de la excursión</h2><button type="button" aria-label="Cerrar calendario">×</button></div><p class="sal-copy"></p><div class="sal-month"><button type="button" aria-label="Mes anterior">‹</button><strong aria-live="polite"></strong><button type="button" aria-label="Mes siguiente">›</button></div><div class="sal-labels" aria-hidden="true"><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span></div><div class="sal-days"></div><p class="sal-note">Los días tachados no tienen salida. Los cupos se comprueban por separado.</p>';
+  dlg.innerHTML='<div class="sal-head"><h2 id="salidas-title">Fecha de la excursión</h2><button type="button" aria-label="Cerrar calendario">×</button></div><p class="sal-copy"></p><div class="sal-month"><button type="button" aria-label="Mes anterior">‹</button><strong aria-live="polite"></strong><button type="button" aria-label="Mes siguiente">›</button></div><div class="sal-labels" aria-hidden="true"><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span></div><div class="sal-days"></div><p class="sal-note">Los días tachados están cerrados. Los cupos se comprueban por separado.</p>';
   document.body.append(dlg);
   dlg.querySelector('.sal-copy').textContent=root.querySelector('.sal-help').textContent;
   const label=dlg.querySelector('strong'),grid=dlg.querySelector('.sal-days');
@@ -78,11 +134,12 @@
   dlg.addEventListener('click',e=>{if(e.target===dlg){const b=dlg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dlg.close()}});
   function open(e){
     e.preventDefault();if(field.disabled||dlg.open)return;
-    field.min=now();
+    refresh();field.min=now();
     month=at((field.value>=field.min?field.value:field.min).slice(0,7)+'-01');
     render();dlg.showModal();
     (grid.querySelector('[aria-pressed=true]')||grid.querySelector(':enabled')||next).focus({preventScroll:true});
   }
+  refreshDialog=()=>{if(dlg.open){const active=document.activeElement?.dataset.day;render();if(active)grid.querySelector('[data-day="'+active+'"]')?.focus({preventScroll:true})}};
   trigger.onclick=open;
   trigger.hidden=false;root.classList.add('sal-ready');
   field.addEventListener('click',open);

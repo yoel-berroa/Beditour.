@@ -47,7 +47,7 @@
     if(!done){
       if(boat&&!form.contains(pickup)){
         const fields=$('bt-fields');
-        const parts=[date,pickup,$('zone')].map(input=>input.closest('label'));
+        const parts=[date.closest('[data-salidas]'),pickup.closest('label'),$('zone').closest('label')];
         fields.prepend(...parts);
         pickup.required=true;pickup.minLength=2;pickup.maxLength=200;
         $('zone').maxLength=120;
@@ -57,7 +57,7 @@
     panel.scrollIntoView({behavior:'smooth',block:'start'});
   }
   start.addEventListener('click',show);
-  if(!boat){date.addEventListener('input',update);date.addEventListener('change',update)}
+  {date.addEventListener('input',update);date.addEventListener('change',update)}
   controls.addEventListener('change',update);
   controls.querySelectorAll('.qty-btn,.vehicle-btn').forEach(button=>button.addEventListener('click',update));
   form.addEventListener('submit',async event=>{
@@ -66,9 +66,9 @@
     const {info,valid}=quote();
     if(!valid){update();return}
     const data=new FormData(form);
-    const body={...info,customer_name:$('bt-name').value.trim(),excursion_date:date.value,pickup:pickup.value.trim(),
+    const body={...info,invite:window.bookingInvite(),customer_name:$('bt-name').value.trim(),excursion_date:date.value,pickup:pickup.value.trim(),
       email:$('bt-email').value.trim(),whatsapp:$('bt-phone').value.replace(/[\s().-]/g,''),
-      whatsapp_opt_in:$('bt-wa').checked, payment_method:data.get('payment_method'),website:data.get('website')};
+      whatsapp_opt_in:$('bt-wa').checked, payment_method:boat?'request':data.get('payment_method'),website:data.get('website')};
     const note=$('bt-status');
     if(!/^\+[1-9]\d{6,14}$/.test(body.whatsapp)){note.textContent='Incluye el código de país. Ejemplo: +1 809 000 0000.';$('bt-phone').focus();return}
     if(body.customer_name.split(/\s+/).length<2){note.textContent='Escribe tu nombre y apellido.';$('bt-name').focus();return}
@@ -86,6 +86,11 @@
       const method=body.payment_method==='paypal'?'PayPal':body.payment_method==='card'?'Tarjeta':'Efectivo';
       $('bt-code').textContent=saved.reference;
       $('bt-detail').textContent=[title+' · '+body.excursion_date.split('-').reverse().join('/'), 'Personas: '+saved.passenger_count+' · '+usd(saved.total_usd),'Reserva: '+status,'Pago: '+method+' · '+(saved.payment_status==='paid'?'Ejecutado':'Pendiente')].join('\n');
+      if(boat){
+        $('bt-detail').textContent=[title+' · '+body.excursion_date.split('-').reverse().join('/'),'Personas: '+saved.passenger_count+' · '+usd(saved.total_usd),
+        'Sin cobro. Anticipo del 40 % después de aprobar la disponibilidad: '+usd(saved.total_usd*2/5)+'.','Guarda el enlace de seguimiento para consultar la respuesta y acceder al pago si se aprueba.'].join('\n');
+        if(saved.tracking){$('bt-track').href='/pago#solicitud='+saved.tracking;$('bt-track').hidden=false}
+      }
       const pp=$('bt-pay-online');
       pp.hidden=!saved.paypal_link;
       if(saved.paypal_link){
@@ -97,7 +102,7 @@
       form.hidden=true;$('bt-receipt').hidden=false;start.textContent='Ver mi solicitud';
       show();
     }catch{note.textContent='No pudimos comprobar si la solicitud se guardó. Reintenta con los mismos datos para evitar duplicados.'}
-    finally{busy=false;enabled.forEach(n=>n.disabled=false);submit.textContent='Enviar solicitud de reserva';if(done){controls.querySelectorAll('input,button,select').forEach(n=>n.disabled=n!==start)}else updateAfterFailure()}
+    finally{busy=false;enabled.forEach(n=>n.disabled=false);submit.textContent=boat?'Solicitar disponibilidad':'Confirmar reserva';if(done){controls.querySelectorAll('input,button,select').forEach(n=>n.disabled=n!==start)}else updateAfterFailure()}
   });
   function updateAfterFailure(){const message=$('bt-status').textContent;update();$('bt-status').textContent=message}
   $('bt-again').addEventListener('click',e=>{e.preventDefault();location.reload()});
