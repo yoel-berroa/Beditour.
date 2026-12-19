@@ -82,6 +82,7 @@
       const saved=await response.json().catch(()=>null);
       if(!response.ok||!saved?.ok||!saved.reference){note.textContent=saved?.message||'No pudimos verificar tu solicitud. Vuelve a intentar con los mismos datos.';return}
       done=true;
+      window.dispatchEvent(new CustomEvent("bt-registered",{detail:{proof:last.id,ref:saved.reference}}));
       const status=({pending:'Pendiente de confirmación',confirmed:'Confirmada',cancelled:'Cancelada',completed:'Completada'})[saved.reservation_status];
       const method=body.payment_method==='paypal'?'PayPal':body.payment_method==='card'?'Tarjeta':'Efectivo';
       $('bt-code').textContent=saved.reference;
