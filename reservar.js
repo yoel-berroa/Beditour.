@@ -67,7 +67,7 @@
     if(!valid){update();return}
     const data=new FormData(form);
     const body={...info,invite:window.bookingInvite(),customer_name:$('bt-name').value.trim(),excursion_date:date.value,pickup:pickup.value.trim(),
-      email:$('bt-email').value.trim(),whatsapp:$('bt-phone').value.replace(/[\s().-]/g,''),
+      email:$('bt-email').value.trim(),whatsapp:window.beditoursPhone ? window.beditoursPhone() : $('bt-phone').value.replace(/[\s().-]/g,''),
       notes:'Idioma: '+data.get('notice_lang'),whatsapp_opt_in:$('bt-wa').checked, payment_method:boat?'request':data.get('payment_method'),website:data.get('website')};
     const note=$('bt-status');
     if(!/^\+[1-9]\d{6,14}$/.test(body.whatsapp)){note.textContent='Incluye el código de país. Ejemplo: +1 809 000 0000.';$('bt-phone').focus();return}

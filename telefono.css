@@ -1,0 +1,24 @@
+/* Shared booking field. Retain the plain international input without JS. */
+.bt-dial{min-width:0;color:#143b40}
+.bt-dial>label{display:block}
+.bt-dial .bt-dial-row{display:flex;gap:7px;align-items:stretch;margin-top:7px;min-width:0}
+.bt-dial .bt-dial-row input[type=tel]{box-sizing:border-box;width:0;min-width:0;flex:1;margin:0;min-height:48px;font:400 16px system-ui;padding:10px;letter-spacing:normal}
+.bt-dial .bt-dial-row .bt-dial-open{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:7px;white-space:pre;min-height:48px;width:auto;padding:8px 10px;margin:0;border-radius:10px;border:1px solid #97c9bf;background:#eff9f6;color:#074d48;font:650 16px system-ui;cursor:pointer}
+.bt-dial .bt-dial-open::after{content:"";border:solid currentColor;border-width:0 2px 2px 0;width:6px;height:6px;transform:translateY(-2px) rotate(45deg)}
+.bt-dial #bt-dial-hint{font:400 12.5px/1.45 system-ui;display:block;color:#496962;overflow-wrap:anywhere;margin:5px 0 0}
+.bt-dial #bt-dial-hint.bt-dial-error{color:#a02020}
+#bt-dial-dialog{box-sizing:border-box;background:#fff;width:min(94vw,430px);height:min(76vh,550px);height:min(78dvh,550px);max-height:90dvh;overflow:hidden;margin:auto;border:0;border-radius:20px;padding:16px 12px 10px;color:#123e44;box-shadow:0 12px 60px #003d4640;font:400 16px/1.35 system-ui}
+#bt-dial-dialog[open]{display:flex;flex-direction:column;gap:10px}
+#bt-dial-dialog::backdrop{background:#052d37a6}
+#bt-dial-dialog .bt-dial-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-left:6px;font-size:17px}
+#bt-dial-dialog button{cursor:pointer;background:white;border:none;color:inherit;font:inherit;padding:0;box-sizing:border-box}
+#bt-dial-dialog .bt-dial-head button{background:#eff8f5;border-radius:50%;font-size:25px;flex:0 0 42px;height:42px}
+#bt-dial-dialog input{box-sizing:border-box;width:calc(100% - 8px);margin:0 4px;padding:12px;min-height:46px;font:inherit;color:inherit;border-radius:11px;border:1px solid #93bdb4;background:#fff}
+#bt-dial-dialog .bt-dial-results{overflow:auto;min-height:0;overscroll-behavior:contain;padding:3px;scrollbar-width:thin}
+#bt-dial-dialog .bt-dial-results button{display:grid;grid-template-columns:30px 1fr auto;text-align:left;align-items:center;width:100%;gap:9px;min-height:50px;padding:9px;border-radius:10px}
+#bt-dial-dialog .bt-dial-results button span:first-child{font-size:22px}
+#bt-dial-dialog .bt-dial-results b{color:#07685f;font-variant-numeric:tabular-nums}
+#bt-dial-dialog .bt-dial-results button:is(:hover,[aria-pressed=true]){background:#e2f5ee;color:#064e48}
+#bt-dial-dialog :focus-visible,.bt-dial .bt-dial-row :focus-visible{outline:2px solid #08786f;outline-offset:1px}
+body:has(#bt-dial-dialog[open]){overflow:hidden}
+@media(max-width:370px){.bt-dial .bt-dial-row .bt-dial-open{font-size:15px;gap:5px;padding:7px}.bt-dial .bt-dial-row input[type=tel]{padding:8px}}
