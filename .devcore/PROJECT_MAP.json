@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "base_commit": "df14c338345b0f1fa9ef72a27c036279455d3b7f",
+  "base_commit": "9a3cae37bbedbba2eb3b362b8e95ad7b259d2f3b",
   "modules": [
     {
       "id": "ai-core",
       "nombre": "BEDITOURS AI 2.0",
       "proposito": "Coordinar crecimiento orgánico y sus motores",
-      "estado": "Ciclos recientes correctos y nueve pruebas de controlador; fuentes externas pendientes; nueva ruta VIP registrada en código, redeploy de inventario pendiente.",
+      "estado": "Growth-cycle v10 activo, inventario incluye Saona Vip 4 playas; fuentes externas pendientes. Ciclos existentes conservados.",
       "archivos": [
         "supabase/functions/growth-cycle",
         "crecimiento.js",
@@ -57,18 +57,17 @@
         "tests/growth.sql",
         "tests/growth_ui.py"
       ],
-      "ultima_modificacion": "2026-12-20T14:14:34-04:00",
-      "ultima_verificacion": "2026-12-20T04:47:33-04:00",
+      "ultima_modificacion": "2026-12-20T14:24:10-04:00",
+      "ultima_verificacion": "2026-12-20T14:24:10-04:00",
       "tareas_pendientes": [
-        "OP-05",
-        "VIP-02"
+        "OP-05"
       ],
       "documentacion": ".devcore/modules/ai-core.md",
       "documentacion_reutilizada": [
         "supabase/GROWTH.md",
         "supabase/INFORME-AI-2.0.md"
       ],
-      "base_commit": "df14c338345b0f1fa9ef72a27c036279455d3b7f"
+      "base_commit": "9a3cae37bbedbba2eb3b362b8e95ad7b259d2f3b"
     },
     {
       "id": "seo",
@@ -237,7 +236,7 @@
       "id": "reservations",
       "nombre": "Reservas y catálogo",
       "proposito": "Disponibilidad, cupos, precios, formularios, privadas y catálogo",
-      "estado": "Saona Vip 4 playas publicada; precios, calendario y cotizador comprobados; reserva/cobro real no efectuados",
+      "estado": "Saona Vip 4 playas publicada y verificada; flujo integral de reserva y pago simulado correcto (sin captura real).",
       "archivos": [
         "index.html",
         "isla-saona.html",
@@ -321,25 +320,25 @@
         "tests/catalog.py",
         "tests/ui.py",
         "tests/saona-vip-quote.mjs",
-        "tests/saona-vip.py"
+        "tests/saona-vip.py",
+        "tests/saona-vip-payment-e2e.mjs"
       ],
-      "ultima_modificacion": "2026-12-20T14:14:34-04:00",
-      "ultima_verificacion": "2026-12-20T14:14:34-04:00",
+      "ultima_modificacion": "2026-12-20T14:24:10-04:00",
+      "ultima_verificacion": "2026-12-20T14:24:10-04:00",
       "tareas_pendientes": [
-        "OP-06",
-        "VIP-01"
+        "OP-06"
       ],
       "documentacion": ".devcore/modules/reservations.md",
       "documentacion_reutilizada": [
         "supabase/README.md"
       ],
-      "base_commit": "df14c338345b0f1fa9ef72a27c036279455d3b7f"
+      "base_commit": "9a3cae37bbedbba2eb3b362b8e95ad7b259d2f3b"
     },
     {
       "id": "payments",
       "nombre": "Pagos",
       "proposito": "Cobro regular, anticipo privado, recibos y sandbox",
-      "estado": "Pruebas controladas correctas; Live y sandbox activos; elegibilidad real invitado/captura sin verificar",
+      "estado": "Pruebas controladas correctas; VIP reserva a captura simulada, total y no duplicación verificados; Live y sandbox activos, elegibilidad real invitado/captura real sin probar.",
       "archivos": [
         "pago.html",
         "pago.js",
@@ -379,10 +378,11 @@
       "pruebas": [
         "tests/payments.mjs",
         "tests/reservas.sql",
-        "tests/ui.py"
+        "tests/ui.py",
+        "tests/saona-vip-payment-e2e.mjs"
       ],
       "ultima_modificacion": null,
-      "ultima_verificacion": "2026-12-20T04:47:33-04:00",
+      "ultima_verificacion": "2026-12-20T14:24:10-04:00",
       "tareas_pendientes": [
         "OP-07"
       ],
@@ -390,7 +390,7 @@
       "documentacion_reutilizada": [
         "supabase/README.md"
       ],
-      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+      "base_commit": "9a3cae37bbedbba2eb3b362b8e95ad7b259d2f3b"
     },
     {
       "id": "telegram",

@@ -1,23 +1,13 @@
 {
-  "estado": "Saona Vip 4 playas publicada y calendario/precios verificados; prueba de reserva/cobro y redeploy de growth pendientes",
-  "updated_at": "2026-12-20T14:14:34-04:00",
+  "estado": "Saona Vip 4 playas publicada; inventario SEO en producción y prueba integral simulada verificados",
+  "updated_at": "2026-12-20T14:24:10-04:00",
   "rama": "main",
-  "baseline_commit": "df14c338345b0f1fa9ef72a27c036279455d3b7f",
-  "ultimo_avance": "Página y tarjeta visibles, cotización 175 USD para adulto+niño+bebé, selección de fecha y opciones de efectivo/tarjeta/PayPal visibles. BD y Edge v19/v13 verificadas. Ocho excursiones en catálogo.",
+  "baseline_commit": "9a3cae37bbedbba2eb3b362b8e95ad7b259d2f3b",
+  "ultimo_avance": "Growth-cycle v10 activo con ruta VIP, JWT y demás fuentes conservados. Reserva efectiva y orden/captura simuladas con tarjeta y PayPal, total US$175, sin duplicados ni gastos; prueba guardada. No se hizo captura real ni aviso real.",
   "archivos_modificados": [
-    "index.html",
-    "saona-vip-4-playas.html",
-    "assets/saona-vip/",
-    "salidas.js",
-    "admin-reservas.html",
-    "sitemap.xml",
-    "supabase/functions/create-reservation/index.ts",
-    "supabase/functions/saona-availability/index.ts",
-    "supabase/functions/growth-cycle/controller.ts",
-    "supabase/migrations/20261220181055_beditours_saona_vip_4_playas.sql",
-    "tests/saona-vip.py",
-    "tests/saona-vip-quote.mjs"
+    "tests/saona-vip-payment-e2e.mjs",
+    ".devcore/"
   ],
-  "cambios": "Nuevo tour independiente con 18 fotografías reales, video optimizado, itinerario de 10 paradas, bebidas ilimitadas y precios/orígenes/días/plazas expresamente autorizados; sin cambiar otras excursiones, cobros ni cron.",
-  "despliegue": "Commit de publicación bdb6e3c20ba44456ec8858c96fc94955000841d7 (CI 50661454508 success); Cloudflare ficha/catálogo verificados en navegador; contador corregido en df14c338345b0f1fa9ef72a27c036279455d3b7f; migración 20261220181055; create-reservation v19 y saona-availability v13 ACTIVE, JWT conservado y fuente comprobada. Growth-cycle permanece v9: redeploy de inventario pendiente."
+  "cambios": "Propietario autorizó redeploy exclusivo del inventario y seleccionó prueba sin dinero real. Sin cron nuevo, sin cambio de credenciales, proveedores o reglas comerciales.",
+  "despliegue": "Growth-cycle v10 ACTIVE y fuente verificada idéntica a main (solo ruta VIP añadida respecto a v9). Código de reserva v19, pago v13 y avisos v8 comparados con main; prueba E2E con dependencias simuladas. Página previamente comprobada en Cloudflare. Sin cobro real."
 }

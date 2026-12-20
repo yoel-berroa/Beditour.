@@ -9,3 +9,6 @@
 **Pruebas disponibles:** tests/payments.mjs, tests/reservas.sql, tests/ui.py (resultados en TEST_STATUS.json).
 **Pendientes / problemas:** OP-07
 **Documentación existente:** supabase/README.md; no duplicar procedimientos. Consultar DECISIONS.md solo si corresponde.
+
+## 2026-12-20T14:24:10-04:00: QA VIP
+Prueba Node de reserva a estado pagado con DB/proveedor interceptados: efectivo, tarjeta y PayPal; captura única y validación importe. Sin pago real ni prueba de elegibilidad invitado del proveedor.

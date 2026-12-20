@@ -421,7 +421,7 @@
     "modulo": "reservations",
     "descripcion": "Publicar Saona Vip 4 playas con reservas directas",
     "prioridad": "Alta",
-    "estado": "Desplegada",
+    "estado": "Verificada",
     "dependencias": [],
     "archivos": [
       "saona-vip-4-playas.html",
@@ -430,7 +430,8 @@
       "admin-reservas.html",
       "supabase/migrations/20261220181055_beditours_saona_vip_4_playas.sql",
       "supabase/functions/create-reservation",
-      "supabase/functions/saona-availability"
+      "supabase/functions/saona-availability",
+      "tests/saona-vip-payment-e2e.mjs"
     ],
     "criterios_aceptacion": [
       "Ficha pública y tarjeta de catálogo; 18 fotos, video; tarifa 105/70/0 y orígenes Punta Cana y Bayahibe; lunes/miércoles/viernes, cierre 23:59, 25/12 y 1/1 bloqueados, 999 plazas independientes; pago regular"
@@ -439,20 +440,19 @@
       "tests/catalog.py",
       "tests/saona-vip-quote.mjs",
       "tests/saona-vip.py",
-      "Calendario/total y opciones de pago en página real; prueba de reserva y cobro cuando autorizada"
+      "Calendario/total y opciones de pago en página real; prueba de reserva y cobro cuando autorizada",
+      "tests/saona-vip-payment-e2e.mjs (IO interceptada)"
     ],
-    "bloqueos": [
-      "No se realizó una reserva ni cobro real; falta prueba E2E controlada"
-    ],
-    "actualizada": "2026-12-20T14:14:34-04:00",
-    "siguiente_accion": "Validar una reserva controlada sin enviar avisos a clientes y verificar pago real solo con autorización. No repetir publicación."
+    "bloqueos": [],
+    "actualizada": "2026-12-20T14:24:10-04:00",
+    "siguiente_accion": "Completada la prueba controlada sin dinero real elegida por el propietario; no efectuar cobro real. La prueba de captura real/invitado sigue separada en OP-07."
   },
   {
     "id": "VIP-02",
     "modulo": "ai-core",
     "descripcion": "Actualizar inventario de rutas en growth-cycle en producción",
     "prioridad": "Media",
-    "estado": "Bloqueada",
+    "estado": "Verificada",
     "dependencias": [],
     "archivos": [
       "supabase/functions/growth-cycle/controller.ts"
@@ -463,10 +463,8 @@
     "pruebas_requeridas": [
       "Comprobar fuente desplegada frente a main, sin ejecutar ciclo manual"
     ],
-    "bloqueos": [
-      "Redeploy de growth-cycle pendiente de autorización específica"
-    ],
-    "actualizada": "2026-12-20T14:14:34-04:00",
-    "siguiente_accion": "Solicitar autorización específica para desplegar exclusivamente el cambio de inventario de rutas. La ficha ya tiene sitemap, canonical y Signal; conservar coordinador actual."
+    "bloqueos": [],
+    "actualizada": "2026-12-20T14:24:10-04:00",
+    "siguiente_accion": "Growth-cycle v10 ACTIVE; fuente exacta comprobada, única modificación es la ruta VIP. Mantener el ciclo cron vigente."
   }
 ]

@@ -12,3 +12,6 @@
 
 ## 2026-12-20T14:14:34-04:00: Saona Vip 4 playas
 Ficha /saona-vip-4-playas; migración supabase/migrations/20261220181055_beditours_saona_vip_4_playas.sql; reserva directa, capacidad independiente 999 por salida, calendario lunes/miércoles/viernes, festivos y cierre 23:59. Edge v19/v13 activos con JWT; formulario, total y calendario verificados en navegador real. No se hizo reserva/cobro real. VIP-01.
+
+## 2026-12-20T14:24:10-04:00: cierre VIP-01
+El propietario eligió prueba sin dinero real. Node 24 ejecutó los handlers de reserva v19 y PayPal v13 con DB/proveedor en memoria: efectivo, tarjeta y PayPal; importe US$175, tres pasajeros, rechazo de valores alterados/días inválidos/aforo, deduplicación y captura única. Sin reserva o aviso real. OP-07 conserva verificación irreversiblemente real pendiente.

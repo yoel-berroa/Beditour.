@@ -8,3 +8,5 @@
 - 2026-12-20T04:50:42-04:00 — Despliegue confirmado: CI 50603795271 correcta, Cloudflare entrega panel con acceso protegido, Telegram v15 activo. Verificación de propietario pendiente; actualización del snapshot después del commit de memoria.
 
 - 2026-12-20T14:14:34-04:00: Saona Vip 4 playas publicada con 18 fotos, video, precios, cupos y calendario; ficha y cotizador verificados, migración y Edge v19/v13 activas. Sin reserva/cobro real, cron nuevo ni nuevo gasto. Growth-cycle redeploy pendiente.
+
+- 2026-12-20T14:24:10-04:00: Growth-cycle v10 ACTIVE y fuente verificada, única ruta añadida VIP. Prueba E2E de reserva y pago en memoria correcta por US$175, efectivo/tarjeta/PayPal, sin dinero real ni avisos. VIP-01 y VIP-02 cerradas; OP-07 conserva prueba real pendiente.

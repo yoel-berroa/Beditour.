@@ -62,8 +62,8 @@
     },
     {
       "id": "LIMIT-13",
-      "estado": "Abierta",
-      "descripcion": "Growth-cycle v9 no incorpora la nueva ruta a su inventario hasta un redeploy autorizado (VIP-02); SEO técnico y catálogo públicos, Signal adaptado."
+      "estado": "Resuelta",
+      "descripcion": "Growth-cycle v10 activo; nueva ruta en inventario de código desplegado y fuente comprobada."
     }
   ]
 }

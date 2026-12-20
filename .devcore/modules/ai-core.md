@@ -9,3 +9,6 @@
 **Pruebas disponibles:** tests/growth-controller.ts, tests/growth.sql, tests/growth_ui.py (resultados en TEST_STATUS.json).
 **Pendientes / problemas:** OP-05
 **Documentación existente:** supabase/GROWTH.md, supabase/INFORME-AI-2.0.md; no duplicar procedimientos. Consultar DECISIONS.md solo si corresponde.
+
+## 2026-12-20T14:24:10-04:00: inventario VIP
+Growth-cycle v10 ACTIVE; rutas incluyen /saona-vip-4-playas. Cambio aislado de inventario; cron, proveedores, JWT y demás código intactos. VIP-02 verificada.

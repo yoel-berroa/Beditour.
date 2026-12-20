@@ -12,3 +12,6 @@
 
 ## 2026-12-20T14:14:34-04:00: Saona Vip 4 playas
 Canonical, datos estructurados, sitemap y catálogo actualizados. Signal acepta la ruta. Inventario de growth-cycle actualizado en código; v9 operativo conservado, redeploy pendiente VIP-02.
+
+## 2026-12-20T14:24:10-04:00: cierre VIP-02
+Growth-cycle v10 ACTIVE, verificación JWT conservada. Comparación del código v9/v10: única diferencia, agregar /saona-vip-4-playas al array de rutas. Todos los archivos activos coinciden con main. No se ejecutó el ciclo manualmente.

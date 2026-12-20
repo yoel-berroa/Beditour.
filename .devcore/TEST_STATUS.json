@@ -234,16 +234,23 @@
     {
       "id": "VIP-E2E",
       "modulo": "reservations",
-      "resultado": "Pendiente",
-      "fecha": "2026-12-20T14:14:34-04:00",
-      "detalle": "Reserva real, notificaciones y captura de pago no efectuadas."
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T14:24:10-04:00",
+      "detalle": "Prueba elegida por propietario sin dinero real: tests/saona-vip-payment-e2e.mjs. 3 reservas en memoria, 2 capturas simuladas de US$175, precio/origen/fecha/cupo, duplicados y manipulación rechazados. No se ejecutó pago real ni PayPal Sandbox remoto."
     },
     {
       "id": "VIP-GROWTH",
       "modulo": "ai-core",
-      "resultado": "Pendiente",
-      "fecha": "2026-12-20T14:14:34-04:00",
-      "detalle": "Inventario de rutas actualizado en código y Signal actualizado; growth-cycle v9 permanece activo; redeploy no autorizado por revisión."
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T14:24:10-04:00",
+      "detalle": "Growth-cycle v10 ACTIVE, JWT verificado, archivos activos coinciden con main; única diferencia v9/v10 es nueva ruta. No se ejecutó manualmente Cron."
+    },
+    {
+      "id": "VIP-REG-PAY",
+      "modulo": "payments",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T14:24:10-04:00",
+      "detalle": "Node 24 tests/payments.mjs y tests/saona-vip-quote.mjs correctos: 10 tarifas privadas, tarjeta invitada simulada, 40%, consentimiento y plantillas con proveedores simulados, VIP 105/70/0."
     }
   ],
   "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."

@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-12-20T14:14:34-04:00",
+  "verified_at": "2026-12-20T14:24:10-04:00",
   "supabase": {
     "status": "ACTIVE_HEALTHY",
     "edge_functions": [
@@ -53,7 +53,7 @@
       },
       {
         "slug": "growth-cycle",
-        "version": 9,
+        "version": 10,
         "verify_jwt": true,
         "status": "ACTIVE"
       },
@@ -86,7 +86,7 @@
     "repo": "yoel-berroa/Beditour.",
     "branch": "main",
     "visibility": "public",
-    "base_commit": "df14c338345b0f1fa9ef72a27c036279455d3b7f"
+    "base_commit": "9a3cae37bbedbba2eb3b362b8e95ad7b259d2f3b"
   },
   "cloudflare": {
     "status": "Saona Vip 4 playas servida y tarjeta visible; panel Control Center previamente comprobado",
