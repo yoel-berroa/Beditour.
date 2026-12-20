@@ -1,0 +1,62 @@
+"""Targeted offline browser test; never sends real bookings or payments."""
+from pathlib import Path
+from urllib.parse import urlparse
+from playwright.sync_api import sync_playwright
+import os
+root=Path(__file__).resolve().parents[1]
+slug='saona-vip-4-playas'
+with sync_playwright() as pw:
+ browser=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'),headless=True,args=['--no-sandbox'])
+ ctx=browser.new_context(viewport={'width':390,'height':840},timezone_id='Asia/Tokyo',locale='es-DO')
+ page=ctx.new_page()
+ calls=[];errors=[]
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ def mock(route):
+  req=route.request; u=urlparse(req.url); p=u.path
+  if u.hostname=='beditours.com':
+   f=root/(p[1:]+('' if '.' in p else '.html'))
+   return route.fulfill(path=f) if f.is_file() else route.fulfill(status=204)
+  if not u.hostname.endswith('.supabase.co'):return route.abort()
+  def respond(obj):return route.fulfill(json=obj,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*','Access-Control-Allow-Methods':'GET,POST,OPTIONS'})
+  if req.method=='OPTIONS':return respond({})
+  body=req.post_data_json or {}
+  if p.endswith('/saona-availability'):
+   assert body['tour']==slug
+   return respond(dict(ok=True,clock='2026-12-20T14:00:00',cutoff='23:59',blocked=[]))
+  if p.endswith('/paypal-live'):return respond(dict(ok=True,enabled=True))
+  if p.endswith('/create-reservation'):
+   calls.append(body);return respond(dict(ok=True,reference='BED-TEST',passenger_count=3,total_usd=175,reservation_status='confirmed',payment_status='pending'))
+  return respond({})
+ page.route('**/*',mock)
+ page.goto('https://beditours.com/'+slug)
+ assert page.title().startswith('Saona Vip 4 playas')
+ assert page.locator('h1').inner_text()=='Saona Vip 4 playas'
+ assert page.locator('.cat-itinerary-list li').count()==10
+ assert page.locator('.vip-photos img').count()==17
+ assert page.locator('video source').count()==1
+ assert page.locator('#total').inner_text()=='Total: US$105'
+ page.select_option('#origin','Bayahibe')
+ page.click('[data-group=child][data-delta="1"]')
+ page.click('[data-group=baby][data-delta="1"]')
+ assert page.locator('#total').inner_text()=='Total: US$175'
+ page.click('#bt-start')
+ page.wait_for_function("document.body.innerText.includes('Cierre el día anterior')")
+ page.locator('[data-salidas] button').first.click()
+ day=lambda d:page.locator(f'[data-day="2026-12-{d}"]')
+ for d in ('21','23','28','30'):assert day(d).is_enabled(),d
+ for d in ('22','24','25','26','27','29','31'):assert day(d).is_disabled(),d
+ day('23').click()
+ assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
+ page.fill('#bt-pickup','Hotel prueba')
+ page.fill('#bt-phone','+18095550123')
+ page.fill('#bt-email','qa@example.invalid')
+ page.fill('#bt-name','Prueba Interna')
+ page.check('input[value=cash]')
+ page.click('#bt-submit')
+ page.wait_for_selector('#bt-receipt')
+ assert calls[-1]['tour']==slug and calls[-1]['origin']=='Bayahibe'
+ assert [calls[-1][n] for n in ('adults','children','infants')]==[1,1,1]
+ assert calls[-1]['excursion_date']=='2026-12-23'
+ assert not errors,errors
+ print('VIP: móvil, fotos, video, precios, calendario, formulario y respuesta simulada OK')
+ browser.close()
