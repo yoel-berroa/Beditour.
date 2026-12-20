@@ -7,6 +7,8 @@ from urllib.parse import urljoin, urlsplit
 import re, json, sys
 from xml.etree import ElementTree as XML
 origin='https://beditours.com'
+langs=['es','en','fr','pt','it','de']
+private={'/pago','/admin-reservas',*('/'+l+'/pago' for l in langs[1:])}
 class Page(HTMLParser):
  def __init__(self,filename):
   super().__init__()
@@ -15,6 +17,7 @@ class Page(HTMLParser):
   self.tags=[]
   self.feed(self.s)
   self.path='/' if filename.stem=='index' else '/'+filename.stem
+  if filename.parent.name in langs[1:]:self.path='/'+filename.parent.name+self.path
   self.url=origin+self.path
   self.lang=self.first('html').get('lang','')
   self.alts={a.get('hreflang'):a.get('href') for a in self.get('link') if a.get('rel')=='alternate' and a.get('hreflang')}
@@ -34,36 +37,44 @@ class Page(HTMLParser):
    assert 'alt' in img and int(img['width'])>0 and int(img['height'])>0,(self.path,img)
   for a in self.get('a'):
    u=urlsplit(urljoin(self.url,a.get('href','')))
-   if u.netloc!='beditours.com' or u.path.startswith('/assets/') or u.path in ['/admin-reservas','/pago']:continue
+   if u.netloc!='beditours.com' or u.path.startswith('/assets/') or u.path in private:continue
    assert u.path in pages,(self.path,u.path)
    if u.fragment:assert u.fragment in pages[u.path].ids,(self.path,u.fragment)
-  if self.alts:
+  if True:
+   assert set(self.alts)==set(langs+['x-default'])
    assert self.alts.get(self.lang)==self.url and 'x-default' in self.alts
    for lang,url in self.alts.items():
     target=pages[urlsplit(url).path]
     assert target.url==url and (lang=='x-default' or target.lang==lang) and target.alts==self.alts
-pages={p.path:p for p in (Page(f) for f in sorted(Path('.').glob('*.html')) if f.stem not in ('admin-reservas','pago','404'))}
+pages={p.path:p for p in (Page(f) for f in sorted([*Path('.').glob('*.html'),*(p for l in langs[1:] for p in Path(l).glob('*.html'))]) if f.stem not in ('admin-reservas','pago','404'))}
 for p in pages.values():p.check()
 assert len({p.title for p in pages.values()})==len(pages)
 assert len({p.desc for p in pages.values()})==len(pages)
-for name in ['pago','admin-reservas']:
+for name in [p.lstrip('/') for p in private]:
  h=Path(name+'.html').read_text()
  assert 'noindex' in h and '/medicion.js' not in h
 inventory=set(json.loads(re.search(r'const routes=(\[.*?\]);',Path('supabase/functions/growth-cycle/controller.ts').read_text())[1]))
-assert set(pages)==inventory
+assert set(pages)==inventory|{'/'+l+p for l in langs[1:] for p in inventory}
 sitemap=Path('sitemap.xml')
 robots=Path('robots.txt')
 policy='User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n'
 if '--write' in sys.argv:
  ns='http://www.sitemaps.org/schemas/sitemap/0.9'
+ xhtml='http://www.w3.org/1999/xhtml'
+ XML.register_namespace('xhtml',xhtml)
  root=XML.Element('urlset',xmlns=ns)
  for path in sorted(pages):
-  XML.SubElement(XML.SubElement(root,'url'),'loc').text=origin+path
+  item=XML.SubElement(root,'url')
+  XML.SubElement(item,'loc').text=origin+path
+  for lang,href in pages[path].alts.items():XML.SubElement(item,'{'+xhtml+'}link',rel='alternate',hreflang=lang,href=href)
  XML.indent(root)
  sitemap.write_text('<?xml version="1.0" encoding="UTF-8"?>\n'+XML.tostring(root,encoding='unicode')+'\n')
  if robots.exists() and robots.read_text().strip()!=policy.strip():raise ValueError('Custom robots policy requires manual review')
  robots.write_text(policy)
 locs=[i.text for i in XML.parse(sitemap).findall('.//{*}loc')]
 assert sorted(locs)==sorted(p.url for p in pages.values())
+for item in XML.parse(sitemap).findall('.//{*}url'):
+ page=pages[urlsplit(item.find('{*}loc').text).path]
+ assert {a.get('hreflang'):a.get('href') for a in item.findall('{*}link')}==page.alts
 assert robots.read_text().strip()==policy.strip()
 print(len(pages),'public pages validated; no private routes in sitemap')

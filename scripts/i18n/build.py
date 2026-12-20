@@ -1,0 +1,209 @@
+"""Build reviewed static localized pages and UI scripts from the Spanish source.
+Requires Python 3 and lxml; runtime is static, with no translation service or fees.
+Run from any directory: python scripts/i18n/build.py
+"""
+from pathlib import Path
+import re,json,html as esc
+from urllib.parse import urlsplit,urlunsplit
+from lxml import html
+from xml.etree import ElementTree as XML
+ROOT=Path(__file__).resolve().parents[2]; D=Path(__file__).parent
+SITE='https://beditours.com'; LANGS=['es','en','fr','pt','it','de']
+NAMES=['Español','English','Français','Português','Italiano','Deutsch']
+LANG_LABEL={'es':'Idioma','en':'Language','fr':'Langue','pt':'Idioma','it':'Lingua','de':'Sprache'}
+SCRIPTS=['reservar.js','salidas.js','telefono.js','pago.js','medicion.js']
+TR=json.loads((D/'translations.json').read_text())
+TEXT=TR['text']; DYN=TR['dynamic']
+PAGES=sorted(p for p in ROOT.glob('*.html') if p.stem not in ('admin-reservas','404'))
+PATHS={'/' if p.stem=='index' else '/'+p.stem:p for p in PAGES}
+PUBLIC=[p for p in PATHS if p!='/pago']
+# Locale-independent proper nouns, brand/product names and currency.
+KEEP=set(['Beditour','Beditours','WhatsApp','PayPal','beditours.com','Buggy','Saona','Catalina','Santo Domingo','Samaná','Punta Cana','Bayahíbe','Bayahibe','Saona Vip 4 playas','Santo Domingo City Tour','Santa Bárbara de Samaná','Cayo Levantado','Canto de la Playa','Playa El Toro','Playa Abanico',*NAMES])
+DAYS={'en':['Mo','Tu','We','Th','Fr','Sa','Su'],'fr':['Lu','Ma','Me','Je','Ve','Sa','Di'],'pt':['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],'it':['Lu','Ma','Me','Gi','Ve','Sa','Do'],'de':['Mo','Di','Mi','Do','Fr','Sa','So']}
+def localized(path,lang):
+ return path if lang=='es' else '/'+lang+path
+def url(path,lang):return SITE+localized(path,lang)
+def translate(s,lang,missing=None):
+ if s is None:return None
+ key=s.strip()
+ if not key:return s
+ if key in TEXT:v=TEXT[key][lang]
+ elif key in KEEP or re.match(r'^US\$[\d,.]+$',key) or not any(c.isalpha() for c in key):return s
+ elif missing is not None:missing.add(key);return s
+ else:return s
+ return s[:len(s)-len(s.lstrip())]+v+s[len(s.rstrip()):]
+def tr_attr(v,lang,missing):
+ if v in TEXT:return TEXT[v][lang]
+ if v in KEEP:return v
+ for prefix in ['Ver foto completa: ','Ampliar foto: ','Fotografías de ']:
+  if v.startswith(prefix):
+   q=v[len(prefix):]
+   if q in TEXT:return TEXT[prefix][lang]+TEXT[q][lang]
+   if q in KEEP:return TEXT[prefix][lang]+q
+ return translate(v,lang,missing)
+def local_href(href,lang,link=True):
+ # Absolute assets fix relative references in nested language directories.
+ if href.startswith('assets/'):return '/'+href
+ if href.startswith('#') or not href:return href
+ u=urlsplit(href)
+ if u.scheme and u.netloc!='beditours.com':return href
+ if u.netloc and u.netloc!='beditours.com':return href
+ path=u.path
+ if not path.startswith('/'):path='/'+path
+ if path.endswith('.html'):path=path[:-5]
+ if path=='/index':path='/'
+ if link and path in PATHS:return urlunsplit((u.scheme,u.netloc,localized(path,lang),u.query,u.fragment))
+ return href
+def nav(path,lang):
+ links=''.join(f'<a href="{localized(path,l)}" hreflang="{l}" lang="{l}" data-bt-language="{l}"'+(' aria-current="page"' if l==lang else '')+'>'+n+'</a>' for l,n in zip(LANGS,NAMES))
+ return '<nav class="bt-language" aria-label="'+LANG_LABEL[lang]+'">'+links+'</nav>'
+def alts(path):
+ return ''.join(f'<link rel="alternate" hreflang="{l}" href="{url(path,l)}">' for l in LANGS)+f'<link rel="alternate" hreflang="x-default" href="{url(path,"es")}">'
+def clean_source(raw):
+ return re.sub(r'<!-- bt-i18n-(head|nav):start -->[\s\S]*?<!-- bt-i18n-\1:end -->','',raw)
+def head_block(path,lang):
+ return '<!-- bt-i18n-head:start -->'+(alts(path) if path!='/pago' else '')+'<link rel="stylesheet" href="/idiomas.css?v=1"><script defer src="/idiomas.js?v=1"></script><!-- bt-i18n-head:end -->'
+def add_chrome(raw,path,lang):
+ raw=raw.replace('</head>',head_block(path,lang)+'</head>',1)
+ block='<!-- bt-i18n-nav:start -->'+nav(path,lang)+'<!-- bt-i18n-nav:end -->'
+ # Payment includes a header; if any future page has none, put the selector before main.
+ return raw.replace('</header>',block+'</header>',1) if '</header>' in raw else raw.replace('<main',block+'<main',1)
+# Translate only known display literals in JS, never identifiers, request keys or backend codes.
+def local_script(src,lang,filename):
+ # match exact quoted strings at once, avoiding cascading replacement or character escaping issues
+ literals={}
+ for k,v in DYN.items():
+  if k in ('Idioma: ','Todos','Todas','Punta Cana','Bayahibe','Santo Domingo','Saona','PayPal','WhatsApp','de ','Snorkeling','República Dominicana'):continue
+  for q in ("'",'"'):
+   literals[q+k+q]=json.dumps(v[lang].replace('\\n','\n'),ensure_ascii=False)
+ if literals:
+  src=re.sub('|'.join(re.escape(k) for k in sorted(literals,key=len,reverse=True)),lambda m:literals[m[0]],src)
+ # translate two controlled HTML fragments (calendar and phone country dialog)
+ def fragment(m):
+  prefix,content=m.group(1),m.group(2)
+  doc=html.fragment_fromstring(content,create_parent='div')
+  for e in doc.iter():
+   if e.text and e.text.strip():
+    key=e.text.strip()
+    if key in TEXT:e.text=translate(e.text,lang)
+   for k in ('aria-label','placeholder','title'):
+    if k in e.attrib:e.set(k,tr_attr(e.get(k),lang,set()))
+  if filename=='salidas.js':
+   days=doc.xpath('.//div[@class="sal-labels"]/span')
+   for e,value in zip(days,DAYS[lang]):e.text=value
+  body=''.join(html.tostring(x,encoding='unicode') for x in doc)
+  return prefix+json.dumps(body,ensure_ascii=False)+';'
+ src=re.sub(r"((?:dlg|dialog)\.innerHTML\s*=\s*)'([^\n]*)';",fragment,src)
+ if filename=='salidas.js':
+  src=src.replace("new Intl.DateTimeFormat('es-DO',","new Intl.DateTimeFormat("+json.dumps(lang)+",")
+ if filename=='telefono.js':
+  src=src.replace("let en;","let en, localizedNames;\n  try { localizedNames = new Intl.DisplayNames(["+json.dumps(lang)+"],{type:'region'}); } catch {}")
+  src=src.replace("name:plans[iso][1]","name:localizedNames?.of(iso)||plans[iso][1]")
+  src=src.replace("plans[iso][1],iso,en?.of(iso),aliases[iso]","plans[iso][1],localizedNames?.of(iso),iso,en?.of(iso),aliases[iso]")
+  src=src.replace("const [code, name] = plans[selected];","const [code, originalName] = plans[selected];const name=localizedNames?.of(selected)||originalName;")
+  src=src.replace("const name = plans[selected][1];","const name = localizedNames?.of(selected)||plans[selected][1];")
+  src=src.replace("result ? plans[result.iso][1] +","result ? (localizedNames?.of(result.iso)||plans[result.iso][1]) +")
+  src=src.replace("localeCompare(b.name,'es')","localeCompare(b.name,"+json.dumps(lang)+")")
+ if filename=='medicion.js':
+  # DB's analytics keeps original route identifiers; actual website language is captured separately.
+  src=src.replace("location.pathname.replace(/\\.html$/,'')","location.pathname.replace(/^\\/(en|fr|pt|it|de)(?=\\/|$)/,'').replace(/\\.html$/,'')")
+  src=src.replace("navigator.language.toLowerCase().slice(0,2)","document.documentElement.lang.toLowerCase().slice(0,2)")
+ if filename in ('pago.js','reservar.js') or filename.endswith('.html'):
+  # Only literal local payment URLs; keep third-party callback behavior, tokens, and payment method unchanged.
+  for prefix in ('"/pago',"'/pago",'"https://beditours.com/pago',"'https://beditours.com/pago"):
+   src=src.replace(prefix,prefix.replace('/pago','/'+lang+'/pago'))
+ return src
+def schema(x,lang,path,title,desc,role=None):
+ if isinstance(x,list):return [schema(v,lang,path,title,desc) for v in x]
+ if isinstance(x,dict):
+  ru=x.get('@type')
+  out={}
+  for k,v in x.items():
+   if k=='inLanguage':out[k]=lang
+   elif k=='@id' and isinstance(v,str) and (v.endswith('#organization') or v.endswith('#website')):out[k]=v
+   elif k=='url' and ru in ('TravelAgency','Organization','WebSite'):out[k]=v
+   elif k in ('url','@id','mainEntityOfPage') and isinstance(v,str) and v.startswith(SITE) and not v.startswith(SITE+'/assets/'):
+    out[k]=local_href(v,lang)
+   elif k in ('description',) and isinstance(v,str):out[k]=translate(v,lang) if v.strip() in TEXT else desc
+   elif k in ('name','headline','text','alternateName') and isinstance(v,str):
+    out[k]=translate(v,lang) if v.strip() in TEXT or v.strip() in KEEP else title.split('|')[0].strip() if ru in ('TouristTrip','WebPage','Article') else v
+   else:out[k]=schema(v,lang,path,title,desc)
+  return out
+ return x
+def build_page(raw,path,lang):
+ original=html.document_fromstring(raw)
+ doc=html.document_fromstring(raw)
+ doc.set('lang',lang)
+ # preserve real select values: existing JS and API expect canonical Spanish origin identifiers.
+ for e in doc.xpath('//option[not(@value)]'):e.set('value',e.text_content().strip())
+ for e in doc.xpath('//select[@name="notice_lang"]/option'):
+  if e.get('value')==lang:e.set('selected','selected')
+  else:e.attrib.pop('selected',None)
+ missing=set()
+ for e in doc.iter():
+  if not isinstance(e.tag,str):continue
+  skip=e.tag in ('script','style','svg') or any(p.tag in ('script','style','svg') for p in e.iterancestors())
+  if not skip:
+   e.text=translate(e.text,lang,missing)
+   e.tail=translate(e.tail,lang,missing)
+  # Attributes with accessible/caption text
+  for attr in ('aria-label','placeholder','alt','title'):
+   if attr in e.attrib:
+    k=e.get(attr)
+    if k not in TEXT and k.startswith('Ver foto completa: ') and k[19:] in TEXT:pass
+    e.set(attr,tr_attr(k,lang,missing))
+  if e.tag=='meta':
+   k=e.get('name') or e.get('property')
+   if k in ('description','og:title','og:description','twitter:title','twitter:description'):e.set('content',translate(e.get('content'),lang,missing))
+   elif k=='og:locale':e.set('content',{'en':'en_US','fr':'fr_FR','pt':'pt_BR','it':'it_IT','de':'de_DE'}[lang])
+   elif k=='og:url':e.set('content',url(path,lang))
+  if e.tag=='link' and e.get('rel')=='canonical':e.set('href',url(path,lang))
+  elif e.tag=='a' and e.get('href'):e.set('href',local_href(e.get('href'),lang))
+  for a in ('src','poster','href'):
+   if e.get(a,'').startswith('assets/'):e.set(a,'/'+e.get(a))
+  if e.tag=='script':
+   src=e.get('src')
+   if src:
+    f=urlsplit(src).path.lstrip('/')
+    if f in SCRIPTS:e.set('src','/assets/i18n/'+lang+'/'+f+('?' + urlsplit(src).query if urlsplit(src).query else ''))
+   elif e.get('type')!='application/ld+json':
+    e.text=local_script(e.text or '',lang,PATHS[path].name)
+ title=doc.xpath('//title')[0].text
+ desc=doc.xpath('//meta[@name="description"]/@content')
+ desc=desc[0] if desc else title
+ for e in doc.xpath('//script[@type="application/ld+json"]'):
+  e.text=json.dumps(schema(json.loads(e.text),lang,path,title,desc),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+ out=html.tostring(doc,encoding='unicode',method='html',doctype='<!doctype html>')
+ return add_chrome(out,path,lang),missing
+def main():
+ all_missing={}
+ for path,p in PATHS.items():
+  raw=clean_source(p.read_text())
+  p.write_text(add_chrome(raw,path,'es'))
+  for lang in LANGS[1:]:
+   new,missing=build_page(raw,path,lang)
+   out=ROOT/lang/p.name;out.parent.mkdir(exist_ok=True)
+   out.write_text(new)
+   for key in missing:all_missing.setdefault(key,set()).add(p.name)
+ for lang in LANGS[1:]:
+  dst=ROOT/'assets'/'i18n'/lang;dst.mkdir(parents=True,exist_ok=True)
+  for filename in SCRIPTS:(dst/filename).write_text(local_script((ROOT/filename).read_text(),lang,filename))
+ # Canonical URL inventory including alternatives, excluding private payment and administration pages.
+ ns='http://www.sitemaps.org/schemas/sitemap/0.9';xhtml='http://www.w3.org/1999/xhtml'
+ XML.register_namespace('xhtml',xhtml)
+ root=XML.Element('urlset',xmlns=ns)
+ for path in sorted(PUBLIC):
+  for lang in LANGS:
+   element=XML.SubElement(root,'url');XML.SubElement(element,'loc').text=url(path,lang)
+   for alt in LANGS:XML.SubElement(element,'{'+xhtml+'}link',rel='alternate',hreflang=alt,href=url(path,alt))
+   XML.SubElement(element,'{'+xhtml+'}link',rel='alternate',hreflang='x-default',href=url(path,'es'))
+ XML.indent(root);(ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n'+XML.tostring(root,encoding='unicode')+'\n')
+ # Duplicate payment privacy headers without altering administrative policy.
+ p=ROOT/'_headers';h=p.read_text().split('# bt-i18n-payment:start')[0].rstrip()
+ pay=h[h.index('/pago\n'):]
+ h+='\n# bt-i18n-payment:start\n'+''.join(pay.replace('/pago','/'+l+'/pago')+'\n' for l in LANGS[1:])+'# bt-i18n-payment:end\n'
+ p.write_text(h)
+ print(f'{len(PUBLIC)*len(LANGS)} public pages, {len(LANGS)} private payment routes, localized booking scripts.')
+ print('Untranslated nonempty strings requiring review:',len(all_missing))
+ for k,v in sorted(all_missing.items()):print(repr(k),','.join(sorted(v)))
+if __name__=='__main__':main()

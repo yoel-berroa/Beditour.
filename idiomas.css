@@ -1,0 +1,5 @@
+.bt-language{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 0 auto;max-width:100%;font:600 12px/1.4 system-ui,sans-serif}
+.bt-language a{display:inline-flex;align-items:center;min-height:32px;padding:4px 8px;border-radius:8px;background:#f4faf8;border:1px solid #c9dfda;text-decoration:none!important;color:#075c57!important;white-space:nowrap}
+.bt-language a[aria-current=page]{background:#075c57;color:#fff!important;border-color:#075c57}
+.bt-language a:focus-visible{outline:2px solid #08786f;outline-offset:2px}
+@media(max-width:760px){.bt-language{margin:4px 0 0;flex-basis:100%;justify-content:flex-start;gap:4px}.bt-language a{padding:3px 7px;min-height:32px}header{flex-wrap:wrap}}

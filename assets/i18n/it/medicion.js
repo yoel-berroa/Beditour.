@@ -1,0 +1,111 @@
+// First-party, session-scoped, opt-in measurement. No requests until an explicit choice.
+(()=>{
+ 'use strict';
+ const page=location.pathname.replace(/^\/(en|fr|pt|it|de)(?=\/|$)/,'').replace(/\.html$/,'').replace(/^\/index$/,'/');
+ if(navigator.globalPrivacyControl||navigator.doNotTrack==='1'||navigator.webdriver||/bot|spider|crawler|lighthouse|headless/i.test(navigator.userAgent)
+   ||new URLSearchParams(location.search).has('sandbox')||['/admin-reservas','/pago'].includes(page))return;
+ const storage='beditours.analitica.1',id='beditours.visita.1';
+ let choice,sid,started=false;
+ try{choice=localStorage.getItem(storage);sid=sessionStorage.getItem(id)}catch{return}
+ const since=id+'.start';
+ try{
+   const t=Number(sessionStorage.getItem(since));
+   if(sid&&(!t||Date.now()-t>=21600000||Date.now()<t)){sid=null;sessionStorage.removeItem(id)}
+ }catch{return}
+ const api='https://hgiiutdstgqdorvdoyww.supabase.co/rest/v1/rpc/beditour_signal';
+ const key='sb_publishable_PeOTc5L7tKs969yJ5WwDeg_BQxC4V1p';
+ const lang=document.documentElement.lang.toLowerCase().slice(0,2);
+ const channel=()=>{
+   const tags=new URLSearchParams(location.search);
+   if(['gclid','gbraid','wbraid','msclkid','dclid','gad_source'].some(k=>tags.has(k))||
+     /^(cpc|ppc|paid|paid[-_ ]?(social|search|shopping|video)|display|cpm|cpa|sem|sponsored|retargeting)$/i.test(tags.get('utm_medium')||''))return 'paid';
+   if(/^(facebook|instagram|tiktok)$/.test(tags.get('utm_source')||'')&&tags.get('utm_medium')==='organic_social'&&tags.get('utm_campaign')==='beditours_social')return 'social';
+   if(!document.referrer)return 'direct';
+   const h=new URL(document.referrer).hostname.toLowerCase();
+   if(h===location.hostname)return 'direct';
+   const is=d=>h===d||h.endsWith('.'+d);
+   if(is('chatgpt.com')||is('chat.openai.com'))return 'chatgpt';
+   if(is('perplexity.ai'))return 'perplexity';
+   if(is('claude.ai'))return 'claude';
+   if(is('gemini.google.com'))return 'gemini';
+   if(is('copilot.microsoft.com'))return 'copilot';
+   if(/^(www\.)?google\.(com|[a-z]{2}|com\.[a-z]{2}|co\.[a-z]{2})$/.test(h))return 'google';
+   if(is('bing.com'))return 'bing';
+   if(['duckduckgo.com','search.yahoo.com','ecosia.org'].some(is))return 'search';
+   if(['facebook.com','instagram.com','tiktok.com','pinterest.com','youtube.com'].some(is))return 'social';
+   return 'other';
+ };
+ const info={page,channel:channel(),lang:['es','en','fr','de','pt','it'].includes(lang)?lang:'other',mobile:matchMedia('(max-width:760px)').matches};
+ async function send(event,extra={}){
+   try{
+    if(choice!=='yes'||localStorage.getItem(storage)!=='yes'||!sid)return;
+    const ev={...info,event,session:sid,...extra};
+    const r=await fetch(api,{method:'POST',body:JSON.stringify({ev}),credentials:'omit',referrerPolicy:'no-referrer',
+     headers:{apikey:key,'Content-Type':'application/json'},keepalive:true,signal:AbortSignal.timeout(10000)});
+    if(r.ok)return await r.json();
+   }catch{/* Never interrupt a booking. */}
+ }
+ async function recordSocial(registered,initialSid){
+   try{
+    if(registered==null||choice!=='yes'||localStorage.getItem(storage)!=='yes'||sid!==initialSid||info.channel!=='social')return;
+    const tags=new URLSearchParams(location.search),post=tags.get('bt_post');
+    if(tags.get('utm_campaign')!=='beditours_social'||tags.get('utm_medium')!=='organic_social'||!/^[0-9a-f-]{36}$/i.test(post||''))return;
+    await fetch(api.replace(/beditour_signal$/,'beditour_social_signal'),{method:'POST',body:JSON.stringify({p_session:sid,p_post:post}),credentials:'omit',referrerPolicy:'no-referrer',headers:{apikey:key,'Content-Type':'application/json'},keepalive:true,signal:AbortSignal.timeout(10000)});
+   }catch{}
+ }
+ const ctaEl=document.getElementById('guia-cta'),originalCTA=ctaEl?.textContent;
+ const box=document.createElement('div'),notice=document.createElement('p'),options=document.createElement('div');
+ box.style.cssText='font:14px/1.45 system-ui;max-width:760px;margin:14px auto;padding:12px;color:#143b40;background:#f2faf7;border-radius:12px;text-align:center';
+ const button=(text,cb)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=cb;
+  b.style.cssText='display:inline-block;width:auto;min-height:40px;font:600 14px system-ui;padding:8px 14px;margin:4px;border-radius:10px;color:#075c57;background:white;border:1px solid #bfd5d0;cursor:pointer';options.append(b)};
+ function render(){
+  options.replaceChildren();notice.style.margin='0 0 6px';
+  if(!choice){
+   notice.textContent="Possiamo migliorare il sito? Con il tuo consenso misuriamo visualizzazioni, origine (anche post social), lingua, prestazioni e prenotazione. Identificatore di sessione e associazione della prenotazione fino a 181 giorni. Modifica la scelta in fondo alla pagina.";
+   button("Consenti misurazione",()=>choose('yes'));button("Non ora",()=>choose('no'));
+  }else{
+   notice.textContent=choice==='yes'?"Misurazione facoltativa attivata.":"Misurazione facoltativa disattivata.";
+   button("Modifica scelta",()=>{choice=null;render()});
+  }
+ }
+ function choose(v){
+  choice=v;
+  try{localStorage.setItem(storage,v);if(v==='no'){sessionStorage.removeItem(id);sessionStorage.removeItem(since);sid=null}}catch{return}
+  render();if(v==='yes')start();
+  else if(originalCTA&&ctaEl)ctaEl.textContent=originalCTA;
+ }
+ box.append(notice,options);
+ const footer=document.querySelector('footer');
+ if(!footer)return;
+ footer.append(box);render();
+ function start(){
+  try{
+   if(!sid){sid=crypto.randomUUID();sessionStorage.setItem(id,sid);sessionStorage.setItem(since,String(Date.now()))}
+   const ready=send('view'),initialSid=sid;
+   ready.then(v=>recordSocial(v,initialSid));
+   const cta=document.getElementById('guia-cta');
+   if(cta)ready.then(v=>{if(choice==='yes'&&initialSid===sid&&v?.arm==='B')cta.textContent="Confronta escursioni e prezzi"});
+   if(started)return;started=true;
+   const step=(event,extra)=>ready.then(()=>send(event,extra));
+   document.addEventListener('click',e=>{
+    if(e.target.closest('#bt-start,#reserve'))step('start');
+    if(e.target.closest('a[href^="https://wa.me/"]'))step('contact');
+    if(e.target.closest('#guia-cta'))step('guide_click');
+   },true);
+   document.addEventListener('submit',e=>{if(e.target.matches('#bt-form,#booking-form'))step('submit')},true);
+   window.addEventListener('bt-registered',e=>step('registered',{proof:e.detail.proof,ref:e.detail.ref}));
+   const vitals={};let shift=0,first=0,last=0;
+   const watch=(type,cb,extra={})=>{try{if(PerformanceObserver.supportedEntryTypes.includes(type))
+     new PerformanceObserver(list=>list.getEntries().forEach(cb)).observe({type,buffered:true,...extra})}catch{}};
+   watch('largest-contentful-paint',e=>vitals.lcp=Math.round(e.startTime));
+   if(PerformanceObserver.supportedEntryTypes.includes('layout-shift'))vitals.cls=0;
+   watch('layout-shift',e=>{if(e.hadRecentInput)return;
+    if(e.startTime-last>1000||e.startTime-first>5000){shift=0;first=e.startTime}
+    last=e.startTime;shift+=e.value;vitals.cls=Math.max(vitals.cls,Math.round(shift*1000)/1000)});
+   watch('event',e=>{if(e.interactionId)vitals.inp=Math.max(vitals.inp||0,Math.round(e.duration))},{durationThreshold:40});
+   addEventListener('pagehide',()=>{if(Object.keys(vitals).length)step('vitals',vitals)},{once:true});
+  }catch{}
+ }
+ if(choice==='yes')start();
+})();
+

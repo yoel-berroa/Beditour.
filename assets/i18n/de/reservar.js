@@ -1,0 +1,128 @@
+(() => {
+  const $ = id => document.getElementById(id);
+  const panel=$('bt-panel'), form=$('bt-form'), start=$('bt-start'), submit=$('bt-submit');
+  const tour=panel.dataset.tour, title=document.querySelector('main h1').textContent.trim();
+  const boat=tour==='lancha-privada'||tour==='barco-privado', buggy=tour==='buggy';
+  const people=$('bt-count'), date=boat?$('date'):$('bt-date'), pickup=boat?$('hotel'):$('bt-pickup');
+  function buttonText(){
+    if(boat)return "Verfügbarkeit anfragen";
+    const method=form.querySelector('input[name="payment_method"]:checked')?.value;
+    return method==='card'?"Buchen und mit Karte zahlen":method==='paypal'?"Buchen und zu PayPal weiter":"Buchung bestätigen";
+  }
+  form.addEventListener('change',()=>{if(!busy&&!done)submit.textContent=buttonText()});
+  const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santo_Domingo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const key='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhnaWl1dGRzdGdxZG9ydmRveXd3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1NjgyOTksImV4cCI6MjExMzE0NDI5OX0.-J0Ci45Z8U0Q6fyJoRl8EfWAQ3srT_QG5S38OkfE9GY';
+  const api='https://hgiiutdstgqdorvdoyww.supabase.co/functions/v1/create-reservation';
+  const usd=n=>'US$'+n.toLocaleString('en-US');
+  let busy=false,done=false,last=null;
+  const controls=$('saona');
+  const quote=()=>{
+    const q=calc();
+    const info={tour,origin:boat?'Bayahibe':buggy?'Punta Cana':$('origin').value};
+    let detail, valid=true;
+    if(boat){
+      const index=Array.from(document.querySelectorAll('input[name="group-size"]')).findIndex(o=>o.checked);
+      const tier=tiers[index];
+      if(!tier)return {valid:false,info};
+      const [low,high]=tier;
+      people.min=low;people.max=high;people.placeholder="Zwischen "+low+' y '+high;
+      $('bt-range').textContent="Ausgewählte Gruppe von "+low+" bis "+high+" Personen inklusive Babys.";
+      info.group_size=people.valueAsNumber;
+      info.hotel_zone=$('zone').value.trim();
+      detail="Gruppe von "+low+" bis "+high+" Personen · Einschiffung in Bayahíbe";
+    }else if(buggy){
+      valid=q.ok;
+      Object.assign(info,{group_size:people.valueAsNumber,buggy_shift:Number(q.turno),buggy_double:q.d,buggy_family:q.f});
+      detail="Zeitfenster "+(q.turno||"noch wählen")+" · Doppel "+q.d+" · Familie "+q.f;
+    }else{
+      valid=q.valid;
+      Object.assign(info,{adults:counts.adult,children:counts.child,infants:counts.baby});
+      detail="Personen gesamt: "+(counts.adult+counts.child+counts.baby)+" · Abfahrt ab "+$('origin').selectedOptions[0].textContent;
+    }
+    $('bt-summary').textContent=title+' · '+usd(q.total||q.t||0)+'\n'+detail;
+    return {valid,info};
+  };
+  function update(){
+    if(busy||done)return;
+    const {valid}=quote();
+    start.disabled=!valid;submit.disabled=!valid||date.validity.customError;
+    $('bt-status').textContent=valid?'':(buggy?"Zeitfenster und mindestens ein Fahrzeug oben wählen.":"Personenzahlen im Rechner prüfen.");
+  }
+  function show(){
+    panel.hidden=false;
+    if(!done){
+      if(boat&&!form.contains(pickup)){
+        const fields=$('bt-fields');
+        const parts=[date.closest('[data-salidas]'),pickup.closest('label'),$('zone').closest('label')];
+        fields.prepend(...parts);
+        pickup.required=true;pickup.minLength=2;pickup.maxLength=200;
+        $('zone').maxLength=120;
+      }
+      date.min=today();date.required=true;update();
+    }
+    panel.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  start.addEventListener('click',show);
+  {date.addEventListener('input',update);date.addEventListener('change',update)}
+  controls.addEventListener('change',update);
+  controls.querySelectorAll('.qty-btn,.vehicle-btn').forEach(button=>button.addEventListener('click',update));
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(done||busy||!form.reportValidity())return;
+    const {info,valid}=quote();
+    if(!valid){update();return}
+    const data=new FormData(form);
+    const body={...info,invite:window.bookingInvite(),customer_name:$('bt-name').value.trim(),excursion_date:date.value,pickup:pickup.value.trim(),
+      email:$('bt-email').value.trim(),whatsapp:window.beditoursPhone ? window.beditoursPhone() : $('bt-phone').value.replace(/[\s().-]/g,''),
+      notes:'Idioma: '+data.get('notice_lang'),whatsapp_opt_in:$('bt-wa').checked, payment_method:boat?'request':data.get('payment_method'),website:data.get('website')};
+    const note=$('bt-status');
+    if(!/^\+[1-9]\d{6,14}$/.test(body.whatsapp)){note.textContent="Ländervorwahl angeben. Beispiel: +1 809 000 0000.";$('bt-phone').focus();return}
+    if(body.customer_name.split(/\s+/).length<2){note.textContent="Vor- und Nachnamen eingeben.";$('bt-name').focus();return}
+    const signature=JSON.stringify(body);
+    if(!last||signature!==last.signature)last={signature,id:crypto.randomUUID()};
+    busy=true;note.textContent='';submit.textContent="Wird erfasst…";
+    const enabled=[...controls.querySelectorAll('input,button,select'),...form.elements].filter(n=>!n.disabled);
+    enabled.forEach(n=>n.disabled=true);
+    try{
+      const response=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},body:JSON.stringify({...body,request_id:last.id}),signal:AbortSignal.timeout(22000)});
+      const saved=await response.json().catch(()=>null);
+      if(!response.ok||!saved?.ok||!saved.reference){note.textContent=saved?.message||"Anfrage nicht geprüft. Mit denselben Daten erneut versuchen.";return}
+      done=true;
+      window.dispatchEvent(new CustomEvent("bt-registered",{detail:{proof:last.id,ref:saved.reference}}));
+      const status=saved.paypal_link&&saved.payment_status!=='paid'?"Zahlung ausstehend":({pending:"Bestätigung ausstehend",confirmed:"Bestätigt",cancelled:"Storniert",completed:"Abgeschlossen"})[saved.reservation_status];
+      const method=body.payment_method==='card'?"Karte":body.payment_method==='paypal'?'PayPal':"Barzahlung";
+      $('bt-code').textContent=saved.reference;
+      $('bt-detail').textContent=[title+' · '+body.excursion_date.split('-').reverse().join('/'), "Personen: "+saved.passenger_count+' · '+usd(saved.total_usd),"Buchung: "+status,"Zahlung: "+method+' · '+(saved.payment_status==='paid'?"Bezahlt":"Ausstehend")].join('\n');
+      if(boat){
+        $('bt-detail').textContent=[title+' · '+body.excursion_date.split('-').reverse().join('/'),"Personen: "+saved.passenger_count+' · '+usd(saved.total_usd),
+          "Anzahlung nach Terminfreigabe (40 %): "+usd(saved.total_usd*2/5),"Restbetrag nach Anzahlung (60 %): "+usd(saved.total_usd*3/5)].join('\n');
+        if(saved.tracking){
+          const track=$('bt-track'),copy=$('bt-copy-track');
+          track.href='/de/pago#solicitud='+saved.tracking;track.hidden=false;
+          if(copy){
+            copy.hidden=false;copy.onclick=async()=>{
+              try{await navigator.clipboard.writeText(track.href);copy.textContent="Link kopiert"}
+              catch{copy.textContent="Link öffnen und aus dem Browser kopieren"}
+            };
+          }
+        }
+      }else{
+        const pp=$('bt-pay-online');
+        pp.hidden=!saved.paypal_link;
+        if(saved.paypal_link){
+          pp.href='/de/pago'+(body.payment_method==='card'?'?metodo=tarjeta':'')+'#'+saved.paypal_link;
+          pp.textContent=saved.payment_status==='paid'?"Zahlung ansehen":"Gesamtbetrag zahlen · "+usd(saved.total_usd);
+          if(saved.payment_status!=='paid')$('bt-detail').textContent+="\nSie können jetzt zahlen. Bei Unterbrechung über den Link fortfahren.";
+        }
+      }
+      $('bt-contact').href='https://wa.me/18299772410?text='+encodeURIComponent('Hola, Beditour. Quiero dar seguimiento a mi reserva '+saved.reference+' de '+title+'.');
+      form.hidden=true;$('bt-receipt').hidden=false;start.textContent=boat?"Meine Anfrage ansehen":"Meine Buchung ansehen";
+      show();
+      if(!boat&&['card','paypal'].includes(body.payment_method))window.btStartOnline?.(saved,body.payment_method);
+    }catch{note.textContent="Speicherung nicht überprüfbar. Mit denselben Daten wiederholen, um Duplikate zu vermeiden."}
+    finally{busy=false;enabled.forEach(n=>n.disabled=false);submit.textContent=buttonText();if(done){controls.querySelectorAll('input,button,select').forEach(n=>n.disabled=n!==start)}else updateAfterFailure()}
+  });
+  function updateAfterFailure(){const message=$('bt-status').textContent;update();$('bt-status').textContent=message}
+  $('bt-again').addEventListener('click',e=>{e.preventDefault();location.reload()});
+  start.hidden=false;update();
+})();

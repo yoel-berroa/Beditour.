@@ -5,6 +5,9 @@ import {providers,compareOffer} from "./sources.ts";
 const site="https://beditours.com";
 const env=(k:string)=>Deno.env.get(k)||"";
 const routes=["/","/isla-saona","/saona-vip-4-playas","/isla-catalina","/santo-domingo","/samana","/buggy","/lancha-privada","/barco-privado","/guias","/guia-saona-o-catalina","/guia-excursiones-punta-cana-en-familia","/guia-que-ver-en-santo-domingo","/guia-recogida-punta-cana-bayahibe","/guia-samana-o-santo-domingo"];
+const localeCodes=["en","fr","pt","it","de"];
+const localizedRoutes=localeCodes.flatMap(lang=>routes.map(p=>"/"+lang+p));
+const allRoutes=[...routes,...localizedRoutes];
 const places=["Punta Cana","Bávaro","Bayahíbe","La Romana","Santo Domingo","Samaná","Isla Saona","Isla Catalina","Macao"];
 const normalize=(s:string)=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g," ").trim();
 const visible=(s:string)=>s.replace(/<(script|style|svg|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi," ").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
@@ -37,7 +40,7 @@ async function google(date:string,send:(u:string,b:RequestInit)=>Promise<Respons
   return (await r.json()).rows||[];
  }
  const totals=(await query([]))[0]||null;
- const queries=(await query(["query","page"])).filter((r:Data)=>safeQuery(r.keys[0])&&routes.some(p=>site+p===r.keys[1])).slice(0,20);
+ const queries=(await query(["query","page"])).filter((r:Data)=>safeQuery(r.keys[0])&&allRoutes.some(p=>site+p===r.keys[1])).slice(0,20);
  const countries=(await query(["country"])).filter((r:Data)=>/^[a-z]{3}$/i.test(r.keys?.[0])).slice(0,12).map((r:Data)=>({country:r.keys[0],impressions:r.impressions,clicks:r.clicks}));
  const index:Data[]=[];
  for(const p of routes){
@@ -96,12 +99,14 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
    incomplete=true;failures.push(path+" · consulta incompleta");
  }
  const batch=async(items:string[],head=false)=>{for(let n=0;n<items.length;n+=4)await Promise.all(items.slice(n,n+4).map(p=>read(p,head)))};
- await batch(["/robots.txt","/sitemap.xml",...routes]);
+ const localeOffset=(Math.floor(Date.parse(c.slot)/3600000)*3||0)%localizedRoutes.length;
+ const localeSample=localizedRoutes.concat(localizedRoutes).slice(localeOffset,localeOffset+3);
+ await batch(["/robots.txt","/sitemap.xml",...routes,...localeSample]);
  if(!crawled.get("/"))throw Error("home");
  const robots=crawled.get("/robots.txt")||"",map=crawled.get("/sitemap.xml")||"";
  const locs=Array.from(map.matchAll(/<loc>([^<]+)<\/loc>/g),x=>x[1]);
  if(!robots.includes("Sitemap: "+site+"/sitemap.xml")||/^Disallow:\s*\/\s*$/mi.test(robots))failures.push("robots.txt · acceso o mapa");
- if(locs.length!==routes.length||routes.some(p=>!locs.includes(site+p)))failures.push("sitemap.xml · inventario");
+ if(locs.length!==allRoutes.length||allRoutes.some(p=>!locs.includes(site+p)))failures.push("sitemap.xml · inventario");
  const assets=new Set<string>(),keys=new Map<string,string>(),inbound=new Map<string,number>(),keywords:Data[]=[];
  const coverage:Data={};const questions:string[]=[];let schemas=0,links=0,unsized=0,entities=0;
  const textset=new Map<string,Set<string>>();
@@ -140,7 +145,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
      if(target!==p)inbound.set(target,1+(inbound.get(target)||0));links++;
      if(u.hash&&/^#[\w-]+$/.test(u.hash)&&crawled.has(target)&&!crawled.get(target)?.includes('id="'+u.hash.slice(1)+'"'))failures.push(p+" · ancla "+target+u.hash);
     }
-    if(!routes.includes(target)&&!["/pago","/admin-reservas"].includes(target))assets.add(target);
+    if(!allRoutes.includes(target)&&!["/pago","/admin-reservas"].includes(target))assets.add(target);
    }catch{failures.push(p+" · enlace no válido")}
   }
   if(p.startsWith("/guia-")){
@@ -158,6 +163,17 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
   keywords.push({phrase:commercial?("excursión "+headline+origin):topic,
    page:p,intent,origin:"Hipótesis editorial"});
   audit.push({page:p,title,inbound:0,questions:q.length,images:img.length,canonical:canonical===site+p});
+ }
+ // Rotate three localized pages per hourly cycle without expanding the request budget.
+ for(const p of localeSample){
+  const h=crawled.get(p);if(!h)continue;
+  const lang=p.split("/")[1],base=p.slice(lang.length+1)||"/";
+  const title=label(h.match(/<title>(.*?)<\/title>/is)?.[1]||"");
+  const canonical=h.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
+  const alternates=Array.from(h.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/gi),x=>[x[1],x[2]]);
+  const expected=[["es",site+base],...localeCodes.map(l=>[l,site+"/"+l+base]),["x-default",site+base]];
+  if(!title||!h.includes('lang="'+lang+'"')||canonical!==site+p||alternates.length!==expected.length||expected.some(([l,u])=>!alternates.some(([a,b])=>a===l&&b===u))||/name="robots"[^>]+noindex/i.test(h))failures.push(p+" · idioma, canonical, hreflang o robots");
+  audit.push({page:p,title,inbound:0,questions:0,images:0,canonical:canonical===site+p,language:lang});
  }
  for(const p of routes.slice(1))if(!inbound.has(p))failures.push(p+" · sin enlace de entrada");
  for(const [a,x] of textset)for(const [b,y] of textset)if(b>a){
