@@ -1,6 +1,6 @@
 # Bot de Telegram
 **Responsabilidad:** Operaciones administrativas y menú propietario, Social AI, DEV CORE
-**Estado:** Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada. Referencia Git inicial: d5ed8647129d; última revisión 2026-12-20T04:17:00-04:00. Fecha de modificación individual no consultada.
+**Estado:** Desplegado; confirmación propietaria pendiente. Referencia Git inicial: d5ed8647129d; última revisión 2026-12-20T04:17:00-04:00. Actualización de documentación: 2026-12-20T04:23:38-04:00.
 **Archivos:** .github/beditours-notifications/operations.ts.
 **Funciones/componentes:** allowed, handle, say, socialAction.
 **Dependencias:** notifications, social-ai, devcore; APIs: Telegram Bot API, Supabase RPC.

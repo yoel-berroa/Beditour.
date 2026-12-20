@@ -1,6 +1,6 @@
 # Seguridad
 **Responsabilidad:** Autenticación administrativa, RLS y separación de secretos
-**Estado:** Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada. Referencia Git inicial: d5ed8647129d; última revisión 2026-12-20T04:17:00-04:00. Fecha de modificación individual no consultada.
+**Estado:** Implementado, validación focalizada correcta. Referencia Git inicial: d5ed8647129d; última revisión 2026-12-20T04:17:00-04:00. Actualización de documentación: 2026-12-20T04:23:38-04:00.
 **Archivos:** _headers, .assetsignore, admin-reservas.html, .github/beditours-notifications/operations.ts, supabase/migrations/20261220081651_beditours_devcore_snapshot.sql.
 **Funciones/componentes:** beditour_admin_access, allowed, beditour_devcore_admin, beditour_devcore_bot.
 **Dependencias:** infrastructure; APIs: Supabase Auth.

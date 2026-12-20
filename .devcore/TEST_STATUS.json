@@ -41,6 +41,55 @@
       "resultado": "Correcta",
       "fecha": "2026-12-20T04:17:00-04:00",
       "detalle": "tests/payments.mjs: guest card, niveles privados, anticipo 40%, idempotencia y avisos simulados; sin cargo real."
+    },
+    {
+      "id": "DC-AUTH-DENIED",
+      "modulo": "security",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:23:38-04:00",
+      "detalle": "Transacción DB: rol authenticated no autorizado rechazado por RPC admin, rollback."
+    },
+    {
+      "id": "DC-CI",
+      "modulo": "maintenance",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:23:38-04:00",
+      "detalle": "GitHub Actions completed/success para eb7b7ac608533d618d8e9e4dc892f7c12267bcdf; run 50601325909."
+    },
+    {
+      "id": "DC-SITE",
+      "modulo": "control-center",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:23:38-04:00",
+      "detalle": "Sitio real abierto: sección DEV CORE y script presentes; dashboard oculto sin login; .devcore/PROJECT_STATE.json HTTP 404."
+    },
+    {
+      "id": "DC-BOT-DEPLOY",
+      "modulo": "telegram",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:23:38-04:00",
+      "detalle": "Fuente de main igual al código local probado; Edge beditours-operations v14 ACTIVE; configuración JWT/webhook conservada."
+    },
+    {
+      "id": "DC-PANEL-OWNER",
+      "modulo": "control-center",
+      "resultado": "Pendiente",
+      "fecha": "2026-12-20T04:23:38-04:00",
+      "detalle": "Propietario debe confirmar visualización real tras iniciar sesión. No se usaron sus credenciales."
+    },
+    {
+      "id": "DC-TG-OWNER",
+      "modulo": "telegram",
+      "resultado": "Pendiente",
+      "fecha": "2026-12-20T04:23:38-04:00",
+      "detalle": "Propietario debe enviar /devcore en Telegram; no se envió actualización falsa ni mensaje no solicitado."
+    },
+    {
+      "id": "DC-SNAPSHOT-ROUNDTRIP",
+      "modulo": "devcore",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:23:38-04:00",
+      "detalle": "Transacción real con role service_role: publicación y lectura RPC de snapshot sintético coinciden; rollback sin dejar datos artificiales."
     }
   ],
   "nota": "Pruebas históricas en documentos originales; no equivalen a nueva verificación. pruebas globales no ejecutadas."

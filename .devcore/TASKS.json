@@ -70,7 +70,7 @@
     "modulo": "telegram",
     "descripcion": "Integrar DEV CORE al menú admin Telegram",
     "prioridad": "Alta",
-    "estado": "Implementada",
+    "estado": "Desplegada",
     "dependencias": [
       "DC-03"
     ],
@@ -86,16 +86,18 @@
       "node tests/social.mjs",
       "node tests/social-telegram.mjs"
     ],
-    "bloqueos": [],
-    "actualizada": "2026-12-20T04:17:00-04:00",
-    "siguiente_accion": "Desplegar actualización de beditours-operations idéntica al código probado; pedir comprobar /devcore real solo si necesario."
+    "bloqueos": [
+      "Confirmación del propietario en Telegram"
+    ],
+    "actualizada": "2026-12-20T04:23:38-04:00",
+    "siguiente_accion": "El propietario abre /menu → DEV CORE o envía /devcore al bot existente y confirma que recibe el resumen. Registrar prueba real."
   },
   {
     "id": "DC-05",
     "modulo": "control-center",
     "descripcion": "Integrar DEV CORE al panel privado y verificar entrega",
     "prioridad": "Alta",
-    "estado": "Implementada",
+    "estado": "Desplegada",
     "dependencias": [
       "DC-02",
       "DC-03"
@@ -112,9 +114,11 @@
       "node tests/devcore-ui.mjs",
       "Verificar Cloudflare y sesión real"
     ],
-    "bloqueos": [],
-    "actualizada": "2026-12-20T04:17:00-04:00",
-    "siguiente_accion": "Confirmar código en main, sincronizar SHA y comprobar https://beditours.com/admin-reservas#devcore tras autenticar."
+    "bloqueos": [
+      "Confirmación de inicio de sesión del propietario"
+    ],
+    "actualizada": "2026-12-20T04:23:38-04:00",
+    "siguiente_accion": "El propietario inicia sesión en admin-reservas#devcore y verifica la carga del commit, tareas y pruebas. Registrar evidencia real."
   },
   {
     "id": "OP-01",

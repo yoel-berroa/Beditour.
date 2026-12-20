@@ -13,12 +13,17 @@
     {
       "id": "LIMIT-03",
       "estado": "Abierta",
-      "descripcion": "La publicación y el acceso real autenticado del panel deben verificarse; código y despliegue no son equivalentes."
+      "descripcion": "Cloudflare sirve DEV CORE; la sesión real del propietario y la respuesta privada del bot requieren confirmación del propietario."
     },
     {
       "id": "LIMIT-04",
       "estado": "Abierta",
       "descripcion": "La vigencia de autorización y publicación social real debe consultarse en su ciclo; no inferir de la función activa."
+    },
+    {
+      "id": "LIMIT-05",
+      "estado": "Abierta",
+      "descripcion": "La sincronización de snapshot se ejecuta al cerrar avances con script/conector autorizado; GitHub Actions valida memoria por eventos, no se han agregado secretos de servicio a GitHub ni cron de sincronización."
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Centro de Control Unificado (panel existente)
 **Responsabilidad:** Panel administrativo con reservas, AI, Social, notificaciones y DEV CORE
-**Estado:** Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada. Referencia Git inicial: d5ed8647129d; última revisión 2026-12-20T04:17:00-04:00. Fecha de modificación individual no consultada.
+**Estado:** Desplegado; confirmación propietaria pendiente. Referencia Git inicial: d5ed8647129d; última revisión 2026-12-20T04:17:00-04:00. Actualización de documentación: 2026-12-20T04:23:38-04:00.
 **Archivos:** admin-reservas.html, crecimiento.js, social.js, devcore.js.
 **Funciones/componentes:** enter, showLogin, openGrowth, openSocial, openDevcore.
 **Dependencias:** reservations, ai-core, social-ai, notifications, devcore; APIs: Supabase Auth, Supabase RPC.

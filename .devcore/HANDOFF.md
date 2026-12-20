@@ -1,15 +1,15 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-20T04:17:00-04:00
+- Fecha: 2026-12-20T04:23:38-04:00
 - Rama: main
-- Último commit base verificado: `d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Inventario, memoria y recuperación de contexto comprobados; RPC privado y pruebas simuladas del panel y bot correctas.
+- Último commit base verificado: `eb7b7ac608533d618d8e9e4dc892f7c12267bcdf` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: GitHub Actions correcta; función Telegram v14 activa; panel servido por Cloudflare, oculto sin login; ruta de memoria pública devuelve 404.
 - Tarea activa: Ninguna resoluble registrada
-- Objetivo: Integrar DEV CORE al menú admin Telegram
-- Archivos modificados: AGENTS.md, .devcore/, scripts/devcore.py, devcore.js, admin-reservas.html, .assetsignore, .github/beditours-notifications/operations.ts, supabase/migrations/20261220081651_beditours_devcore_snapshot.sql, tests/devcore*, .github/workflows/devcore.yml
-- Cambios: Memoria, mapa inicial, RPC privado, módulo panel, consulta Telegram y pruebas específicas.
+- Objetivo: Comprobar indicadores y ciclos SEO recientes en el Centro de Control
+- Archivos modificados: .devcore/PROJECT_STATE.json, .devcore/TASKS.json, .devcore/TEST_STATUS.json, .devcore/KNOWN_ISSUES.json, .devcore/INTEGRATIONS.json, .devcore/PROJECT_MAP.json, .devcore/modules/, .devcore/METRICS.json, .devcore/CHANGELOG.json, .devcore/CHANGELOG.md, .devcore/START_HERE.md, .devcore/HANDOFF.md
+- Cambios: Informe de cierre y evidencias de despliegue; snapshot sincronizar con SHA de este commit después de verificar main.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
-- Despliegue: Migración DEV CORE aplicada; panel y bot por verificar; no se repitieron pruebas globales.
-- Siguiente acción exacta: Desplegar actualización de beditours-operations idéntica al código probado; pedir comprobar /devcore real solo si necesario.
-- Archivos de continuación: .github/beditours-notifications/operations.ts, tests/devcore-telegram.mjs
-- Permisos/bloqueos: Ninguno registrado.
+- Despliegue: GitHub main confirmado; Cloudflare sirve admin-reservas con DEV CORE; Supabase migración 20261220081651 y beditours-operations v14 activos. Prueba real de usuario del panel/bot pendiente.
+- Siguiente acción exacta: Leer START_HERE y módulo ai-core; consultar último run y páginas indexadas, sin auditoría global.
+- Archivos de continuación: crecimiento.js, supabase/GROWTH.md
+- Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario

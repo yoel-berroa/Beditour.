@@ -382,7 +382,7 @@
       "id": "telegram",
       "nombre": "Bot de Telegram",
       "proposito": "Operaciones administrativas y menú propietario, Social AI, DEV CORE",
-      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "estado": "Desplegado; confirmación propietaria pendiente",
       "archivos": [
         ".github/beditours-notifications/operations.ts"
       ],
@@ -424,8 +424,8 @@
         "tests/social-telegram.mjs",
         "tests/devcore-telegram.mjs"
       ],
-      "ultima_modificacion": null,
-      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "ultima_modificacion": "2026-12-20T04:23:38-04:00",
+      "ultima_verificacion": "2026-12-20T04:23:38-04:00",
       "tareas_pendientes": [
         "DC-04"
       ],
@@ -434,7 +434,7 @@
         ".github/beditours-notifications/README.md",
         "supabase/SOCIAL.md"
       ],
-      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+      "base_commit": "eb7b7ac608533d618d8e9e4dc892f7c12267bcdf"
     },
     {
       "id": "notifications",
@@ -501,7 +501,7 @@
       "id": "control-center",
       "nombre": "Centro de Control Unificado (panel existente)",
       "proposito": "Panel administrativo con reservas, AI, Social, notificaciones y DEV CORE",
-      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "estado": "Desplegado; confirmación propietaria pendiente",
       "archivos": [
         "admin-reservas.html",
         "crecimiento.js",
@@ -548,8 +548,8 @@
         "tests/growth_ui.py",
         "tests/devcore-ui.mjs"
       ],
-      "ultima_modificacion": null,
-      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "ultima_modificacion": "2026-12-20T04:23:38-04:00",
+      "ultima_verificacion": "2026-12-20T04:23:38-04:00",
       "tareas_pendientes": [
         "DC-05"
       ],
@@ -558,13 +558,13 @@
         "supabase/GROWTH.md",
         "supabase/SOCIAL.md"
       ],
-      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+      "base_commit": "eb7b7ac608533d618d8e9e4dc892f7c12267bcdf"
     },
     {
       "id": "infrastructure",
       "nombre": "Infraestructura",
       "proposito": "GitHub main, Cloudflare estático, Supabase Postgres y Edge",
-      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "estado": "Cloudflare y Edge verificados",
       "archivos": [
         ".assetsignore",
         "_headers",
@@ -607,8 +607,8 @@
       "pruebas": [
         "tests/catalog.py"
       ],
-      "ultima_modificacion": null,
-      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "ultima_modificacion": "2026-12-20T04:23:38-04:00",
+      "ultima_verificacion": "2026-12-20T04:23:38-04:00",
       "tareas_pendientes": [
         "DC-05"
       ],
@@ -617,13 +617,13 @@
         "supabase/README.md",
         "supabase/GROWTH.md"
       ],
-      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+      "base_commit": "eb7b7ac608533d618d8e9e4dc892f7c12267bcdf"
     },
     {
       "id": "security",
       "nombre": "Seguridad",
       "proposito": "Autenticación administrativa, RLS y separación de secretos",
-      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "estado": "Implementado, validación focalizada correcta",
       "archivos": [
         "_headers",
         ".assetsignore",
@@ -661,8 +661,8 @@
         "tests/devcore-telegram.mjs",
         "tests/devcore-ui.mjs"
       ],
-      "ultima_modificacion": null,
-      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "ultima_modificacion": "2026-12-20T04:23:38-04:00",
+      "ultima_verificacion": "2026-12-20T04:23:38-04:00",
       "tareas_pendientes": [
         "DC-05"
       ],
@@ -671,13 +671,13 @@
         "supabase/README.md",
         "supabase/SOCIAL.md"
       ],
-      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+      "base_commit": "eb7b7ac608533d618d8e9e4dc892f7c12267bcdf"
     },
     {
       "id": "maintenance",
       "nombre": "Mantenimiento",
       "proposito": "Pruebas incrementales y seguimiento de tareas",
-      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "estado": "Implementado, validación focalizada correcta",
       "archivos": [
         "tests",
         "scripts/devcore.py",
@@ -709,18 +709,18 @@
         "tests/ui.py",
         "tests/payments.mjs"
       ],
-      "ultima_modificacion": null,
-      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "ultima_modificacion": "2026-12-20T04:23:38-04:00",
+      "ultima_verificacion": "2026-12-20T04:23:38-04:00",
       "tareas_pendientes": [],
       "documentacion": ".devcore/modules/maintenance.md",
       "documentacion_reutilizada": [],
-      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+      "base_commit": "eb7b7ac608533d618d8e9e4dc892f7c12267bcdf"
     },
     {
       "id": "devcore",
       "nombre": "DEV CORE 1.0",
       "proposito": "Memoria persistente, tareas, mapa, handoff y snapshot administrativo",
-      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "estado": "Implementado, validación focalizada correcta",
       "archivos": [
         "AGENTS.md",
         ".devcore",
@@ -772,15 +772,15 @@
         "tests/devcore-telegram.mjs",
         "tests/devcore.py"
       ],
-      "ultima_modificacion": null,
-      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "ultima_modificacion": "2026-12-20T04:23:38-04:00",
+      "ultima_verificacion": "2026-12-20T04:23:38-04:00",
       "tareas_pendientes": [
         "DC-04",
         "DC-05"
       ],
       "documentacion": ".devcore/modules/devcore.md",
       "documentacion_reutilizada": [],
-      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+      "base_commit": "eb7b7ac608533d618d8e9e4dc892f7c12267bcdf"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Infraestructura
 **Responsabilidad:** GitHub main, Cloudflare estático, Supabase Postgres y Edge
-**Estado:** Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada. Referencia Git inicial: d5ed8647129d; última revisión 2026-12-20T04:17:00-04:00. Fecha de modificación individual no consultada.
+**Estado:** Cloudflare y Edge verificados. Referencia Git inicial: d5ed8647129d; última revisión 2026-12-20T04:17:00-04:00. Actualización de documentación: 2026-12-20T04:23:38-04:00.
 **Archivos:** .assetsignore, _headers, supabase/migrations, supabase/functions.
 **Funciones/componentes:** booking-notices, paypal-sandbox-check, saona-availability, beditours-operations, beditours-dispatch, create-reservation, paypal-live, social-cycle, growth-cycle, paypal-sandbox-checkout.
 **Dependencias:** Ninguna adicional registrada; APIs: GitHub, Cloudflare, Supabase.

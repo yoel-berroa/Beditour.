@@ -1,21 +1,23 @@
 {
-  "estado": "Memoria y recuperación verificadas; integración pendiente de despliegue y prueba real",
-  "updated_at": "2026-12-20T04:17:00-04:00",
+  "estado": "DEV CORE implementado; memoria y recuperación verificadas; panel y bot desplegados; validación de sesión propietaria pendiente",
+  "updated_at": "2026-12-20T04:23:38-04:00",
   "rama": "main",
-  "baseline_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a",
-  "ultimo_avance": "Inventario, memoria y recuperación de contexto comprobados; RPC privado y pruebas simuladas del panel y bot correctas.",
+  "baseline_commit": "eb7b7ac608533d618d8e9e4dc892f7c12267bcdf",
+  "ultimo_avance": "GitHub Actions correcta; función Telegram v14 activa; panel servido por Cloudflare, oculto sin login; ruta de memoria pública devuelve 404.",
   "archivos_modificados": [
-    "AGENTS.md",
-    ".devcore/",
-    "scripts/devcore.py",
-    "devcore.js",
-    "admin-reservas.html",
-    ".assetsignore",
-    ".github/beditours-notifications/operations.ts",
-    "supabase/migrations/20261220081651_beditours_devcore_snapshot.sql",
-    "tests/devcore*",
-    ".github/workflows/devcore.yml"
+    ".devcore/PROJECT_STATE.json",
+    ".devcore/TASKS.json",
+    ".devcore/TEST_STATUS.json",
+    ".devcore/KNOWN_ISSUES.json",
+    ".devcore/INTEGRATIONS.json",
+    ".devcore/PROJECT_MAP.json",
+    ".devcore/modules/",
+    ".devcore/METRICS.json",
+    ".devcore/CHANGELOG.json",
+    ".devcore/CHANGELOG.md",
+    ".devcore/START_HERE.md",
+    ".devcore/HANDOFF.md"
   ],
-  "cambios": "Memoria, mapa inicial, RPC privado, módulo panel, consulta Telegram y pruebas específicas.",
-  "despliegue": "Migración DEV CORE aplicada; panel y bot por verificar; no se repitieron pruebas globales."
+  "cambios": "Informe de cierre y evidencias de despliegue; snapshot sincronizar con SHA de este commit después de verificar main.",
+  "despliegue": "GitHub main confirmado; Cloudflare sirve admin-reservas con DEV CORE; Supabase migración 20261220081651 y beditours-operations v14 activos. Prueba real de usuario del panel/bot pendiente."
 }
