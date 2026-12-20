@@ -1,6 +1,6 @@
 # Bot de Telegram
 **Responsabilidad:** Operaciones administrativas y menú propietario, Social AI, DEV CORE
-**Estado:** Webhook/admin operativos en código; menú general implementado y pruebas simuladas correctas; 2026-12-20T04:47:33-04:00.
+**Estado:** Edge v15 activa, fuente igual a main, menú y filtros en mock correctos; propietario pendiente; 2026-12-20T04:50:42-04:00.
 **Archivos:** .github/beditours-notifications/operations.ts.
 **Funciones/componentes:** allowed, handle, say, socialAction, beditour_control_bot, /control.
 **Dependencias:** notifications, social-ai, devcore; APIs: Telegram Bot API, Supabase RPC.

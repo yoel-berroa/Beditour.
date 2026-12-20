@@ -1,9 +1,9 @@
 {
-  "estado": "Control Center: agregados privados verificados, panel y bot implementados; auditoría focalizada completada; entrega/validación de propietario pendiente",
-  "updated_at": "2026-12-20T04:47:33-04:00",
+  "estado": "Control Center desplegado; RPC privado y CI verificados; confirmaciones propietarias pendientes; motores existentes conservados",
+  "updated_at": "2026-12-20T04:50:42-04:00",
   "rama": "main",
-  "baseline_commit": "ee3a84cf1a84ddce185b0e1d2edd68e8ba2a1352",
-  "ultimo_avance": "RPC agregado aplicado y permisos comprobados; ciclos y modo autónomo social confirmados; pruebas controladas de pagos, catálogo, notificaciones y UI correctas.",
+  "baseline_commit": "0d287aa884f4a55261cea07368796aa2f38cc142",
+  "ultimo_avance": "Cloudflare sirve el nuevo panel con acceso protegido, CI 50603795271 exitosa, Telegram v15 activo con fuente idéntica a main; consulta DB privada verificada.",
   "archivos_modificados": [
     "admin-reservas.html",
     "control.js",
@@ -17,6 +17,6 @@
     "tests/control-*",
     ".devcore/"
   ],
-  "cambios": "Centro de control con filtros, gráficas, fuentes claras y navegación; menú /control solo lectura; CI extendida. No se modificaron reservas ni pagos ni ciclos.",
-  "despliegue": "Migración Supabase 20261220083728 aplicada y RPC verificados; pendiente guardar main y confirmar entrega Cloudflare/Edge."
+  "cambios": "Centro unificado desplegado, lectura agregada, filtros por fechas, monitoreo y Telegram; memoria de cierre. No cobro, reserva de prueba ni publicación pública forzada.",
+  "despliegue": "GitHub commit 0d287aa884f4a55261cea07368796aa2f38cc142 (código), Cloudflare panel y CSS confirmados antes de login, Supabase migración 20261220083728 aplicada y Edge operations v15 ACTIVA. Validar sesión propietaria/Telegram. Sin cron adicional."
 }

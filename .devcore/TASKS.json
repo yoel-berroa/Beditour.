@@ -219,7 +219,7 @@
     "modulo": "control-center",
     "descripcion": "Panel general responsive, filtros e indicadores de disponibilidad",
     "prioridad": "Alta",
-    "estado": "Implementada",
+    "estado": "Desplegada",
     "dependencias": [
       "CC-01"
     ],
@@ -239,9 +239,9 @@
       "Acceso propietario"
     ],
     "bloqueos": [
-      "Confirmación real del propietario y prueba visual con navegador disponible"
+      "Confirmación real del propietario y prueba visual autenticada"
     ],
-    "actualizada": "2026-12-20T04:47:33-04:00",
+    "actualizada": "2026-12-20T04:50:42-04:00",
     "siguiente_accion": "Iniciar sesión en /admin-reservas#control, comprobar periodos 7/30/365 y vista móvil."
   },
   {
@@ -249,7 +249,7 @@
     "modulo": "telegram",
     "descripcion": "Consulta del centro de control desde Telegram",
     "prioridad": "Alta",
-    "estado": "Implementada",
+    "estado": "Desplegada",
     "dependencias": [
       "CC-01"
     ],
@@ -265,17 +265,17 @@
       "Prueba real del propietario"
     ],
     "bloqueos": [
-      "Entrega Edge y confirmación del propietario"
+      "Confirmación real del propietario desde Telegram"
     ],
-    "actualizada": "2026-12-20T04:47:33-04:00",
-    "siguiente_accion": "Verificar fuente desplegada, ejecutar /control desde cuenta autorizada y confirmar."
+    "actualizada": "2026-12-20T04:50:42-04:00",
+    "siguiente_accion": "Enviar /control al bot desde la cuenta propietaria, seleccionar una categoría y periodo; registrar respuesta."
   },
   {
     "id": "OP-04",
     "modulo": "social-ai",
     "descripcion": "Comprobar el primer lote editorial público autorizado",
     "prioridad": "Alta",
-    "estado": "Pendiente",
+    "estado": "Bloqueada",
     "dependencias": [
       "OP-02"
     ],
@@ -289,8 +289,10 @@
     "pruebas_requeridas": [
       "Consulta limitada de drafts/runs y delivery_claims"
     ],
-    "bloqueos": [],
-    "actualizada": "2026-12-20T04:47:33-04:00",
+    "bloqueos": [
+      "Esperar ventana editorial autorizada y siguiente ciclo del 20-dic 16:17 RD; no forzar publicaciones"
+    ],
+    "actualizada": "2026-12-20T04:50:42-04:00",
     "siguiente_accion": "Después de las 16:17 hora RD del 20-dic, consultar solo ciclo social, borradores vencidos y entrega; verificar resultado real sin enviar publicaciones de prueba."
   },
   {
@@ -390,5 +392,28 @@
     "bloqueos": [],
     "actualizada": "2026-12-20T04:47:33-04:00",
     "siguiente_accion": "Verificar resultado de CI tras publicar; mantener pruebas focalizadas."
+  },
+  {
+    "id": "OP-09",
+    "modulo": "security",
+    "descripcion": "Revisar advertencias del asesor y funciones públicas existentes",
+    "prioridad": "Alta",
+    "estado": "Pendiente",
+    "dependencias": [
+      "CC-01"
+    ],
+    "archivos": [
+      "supabase/migrations/20261220083728_beditours_control_center.sql",
+      "supabase/SOCIAL.md"
+    ],
+    "criterios_aceptacion": [
+      "Confirmar guardas de funciones SECURITY DEFINER y alcance mínimo; distinguir avisos informativos; evaluar protección de contraseña sin activar pago"
+    ],
+    "pruebas_requeridas": [
+      "Asesores Supabase, consultas limitadas de grants/roles, pruebas de rechazo en transacción"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-20T04:50:42-04:00",
+    "siguiente_accion": "Revisar sólo RPC social y de subida marcados por asesor; control y DEV CORE ya comprobados; no suprimir atribución pública ni cambiar plan."
   }
 ]

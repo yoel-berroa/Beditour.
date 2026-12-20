@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-12-20T04:47:33-04:00",
+  "verified_at": "2026-12-20T04:50:42-04:00",
   "supabase": {
     "status": "ACTIVE_HEALTHY",
     "edge_functions": [
@@ -23,7 +23,7 @@
       },
       {
         "slug": "beditours-operations",
-        "version": 14,
+        "version": 15,
         "verify_jwt": false,
         "status": "ACTIVE"
       },
@@ -86,10 +86,10 @@
     "repo": "yoel-berroa/Beditour.",
     "branch": "main",
     "visibility": "public",
-    "base_commit": "ee3a84cf1a84ddce185b0e1d2edd68e8ba2a1352"
+    "base_commit": "0d287aa884f4a55261cea07368796aa2f38cc142"
   },
   "cloudflare": {
-    "status": "Panel DEV CORE servido; memoria pública comprobada 404.",
+    "status": "Panel Control Center servido; sesión requerida, CSS cargado; acceso propietario pendiente",
     "source": ".assetsignore",
     "analytics_status": "API automatizada pendiente de token; lecturas manuales conservadas"
   },
@@ -102,7 +102,7 @@
     "credentials": "RESEND_API_KEY, BEDITOUR_FROM"
   },
   "telegram": {
-    "status": "Edge beditours-operations v14 ACTIVE; prueba de comando real del propietario pendiente.",
+    "status": "beditours-operations v15 ACTIVE; fuente igual al commit, comando real propietario pendiente",
     "credentials": "TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID"
   },
   "social": {

@@ -164,23 +164,30 @@
     {
       "id": "CC-CI",
       "modulo": "maintenance",
-      "resultado": "Pendiente",
-      "fecha": "2026-12-20T04:47:33-04:00",
-      "detalle": "Esperando ejecución de GitHub Actions para este commit."
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:50:42-04:00",
+      "detalle": "GitHub Actions completed/success, run 50603795271, commit 0d287aa884f4a55261cea07368796aa2f38cc142."
     },
     {
       "id": "CC-SITE",
       "modulo": "control-center",
-      "resultado": "Pendiente",
-      "fecha": "2026-12-20T04:47:33-04:00",
-      "detalle": "Confirmar sitio y recursos nuevos servidos después del commit."
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:50:42-04:00",
+      "detalle": "Dominio en producción: cc-content, control.js declarado y control.css cargado; dashboard oculto, contenedor vacío y login visible sin autenticación."
     },
     {
       "id": "CC-DEPLOY",
       "modulo": "telegram",
-      "resultado": "Pendiente",
-      "fecha": "2026-12-20T04:47:33-04:00",
-      "detalle": "Verificar Edge con fuente exacta tras publicación."
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:50:42-04:00",
+      "detalle": "Edge beditours-operations v15 ACTIVE; fuente index.ts descargada idéntica al commit de código; webhook/JWT conservados."
+    },
+    {
+      "id": "CC-ADVISOR",
+      "modulo": "security",
+      "resultado": "Advertencia",
+      "fecha": "2026-12-20T04:50:42-04:00",
+      "detalle": "Asesor real: 34 tablas RLS sin políticas (INFO; esquemas privados pueden usar RPC), 1 RPC SECURITY DEFINER anónimo, 6 autenticados, protección contra contraseñas filtradas. Control admin deniega no administrador; social_signal valida sesión social, ventana, post publicado y ruta; no devuelve datos. OP-09 revisará las advertencias restantes."
     }
   ],
   "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."

@@ -1,6 +1,6 @@
 # Centro de Control Unificado (panel existente)
 **Responsabilidad:** Panel administrativo con reservas, AI, Social, notificaciones y DEV CORE
-**Estado:** Agregado en DB verificado; UI privada implementada y probada con mocks; entrega y prueba propietaria pendientes; 2026-12-20T04:47:33-04:00.
+**Estado:** Desplegado en Cloudflare; RPC y pruebas de sesión simulada correctas; acceso real propietario pendiente; 2026-12-20T04:50:42-04:00.
 **Archivos:** admin-reservas.html, crecimiento.js, social.js, devcore.js, control.js, control.css, supabase/migrations/20261220083728_beditours_control_center.sql.
 **Funciones/componentes:** enter, showLogin, openGrowth, openSocial, openDevcore, openControl, clearControl, beditour_control_admin.
 **Dependencias:** reservations, ai-core, social-ai, notifications, devcore; APIs: Supabase Auth, Supabase RPC.

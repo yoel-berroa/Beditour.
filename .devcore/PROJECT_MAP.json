@@ -382,7 +382,7 @@
       "id": "telegram",
       "nombre": "Bot de Telegram",
       "proposito": "Operaciones administrativas y menú propietario, Social AI, DEV CORE",
-      "estado": "Webhook/admin operativos en código; menú general implementado y pruebas simuladas correctas",
+      "estado": "Edge v15 activa, fuente igual a main, menú y filtros en mock correctos; propietario pendiente",
       "archivos": [
         ".github/beditours-notifications/operations.ts"
       ],
@@ -428,7 +428,7 @@
         "tests/control-telegram.mjs"
       ],
       "ultima_modificacion": "2026-12-20T04:47:33-04:00",
-      "ultima_verificacion": "2026-12-20T04:47:33-04:00",
+      "ultima_verificacion": "2026-12-20T04:50:42-04:00",
       "tareas_pendientes": [
         "CC-03",
         "DC-04",
@@ -504,7 +504,7 @@
       "id": "control-center",
       "nombre": "Centro de Control Unificado (panel existente)",
       "proposito": "Panel administrativo con reservas, AI, Social, notificaciones y DEV CORE",
-      "estado": "Agregado en DB verificado; UI privada implementada y probada con mocks; entrega y prueba propietaria pendientes",
+      "estado": "Desplegado en Cloudflare; RPC y pruebas de sesión simulada correctas; acceso real propietario pendiente",
       "archivos": [
         "admin-reservas.html",
         "crecimiento.js",
@@ -564,7 +564,7 @@
         "tests/control-browser.py"
       ],
       "ultima_modificacion": "2026-12-20T04:47:33-04:00",
-      "ultima_verificacion": "2026-12-20T04:47:33-04:00",
+      "ultima_verificacion": "2026-12-20T04:50:42-04:00",
       "tareas_pendientes": [
         "CC-02",
         "DC-05"
@@ -637,7 +637,7 @@
       "id": "security",
       "nombre": "Seguridad",
       "proposito": "Autenticación administrativa, RLS y separación de secretos",
-      "estado": "RPC de control anon/no admin denegado, roles separados verificados; sin cambios en pagos ni secretos",
+      "estado": "Guardas RPC control verificadas; asesor registra advertencias de funciones existentes y protección de contraseñas, revisar OP-09",
       "archivos": [
         "_headers",
         ".assetsignore",
@@ -680,8 +680,10 @@
         "tests/devcore-ui.mjs"
       ],
       "ultima_modificacion": "2026-12-20T04:47:33-04:00",
-      "ultima_verificacion": "2026-12-20T04:47:33-04:00",
-      "tareas_pendientes": [],
+      "ultima_verificacion": "2026-12-20T04:50:42-04:00",
+      "tareas_pendientes": [
+        "OP-09"
+      ],
       "documentacion": ".devcore/modules/security.md",
       "documentacion_reutilizada": [
         "supabase/README.md",
@@ -693,7 +695,7 @@
       "id": "maintenance",
       "nombre": "Mantenimiento",
       "proposito": "Pruebas incrementales y seguimiento de tareas",
-      "estado": "Pruebas incrementales de control, catálogo, pagos, notificaciones, SEO y social correctas; sin nuevo cron",
+      "estado": "GitHub Actions correcto; validación incremental de catálogo/pagos/Telegram/control; sin cron adicional",
       "archivos": [
         "tests",
         "scripts/devcore.py",
@@ -729,7 +731,7 @@
         "tests/control-telegram.mjs"
       ],
       "ultima_modificacion": "2026-12-20T04:47:33-04:00",
-      "ultima_verificacion": "2026-12-20T04:47:33-04:00",
+      "ultima_verificacion": "2026-12-20T04:50:42-04:00",
       "tareas_pendientes": [],
       "documentacion": ".devcore/modules/maintenance.md",
       "documentacion_reutilizada": [],

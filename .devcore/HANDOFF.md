@@ -1,15 +1,15 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-20T04:47:33-04:00
+- Fecha: 2026-12-20T04:50:42-04:00
 - Rama: main
-- Último commit base verificado: `ee3a84cf1a84ddce185b0e1d2edd68e8ba2a1352` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: RPC agregado aplicado y permisos comprobados; ciclos y modo autónomo social confirmados; pruebas controladas de pagos, catálogo, notificaciones y UI correctas.
+- Último commit base verificado: `0d287aa884f4a55261cea07368796aa2f38cc142` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Cloudflare sirve el nuevo panel con acceso protegido, CI 50603795271 exitosa, Telegram v15 activo con fuente idéntica a main; consulta DB privada verificada.
 - Tarea activa: Ninguna resoluble registrada
-- Objetivo: Comprobar el primer lote editorial público autorizado
+- Objetivo: Confirmación/rechazo de reservas privadas directamente desde el bot
 - Archivos modificados: admin-reservas.html, control.js, control.css, crecimiento.js, social.js, supabase/migrations/20261220083728_beditours_control_center.sql, .github/beditours-notifications/operations.ts, .github/beditours-notifications/test.mjs, .github/workflows/devcore.yml, tests/control-*, .devcore/
-- Cambios: Centro de control con filtros, gráficas, fuentes claras y navegación; menú /control solo lectura; CI extendida. No se modificaron reservas ni pagos ni ciclos.
+- Cambios: Centro unificado desplegado, lectura agregada, filtros por fechas, monitoreo y Telegram; memoria de cierre. No cobro, reserva de prueba ni publicación pública forzada.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
-- Despliegue: Migración Supabase 20261220083728 aplicada y RPC verificados; pendiente guardar main y confirmar entrega Cloudflare/Edge.
-- Siguiente acción exacta: Después de las 16:17 hora RD del 20-dic, consultar solo ciclo social, borradores vencidos y entrega; verificar resultado real sin enviar publicaciones de prueba.
-- Archivos de continuación: supabase/SOCIAL.md, supabase/functions/social-cycle/index.ts
-- Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual con navegador disponible; CC-03: Entrega Edge y confirmación del propietario; OP-05: Autorización del propietario para fuentes externas aún no conectadas; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal
+- Despliegue: GitHub commit 0d287aa884f4a55261cea07368796aa2f38cc142 (código), Cloudflare panel y CSS confirmados antes de login, Supabase migración 20261220083728 aplicada y Edge operations v15 ACTIVA. Validar sesión propietaria/Telegram. Sin cron adicional.
+- Siguiente acción exacta: Reutilizar manage privado con una interfaz de servicio restringida; diseñar intentos de confirmación idempotentes y probar antes de permitir escrituras.
+- Archivos de continuación: .github/beditours-notifications/operations.ts, admin-reservas.html
+- Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-04: Esperar ventana editorial autorizada y siguiente ciclo del 20-dic 16:17 RD; no forzar publicaciones; OP-05: Autorización del propietario para fuentes externas aún no conectadas; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal
