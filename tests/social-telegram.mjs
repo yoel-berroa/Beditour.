@@ -17,9 +17,9 @@ globalThis.fetch=async(u,o={})=>{
    if(b.p_cmd.action==="approve"){draft.state="approved";return Response.json({ok:true})}
    return Response.json({config:{mode,paused:false,authorized,fb:true,ig:true,tt:false},connections:[],media:[media],drafts:[draft],bytes:100,attribution:{social_sessions:0,social_bookings:0},runs:[]});
  }
- if(url.endsWith("/rpc/beditour_social_telegram")){
+ if(url.endsWith("/rpc/beditour_social_telegram")||url.endsWith("/rpc/beditour_social_set_config")){
   const p=b.p_cmd;
-  if(p.action==="mode"){mode=p.mode;authorized=false;return Response.json({ok:true})}
+  if(p.action==="mode"){mode=p.mode;authorized=false;return Response.json({ok:true,config:{mode,authorized,paused:false}})}
   if(p.action==="prepare"){pendingPurpose=p.purpose;used=false;return Response.json({ok:true,id:intent})}
   if(p.action==="confirm"){
    if(used)return Response.json({message:"Confirmación vencida o utilizada"},{status:400});used=true;
@@ -53,7 +53,7 @@ await press("stmedia:0");assert.ok(lastText().includes("MEDIA CENTER"));
 await press("strights:"+mediaId+":a");assert.equal(media.rights,false);assert.ok(lastText().includes("CONFIRMAR DERECHOS"));
 await press("stconfirm:"+intent);assert.equal(media.rights,true);assert.equal(media.automatic,true);
 await press("stconfirm:"+intent);assert.ok(lastText().includes("vencida"));
-await press("stmode:semi");assert.equal(mode,"semi");assert.equal(authorized,false);
+await press("stmode:semi");assert.equal(mode,"semi");assert.equal(authorized,false);assert.ok(lastText().includes("Modo guardado: Semiautónomo"));
 await press("starm");assert.equal(authorized,false);assert.ok(lastText().includes("CONFIRMAR PUBLICACIÓN PÚBLICA"));
 await press("stconfirm:"+intent);assert.equal(authorized,true);
 await press("stdisarm");assert.equal(authorized,false);

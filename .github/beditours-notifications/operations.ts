@@ -67,7 +67,8 @@ const stId=x=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.
 const stOffset=x=>/^\d{1,3}$/.test(x||"")?Math.min(200,Number(x)):0;
 async function socialTelegram(p_cmd){
  const key=env("SUPABASE_SERVICE_ROLE_KEY");
- const r=await fetch(root+"/rest/v1/rpc/beditour_social_telegram",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({p_cmd}),signal:AbortSignal.timeout(10000)});
+ const endpoint=["mode","pause","platform","disarm"].includes(p_cmd.action)?"beditour_social_set_config":"beditour_social_telegram";
+ const r=await fetch(root+"/rest/v1/rpc/"+endpoint,{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({p_cmd}),signal:AbortSignal.timeout(10000)});
  if(!r.ok){
   const x=await r.json().catch(()=>({})),v=x.message;
   const allowed=["Selecciona el modo y una plataforma Meta activa","Pruebas privadas pendientes","Verificación de Meta pendiente","Archivo no disponible","Confirmación vencida o utilizada","La configuración cambió; confirma de nuevo","El material cambió; vuelve a confirmar","Una publicación está en curso; vuelve a intentar","Archivo no encontrado","Borrador no editable","Material no autorizado","Archivo sin autorización","Excursión incorrecta"];
@@ -86,7 +87,7 @@ async function socialMenu(){
   [cb(c.paused?"Reactivar sistema":"⏸ Pausar sistema",c.paused?"stresume":"stpause"),cb("Redes y credenciales","stconnections")],
   stBack]);
 }
-async function socialSettings(){
+async function socialSettings(notice=""){
  const s=await social({action:"status"}),c=s.config;
  const buttons=[[cb(c.mode==="evaluation"?"✓ Evaluación":"Evaluación","stmode:evaluation")],
  [cb(c.mode==="semi"?"✓ Semiautónomo":"Semiautónomo","stmode:semi"),cb(c.mode==="autonomous"?"✓ Autónomo":"Autónomo","stmode:autonomous")],
@@ -95,7 +96,7 @@ async function socialSettings(){
  if(c.authorized)buttons.push([cb("🛑 Revocar publicación pública","stdisarm")]);
  else if(c.mode!=="evaluation"&&!c.paused)buttons.push([cb("🔐 Autorizar publicación pública","starm")]);
  buttons.push([cb(c.paused?"Reactivar":"Pausar",c.paused?"stresume":"stpause")],stBack);
- return say(["CONTROL Y PERMISOS","Modo: "+stName(c.mode),"Evaluación: solo borradores.","Semiautónomo: solo borradores aprobados.","Autónomo: también permite borradores programados con archivos autorizados para uso automático.","Publicación pública: "+(c.authorized?"autorizada":"bloqueada"),"Cambiar modo, plataforma o pausa revoca la autorización; puedes concederla nuevamente. TikTok se gestiona de forma asistida."].join("\n"),buttons);
+ return say([notice,"CONTROL Y PERMISOS","Modo: "+stName(c.mode),"Evaluación: solo borradores.","Semiautónomo: solo borradores aprobados.","Autónomo: también permite borradores programados con archivos autorizados para uso automático.","Publicación pública: "+(c.authorized?"autorizada":"bloqueada"),"Cambiar modo, plataforma o pausa revoca la autorización; puedes concederla nuevamente. TikTok se gestiona de forma asistida."].filter(Boolean).join("\n"),buttons);
 }
 async function socialConnections(){
  const s=await social({action:"status"});
@@ -238,7 +239,7 @@ async function socialAction(k,arg,extra){
   if(k==="stpause"||k==="stresume"||k==="socialpause"||k==="socialresume"){
     await socialTelegram({action:"pause",value:k==="stpause"||k==="socialpause"});return await socialMenu();
   }
-  if(k==="stmode"&&["evaluation","semi","autonomous"].includes(arg)){await socialTelegram({action:"mode",mode:arg});return await socialSettings()}
+  if(k==="stmode"&&["evaluation","semi","autonomous"].includes(arg)){const saved=await socialTelegram({action:"mode",mode:arg});if(!saved?.ok||saved.config?.mode!==arg||saved.config?.authorized!==false)throw Error("No se pudo verificar el cambio de modo.");return await socialSettings("✅ Modo guardado: "+stName(arg)+" · publicación pública bloqueada.")}
   if(k==="stplatform"&&/^[fi][01]$/.test(arg||"")){await socialTelegram({action:"platform",platform:stPlatforms[arg[0]],value:arg[1]==="1"});return await socialSettings()}
   if(k==="starm")return await socialConfirmation("authorize");
   if(k==="stdisarm"){await socialTelegram({action:"disarm"});return await socialSettings()}
