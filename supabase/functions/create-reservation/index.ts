@@ -52,13 +52,13 @@ Deno.serve(async(req:Request)=>{
    const customer_name=text(b.customer_name).replace(/\s+/g," "),pickup=text(b.pickup),notes=text(b.notes)||null;
    const email=text(b.email).toLowerCase(),whatsapp=text(b.whatsapp).replace(/[\s().-]/g,"");
    const boat=["Lancha privada","Barco privado"].includes(price.excursion);
-   const isPayPal=!boat&&b.payment_method==="paypal";
+   const isPayPal=!boat&&["paypal","card"].includes(b.payment_method);
    if(["availability","vessel","late","paypal_state","paypal_link","paypal_received_usd","total_usd","extra_usd","tracking_key"].some(k=>Object.hasOwn(b,k)))
      return json({ok:false,message:"No se pueden indicar tarifas, unidades ni estados."},400);
    const late_token=b.invite||null;
    if(late_token&&!uuid.test(late_token))return json({ok:false,message:"Invitación inválida."},400);
    const payment_method=boat?"online":isPayPal?"online":b.payment_method==="pickup"?"cash":text(b.payment_method);
-   if((!boat&&!isPayPal&&!["cash","card"].includes(payment_method))||Object.hasOwn(b,"payment_status")||Object.hasOwn(b,"reservation_status"))return json({ok:false,message:"Elige un método de pago disponible. El estado del pago lo registra Beditour."},400);
+   if((!boat&&!isPayPal&&payment_method!=="cash")||Object.hasOwn(b,"payment_status")||Object.hasOwn(b,"reservation_status"))return json({ok:false,message:"Elige un método de pago disponible. El estado del pago lo registra Beditour."},400);
    if(customer_name.length>100||customer_name.split(" ").filter(x=>/\p{L}/u.test(x)).length<2)return json({ok:false,message:"Escribe tu nombre completo con apellido."},400);
    if(!/^\+[1-9][0-9]{6,14}$/.test(whatsapp)||email.length>254||!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)||pickup.length<2||pickup.length>200|| (notes&&notes.length>500))return json({ok:false,message:"Revisa el correo, el WhatsApp con código de país y el hotel o dirección."},400);
    const consent=b.whatsapp_opt_in===true;

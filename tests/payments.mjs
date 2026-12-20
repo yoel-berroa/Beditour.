@@ -15,7 +15,7 @@ const path=pp+'/v2/checkout/orders';
 const id='SANDBOXTEST01';
 globalThis.fetch=async (url,opts)=>{
  const payload=opts.body&&opts.body.startsWith('{')?JSON.parse(opts.body):undefined;
- if(url===db+'rpc/beditour_payable')return json(row.availability==='approved'&&!row.paypal_received_usd);
+ if(url===db+'rpc/beditour_payable')return json((row.availability==='approved'||row.availability==null)&&!row.paypal_received_usd);
  if(url.startsWith(db+'beditour_reservations?')){
   if(opts.method==='PATCH'){
    const params=new URL(url).searchParams;
@@ -71,6 +71,23 @@ for(const [excursion,prices] of [['Barco privado',[2565,3675,4785,5895,6995,7995
  }
 }
 console.log('10 private tiers, no pre-approval checkout, currency, 40%, confirmation, duplicate capture OK');
+// Live guest card: same canonical booking amount and one order/capture, no wallet redirect.
+for(const [excursion,total_usd,availability] of [['Isla Saona',65,null],['Lancha privada',1050,'approved']]){
+  row={availability,reservation_status:availability?'pending':'confirmed',payment_status:'pending',excursion,excursion_date:'2099-02-03',total_usd,reference:'BED-CARD'};
+  captures=0;
+  const link=randomUUID(), card={action:'create_card',link};
+  const c=await read(card); assert.equal(c.checkout_method,'card');assert.equal(c.order,id);
+  assert.equal(c.url,undefined); assert.equal(order.payment_source,undefined);
+  assert.deepEqual(order.purchase_units[0].amount,{currency_code:'USD',value:(availability?total_usd*0.4:total_usd).toFixed(2)});
+  assert.equal((await read(card)).order,id);assert.equal((await post({action:'create',link})).status,409);
+  assert.equal((await post({action:'capture',link,order:id})).status,409);assert.equal(captures,0);
+  order.status='APPROVED';assert.equal((await read({action:'status',link})).approved,id);
+  assert.equal((await read({action:'capture',link,order:id})).received,availability?total_usd*0.4:total_usd);
+  await read({action:'capture',link,order:id});assert.equal(captures,1);
+}
+row={availability:'requested',reservation_status:'pending',payment_status:'pending',excursion:'Lancha privada',excursion_date:'2099-02-03',total_usd:1050,reference:'BED-CARD'};
+assert.equal((await post({action:'create_card',link:randomUUID()})).status,409);
+console.log('Guest card: real-order shape, regular full payment, private approval / 40%, method locking and idempotency OK');
 await import('../supabase/functions/booking-notices/index.ts');
 let event,phone,outcomes,requests;
 globalThis.fetch=async (url,opts)=>{
