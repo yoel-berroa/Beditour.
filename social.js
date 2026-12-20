@@ -51,13 +51,14 @@
   if(!s.media.length)media.append(el("p","small","Sube tus primeras fotos o videos."));
   runs.replaceChildren();for(const r of s.runs){const item=el("div","social-item");item.append(el("strong",null,date(r.slot)+" · "+fmt(r.state)));for(const t of r.result?.tests||[]){item.append(el("p","small",t.test.replaceAll("_"," ")+" · "+fmt(t.status)))}if(r.result?.error)item.append(el("p","small","Error: "+r.result.error));runs.append(item)}
  }
- async function refresh(){if(!session||loading)return;loading=true;try{state=await rpc("status");render(state);msg("Actualizado.")}catch(e){msg("No se pudo cargar Social AI: "+e.message,true)}finally{loading=false}}
+ async function refresh(){if(!session||loading)return;const token=session;loading=true;try{const next=await rpc("status");if(token!==session)return;state=next;render(state);msg("Actualizado.")}catch(e){if(token===session)msg("No se pudo cargar Social AI: "+e.message,true)}finally{loading=false;if(session&&token!==session&&$("social").open)refresh()}}
  async function upload(){const files=Array.from($("social-files").files);if(!files.length)throw Error("Selecciona al menos un archivo.");const tour=$("social-tour").value,description=$("social-description").value,rights=$("social-rights").checked,automatic=rights&&$("social-auto").checked;let good=0,bad=0;
   for(const f of files){try{if(f.size>20971520)throw Error("Máximo 20 MB por archivo.");msg("Subiendo "+f.name+"…");const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",await f.arrayBuffer())),v=>v.toString(16).padStart(2,"0")).join("");const res=await rpc("reserve_media",{filename:f.name,mime:f.type,bytes:f.size,tour,description,digest:hash});try{await storeFetch("/object/beditours-originals/"+encodeURIComponent(res.path),"POST",f,f.type);await rpc("finalize_media",{id:res.id})}catch(e){try{await storeFetch("/object/beditours-originals","DELETE",JSON.stringify({prefixes:[res.path]}))}catch{}try{await rpc("delete_media",{id:res.id})}catch{}throw e}if(rights)await rpc("media_rights",{id:res.id,rights,automatic});good++}catch(e){bad++;msg(f.name+": "+e.message,true)}}
   $("social-files").value="";await refresh();msg(good+" archivo(s) guardado(s) · "+bad+" con errores.",bad>0);
  }
- window.openSocial=()=>{if(!$("social"))return;if(location.hash==="#social"){$("social").open=true;$("social").scrollIntoView()}refresh()};
- window.clearSocial=()=>{state=null;for(const id of ["social-state","social-connections","social-metrics","social-drafts","social-media","social-runs"])$(id).replaceChildren();$("social-files").value="";$("social-description").value="";$("social-rights").checked=$("social-auto").checked=false;msg("")};
+ window.openSocial=()=>{if(!$("social"))return;if(location.hash==="#social"){$("social").open=true;$("social").scrollIntoView()}if($("social").open)refresh()};
+ $("social").addEventListener("toggle",()=>{if($("social").open)refresh()});
+ window.clearSocial=()=>{state=null;$("social").open=false;for(const id of ["social-state","social-connections","social-metrics","social-drafts","social-media","social-runs"])$(id).replaceChildren();$("social-files").value="";$("social-description").value="";$("social-rights").checked=$("social-auto").checked=false;msg("")};
  $("social-tour").append(...tours.map(t=>{const o=el("option",null,t);o.value=t;return o}));
  $("social-refresh").onclick=refresh;
  $("social-upload").onclick=async()=>{const b=$("social-upload");b.disabled=true;try{await upload()}catch(e){msg(e.message,true)}finally{b.disabled=false}};

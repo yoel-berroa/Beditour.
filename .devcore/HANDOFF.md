@@ -1,15 +1,15 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-20T04:23:38-04:00
+- Fecha: 2026-12-20T04:47:33-04:00
 - Rama: main
-- Último commit base verificado: `eb7b7ac608533d618d8e9e4dc892f7c12267bcdf` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: GitHub Actions correcta; función Telegram v14 activa; panel servido por Cloudflare, oculto sin login; ruta de memoria pública devuelve 404.
+- Último commit base verificado: `ee3a84cf1a84ddce185b0e1d2edd68e8ba2a1352` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: RPC agregado aplicado y permisos comprobados; ciclos y modo autónomo social confirmados; pruebas controladas de pagos, catálogo, notificaciones y UI correctas.
 - Tarea activa: Ninguna resoluble registrada
-- Objetivo: Comprobar indicadores y ciclos SEO recientes en el Centro de Control
-- Archivos modificados: .devcore/PROJECT_STATE.json, .devcore/TASKS.json, .devcore/TEST_STATUS.json, .devcore/KNOWN_ISSUES.json, .devcore/INTEGRATIONS.json, .devcore/PROJECT_MAP.json, .devcore/modules/, .devcore/METRICS.json, .devcore/CHANGELOG.json, .devcore/CHANGELOG.md, .devcore/START_HERE.md, .devcore/HANDOFF.md
-- Cambios: Informe de cierre y evidencias de despliegue; snapshot sincronizar con SHA de este commit después de verificar main.
+- Objetivo: Comprobar el primer lote editorial público autorizado
+- Archivos modificados: admin-reservas.html, control.js, control.css, crecimiento.js, social.js, supabase/migrations/20261220083728_beditours_control_center.sql, .github/beditours-notifications/operations.ts, .github/beditours-notifications/test.mjs, .github/workflows/devcore.yml, tests/control-*, .devcore/
+- Cambios: Centro de control con filtros, gráficas, fuentes claras y navegación; menú /control solo lectura; CI extendida. No se modificaron reservas ni pagos ni ciclos.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
-- Despliegue: GitHub main confirmado; Cloudflare sirve admin-reservas con DEV CORE; Supabase migración 20261220081651 y beditours-operations v14 activos. Prueba real de usuario del panel/bot pendiente.
-- Siguiente acción exacta: Leer START_HERE y módulo ai-core; consultar último run y páginas indexadas, sin auditoría global.
-- Archivos de continuación: crecimiento.js, supabase/GROWTH.md
-- Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario
+- Despliegue: Migración Supabase 20261220083728 aplicada y RPC verificados; pendiente guardar main y confirmar entrega Cloudflare/Edge.
+- Siguiente acción exacta: Después de las 16:17 hora RD del 20-dic, consultar solo ciclo social, borradores vencidos y entrega; verificar resultado real sin enviar publicaciones de prueba.
+- Archivos de continuación: supabase/SOCIAL.md, supabase/functions/social-cycle/index.ts
+- Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual con navegador disponible; CC-03: Entrega Edge y confirmación del propietario; OP-05: Autorización del propietario para fuentes externas aún no conectadas; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal

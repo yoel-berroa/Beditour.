@@ -125,7 +125,7 @@
     "modulo": "ai-core",
     "descripcion": "Comprobar indicadores y ciclos SEO recientes en el Centro de Control",
     "prioridad": "Media",
-    "estado": "Pendiente",
+    "estado": "Verificada",
     "dependencias": [
       "DC-02"
     ],
@@ -141,15 +141,15 @@
       "Consulta agregada limitada"
     ],
     "bloqueos": [],
-    "actualizada": "2026-12-20T04:17:00-04:00",
-    "siguiente_accion": "Leer START_HERE y módulo ai-core; consultar último run y páginas indexadas, sin auditoría global."
+    "actualizada": "2026-12-20T04:47:33-04:00",
+    "siguiente_accion": "Consultar por incremento las comprobaciones de indexación; las fuentes externas pendientes corresponden a OP-05."
   },
   {
     "id": "OP-02",
     "modulo": "social-ai",
-    "descripcion": "Verificar salida del motor original y siguiente publicación programada",
+    "descripcion": "Verificar creación original, persistencia de autonomía y QA privado",
     "prioridad": "Media",
-    "estado": "Pendiente",
+    "estado": "Verificada",
     "dependencias": [
       "DC-02"
     ],
@@ -158,22 +158,22 @@
       "supabase/functions/social-cycle/index.ts"
     ],
     "criterios_aceptacion": [
-      "Comprobar creación original, QA vigente y resultado del siguiente ciclo autorizado; no publicar pruebas públicas"
+      "Configuración autónoma persistida, assets originales, QA privado reciente y pruebas de entrega; sin publicación pública de prueba"
     ],
     "pruebas_requeridas": [
       "tests/social-creative.mjs",
       "Consulta limitada estado de ejecución"
     ],
     "bloqueos": [],
-    "actualizada": "2026-12-20T04:17:00-04:00",
-    "siguiente_accion": "Consultar última ejecución social y borradores programados; no cambiar autorización."
+    "actualizada": "2026-12-20T04:47:33-04:00",
+    "siguiente_accion": "Ver OP-04 para publicación autorizada."
   },
   {
     "id": "OP-03",
     "modulo": "payments",
-    "descripcion": "Validar reserva regular con tarjeta invitada y flujo privado sin cobro real",
+    "descripcion": "Validar modalidades de pago en pruebas controladas sin cargo",
     "prioridad": "Media",
-    "estado": "Pendiente",
+    "estado": "Verificada",
     "dependencias": [
       "DC-02"
     ],
@@ -183,14 +183,212 @@
       "tests/payments.mjs"
     ],
     "criterios_aceptacion": [
-      "Regulares pago directo; privadas no pagan antes de aprobación; tarjeta invitada según PayPal"
+      "Regulares pago directo; privadas no pagan antes de aprobación; guest card condicionada; idempotencia y aviso en mock"
     ],
     "pruebas_requeridas": [
-      "node tests/payments.mjs",
-      "Prueba sandbox/mocks"
+      "node tests/payments.mjs (mocks, sin cobro real)"
     ],
     "bloqueos": [],
-    "actualizada": "2026-12-20T04:17:00-04:00",
-    "siguiente_accion": "Ejecutar pruebas de pago/formulario afectadas y verificar guest card sin cargo real."
+    "actualizada": "2026-12-20T04:47:33-04:00",
+    "siguiente_accion": "No ejecutar cobros reales; verificar guest card con proveedor si una sesión legítima lo requiere (OP-07)."
+  },
+  {
+    "id": "CC-01",
+    "modulo": "control-center",
+    "descripcion": "RPC agregado privado y comprobación de permisos",
+    "prioridad": "Crítica",
+    "estado": "Verificada",
+    "dependencias": [
+      "DC-03"
+    ],
+    "archivos": [
+      "supabase/migrations/20261220083728_beditours_control_center.sql"
+    ],
+    "criterios_aceptacion": [
+      "Migración aplicada; sin filas de clientes; periodo y comparación; anónimo y no administrador rechazados, servicio permitido"
+    ],
+    "pruebas_requeridas": [
+      "Transacciones y consulta real de privilegios/rangos"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-20T04:47:33-04:00",
+    "siguiente_accion": "Mantener contratos de solo lectura."
+  },
+  {
+    "id": "CC-02",
+    "modulo": "control-center",
+    "descripcion": "Panel general responsive, filtros e indicadores de disponibilidad",
+    "prioridad": "Alta",
+    "estado": "Implementada",
+    "dependencias": [
+      "CC-01"
+    ],
+    "archivos": [
+      "admin-reservas.html",
+      "control.js",
+      "control.css",
+      "crecimiento.js",
+      "social.js"
+    ],
+    "criterios_aceptacion": [
+      "Integración conservando panel previo; mocks de autenticación, fechas, respuesta tardía; entrega Cloudflare y prueba propietaria"
+    ],
+    "pruebas_requeridas": [
+      "node tests/control-ui.mjs",
+      "tests/control-browser.py",
+      "Acceso propietario"
+    ],
+    "bloqueos": [
+      "Confirmación real del propietario y prueba visual con navegador disponible"
+    ],
+    "actualizada": "2026-12-20T04:47:33-04:00",
+    "siguiente_accion": "Iniciar sesión en /admin-reservas#control, comprobar periodos 7/30/365 y vista móvil."
+  },
+  {
+    "id": "CC-03",
+    "modulo": "telegram",
+    "descripcion": "Consulta del centro de control desde Telegram",
+    "prioridad": "Alta",
+    "estado": "Implementada",
+    "dependencias": [
+      "CC-01"
+    ],
+    "archivos": [
+      ".github/beditours-notifications/operations.ts",
+      "tests/control-telegram.mjs"
+    ],
+    "criterios_aceptacion": [
+      "Menú /control; categorías y periodos; autenticación existente; despliegue y prueba propietaria"
+    ],
+    "pruebas_requeridas": [
+      "node tests/control-telegram.mjs",
+      "Prueba real del propietario"
+    ],
+    "bloqueos": [
+      "Entrega Edge y confirmación del propietario"
+    ],
+    "actualizada": "2026-12-20T04:47:33-04:00",
+    "siguiente_accion": "Verificar fuente desplegada, ejecutar /control desde cuenta autorizada y confirmar."
+  },
+  {
+    "id": "OP-04",
+    "modulo": "social-ai",
+    "descripcion": "Comprobar el primer lote editorial público autorizado",
+    "prioridad": "Alta",
+    "estado": "Pendiente",
+    "dependencias": [
+      "OP-02"
+    ],
+    "archivos": [
+      "supabase/SOCIAL.md",
+      "supabase/functions/social-cycle/index.ts"
+    ],
+    "criterios_aceptacion": [
+      "Observar ciclo autorizado posterior al horario programado, estado remoto y publicación registrada; evitar reintento duplicado"
+    ],
+    "pruebas_requeridas": [
+      "Consulta limitada de drafts/runs y delivery_claims"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-20T04:47:33-04:00",
+    "siguiente_accion": "Después de las 16:17 hora RD del 20-dic, consultar solo ciclo social, borradores vencidos y entrega; verificar resultado real sin enviar publicaciones de prueba."
+  },
+  {
+    "id": "OP-05",
+    "modulo": "seo",
+    "descripcion": "Conectar fuentes analíticas externas para cobertura completa",
+    "prioridad": "Alta",
+    "estado": "Bloqueada",
+    "dependencias": [
+      "OP-01"
+    ],
+    "archivos": [
+      "supabase/functions/growth-cycle/sources.ts",
+      "supabase/GROWTH.md",
+      "control.js"
+    ],
+    "criterios_aceptacion": [
+      "GSC, Cloudflare API y GA4 con datos reales y ventana explícita; sin servicios facturables"
+    ],
+    "pruebas_requeridas": [
+      "Consulta autenticada del proveedor"
+    ],
+    "bloqueos": [
+      "Autorización del propietario para fuentes externas aún no conectadas"
+    ],
+    "actualizada": "2026-12-20T04:47:33-04:00",
+    "siguiente_accion": "Priorizar Search Console; usar procedimiento autorizado y secretos de Supabase, nunca valores en Git."
+  },
+  {
+    "id": "OP-06",
+    "modulo": "telegram",
+    "descripcion": "Confirmación/rechazo de reservas privadas directamente desde el bot",
+    "prioridad": "Alta",
+    "estado": "Pendiente",
+    "dependencias": [
+      "CC-01"
+    ],
+    "archivos": [
+      ".github/beditours-notifications/operations.ts",
+      "admin-reservas.html"
+    ],
+    "criterios_aceptacion": [
+      "Acción explícita con propietario autenticado, versión de reserva, disponibilidad/unidad, confirmación única, auditoría y sin cobro"
+    ],
+    "pruebas_requeridas": [
+      "Mock de autorización y doble envío; transacción aislada sin reserva real"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-20T04:47:33-04:00",
+    "siguiente_accion": "Reutilizar manage privado con una interfaz de servicio restringida; diseñar intentos de confirmación idempotentes y probar antes de permitir escrituras."
+  },
+  {
+    "id": "OP-07",
+    "modulo": "payments",
+    "descripcion": "Validar elegibilidad real de tarjeta invitada y conciliación",
+    "prioridad": "Media",
+    "estado": "Bloqueada",
+    "dependencias": [
+      "OP-03"
+    ],
+    "archivos": [
+      "pago.js",
+      "supabase/functions/paypal-live"
+    ],
+    "criterios_aceptacion": [
+      "Confirmar disponibilidad según PayPal; captura y conciliación verificables sin duplicación"
+    ],
+    "pruebas_requeridas": [
+      "Sandbox proveedor o transacción legítima autorizada"
+    ],
+    "bloqueos": [
+      "No se efectuó cobro real; disponibilidad de invitado depende de PayPal"
+    ],
+    "actualizada": "2026-12-20T04:47:33-04:00",
+    "siguiente_accion": "Mantener botón y comprobar en transacción legítima; no generar un cargo de prueba en Live."
+  },
+  {
+    "id": "OP-08",
+    "modulo": "maintenance",
+    "descripcion": "Ampliar validación por eventos y revisar incidencias de mantenimiento",
+    "prioridad": "Media",
+    "estado": "Verificada",
+    "dependencias": [
+      "CC-01"
+    ],
+    "archivos": [
+      ".github/workflows/devcore.yml",
+      "tests/catalog.py",
+      "tests/payments.mjs"
+    ],
+    "criterios_aceptacion": [
+      "Validación focalizada de catálogo / pagos / notificaciones / control y sin cron nuevo"
+    ],
+    "pruebas_requeridas": [
+      "Pruebas locales y ejecución GitHub Actions tras commit"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-20T04:47:33-04:00",
+    "siguiente_accion": "Verificar resultado de CI tras publicar; mantener pruebas focalizadas."
   }
 ]

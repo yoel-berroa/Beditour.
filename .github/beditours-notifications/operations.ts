@@ -39,7 +39,7 @@ const groups=[
  [["Cobros y saldos","balance"],["Notificaciones","stats"]],
  [["Sistema y SEO","seo"],["Guías","guides"],["Tráfico","traffic"]],
  [["Alertas y errores","errors"],["Social AI","social"]],
- [["DEV CORE","devcore"]]
+ [["Control general","control"],["DEV CORE","devcore"]]
 ];
 const cb=(text,callback_data)=>({text,callback_data}),back=[cb("‹ Menú","menu"),urlButton];
 const labels=Object.fromEntries(groups.flat().map(([label,k])=>[k,label]));
@@ -324,8 +324,33 @@ async function handle(u){
   }catch{return say("No se guardó. Pulsa otra vez el botón y verifica el formato de la hora o del punto de encuentro.")}
  }
  const command=(m.text||"").split(/[ @]/)[0].toLowerCase();
- const [k,arg,extra]=String(q?.data||({"/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore"})[command]||"menu").split(":");
+ const [k,arg,extra]=String(q?.data||({"/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore","/control":"control"})[command]||"menu").split(":");
  if(k.startsWith("social")||stActions.has(k))return socialAction(k,arg,extra);
+ if(k==="control"||["cc_sales","cc_web","cc_seo","cc_social","cc_ai","cc_system"].includes(k)){
+  const days=[1,7,30,90,365].includes(Number(arg))?Number(arg):30;
+  const mode=k==="control"?"control":k;
+  const nav=[[cb("Hoy",mode+":1"),cb("7 días",mode+":7"),cb("30 días",mode+":30"),cb("365 días",mode+":365")],
+   [cb("Comercial","cc_sales:"+days),cb("Tráfico","cc_web:"+days),cb("SEO","cc_seo:"+days)],
+   [cb("Redes","cc_social:"+days),cb("IA","cc_ai:"+days),cb("Sistema","cc_system:"+days)],
+   [{text:"Abrir centro de control",url:panel+"#control"}],[cb("‹ Menú","menu")]];
+  try{
+   const key=env("SUPABASE_SERVICE_ROLE_KEY");
+   const r=await fetch(root+"/rest/v1/rpc/beditour_control_bot",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({p_days:days}),signal:AbortSignal.timeout(9000)});
+   if(!r.ok)throw Error("control_rpc");
+   const d=await r.json(),a=d.commercial?.current||{},w=d.web?.current||{},seo=d.seo||{},i=seo.index||{},s=d.social||{},ai=d.ai||{},f=d.infrastructure||{},g=seo.google?.totals||{};
+   const n=v=>v==null?"N/D":Number(v).toLocaleString("es-DO");const usd=v=>v==null?"N/D":money(v);
+   const status=v=>({ok:"Correcto",partial:"Parcial",error:"Error",succeeded:"Correcto",failed:"Falló",autonomous:"Autónomo",semi:"Supervisado",evaluation:"Manual / evaluación",connected:"Conectado",assisted:"Asistido",missing:"Pendiente de conexión"})[v]||v||"N/D";
+   const lines=({
+    cc_sales:["Reservas: "+n(a.reservations)+" · Confirmadas: "+n(a.confirmed)+" · Completadas: "+n(a.completed),"Pendientes: "+n(a.pending)+" · Canceladas: "+n(a.cancelled),"Clientes por correo distinto: "+n(a.clients),"Valor reservado: "+usd(a.booked_value),"Cobros registrados: "+usd(a.recorded_received),"Saldo no canceladas: "+usd(a.outstanding),"Capturas PayPal en periodo: "+usd(d.commercial?.paypal_captured_period),"Comisiones y neto: no registrados",...(d.commercial?.tours||[]).slice(0,8).map(x=>x.excursion+": "+n(x.confirmed)+" confirmadas/completadas")],
+    cc_web:["Sesiones propias: "+n(w.sessions),"Inicios: "+n(w.starts)+" · Registros: "+n(w.registered),"Sin completar: "+n(w.abandoned),"Conversión: "+(w.sessions? n(100*w.converted/w.sessions)+" %":"N/D"),"Cloudflare API: "+status(d.web?.external?.cf?.status),"GA4: "+status(d.web?.external?.ga4?.status),"Cobertura de medición: "+(d.period?.own_full?"completa":"parcial"),...(d.web?.sources||[]).slice(0,8).map(x=>x.channel+": "+n(x.sessions))],
+    cc_seo:["Indexación confirmada: "+n(i.indexed)+" / "+n(i.inspected),"Sin confirmación: "+n(i.pending)+" · "+(i.day||"sin fecha"),"Sitemap: "+n(seo.sitemap_urls)+" · Artículos: "+n(seo.articles),"Impresiones Google: "+n(g.impressions)+" · Clics: "+n(g.clicks),"CTR: "+(g.ctr==null?"N/D":n(100*g.ctr)+" %")+" · Posición: "+n(g.position),"Oportunidades: "+n(seo.opportunities)+" · Incidencias: "+n(seo.issues)],
+    cc_social:["Modo: "+status(s.config?.mode)+" · Autorización: "+(s.config?.authorized===true?"Sí":s.config?.authorized===false?"No":"N/D"),"Pendientes: "+n(s.pending)+" · Publicadas: "+n(s.published)+" · Generadas: "+n(s.created),...(s.platforms||[]).map(x=>x.platform+" · "+status(x.status)+" · Seguidores: "+n(x.followers)),"Reservas atribuidas a post: "+n(s.attributed_bookings),"Último ciclo: "+status(s.last_run?.state)+" · "+time(s.last_run?.finished)],
+    cc_ai:["Crecimiento: "+(ai.enabled?"Activo":"Pausado o sin dato"),"Ciclos: "+n(ai.runs)+" · Errores/parciales: "+n(ai.errors),"Tareas abiertas: "+n(ai.tasks_open)+" · Resueltas: "+n(ai.tasks_resolved),"Consultas: "+n(ai.calls),"Último ciclo: "+status(ai.last_run?.state)+" · "+time(ai.last_run?.finished),"Decisión: "+(ai.decision||"N/D")],
+    cc_system:["Supabase: consulta respondida","Base: "+n(f.database_bytes==null?null:Math.round(f.database_bytes/1e6))+" MB","Funciones activas (inventario): "+n(f.edge_active),...(f.cron||[]).map(x=>x.jobname+" · "+status(x.last_status)+" · "+time(x.last_start)),...(f.notification||[]).map(x=>x.channel+" · "+n(x.accepted)+" aceptados / "+n(x.failed_review)+" fallos o revisión"),"Correo (intentos UTC): "+n(f.notification_config?.daily)+"/100 día · "+n(f.notification_config?.monthly)+"/3000 mes"]
+   })[k]||["Reservas: "+n(a.reservations)+" · Confirmadas: "+n(a.confirmed),"Valor reservado: "+usd(a.booked_value)+" · Cobros registrados: "+usd(a.recorded_received),"Sesiones propias: "+n(w.sessions)+" · Indexadas: "+n(i.indexed)+"/"+n(i.inspected),"Social: "+status(s.config?.mode)+" · Pendientes "+n(s.pending),"Crecimiento: "+status(ai.last_run?.state)+" · Social "+status(s.last_run?.state),"Cron activos: "+n((f.cron||[]).filter(x=>x.active).length)+" / "+n((f.cron||[]).length)];
+   return say("BEDITOURS CONTROL CENTER · "+days+" días\n"+(d.period?.from||"")+" a "+(d.period?.to||"")+" (RD)\n"+lines.join("\n")+"\nN/D = sin datos. Valor reservado no equivale a ingreso cobrado; registros pueden incluir pruebas históricas.",nav);
+  }catch{return say("No se pudo consultar el centro de control. Abre el panel privado.",nav)}
+ }
  if(k==="devcore"||["dc_tasks","dc_tests","dc_issues","dc_history"].includes(k)){
   const navigation=[[cb("Tareas","dc_tasks"),cb("Pruebas","dc_tests")],[cb("Errores y bloqueos","dc_issues"),cb("Avances","dc_history")],[{text:"Abrir DEV CORE",url:panel+"#devcore"}],[cb("‹ DEV CORE","devcore"),cb("‹ Menú","menu")]];
   try{

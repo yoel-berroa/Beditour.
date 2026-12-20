@@ -1,0 +1,22 @@
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+let handler;const log=[];
+const env={TELEGRAM_BOT_TOKEN:"123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijk",TELEGRAM_CHAT_ID:"123456789",SUPABASE_URL:"https://project.invalid",SUPABASE_SERVICE_ROLE_KEY:"QA-only"};
+globalThis.Deno={env:{get:k=>env[k]},serve:fn=>handler=fn};
+globalThis.fetch=async(u,o={})=>{
+ const url=String(u),body=JSON.parse(o.body||"{}");log.push([url.replace(env.TELEGRAM_BOT_TOKEN,"REDACTED"),body]);
+ if(url.endsWith("/rpc/bt_notify_bot"))return Response.json(true);
+ if(url.endsWith("/rpc/beditour_control_bot"))return Response.json({period:{from:"2026-12-14",to:"2026-12-20"},commercial:{current:{reservations:7,confirmed:4,booked_value:2755,recorded_received:0}},seo:{index:{indexed:8,inspected:14}},web:{current:{sessions:0}},social:{config:{mode:"autonomous",authorized:true},pending:6,last_run:{state:"ok"}},ai:{last_run:{state:"ok"}},infrastructure:{cron:[{active:true}]}});
+ if(url.endsWith("/sendMessage")||url.endsWith("/answerCallbackQuery"))return Response.json({ok:true,result:{message_id:1}});
+ throw Error("Unexpected request");
+};
+await import("../.github/beditours-notifications/operations.ts");
+const auth=createHash("sha256").update("beditours-webhook-v1:"+env.TELEGRAM_BOT_TOKEN+":"+env.SUPABASE_SERVICE_ROLE_KEY).digest("hex");
+let i=0;const req=(text,id=123456789,secret=auth)=>new Request("https://project.invalid/functions/v1/beditours-operations",{method:"POST",headers:{"X-Telegram-Bot-Api-Secret-Token":secret},body:JSON.stringify({update_id:++i,message:{chat:{type:"private",id},from:{id,is_bot:false},text}})});
+assert.equal((await handler(req("/control",123456789,"wrong"))).status,403);assert.equal(log.length,0);
+assert.equal((await handler(req("/control",987654321))).status,204);assert.equal(log.length,0);
+assert.equal((await handler(req("/menu"))).status,204);assert.ok(log.some(([u,b])=>u.endsWith("/sendMessage")&&JSON.stringify(b.reply_markup).includes("Control general")));
+assert.equal((await handler(req("/control"))).status,204);assert.ok(log.some(([u,b])=>u.endsWith("/sendMessage")&&b.text.includes("Indexadas: 8/14")&&b.text.includes("Reservas: 7")));
+const q=new Request("https://project.invalid/functions/v1/beditours-operations",{method:"POST",headers:{"X-Telegram-Bot-Api-Secret-Token":auth},body:JSON.stringify({update_id:++i,callback_query:{id:"q",data:"cc_sales:7",from:{id:123456789,is_bot:false},message:{chat:{type:"private",id:123456789},from:{is_bot:true}}}})});
+assert.equal((await handler(q)).status,204);assert.ok(log.some(([u,b])=>u.endsWith("/rpc/beditour_control_bot")&&b.p_days===7));assert.ok(log.some(([u,b])=>u.endsWith("/sendMessage")&&b.text.includes("Comisiones y neto: no registrados")));
+console.log("Control Telegram: private owner, menu, summary, filters and financial warnings OK");

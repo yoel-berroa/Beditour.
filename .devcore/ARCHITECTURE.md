@@ -15,6 +15,9 @@ flowchart TD
   NOT --> TG[Telegram]
   TG --> BOT[beditours-operations]
   BOT --> DB
+  ADM --> CC[Centro de Control · RPC admin]
+  BOT --> CC
+  CC --> DB
   ADM --> DB
   CR[Supabase Cron existente] --> AI[growth-cycle / SEO]
   CR --> SO[social-cycle]

@@ -233,7 +233,7 @@
  }
  root.ontoggle=()=>{if(root.open)load()};
  e('growth-refresh').onclick=()=>load();
- window.openGrowth=()=>{if(location.hash==='#crecimiento'){root.open=true;root.scrollIntoView()}};
+ window.openGrowth=()=>{if(['#crecimiento','#growth'].includes(location.hash)){root.open=true;root.scrollIntoView()}};
  window.clearGrowth=()=>{out.replaceChildren();root.open=false;status.textContent=''};
  addEventListener('hashchange',()=>{if(session)window.openGrowth()});
 })();

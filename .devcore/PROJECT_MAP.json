@@ -6,7 +6,7 @@
       "id": "ai-core",
       "nombre": "BEDITOURS AI 2.0",
       "proposito": "Coordinar crecimiento orgánico y sus motores",
-      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "estado": "Ciclos recientes correctos y nueve pruebas de controlador; fuentes externas pendientes",
       "archivos": [
         "supabase/functions/growth-cycle",
         "crecimiento.js",
@@ -58,9 +58,9 @@
         "tests/growth_ui.py"
       ],
       "ultima_modificacion": null,
-      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "ultima_verificacion": "2026-12-20T04:47:33-04:00",
       "tareas_pendientes": [
-        "OP-01"
+        "OP-05"
       ],
       "documentacion": ".devcore/modules/ai-core.md",
       "documentacion_reutilizada": [
@@ -73,7 +73,7 @@
       "id": "seo",
       "nombre": "SEO y guías",
       "proposito": "Contenido informativo, sitemap, medición y evidencias de indexación",
-      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "estado": "Indexación manual registrada y catálogo comprobado; métricas Google/Cloudflare/GA4 no conectadas",
       "archivos": [
         "guias.html",
         "sitemap.xml",
@@ -140,9 +140,9 @@
         "tests/catalog.py"
       ],
       "ultima_modificacion": null,
-      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "ultima_verificacion": "2026-12-20T04:47:33-04:00",
       "tareas_pendientes": [
-        "OP-01"
+        "OP-05"
       ],
       "documentacion": ".devcore/modules/seo.md",
       "documentacion_reutilizada": [
@@ -154,7 +154,7 @@
       "id": "social-ai",
       "nombre": "BEDITOURS SOCIAL AI 1.0",
       "proposito": "Biblioteca, editorial, contenido propio, conexiones, control de publicaciones",
-      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "estado": "Modo autónomo persistido; creación original y seis QA privados comprobados; publicación pública todavía por verificar",
       "archivos": [
         "social.js",
         "social.css",
@@ -219,9 +219,9 @@
         "tests/social-creative.mjs"
       ],
       "ultima_modificacion": null,
-      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "ultima_verificacion": "2026-12-20T04:47:33-04:00",
       "tareas_pendientes": [
-        "OP-02"
+        "OP-04"
       ],
       "documentacion": ".devcore/modules/social-ai.md",
       "documentacion_reutilizada": [
@@ -233,7 +233,7 @@
       "id": "reservations",
       "nombre": "Reservas y catálogo",
       "proposito": "Disponibilidad, cupos, precios, formularios, privadas y catálogo",
-      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "estado": "Catálogo, niveles y políticas comprobados en pruebas controladas; no se crearon reservas reales",
       "archivos": [
         "index.html",
         "isla-saona.html",
@@ -311,9 +311,9 @@
         "tests/ui.py"
       ],
       "ultima_modificacion": null,
-      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "ultima_verificacion": "2026-12-20T04:47:33-04:00",
       "tareas_pendientes": [
-        "OP-03"
+        "OP-06"
       ],
       "documentacion": ".devcore/modules/reservations.md",
       "documentacion_reutilizada": [
@@ -325,7 +325,7 @@
       "id": "payments",
       "nombre": "Pagos",
       "proposito": "Cobro regular, anticipo privado, recibos y sandbox",
-      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "estado": "Pruebas controladas correctas; Live y sandbox activos; elegibilidad real invitado/captura sin verificar",
       "archivos": [
         "pago.html",
         "pago.js",
@@ -368,9 +368,9 @@
         "tests/ui.py"
       ],
       "ultima_modificacion": null,
-      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "ultima_verificacion": "2026-12-20T04:47:33-04:00",
       "tareas_pendientes": [
-        "OP-03"
+        "OP-07"
       ],
       "documentacion": ".devcore/modules/payments.md",
       "documentacion_reutilizada": [
@@ -382,7 +382,7 @@
       "id": "telegram",
       "nombre": "Bot de Telegram",
       "proposito": "Operaciones administrativas y menú propietario, Social AI, DEV CORE",
-      "estado": "Desplegado; confirmación propietaria pendiente",
+      "estado": "Webhook/admin operativos en código; menú general implementado y pruebas simuladas correctas",
       "archivos": [
         ".github/beditours-notifications/operations.ts"
       ],
@@ -393,7 +393,9 @@
         "allowed",
         "handle",
         "say",
-        "socialAction"
+        "socialAction",
+        "beditour_control_bot",
+        "/control"
       ],
       "rutas_web": [],
       "tablas": [
@@ -422,12 +424,15 @@
       "pruebas": [
         "tests/social.mjs",
         "tests/social-telegram.mjs",
-        "tests/devcore-telegram.mjs"
+        "tests/devcore-telegram.mjs",
+        "tests/control-telegram.mjs"
       ],
-      "ultima_modificacion": "2026-12-20T04:23:38-04:00",
-      "ultima_verificacion": "2026-12-20T04:23:38-04:00",
+      "ultima_modificacion": "2026-12-20T04:47:33-04:00",
+      "ultima_verificacion": "2026-12-20T04:47:33-04:00",
       "tareas_pendientes": [
-        "DC-04"
+        "CC-03",
+        "DC-04",
+        "OP-06"
       ],
       "documentacion": ".devcore/modules/telegram.md",
       "documentacion_reutilizada": [
@@ -440,7 +445,7 @@
       "id": "notifications",
       "nombre": "Notificaciones",
       "proposito": "Cola y despacho, correo cliente/admin, alertas del propietario",
-      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "estado": "Aceptaciones de proveedores registradas; no equivalen a entrega; 42 casos de prueba correctos",
       "archivos": [
         ".github/beditours-notifications/dispatcher.ts",
         ".github/beditours-notifications/events.mjs",
@@ -486,10 +491,8 @@
         "tests/payments.mjs"
       ],
       "ultima_modificacion": null,
-      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
-      "tareas_pendientes": [
-        "OP-03"
-      ],
+      "ultima_verificacion": "2026-12-20T04:47:33-04:00",
+      "tareas_pendientes": [],
       "documentacion": ".devcore/modules/notifications.md",
       "documentacion_reutilizada": [
         ".github/beditours-notifications/README.md",
@@ -501,31 +504,41 @@
       "id": "control-center",
       "nombre": "Centro de Control Unificado (panel existente)",
       "proposito": "Panel administrativo con reservas, AI, Social, notificaciones y DEV CORE",
-      "estado": "Desplegado; confirmación propietaria pendiente",
+      "estado": "Agregado en DB verificado; UI privada implementada y probada con mocks; entrega y prueba propietaria pendientes",
       "archivos": [
         "admin-reservas.html",
         "crecimiento.js",
         "social.js",
-        "devcore.js"
+        "devcore.js",
+        "control.js",
+        "control.css",
+        "supabase/migrations/20261220083728_beditours_control_center.sql"
       ],
       "componentes": [
         "admin-reservas.html",
         "crecimiento.js",
         "social.js",
-        "devcore.js"
+        "devcore.js",
+        "control.js",
+        "control.css",
+        "supabase/migrations/20261220083728_beditours_control_center.sql"
       ],
       "funciones": [
         "enter",
         "showLogin",
         "openGrowth",
         "openSocial",
-        "openDevcore"
+        "openDevcore",
+        "openControl",
+        "clearControl",
+        "beditour_control_admin"
       ],
       "rutas_web": [
         "/admin-reservas",
         "/admin-reservas#growth",
         "/admin-reservas#social",
-        "/admin-reservas#devcore"
+        "/admin-reservas#devcore",
+        "/admin-reservas#control"
       ],
       "tablas": [
         "public.beditour_reservations",
@@ -546,11 +559,14 @@
       "pruebas": [
         "tests/ui.py",
         "tests/growth_ui.py",
-        "tests/devcore-ui.mjs"
+        "tests/devcore-ui.mjs",
+        "tests/control-ui.mjs",
+        "tests/control-browser.py"
       ],
-      "ultima_modificacion": "2026-12-20T04:23:38-04:00",
-      "ultima_verificacion": "2026-12-20T04:23:38-04:00",
+      "ultima_modificacion": "2026-12-20T04:47:33-04:00",
+      "ultima_verificacion": "2026-12-20T04:47:33-04:00",
       "tareas_pendientes": [
+        "CC-02",
         "DC-05"
       ],
       "documentacion": ".devcore/modules/control-center.md",
@@ -564,7 +580,7 @@
       "id": "infrastructure",
       "nombre": "Infraestructura",
       "proposito": "GitHub main, Cloudflare estático, Supabase Postgres y Edge",
-      "estado": "Cloudflare y Edge verificados",
+      "estado": "10 Edge activas, tres cron activos con últimos estados correctos; medición externa pendiente",
       "archivos": [
         ".assetsignore",
         "_headers",
@@ -608,10 +624,8 @@
         "tests/catalog.py"
       ],
       "ultima_modificacion": "2026-12-20T04:23:38-04:00",
-      "ultima_verificacion": "2026-12-20T04:23:38-04:00",
-      "tareas_pendientes": [
-        "DC-05"
-      ],
+      "ultima_verificacion": "2026-12-20T04:47:33-04:00",
+      "tareas_pendientes": [],
       "documentacion": ".devcore/modules/infrastructure.md",
       "documentacion_reutilizada": [
         "supabase/README.md",
@@ -623,26 +637,30 @@
       "id": "security",
       "nombre": "Seguridad",
       "proposito": "Autenticación administrativa, RLS y separación de secretos",
-      "estado": "Implementado, validación focalizada correcta",
+      "estado": "RPC de control anon/no admin denegado, roles separados verificados; sin cambios en pagos ni secretos",
       "archivos": [
         "_headers",
         ".assetsignore",
         "admin-reservas.html",
         ".github/beditours-notifications/operations.ts",
-        "supabase/migrations/20261220081651_beditours_devcore_snapshot.sql"
+        "supabase/migrations/20261220081651_beditours_devcore_snapshot.sql",
+        "supabase/migrations/20261220083728_beditours_control_center.sql"
       ],
       "componentes": [
         "_headers",
         ".assetsignore",
         "admin-reservas.html",
         ".github/beditours-notifications/operations.ts",
-        "supabase/migrations/20261220081651_beditours_devcore_snapshot.sql"
+        "supabase/migrations/20261220081651_beditours_devcore_snapshot.sql",
+        "supabase/migrations/20261220083728_beditours_control_center.sql"
       ],
       "funciones": [
         "beditour_admin_access",
         "allowed",
         "beditour_devcore_admin",
-        "beditour_devcore_bot"
+        "beditour_devcore_bot",
+        "beditour_control_admin",
+        "beditour_control_bot"
       ],
       "rutas_web": [],
       "tablas": [
@@ -661,11 +679,9 @@
         "tests/devcore-telegram.mjs",
         "tests/devcore-ui.mjs"
       ],
-      "ultima_modificacion": "2026-12-20T04:23:38-04:00",
-      "ultima_verificacion": "2026-12-20T04:23:38-04:00",
-      "tareas_pendientes": [
-        "DC-05"
-      ],
+      "ultima_modificacion": "2026-12-20T04:47:33-04:00",
+      "ultima_verificacion": "2026-12-20T04:47:33-04:00",
+      "tareas_pendientes": [],
       "documentacion": ".devcore/modules/security.md",
       "documentacion_reutilizada": [
         "supabase/README.md",
@@ -677,7 +693,7 @@
       "id": "maintenance",
       "nombre": "Mantenimiento",
       "proposito": "Pruebas incrementales y seguimiento de tareas",
-      "estado": "Implementado, validación focalizada correcta",
+      "estado": "Pruebas incrementales de control, catálogo, pagos, notificaciones, SEO y social correctas; sin nuevo cron",
       "archivos": [
         "tests",
         "scripts/devcore.py",
@@ -687,7 +703,8 @@
       "componentes": [
         "tests",
         "scripts/devcore.py",
-        "AGENTS.md"
+        "AGENTS.md",
+        ".github/workflows/devcore.yml"
       ],
       "funciones": [
         "refresh",
@@ -707,10 +724,12 @@
       "pruebas": [
         "tests/catalog.py",
         "tests/ui.py",
-        "tests/payments.mjs"
+        "tests/payments.mjs",
+        "tests/control-ui.mjs",
+        "tests/control-telegram.mjs"
       ],
-      "ultima_modificacion": "2026-12-20T04:23:38-04:00",
-      "ultima_verificacion": "2026-12-20T04:23:38-04:00",
+      "ultima_modificacion": "2026-12-20T04:47:33-04:00",
+      "ultima_verificacion": "2026-12-20T04:47:33-04:00",
       "tareas_pendientes": [],
       "documentacion": ".devcore/modules/maintenance.md",
       "documentacion_reutilizada": [],

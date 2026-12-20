@@ -20,7 +20,7 @@ for(const lang of Object.keys(dictionaries)){
  }
 }
 const source=fs.readFileSync('operations.ts','utf8');
-const allowed=new Function("chat",source.slice(source.indexOf('function allowed('),source.indexOf('async function handle'))+';return allowed')('123');
+const allowed=new Function("chat",source.slice(source.indexOf('function allowed('),source.indexOf('// Social AI: shares the existing authenticated private-chat'))+';return allowed')('123');
 const message={chat:{id:123,type:'private'},from:{id:123,is_bot:false}};
 assert(allowed({message}));assert(!allowed({message:{...message,chat:{type:"group",id:123}}}));assert(!allowed({message:{...message,from:{id:124}}}));
 assert(!allowed({callback_query:{message:{...message,from:{is_bot:true}},from:{id:125}}}));

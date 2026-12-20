@@ -10,6 +10,13 @@ on:
       - 'scripts/devcore.py'
       - 'tests/devcore*'
       - 'devcore.js'
+      - 'control.js'
+      - 'control.css'
+      - 'tests/control*'
+      - 'supabase/migrations/*control_center.sql'
+      - 'tests/payments.mjs'
+      - 'tests/catalog.py'
+      - '.github/beditours-notifications/test.mjs'
       - 'admin-reservas.html'
       - '.github/beditours-notifications/operations.ts'
   pull_request:
@@ -19,6 +26,13 @@ on:
       - 'scripts/devcore.py'
       - 'tests/devcore*'
       - 'devcore.js'
+      - 'control.js'
+      - 'control.css'
+      - 'tests/control*'
+      - 'supabase/migrations/*control_center.sql'
+      - 'tests/payments.mjs'
+      - 'tests/catalog.py'
+      - '.github/beditours-notifications/test.mjs'
       - 'admin-reservas.html'
       - '.github/beditours-notifications/operations.ts'
 permissions:
@@ -40,3 +54,6 @@ jobs:
       - run: git diff --exit-code -- .devcore
       - run: node tests/devcore-ui.mjs && node tests/devcore-telegram.mjs
       - run: node tests/social.mjs && node tests/social-telegram.mjs
+      - run: node tests/control-ui.mjs && node tests/control-telegram.mjs
+      - run: python3 tests/catalog.py && node tests/payments.mjs
+      - run: cd .github/beditours-notifications && node test.mjs

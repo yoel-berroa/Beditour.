@@ -24,6 +24,36 @@
       "id": "LIMIT-05",
       "estado": "Abierta",
       "descripcion": "La sincronización de snapshot se ejecuta al cerrar avances con script/conector autorizado; GitHub Actions valida memoria por eventos, no se han agregado secretos de servicio a GitHub ni cron de sincronización."
+    },
+    {
+      "id": "LIMIT-06",
+      "estado": "Abierta",
+      "descripcion": "Search Console API, Cloudflare Analytics API, GA4 y Bing no conectados; indicadores sin fuente muestran N/D. No inferir visitas reales a partir de sesiones consentidas."
+    },
+    {
+      "id": "LIMIT-07",
+      "estado": "Abierta",
+      "descripcion": "No se registran todos los datos de conciliación/fees/países; ingresos netos no calculables; reservas pueden incluir pruebas."
+    },
+    {
+      "id": "LIMIT-08",
+      "estado": "Abierta",
+      "descripcion": "Aprobación de disponibilidad privada desde Telegram aún requiere panel seguro. Implementar flujo explícito idempotente sin tocar mecanismo de cargo."
+    },
+    {
+      "id": "LIMIT-09",
+      "estado": "Abierta",
+      "descripcion": "Browser Playwright no ejecutó por ausencia de Chromium; validar visual móvil autenticada y periodos con propietario."
+    },
+    {
+      "id": "LIMIT-10",
+      "estado": "Abierta",
+      "descripcion": "Publicación social pública pendiente de confirmar; siguiente lote autorizado se programó para 20-dic a las 16:00 RD; no forzar entrega."
+    },
+    {
+      "id": "LIMIT-11",
+      "estado": "Abierta",
+      "descripcion": "No se verificó un cargo real con tarjeta invitada; PayPal determina elegibilidad."
     }
   ]
 }

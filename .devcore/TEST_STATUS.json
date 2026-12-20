@@ -90,7 +90,98 @@
       "resultado": "Correcta",
       "fecha": "2026-12-20T04:23:38-04:00",
       "detalle": "Transacción real con role service_role: publicación y lectura RPC de snapshot sintético coinciden; rollback sin dejar datos artificiales."
+    },
+    {
+      "id": "CC-DB-LIVE",
+      "modulo": "control-center",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:47:33-04:00",
+      "detalle": "Migración aplicada; retorno de 1 y 365 días, rangos, agregados/null; sin PII."
+    },
+    {
+      "id": "CC-AUTH",
+      "modulo": "security",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:47:33-04:00",
+      "detalle": "Grants reales y rol autenticado no admin rechazado; servicio permitido; anónimo denegado."
+    },
+    {
+      "id": "CC-UI",
+      "modulo": "control-center",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:47:33-04:00",
+      "detalle": "Mock DOM: protección de sesión, periodos, descartar respuesta tardía, fuentes sin datos."
+    },
+    {
+      "id": "CC-TG",
+      "modulo": "telegram",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:47:33-04:00",
+      "detalle": "Mock webhook: menú, filtros, RPC servicio y denegación de terceros."
+    },
+    {
+      "id": "CC-BROWSER",
+      "modulo": "control-center",
+      "resultado": "Pendiente",
+      "fecha": "2026-12-20T04:47:33-04:00",
+      "detalle": "Prueba Playwright preparada; Chromium no disponible en ejecución local. Falta prueba visual y sesión propietaria."
+    },
+    {
+      "id": "OP-AI",
+      "modulo": "ai-core",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:47:33-04:00",
+      "detalle": "9 pruebas del controlador growth con adaptador local de Deno; consulta real de ciclos/índice."
+    },
+    {
+      "id": "OP-CATALOG",
+      "modulo": "reservations",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:47:33-04:00",
+      "detalle": "14 páginas públicas y sitemap; exclusión rutas privadas."
+    },
+    {
+      "id": "OP-NOTIFY",
+      "modulo": "notifications",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:47:33-04:00",
+      "detalle": "42 formularios multilingües, acceso de bot y escape; aceptaciones de canales observadas, no confirmación de entrega."
+    },
+    {
+      "id": "OP-SOCIAL",
+      "modulo": "social-ai",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:47:33-04:00",
+      "detalle": "Mocks social, Telegram y denegación de entrega; generación original JPEG/H264 ES/EN; modo persistido y QA privado."
+    },
+    {
+      "id": "OP-PAY",
+      "modulo": "payments",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:47:33-04:00",
+      "detalle": "Pruebas controladas de diez niveles, 40%, moneda, idempotencia y tarjeta invitada; sin cobro real."
+    },
+    {
+      "id": "CC-CI",
+      "modulo": "maintenance",
+      "resultado": "Pendiente",
+      "fecha": "2026-12-20T04:47:33-04:00",
+      "detalle": "Esperando ejecución de GitHub Actions para este commit."
+    },
+    {
+      "id": "CC-SITE",
+      "modulo": "control-center",
+      "resultado": "Pendiente",
+      "fecha": "2026-12-20T04:47:33-04:00",
+      "detalle": "Confirmar sitio y recursos nuevos servidos después del commit."
+    },
+    {
+      "id": "CC-DEPLOY",
+      "modulo": "telegram",
+      "resultado": "Pendiente",
+      "fecha": "2026-12-20T04:47:33-04:00",
+      "detalle": "Verificar Edge con fuente exacta tras publicación."
     }
   ],
-  "nota": "Pruebas históricas en documentos originales; no equivalen a nueva verificación. pruebas globales no ejecutadas."
+  "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."
 }

@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-12-20T04:17:00-04:00",
+  "verified_at": "2026-12-20T04:47:33-04:00",
   "inventory": [
     {
       "schema": "beditour_private",
@@ -331,7 +331,17 @@
     {
       "version": "20261220081651",
       "name": "beditours_devcore_snapshot"
+    },
+    {
+      "version": "20261220083728",
+      "name": "beditours_control_center"
     }
   ],
-  "note": "Inventario de esquema sin filas de clientes. Migraciones en repositorio y live pueden diferir; no reejecutar migraciones históricas."
+  "note": "Inventario de esquema sin filas de clientes. Migraciones en repositorio y live pueden diferir; no reejecutar migraciones históricas.",
+  "control_rpc": {
+    "private": "bt_control.overview(integer,date)",
+    "admin": "public.beditour_control_admin(integer,date)",
+    "bot": "public.beditour_control_bot(integer)",
+    "note": "Solo agregados, sin tablas nuevas, verificación de roles y periodos. No datos de clientes."
+  }
 }

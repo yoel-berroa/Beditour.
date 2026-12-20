@@ -2,3 +2,5 @@
 
 - 2026-12-20T04:17:00-04:00 — Auditoría inicial, memoria DEV CORE, RPC de lectura y publicación privados, panel, bot y pruebas de regresión focalizadas.
 - 2026-12-20T04:23:38-04:00 — Main guardado, CI exitosa, Telegram v14 activo, panel Cloudflare visible tras protección de sesión, memoria no servida (404); prueba propietaria pendiente.
+
+- 2026-12-20T04:47:33-04:00 — Centro de Control unificado, consulta privada DB de agregados, filtros y comparaciones, menú Telegram, pruebas controladas, inventario incremental y fuentes pendientes; no cron ni costo nuevo.

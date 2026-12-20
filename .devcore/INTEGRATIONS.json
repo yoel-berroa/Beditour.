@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-12-20T04:23:38-04:00",
+  "verified_at": "2026-12-20T04:47:33-04:00",
   "supabase": {
     "status": "ACTIVE_HEALTHY",
     "edge_functions": [
@@ -78,24 +78,27 @@
         "schedule": "* * * * *"
       }
     ],
-    "devcore": "RPC administrativo y servicio; sin cron nuevo"
+    "devcore": "RPC administrativo y servicio; sin cron nuevo",
+    "control_center": "Migración 20261220083728 aplicada y roles comprobados; sin cron adicional",
+    "cron_status": "Tres trabajos activos con último run correcto en auditoría"
   },
   "github": {
     "repo": "yoel-berroa/Beditour.",
     "branch": "main",
     "visibility": "public",
-    "base_commit": "eb7b7ac608533d618d8e9e4dc892f7c12267bcdf"
+    "base_commit": "ee3a84cf1a84ddce185b0e1d2edd68e8ba2a1352"
   },
   "cloudflare": {
     "status": "Panel DEV CORE servido; memoria pública comprobada 404.",
-    "source": ".assetsignore"
+    "source": ".assetsignore",
+    "analytics_status": "API automatizada pendiente de token; lecturas manuales conservadas"
   },
   "paypal": {
     "status": "Funciones Live y sandbox activas; no se hizo un cobro real",
     "credentials": "Secretos PayPal de Supabase"
   },
   "resend": {
-    "status": "Integración en código; recepción anteriormente confirmada por propietario",
+    "status": "Aceptaciones de proveedor registradas; entrega no inferida",
     "credentials": "RESEND_API_KEY, BEDITOUR_FROM"
   },
   "telegram": {
@@ -103,7 +106,11 @@
     "credentials": "TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID"
   },
   "social": {
-    "status": "Edge activa; publicación pública y métricas no verificadas en esta auditoría",
+    "status": "Modo autonomous persistido, Meta autorizado, TikTok asistido, QA privado y assets originales comprobados; falta primera publicación pública",
     "credentials": "Secretos Meta de Supabase; TikTok asistido"
+  },
+  "google": {
+    "search_console": "API pendiente; inspección manual registrada",
+    "ga4": "No conectada"
   }
 }
