@@ -1,0 +1,24 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+let handler;const requestLog=[];
+const env={TELEGRAM_BOT_TOKEN:"123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijk",TELEGRAM_CHAT_ID:"123456789",SUPABASE_URL:"https://project.invalid",SUPABASE_SERVICE_ROLE_KEY:"QA-only"};
+globalThis.Deno={env:{get:k=>env[k]},serve:fn=>handler=fn};
+globalThis.fetch=async(u,o={})=>{
+ const url=String(u),body=JSON.parse(o.body||"{}");requestLog.push([url.replace(env.TELEGRAM_BOT_TOKEN,"REDACTED"),body]);
+ if(url.endsWith("/rpc/bt_notify_bot"))return Response.json(true);
+ if(url.endsWith("/rpc/beditour_social_bot"))return Response.json({config:{mode:"evaluation",paused:false,authorized:false},connections:[{platform:"facebook",result:{status:"connected",followers:34}}],drafts:[],media:[],attribution:{social_sessions:0,social_bookings:0}});
+ if(url.endsWith("/sendMessage"))return Response.json({ok:true,result:{message_id:1}});
+ throw Error("Unexpected request: "+url);
+};
+await import("../.github/beditours-notifications/operations.ts");
+const auth=createHash("sha256").update("beditours-webhook-v1:"+env.TELEGRAM_BOT_TOKEN+":"+env.SUPABASE_SERVICE_ROLE_KEY).digest("hex");
+const req=(text,id=123456789,secret=auth)=>new Request("https://project.invalid/functions/v1/beditours-operations",{method:"POST",headers:{"X-Telegram-Bot-Api-Secret-Token":secret},body:JSON.stringify({update_id:1,message:{chat:{type:"private",id},from:{id,is_bot:false},text}})});
+assert.equal((await handler(req("/social",123456789,"wrong"))).status,403);assert.equal(requestLog.length,0);
+assert.equal((await handler(req("/social",987654321))).status,204);assert.equal(requestLog.length,0);
+assert.equal((await handler(req("/menu"))).status,204);
+assert.ok(requestLog.some(([u,b])=>u.endsWith("/sendMessage")&&b.text.includes("Operaciones")));
+requestLog.length=0;
+assert.equal((await handler(req("/social"))).status,204);
+assert.ok(requestLog.some(([u,b])=>u.endsWith("/sendMessage")&&b.text.includes("Publicación automática no autorizada")));
+assert.ok(requestLog.some(([u,b])=>u.endsWith("/rpc/beditour_social_bot")&&b.p_cmd.action==="status"));
+console.log("Telegram: autenticación, usuario no autorizado, menú existente y Social AI correctos");

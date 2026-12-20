@@ -26,12 +26,25 @@
 #growth .growth-grid strong{font-variant-numeric:tabular-nums}
 #growth .growth-scroll{max-width:100%}
 #growth .growth-block h3{font-size:16px;margin:16px 0 8px}
-</style><script src="/crecimiento.js" defer></script><style>#delivery .growth-grid strong{display:block;font-size:20px;color:#095e57}#delivery .growth-grid div{overflow-wrap:anywhere}.reservation details{padding:12px 0}.reservation details input{max-width:100%;box-sizing:border-box}.reservation summary{cursor:pointer;font-weight:700}#reservation-list{scroll-margin-top:90px}</style></head>
+</style><script src="/crecimiento.js" defer></script><style>#delivery .growth-grid strong{display:block;font-size:20px;color:#095e57}#delivery .growth-grid div{overflow-wrap:anywhere}.reservation details{padding:12px 0}.reservation details input{max-width:100%;box-sizing:border-box}.reservation summary{cursor:pointer;font-weight:700}#reservation-list{scroll-margin-top:90px}</style><link rel="stylesheet" href="/social.css"><script src="/social.js" defer></script></head>
 <body><header><strong>Beditour</strong><span>Administración de reservas</span></header><main>
 <section id="login" class="login-card"><h1>Panel de reservas</h1><p>Accede con el correo autorizado de Beditour.</p><form id="login-form"><label for="login-email">Correo electrónico<input id="login-email" type="email" autocomplete="username" required></label><label for="login-password">Contraseña<input id="login-password" type="password" autocomplete="current-password" required></label><button type="submit" class="primary" id="login-button">Iniciar sesión</button><button type="button" class="secondary" id="signup-button">Activar mi acceso por primera vez</button></form><p class="small">Para activar tu acceso, usa tu correo autorizado y crea una contraseña de al menos 10 caracteres. Confirma el correo de verificación y vuelve a esta página.</p><p id="login-status" class="notice" role="status"></p></section>
 <section id="dashboard" hidden><div class="dashboard-title"><div><h1>Reservas de Beditour</h1><p>Todas las excursiones. Marca el pago como ejecutado solo cuando hayas verificado el cobro.</p></div><button type="button" id="logout" class="secondary">Cerrar sesión</button></div><div id="crecimiento"></div><details id="growth" class="capacity-panel"><summary>Beditours AI 2.0 · Centro de control</summary>
 <div class="edit-actions"><button id="growth-refresh" type="button" class="secondary">Actualizar métricas</button><span id="growth-info" class="small" role="status"></span></div>
-<div id="growth-body"></div></details><details id="delivery" class="sandbox-panel delivery-help" open><summary>Notificaciones y recogidas</summary>
+<div id="growth-body"></div></details><details id="social" class="capacity-panel"><summary>BEDITOURS SOCIAL AI · Centro de control</summary>
+<div class="edit-actions"><button type="button" id="social-refresh" class="secondary">Actualizar</button></div>
+<p id="social-notice" role="status" class="small"></p><div id="social-state"></div>
+<p class="small social-alert">Durante la evaluación, el sistema prepara y verifica contenido; no publica sin autorización inicial. TikTok permanece asistido.</p>
+<h3>Conexiones</h3><div id="social-connections" class="social-grid"></div>
+<h3>Rendimiento</h3><div id="social-metrics" class="social-grid"></div>
+<h3>BEDITOURS MEDIA CENTER</h3><p class="small">Carga fotos o videos originales desde tu galería. Máximo 20 MB por archivo y 200 MB de biblioteca.</p>
+<label>Archivos originales <input id="social-files" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime" multiple></label>
+<label>Excursión <select id="social-tour"></select></label><label>Descripción (opcional)<input id="social-description" maxlength="500" type="text"></label>
+<label class="social-check"><input id="social-rights" type="checkbox">Confirmo derechos de publicación y consentimiento de personas identificables.</label><label class="social-check"><input id="social-auto" type="checkbox">Autorizo utilizar estos archivos automáticamente.</label>
+<button id="social-upload" type="button" class="primary">Subir archivos</button>
+<div id="social-media" class="social-grid"></div>
+<h3>Calendario y publicaciones</h3><div id="social-drafts" class="social-grid"></div>
+<h3>Pruebas y actividad reciente</h3><div id="social-runs" class="social-grid"></div></details><details id="delivery" class="sandbox-panel delivery-help" open><summary>Notificaciones y recogidas</summary>
 <div class="edit-actions"><button type="button" id="nt-refresh" class="secondary">Actualizar avisos</button><a href="https://t.me/BeditoursReservasBot" target="_blank" rel="noopener noreferrer" class="secondary">Abrir Telegram</a></div>
 <p id="nt-info" class="small" role="status"></p><div class="growth-grid" id="nt-counters"></div><div id="nt-providers"></div>
 <p class="small">Aceptado indica que el proveedor recibió la solicitud. La entrega y apertura requieren evidencia adicional. Telegram no comunica la lectura. Los límites de correo incluyen los intentos reservados por el sistema y se calculan en UTC.</p>
@@ -70,11 +83,11 @@ async function api(path,{method="GET",body=null,token=null,prefer=null}={}){
  if(!response.ok){const err=new Error(data?.msg||data?.message||data?.error_description||"No se pudo completar la solicitud.");err.status=response.status;throw err}
  return data;
 }
-function showLogin(message=""){session=null;for(const key of ["nt-counters","nt-info","nt-providers"])e(key).replaceChildren();window.clearGrowth?.();settings=null;clearInvitation();e("rule-summary").textContent=e("rule-blocks").textContent="";offset=0;e("sandbox-admin-list").replaceChildren();e("sandbox-admin").open=false;capacityState=null;capacityVersion++;capacityBusy=false;e("reservation-list").replaceChildren();e("dashboard").hidden=true;e("login").hidden=false;e("login-password").value="";notice("login-status",message,!!message)}
+function showLogin(message=""){session=null;for(const key of ["nt-counters","nt-info","nt-providers"])e(key).replaceChildren();window.clearGrowth?.();window.clearSocial?.();settings=null;clearInvitation();e("rule-summary").textContent=e("rule-blocks").textContent="";offset=0;e("sandbox-admin-list").replaceChildren();e("sandbox-admin").open=false;capacityState=null;capacityVersion++;capacityBusy=false;e("reservation-list").replaceChildren();e("dashboard").hidden=true;e("login").hidden=false;e("login-password").value="";notice("login-status",message,!!message)}
 async function enter(token){
  const allowed=await api("/rest/v1/rpc/beditour_admin_access",{method:"POST",token,body:{}});
  if(allowed!==true){try{await api("/auth/v1/logout",{method:"POST",token})}catch{}throw new Error("Este correo no tiene acceso al panel de Beditour.")}
- session=token;e("login-password").value="";e("login").hidden=true;e("dashboard").hidden=false;window.openGrowth?.();ntRefresh();offset=0;e("capacity-date").value=todayCapacity();e("capacity-date").min=todayCapacity();await readRules();await Promise.all([loadReservations(),loadCapacity()]);
+ session=token;e("login-password").value="";e("login").hidden=true;e("dashboard").hidden=false;window.openGrowth?.();window.openSocial?.();ntRefresh();offset=0;e("capacity-date").value=todayCapacity();e("capacity-date").min=todayCapacity();await readRules();await Promise.all([loadReservations(),loadCapacity()]);
 }
 e("login-form").addEventListener("submit",async evt=>{
  evt.preventDefault();if(!e("login-form").reportValidity())return;

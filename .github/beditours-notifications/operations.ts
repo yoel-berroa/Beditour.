@@ -38,7 +38,7 @@ const groups=[
  [["Ventas día","day"],["Semana","week"],["Mes","month"]],
  [["Cobros y saldos","balance"],["Notificaciones","stats"]],
  [["Sistema y SEO","seo"],["Guías","guides"],["Tráfico","traffic"]],
- [["Alertas y errores","errors"]]
+ [["Alertas y errores","errors"],["Social AI","social"]]
 ];
 const cb=(text,callback_data)=>({text,callback_data}),back=[cb("‹ Menú","menu"),urlButton];
 const labels=Object.fromEntries(groups.flat().map(([label,k])=>[k,label]));
@@ -51,10 +51,63 @@ function allowed(u){
  const m=u.callback_query?.message||u.message,from=u.callback_query?.from||u.message?.from;
  return !!(chat&&m?.chat?.type==="private"&&String(m.chat.id)===chat&&String(from?.id)===chat&&!from.is_bot&&(!u.callback_query||m.from?.is_bot));
 }
+// Social AI: shares the existing authenticated private-chat and update deduplication gate.
+async function social(p_cmd){
+ const key=env("SUPABASE_SERVICE_ROLE_KEY");
+ const r=await fetch(root+"/rest/v1/rpc/beditour_social_bot",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({p_cmd}),signal:AbortSignal.timeout(10000)});
+ if(!r.ok)throw Error("social_rpc");return r.json();
+}
+const socialBack=[cb("‹ Social AI","social"),{text:"Abrir Media Center",url:panel+"#social"}];
+async function socialMenu(){
+ const s=await social({action:"status"}),c=s.config;
+ const lines=s.connections.map(x=>x.platform+": "+x.result.status+" · seguidores "+(x.result.followers??"sin datos"));
+ const pending=s.drafts.filter(d=>["pending","revision","approved"].includes(d.state));
+ return say(["BEDITOURS SOCIAL AI","Modo: "+c.mode+" · "+(c.paused?"Pausado":"Activo"),c.authorized?"Publicación autorizada":"Publicación automática no autorizada",...lines,"Pendientes: "+pending.length,"Archivos: "+s.media.filter(m=>m.state==="ready").length,"Sesiones sociales (30 días): "+(s.attribution?.social_sessions??"sin datos"),"Reservas atribuidas: "+(s.attribution?.social_bookings??"sin datos"),"Envíame fotos o videos originales (hasta 20 MB). Confirma tus derechos desde Media Center."].join("\n"),[[cb("Ver borradores","socialdrafts"),cb(c.paused?"Reactivar":"Pausar",c.paused?"socialresume":"socialpause")],socialBack,back]);
+}
+async function socialFile(m){
+ const f=m.video||m.document||m.photo?.slice().sort((a,b)=>(b.file_size||0)-(a.file_size||0))[0];
+ if(!f)return;
+ const mime=m.photo?"image/jpeg":m.video?(f.mime_type||"video/mp4"):f.mime_type;
+ if(!["image/jpeg","image/png","image/webp","video/mp4","video/quicktime"].includes(mime)||!f.file_size||f.file_size>20971520)return say("Archivo no admitido. Envía foto JPEG/PNG/WebP o video MP4/MOV de hasta 20 MB.",[socialBack]);
+ let reserved=null;
+ try{
+  const result=await tg("getFile",{file_id:f.file_id}),path=result.data.result?.file_path;
+  if(!result.ok||typeof path!=="string"||!/^[-\w]+\/[-\w.]+$/.test(path))throw Error("getfile");
+  const response=await fetch("https://api.telegram.org/file/bot"+token+"/"+path,{redirect:"error",signal:AbortSignal.timeout(20000)});
+  if(!response.ok)throw Error("download");
+  const size=Number(response.headers.get("content-length"));if(size>20971520)throw Error("size");
+  const file=await response.arrayBuffer();if(file.byteLength>20971520||file.byteLength===0)throw Error("size");
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",file)),x=>x.toString(16).padStart(2,"0")).join("");
+  reserved=await social({action:"reserve_media",filename:f.file_name||path.split("/").pop(),bytes:file.byteLength,mime,tour:"General",description:(m.caption||"").slice(0,500),digest});
+  const key=env("SUPABASE_SERVICE_ROLE_KEY");
+  const upload=await fetch(root+"/storage/v1/object/beditours-originals/"+encodeURIComponent(reserved.path),{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":mime,"x-upsert":"false"},body:file,signal:AbortSignal.timeout(20000)});
+  if(!upload.ok)throw Error("upload");
+  await social({action:"finalize_media",id:reserved.id});
+  return say("Archivo guardado en la biblioteca privada. No se utilizará automáticamente hasta que confirmes los derechos y el consentimiento en Media Center. Para conservar la calidad original, envía las fotos como archivo.",[socialBack]);
+ }catch{
+  if(reserved)try{const key=env("SUPABASE_SERVICE_ROLE_KEY");await fetch(root+"/storage/v1/object/beditours-originals",{method:"DELETE",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({prefixes:[reserved.path]})});await social({action:"delete_media",id:reserved.id})}catch{}
+  return say("No se pudo guardar el archivo; puede estar repetido, superar el límite o haber fallado la carga. Revisa Media Center.",[socialBack]);
+ }
+}
+async function socialAction(k,arg){
+ if(k==="social")return socialMenu();
+ if(k==="socialpause"||k==="socialresume"){await social({action:"pause",value:k==="socialpause"});return socialMenu()}
+ if(k==="socialdrafts"){
+  const s=await social({action:"status"}),rows=s.drafts.filter(x=>["pending","approved","revision"].includes(x.state)).slice(0,5);
+  if(!rows.length)return say("No hay borradores pendientes.",[socialBack]);
+  for(const d of rows)await say(d.platform+" · "+d.tour+" · "+d.state+"\n"+d.caption,[[cb("Aprobar","sapprove:"+d.id),cb("Rechazar","sreject:"+d.id),cb("Cambios","srevision:"+d.id)],socialBack]);
+  return;
+ }
+ if(["sapprove","sreject","srevision"].includes(k)&&/^[0-9a-f-]{36}$/i.test(arg)){
+  try{await social({action:({sapprove:"approve",sreject:"reject",srevision:"revision"})[k],id:arg});return say("Estado actualizado.",[socialBack])}
+  catch{return say("No se pudo cambiar el estado. Revisa los derechos del material y los datos del borrador.",[socialBack])}
+ }
+}
 async function handle(u){
  const q=u.callback_query,m=q?.message||u.message;
  if(q)await tg("answerCallbackQuery",{callback_query_id:q.id});
  if(!await bot({op:"update",id:u.update_id}))return;
+ if(!q&&(m.photo||m.video||m.document))return socialFile(m);
  if(!q&&m.reply_to_message?.from?.is_bot&&m.text&&!m.text.startsWith("/")){
   const target=await bot({op:"answer",id:m.reply_to_message.message_id});
   if(!target)return say("La solicitud de edición venció. Vuelve a pulsar el botón de la reserva.");
@@ -64,7 +117,8 @@ async function handle(u){
   }catch{return say("No se guardó. Pulsa otra vez el botón y verifica el formato de la hora o del punto de encuentro.")}
  }
  const command=(m.text||"").split(/[ @]/)[0].toLowerCase();
- const [k,arg]=String(q?.data||({"/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo"})[command]||"menu").split(":");
+ const [k,arg]=String(q?.data||({"/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social"})[command]||"menu").split(":");
+ if(k.startsWith("social")||["sapprove","sreject","srevision"].includes(k))return socialAction(k,arg);
  if(k==="menu")return say("BEDITOURS · Operaciones\nRepública Dominicana · elige una consulta",menu);
  if(["contact","time","meeting","detail"].includes(k)&&/^BED-[A-F0-9]{12}$/.test(arg)){
   if(k==="contact"){await manage({op:"contact",ref:arg});return say("✅ Contacto registrado · "+arg)}

@@ -1,0 +1,186 @@
+import { qaPhoto, qaVideo } from "./fixtures.ts";
+// BEDITOURS SOCIAL AI 1.0: only database-minted tickets, no secrets in responses/logs.
+const env=(k:string)=>Deno.env.get(k)?.trim()||"";
+const ROOT="https://graph.facebook.com/v26.0";
+const appID="1226931556950864",expectedFB="182920031572904",expectedIG="17841463630698587";
+const validID=(s:string)=>/^\d{5,30}$/.test(s);
+const providerID=(s:any)=>typeof s==="string"&&/^\d{5,30}(?:_\d{5,30})?$/.test(s)?s:null;
+class GraphError extends Error {code:number|null;subcode:number|null;http:number;constructor(http:number,x:any){super("graph_error");this.http=http;this.code=Number.isSafeInteger(x?.code)?x.code:null;this.subcode=Number.isSafeInteger(x?.error_subcode)?x.error_subcode:null}}
+const safeErr=(e:unknown)=>e instanceof GraphError?{http:e.http,code:e.code,subcode:e.subcode}:{error:"network_or_timeout"};
+const num=(n:any)=>Number.isSafeInteger(n)&&n>=0?n:null;
+const id=(n:any)=>typeof n==="string"&&validID(n)?n:null;
+const text=(n:any)=>typeof n==="string"?n.slice(0,100):null;
+async function rpc(ticket:string,action:string,result:object={}){
+ const key=env("SUPABASE_SERVICE_ROLE_KEY");const r=await fetch(env("SUPABASE_URL")+"/rest/v1/rpc/beditour_social_worker",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({p_ticket:ticket,p_action:action,p_result:result}),signal:AbortSignal.timeout(10000)});
+ if(!r.ok)throw Error("database");return r.json();
+}
+async function graph(path:string,params:Record<string,string>,token:string){
+ // Only fixed Graph endpoints and validated numeric IDs; no arbitrary URL input.
+ if(!/^\/(?:me|debug_token|\d{5,30}(?:_\d{5,30})?)(?:\/(?:insights|content_publishing_limit|media|feed|photos|media_publish))?$/.test(path))throw Error("route");
+ const u=new URL(ROOT+path);for(const [k,v] of Object.entries(params))u.searchParams.set(k,v);
+ const r=await fetch(u,{headers:{Authorization:"Bearer "+token},redirect:"error",signal:AbortSignal.timeout(9000)});
+ let d;try{d=await r.json()}catch{throw new GraphError(r.status,null)}
+ if(!r.ok||d?.error)throw new GraphError(r.status,d?.error);return d;
+}
+async function readProbe(){
+ const token=env("META_PAGE_ACCESS_TOKEN"),fb=env("META_PAGE_ID"),ig=env("META_INSTAGRAM_ID");
+ const present={META_PAGE_ACCESS_TOKEN:!!token,META_PAGE_ID:!!fb,META_INSTAGRAM_ID:!!ig,META_APP_SECRET:!!env("META_APP_SECRET"),META_APP_ACCESS_TOKEN:!!env("META_APP_ACCESS_TOKEN")};
+ let facebook:any={platform:"facebook",status:"not_configured",secrets:present},instagram:any={platform:"instagram",status:"not_configured"},tik:any={platform:"tiktok",status:"assisted",reason:"official_creator_consent_and_audit_required",credentials_configured:!!env("TIKTOK_ACCESS_TOKEN")};
+ if(!token||!validID(fb)||!validID(ig)||fb!==expectedFB||ig!==expectedIG){
+  facebook.status=instagram.status="configuration_required";facebook.id_match=fb===expectedFB;instagram.id_match=ig===expectedIG;
+  return [facebook,instagram,tik];
+ }
+ let proof:any={status:"not_verified",reason:"app_credential_required"};
+ const appToken=env("META_APP_ACCESS_TOKEN")||(env("META_APP_SECRET")?appID+"|"+env("META_APP_SECRET"):"");
+ if(appToken)try{
+  const d=(await graph("/debug_token",{input_token:token},appToken)).data;
+  proof={status:d?.is_valid&&String(d.app_id)===appID?"valid":"invalid",app_matches:String(d?.app_id)===appID,token_type:text(d?.type),expires_at:num(d?.expires_at),data_access_expires_at:num(d?.data_access_expires_at),scopes:Array.isArray(d?.scopes)?d.scopes.filter((s:any)=>typeof s==="string"&&/^[a-z_]+$/.test(s)).slice(0,50):[],granular_targets:Array.isArray(d?.granular_scopes)?d.granular_scopes.filter((g:any)=>typeof g.scope==="string").map((g:any)=>({scope:g.scope,expected_target:Array.isArray(g.target_ids)?g.target_ids.some((t:any)=>String(t)===fb||String(t)===ig):null})).slice(0,50):[]};
+ }catch(e){proof={status:"not_verified",...safeErr(e)}}
+ facebook.token_debug=proof;
+ try{
+  const p=await graph("/me",{fields:"id,name"},token);
+  if(String(p.id)!==fb)throw Error("page_identity");
+  facebook={...facebook,status:"connected",id_match:true,id:fb,name:text(p.name)};
+  try{const stats=await graph("/"+fb,{fields:"followers_count,fan_count,instagram_business_account"},token);facebook.followers=num(stats.followers_count);facebook.fans=num(stats.fan_count);facebook.linked_instagram=id(stats.instagram_business_account?.id)===ig;}catch(e){facebook.stats_error=safeErr(e)}
+ }catch(e){facebook.status="error";facebook.failure=safeErr(e)}
+ try{
+  const a=await graph("/"+ig,{fields:"id,username,followers_count,media_count"},token);
+  if(String(a.id)!==ig)throw Error("instagram_identity");
+  instagram={...instagram,status:"connected",id_match:true,id:ig,username:text(a.username),followers:num(a.followers_count),posts:num(a.media_count)};
+  try{const q=await graph("/"+ig+"/content_publishing_limit",{fields:"quota_usage,config"},token);const r=q.data?.[0];instagram.publishing_quota={used:num(r?.quota_usage),total:num(r?.config?.quota_total)};instagram.publishing_permission_probe="read_ok";}catch(e){instagram.publishing_permission_probe="unverified";instagram.quota_error=safeErr(e)}
+ }catch(e){instagram.status="error";instagram.failure=safeErr(e)}
+ return [facebook,instagram,tik];
+}
+// Controlled QA only. Facebook unpublished photo is deleted; Instagram containers are never published.
+const bucket="beditours-originals";
+const serviceHeaders=()=>{const k=env("SUPABASE_SERVICE_ROLE_KEY");return {apikey:k,Authorization:"Bearer "+k}};
+async function storage(path:string,method:string,body:any,contentType="application/json"){
+ const r=await fetch(env("SUPABASE_URL")+"/storage/v1"+path,{method,headers:{...serviceHeaders(),"Content-Type":contentType},body,signal:AbortSignal.timeout(15000),redirect:"error"});
+ if(!r.ok)throw Error("storage_failure");return r.json();
+}
+async function uploadFixture(path:string,b64:string,mime:string){
+ const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+ await storage("/object/"+bucket+"/"+path,"POST",bytes,mime);
+ const sign=await storage("/object/sign/"+bucket+"/"+path,"POST",JSON.stringify({expiresIn:3600}));
+ if(typeof sign.signedURL!=="string"||!sign.signedURL.startsWith("/object/sign/"+bucket+"/"))throw Error("sign_failure");
+ return env("SUPABASE_URL")+"/storage/v1"+sign.signedURL;
+}
+async function graphWrite(path:string,params:Record<string,string>,token:string,method="POST"){
+ if(!/^\/\d{5,30}(?:\/(?:photos|media|feed|media_publish))?$/.test(path))throw Error("route");
+ const u=ROOT+path;
+ const r=await fetch(u,{method,headers:{Authorization:"Bearer "+token,"Content-Type":"application/x-www-form-urlencoded"},body:method==="DELETE"?undefined:new URLSearchParams(params),redirect:"error",signal:AbortSignal.timeout(12000)});
+ let d;try{d=await r.json()}catch{throw new GraphError(r.status,null)}
+ if(!r.ok||d?.error)throw new GraphError(r.status,d?.error);return d;
+}
+async function checkContainer(cid:string,token:string){
+ for(let i=0;i<15;i++){
+   const a=await graph("/"+cid,{fields:"status_code"},token);
+   if(a.status_code==="FINISHED")return "finished";
+   if(["ERROR","EXPIRED","PUBLISHED"].includes(a.status_code))return "not_ready";
+   if(i<14)await new Promise(r=>setTimeout(r,2500));
+ }
+ return "processing";
+}
+async function privateTests(connections:any[]){
+ const token=env("META_PAGE_ACCESS_TOKEN"),fb=env("META_PAGE_ID"),ig=env("META_INSTAGRAM_ID");
+ const results:any[]=[],paths:string[]=[];
+ const photo="qa-"+crypto.randomUUID()+".jpg",video="qa-"+crypto.randomUUID()+".mp4";
+ let img="",vid="";
+ try{paths.push(photo);img=await uploadFixture(photo,qaPhoto,"image/jpeg");results.push({test:"private_storage_photo",status:"passed"});}
+ catch(e){results.push({test:"private_storage_photo",status:"failed",failure:safeErr(e)});}
+ try{paths.push(video);vid=await uploadFixture(video,qaVideo,"video/mp4");results.push({test:"private_storage_video",status:"passed"});}
+ catch(e){results.push({test:"private_storage_video",status:"failed",failure:safeErr(e)});}
+ if(img&&connections.some(c=>c.platform==="facebook"&&c.status==="connected")){
+  let pid:string|null=null,read=false,clean=false;
+  try{const p=await graphWrite("/"+fb+"/photos",{url:img,published:"false",caption:"BEDITOURS QA - NO PUBLICAR"},token);pid=id(p.id);if(!pid)throw Error("invalid_response");read=id((await graph("/"+pid,{fields:"id"},token)).id)===pid;}
+  catch(e){results.push({test:"facebook_private_photo_upload",status:"failed",failure:safeErr(e)});}
+  finally{if(pid)try{clean=(await graphWrite("/"+pid,{},token,"DELETE")).success===true;}catch(e){results.push({test:"facebook_private_cleanup",status:"failed",failure:safeErr(e)});}}
+  if(pid)results.push({test:"facebook_private_photo_upload",status:read&&clean?"passed":"failed",verified:read,cleaned:clean});
+ }
+ if(connections.some(c=>c.platform==="instagram"&&c.status==="connected")){
+  for(const [kind,url] of [["photo",img],["video",vid]]){
+   if(!url)continue;
+   try{const r=await graphWrite("/"+ig+"/media",kind==="photo"?{image_url:url,caption:"BEDITOURS QA - NO PUBLICAR"}:{video_url:url,media_type:"REELS",caption:"BEDITOURS QA - NO PUBLICAR",share_to_feed:"false"},token);const cid=id(r.id);if(!cid)throw Error("invalid_response");const state=await checkContainer(cid,token);
+     results.push({test:"instagram_private_"+kind+"_container",status:state==="finished"?"passed":state==="processing"?"pending":"failed",container_state:state,public:false});
+   }catch(e){results.push({test:"instagram_private_"+kind+"_container",status:"failed",failure:safeErr(e)});}
+  }
+ }
+ try{await storage("/object/"+bucket,"DELETE",JSON.stringify({prefixes:paths}));results.push({test:"private_storage_cleanup",status:"passed"});}
+ catch(e){results.push({test:"private_storage_cleanup",status:"failed",failure:safeErr(e)});}
+ return results;
+}
+// Separate delivery RPC. The database refuses every public action until explicit admin authorization,
+// validates a current run ticket, test results, platform switch, and media rights.
+async function deliveryRPC(ticket:string,action:string,result:object={}){
+ const key=env("SUPABASE_SERVICE_ROLE_KEY");
+ const r=await fetch(env("SUPABASE_URL")+"/rest/v1/rpc/beditour_social_delivery",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({p_ticket:ticket,p_action:action,p_result:result}),signal:AbortSignal.timeout(10000)});
+ if(!r.ok)throw Error("delivery_db");return r.json();
+}
+async function originalURL(path:string){
+ if(!/^[0-9a-f-]{36}\.(jpg|png|webp|mp4|mov)$/.test(path))throw Error("original_path");
+ const sign=await storage("/object/sign/"+bucket+"/"+path,"POST",JSON.stringify({expiresIn:86400}));
+ if(typeof sign.signedURL!=="string"||!sign.signedURL.startsWith("/object/sign/"+bucket+"/"))throw Error("sign_failure");
+ return env("SUPABASE_URL")+"/storage/v1"+sign.signedURL;
+}
+async function publishDue(ticket:string){
+ const result:any[]=[],token=env("META_PAGE_ACCESS_TOKEN"),fb=env("META_PAGE_ID"),ig=env("META_INSTAGRAM_ID");
+ if(!token||fb!==expectedFB||ig!==expectedIG)return result;
+ for(let i=0;i<2;i++){
+  const d=await deliveryRPC(ticket,"take");
+  if(!d)break;
+  const save=(state:string,extra:object={})=>deliveryRPC(ticket,"save",{id:d.id,state,...extra});
+  const permit=async()=>await deliveryRPC(ticket,"permit",{id:d.id})===true;
+  let knownId:string|null=null;
+  try{
+   if(!await permit()){await save("approved");continue;}
+   if(d.platform==="facebook"){
+    const url=d.path?await originalURL(d.path):"";
+    if(!await permit()){await save("approved");continue;}
+    const p=url?await graphWrite("/"+fb+"/photos",{url,published:"true",caption:d.caption},token):await graphWrite("/"+fb+"/feed",{message:d.caption},token);
+    knownId=providerID(p.post_id||p.id);
+   }else if(d.platform==="instagram"){
+    if(!d.container_id){
+     const url=await originalURL(d.path);
+     if(!await permit()){await save("approved");continue;}
+     const a=await graphWrite("/"+ig+"/media",d.mime==="video/mp4"?{video_url:url,media_type:"REELS",caption:d.caption}:{image_url:url,caption:d.caption},token);
+     const cid=id(a.id);if(!cid)throw Error("container_id");
+     await save("processing",{container_id:cid});result.push({platform:d.platform,status:"processing"});continue;
+    }
+    const a=await graph("/"+d.container_id,{fields:"status_code"},token);
+    if(a.status_code==="IN_PROGRESS"){await save("processing",{container_id:d.container_id});result.push({platform:d.platform,status:"processing"});continue;}
+    if(a.status_code!=="FINISHED")throw Error("container_not_ready");
+    if(!await permit()){await save("approved");continue;}
+    const p=await graphWrite("/"+ig+"/media_publish",{creation_id:d.container_id},token);knownId=providerID(p.id);
+   }
+   if(!knownId)throw Error("provider_id");
+   const v=await graph("/"+knownId,{fields:"id"},token);
+   if(providerID(v.id)!==knownId)throw Error("verify");
+   await save("published",{provider_id:knownId});result.push({platform:d.platform,status:"published"});
+  }catch(e){
+   try{await save("review",{provider_id:knownId,error:"Resultado no confirmado; revisar antes de reintentar"})}catch{}
+   result.push({platform:d.platform,status:"review",failure:safeErr(e)});
+  }
+ }
+ return result;
+}
+async function telegramDigest(planned:number,delivery:any[]){
+ const raw=env("TELEGRAM_BOT_TOKEN"),token=raw.replace(/[\s\u200B-\u200F\uFEFF]/g,"").replace(/%3A/ig,":").replace(/：/g,":").match(/(?:^|\D)([0-9]{5,15}:[A-Za-z0-9_-]{30,60})(?![\w-])/)?.[1]||"";
+ const chat=env("TELEGRAM_CHAT_ID").match(/^(?:(?:TELEGRAM_CHAT_ID|Id)\s*[:=]\s*)?["']?([1-9]\d{4,15})["']?$/i)?.[1]||"";
+ if(!token||!chat)return;
+ try{await fetch("https://api.telegram.org/bot"+token+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chat,protect_content:true,text:"BEDITOURS SOCIAL AI\nNuevos borradores: "+planned+"\n"+(delivery.some(d=>d.status==="review")?"Hay una publicación que requiere revisión manual.\n":"")+"Abrir /social en el bot o el panel privado: https://beditours.com/admin-reservas#social",link_preview_options:{is_disabled:true}}),redirect:"error",signal:AbortSignal.timeout(8000)});}catch{}
+}
+const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+Deno.serve(async (req:Request)=>{
+ if(req.method!=="POST")return new Response(null,{status:405});
+ let ticket:string="";
+ try{const raw=await req.text();if(raw.length>500)return new Response(null,{status:413});const input=JSON.parse(raw);ticket=input.ticket;if(!UUID.test(ticket))return new Response(null,{status:403});
+  const claim=await rpc(ticket,"claim");if(!claim)return new Response(null,{status:403});
+  const connections=(claim.probe||input.qa===true)?await readProbe():[];
+  const tests=input.qa===true?await privateTests(connections):[];
+  const delivery=input.qa===true?[]:await publishDue(ticket);
+  if(claim.planned>0||delivery.some((x:any)=>x.status==="review"))await telegramDigest(claim.planned,delivery);
+  const status=connections.some((x:any)=>!["connected","assisted"].includes(x.status))||tests.some((x:any)=>x.status!=="passed")||delivery.some((x:any)=>x.status==="review")?"partial":"ok";
+  await rpc(ticket,"finish",{status,connections,planned:claim.planned,mode:claim.mode,tests,delivery,public_posts:delivery.filter((x:any)=>x.status==="published").length});
+  return new Response(null,{status:204});
+ }catch{if(UUID.test(ticket))try{await rpc(ticket,"finish",{status:"partial",error:"worker_failed",connections:[],public_posts:0})}catch{};return new Response(null,{status:503})}
+});

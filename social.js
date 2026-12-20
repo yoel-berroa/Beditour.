@@ -1,0 +1,63 @@
+"use strict";
+(()=>{
+ const $=id=>document.getElementById(id);
+ const tours=["General","Isla Saona","Isla Catalina","Santo Domingo","Samaná","Buggy","Lancha privada","Barco privado"];
+ const labels={facebook:"Facebook",instagram:"Instagram",tiktok:"TikTok",connected:"Conectado",assisted:"Asistido",not_configured:"No configurado",error:"Error",configuration_required:"Revisar configuración",pending:"Pendiente",approved:"Aprobado",revision:"Revisión",rejected:"Rechazado",published:"Publicado",processing:"Procesando",review:"Revisión manual",ready:"Disponible",excluded:"Excluido",reserved:"Carga pendiente",passed:"Correcta",failed:"Falló",evaluation:"Evaluación",semi:"Semiautónomo",autonomous:"Autónomo"};
+ const fmt=x=>labels[x]||x||"No disponible";
+ const date=x=>x?new Date(x).toLocaleString("es-DO",{timeZone:"America/Santo_Domingo"}):"Sin datos";
+ const count=x=>x==null?"No disponible":Number(x).toLocaleString("es-DO");
+ const el=(tag,cls,txt)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
+ const btn=(label,handler,primary=false)=>{const b=el("button",primary?"primary":"secondary",label);b.type="button";b.onclick=async()=>{b.disabled=true;try{await handler()}catch(e){msg(e.message||"No se pudo completar.",true)}finally{b.disabled=false}};return b};
+ const select=(values,current)=>{const s=el("select");for(const v of values){const [id,name]=Array.isArray(v)?v:[v,v];let o=el("option",null,name);o.value=id;s.append(o)}s.value=current??"";return s};
+ const labeled=(text,node)=>{const label=el("label",null,text);label.append(node);return label};
+ const checkbox=(text,checked=false)=>{const node=el("input");node.type="checkbox";node.checked=checked;const label=el("label","social-check");label.append(node,document.createTextNode(text));return {label,node}};
+ let state=null,loading=false;
+ function msg(text,error=false){$("social-notice").textContent=text;$("social-notice").classList.toggle("error",error)}
+ async function rpc(action,params={}){if(!session)throw Error("Inicia sesión.");return api("/rest/v1/rpc/beditour_social_admin",{method:"POST",token:session,body:{p_cmd:{action,...params}}})}
+ async function release(a,p={}){if(!session)throw Error("Inicia sesión.");await api("/rest/v1/rpc/beditour_social_release",{method:"POST",token:session,body:{p_cmd:{action:a,...p}}});await refresh();msg("Guardado.")}
+ async function action(a,p={}){await rpc(a,p);await refresh();msg("Guardado.")}
+ function url(path){return BASE+"/storage/v1"+path}
+ async function storeFetch(path,method,body,type="application/json"){const r=await fetch(url(path),{method,headers:{apikey:KEY,Authorization:"Bearer "+session,"Content-Type":type,"x-upsert":"false"},body});if(!r.ok)throw Error("No se pudo completar la operación multimedia (HTTP "+r.status+").");return r.json()}
+ async function preview(m){const d=await storeFetch("/object/sign/beditours-originals/"+encodeURIComponent(m.path),"POST",JSON.stringify({expiresIn:300}));if(typeof d.signedURL!=="string"||!d.signedURL.startsWith("/object/sign/beditours-originals/"))throw Error("No se obtuvo acceso temporal.");window.open(url(d.signedURL),"_blank","noopener,noreferrer")}
+ function metric(name,value,box){const item=el("div","social-tile");item.append(el("span",null,name),el("strong",null,value));box.append(item)}
+ function render(s){
+  if(!session)return;
+  const c=s.config, status=$("social-state"),net=$("social-connections"),grid=$("social-metrics"),drafts=$("social-drafts"),media=$("social-media"),runs=$("social-runs");
+  status.replaceChildren(el("strong",null,fmt(c.mode)+" · "+(c.paused?"Pausado":"Activo")),el("p","small",c.authorized?"Publicación autorizada.":"Sin publicaciones automáticas autorizadas."));
+  const mode=select([["evaluation","Evaluación"],["semi","Semiautónomo"],["autonomous","Autónomo"]],c.mode);
+  const ctr=el("div","social-actions");ctr.append(mode,btn("Guardar modo",()=>action("mode",{mode:mode.value})),btn(c.paused?"Reactivar":"Pausar",()=>action("pause",{value:!c.paused})));status.append(ctr);
+  if(c.authorized)ctr.append(btn("Desactivar publicación pública",()=>release("disarm")));
+  else if(c.mode!=="evaluation"&&!c.paused)ctr.append(btn("Autorizar publicación pública",async()=>{
+   const answer=prompt("Autoriza el envío de publicaciones a Facebook e Instagram según el modo elegido, solo cuando se cumplan sus pruebas y derechos. Escribe AUTORIZAR para confirmar.");
+   if(answer==="AUTORIZAR")await release("authorize",{confirm:answer});
+  },true));
+  net.replaceChildren();for(const p of ["facebook","instagram","tiktok"]){const data=s.connections.find(x=>x.platform===p),r=data?.result||{},enabled=c[{facebook:"fb",instagram:"ig",tiktok:"tt"}[p]],item=el("article","social-item");item.append(el("h4",null,fmt(p)),el("p","small",fmt(r.status)+" · "+(data?date(data.observed):"Sin lectura")),el("p",null,"Seguidores: "+count(r.followers)+(r.posts!=null?" · Publicaciones: "+count(r.posts):"")));if(r.token_debug){const d=r.token_debug;item.append(el("p","small","Token: "+(d.status==="valid"?"Válido":d.status==="invalid"?"Inválido":"Sin verificar")+" · Caducidad: "+(d.expires_at===0?"sin fecha programada":d.expires_at?date(d.expires_at*1000):"sin verificar")+" · Acceso a datos: "+(d.data_access_expires_at===0?"sin fecha programada":d.data_access_expires_at?date(d.data_access_expires_at*1000):"sin verificar")))}if(p==="tiktok")item.append(el("p","small","Flujo asistido; publicación manual con consentimiento."));item.append(btn(enabled?"Pausar plataforma":"Reactivar plataforma",()=>action("platform",{platform:p,value:!enabled})));net.append(item)}
+  grid.replaceChildren();metric("Sesiones sociales (30 días)",count(s.attribution?.social_sessions),grid);metric("Reservas atribuidas (30 días)",count(s.attribution?.social_bookings),grid);metric("Biblioteca",Math.round(s.bytes/1e6*10)/10+" / 200 MB",grid);metric("Pendientes",count(s.drafts.filter(d=>["pending","revision","approved"].includes(d.state)).length),grid);
+  drafts.replaceChildren();
+  const newCard=el("details","social-item");newCard.append(el("summary",null,"Crear una publicación específica"));
+  const newPlatform=select(["facebook","instagram","tiktok"],"facebook"),newLang=select([["es","Español"],["en","English"]],"es"),newTour=select(tours,"General"),newCaption=el("textarea"),newMedia=select([["","Sin archivo"]].concat(s.media.filter(m=>m.state==="ready"&&m.rights).map(m=>[m.id,m.filename])), ""),newTime=el("input");newCaption.rows=5;newCaption.maxLength=2000;newTime.type="datetime-local";
+  newCard.append(labeled("Plataforma",newPlatform),labeled("Idioma",newLang),labeled("Excursión",newTour),labeled("Texto",newCaption),labeled("Archivo autorizado",newMedia),labeled("Fecha/hora en República Dominicana",newTime),btn("Crear borrador",()=>release("new_draft",{platform:newPlatform.value,language:newLang.value,tour:newTour.value,caption:newCaption.value,media_id:newMedia.value,target_at:newTime.value?new Date(newTime.value+"-04:00").toISOString():null}),true));
+  drafts.append(newCard);for(const d of s.drafts){const item=el("article","social-item"),h=el("h4",null,fmt(d.platform)+" · "+d.tour+" · "+d.language.toUpperCase());item.append(h,el("p","small",fmt(d.state)+" · "+date(d.target_at)));
+   const cap=el("textarea");cap.rows=5;cap.maxLength=2000;cap.value=d.caption;
+   const options=[["","Sin archivo"]].concat(s.media.filter(m=>m.state==="ready"&&m.rights).map(m=>[m.id,m.filename+" · "+m.tour]));const choose=select(options,d.media_id||"");
+   const ts=el("input");ts.type="datetime-local";if(d.target_at){const v=new Date(new Date(d.target_at).getTime()-4*3600000);ts.value=v.toISOString().slice(0,16)}
+   item.append(labeled("Texto",cap),labeled("Material original autorizado",choose),labeled("Fecha/hora en República Dominicana",ts));
+   const actions=el("div","social-actions");
+   if(["pending","approved","revision","assisted","rejected"].includes(d.state)){actions.append(btn("Guardar edición",()=>action("edit",{id:d.id,caption:cap.value,media_id:choose.value,target_at:ts.value?new Date(ts.value+"-04:00").toISOString():d.target_at})),btn("Aprobar",()=>action("approve",{id:d.id}),true),btn("Rechazar",()=>action("reject",{id:d.id})),btn("Pedir cambios",()=>action("revision",{id:d.id})))}
+   actions.append(btn("Copiar texto",async()=>{await navigator.clipboard.writeText(cap.value);msg("Texto copiado.")}));if(d.platform==="tiktok"&&!d.published_at)actions.append(btn("Registrar publicación manual",async()=>{const v=prompt("ID o enlace de la publicación que acabas de subir a TikTok");if(v)await action("manual_published",{id:d.id,provider_id:v})}));if(d.provider_id)item.append(el("p","small","ID registrado: "+d.provider_id));if(d.last_error)item.append(el("p","small","Aviso: "+d.last_error));item.append(actions);drafts.append(item)}
+  if(!s.drafts.length)drafts.append(el("p","small","Todavía no hay borradores."));
+  media.replaceChildren();for(const m of s.media){const item=el("article","social-item");item.append(el("h4",null,m.filename),el("p","small",m.tour+" · "+(m.bytes/1e6).toFixed(2)+" MB · "+fmt(m.state)),el("p","small",m.description||""),el("p","small","Usos: "+s.drafts.filter(d=>d.media_id===m.id).map(d=>fmt(d.platform)+" ("+fmt(d.state)+")").join(", ")));const rights=checkbox("Confirmo derechos y consentimiento de personas identificables",m.rights),auto=checkbox("Permitir uso automático",m.automatic);item.append(rights.label,auto.label);const ar=el("div","social-actions");if(m.state==="ready")ar.append(btn("Ver original",()=>preview(m)),btn("Guardar permisos",()=>action("media_rights",{id:m.id,rights:rights.node.checked,automatic:auto.node.checked})),btn("Excluir",()=>action("exclude_media",{id:m.id})));ar.append(btn("Eliminar",async()=>{if(!confirm("¿Eliminar el archivo original de la biblioteca? No se recuperará."))return;await storeFetch("/object/beditours-originals","DELETE",JSON.stringify({prefixes:[m.path]}));await action("delete_media",{id:m.id})}));item.append(ar);media.append(item)}
+  if(!s.media.length)media.append(el("p","small","Sube tus primeras fotos o videos."));
+  runs.replaceChildren();for(const r of s.runs){const item=el("div","social-item");item.append(el("strong",null,date(r.slot)+" · "+fmt(r.state)));for(const t of r.result?.tests||[]){item.append(el("p","small",t.test.replaceAll("_"," ")+" · "+fmt(t.status)))}if(r.result?.error)item.append(el("p","small","Error: "+r.result.error));runs.append(item)}
+ }
+ async function refresh(){if(!session||loading)return;loading=true;try{state=await rpc("status");render(state);msg("Actualizado.")}catch(e){msg("No se pudo cargar Social AI: "+e.message,true)}finally{loading=false}}
+ async function upload(){const files=Array.from($("social-files").files);if(!files.length)throw Error("Selecciona al menos un archivo.");const tour=$("social-tour").value,description=$("social-description").value,rights=$("social-rights").checked,automatic=rights&&$("social-auto").checked;let good=0,bad=0;
+  for(const f of files){try{if(f.size>20971520)throw Error("Máximo 20 MB por archivo.");msg("Subiendo "+f.name+"…");const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",await f.arrayBuffer())),v=>v.toString(16).padStart(2,"0")).join("");const res=await rpc("reserve_media",{filename:f.name,mime:f.type,bytes:f.size,tour,description,digest:hash});try{await storeFetch("/object/beditours-originals/"+encodeURIComponent(res.path),"POST",f,f.type);await rpc("finalize_media",{id:res.id})}catch(e){try{await storeFetch("/object/beditours-originals","DELETE",JSON.stringify({prefixes:[res.path]}))}catch{}try{await rpc("delete_media",{id:res.id})}catch{}throw e}if(rights)await rpc("media_rights",{id:res.id,rights,automatic});good++}catch(e){bad++;msg(f.name+": "+e.message,true)}}
+  $("social-files").value="";await refresh();msg(good+" archivo(s) guardado(s) · "+bad+" con errores.",bad>0);
+ }
+ window.openSocial=()=>{if(!$("social"))return;if(location.hash==="#social"){$("social").open=true;$("social").scrollIntoView()}refresh()};
+ window.clearSocial=()=>{state=null;for(const id of ["social-state","social-connections","social-metrics","social-drafts","social-media","social-runs"])$(id).replaceChildren();$("social-files").value="";$("social-description").value="";$("social-rights").checked=$("social-auto").checked=false;msg("")};
+ $("social-tour").append(...tours.map(t=>{const o=el("option",null,t);o.value=t;return o}));
+ $("social-refresh").onclick=refresh;
+ $("social-upload").onclick=async()=>{const b=$("social-upload");b.disabled=true;try{await upload()}catch(e){msg(e.message,true)}finally{b.disabled=false}};
+})();
