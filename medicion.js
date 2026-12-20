@@ -19,6 +19,7 @@
    const tags=new URLSearchParams(location.search);
    if(['gclid','gbraid','wbraid','msclkid','dclid','gad_source'].some(k=>tags.has(k))||
      /^(cpc|ppc|paid|paid[-_ ]?(social|search|shopping|video)|display|cpm|cpa|sem|sponsored|retargeting)$/i.test(tags.get('utm_medium')||''))return 'paid';
+   if(/^(facebook|instagram|tiktok)$/.test(tags.get('utm_source')||'')&&tags.get('utm_medium')==='organic_social'&&tags.get('utm_campaign')==='beditours_social')return 'social';
    if(!document.referrer)return 'direct';
    const h=new URL(document.referrer).hostname.toLowerCase();
    if(h===location.hostname)return 'direct';
@@ -44,6 +45,14 @@
     if(r.ok)return await r.json();
    }catch{/* Never interrupt a booking. */}
  }
+ async function recordSocial(registered,initialSid){
+   try{
+    if(registered==null||choice!=='yes'||localStorage.getItem(storage)!=='yes'||sid!==initialSid||info.channel!=='social')return;
+    const tags=new URLSearchParams(location.search),post=tags.get('bt_post');
+    if(tags.get('utm_campaign')!=='beditours_social'||tags.get('utm_medium')!=='organic_social'||!/^[0-9a-f-]{36}$/i.test(post||''))return;
+    await fetch(api.replace(/beditour_signal$/,'beditour_social_signal'),{method:'POST',body:JSON.stringify({p_session:sid,p_post:post}),credentials:'omit',referrerPolicy:'no-referrer',headers:{apikey:key,'Content-Type':'application/json'},keepalive:true,signal:AbortSignal.timeout(10000)});
+   }catch{}
+ }
  const ctaEl=document.getElementById('guia-cta'),originalCTA=ctaEl?.textContent;
  const box=document.createElement('div'),notice=document.createElement('p'),options=document.createElement('div');
  box.style.cssText='font:14px/1.45 system-ui;max-width:760px;margin:14px auto;padding:12px;color:#143b40;background:#f2faf7;border-radius:12px;text-align:center';
@@ -52,7 +61,7 @@
  function render(){
   options.replaceChildren();notice.style.margin='0 0 6px';
   if(!choice){
-   notice.textContent='¿Nos ayudas a mejorar la web? Con tu permiso medimos las páginas vistas, el origen, el idioma, el rendimiento y el avance de la reserva. Usamos un identificador de sesión y asociamos la reserva para medir resultados durante un máximo de 181 días. Puedes cambiar tu elección al pie de la página.';
+   notice.textContent='¿Nos ayudas a mejorar la web? Con tu permiso medimos las páginas vistas, el origen (incluida la publicación social de origen), el idioma, el rendimiento y el avance de la reserva. Usamos un identificador de sesión y asociamos la reserva para medir resultados durante un máximo de 181 días. Puedes cambiar tu elección al pie de la página.';
    button('Permitir medición',()=>choose('yes'));button('Ahora no',()=>choose('no'));
   }else{
    notice.textContent=choice==='yes'?'Medición opcional activada.':'Medición opcional desactivada.';
@@ -73,6 +82,7 @@
   try{
    if(!sid){sid=crypto.randomUUID();sessionStorage.setItem(id,sid);sessionStorage.setItem(since,String(Date.now()))}
    const ready=send('view'),initialSid=sid;
+   ready.then(v=>recordSocial(v,initialSid));
    const cta=document.getElementById('guia-cta');
    if(cta)ready.then(v=>{if(choice==='yes'&&initialSid===sid&&v?.arm==='B')cta.textContent='Comparar excursiones y precios'});
    if(started)return;started=true;
@@ -98,3 +108,4 @@
  }
  if(choice==='yes')start();
 })();
+

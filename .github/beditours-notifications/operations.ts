@@ -76,6 +76,28 @@ async function socialTelegram(p_cmd){
  }
  return r.json();
 }
+async function socialCreative(p_cmd){
+ const key=env("SUPABASE_SERVICE_ROLE_KEY");
+ const r=await fetch(root+"/rest/v1/rpc/beditour_social_creative_bot",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({p_cmd}),signal:AbortSignal.timeout(10000)});
+ if(!r.ok){const d=await r.json().catch(()=>({}));throw Error(["Generación no disponible","Solicitud inválida","Límite preventivo diario"].includes(d.message)?d.message:"No se pudo consultar el motor creativo.")}
+ return r.json();
+}
+async function creativeMenu(){
+ const c=await socialCreative({action:"status"});
+ const enabled=c.config?.enabled&&c.config?.graphic_verified;
+ return say(["MOTOR DE CONTENIDO PROPIO",enabled?"Generación activa":"Generación pendiente de validación", "Imágenes informativas: "+(c.config?.graphic_verified?"verificadas":"pendientes"),"Reels originales: "+(c.config?.reel_verified?"verificados":"pendientes"),"Archivos generados: "+c.generated,"Elige un tema. No necesitas subir fotos; si existe una fotografía auténtica autorizada y clasificada para el tema, el sistema puede utilizarla. La solicitud manual genera borradores para aprobar."].join("\n"),[...(enabled?(c.topics||[]).map(t=>[cb(t.title.slice(0,50),"stcreatetopic:"+t.code)]):[]),stBack]);
+}
+async function creativeExport(id){
+ const s=await social({action:"status"}),d=s.drafts.find(x=>x.id===id&&x.platform==="tiktok"&&!x.published_at&&["approved","pending","assisted","revision"].includes(x.state));
+ const m=s.media.find(x=>d&&x.id===d.media_id&&x.state==="ready"&&x.rights);
+ if(!m||!/^[0-9a-f-]{36}\.(jpg|png|webp|mp4|mov)$/.test(m.path))return say("Material no disponible o sin derechos confirmados.",[stBack]);
+ const key=env("SUPABASE_SERVICE_ROLE_KEY"),r=await fetch(root+"/storage/v1/object/sign/beditours-originals/"+encodeURIComponent(m.path),{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({expiresIn:300}),signal:AbortSignal.timeout(10000)});
+ const z=await r.json();if(!r.ok||typeof z.signedURL!=="string"||!z.signedURL.startsWith("/object/sign/beditours-originals/"))return say("No se pudo preparar el archivo.",[stBack]);
+ const video=m.mime.startsWith("video/"),field=video?"video":"photo";
+ const out=await tg(video?"sendVideo":"sendPhoto",{chat_id:chat,[field]:root+"/storage/v1"+z.signedURL,caption:d.caption.slice(0,1000),protect_content:false,reply_markup:{inline_keyboard:[[cb("Registrar publicación manual","stmanual:"+id)],stBack]}});
+ if(!out.ok)return say("Telegram no pudo exportar este archivo. Puedes descargarlo desde el panel privado.",[stBack]);
+ return say("Archivo exportado para que lo revises y publiques personalmente en TikTok. Texto completo:\n"+d.caption,[[cb("Registrar publicación manual","stmanual:"+id)],stBack]);
+}
 async function socialMenu(){
  const s=await social({action:"status"}),c=s.config;
  const p=s.drafts.filter(d=>["pending","revision","approved"].includes(d.state));
@@ -83,6 +105,7 @@ async function socialMenu(){
  const lines=s.connections.map(x=>stName(x.platform)+": "+stName(x.result.status)+" · seguidores "+(x.result.followers??"sin datos"));
  return say(["BEDITOURS SOCIAL AI","Modo: "+stName(c.mode)+" · "+(c.paused?"Pausado":"Activo"),c.authorized?"Publicación pública AUTORIZADA":"Publicación automática no autorizada",...lines,"Pendientes: "+p.length+" · Archivos: "+m.length,"Material sin derechos confirmados: "+m.filter(x=>!x.rights).length,"Envía fotos o videos originales aquí (hasta 20 MB por archivo)."].join("\n"),
  [[cb("📷 Biblioteca y permisos","stmedia:0"),cb("📝 Publicaciones","stdrafts:0")],
+  [cb("✨ Crear contenido propio","stcreative")],
   [cb("⚙️ Modo y autorización","stsettings"),cb("📊 Estadísticas","ststats")],
   [cb(c.paused?"Reactivar sistema":"⏸ Pausar sistema",c.paused?"stresume":"stpause"),cb("Redes y credenciales","stconnections")],
   stBack]);
@@ -107,6 +130,7 @@ async function socialConnections(){
 }
 async function socialStats(){
  const s=await social({action:"status"}),c=s.config;
+ const creative=await socialCreative({action:"status"}).catch(()=>null);
  const rows=s.drafts,tests=s.runs?.find(r=>r.result?.tests?.length)?.result?.tests||[];
  return say(["RENDIMIENTO SOCIAL","Modo: "+stName(c.mode)+" · "+(c.authorized?"publicación autorizada":"publicación bloqueada"),
  ...s.connections.map(x=>stName(x.platform)+": "+(x.result.followers??"sin datos")+" seguidores · "+(x.result.posts??"sin datos")+" publicaciones"),
@@ -114,6 +138,8 @@ async function socialStats(){
  "Publicadas verificadas: "+rows.filter(d=>d.state==="published").length+" · revisión: "+rows.filter(d=>d.state==="review").length,
  "Sesiones sociales (30 días): "+(s.attribution?.social_sessions??"sin datos"),"Reservas atribuidas (30 días): "+(s.attribution?.social_bookings??"sin datos"),
  "Biblioteca: "+Math.round((s.bytes||0)/1e5)/10+" / 200 MB",
+ creative?"Contenido propio: "+creative.generated+" archivos · "+creative.post_metrics+" lecturas por publicación":"Motor creativo: sin datos",
+ ...(creative?.research||[]).slice(0,3).map(x=>"Tema "+x.topic+": "+x.evidence+" observaciones · "+x.post_sessions+" visitas atribuidas · "+x.confirmed+" reservas confirmadas"),
  "Últimas pruebas privadas: "+(tests.length?tests.map(t=>stName(t.status)).join(", "):"sin datos recientes")].join("\n"),[stBack]);
 }
 async function mediaMenu(offset=0){
@@ -127,14 +153,14 @@ async function mediaDetails(id){
  if(!m)return say("Archivo no encontrado.",[stBack]);
  const rows=[[cb("Volver a biblioteca","stmedia:0")]],buttons=[];
  if(m.state==="ready"){
-  buttons.push([cb("Ver original","stview:"+id)],[cb("Autorizar uso automático","strights:"+id+":a"),cb("Solo uso manual","strights:"+id+":m")]);
+  buttons.push([cb("Ver archivo","stview:"+id)],[cb("Autorizar uso automático","strights:"+id+":a"),cb("Solo uso manual","strights:"+id+":m")]);
   if(m.rights)buttons.push([cb("Revocar derechos","strevoke:"+id)]);
   buttons.push([cb("Clasificar","sttourmenu:"+id),cb("Editar descripción","stdesc:"+id)]);
   if(m.rights)buttons.push([cb("Crear Facebook","stnew:"+id+":f"),cb("Crear Instagram","stnew:"+id+":i")],[cb("Crear TikTok asistido","stnew:"+id+":t")]);
   buttons.push([cb("Excluir archivo","stexclude:"+id)]);
  }else if(m.state==="excluded")buttons.push([cb("Restaurar sin permisos","strestore:"+id)]);
- buttons.push([cb("Eliminar original","stdelete:"+id)],...rows,stBack);
- return say([m.filename,"Estado: "+stName(m.state)+" · "+(m.bytes/1e6).toFixed(2)+" MB","Excursión: "+m.tour,"Descripción: "+(m.description||"sin descripción"),
+ buttons.push([cb("Eliminar archivo","stdelete:"+id)],...rows,stBack);
+ return say([m.filename,"Estado: "+stName(m.state)+" · "+(m.bytes/1e6).toFixed(2)+" MB","Excursión: "+m.tour,"Origen: "+({owner:"Material del propietario",generated_graphic:"Diseño informativo original",edited_photo:"Diseño con foto auténtica",generated_reel:"Reel original de Beditours"}[m.origin]||"Material del propietario"),"Descripción: "+(m.description||"sin descripción"),
  "Derechos: "+(m.rights?"confirmados":"no confirmados"),"Uso automático: "+(m.automatic?"autorizado":"no autorizado"),
  "Borradores vinculados: "+s.drafts.filter(d=>d.media_id===id).length].join("\n"),buttons);
 }
@@ -152,7 +178,7 @@ async function draftMenu(offset=0){
  const s=await social({action:"status"}),rows=s.drafts;
  const keys=rows.slice(offset,offset+6).map(d=>[cb(stName(d.platform)+" · "+stName(d.state)+" · "+d.tour.slice(0,20),"stdraft:"+d.id)]);
  const nav=[];if(offset>0)nav.push(cb("Anterior","stdrafts:"+Math.max(0,offset-6)));if(rows.length>offset+6)nav.push(cb("Siguiente","stdrafts:"+(offset+6)));if(nav.length)keys.push(nav);
- return say("PUBLICACIONES Y CALENDARIO\n"+rows.length+" borradores y publicaciones. Selecciona uno para editar, aprobar, programar o revisar. Para crear una publicación nueva, elige un archivo de la biblioteca.",[...keys,[cb("Crear desde biblioteca","stmedia:0")],stBack]);
+ return say("PUBLICACIONES Y CALENDARIO\n"+rows.length+" borradores y publicaciones. Selecciona uno para editar, aprobar, programar o revisar. Crea contenido propio o elige un archivo de la biblioteca.",[...keys,[cb("Crear desde biblioteca","stmedia:0"),cb("Crear contenido propio","stcreative")],stBack]);
 }
 async function draftDetails(id){
  const s=await social({action:"status"}),d=s.drafts.find(x=>x.id===id);if(!d)return say("Borrador no encontrado.",[stBack]);
@@ -161,7 +187,7 @@ async function draftDetails(id){
   buttons.push([cb("Aprobar","sapprove:"+id),cb("Rechazar","sreject:"+id),cb("Pedir cambios","srevision:"+id)],
     [cb("Editar texto","stcaption:"+id),cb("Programar","stschedule:"+id)],
     [cb("Elegir archivo","stchoose:"+id+":0")]);
-  if(d.platform==="tiktok")buttons.push([cb("Registrar publicación manual","stmanual:"+id)]);
+  if(d.platform==="tiktok"){if(m?.rights&&m.state==="ready")buttons.push([cb("Exportar para TikTok","stexport:"+id)]);buttons.push([cb("Registrar publicación manual","stmanual:"+id)]);}
  }
  if(m)buttons.push([cb("Ver archivo vinculado","stfile:"+m.id)]);
  buttons.push([cb("Volver a publicaciones","stdrafts:0")],stBack);
@@ -227,11 +253,14 @@ async function socialFile(m){
   return say("No se pudo guardar el archivo; puede estar repetido, superar el límite o haber fallado la carga. Revisa la biblioteca.",[stBack]);
  }
 }
-const stActions=new Set(["stmedia","stfile","stview","strights","strevoke","stexclude","strestore","stdelete","sttourmenu","sttour","stdesc","stnew","stnewtext","stdrafts","stdraft","stcaption","stschedule","stmanual","stchoose","stsetmedia","stsettings","ststats","stconnections","stmode","stplatform","stpause","stresume","starm","stdisarm","stconfirm","stcancel","sapprove","sreject","srevision"]);
+const stActions=new Set(["stcreative","stcreatetopic","stcreate","stexport","stmedia","stfile","stview","strights","strevoke","stexclude","strestore","stdelete","sttourmenu","sttour","stdesc","stnew","stnewtext","stdrafts","stdraft","stcaption","stschedule","stmanual","stchoose","stsetmedia","stsettings","ststats","stconnections","stmode","stplatform","stpause","stresume","starm","stdisarm","stconfirm","stcancel","sapprove","sreject","srevision"]);
 async function socialAction(k,arg,extra){
  try{
   if(k==="social")return await socialMenu();
   if(k==="stsettings")return await socialSettings();
+  if(k==="stcreative")return await creativeMenu();
+  if(k==="stcreatetopic"&&/^[a-z]{3,12}$/.test(arg||""))return say("Selecciona el idioma de las piezas originales.",[[cb("Español","stcreate:"+arg+":es"),cb("English","stcreate:"+arg+":en")],stBack]);
+  if(k==="stcreate"&&/^[a-z]{3,12}$/.test(arg||"")&&["es","en"].includes(extra)){const r=await socialCreative({action:"request",topic:arg,language:extra});return say("✅ "+r.drafts+" borradores guardados. El sistema generará las piezas durante los próximos ciclos (uno por hora, sujeto a cuotas). Revisa y aprueba el resultado.",[[cb("Abrir publicaciones","stdrafts:0")],stBack])}
   if(k==="ststats")return await socialStats();
   if(k==="stconnections")return await socialConnections();
   if(k==="stmedia")return await mediaMenu(stOffset(arg));
@@ -257,6 +286,7 @@ async function socialAction(k,arg,extra){
   if(k==="stnew"&&stPlatforms[extra])return say("Selecciona el idioma de la publicación.",[[cb("Español","stnewtext:"+arg+":"+extra+"-es"),cb("English","stnewtext:"+arg+":"+extra+"-en")],stBack]);
   if(k==="stnewtext"&&/^[fit]-(es|en)$/.test(extra||""))return await socialPrompt("new_draft",arg,stPlatforms[extra[0]],extra.slice(2));
   if(k==="stdraft")return await draftDetails(arg);
+  if(k==="stexport")return await creativeExport(arg);
   if(k==="stcaption")return await socialPrompt("caption",arg);
   if(k==="stschedule")return await socialPrompt("schedule",arg);
   if(k==="stmanual")return await socialPrompt("manual_published",arg);

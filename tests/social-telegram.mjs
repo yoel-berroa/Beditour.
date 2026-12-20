@@ -13,6 +13,10 @@ globalThis.fetch=async(u,o={})=>{
   if(b.p.op==="update"){if(seen.has(b.p.id))return Response.json(false);seen.add(b.p.id);return Response.json(true)}
   return Response.json(null);
  }
+ if(url.endsWith("/rpc/beditour_social_creative_bot")){
+  if(b.p_cmd.action==="request"){assert.equal(b.p_cmd.topic,"saona");assert.equal(b.p_cmd.language,"es");return Response.json({ok:true,drafts:3})}
+  return Response.json({config:{enabled:true,graphic_verified:true,reel_verified:true},topics:[{code:"saona",title:"Saona y Catalina"}],generated:2,research:[],post_metrics:0});
+ }
  if(url.endsWith("/rpc/beditour_social_bot")){
    if(b.p_cmd.action==="approve"){draft.state="approved";return Response.json({ok:true})}
    return Response.json({config:{mode,paused:false,authorized,fb:true,ig:true,tt:false},connections:[],media:[media],drafts:[draft],bytes:100,attribution:{social_sessions:0,social_bookings:0},runs:[]});
@@ -49,6 +53,9 @@ const lastText=()=>events.filter(([u])=>u.endsWith("/sendMessage")).at(-1)?.[1].
 const press=async(data)=>assert.equal((await handler(cb(data))).status,204);
 assert.equal((await handler(cb("stconfirm:"+intent,999999999))).status,204);assert.equal(events.length,0);
 await handler(msg("/social"));assert.ok(lastText().includes("Publicación automática no autorizada"));
+await press("stcreative");assert.ok(lastText().includes("Generación activa"));
+await press("stcreatetopic:saona");assert.ok(lastText().includes("Selecciona el idioma"));
+await press("stcreate:saona:es");assert.ok(lastText().includes("3 borradores guardados"));
 await press("stmedia:0");assert.ok(lastText().includes("MEDIA CENTER"));
 await press("strights:"+mediaId+":a");assert.equal(media.rights,false);assert.ok(lastText().includes("CONFIRMAR DERECHOS"));
 await press("stconfirm:"+intent);assert.equal(media.rights,true);assert.equal(media.automatic,true);

@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import { makeGraphic, renderDesign } from "../supabase/functions/social-cycle/creative.ts";
+import { makeReel } from "../supabase/functions/social-cycle/reel.ts";
+const design={title:"Ideas para visitar Samaná",tips:["Revisa la ruta de la excursión.","Consulta la temporada y condiciones.","No des por sentado un avistamiento."],label:"Samaná",language:"es"};
+const image=await makeGraphic(design);assert.ok(image.length>10000&&image.length<1000000);assert.equal(image[0],255);assert.equal(image[1],216);assert.equal(image.at(-2),255);assert.equal(image.at(-1),217);
+const en=await makeGraphic({...design,title:"Ideas for visiting Samaná",language:"en"});assert.notDeepEqual(image,en);
+const slide1=await renderDesign(design,true,undefined,0),slide2=await renderDesign(design,true,undefined,1);
+assert.equal(slide1.width,720);assert.equal(slide1.height,1280);
+assert.notDeepEqual(slide1.data,slide2.data);
+const reel=makeReel([slide1,slide2]);assert.ok(reel.length>1000000&&reel.length<8000000);
+const asText=Buffer.from(reel).toString("latin1");for(const atom of ["ftyp","moov","avc1","avcC","mdat"])assert.ok(asText.includes(atom));
+console.log("Original graphics in ES/EN and vertical H.264 MP4 slideshow generated successfully.");

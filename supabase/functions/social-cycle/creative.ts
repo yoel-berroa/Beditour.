@@ -1,0 +1,58 @@
+// Beditours original graphics. No network or paid model. Artwork is illustrative, never a fake destination photo.
+import { encode } from "./vendor/jpeg-encoder.mjs";
+import { decode } from "./vendor/jpeg-decoder.mjs";
+import { atlasData,glyphs } from "./font-atlas.ts";
+export type Design={title:string;tips:string[];label:string;language:"es"|"en";accent?:number};
+type Color=[number,number,number];
+export type Raster={width:number;height:number;data:Uint8Array};
+type Glyph=[number,number,number,number,number,number];
+let atlas:Uint8Array|null=null;
+async function getAtlas(){if(!atlas){const b=Uint8Array.from(atob(atlasData),c=>c.charCodeAt(0));atlas=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer())}return atlas}
+const C={deep:[11,50,55] as Color,teal:[15,100,97] as Color,mint:[173,232,214] as Color,ivory:[250,249,240] as Color,ink:[17,57,60] as Color,gold:[253,193,109] as Color,white:[255,255,255] as Color};
+const clamp=(x:number,min:number,max:number)=>Math.max(min,Math.min(max,x));
+function rect(r:Raster,x:number,y:number,w:number,h:number,c:Color){x=Math.max(0,Math.round(x));y=Math.max(0,Math.round(y));const right=Math.min(r.width,Math.round(x+w)),bottom=Math.min(r.height,Math.round(y+h));for(let j=y;j<bottom;j++){let i=(j*r.width+x)*4;for(let k=x;k<right;k++,i+=4){r.data[i]=c[0];r.data[i+1]=c[1];r.data[i+2]=c[2];r.data[i+3]=255}}}
+function circle(r:Raster,cx:number,cy:number,rad:number,col:Color){for(let y=Math.max(0,Math.floor(cy-rad));y<Math.min(r.height,cy+rad);y++){const dx=Math.sqrt(Math.max(0,rad*rad-(y-cy)**2));rect(r,cx-dx,y,2*dx+1,1,col)}}
+function rounded(r:Raster,x:number,y:number,w:number,h:number,rad:number,col:Color){rect(r,x+rad,y,w-2*rad,h,col);rect(r,x,y+rad,w,h-2*rad,col);circle(r,x+rad,y+rad,rad,col);circle(r,x+w-rad,y+rad,rad,col);circle(r,x+rad,y+h-rad,rad,col);circle(r,x+w-rad,y+h-rad,rad,col)}
+function canvas(w:number,h:number):Raster{const data=new Uint8Array(w*h*4);for(let y=0;y<h;y++){const f=y/h;const rc=Math.round(C.deep[0]*(1-f)+C.teal[0]*f),gc=Math.round(C.deep[1]*(1-f)+C.teal[1]*f),bc=Math.round(C.deep[2]*(1-f)+C.teal[2]*f);for(let x=0,i=y*w*4;x<w;x++,i+=4){data[i]=rc;data[i+1]=gc;data[i+2]=bc;data[i+3]=255}}return {width:w,height:h,data}}
+const glyph=(ch:string,weight:"regular"|"bold"):Glyph=>((glyphs[weight] as any)[ch]||(glyphs[weight] as any)["?"]) as Glyph;
+function measure(s:string,size:number,weight:"regular"|"bold"){return [...s].reduce((total,ch)=>total+glyph(ch,weight)[5]*size/56,0)}
+function wrap(s:string,max:number,size:number,weight:"regular"|"bold"){const lines:string[]=[];let row="";for(const w of s.trim().split(/\s+/)){const next=row?row+" "+w:w;if(row&&measure(next,size,weight)>max){lines.push(row);row=w}else row=next}if(row)lines.push(row);return lines}
+function write(r:Raster,a:Uint8Array,s:string,x:number,baseline:number,size:number,weight:"regular"|"bold",col:Color){const scale=size/56;let pen=x;for(const ch of s){const [off,w,h,left,top,adv]=glyph(ch,weight);const ww=Math.round(w*scale),hh=Math.round(h*scale),xx=Math.round(pen+left*scale),yy=Math.round(baseline+top*scale);for(let j=0;j<hh;j++){const py=yy+j;if(py<0||py>=r.height)continue;for(let i=0;i<ww;i++){const px=xx+i;if(px<0||px>=r.width)continue;const alpha=a[off+Math.min(h-1,Math.floor(j/scale))*w+Math.min(w-1,Math.floor(i/scale))]/255;if(!alpha)continue;const k=(py*r.width+px)*4;r.data[k]=Math.round(r.data[k]*(1-alpha)+col[0]*alpha);r.data[k+1]=Math.round(r.data[k+1]*(1-alpha)+col[1]*alpha);r.data[k+2]=Math.round(r.data[k+2]*(1-alpha)+col[2]*alpha);r.data[k+3]=255}}pen+=adv*scale}}
+function fitText(r:Raster,a:Uint8Array,s:string,x:number,y:number,maxWidth:number,maxLines:number,sz:number,weight:"regular"|"bold",c:Color){let lines=wrap(s,maxWidth,sz,weight);while((lines.length>maxLines||lines.some(t=>measure(t,sz,weight)>maxWidth))&&sz>18){sz-=2;lines=wrap(s,maxWidth,sz,weight)}if(lines.length>maxLines)throw Error("typography_overflow");let baseline=y+sz;for(const line of lines){write(r,a,line,x,baseline,sz,weight,c);baseline+=Math.round(sz*1.2)}return baseline-sz}
+function photoCrop(r:Raster,photo:Uint8Array,x:number,y:number,w:number,h:number){
+ if(photo.length>6_000_000)throw Error("photo_too_large_for_transform");
+ const d=decode(photo,{useTArray:true,formatAsRGBA:true,maxResolutionInMP:12,maxMemoryUsageInMB:104,tolerantDecoding:false});
+ const scale=Math.max(w/d.width,h/d.height),ox=(d.width-w/scale)/2,oy=(d.height-h/scale)/2;
+ // Conservative color correction and central crop; no alteration of people, objects or destination.
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){const sx=clamp(Math.floor(ox+i/scale),0,d.width-1),sy=clamp(Math.floor(oy+j/scale),0,d.height-1);const q=(sy*d.width+sx)*4,p=((y+j)*r.width+x+i)*4;const l=0.213*d.data[q]+0.715*d.data[q+1]+0.072*d.data[q+2];for(let v=0;v<3;v++)r.data[p+v]=clamp(Math.round((l+(d.data[q+v]-l)*1.035-128)*1.025+129),0,255);r.data[p+3]=255}
+}
+export async function renderDesign(design:Design,vertical=false,photo?:Uint8Array,slide=0):Promise<Raster>{
+ const a=await getAtlas(),W=720,H=vertical?1280:900,r=canvas(W,H);
+ // Restrained abstract graphic, not a photorealistic tourism image.
+ circle(r,675,85,168,[23,116,108]);circle(r,705,50,105,[33,145,130]);rect(r,48,42,86,7,C.gold);
+ write(r,a,"BEDITOURS",48,101,31,"bold",C.white);
+ write(r,a,design.language==="es"?"GUÍA DE VIAJE":"TRAVEL GUIDE",48,137,19,"regular",C.mint);
+ const x=48,w=624,footer=H-72;
+ if(photo){
+   const py=176,ph=vertical?500:330;
+   photoCrop(r,photo,x,py,w,ph);
+   rect(r,x,py+ph-35,w,35,C.deep);write(r,a,design.language==="es"?"FOTO ORIGINAL AUTORIZADA":"AUTHORIZED ORIGINAL PHOTO",x+14,py+ph-11,16,"bold",C.white);
+   const top=py+ph+20,hh=footer-top-22;rounded(r,x,top,w,hh,18,C.ivory);
+   let y=fitText(r,a,design.title,x+26,top+18,w-52,3,vertical?48:36,"bold",C.ink)+15;
+   const tip=design.tips[slide%design.tips.length]||design.label;
+   fitText(r,a,tip,x+26,y,w-52,3,vertical?33:23,"regular",C.ink);
+ }else{
+   const top=172,hh=footer-top-22;rounded(r,x,top,w,hh,23,C.ivory);
+   write(r,a,design.label.toUpperCase().slice(0,35),x+30,top+47,19,"bold",C.teal);
+   let y=fitText(r,a,design.title,x+30,top+65,w-60,3,vertical?64:50,"bold",C.ink)+23;
+   rect(r,x+30,y,62,5,C.gold);y+=29;
+   const tips=vertical?[design.tips[slide%design.tips.length]]:design.tips.slice(0,3);
+   let idx=vertical?slide+1:1;
+   for(const tip of tips){circle(r,x+45,y+21,14,C.teal);write(r,a,String(idx++),x+40,y+27,17,"bold",C.white);y=fitText(r,a,tip,x+72,y,w-100,3,vertical?40:27,"regular",C.ink)+19}
+   if(vertical&&y+70<footer-50){const sub=design.language==="es"?"Planifica tu próxima aventura":"Plan your next adventure";fitText(r,a,sub,x+30,footer-140,w-60,2,32,"bold",C.teal)}
+ }
+ write(r,a,"beditours.com",48,H-34,30,"bold",C.white);
+ const note=design.language==="es"?"DISEÑO ORIGINAL":"ORIGINAL DESIGN";write(r,a,note,720-48-measure(note,15,"regular"),H-36,15,"regular",C.mint);
+ return r;
+}
+export async function makeGraphic(design:Design,photo?:Uint8Array){const r=await renderDesign(design,false,photo);return new Uint8Array(encode(r,83).data)}

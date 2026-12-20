@@ -1,4 +1,6 @@
 import { qaPhoto, qaVideo } from "./fixtures.ts";
+import { makeGraphic,renderDesign } from "./creative.ts";
+import { makeReel } from "./reel.ts";
 // BEDITOURS SOCIAL AI 1.0: only database-minted tickets, no secrets in responses/logs.
 const env=(k:string)=>Deno.env.get(k)?.trim()||"";
 const ROOT="https://graph.facebook.com/v26.0";
@@ -109,6 +111,85 @@ async function privateTests(connections:any[]){
  catch(e){results.push({test:"private_storage_cleanup",status:"failed",failure:safeErr(e)});}
  return results;
 }
+// Creative rendering and insights share the existing hourly job ticket.
+async function editorialRPC(ticket:string,action:string,result:object={}){
+ const r=await fetch(env("SUPABASE_URL")+"/rest/v1/rpc/beditour_social_editorial",{method:"POST",headers:{...serviceHeaders(),"Content-Type":"application/json"},body:JSON.stringify({p_ticket:ticket,p_action:action,p_result:result}),signal:AbortSignal.timeout(10000)});
+ if(!r.ok)throw Error("editorial_db");return r.json();
+}
+async function generate(format:string,design:any,photo?:Uint8Array){
+ return format==="reel"?makeReel([await renderDesign(design,true,photo,0),await renderDesign(design,true,photo,1)]):await makeGraphic(design,photo);
+}
+async function createNext(ticket:string){
+ const j=await editorialRPC(ticket,"take");if(!j)return {status:"idle"};
+ let uploaded=false,photoUsed=false;
+ try{
+  let photo:Uint8Array|undefined;
+  if(typeof j.parent_path==="string"&&/^[0-9a-f-]{36}\.jpg$/.test(j.parent_path))try{
+   const r=await fetch(env("SUPABASE_URL")+"/storage/v1/object/authenticated/"+bucket+"/"+j.parent_path,{headers:serviceHeaders(),signal:AbortSignal.timeout(10000),redirect:"error"});
+   if(r.ok){const b=new Uint8Array(await r.arrayBuffer());if(b.length<=6000000)photo=b}
+  }catch{}
+  let bytes:Uint8Array;try{bytes=await generate(j.format,j.design,photo);photoUsed=!!photo}catch{bytes=await generate(j.format,j.design)}
+  if(!/^[0-9a-f-]{36}\.(jpg|mp4)$/.test(j.path)||bytes.length>8000000)throw Error("invalid_asset");
+  const mime=j.format==="reel"?"video/mp4":"image/jpeg";
+  await storage("/object/"+bucket+"/"+j.path,"POST",bytes,mime);uploaded=true;
+  const done=await editorialRPC(ticket,"complete",{key:j.key,bytes:bytes.length,photo_used:photoUsed});
+  if(!done?.ok)throw Error("creative_registration");
+  return {status:"ready",format:j.format,origin:done.origin,bytes:done.bytes};
+ }catch{
+  try{const r=await editorialRPC(ticket,"fail",{key:j.key,error:"render_or_storage_failed"});if(r?.ok&&uploaded)await storage("/object/"+bucket,"DELETE",JSON.stringify({prefixes:[j.path]}))}catch{}
+  return {status:"review",format:j.format};
+ }
+}
+async function collectPostInsights(ticket:string){
+ const targets=await editorialRPC(ticket,"metric_targets");const token=env("META_PAGE_ACCESS_TOKEN");
+ if(!Array.isArray(targets)||!token)return;
+ for(const d of targets){
+  if(!providerID(d.provider_id))continue;
+  const m:any={id:d.id,availability:"unavailable"};
+  try{
+   if(d.platform==="facebook"){
+    const z=await graph("/"+d.provider_id,{fields:"reactions.summary(true),comments.summary(true),shares"},token);
+    m.likes=num(z.reactions?.summary?.total_count);m.comments=num(z.comments?.summary?.total_count);m.shares=num(z.shares?.count);
+   }else if(d.platform==="instagram"){
+    for(const metrics of ["reach,views,total_interactions","likes,comments,shares,saved"]){
+     try{const z=await graph("/"+d.provider_id+"/insights",{metric:metrics},token);
+      for(const v of z.data||[]){const k=({total_interactions:"interactions",saved:"saves",reach:"reach",views:"views",likes:"likes",comments:"comments",shares:"shares"} as any)[v.name];if(k)m[k]=num(v.values?.[0]?.value??v.total_value?.value)}
+     }catch{}
+    }
+   }
+  }catch{}
+  if(Object.keys(m).some(k=>!["id","availability"].includes(k)&&m[k]!==null))m.availability="available";
+  await editorialRPC(ticket,"metric_save",m);
+ }
+}
+async function creativePrivateTests(connections:any[],format:string){
+ const results:any[]=[],paths:string[]=[];const token=env("META_PAGE_ACCESS_TOKEN"),fb=env("META_PAGE_ID"),ig=env("META_INSTAGRAM_ID");
+ const design={title:"Planifica tu excursión",tips:["Consulta el itinerario.","Confirma la recogida.","Revisa las actividades."],label:"Beditours",language:"es"};
+ const run=async(kind:string)=>{
+  const path="qa-"+crypto.randomUUID()+(kind==="reel"?".mp4":".jpg");let url="";
+  try{
+   const bytes=await generate(kind,design);paths.push(path);
+   await storage("/object/"+bucket+"/"+path,"POST",bytes,kind==="reel"?"video/mp4":"image/jpeg");
+   const sign=await storage("/object/sign/"+bucket+"/"+path,"POST",JSON.stringify({expiresIn:3600}));
+   if(typeof sign.signedURL!=="string"||!sign.signedURL.startsWith("/object/sign/"+bucket+"/"))throw Error("sign_failure");
+   url=env("SUPABASE_URL")+"/storage/v1"+sign.signedURL;
+   results.push({test:"creative_storage_"+kind,status:"passed",bytes:bytes.length});
+  }catch(e){results.push({test:"creative_storage_"+kind,status:"failed",failure:safeErr(e)});return}
+  if(kind==="graphic"&&connections.some(c=>c.platform==="facebook"&&c.status==="connected")){
+   let pid:string|null=null,read=false,clean=false;
+   try{const p=await graphWrite("/"+fb+"/photos",{url,published:"false",caption:"BEDITOURS QA - NO PUBLICAR"},token);pid=id(p.id);if(!pid)throw Error("invalid_response");read=id((await graph("/"+pid,{fields:"id"},token)).id)===pid}
+   catch(e){results.push({test:"creative_facebook_graphic",status:"failed",failure:safeErr(e)})}
+   finally{if(pid)try{clean=(await graphWrite("/"+pid,{},token,"DELETE")).success===true}catch{}}
+   if(pid)results.push({test:"creative_facebook_graphic",status:read&&clean?"passed":"failed",verified:read,cleaned:clean,public:false});
+  }
+  if(connections.some(c=>c.platform==="instagram"&&c.status==="connected")){
+   try{const r=await graphWrite("/"+ig+"/media",kind==="graphic"?{image_url:url,caption:"BEDITOURS QA - NO PUBLICAR"}:{video_url:url,media_type:"REELS",caption:"BEDITOURS QA - NO PUBLICAR",share_to_feed:"false"},token);const cid=id(r.id);if(!cid)throw Error("invalid_response");let state=await checkContainer(cid,token);results.push({test:"creative_instagram_"+kind,status:state==="finished"?"passed":state==="processing"?"pending":"failed",container_state:state,public:false})}
+   catch(e){results.push({test:"creative_instagram_"+kind,status:"failed",failure:safeErr(e)})}
+  }
+ };
+ try{await run(format==="reel"?"reel":"graphic")}finally{if(paths.length)try{await storage("/object/"+bucket,"DELETE",JSON.stringify({prefixes:paths}));results.push({test:"creative_cleanup",status:"passed"})}catch{results.push({test:"creative_cleanup",status:"failed"})}}
+ return results;
+}
 // Separate delivery RPC. The database refuses every public action until explicit admin authorization,
 // validates a current run ticket, test results, platform switch, and media rights.
 async function deliveryRPC(ticket:string,action:string,result:object={}){
@@ -176,11 +257,12 @@ Deno.serve(async (req:Request)=>{
  try{const raw=await req.text();if(raw.length>500)return new Response(null,{status:413});const input=JSON.parse(raw);ticket=input.ticket;if(!UUID.test(ticket))return new Response(null,{status:403});
   const claim=await rpc(ticket,"claim");if(!claim)return new Response(null,{status:403});
   const connections=(claim.probe||input.qa===true)?await readProbe():[];
-  const tests=input.qa===true?await privateTests(connections):[];
-  const delivery=input.qa===true?[]:await publishDue(ticket);
-  if(claim.planned>0||delivery.some((x:any)=>x.status==="review"))await telegramDigest(claim.planned,delivery);
-  const status=connections.some((x:any)=>!["connected","assisted"].includes(x.status))||tests.some((x:any)=>x.status!=="passed")||delivery.some((x:any)=>x.status==="review")?"partial":"ok";
-  await rpc(ticket,"finish",{status,connections,planned:claim.planned,mode:claim.mode,tests,delivery,public_posts:delivery.filter((x:any)=>x.status==="published").length});
+  const tests=input.qa===true?(input.creativeQa===true?await creativePrivateTests(connections,input.format):await privateTests(connections)):[];
+  let creative:any={status:"idle"};if(input.qa!==true){try{await editorialRPC(ticket,"research");creative=await createNext(ticket);if(claim.probe)await collectPostInsights(ticket)}catch{creative={status:"review"}}}
+  const delivery=input.qa===true||input.renderOnly===true?[]:await publishDue(ticket);
+  if(input.qa!==true&&(claim.planned>0||delivery.some((x:any)=>x.status==="review")||creative.status==="review"))await telegramDigest(claim.planned,delivery);
+  const status=connections.some((x:any)=>!["connected","assisted"].includes(x.status))||tests.some((x:any)=>x.status!=="passed")||delivery.some((x:any)=>x.status==="review")||creative.status==="review"?"partial":"ok";
+  await rpc(ticket,"finish",{status,connections,planned:claim.planned,mode:claim.mode,tests,delivery,creative,public_posts:delivery.filter((x:any)=>x.status==="published").length});
   return new Response(null,{status:204});
  }catch{if(UUID.test(ticket))try{await rpc(ticket,"finish",{status:"partial",error:"worker_failed",connections:[],public_posts:0})}catch{};return new Response(null,{status:503})}
 });
