@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a",
+  "base_commit": "df14c338345b0f1fa9ef72a27c036279455d3b7f",
   "modules": [
     {
       "id": "ai-core",
       "nombre": "BEDITOURS AI 2.0",
       "proposito": "Coordinar crecimiento orgánico y sus motores",
-      "estado": "Ciclos recientes correctos y nueve pruebas de controlador; fuentes externas pendientes",
+      "estado": "Ciclos recientes correctos y nueve pruebas de controlador; fuentes externas pendientes; nueva ruta VIP registrada en código, redeploy de inventario pendiente.",
       "archivos": [
         "supabase/functions/growth-cycle",
         "crecimiento.js",
@@ -57,23 +57,24 @@
         "tests/growth.sql",
         "tests/growth_ui.py"
       ],
-      "ultima_modificacion": null,
+      "ultima_modificacion": "2026-12-20T14:14:34-04:00",
       "ultima_verificacion": "2026-12-20T04:47:33-04:00",
       "tareas_pendientes": [
-        "OP-05"
+        "OP-05",
+        "VIP-02"
       ],
       "documentacion": ".devcore/modules/ai-core.md",
       "documentacion_reutilizada": [
         "supabase/GROWTH.md",
         "supabase/INFORME-AI-2.0.md"
       ],
-      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+      "base_commit": "df14c338345b0f1fa9ef72a27c036279455d3b7f"
     },
     {
       "id": "seo",
       "nombre": "SEO y guías",
       "proposito": "Contenido informativo, sitemap, medición y evidencias de indexación",
-      "estado": "Indexación manual registrada y catálogo comprobado; métricas Google/Cloudflare/GA4 no conectadas",
+      "estado": "Indexación manual registrada y catálogo comprobado; métricas Google/Cloudflare/GA4 no conectadas; ficha VIP publicada con SEO técnico y sitemap.",
       "archivos": [
         "guias.html",
         "sitemap.xml",
@@ -85,7 +86,8 @@
         "guia-que-ver-en-santo-domingo.html",
         "guia-recogida-punta-cana-bayahibe.html",
         "guia-samana-o-santo-domingo.html",
-        "guia-saona-o-catalina.html"
+        "guia-saona-o-catalina.html",
+        "saona-vip-4-playas.html"
       ],
       "componentes": [
         "guias.html",
@@ -98,7 +100,8 @@
         "guia-que-ver-en-santo-domingo.html",
         "guia-recogida-punta-cana-bayahibe.html",
         "guia-samana-o-santo-domingo.html",
-        "guia-saona-o-catalina.html"
+        "guia-saona-o-catalina.html",
+        "saona-vip-4-playas.html"
       ],
       "funciones": [
         "editorial",
@@ -107,7 +110,8 @@
       ],
       "rutas_web": [
         "/guias",
-        "/sitemap.xml"
+        "/sitemap.xml",
+        "/saona-vip-4-playas"
       ],
       "tablas": [
         "bt_growth.attribution",
@@ -139,8 +143,8 @@
         "tests/growth_ui.py",
         "tests/catalog.py"
       ],
-      "ultima_modificacion": null,
-      "ultima_verificacion": "2026-12-20T04:47:33-04:00",
+      "ultima_modificacion": "2026-12-20T14:14:34-04:00",
+      "ultima_verificacion": "2026-12-20T14:14:34-04:00",
       "tareas_pendientes": [
         "OP-05"
       ],
@@ -148,7 +152,7 @@
       "documentacion_reutilizada": [
         "supabase/GROWTH.md"
       ],
-      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+      "base_commit": "df14c338345b0f1fa9ef72a27c036279455d3b7f"
     },
     {
       "id": "social-ai",
@@ -233,7 +237,7 @@
       "id": "reservations",
       "nombre": "Reservas y catálogo",
       "proposito": "Disponibilidad, cupos, precios, formularios, privadas y catálogo",
-      "estado": "Catálogo, niveles y políticas comprobados en pruebas controladas; no se crearon reservas reales",
+      "estado": "Saona Vip 4 playas publicada; precios, calendario y cotizador comprobados; reserva/cobro real no efectuados",
       "archivos": [
         "index.html",
         "isla-saona.html",
@@ -251,7 +255,10 @@
         "telefono.css",
         "supabase/functions/create-reservation",
         "supabase/functions/saona-availability",
-        "supabase/migrations/20261219042655_beditour_availability.sql"
+        "supabase/migrations/20261219042655_beditour_availability.sql",
+        "saona-vip-4-playas.html",
+        "assets/saona-vip",
+        "supabase/migrations/20261220181055_beditours_saona_vip_4_playas.sql"
       ],
       "componentes": [
         "index.html",
@@ -270,7 +277,10 @@
         "telefono.css",
         "supabase/functions/create-reservation",
         "supabase/functions/saona-availability",
-        "supabase/migrations/20261219042655_beditour_availability.sql"
+        "supabase/migrations/20261219042655_beditour_availability.sql",
+        "saona-vip-4-playas.html",
+        "assets/saona-vip",
+        "supabase/migrations/20261220181055_beditours_saona_vip_4_playas.sql"
       ],
       "funciones": [
         "quote",
@@ -285,7 +295,8 @@
         "/samana",
         "/buggy",
         "/lancha-privada",
-        "/barco-privado"
+        "/barco-privado",
+        "/saona-vip-4-playas"
       ],
       "tablas": [
         "public.beditour_reservations",
@@ -308,18 +319,21 @@
       "pruebas": [
         "tests/reservas.sql",
         "tests/catalog.py",
-        "tests/ui.py"
+        "tests/ui.py",
+        "tests/saona-vip-quote.mjs",
+        "tests/saona-vip.py"
       ],
-      "ultima_modificacion": null,
-      "ultima_verificacion": "2026-12-20T04:47:33-04:00",
+      "ultima_modificacion": "2026-12-20T14:14:34-04:00",
+      "ultima_verificacion": "2026-12-20T14:14:34-04:00",
       "tareas_pendientes": [
-        "OP-06"
+        "OP-06",
+        "VIP-01"
       ],
       "documentacion": ".devcore/modules/reservations.md",
       "documentacion_reutilizada": [
         "supabase/README.md"
       ],
-      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+      "base_commit": "df14c338345b0f1fa9ef72a27c036279455d3b7f"
     },
     {
       "id": "payments",

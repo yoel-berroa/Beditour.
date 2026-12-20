@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-12-20T04:50:42-04:00",
+  "verified_at": "2026-12-20T14:14:34-04:00",
   "supabase": {
     "status": "ACTIVE_HEALTHY",
     "edge_functions": [
@@ -17,7 +17,7 @@
       },
       {
         "slug": "saona-availability",
-        "version": 12,
+        "version": 13,
         "verify_jwt": true,
         "status": "ACTIVE"
       },
@@ -35,7 +35,7 @@
       },
       {
         "slug": "create-reservation",
-        "version": 18,
+        "version": 19,
         "verify_jwt": true,
         "status": "ACTIVE"
       },
@@ -86,10 +86,10 @@
     "repo": "yoel-berroa/Beditour.",
     "branch": "main",
     "visibility": "public",
-    "base_commit": "0d287aa884f4a55261cea07368796aa2f38cc142"
+    "base_commit": "df14c338345b0f1fa9ef72a27c036279455d3b7f"
   },
   "cloudflare": {
-    "status": "Panel Control Center servido; sesión requerida, CSS cargado; acceso propietario pendiente",
+    "status": "Saona Vip 4 playas servida y tarjeta visible; panel Control Center previamente comprobado",
     "source": ".assetsignore",
     "analytics_status": "API automatizada pendiente de token; lecturas manuales conservadas"
   },

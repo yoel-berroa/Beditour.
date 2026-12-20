@@ -188,6 +188,62 @@
       "resultado": "Advertencia",
       "fecha": "2026-12-20T04:50:42-04:00",
       "detalle": "Asesor real: 34 tablas RLS sin políticas (INFO; esquemas privados pueden usar RPC), 1 RPC SECURITY DEFINER anónimo, 6 autenticados, protección contra contraseñas filtradas. Control admin deniega no administrador; social_signal valida sesión social, ventana, post publicado y ruta; no devuelve datos. OP-09 revisará las advertencias restantes."
+    },
+    {
+      "id": "VIP-CATALOG",
+      "modulo": "reservations",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T14:14:34-04:00",
+      "detalle": "tests/catalog.py: 15 páginas públicas, canonical y sitemap coherentes."
+    },
+    {
+      "id": "VIP-QUOTE",
+      "modulo": "reservations",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T14:14:34-04:00",
+      "detalle": "Node 24, tests/saona-vip-quote.mjs: 105/70/0 y ambos orígenes; rechazo tarifa inválida/aforo/origen; Catalina conservada."
+    },
+    {
+      "id": "VIP-DB",
+      "modulo": "reservations",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T14:14:34-04:00",
+      "detalle": "Consultas reales: lunes/miércoles abiertos; martes, 25/12, 1/1 y cierre 23:59 bloqueados; trigger de aforo activo; expresión de CHECK acepta tarifa VIP y rechaza incorrecta, origen SD y aforo >999; controles Saona/Catalina conservados."
+    },
+    {
+      "id": "VIP-SITE",
+      "modulo": "reservations",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T14:14:34-04:00",
+      "detalle": "Cloudflare: tarjeta y ficha pública, total 175, calendario bloquea día incorrecto/festivo y abre lunes; efectivo/tarjeta/PayPal seleccionables. No se enviaron datos ni confirmaron reservas."
+    },
+    {
+      "id": "VIP-EDGE",
+      "modulo": "reservations",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T14:14:34-04:00",
+      "detalle": "create-reservation v19 y saona-availability v13 activas, JWT verdadero, fuentes idénticas a código publicado."
+    },
+    {
+      "id": "VIP-UI-LOCAL",
+      "modulo": "reservations",
+      "resultado": "Pendiente",
+      "fecha": "2026-12-20T14:14:34-04:00",
+      "detalle": "Prueba Playwright añadida; Chromium local no disponible (binario ausente). Se verificó la ficha y calendario en navegador Cloudflare real."
+    },
+    {
+      "id": "VIP-E2E",
+      "modulo": "reservations",
+      "resultado": "Pendiente",
+      "fecha": "2026-12-20T14:14:34-04:00",
+      "detalle": "Reserva real, notificaciones y captura de pago no efectuadas."
+    },
+    {
+      "id": "VIP-GROWTH",
+      "modulo": "ai-core",
+      "resultado": "Pendiente",
+      "fecha": "2026-12-20T14:14:34-04:00",
+      "detalle": "Inventario de rutas actualizado en código y Signal actualizado; growth-cycle v9 permanece activo; redeploy no autorizado por revisión."
     }
   ],
   "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."

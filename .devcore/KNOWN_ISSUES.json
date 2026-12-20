@@ -59,6 +59,11 @@
       "id": "LIMIT-12",
       "estado": "Abierta",
       "descripcion": "Asesor Supabase: advertencias SECURITY DEFINER y protección de contraseñas filtradas. Guardas del RPC nuevo verificadas. Revisar resto con OP-09; no interpretar lints como incidentes confirmados. https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable"
+    },
+    {
+      "id": "LIMIT-13",
+      "estado": "Abierta",
+      "descripcion": "Growth-cycle v9 no incorpora la nueva ruta a su inventario hasta un redeploy autorizado (VIP-02); SEO técnico y catálogo públicos, Signal adaptado."
     }
   ]
 }

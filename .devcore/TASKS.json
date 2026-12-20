@@ -415,5 +415,58 @@
     "bloqueos": [],
     "actualizada": "2026-12-20T04:50:42-04:00",
     "siguiente_accion": "Revisar sólo RPC social y de subida marcados por asesor; control y DEV CORE ya comprobados; no suprimir atribución pública ni cambiar plan."
+  },
+  {
+    "id": "VIP-01",
+    "modulo": "reservations",
+    "descripcion": "Publicar Saona Vip 4 playas con reservas directas",
+    "prioridad": "Alta",
+    "estado": "Desplegada",
+    "dependencias": [],
+    "archivos": [
+      "saona-vip-4-playas.html",
+      "index.html",
+      "salidas.js",
+      "admin-reservas.html",
+      "supabase/migrations/20261220181055_beditours_saona_vip_4_playas.sql",
+      "supabase/functions/create-reservation",
+      "supabase/functions/saona-availability"
+    ],
+    "criterios_aceptacion": [
+      "Ficha pública y tarjeta de catálogo; 18 fotos, video; tarifa 105/70/0 y orígenes Punta Cana y Bayahibe; lunes/miércoles/viernes, cierre 23:59, 25/12 y 1/1 bloqueados, 999 plazas independientes; pago regular"
+    ],
+    "pruebas_requeridas": [
+      "tests/catalog.py",
+      "tests/saona-vip-quote.mjs",
+      "tests/saona-vip.py",
+      "Calendario/total y opciones de pago en página real; prueba de reserva y cobro cuando autorizada"
+    ],
+    "bloqueos": [
+      "No se realizó una reserva ni cobro real; falta prueba E2E controlada"
+    ],
+    "actualizada": "2026-12-20T14:14:34-04:00",
+    "siguiente_accion": "Validar una reserva controlada sin enviar avisos a clientes y verificar pago real solo con autorización. No repetir publicación."
+  },
+  {
+    "id": "VIP-02",
+    "modulo": "ai-core",
+    "descripcion": "Actualizar inventario de rutas en growth-cycle en producción",
+    "prioridad": "Media",
+    "estado": "Bloqueada",
+    "dependencias": [],
+    "archivos": [
+      "supabase/functions/growth-cycle/controller.ts"
+    ],
+    "criterios_aceptacion": [
+      "Nueva ruta incluida en el inventario operativo, sin modificar permisos, proveedores ni cron"
+    ],
+    "pruebas_requeridas": [
+      "Comprobar fuente desplegada frente a main, sin ejecutar ciclo manual"
+    ],
+    "bloqueos": [
+      "Redeploy de growth-cycle pendiente de autorización específica"
+    ],
+    "actualizada": "2026-12-20T14:14:34-04:00",
+    "siguiente_accion": "Solicitar autorización específica para desplegar exclusivamente el cambio de inventario de rutas. La ficha ya tiene sitemap, canonical y Signal; conservar coordinador actual."
   }
 ]

@@ -6,3 +6,5 @@
 - 2026-12-20T04:47:33-04:00 — Centro de Control unificado, consulta privada DB de agregados, filtros y comparaciones, menú Telegram, pruebas controladas, inventario incremental y fuentes pendientes; no cron ni costo nuevo.
 
 - 2026-12-20T04:50:42-04:00 — Despliegue confirmado: CI 50603795271 correcta, Cloudflare entrega panel con acceso protegido, Telegram v15 activo. Verificación de propietario pendiente; actualización del snapshot después del commit de memoria.
+
+- 2026-12-20T14:14:34-04:00: Saona Vip 4 playas publicada con 18 fotos, video, precios, cupos y calendario; ficha y cotizador verificados, migración y Edge v19/v13 activas. Sin reserva/cobro real, cron nuevo ni nuevo gasto. Growth-cycle redeploy pendiente.

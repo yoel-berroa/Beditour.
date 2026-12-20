@@ -1,15 +1,15 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-20T04:50:42-04:00
+- Fecha: 2026-12-20T14:14:34-04:00
 - Rama: main
-- Último commit base verificado: `0d287aa884f4a55261cea07368796aa2f38cc142` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Cloudflare sirve el nuevo panel con acceso protegido, CI 50603795271 exitosa, Telegram v15 activo con fuente idéntica a main; consulta DB privada verificada.
+- Último commit base verificado: `df14c338345b0f1fa9ef72a27c036279455d3b7f` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Página y tarjeta visibles, cotización 175 USD para adulto+niño+bebé, selección de fecha y opciones de efectivo/tarjeta/PayPal visibles. BD y Edge v19/v13 verificadas. Ocho excursiones en catálogo.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmación/rechazo de reservas privadas directamente desde el bot
-- Archivos modificados: admin-reservas.html, control.js, control.css, crecimiento.js, social.js, supabase/migrations/20261220083728_beditours_control_center.sql, .github/beditours-notifications/operations.ts, .github/beditours-notifications/test.mjs, .github/workflows/devcore.yml, tests/control-*, .devcore/
-- Cambios: Centro unificado desplegado, lectura agregada, filtros por fechas, monitoreo y Telegram; memoria de cierre. No cobro, reserva de prueba ni publicación pública forzada.
+- Archivos modificados: index.html, saona-vip-4-playas.html, assets/saona-vip/, salidas.js, admin-reservas.html, sitemap.xml, supabase/functions/create-reservation/index.ts, supabase/functions/saona-availability/index.ts, supabase/functions/growth-cycle/controller.ts, supabase/migrations/20261220181055_beditours_saona_vip_4_playas.sql, tests/saona-vip.py, tests/saona-vip-quote.mjs
+- Cambios: Nuevo tour independiente con 18 fotografías reales, video optimizado, itinerario de 10 paradas, bebidas ilimitadas y precios/orígenes/días/plazas expresamente autorizados; sin cambiar otras excursiones, cobros ni cron.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
-- Despliegue: GitHub commit 0d287aa884f4a55261cea07368796aa2f38cc142 (código), Cloudflare panel y CSS confirmados antes de login, Supabase migración 20261220083728 aplicada y Edge operations v15 ACTIVA. Validar sesión propietaria/Telegram. Sin cron adicional.
+- Despliegue: Commit de publicación bdb6e3c20ba44456ec8858c96fc94955000841d7 (CI 50661454508 success); Cloudflare ficha/catálogo verificados en navegador; contador corregido en df14c338345b0f1fa9ef72a27c036279455d3b7f; migración 20261220181055; create-reservation v19 y saona-availability v13 ACTIVE, JWT conservado y fuente comprobada. Growth-cycle permanece v9: redeploy de inventario pendiente.
 - Siguiente acción exacta: Reutilizar manage privado con una interfaz de servicio restringida; diseñar intentos de confirmación idempotentes y probar antes de permitir escrituras.
 - Archivos de continuación: .github/beditours-notifications/operations.ts, admin-reservas.html
-- Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-04: Esperar ventana editorial autorizada y siguiente ciclo del 20-dic 16:17 RD; no forzar publicaciones; OP-05: Autorización del propietario para fuentes externas aún no conectadas; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal
+- Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-04: Esperar ventana editorial autorizada y siguiente ciclo del 20-dic 16:17 RD; no forzar publicaciones; OP-05: Autorización del propietario para fuentes externas aún no conectadas; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal; VIP-01: No se realizó una reserva ni cobro real; falta prueba E2E controlada; VIP-02: Redeploy de growth-cycle pendiente de autorización específica

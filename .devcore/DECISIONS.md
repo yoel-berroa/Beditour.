@@ -22,3 +22,6 @@ Notificaciones inmediatas de recepción al administrador y cliente por Resend, a
 Servicios autorizados: GitHub, Cloudflare, Supabase, PayPal, Resend, Telegram; presupuesto adicional US$0. Mantener secretos solo en servicios seguros.
 SEO: motor autónomo existente, coordinado por Supabase Cron; frecuencia efectiva consultar INTEGRATIONS. Social AI: contenido propio, biblioteca, publicación bajo autorización explícita, derechos y QA privada; TikTok asistido. No cambiar modo ni permisos por cuenta propia.
 DEV CORE: memoria persistente, contexto selectivo, sin segundo coordinador, exactitud superior al ahorro. Repositorio público: exclusivamente información técnica no sensible; panel y bot protegidos.
+
+## Saona Vip 4 playas (20/12/2026)
+Nombre exacto; Punta Cana y Bayahibe; 0–3 gratis, 4–8 US$70, 9+ US$105. Lunes/miércoles/viernes; 999 plazas independientes por salida; 23:59 día anterior, sin 25/12 ni 1/1. Reserva directa y mismas opciones de pago regular. Itinerario y fotos/video del propietario, almuerzo y bebidas ilimitadas; alcohol solo adultos. No suplemento de origen. Confirmado expresamente por propietario.

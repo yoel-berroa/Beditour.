@@ -9,3 +9,6 @@
 **Pruebas disponibles:** tests/growth-controller.ts, tests/growth.sql, tests/growth_ui.py, tests/catalog.py (resultados en TEST_STATUS.json).
 **Pendientes / problemas:** OP-05
 **Documentación existente:** supabase/GROWTH.md; no duplicar procedimientos. Consultar DECISIONS.md solo si corresponde.
+
+## 2026-12-20T14:14:34-04:00: Saona Vip 4 playas
+Canonical, datos estructurados, sitemap y catálogo actualizados. Signal acepta la ruta. Inventario de growth-cycle actualizado en código; v9 operativo conservado, redeploy pendiente VIP-02.

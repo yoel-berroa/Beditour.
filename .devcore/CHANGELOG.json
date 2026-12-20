@@ -15,6 +15,10 @@
     {
       "fecha": "2026-12-20T04:50:42-04:00",
       "resumen": "Despliegue confirmado: CI 50603795271 correcta, Cloudflare entrega panel con acceso protegido, Telegram v15 activo. Verificación de propietario pendiente; actualización del snapshot después del commit de memoria."
+    },
+    {
+      "fecha": "2026-12-20T14:14:34-04:00",
+      "resumen": "Saona Vip 4 playas publicada con 18 fotos, video, precios, cupos y calendario; ficha y cotizador verificados, migración y Edge v19/v13 activas. Sin reserva/cobro real, cron nuevo ni nuevo gasto. Growth-cycle redeploy pendiente."
     }
   ]
 }

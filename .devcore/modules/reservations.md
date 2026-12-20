@@ -9,3 +9,6 @@
 **Pruebas disponibles:** tests/reservas.sql, tests/catalog.py, tests/ui.py (resultados en TEST_STATUS.json).
 **Pendientes / problemas:** OP-06
 **Documentación existente:** supabase/README.md; no duplicar procedimientos. Consultar DECISIONS.md solo si corresponde.
+
+## 2026-12-20T14:14:34-04:00: Saona Vip 4 playas
+Ficha /saona-vip-4-playas; migración supabase/migrations/20261220181055_beditours_saona_vip_4_playas.sql; reserva directa, capacidad independiente 999 por salida, calendario lunes/miércoles/viernes, festivos y cierre 23:59. Edge v19/v13 activos con JWT; formulario, total y calendario verificados en navegador real. No se hizo reserva/cobro real. VIP-01.
