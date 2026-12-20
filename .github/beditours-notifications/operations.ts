@@ -57,18 +57,155 @@ async function social(p_cmd){
  const r=await fetch(root+"/rest/v1/rpc/beditour_social_bot",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({p_cmd}),signal:AbortSignal.timeout(10000)});
  if(!r.ok)throw Error("social_rpc");return r.json();
 }
-const socialBack=[cb("‹ Social AI","social"),{text:"Abrir Media Center",url:panel+"#social"}];
+// The existing webhook authenticates the owner and deduplicates updates before entering these handlers.
+const stBack=[cb("‹ Social AI","social"),cb("‹ Operaciones","menu")];
+const stTours=["General","Isla Saona","Isla Catalina","Santo Domingo","Samaná","Buggy","Lancha privada","Barco privado"];
+const stPlatforms={f:"facebook",i:"instagram",t:"tiktok"};
+const stNames={facebook:"Facebook",instagram:"Instagram",tiktok:"TikTok",evaluation:"Evaluación",semi:"Semiautónomo",autonomous:"Autónomo",pending:"Pendiente",approved:"Aprobado",revision:"Revisión",rejected:"Rechazado",published:"Publicado",processing:"Procesando",publishing:"Enviando",review:"Revisión manual",assisted:"Asistido",ready:"Disponible",excluded:"Excluido",reserved:"Carga pendiente",connected:"Conectado",passed:"Correcta",failed:"Falló"};
+const stName=x=>stNames[x]||x||"Sin datos";
+const stId=x=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x||"");
+const stOffset=x=>/^\d{1,3}$/.test(x||"")?Math.min(200,Number(x)):0;
+async function socialTelegram(p_cmd){
+ const key=env("SUPABASE_SERVICE_ROLE_KEY");
+ const r=await fetch(root+"/rest/v1/rpc/beditour_social_telegram",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({p_cmd}),signal:AbortSignal.timeout(10000)});
+ if(!r.ok){
+  const x=await r.json().catch(()=>({})),v=x.message;
+  const allowed=["Selecciona el modo y una plataforma Meta activa","Pruebas privadas pendientes","Verificación de Meta pendiente","Archivo no disponible","Confirmación vencida o utilizada","La configuración cambió; confirma de nuevo","El material cambió; vuelve a confirmar","Una publicación está en curso; vuelve a intentar","Archivo no encontrado","Borrador no editable","Material no autorizado","Archivo sin autorización","Excursión incorrecta"];
+  throw Error(allowed.includes(v)?v:"No se guardó el cambio. Vuelve a abrir Social AI.");
+ }
+ return r.json();
+}
 async function socialMenu(){
  const s=await social({action:"status"}),c=s.config;
- const lines=s.connections.map(x=>x.platform+": "+x.result.status+" · seguidores "+(x.result.followers??"sin datos"));
- const pending=s.drafts.filter(d=>["pending","revision","approved"].includes(d.state));
- return say(["BEDITOURS SOCIAL AI","Modo: "+c.mode+" · "+(c.paused?"Pausado":"Activo"),c.authorized?"Publicación autorizada":"Publicación automática no autorizada",...lines,"Pendientes: "+pending.length,"Archivos: "+s.media.filter(m=>m.state==="ready").length,"Sesiones sociales (30 días): "+(s.attribution?.social_sessions??"sin datos"),"Reservas atribuidas: "+(s.attribution?.social_bookings??"sin datos"),"Envíame fotos o videos originales (hasta 20 MB). Confirma tus derechos desde Media Center."].join("\n"),[[cb("Ver borradores","socialdrafts"),cb(c.paused?"Reactivar":"Pausar",c.paused?"socialresume":"socialpause")],socialBack,back]);
+ const p=s.drafts.filter(d=>["pending","revision","approved"].includes(d.state));
+ const m=s.media.filter(x=>x.state==="ready");
+ const lines=s.connections.map(x=>stName(x.platform)+": "+stName(x.result.status)+" · seguidores "+(x.result.followers??"sin datos"));
+ return say(["BEDITOURS SOCIAL AI","Modo: "+stName(c.mode)+" · "+(c.paused?"Pausado":"Activo"),c.authorized?"Publicación pública AUTORIZADA":"Publicación automática no autorizada",...lines,"Pendientes: "+p.length+" · Archivos: "+m.length,"Material sin derechos confirmados: "+m.filter(x=>!x.rights).length,"Envía fotos o videos originales aquí (hasta 20 MB por archivo)."].join("\n"),
+ [[cb("📷 Biblioteca y permisos","stmedia:0"),cb("📝 Publicaciones","stdrafts:0")],
+  [cb("⚙️ Modo y autorización","stsettings"),cb("📊 Estadísticas","ststats")],
+  [cb(c.paused?"Reactivar sistema":"⏸ Pausar sistema",c.paused?"stresume":"stpause"),cb("Redes y credenciales","stconnections")],
+  stBack]);
+}
+async function socialSettings(){
+ const s=await social({action:"status"}),c=s.config;
+ const buttons=[[cb(c.mode==="evaluation"?"✓ Evaluación":"Evaluación","stmode:evaluation")],
+ [cb(c.mode==="semi"?"✓ Semiautónomo":"Semiautónomo","stmode:semi"),cb(c.mode==="autonomous"?"✓ Autónomo":"Autónomo","stmode:autonomous")],
+ [cb(c.fb?"✓ Facebook · pausar":"Facebook · activar","stplatform:f"+(c.fb?"0":"1")),cb(c.ig?"✓ Instagram · pausar":"Instagram · activar","stplatform:i"+(c.ig?"0":"1"))],
+ [cb("TikTok · asistido","stconnections")]];
+ if(c.authorized)buttons.push([cb("🛑 Revocar publicación pública","stdisarm")]);
+ else if(c.mode!=="evaluation"&&!c.paused)buttons.push([cb("🔐 Autorizar publicación pública","starm")]);
+ buttons.push([cb(c.paused?"Reactivar":"Pausar",c.paused?"stresume":"stpause")],stBack);
+ return say(["CONTROL Y PERMISOS","Modo: "+stName(c.mode),"Evaluación: solo borradores.","Semiautónomo: solo borradores aprobados.","Autónomo: también permite borradores programados con archivos autorizados para uso automático.","Publicación pública: "+(c.authorized?"autorizada":"bloqueada"),"Cambiar modo, plataforma o pausa revoca la autorización; puedes concederla nuevamente. TikTok se gestiona de forma asistida."].join("\n"),buttons);
+}
+async function socialConnections(){
+ const s=await social({action:"status"});
+ const lines=s.connections.map(x=>{const r=x.result||{},d=r.token_debug;
+  return [stName(x.platform)+" · "+stName(r.status),"Última comprobación: "+time(x.observed),
+  "Seguidores: "+(r.followers??"sin datos"),d?"Token: "+d.status+"\nCaducidad: "+(d.expires_at===0?"sin fecha programada":d.expires_at?time(new Date(d.expires_at*1000).toISOString()):"sin datos")+"\nAcceso a datos: "+(d.data_access_expires_at?time(new Date(d.data_access_expires_at*1000).toISOString()):"sin fecha informada"):""].filter(Boolean).join("\n")});
+ return say(["CONEXIONES Y CREDENCIALES",...lines,"Los permisos externos de Meta/TikTok requieren su portal oficial cuando soliciten iniciar sesión, verificar identidad o renovar credenciales. No envíes tokens al bot."].join("\n\n"),[stBack]);
+}
+async function socialStats(){
+ const s=await social({action:"status"}),c=s.config;
+ const rows=s.drafts,tests=s.runs?.find(r=>r.result?.tests?.length)?.result?.tests||[];
+ return say(["RENDIMIENTO SOCIAL","Modo: "+stName(c.mode)+" · "+(c.authorized?"publicación autorizada":"publicación bloqueada"),
+ ...s.connections.map(x=>stName(x.platform)+": "+(x.result.followers??"sin datos")+" seguidores · "+(x.result.posts??"sin datos")+" publicaciones"),
+ "Pendientes: "+rows.filter(d=>["pending","revision"].includes(d.state)).length+" · aprobadas: "+rows.filter(d=>d.state==="approved").length,
+ "Publicadas verificadas: "+rows.filter(d=>d.state==="published").length+" · revisión: "+rows.filter(d=>d.state==="review").length,
+ "Sesiones sociales (30 días): "+(s.attribution?.social_sessions??"sin datos"),"Reservas atribuidas (30 días): "+(s.attribution?.social_bookings??"sin datos"),
+ "Biblioteca: "+Math.round((s.bytes||0)/1e5)/10+" / 200 MB",
+ "Últimas pruebas privadas: "+(tests.length?tests.map(t=>stName(t.status)).join(", "):"sin datos recientes")].join("\n"),[stBack]);
+}
+async function mediaMenu(offset=0){
+ const s=await social({action:"status"}),rows=s.media;
+ const keys=rows.slice(offset,offset+6).map(m=>[cb((m.state==="excluded"?"🚫":m.rights?(m.automatic?"✅":"🔒"):"⚠️")+" "+m.filename.slice(0,35),"stfile:"+m.id)]);
+ const nav=[];if(offset>0)nav.push(cb("Anterior","stmedia:"+Math.max(0,offset-6)));if(rows.length>offset+6)nav.push(cb("Siguiente","stmedia:"+(offset+6)));if(nav.length)keys.push(nav);
+ return say("BEDITOURS MEDIA CENTER\n"+rows.length+" archivos · "+Math.round((s.bytes||0)/1e5)/10+" / 200 MB\n✅ Uso automático · 🔒 Solo manual · ⚠️ Sin derechos · 🚫 Excluido\nSelecciona un archivo para gestionar sus derechos, clasificarlo o crear publicaciones.",[...keys,stBack]);
+}
+async function mediaDetails(id){
+ const s=await social({action:"status"}),m=s.media.find(x=>x.id===id);
+ if(!m)return say("Archivo no encontrado.",[stBack]);
+ const rows=[[cb("Volver a biblioteca","stmedia:0")]],buttons=[];
+ if(m.state==="ready"){
+  buttons.push([cb("Ver original","stview:"+id)],[cb("Autorizar uso automático","strights:"+id+":a"),cb("Solo uso manual","strights:"+id+":m")]);
+  if(m.rights)buttons.push([cb("Revocar derechos","strevoke:"+id)]);
+  buttons.push([cb("Clasificar","sttourmenu:"+id),cb("Editar descripción","stdesc:"+id)]);
+  if(m.rights)buttons.push([cb("Crear Facebook","stnew:"+id+":f"),cb("Crear Instagram","stnew:"+id+":i")],[cb("Crear TikTok asistido","stnew:"+id+":t")]);
+  buttons.push([cb("Excluir archivo","stexclude:"+id)]);
+ }else if(m.state==="excluded")buttons.push([cb("Restaurar sin permisos","strestore:"+id)]);
+ buttons.push([cb("Eliminar original","stdelete:"+id)],...rows,stBack);
+ return say([m.filename,"Estado: "+stName(m.state)+" · "+(m.bytes/1e6).toFixed(2)+" MB","Excursión: "+m.tour,"Descripción: "+(m.description||"sin descripción"),
+ "Derechos: "+(m.rights?"confirmados":"no confirmados"),"Uso automático: "+(m.automatic?"autorizado":"no autorizado"),
+ "Borradores vinculados: "+s.drafts.filter(d=>d.media_id===id).length].join("\n"),buttons);
+}
+async function socialPreview(id){
+ const s=await social({action:"status"}),m=s.media.find(x=>x.id===id&&x.state==="ready");
+ if(!m||!/^[0-9a-f-]{36}\.(jpg|png|webp|mp4|mov)$/.test(m.path))return say("Archivo no disponible.",[stBack]);
+ const key=env("SUPABASE_SERVICE_ROLE_KEY");
+ const r=await fetch(root+"/storage/v1/object/sign/beditours-originals/"+encodeURIComponent(m.path),{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({expiresIn:300}),signal:AbortSignal.timeout(10000)});
+ const obj=await r.json();if(!r.ok||typeof obj.signedURL!=="string"||!obj.signedURL.startsWith("/object/sign/beditours-originals/"))return say("No se pudo abrir el original.",[stBack]);
+ const u=root+"/storage/v1"+obj.signedURL,video=m.mime.startsWith("video/"),method=video?"sendVideo":"sendPhoto",field=video?"video":"photo";
+ const res=await tg(method,{chat_id:chat,[field]:u,caption:m.filename.slice(0,200),protect_content:true,reply_markup:{inline_keyboard:[[cb("Gestionar archivo","stfile:"+id)],stBack]}});
+ if(!res.ok)return say("Telegram no pudo mostrar este formato. El original sigue guardado en la biblioteca.",[stBack]);
+}
+async function draftMenu(offset=0){
+ const s=await social({action:"status"}),rows=s.drafts;
+ const keys=rows.slice(offset,offset+6).map(d=>[cb(stName(d.platform)+" · "+stName(d.state)+" · "+d.tour.slice(0,20),"stdraft:"+d.id)]);
+ const nav=[];if(offset>0)nav.push(cb("Anterior","stdrafts:"+Math.max(0,offset-6)));if(rows.length>offset+6)nav.push(cb("Siguiente","stdrafts:"+(offset+6)));if(nav.length)keys.push(nav);
+ return say("PUBLICACIONES Y CALENDARIO\n"+rows.length+" borradores y publicaciones. Selecciona uno para editar, aprobar, programar o revisar. Para crear una publicación nueva, elige un archivo de la biblioteca.",[...keys,[cb("Crear desde biblioteca","stmedia:0")],stBack]);
+}
+async function draftDetails(id){
+ const s=await social({action:"status"}),d=s.drafts.find(x=>x.id===id);if(!d)return say("Borrador no encontrado.",[stBack]);
+ const m=s.media.find(x=>x.id===d.media_id),buttons=[];
+ if(["pending","approved","revision","rejected","assisted"].includes(d.state)&&!d.published_at){
+  buttons.push([cb("Aprobar","sapprove:"+id),cb("Rechazar","sreject:"+id),cb("Pedir cambios","srevision:"+id)],
+    [cb("Editar texto","stcaption:"+id),cb("Programar","stschedule:"+id)],
+    [cb("Elegir archivo","stchoose:"+id+":0")]);
+  if(d.platform==="tiktok")buttons.push([cb("Registrar publicación manual","stmanual:"+id)]);
+ }
+ if(m)buttons.push([cb("Ver archivo vinculado","stfile:"+m.id)]);
+ buttons.push([cb("Volver a publicaciones","stdrafts:0")],stBack);
+ return say([stName(d.platform)+" · "+d.tour+" · "+stName(d.state),"Idioma: "+d.language.toUpperCase(),"Fecha: "+time(d.target_at),"Material: "+(m?m.filename+" · "+(m.rights?"autorizado":"sin derechos"):"sin archivo"),d.caption,d.last_error?"Aviso: "+d.last_error:"",d.provider_id?"ID registrado: "+d.provider_id:""].filter(Boolean).join("\n\n"),buttons);
+}
+async function chooseMedia(id,offset){
+ const s=await social({action:"status"}),rows=s.media.filter(m=>m.state==="ready"&&m.rights);
+ const keys=rows.slice(offset,offset+6).map(m=>[cb(m.filename.slice(0,45),"stsetmedia:"+id+":"+m.id.slice(0,8))]);
+ const nav=[];if(offset>0)nav.push(cb("Anterior","stchoose:"+id+":"+Math.max(0,offset-6)));if(rows.length>offset+6)nav.push(cb("Siguiente","stchoose:"+id+":"+(offset+6)));if(nav.length)keys.push(nav);
+ return say("Selecciona un archivo con derechos confirmados. Al cambiarlo, el borrador vuelve a pendiente.",[...keys,[cb("Volver al borrador","stdraft:"+id)],stBack]);
+}
+async function socialPrompt(purpose,id,platform=null,language=null){
+ const instructions={caption:"Responde a este mensaje con el nuevo texto (5–2000 caracteres). Volverá a pendiente.",schedule:"Responde con la fecha y hora local, por ejemplo 2027-01-02 16:30 (AAAA-MM-DD HH:MM, hasta 90 días).",description:"Responde con la descripción del archivo (hasta 500 caracteres).",new_draft:"Responde con el texto de la publicación (5–2000 caracteres). Se creará un borrador pendiente para revisar y programar.",manual_published:"Una vez que hayas publicado personalmente en TikTok, responde con su identificador o enlace (3–100 caracteres). No se publicará desde el bot."};
+ const r=await say(instructions[purpose]+"\nSolicitud válida durante 10 minutos.",{force_reply:true});
+ if(r.ok&&r.data.result?.message_id)await socialTelegram({action:"bind_prompt",purpose,id,platform,language,message_id:r.data.result.message_id});
+ else return say("No se pudo preparar la solicitud.",[stBack]);
+}
+async function socialConfirmation(purpose,id=null,automatic=false){
+ const r=await socialTelegram({action:"prepare",purpose,id,automatic});
+ let message;
+ if(purpose==="authorize"){
+  const s=await social({action:"status"}),c=s.config;
+  message="CONFIRMAR PUBLICACIÓN PÚBLICA\nModo: "+stName(c.mode)+"\nRedes: "+[c.fb?"Facebook":null,c.ig?"Instagram":null].filter(Boolean).join(", ")+"\nAl confirmar, autorizas al sistema a publicar públicamente conforme a las reglas del modo elegido, permisos y pruebas. Puedes revocar el permiso o pausar cuando quieras. TikTok no se publicará automáticamente.";
+ }else if(purpose==="rights")message="CONFIRMAR DERECHOS\nDeclaro que soy titular o tengo autorización para publicar este archivo y consentimiento de las personas identificables. "+(automatic?"Permito además el uso automático en publicaciones.":"Solo autorizo su uso en borradores que gestione manualmente.");
+ else message="ELIMINAR ORIGINAL\nSe retirará el archivo de la biblioteca privada permanentemente. No se eliminarán publicaciones ya realizadas en redes.";
+ return say(message+"\nConfirmación válida 5 minutos.",[[cb("CONFIRMAR","stconfirm:"+r.id),cb("Cancelar","stcancel:"+r.id)],stBack]);
+}
+async function socialConfirm(id){
+ const r=await socialTelegram({action:"confirm",id});
+ if(r.purpose==="delete"&&r.path&&r.media_id){
+  if(!/^[0-9a-f-]{36}\.(jpg|png|webp|mp4|mov)$/.test(r.path))throw Error("Archivo no disponible");
+  const key=env("SUPABASE_SERVICE_ROLE_KEY");
+  const response=await fetch(root+"/storage/v1/object/beditours-originals",{method:"DELETE",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({prefixes:[r.path]}),signal:AbortSignal.timeout(20000)});
+  if(!response.ok)return say("El archivo quedó excluido, pero no se pudo eliminar. Vuelve a intentar desde Biblioteca.",[stBack]);
+  await social({action:"delete_media",id:r.media_id});
+  return say("Original eliminado de la biblioteca.",[[cb("Biblioteca","stmedia:0")],stBack]);
+ }
+ if(r.purpose==="authorize")return say("✅ Autorización pública registrada. El sistema publicará según el modo, calendario y pruebas. Puedes detenerlo en cualquier momento.",[[cb("Revocar autorización","stdisarm"),cb("Pausar","stpause")],stBack]);
+ return say("✅ Derechos y permiso de uso guardados.",[[cb("Biblioteca","stmedia:0")],stBack]);
 }
 async function socialFile(m){
  const f=m.video||m.document||m.photo?.slice().sort((a,b)=>(b.file_size||0)-(a.file_size||0))[0];
  if(!f)return;
  const mime=m.photo?"image/jpeg":m.video?(f.mime_type||"video/mp4"):f.mime_type;
- if(!["image/jpeg","image/png","image/webp","video/mp4","video/quicktime"].includes(mime)||!f.file_size||f.file_size>20971520)return say("Archivo no admitido. Envía foto JPEG/PNG/WebP o video MP4/MOV de hasta 20 MB.",[socialBack]);
+ if(!["image/jpeg","image/png","image/webp","video/mp4","video/quicktime"].includes(mime)||!f.file_size||f.file_size>20971520)return say("Archivo no admitido. Envía foto JPEG/PNG/WebP o video MP4/MOV de hasta 20 MB.",[stBack]);
  let reserved=null;
  try{
   const result=await tg("getFile",{file_id:f.file_id}),path=result.data.result?.file_path;
@@ -83,25 +220,56 @@ async function socialFile(m){
   const upload=await fetch(root+"/storage/v1/object/beditours-originals/"+encodeURIComponent(reserved.path),{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":mime,"x-upsert":"false"},body:file,signal:AbortSignal.timeout(20000)});
   if(!upload.ok)throw Error("upload");
   await social({action:"finalize_media",id:reserved.id});
-  return say("Archivo guardado en la biblioteca privada. No se utilizará automáticamente hasta que confirmes los derechos y el consentimiento en Media Center. Para conservar la calidad original, envía las fotos como archivo.",[socialBack]);
+  return say("✅ Archivo guardado en la biblioteca privada. Autoriza sus derechos y consentimiento aquí mismo. No se usará automáticamente sin tu autorización. Para conservar la calidad original, envía fotos como archivo.",[[cb("Autorizar uso automático","strights:"+reserved.id+":a"),cb("Solo uso manual","strights:"+reserved.id+":m")],[cb("Clasificar y gestionar","stfile:"+reserved.id)],stBack]);
  }catch{
   if(reserved)try{const key=env("SUPABASE_SERVICE_ROLE_KEY");await fetch(root+"/storage/v1/object/beditours-originals",{method:"DELETE",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({prefixes:[reserved.path]})});await social({action:"delete_media",id:reserved.id})}catch{}
-  return say("No se pudo guardar el archivo; puede estar repetido, superar el límite o haber fallado la carga. Revisa Media Center.",[socialBack]);
+  return say("No se pudo guardar el archivo; puede estar repetido, superar el límite o haber fallado la carga. Revisa la biblioteca.",[stBack]);
  }
 }
-async function socialAction(k,arg){
- if(k==="social")return socialMenu();
- if(k==="socialpause"||k==="socialresume"){await social({action:"pause",value:k==="socialpause"});return socialMenu()}
- if(k==="socialdrafts"){
-  const s=await social({action:"status"}),rows=s.drafts.filter(x=>["pending","approved","revision"].includes(x.state)).slice(0,5);
-  if(!rows.length)return say("No hay borradores pendientes.",[socialBack]);
-  for(const d of rows)await say(d.platform+" · "+d.tour+" · "+d.state+"\n"+d.caption,[[cb("Aprobar","sapprove:"+d.id),cb("Rechazar","sreject:"+d.id),cb("Cambios","srevision:"+d.id)],socialBack]);
-  return;
- }
- if(["sapprove","sreject","srevision"].includes(k)&&/^[0-9a-f-]{36}$/i.test(arg)){
-  try{await social({action:({sapprove:"approve",sreject:"reject",srevision:"revision"})[k],id:arg});return say("Estado actualizado.",[socialBack])}
-  catch{return say("No se pudo cambiar el estado. Revisa los derechos del material y los datos del borrador.",[socialBack])}
- }
+const stActions=new Set(["stmedia","stfile","stview","strights","strevoke","stexclude","strestore","stdelete","sttourmenu","sttour","stdesc","stnew","stnewtext","stdrafts","stdraft","stcaption","stschedule","stmanual","stchoose","stsetmedia","stsettings","ststats","stconnections","stmode","stplatform","stpause","stresume","starm","stdisarm","stconfirm","stcancel","sapprove","sreject","srevision"]);
+async function socialAction(k,arg,extra){
+ try{
+  if(k==="social")return await socialMenu();
+  if(k==="stsettings")return await socialSettings();
+  if(k==="ststats")return await socialStats();
+  if(k==="stconnections")return await socialConnections();
+  if(k==="stmedia")return await mediaMenu(stOffset(arg));
+  if(k==="stdrafts"||k==="socialdrafts")return await draftMenu(stOffset(arg));
+  if(k==="stpause"||k==="stresume"||k==="socialpause"||k==="socialresume"){
+    await socialTelegram({action:"pause",value:k==="stpause"||k==="socialpause"});return await socialMenu();
+  }
+  if(k==="stmode"&&["evaluation","semi","autonomous"].includes(arg)){await socialTelegram({action:"mode",mode:arg});return await socialSettings()}
+  if(k==="stplatform"&&/^[fi][01]$/.test(arg||"")){await socialTelegram({action:"platform",platform:stPlatforms[arg[0]],value:arg[1]==="1"});return await socialSettings()}
+  if(k==="starm")return await socialConfirmation("authorize");
+  if(k==="stdisarm"){await socialTelegram({action:"disarm"});return await socialSettings()}
+  if(!stId(arg))return say("La opción venció. Abre Social AI nuevamente.",[stBack]);
+  if(k==="stconfirm")return await socialConfirm(arg);
+  if(k==="stcancel"){await socialTelegram({action:"cancel",id:arg});return say("Confirmación cancelada.",[stBack])}
+  if(k==="stfile")return await mediaDetails(arg);
+  if(k==="stview")return await socialPreview(arg);
+  if(k==="strights"&&["a","m"].includes(extra))return await socialConfirmation("rights",arg,extra==="a");
+  if(k==="stdelete")return await socialConfirmation("delete",arg);
+  if(["strevoke","stexclude","strestore"].includes(k)){await socialTelegram({action:({strevoke:"revoke_rights",stexclude:"exclude",strestore:"restore"})[k],id:arg});return await mediaDetails(arg)}
+  if(k==="sttourmenu")return say("Selecciona la excursión.",[...stTours.map((t,i)=>[cb(t,"sttour:"+arg+":"+i)]),[cb("Volver al archivo","stfile:"+arg)],stBack]);
+  if(k==="sttour"&&/^[0-7]$/.test(extra||"")){await socialTelegram({action:"tour",id:arg,tour:stTours[Number(extra)]});return await mediaDetails(arg)}
+  if(k==="stdesc")return await socialPrompt("description",arg);
+  if(k==="stnew"&&stPlatforms[extra])return say("Selecciona el idioma de la publicación.",[[cb("Español","stnewtext:"+arg+":"+extra+"-es"),cb("English","stnewtext:"+arg+":"+extra+"-en")],stBack]);
+  if(k==="stnewtext"&&/^[fit]-(es|en)$/.test(extra||""))return await socialPrompt("new_draft",arg,stPlatforms[extra[0]],extra.slice(2));
+  if(k==="stdraft")return await draftDetails(arg);
+  if(k==="stcaption")return await socialPrompt("caption",arg);
+  if(k==="stschedule")return await socialPrompt("schedule",arg);
+  if(k==="stmanual")return await socialPrompt("manual_published",arg);
+  if(k==="stchoose")return await chooseMedia(arg,stOffset(extra));
+  if(k==="stsetmedia"&&/^[0-9a-f]{8}$/i.test(extra||"")){
+   const s=await social({action:"status"}),m=s.media.filter(x=>x.id.startsWith(extra)&&x.state==="ready"&&x.rights);
+   if(m.length!==1)return say("El material cambió. Selecciónalo nuevamente.",[stBack]);
+   await socialTelegram({action:"attach",id:arg,media_id:m[0].id});return await draftDetails(arg);
+  }
+  if(["sapprove","sreject","srevision"].includes(k)){
+   try{await social({action:({sapprove:"approve",sreject:"reject",srevision:"revision"})[k],id:arg});return await draftDetails(arg)}
+   catch{return say("No se pudo cambiar el estado. Revisa el archivo y confirma sus derechos.",[[cb("Abrir borrador","stdraft:"+arg)],stBack])}
+  }
+ }catch(e){return say(e?.message&&e.message.length<150&&!e.message.includes("http")&&!e.message.includes("rpc")?e.message:"No se pudo completar. Vuelve a abrir Social AI.",[stBack])}
 }
 async function handle(u){
  const q=u.callback_query,m=q?.message||u.message;
@@ -109,6 +277,13 @@ async function handle(u){
  if(!await bot({op:"update",id:u.update_id}))return;
  if(!q&&(m.photo||m.video||m.document))return socialFile(m);
  if(!q&&m.reply_to_message?.from?.is_bot&&m.text&&!m.text.startsWith("/")){
+  let result=null;
+  try{result=await socialTelegram({action:"consume_prompt",message_id:m.reply_to_message.message_id,value:m.text})}catch{}
+  if(result?.handled){
+    if(!result.ok)return say(result.reason||"La solicitud no se pudo guardar.",[stBack]);
+    if(result.purpose==="description")return mediaDetails(result.id);
+    return draftDetails(result.id);
+  }
   const target=await bot({op:"answer",id:m.reply_to_message.message_id});
   if(!target)return say("La solicitud de edición venció. Vuelve a pulsar el botón de la reserva.");
   try{
@@ -117,8 +292,8 @@ async function handle(u){
   }catch{return say("No se guardó. Pulsa otra vez el botón y verifica el formato de la hora o del punto de encuentro.")}
  }
  const command=(m.text||"").split(/[ @]/)[0].toLowerCase();
- const [k,arg]=String(q?.data||({"/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social"})[command]||"menu").split(":");
- if(k.startsWith("social")||["sapprove","sreject","srevision"].includes(k))return socialAction(k,arg);
+ const [k,arg,extra]=String(q?.data||({"/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social"})[command]||"menu").split(":");
+ if(k.startsWith("social")||stActions.has(k))return socialAction(k,arg,extra);
  if(k==="menu")return say("BEDITOURS · Operaciones\nRepública Dominicana · elige una consulta",menu);
  if(["contact","time","meeting","detail"].includes(k)&&/^BED-[A-F0-9]{12}$/.test(arg)){
   if(k==="contact"){await manage({op:"contact",ref:arg});return say("✅ Contacto registrado · "+arg)}
