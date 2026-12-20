@@ -116,6 +116,11 @@ async function editorialRPC(ticket:string,action:string,result:object={}){
  const r=await fetch(env("SUPABASE_URL")+"/rest/v1/rpc/beditour_social_editorial",{method:"POST",headers:{...serviceHeaders(),"Content-Type":"application/json"},body:JSON.stringify({p_ticket:ticket,p_action:action,p_result:result}),signal:AbortSignal.timeout(10000)});
  if(!r.ok)throw Error("editorial_db");return r.json();
 }
+async function dueQA(ticket:string){
+ try{const r=await fetch(env("SUPABASE_URL")+"/rest/v1/rpc/beditour_social_qa_due",{method:"POST",headers:{...serviceHeaders(),"Content-Type":"application/json"},body:JSON.stringify({p_ticket:ticket}),signal:AbortSignal.timeout(10000)});
+ if(r.ok){const q=await r.json();if(["legacy","graphic","reel"].includes(q))return q}}catch{}
+ return null;
+}
 async function generate(format:string,design:any,photo?:Uint8Array){
  return format==="reel"?makeReel([await renderDesign(design,true,photo,0),await renderDesign(design,true,photo,1)]):await makeGraphic(design,photo);
 }
@@ -256,13 +261,14 @@ Deno.serve(async (req:Request)=>{
  let ticket:string="";
  try{const raw=await req.text();if(raw.length>500)return new Response(null,{status:413});const input=JSON.parse(raw);ticket=input.ticket;if(!UUID.test(ticket))return new Response(null,{status:403});
   const claim=await rpc(ticket,"claim");if(!claim)return new Response(null,{status:403});
-  const connections=(claim.probe||input.qa===true)?await readProbe():[];
-  const tests=input.qa===true?(input.creativeQa===true?await creativePrivateTests(connections,input.format):await privateTests(connections)):[];
-  let creative:any={status:"idle"};if(input.qa!==true){try{await editorialRPC(ticket,"research");creative=await createNext(ticket);if(claim.probe)await collectPostInsights(ticket)}catch{creative={status:"review"}}}
-  const delivery=input.qa===true||input.renderOnly===true?[]:await publishDue(ticket);
+  const qaCycle=input.qa!==true&&input.renderOnly!==true?await dueQA(ticket):null;
+  const connections=(claim.probe||input.qa===true||qaCycle)?await readProbe():[];
+  const tests=input.qa===true?(input.creativeQa===true?await creativePrivateTests(connections,input.format):await privateTests(connections)):qaCycle==="legacy"?await privateTests(connections):qaCycle?await creativePrivateTests(connections,qaCycle):[];
+  let creative:any={status:"idle"};if(input.qa!==true&&!qaCycle){try{await editorialRPC(ticket,"research");creative=await createNext(ticket);if(claim.probe)await collectPostInsights(ticket)}catch{creative={status:"review"}}}
+  const delivery=input.qa===true||input.renderOnly===true||qaCycle?[]:await publishDue(ticket);
   if(input.qa!==true&&(claim.planned>0||delivery.some((x:any)=>x.status==="review")||creative.status==="review"))await telegramDigest(claim.planned,delivery);
   const status=connections.some((x:any)=>!["connected","assisted"].includes(x.status))||tests.some((x:any)=>x.status!=="passed")||delivery.some((x:any)=>x.status==="review")||creative.status==="review"?"partial":"ok";
-  await rpc(ticket,"finish",{status,connections,planned:claim.planned,mode:claim.mode,tests,delivery,creative,public_posts:delivery.filter((x:any)=>x.status==="published").length});
+  await rpc(ticket,"finish",{status,connections,planned:claim.planned,mode:claim.mode,tests,delivery,creative,qa_cycle:qaCycle,public_posts:delivery.filter((x:any)=>x.status==="published").length});
   return new Response(null,{status:204});
  }catch{if(UUID.test(ticket))try{await rpc(ticket,"finish",{status:"partial",error:"worker_failed",connections:[],public_posts:0})}catch{};return new Response(null,{status:503})}
 });
