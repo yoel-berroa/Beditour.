@@ -15,3 +15,7 @@ Canonical, datos estructurados, sitemap y catálogo actualizados. Signal acepta 
 
 ## 2026-12-20T14:24:10-04:00: cierre VIP-02
 Growth-cycle v10 ACTIVE, verificación JWT conservada. Comparación del código v9/v10: única diferencia, agregar /saona-vip-4-playas al array de rutas. Todos los archivos activos coinciden con main. No se ejecutó el ciclo manualmente.
+
+## 2026-12-20T19:29:00-04:00: I18N-01
+Seis idiomas ES/EN/FR/PT/IT/DE, 90 páginas públicas, 6 páginas de pago noindex, selector y detección en portada, scripts traducidos, hreflang recíproco, sitemap internacional; se preservan IDs de excursiones, tarifas, cupos, reglas, pago y Cron. Cloudflare Workers Builds y GitHub Actions verify exitosos para 14a367b. Navegador público: portada EN, ficha VIP EN, cotización US$175 (1 adulto y 1 niño), contacto EN, cambio de selector a FR con título, tarifa US$105 y contacto FR. Growth-cycle v11 ACTIVE y archivos iguales al código, JWT conservado. No hubo reservas ni cargos reales.
+Al actualizar contenidos: mantener diccionario scripts/i18n/translations.json y ejecutar build.py (Python + lxml), luego tests/catalog.py; ES es fuente canónica de código y negocio.

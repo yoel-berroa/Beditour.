@@ -1,15 +1,15 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-20T14:31:26-04:00
+- Fecha: 2026-12-20T19:29:00-04:00
 - Rama: main
-- Último commit base verificado: `9efa5c476bc1a7abbdff93b4133cd3a8900e50e7` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Galería superior de 18 fotos y video, orden del recorrido; se conservan las 17 fotos y video del itinerario. Desplazamiento horizontal comprobado en producción, sin cambios comerciales.
+- Último commit base verificado: `14a367be0db3e65e4904d55b52434164da22393f` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Seis idiomas ES/EN/FR/PT/IT/DE, 90 páginas públicas, 6 páginas de pago noindex, selector y detección en portada, scripts traducidos, hreflang recíproco, sitemap internacional; se preservan IDs de excursiones, tarifas, cupos, reglas, pago y Cron.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmación/rechazo de reservas privadas directamente desde el bot
-- Archivos modificados: saona-vip-4-playas.html, tests/saona-vip.py, .devcore/
-- Cambios: Reutilización de CSS de galería responsive del catálogo; enlaces de ampliación, imágenes lazy, video con controles. Sin cambios de tarifas, reservas, assets, reglas o cron.
+- Archivos modificados: idiomas.js, idiomas.css, scripts/i18n/, en/, fr/, pt/, it/, de/, assets/i18n/, sitemap.xml, _headers, supabase/functions/growth-cycle/controller.ts, tests/catalog.py, tests/growth-controller.ts, .devcore/
+- Cambios: Seis idiomas ES/EN/FR/PT/IT/DE, 90 páginas públicas, 6 páginas de pago noindex, selector y detección en portada, scripts traducidos, hreflang recíproco, sitemap internacional; se preservan IDs de excursiones, tarifas, cupos, reglas, pago y Cron.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
-- Despliegue: Cloudflare Workers Builds éxito para el commit de código. Ficha publicada verificada con ?galeria=1 (la URL sin parámetro servía aún caché anterior en navegador). 18 fotos, video, scroll horizontal real de 291 px, 17 fotos en itinerario; precio US$105. Playwright móvil local pendiente por falta de binario Chromium.
+- Despliegue: Cloudflare Workers Builds y GitHub Actions verify exitosos para 14a367b. Navegador público: portada EN, ficha VIP EN, cotización US$175 (1 adulto y 1 niño), contacto EN, cambio de selector a FR con título, tarifa US$105 y contacto FR. Growth-cycle v11 ACTIVE y archivos iguales al código, JWT conservado. No hubo reservas ni cargos reales.
 - Siguiente acción exacta: Reutilizar manage privado con una interfaz de servicio restringida; diseñar intentos de confirmación idempotentes y probar antes de permitir escrituras.
 - Archivos de continuación: .github/beditours-notifications/operations.ts, admin-reservas.html
 - Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-04: Esperar ventana editorial autorizada y siguiente ciclo del 20-dic 16:17 RD; no forzar publicaciones; OP-05: Autorización del propietario para fuentes externas aún no conectadas; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal

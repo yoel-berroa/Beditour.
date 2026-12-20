@@ -3,7 +3,7 @@ const local = async (url: any, init?: RequestInit) => {
   const path = new URL(url).pathname;
   if (path.startsWith("/assets/")) return new Response(null, { status: 200 });
   try {
-    const file = path === "/" ? "index.html" : path.slice(1) + (path.includes(".") ? "" : ".html");
+    const file = path.endsWith("/") ? path.slice(1) + "index.html" : path.slice(1) + (path.includes(".") ? "" : ".html");
     return new Response(await Deno.readTextFile(file), { status: 200 });
   } catch {
     return new Response(null, { status: 404 });
@@ -21,7 +21,7 @@ Deno.test("Site inventory and daily schedule", async () => {
   const a = await cycle(sample, local);
   console.log(a.issues, a.audit.length, a.calls, a.unsized, a.coverage, a.schemas, a.links);
   if (
-    a.state !== "ok" || a.audit.length !== 14 || a.locs !== 14 || a.calls > 65 || a.unsized || !a.monthly ||
+    a.state !== "ok" || a.audit.length !== 18 || a.locs !== 90 || a.calls > 65 || a.unsized || !a.monthly ||
     a.gsc !== null
   ) throw Error("audit");
   const b = await cycle({
@@ -214,7 +214,7 @@ Deno.test("GSC closed dates, safe queries, countries and inspection with synthet
           rows: dims[0] === "country"
             ? [{ keys: ["dom"], impressions: 28, clicks: 4 }]
             : dims.length
-            ? [{ keys: ["persona@example.invalid", "https://beditours.com/"] }]
+            ? [{ keys: ["persona@example.invalid", "https://beditours.com/"] }, {keys:["Saona island tour","https://beditours.com/en/isla-saona"], impressions:12,clicks:1}]
             : [{ impressions: 30, clicks: 4 }],
         });
       }
@@ -222,7 +222,7 @@ Deno.test("GSC closed dates, safe queries, countries and inspection with synthet
     };
     const a = await cycle(sample, reply);
     assert(
-      a.gsc.index.length === 14 && a.gsc.countries[0].country === "dom" && a.gsc.queries.length === 0,
+      a.gsc.index.length === 15 && a.gsc.countries[0].country === "dom" && a.gsc.queries.length === 1 && a.gsc.queries[0].keys[1].includes("/en/"),
       "query filters",
     );
     assert(

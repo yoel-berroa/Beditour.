@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "base_commit": "9efa5c476bc1a7abbdff93b4133cd3a8900e50e7",
+  "base_commit": "14a367be0db3e65e4904d55b52434164da22393f",
   "modules": [
     {
       "id": "ai-core",
       "nombre": "BEDITOURS AI 2.0",
       "proposito": "Coordinar crecimiento orgánico y sus motores",
-      "estado": "Growth-cycle v10 activo, inventario incluye Saona Vip 4 playas; fuentes externas pendientes. Ciclos existentes conservados.",
+      "estado": "Growth-cycle v11 ACTIVE fuente verificada; inventario 90 páginas, sondeo rotativo de tres localizadas por hora con límites existentes; próximos ciclos por Cron.",
       "archivos": [
         "supabase/functions/growth-cycle",
         "crecimiento.js",
@@ -57,8 +57,8 @@
         "tests/growth.sql",
         "tests/growth_ui.py"
       ],
-      "ultima_modificacion": "2026-12-20T14:24:10-04:00",
-      "ultima_verificacion": "2026-12-20T14:24:10-04:00",
+      "ultima_modificacion": "2026-12-20T19:29:00-04:00",
+      "ultima_verificacion": "2026-12-20T19:29:00-04:00",
       "tareas_pendientes": [
         "OP-05"
       ],
@@ -67,13 +67,13 @@
         "supabase/GROWTH.md",
         "supabase/INFORME-AI-2.0.md"
       ],
-      "base_commit": "9a3cae37bbedbba2eb3b362b8e95ad7b259d2f3b"
+      "base_commit": "14a367be0db3e65e4904d55b52434164da22393f"
     },
     {
       "id": "seo",
       "nombre": "SEO y guías",
       "proposito": "Contenido informativo, sitemap, medición y evidencias de indexación",
-      "estado": "Indexación manual registrada y catálogo comprobado; métricas Google/Cloudflare/GA4 no conectadas; ficha VIP publicada con SEO técnico y sitemap.",
+      "estado": "Seis idiomas públicos y 90 URLs con hreflang y sitemap; monitoreo rotativo localizado; indexación real pendiente por falta de GSC.",
       "archivos": [
         "guias.html",
         "sitemap.xml",
@@ -86,7 +86,17 @@
         "guia-recogida-punta-cana-bayahibe.html",
         "guia-samana-o-santo-domingo.html",
         "guia-saona-o-catalina.html",
-        "saona-vip-4-playas.html"
+        "saona-vip-4-playas.html",
+        "idiomas.js",
+        "idiomas.css",
+        "scripts/i18n/build.py",
+        "scripts/i18n/translations.json",
+        "assets/i18n",
+        "en",
+        "fr",
+        "pt",
+        "it",
+        "de"
       ],
       "componentes": [
         "guias.html",
@@ -110,7 +120,12 @@
       "rutas_web": [
         "/guias",
         "/sitemap.xml",
-        "/saona-vip-4-playas"
+        "/saona-vip-4-playas",
+        "/en/",
+        "/fr/",
+        "/pt/",
+        "/it/",
+        "/de/"
       ],
       "tablas": [
         "bt_growth.attribution",
@@ -142,8 +157,8 @@
         "tests/growth_ui.py",
         "tests/catalog.py"
       ],
-      "ultima_modificacion": "2026-12-20T14:14:34-04:00",
-      "ultima_verificacion": "2026-12-20T14:14:34-04:00",
+      "ultima_modificacion": "2026-12-20T19:29:00-04:00",
+      "ultima_verificacion": "2026-12-20T19:29:00-04:00",
       "tareas_pendientes": [
         "OP-05"
       ],
@@ -151,7 +166,7 @@
       "documentacion_reutilizada": [
         "supabase/GROWTH.md"
       ],
-      "base_commit": "df14c338345b0f1fa9ef72a27c036279455d3b7f"
+      "base_commit": "14a367be0db3e65e4904d55b52434164da22393f"
     },
     {
       "id": "social-ai",
@@ -236,7 +251,7 @@
       "id": "reservations",
       "nombre": "Reservas y catálogo",
       "proposito": "Disponibilidad, cupos, precios, formularios, privadas y catálogo",
-      "estado": "Saona Vip 4 playas publicada y verificada; flujo integral de reserva y pago simulado correcto (sin captura real).",
+      "estado": "Catálogo ES/EN/FR/PT/IT/DE; cotización VIP EN y selector FR verificados; backend y tarifas intactos.",
       "archivos": [
         "index.html",
         "isla-saona.html",
@@ -323,8 +338,8 @@
         "tests/saona-vip.py",
         "tests/saona-vip-payment-e2e.mjs"
       ],
-      "ultima_modificacion": "2026-12-20T14:31:26-04:00",
-      "ultima_verificacion": "2026-12-20T14:31:26-04:00",
+      "ultima_modificacion": "2026-12-20T19:29:00-04:00",
+      "ultima_verificacion": "2026-12-20T19:29:00-04:00",
       "tareas_pendientes": [
         "OP-06"
       ],
@@ -332,7 +347,7 @@
       "documentacion_reutilizada": [
         "supabase/README.md"
       ],
-      "base_commit": "9efa5c476bc1a7abbdff93b4133cd3a8900e50e7"
+      "base_commit": "14a367be0db3e65e4904d55b52434164da22393f"
     },
     {
       "id": "payments",

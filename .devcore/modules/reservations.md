@@ -18,3 +18,7 @@ El propietario eligió prueba sin dinero real. Node 24 ejecutó los handlers de 
 
 ## 2026-12-20T14:31:26-04:00: galería VIP
 Saona VIP: galería superior de 18 fotografías y video desplegada (Cloudflare build exitoso), desplazamiento horizontal verificado en URL con ?galeria=1; itinerario, tarifas y reservas conservados. Sin gasto adicional. Prueba móvil local no disponible por falta de Chromium.
+
+## 2026-12-20T19:29:00-04:00: I18N-01
+Seis idiomas ES/EN/FR/PT/IT/DE, 90 páginas públicas, 6 páginas de pago noindex, selector y detección en portada, scripts traducidos, hreflang recíproco, sitemap internacional; se preservan IDs de excursiones, tarifas, cupos, reglas, pago y Cron. Cloudflare Workers Builds y GitHub Actions verify exitosos para 14a367b. Navegador público: portada EN, ficha VIP EN, cotización US$175 (1 adulto y 1 niño), contacto EN, cambio de selector a FR con título, tarifa US$105 y contacto FR. Growth-cycle v11 ACTIVE y archivos iguales al código, JWT conservado. No hubo reservas ni cargos reales.
+Al actualizar contenidos: mantener diccionario scripts/i18n/translations.json y ejecutar build.py (Python + lxml), luego tests/catalog.py; ES es fuente canónica de código y negocio.

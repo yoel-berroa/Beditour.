@@ -489,5 +489,37 @@
     "bloqueos": [],
     "actualizada": "2026-12-20T14:31:26-04:00",
     "siguiente_accion": "No repetir. Si el usuario solicita auditoría móvil, ejecutar tests/saona-vip.py con Chromium disponible."
+  },
+  {
+    "id": "I18N-01",
+    "modulo": "seo",
+    "descripcion": "Versiones públicas y reserva en seis idiomas con SEO internacional",
+    "prioridad": "Alta",
+    "estado": "Verificada",
+    "dependencias": [],
+    "archivos": [
+      "idiomas.js",
+      "idiomas.css",
+      "scripts/i18n/build.py",
+      "scripts/i18n/translations.json",
+      "sitemap.xml",
+      "supabase/functions/growth-cycle/controller.ts",
+      "tests/catalog.py",
+      "tests/growth-controller.ts"
+    ],
+    "criterios_aceptacion": [
+      "90 páginas públicas con hreflang recíproco; precios y contratos de reserva conservados; sitios EN y FR verificados; Growth-cycle activo sin nuevo Cron"
+    ],
+    "pruebas_requeridas": [
+      "python tests/catalog.py",
+      "80 node --check de JS localizado",
+      "tests/saona-vip-quote.mjs",
+      "tests/payments.mjs",
+      "tests/growth-controller.ts mediante adaptador Deno",
+      "Navegador público y Cloudflare"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-20T19:29:00-04:00",
+    "siguiente_accion": "Al modificar páginas españolas, actualizar las traducciones y reconstruir con python scripts/i18n/build.py; comprobar cero textos no traducidos y ejecutar tests/catalog.py. Revisar el siguiente ciclo normal de Growth (no forzar). Solicitar Search Console para medir indexación real."
   }
 ]

@@ -69,6 +69,11 @@
       "id": "LIMIT-14",
       "estado": "Abierta",
       "descripcion": "Tras el despliegue de galería VIP, el navegador con URL previa aún mostraba versión almacenada; URL con ?galeria=1 mostró actualización y scroll correcto. No se alteraron reglas de caché globales; enlace de actualización entregado."
+    },
+    {
+      "id": "LIMIT-15",
+      "estado": "Abierta",
+      "descripcion": "Traducir futuros cambios de catálogo/guías y regenerar seis versiones; cotejar traducción editorial nativa si se requiere. PayPal y WhatsApp externos pueden mostrar español/idioma del proveedor. No verificada indexación Google de 75 rutas nuevas, ni compra real. Verificar siguiente ciclo normal Growth v11."
     }
   ]
 }

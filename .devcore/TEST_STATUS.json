@@ -258,6 +258,34 @@
       "resultado": "Correcta",
       "fecha": "2026-12-20T14:31:26-04:00",
       "detalle": "Validación de archivos, 18 fotos únicas, video, posición previa a precios, itinerario idéntico; Cloudflare build exitoso y ficha con ?galeria=1 verificada. Scroll real 291 px, 18 fotos y 1 video; miniatura 298x168; 17 fotos de itinerario y US$105 conservados. Vista de escritorio; no se ejecutó prueba móvil local por Chromium ausente."
+    },
+    {
+      "id": "I18N-CATALOG",
+      "modulo": "seo",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T19:29:00-04:00",
+      "detalle": "90 páginas con canonical, hreflang y sitemap; privadas excluidas; 0 cadenas estáticas sin traducción registradas."
+    },
+    {
+      "id": "I18N-JS",
+      "modulo": "reservations",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T19:29:00-04:00",
+      "detalle": "80 scripts localizados (externos y embebidos) pasan node --check; pruebas VIP y payments correctas, no cargo real."
+    },
+    {
+      "id": "I18N-GROWTH",
+      "modulo": "ai-core",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T19:29:00-04:00",
+      "detalle": "9 casos mock correctos con adaptador local Deno; 90 URLs, 18 auditorías por ciclo, máximo 65 peticiones; fuente v11 ACTIVE verificada."
+    },
+    {
+      "id": "I18N-SITE",
+      "modulo": "seo",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T19:29:00-04:00",
+      "detalle": "Cloudflare Workers Builds y GitHub Actions verify exitosos para 14a367b. Navegador público: portada EN, ficha VIP EN, cotización US$175 (1 adulto y 1 niño), contacto EN, cambio de selector a FR con título, tarifa US$105 y contacto FR. Growth-cycle v11 ACTIVE y archivos iguales al código, JWT conservado. No hubo reservas ni cargos reales."
     }
   ],
   "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."

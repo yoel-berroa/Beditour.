@@ -1,10 +1,10 @@
 # DEV CORE · Inicio rápido
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
-- Estado: Saona Vip 4 playas: galería superior deslizable publicada y verificada
-- Memoria: 2026-12-20T14:31:26-04:00
-- Último avance confirmado: Galería superior de 18 fotos y video, orden del recorrido; se conservan las 17 fotos y video del itinerario. Desplazamiento horizontal comprobado en producción, sin cambios comerciales.
-- Base Git comprobada: `9efa5c476bc1a7abbdff93b4133cd3a8900e50e7` (el commit de memoria es posterior, comprobar diff).
+- Estado: Beditours internacional: seis idiomas publicados y SEO técnico extendido
+- Memoria: 2026-12-20T19:29:00-04:00
+- Último avance confirmado: Seis idiomas ES/EN/FR/PT/IT/DE, 90 páginas públicas, 6 páginas de pago noindex, selector y detección en portada, scripts traducidos, hreflang recíproco, sitemap internacional; se preservan IDs de excursiones, tarifas, cupos, reglas, pago y Cron.
+- Base Git comprobada: `14a367be0db3e65e4904d55b52434164da22393f` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: OP-06 — Confirmación/rechazo de reservas privadas directamente desde el bot
 - Acción exacta: Reutilizar manage privado con una interfaz de servicio restringida; diseñar intentos de confirmación idempotentes y probar antes de permitir escrituras.

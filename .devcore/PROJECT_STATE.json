@@ -1,14 +1,26 @@
 {
-  "estado": "Saona Vip 4 playas: galería superior deslizable publicada y verificada",
-  "updated_at": "2026-12-20T14:31:26-04:00",
+  "estado": "Beditours internacional: seis idiomas publicados y SEO técnico extendido",
+  "updated_at": "2026-12-20T19:29:00-04:00",
   "rama": "main",
-  "baseline_commit": "9efa5c476bc1a7abbdff93b4133cd3a8900e50e7",
-  "ultimo_avance": "Galería superior de 18 fotos y video, orden del recorrido; se conservan las 17 fotos y video del itinerario. Desplazamiento horizontal comprobado en producción, sin cambios comerciales.",
+  "baseline_commit": "14a367be0db3e65e4904d55b52434164da22393f",
+  "ultimo_avance": "Seis idiomas ES/EN/FR/PT/IT/DE, 90 páginas públicas, 6 páginas de pago noindex, selector y detección en portada, scripts traducidos, hreflang recíproco, sitemap internacional; se preservan IDs de excursiones, tarifas, cupos, reglas, pago y Cron.",
   "archivos_modificados": [
-    "saona-vip-4-playas.html",
-    "tests/saona-vip.py",
+    "idiomas.js",
+    "idiomas.css",
+    "scripts/i18n/",
+    "en/",
+    "fr/",
+    "pt/",
+    "it/",
+    "de/",
+    "assets/i18n/",
+    "sitemap.xml",
+    "_headers",
+    "supabase/functions/growth-cycle/controller.ts",
+    "tests/catalog.py",
+    "tests/growth-controller.ts",
     ".devcore/"
   ],
-  "cambios": "Reutilización de CSS de galería responsive del catálogo; enlaces de ampliación, imágenes lazy, video con controles. Sin cambios de tarifas, reservas, assets, reglas o cron.",
-  "despliegue": "Cloudflare Workers Builds éxito para el commit de código. Ficha publicada verificada con ?galeria=1 (la URL sin parámetro servía aún caché anterior en navegador). 18 fotos, video, scroll horizontal real de 291 px, 17 fotos en itinerario; precio US$105. Playwright móvil local pendiente por falta de binario Chromium."
+  "cambios": "Seis idiomas ES/EN/FR/PT/IT/DE, 90 páginas públicas, 6 páginas de pago noindex, selector y detección en portada, scripts traducidos, hreflang recíproco, sitemap internacional; se preservan IDs de excursiones, tarifas, cupos, reglas, pago y Cron.",
+  "despliegue": "Cloudflare Workers Builds y GitHub Actions verify exitosos para 14a367b. Navegador público: portada EN, ficha VIP EN, cotización US$175 (1 adulto y 1 niño), contacto EN, cambio de selector a FR con título, tarifa US$105 y contacto FR. Growth-cycle v11 ACTIVE y archivos iguales al código, JWT conservado. No hubo reservas ni cargos reales."
 }
