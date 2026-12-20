@@ -1,0 +1,15 @@
+# Continuidad DEV CORE
+- Fecha: 2026-12-20T04:17:00-04:00
+- Rama: main
+- Último commit base verificado: `d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Inventario, memoria y recuperación de contexto comprobados; RPC privado y pruebas simuladas del panel y bot correctas.
+- Tarea activa: Ninguna resoluble registrada
+- Objetivo: Integrar DEV CORE al menú admin Telegram
+- Archivos modificados: AGENTS.md, .devcore/, scripts/devcore.py, devcore.js, admin-reservas.html, .assetsignore, .github/beditours-notifications/operations.ts, supabase/migrations/20261220081651_beditours_devcore_snapshot.sql, tests/devcore*, .github/workflows/devcore.yml
+- Cambios: Memoria, mapa inicial, RPC privado, módulo panel, consulta Telegram y pruebas específicas.
+- Pruebas: TEST_STATUS.json (solo resultados observados).
+- Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
+- Despliegue: Migración DEV CORE aplicada; panel y bot por verificar; no se repitieron pruebas globales.
+- Siguiente acción exacta: Desplegar actualización de beditours-operations idéntica al código probado; pedir comprobar /devcore real solo si necesario.
+- Archivos de continuación: .github/beditours-notifications/operations.ts, tests/devcore-telegram.mjs
+- Permisos/bloqueos: Ninguno registrado.

@@ -1,0 +1,42 @@
+name: DEV CORE · validación incremental
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.devcore/**'
+      - 'AGENTS.md'
+      - '.assetsignore'
+      - '.github/workflows/devcore.yml'
+      - 'scripts/devcore.py'
+      - 'tests/devcore*'
+      - 'devcore.js'
+      - 'admin-reservas.html'
+      - '.github/beditours-notifications/operations.ts'
+  pull_request:
+    paths:
+      - '.devcore/**'
+      - 'AGENTS.md'
+      - 'scripts/devcore.py'
+      - 'tests/devcore*'
+      - 'devcore.js'
+      - 'admin-reservas.html'
+      - '.github/beditours-notifications/operations.ts'
+permissions:
+  contents: read
+concurrency:
+  group: devcore-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python3 scripts/devcore.py check
+      - run: python3 tests/devcore.py
+      - run: git diff --exit-code -- .devcore
+      - run: node tests/devcore-ui.mjs && node tests/devcore-telegram.mjs
+      - run: node tests/social.mjs && node tests/social-telegram.mjs

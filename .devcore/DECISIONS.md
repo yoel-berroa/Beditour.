@@ -1,0 +1,24 @@
+# Decisiones aprobadas — vigentes al 20/12/2026
+Fuente: instrucciones del propietario previas y solicitud DEV CORE; confirmar concordancia con código antes de cambiar reglas, no inferir que todas están verificadas en producción.
+
+## Comercial (USD)
+| Excursión / origen | 0–3 | 4–8 | 9+ |
+|---|---:|---:|---:|
+| Saona desde Punta Cana o Bayahibe | 0 | 45 | 65 |
+| Saona desde Santo Domingo (mínimo 6 pagantes) | 0 | 65 | 95 |
+| Catalina / Santo Domingo City Tour desde Punta Cana o Bayahibe | 0 | 45 | 65 |
+| Samaná desde Punta Cana | 0 | 70 | 125 |
+Catalina y City Tour desde Bayahibe: taxi US$30 por grupo. Buggies Punta Cana: doble 75, familiar 120 por unidad; tres turnos, sin edades. Lancha privada: 2–4 1050; 5–8 1995; 9–12 2995; 13–16 3995. Barco privado: 1–10 2565; 11–20 3675; 21–30 4785; 31–40 5895; 41–50 6995; 51–60 7995. Menores 0–3 no cuentan para tarifa de lancha; transporte privado incluido en lancha. No alterar precios.
+
+## Reserva y pago
+- Regulares: reserva directa; efectivo/tarjeta/PayPal según configuración, opción tarjeta invitado habilitada sin exigir cuenta cuando PayPal la ofrece. Privadas: solicitud, disponibilidad confirmada por administrador, unidad asignada usando identificador estable, anticipo 40% solo después de aprobación. Se eliminó anticipo mínimo de 4 días del barco.
+- Saona: 999 cupos diarios para 365 días, cierre 23:59 día anterior. Catalina, Santo Domingo y buggies 23:59; Samaná y privadas 22:00. Zona America/Santo_Domingo. Excepciones 25/12 y 01/01; Catalina no sábados/domingo, Samaná no domingo. Última hora: WhatsApp y enlace especial, no abrir indiscriminadamente.
+- Datos necesarios: nombre, recogida, fecha, correo, WhatsApp, cantidades, método y estado. Prefijo internacional fácil. Mantener políticas de custodia privacidad.
+- Historial: se consideró ITBIS 18%, luego propietario ordenó olvidar impuesto y cobrar comisión de PayPal al cliente; precios base sin cambio. No modificar cobros ni asegurar condiciones del proveedor sin verificar normativa y contrato aplicables.
+
+## Diseño y operación
+Páginas independientes por excursión, precios visibles, imágenes reales con itinerario integrado (sin horas), tarjetas móviles 16:9, botón WhatsApp flotante, guía SEO. Buggies usa selector de unidad/turno; privadas selector único por grupo.
+Notificaciones inmediatas de recepción al administrador y cliente por Resend, alerta Telegram al dueño; contacto WhatsApp manual desde bot (sin API Business autorizada). No usar datos de clientes en pruebas.
+Servicios autorizados: GitHub, Cloudflare, Supabase, PayPal, Resend, Telegram; presupuesto adicional US$0. Mantener secretos solo en servicios seguros.
+SEO: motor autónomo existente, coordinado por Supabase Cron; frecuencia efectiva consultar INTEGRATIONS. Social AI: contenido propio, biblioteca, publicación bajo autorización explícita, derechos y QA privada; TikTok asistido. No cambiar modo ni permisos por cuenta propia.
+DEV CORE: memoria persistente, contexto selectivo, sin segundo coordinador, exactitud superior al ahorro. Repositorio público: exclusivamente información técnica no sensible; panel y bot protegidos.

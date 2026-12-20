@@ -1,0 +1,337 @@
+{
+  "verified_at": "2026-12-20T04:17:00-04:00",
+  "inventory": [
+    {
+      "schema": "beditour_private",
+      "name": "admin_emails",
+      "rls": true
+    },
+    {
+      "schema": "beditour_private",
+      "name": "blocks",
+      "rls": true
+    },
+    {
+      "schema": "beditour_private",
+      "name": "cutoffs",
+      "rls": true
+    },
+    {
+      "schema": "beditour_private",
+      "name": "last_minutes",
+      "rls": true
+    },
+    {
+      "schema": "beditour_private",
+      "name": "notifications",
+      "rls": true
+    },
+    {
+      "schema": "beditour_private",
+      "name": "vessels",
+      "rls": true
+    },
+    {
+      "schema": "bt_growth",
+      "name": "attribution",
+      "rls": true
+    },
+    {
+      "schema": "bt_growth",
+      "name": "checkpoints",
+      "rls": true
+    },
+    {
+      "schema": "bt_growth",
+      "name": "config",
+      "rls": true
+    },
+    {
+      "schema": "bt_growth",
+      "name": "index_history",
+      "rls": true
+    },
+    {
+      "schema": "bt_growth",
+      "name": "log",
+      "rls": true
+    },
+    {
+      "schema": "bt_growth",
+      "name": "observations",
+      "rls": true
+    },
+    {
+      "schema": "bt_growth",
+      "name": "pages",
+      "rls": true
+    },
+    {
+      "schema": "bt_growth",
+      "name": "readings",
+      "rls": true
+    },
+    {
+      "schema": "bt_growth",
+      "name": "runs",
+      "rls": true
+    },
+    {
+      "schema": "bt_growth",
+      "name": "sessions",
+      "rls": true
+    },
+    {
+      "schema": "bt_growth",
+      "name": "tasks",
+      "rls": true
+    },
+    {
+      "schema": "bt_growth",
+      "name": "usage",
+      "rls": true
+    },
+    {
+      "schema": "bt_notify",
+      "name": "bot_updates",
+      "rls": true
+    },
+    {
+      "schema": "bt_notify",
+      "name": "calls",
+      "rls": true
+    },
+    {
+      "schema": "bt_notify",
+      "name": "config",
+      "rls": true
+    },
+    {
+      "schema": "bt_notify",
+      "name": "contact",
+      "rls": true
+    },
+    {
+      "schema": "bt_notify",
+      "name": "events",
+      "rls": true
+    },
+    {
+      "schema": "bt_notify",
+      "name": "history",
+      "rls": true
+    },
+    {
+      "schema": "bt_notify",
+      "name": "jobs",
+      "rls": true
+    },
+    {
+      "schema": "bt_notify",
+      "name": "prompts",
+      "rls": true
+    },
+    {
+      "schema": "bt_social",
+      "name": "audit",
+      "rls": true
+    },
+    {
+      "schema": "bt_social",
+      "name": "config",
+      "rls": true
+    },
+    {
+      "schema": "bt_social",
+      "name": "connections",
+      "rls": true
+    },
+    {
+      "schema": "bt_social",
+      "name": "creative_jobs",
+      "rls": true
+    },
+    {
+      "schema": "bt_social",
+      "name": "delivery_claims",
+      "rls": true
+    },
+    {
+      "schema": "bt_social",
+      "name": "drafts",
+      "rls": true
+    },
+    {
+      "schema": "bt_social",
+      "name": "editorial_config",
+      "rls": true
+    },
+    {
+      "schema": "bt_social",
+      "name": "editorial_topics",
+      "rls": true
+    },
+    {
+      "schema": "bt_social",
+      "name": "media",
+      "rls": true
+    },
+    {
+      "schema": "bt_social",
+      "name": "metrics",
+      "rls": true
+    },
+    {
+      "schema": "bt_social",
+      "name": "post_attribution",
+      "rls": true
+    },
+    {
+      "schema": "bt_social",
+      "name": "post_metrics",
+      "rls": true
+    },
+    {
+      "schema": "bt_social",
+      "name": "research_snapshots",
+      "rls": true
+    },
+    {
+      "schema": "bt_social",
+      "name": "runs",
+      "rls": true
+    },
+    {
+      "schema": "bt_social",
+      "name": "telegram_intents",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "beditour_paypal_sandbox_orders",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "beditour_reservations",
+      "rls": true
+    },
+    {
+      "schema": "public",
+      "name": "beditour_saona_capacity",
+      "rls": true
+    },
+    {
+      "schema": "bt_devcore",
+      "name": "snapshot",
+      "rls": true
+    }
+  ],
+  "migrations_live": [
+    {
+      "version": "20261218053324",
+      "name": "beditour_reservations_and_admin_access"
+    },
+    {
+      "version": "20261218062021",
+      "name": "beditour_saona_capacity_control"
+    },
+    {
+      "version": "20261218062050",
+      "name": "beditour_saona_capacity_lock_privileges"
+    },
+    {
+      "version": "20261218063156",
+      "name": "beditour_saona_direct_booking"
+    },
+    {
+      "version": "20261218064140",
+      "name": "beditour_paypal_sandbox_orders"
+    },
+    {
+      "version": "20261218184312",
+      "name": "beditour_booking_channels_and_tour_pricing"
+    },
+    {
+      "version": "20261218232955",
+      "name": "beditour_live_paypal_receipts"
+    },
+    {
+      "version": "20261218234955",
+      "name": "enforce_recurring_tour_departures"
+    },
+    {
+      "version": "20261219042655",
+      "name": "beditour_availability"
+    },
+    {
+      "version": "20261219045215",
+      "name": "beditours_growth"
+    },
+    {
+      "version": "20261219050146",
+      "name": "growth_checkpoints"
+    },
+    {
+      "version": "20261219143038",
+      "name": "growth_insights"
+    },
+    {
+      "version": "20261219144738",
+      "name": "growth_index_evidence"
+    },
+    {
+      "version": "20261220031358",
+      "name": "paypal_guest_card_checkout_method"
+    },
+    {
+      "version": "20261220033200",
+      "name": "beditours_social_ai_core"
+    },
+    {
+      "version": "20261220035053",
+      "name": "beditours_social_private_dispatch"
+    },
+    {
+      "version": "20261220035501",
+      "name": "beditours_social_delivery_gate"
+    },
+    {
+      "version": "20261220040834",
+      "name": "beditours_social_telegram_control"
+    },
+    {
+      "version": "20261220042004",
+      "name": "beditours_social_telegram_config_fix"
+    },
+    {
+      "version": "20261220042127",
+      "name": "beditours_social_config_where_guard"
+    },
+    {
+      "version": "20261220043800",
+      "name": "beditours_social_editorial_creative_engine"
+    },
+    {
+      "version": "20261220044156",
+      "name": "beditours_social_adaptive_planner"
+    },
+    {
+      "version": "20261220044305",
+      "name": "beditours_social_editorial_caption_fix"
+    },
+    {
+      "version": "20261220044340",
+      "name": "beditours_social_render_only_diagnostic"
+    },
+    {
+      "version": "20261220044648",
+      "name": "beditours_social_recurring_private_qa"
+    },
+    {
+      "version": "20261220081651",
+      "name": "beditours_devcore_snapshot"
+    }
+  ],
+  "note": "Inventario de esquema sin filas de clientes. Migraciones en repositorio y live pueden diferir; no reejecutar migraciones históricas."
+}

@@ -1,0 +1,786 @@
+{
+  "version": 1,
+  "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a",
+  "modules": [
+    {
+      "id": "ai-core",
+      "nombre": "BEDITOURS AI 2.0",
+      "proposito": "Coordinar crecimiento orgánico y sus motores",
+      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "archivos": [
+        "supabase/functions/growth-cycle",
+        "crecimiento.js",
+        "medicion.js"
+      ],
+      "componentes": [
+        "supabase/functions/growth-cycle",
+        "crecimiento.js",
+        "medicion.js"
+      ],
+      "funciones": [
+        "controller.ts",
+        "intelligence",
+        "demand",
+        "featureDraft"
+      ],
+      "rutas_web": [
+        "/admin-reservas#growth"
+      ],
+      "tablas": [
+        "bt_growth.attribution",
+        "bt_growth.checkpoints",
+        "bt_growth.config",
+        "bt_growth.index_history",
+        "bt_growth.log",
+        "bt_growth.observations",
+        "bt_growth.pages",
+        "bt_growth.readings",
+        "bt_growth.runs",
+        "bt_growth.sessions",
+        "bt_growth.tasks",
+        "bt_growth.usage"
+      ],
+      "apis": [
+        "Supabase RPC",
+        "Cloudflare",
+        "Search Console"
+      ],
+      "dependencias": [
+        "seo",
+        "infrastructure"
+      ],
+      "automatizaciones": [
+        "beditours-growth 0,5,15,35 * * * *"
+      ],
+      "pruebas": [
+        "tests/growth-controller.ts",
+        "tests/growth.sql",
+        "tests/growth_ui.py"
+      ],
+      "ultima_modificacion": null,
+      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "tareas_pendientes": [
+        "OP-01"
+      ],
+      "documentacion": ".devcore/modules/ai-core.md",
+      "documentacion_reutilizada": [
+        "supabase/GROWTH.md",
+        "supabase/INFORME-AI-2.0.md"
+      ],
+      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+    },
+    {
+      "id": "seo",
+      "nombre": "SEO y guías",
+      "proposito": "Contenido informativo, sitemap, medición y evidencias de indexación",
+      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "archivos": [
+        "guias.html",
+        "sitemap.xml",
+        "robots.txt",
+        "medicion.js",
+        "supabase/functions/growth-cycle/analysis.ts",
+        "supabase/functions/growth-cycle/sources.ts",
+        "guia-excursiones-punta-cana-en-familia.html",
+        "guia-que-ver-en-santo-domingo.html",
+        "guia-recogida-punta-cana-bayahibe.html",
+        "guia-samana-o-santo-domingo.html",
+        "guia-saona-o-catalina.html"
+      ],
+      "componentes": [
+        "guias.html",
+        "sitemap.xml",
+        "robots.txt",
+        "medicion.js",
+        "supabase/functions/growth-cycle/analysis.ts",
+        "supabase/functions/growth-cycle/sources.ts",
+        "guia-excursiones-punta-cana-en-familia.html",
+        "guia-que-ver-en-santo-domingo.html",
+        "guia-recogida-punta-cana-bayahibe.html",
+        "guia-samana-o-santo-domingo.html",
+        "guia-saona-o-catalina.html"
+      ],
+      "funciones": [
+        "editorial",
+        "demand",
+        "decideAB"
+      ],
+      "rutas_web": [
+        "/guias",
+        "/sitemap.xml"
+      ],
+      "tablas": [
+        "bt_growth.attribution",
+        "bt_growth.checkpoints",
+        "bt_growth.config",
+        "bt_growth.index_history",
+        "bt_growth.log",
+        "bt_growth.observations",
+        "bt_growth.pages",
+        "bt_growth.readings",
+        "bt_growth.runs",
+        "bt_growth.sessions",
+        "bt_growth.tasks",
+        "bt_growth.usage"
+      ],
+      "apis": [
+        "Search Console",
+        "Cloudflare"
+      ],
+      "dependencias": [
+        "ai-core"
+      ],
+      "automatizaciones": [
+        "Mismo ciclo de growth"
+      ],
+      "pruebas": [
+        "tests/growth-controller.ts",
+        "tests/growth.sql",
+        "tests/growth_ui.py",
+        "tests/catalog.py"
+      ],
+      "ultima_modificacion": null,
+      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "tareas_pendientes": [
+        "OP-01"
+      ],
+      "documentacion": ".devcore/modules/seo.md",
+      "documentacion_reutilizada": [
+        "supabase/GROWTH.md"
+      ],
+      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+    },
+    {
+      "id": "social-ai",
+      "nombre": "BEDITOURS SOCIAL AI 1.0",
+      "proposito": "Biblioteca, editorial, contenido propio, conexiones, control de publicaciones",
+      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "archivos": [
+        "social.js",
+        "social.css",
+        "supabase/functions/social-cycle",
+        "supabase/migrations/20261220033200_beditours_social_ai_core.sql",
+        "supabase/migrations/20261220043800_beditours_social_editorial_creative_engine.sql",
+        "supabase/migrations/20261220044648_beditours_social_recurring_private_qa.sql"
+      ],
+      "componentes": [
+        "social.js",
+        "social.css",
+        "supabase/functions/social-cycle",
+        "supabase/migrations/20261220033200_beditours_social_ai_core.sql",
+        "supabase/migrations/20261220043800_beditours_social_editorial_creative_engine.sql",
+        "supabase/migrations/20261220044648_beditours_social_recurring_private_qa.sql"
+      ],
+      "funciones": [
+        "createNext",
+        "privateTests",
+        "publishDue",
+        "makeGraphic",
+        "makeReel"
+      ],
+      "rutas_web": [
+        "/admin-reservas#social"
+      ],
+      "tablas": [
+        "bt_social.audit",
+        "bt_social.config",
+        "bt_social.connections",
+        "bt_social.creative_jobs",
+        "bt_social.delivery_claims",
+        "bt_social.drafts",
+        "bt_social.editorial_config",
+        "bt_social.editorial_topics",
+        "bt_social.media",
+        "bt_social.metrics",
+        "bt_social.post_attribution",
+        "bt_social.post_metrics",
+        "bt_social.research_snapshots",
+        "bt_social.runs",
+        "bt_social.telegram_intents"
+      ],
+      "apis": [
+        "Meta Graph API",
+        "Supabase Storage",
+        "Telegram",
+        "TikTok asistido"
+      ],
+      "dependencias": [
+        "telegram",
+        "infrastructure",
+        "ai-core"
+      ],
+      "automatizaciones": [
+        "beditours-social 17 * * * *"
+      ],
+      "pruebas": [
+        "tests/social.mjs",
+        "tests/social-telegram.mjs",
+        "tests/social-delivery.mjs",
+        "tests/social-creative.mjs"
+      ],
+      "ultima_modificacion": null,
+      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "tareas_pendientes": [
+        "OP-02"
+      ],
+      "documentacion": ".devcore/modules/social-ai.md",
+      "documentacion_reutilizada": [
+        "supabase/SOCIAL.md"
+      ],
+      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+    },
+    {
+      "id": "reservations",
+      "nombre": "Reservas y catálogo",
+      "proposito": "Disponibilidad, cupos, precios, formularios, privadas y catálogo",
+      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "archivos": [
+        "index.html",
+        "isla-saona.html",
+        "isla-catalina.html",
+        "santo-domingo.html",
+        "samana.html",
+        "buggy.html",
+        "lancha-privada.html",
+        "barco-privado.html",
+        "reservar.js",
+        "salidas.js",
+        "telefono.js",
+        "reservar.css",
+        "salidas.css",
+        "telefono.css",
+        "supabase/functions/create-reservation",
+        "supabase/functions/saona-availability",
+        "supabase/migrations/20261219042655_beditour_availability.sql"
+      ],
+      "componentes": [
+        "index.html",
+        "isla-saona.html",
+        "isla-catalina.html",
+        "santo-domingo.html",
+        "samana.html",
+        "buggy.html",
+        "lancha-privada.html",
+        "barco-privado.html",
+        "reservar.js",
+        "salidas.js",
+        "telefono.js",
+        "reservar.css",
+        "salidas.css",
+        "telefono.css",
+        "supabase/functions/create-reservation",
+        "supabase/functions/saona-availability",
+        "supabase/migrations/20261219042655_beditour_availability.sql"
+      ],
+      "funciones": [
+        "quote",
+        "create-reservation",
+        "saona-availability"
+      ],
+      "rutas_web": [
+        "/",
+        "/isla-saona",
+        "/isla-catalina",
+        "/santo-domingo",
+        "/samana",
+        "/buggy",
+        "/lancha-privada",
+        "/barco-privado"
+      ],
+      "tablas": [
+        "public.beditour_reservations",
+        "public.beditour_saona_capacity",
+        "beditour_private.blocks",
+        "beditour_private.cutoffs",
+        "beditour_private.last_minutes",
+        "beditour_private.notifications",
+        "beditour_private.vessels"
+      ],
+      "apis": [
+        "create-reservation",
+        "saona-availability"
+      ],
+      "dependencias": [
+        "payments",
+        "notifications"
+      ],
+      "automatizaciones": [],
+      "pruebas": [
+        "tests/reservas.sql",
+        "tests/catalog.py",
+        "tests/ui.py"
+      ],
+      "ultima_modificacion": null,
+      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "tareas_pendientes": [
+        "OP-03"
+      ],
+      "documentacion": ".devcore/modules/reservations.md",
+      "documentacion_reutilizada": [
+        "supabase/README.md"
+      ],
+      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+    },
+    {
+      "id": "payments",
+      "nombre": "Pagos",
+      "proposito": "Cobro regular, anticipo privado, recibos y sandbox",
+      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "archivos": [
+        "pago.html",
+        "pago.js",
+        "opciones-pago.css",
+        "supabase/functions/paypal-live",
+        "supabase/functions/paypal-sandbox-checkout",
+        "supabase/migrations/20261219231500_paypal_guest_card.sql"
+      ],
+      "componentes": [
+        "pago.html",
+        "pago.js",
+        "opciones-pago.css",
+        "supabase/functions/paypal-live",
+        "supabase/functions/paypal-sandbox-checkout",
+        "supabase/migrations/20261219231500_paypal_guest_card.sql"
+      ],
+      "funciones": [
+        "credential",
+        "paypal",
+        "approval"
+      ],
+      "rutas_web": [
+        "/pago"
+      ],
+      "tablas": [
+        "public.beditour_reservations",
+        "public.beditour_paypal_sandbox_orders"
+      ],
+      "apis": [
+        "PayPal Live",
+        "PayPal Sandbox"
+      ],
+      "dependencias": [
+        "reservations"
+      ],
+      "automatizaciones": [],
+      "pruebas": [
+        "tests/payments.mjs",
+        "tests/reservas.sql",
+        "tests/ui.py"
+      ],
+      "ultima_modificacion": null,
+      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "tareas_pendientes": [
+        "OP-03"
+      ],
+      "documentacion": ".devcore/modules/payments.md",
+      "documentacion_reutilizada": [
+        "supabase/README.md"
+      ],
+      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+    },
+    {
+      "id": "telegram",
+      "nombre": "Bot de Telegram",
+      "proposito": "Operaciones administrativas y menú propietario, Social AI, DEV CORE",
+      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "archivos": [
+        ".github/beditours-notifications/operations.ts"
+      ],
+      "componentes": [
+        ".github/beditours-notifications/operations.ts"
+      ],
+      "funciones": [
+        "allowed",
+        "handle",
+        "say",
+        "socialAction"
+      ],
+      "rutas_web": [],
+      "tablas": [
+        "bt_notify.bot_updates",
+        "bt_notify.calls",
+        "bt_notify.config",
+        "bt_notify.contact",
+        "bt_notify.events",
+        "bt_notify.history",
+        "bt_notify.jobs",
+        "bt_notify.prompts",
+        "bt_devcore.snapshot"
+      ],
+      "apis": [
+        "Telegram Bot API",
+        "Supabase RPC"
+      ],
+      "dependencias": [
+        "notifications",
+        "social-ai",
+        "devcore"
+      ],
+      "automatizaciones": [
+        "Webhook existente; sin nuevo ciclo"
+      ],
+      "pruebas": [
+        "tests/social.mjs",
+        "tests/social-telegram.mjs",
+        "tests/devcore-telegram.mjs"
+      ],
+      "ultima_modificacion": null,
+      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "tareas_pendientes": [
+        "DC-04"
+      ],
+      "documentacion": ".devcore/modules/telegram.md",
+      "documentacion_reutilizada": [
+        ".github/beditours-notifications/README.md",
+        "supabase/SOCIAL.md"
+      ],
+      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+    },
+    {
+      "id": "notifications",
+      "nombre": "Notificaciones",
+      "proposito": "Cola y despacho, correo cliente/admin, alertas del propietario",
+      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "archivos": [
+        ".github/beditours-notifications/dispatcher.ts",
+        ".github/beditours-notifications/events.mjs",
+        ".github/beditours-notifications/estado.sql",
+        "supabase/functions/booking-notices"
+      ],
+      "componentes": [
+        ".github/beditours-notifications/dispatcher.ts",
+        ".github/beditours-notifications/events.mjs",
+        ".github/beditours-notifications/estado.sql",
+        "supabase/functions/booking-notices"
+      ],
+      "funciones": [
+        "deliver",
+        "dispatcher"
+      ],
+      "rutas_web": [],
+      "tablas": [
+        "bt_notify.bot_updates",
+        "bt_notify.calls",
+        "bt_notify.config",
+        "bt_notify.contact",
+        "bt_notify.events",
+        "bt_notify.history",
+        "bt_notify.jobs",
+        "bt_notify.prompts",
+        "beditour_private.notifications"
+      ],
+      "apis": [
+        "Resend",
+        "Telegram",
+        "booking-notices"
+      ],
+      "dependencias": [
+        "reservations",
+        "telegram"
+      ],
+      "automatizaciones": [
+        "bt-notify-recovery * * * * *"
+      ],
+      "pruebas": [
+        ".github/beditours-notifications/test.mjs",
+        "tests/payments.mjs"
+      ],
+      "ultima_modificacion": null,
+      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "tareas_pendientes": [
+        "OP-03"
+      ],
+      "documentacion": ".devcore/modules/notifications.md",
+      "documentacion_reutilizada": [
+        ".github/beditours-notifications/README.md",
+        "supabase/README.md"
+      ],
+      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+    },
+    {
+      "id": "control-center",
+      "nombre": "Centro de Control Unificado (panel existente)",
+      "proposito": "Panel administrativo con reservas, AI, Social, notificaciones y DEV CORE",
+      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "archivos": [
+        "admin-reservas.html",
+        "crecimiento.js",
+        "social.js",
+        "devcore.js"
+      ],
+      "componentes": [
+        "admin-reservas.html",
+        "crecimiento.js",
+        "social.js",
+        "devcore.js"
+      ],
+      "funciones": [
+        "enter",
+        "showLogin",
+        "openGrowth",
+        "openSocial",
+        "openDevcore"
+      ],
+      "rutas_web": [
+        "/admin-reservas",
+        "/admin-reservas#growth",
+        "/admin-reservas#social",
+        "/admin-reservas#devcore"
+      ],
+      "tablas": [
+        "public.beditour_reservations",
+        "bt_devcore.snapshot"
+      ],
+      "apis": [
+        "Supabase Auth",
+        "Supabase RPC"
+      ],
+      "dependencias": [
+        "reservations",
+        "ai-core",
+        "social-ai",
+        "notifications",
+        "devcore"
+      ],
+      "automatizaciones": [],
+      "pruebas": [
+        "tests/ui.py",
+        "tests/growth_ui.py",
+        "tests/devcore-ui.mjs"
+      ],
+      "ultima_modificacion": null,
+      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "tareas_pendientes": [
+        "DC-05"
+      ],
+      "documentacion": ".devcore/modules/control-center.md",
+      "documentacion_reutilizada": [
+        "supabase/GROWTH.md",
+        "supabase/SOCIAL.md"
+      ],
+      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+    },
+    {
+      "id": "infrastructure",
+      "nombre": "Infraestructura",
+      "proposito": "GitHub main, Cloudflare estático, Supabase Postgres y Edge",
+      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "archivos": [
+        ".assetsignore",
+        "_headers",
+        "supabase/migrations",
+        "supabase/functions"
+      ],
+      "componentes": [
+        ".assetsignore",
+        "_headers",
+        "supabase/migrations",
+        "supabase/functions"
+      ],
+      "funciones": [
+        "booking-notices",
+        "paypal-sandbox-check",
+        "saona-availability",
+        "beditours-operations",
+        "beditours-dispatch",
+        "create-reservation",
+        "paypal-live",
+        "social-cycle",
+        "growth-cycle",
+        "paypal-sandbox-checkout"
+      ],
+      "rutas_web": [
+        "/"
+      ],
+      "tablas": [],
+      "apis": [
+        "GitHub",
+        "Cloudflare",
+        "Supabase"
+      ],
+      "dependencias": [],
+      "automatizaciones": [
+        "beditours-growth: 0,5,15,35 * * * *",
+        "beditours-social: 17 * * * *",
+        "bt-notify-recovery: * * * * *"
+      ],
+      "pruebas": [
+        "tests/catalog.py"
+      ],
+      "ultima_modificacion": null,
+      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "tareas_pendientes": [
+        "DC-05"
+      ],
+      "documentacion": ".devcore/modules/infrastructure.md",
+      "documentacion_reutilizada": [
+        "supabase/README.md",
+        "supabase/GROWTH.md"
+      ],
+      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+    },
+    {
+      "id": "security",
+      "nombre": "Seguridad",
+      "proposito": "Autenticación administrativa, RLS y separación de secretos",
+      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "archivos": [
+        "_headers",
+        ".assetsignore",
+        "admin-reservas.html",
+        ".github/beditours-notifications/operations.ts",
+        "supabase/migrations/20261220081651_beditours_devcore_snapshot.sql"
+      ],
+      "componentes": [
+        "_headers",
+        ".assetsignore",
+        "admin-reservas.html",
+        ".github/beditours-notifications/operations.ts",
+        "supabase/migrations/20261220081651_beditours_devcore_snapshot.sql"
+      ],
+      "funciones": [
+        "beditour_admin_access",
+        "allowed",
+        "beditour_devcore_admin",
+        "beditour_devcore_bot"
+      ],
+      "rutas_web": [],
+      "tablas": [
+        "beditour_private.admin_emails",
+        "bt_devcore.snapshot"
+      ],
+      "apis": [
+        "Supabase Auth"
+      ],
+      "dependencias": [
+        "infrastructure"
+      ],
+      "automatizaciones": [],
+      "pruebas": [
+        "tests/social.mjs",
+        "tests/devcore-telegram.mjs",
+        "tests/devcore-ui.mjs"
+      ],
+      "ultima_modificacion": null,
+      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "tareas_pendientes": [
+        "DC-05"
+      ],
+      "documentacion": ".devcore/modules/security.md",
+      "documentacion_reutilizada": [
+        "supabase/README.md",
+        "supabase/SOCIAL.md"
+      ],
+      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+    },
+    {
+      "id": "maintenance",
+      "nombre": "Mantenimiento",
+      "proposito": "Pruebas incrementales y seguimiento de tareas",
+      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "archivos": [
+        "tests",
+        "scripts/devcore.py",
+        "AGENTS.md",
+        ".github/workflows/devcore.yml"
+      ],
+      "componentes": [
+        "tests",
+        "scripts/devcore.py",
+        "AGENTS.md"
+      ],
+      "funciones": [
+        "refresh",
+        "check",
+        "next"
+      ],
+      "rutas_web": [],
+      "tablas": [],
+      "apis": [],
+      "dependencias": [
+        "devcore"
+      ],
+      "automatizaciones": [
+        "Validación local por evento de desarrollo",
+        "GitHub Actions: validación por cambio relevante (ejecución remota por confirmar)"
+      ],
+      "pruebas": [
+        "tests/catalog.py",
+        "tests/ui.py",
+        "tests/payments.mjs"
+      ],
+      "ultima_modificacion": null,
+      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "tareas_pendientes": [],
+      "documentacion": ".devcore/modules/maintenance.md",
+      "documentacion_reutilizada": [],
+      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+    },
+    {
+      "id": "devcore",
+      "nombre": "DEV CORE 1.0",
+      "proposito": "Memoria persistente, tareas, mapa, handoff y snapshot administrativo",
+      "estado": "Código localizado; despliegue de función comprobado cuando aplica; operación integral no revalidada",
+      "archivos": [
+        "AGENTS.md",
+        ".devcore",
+        "scripts/devcore.py",
+        "devcore.js",
+        "supabase/migrations/20261220081651_beditours_devcore_snapshot.sql",
+        ".github/beditours-notifications/operations.ts",
+        "admin-reservas.html",
+        ".github/workflows/devcore.yml"
+      ],
+      "componentes": [
+        "AGENTS.md",
+        ".devcore",
+        "scripts/devcore.py",
+        "devcore.js",
+        "supabase/migrations/20261220081651_beditours_devcore_snapshot.sql",
+        ".github/beditours-notifications/operations.ts",
+        "admin-reservas.html"
+      ],
+      "funciones": [
+        "refresh",
+        "check",
+        "choose",
+        "snapshot",
+        "openDevcore"
+      ],
+      "rutas_web": [
+        "/admin-reservas#devcore"
+      ],
+      "tablas": [
+        "bt_devcore.snapshot"
+      ],
+      "apis": [
+        "beditour_devcore_admin",
+        "beditour_devcore_bot",
+        "beditour_devcore_publish"
+      ],
+      "dependencias": [
+        "control-center",
+        "telegram",
+        "security"
+      ],
+      "automatizaciones": [
+        "Sin cron; al terminar tarea refresh/check y sincronizar con SHA",
+        "GitHub Actions: validación por cambio relevante (ejecución remota por confirmar)"
+      ],
+      "pruebas": [
+        "tests/devcore-ui.mjs",
+        "tests/devcore-telegram.mjs",
+        "tests/devcore.py"
+      ],
+      "ultima_modificacion": null,
+      "ultima_verificacion": "2026-12-20T04:17:00-04:00",
+      "tareas_pendientes": [
+        "DC-04",
+        "DC-05"
+      ],
+      "documentacion": ".devcore/modules/devcore.md",
+      "documentacion_reutilizada": [],
+      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+    }
+  ]
+}

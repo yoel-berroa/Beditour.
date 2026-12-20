@@ -1,0 +1,192 @@
+[
+  {
+    "id": "DC-01",
+    "modulo": "devcore",
+    "descripcion": "Inventario inicial y memoria modular",
+    "prioridad": "Alta",
+    "estado": "Verificada",
+    "dependencias": [],
+    "archivos": [
+      ".devcore/PROJECT_MAP.json",
+      ".devcore/DATABASE_MAP.json",
+      ".devcore/DECISIONS.md"
+    ],
+    "criterios_aceptacion": [
+      "Mapa con rutas existentes; inventario Git y Supabase comprobado"
+    ],
+    "pruebas_requeridas": [
+      "scripts/devcore.py check"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-20T04:17:00-04:00",
+    "siguiente_accion": "No repetir; usar la memoria incremental."
+  },
+  {
+    "id": "DC-02",
+    "modulo": "devcore",
+    "descripcion": "Script determinista y recuperación de contexto",
+    "prioridad": "Alta",
+    "estado": "Verificada",
+    "dependencias": [
+      "DC-01"
+    ],
+    "archivos": [
+      "scripts/devcore.py",
+      "tests/devcore.py",
+      "AGENTS.md"
+    ],
+    "criterios_aceptacion": [
+      "Seleccionar tarea por dependencias/prioridad; regenerar inicio y validar mapa"
+    ],
+    "pruebas_requeridas": [
+      "python tests/devcore.py"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-20T04:17:00-04:00",
+    "siguiente_accion": "Usar scripts/devcore.py next/refresh/check en sesiones futuras."
+  },
+  {
+    "id": "DC-03",
+    "modulo": "devcore",
+    "descripcion": "Snapshot privado y permisos RPC",
+    "prioridad": "Crítica",
+    "estado": "Verificada",
+    "dependencias": [],
+    "archivos": [
+      "supabase/migrations/20261220081651_beditours_devcore_snapshot.sql"
+    ],
+    "criterios_aceptacion": [
+      "RLS, anónimo sin acceso, admin guard, bot/servicio restringidos"
+    ],
+    "pruebas_requeridas": [
+      "Consulta de privilegios real y roles"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-20T04:17:00-04:00",
+    "siguiente_accion": "Publicar snapshot tras confirmar commit."
+  },
+  {
+    "id": "DC-04",
+    "modulo": "telegram",
+    "descripcion": "Integrar DEV CORE al menú admin Telegram",
+    "prioridad": "Alta",
+    "estado": "Implementada",
+    "dependencias": [
+      "DC-03"
+    ],
+    "archivos": [
+      ".github/beditours-notifications/operations.ts",
+      "tests/devcore-telegram.mjs"
+    ],
+    "criterios_aceptacion": [
+      "Conservar autenticación y deduplicación; comandos solo consulta; desplegar fuente exacta; probar propietario"
+    ],
+    "pruebas_requeridas": [
+      "node tests/devcore-telegram.mjs",
+      "node tests/social.mjs",
+      "node tests/social-telegram.mjs"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-20T04:17:00-04:00",
+    "siguiente_accion": "Desplegar actualización de beditours-operations idéntica al código probado; pedir comprobar /devcore real solo si necesario."
+  },
+  {
+    "id": "DC-05",
+    "modulo": "control-center",
+    "descripcion": "Integrar DEV CORE al panel privado y verificar entrega",
+    "prioridad": "Alta",
+    "estado": "Implementada",
+    "dependencias": [
+      "DC-02",
+      "DC-03"
+    ],
+    "archivos": [
+      "admin-reservas.html",
+      "devcore.js",
+      ".assetsignore"
+    ],
+    "criterios_aceptacion": [
+      "Panel tras login; snapshot actualizado; exclusiones; sitio servido y acceso admin observado"
+    ],
+    "pruebas_requeridas": [
+      "node tests/devcore-ui.mjs",
+      "Verificar Cloudflare y sesión real"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-20T04:17:00-04:00",
+    "siguiente_accion": "Confirmar código en main, sincronizar SHA y comprobar https://beditours.com/admin-reservas#devcore tras autenticar."
+  },
+  {
+    "id": "OP-01",
+    "modulo": "ai-core",
+    "descripcion": "Comprobar indicadores y ciclos SEO recientes en el Centro de Control",
+    "prioridad": "Media",
+    "estado": "Pendiente",
+    "dependencias": [
+      "DC-02"
+    ],
+    "archivos": [
+      "crecimiento.js",
+      "supabase/GROWTH.md"
+    ],
+    "criterios_aceptacion": [
+      "Leer solo último ciclo y evidencia de indexación; distinguir datos faltantes de cero"
+    ],
+    "pruebas_requeridas": [
+      "tests/growth-controller.ts",
+      "Consulta agregada limitada"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-20T04:17:00-04:00",
+    "siguiente_accion": "Leer START_HERE y módulo ai-core; consultar último run y páginas indexadas, sin auditoría global."
+  },
+  {
+    "id": "OP-02",
+    "modulo": "social-ai",
+    "descripcion": "Verificar salida del motor original y siguiente publicación programada",
+    "prioridad": "Media",
+    "estado": "Pendiente",
+    "dependencias": [
+      "DC-02"
+    ],
+    "archivos": [
+      "supabase/SOCIAL.md",
+      "supabase/functions/social-cycle/index.ts"
+    ],
+    "criterios_aceptacion": [
+      "Comprobar creación original, QA vigente y resultado del siguiente ciclo autorizado; no publicar pruebas públicas"
+    ],
+    "pruebas_requeridas": [
+      "tests/social-creative.mjs",
+      "Consulta limitada estado de ejecución"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-20T04:17:00-04:00",
+    "siguiente_accion": "Consultar última ejecución social y borradores programados; no cambiar autorización."
+  },
+  {
+    "id": "OP-03",
+    "modulo": "payments",
+    "descripcion": "Validar reserva regular con tarjeta invitada y flujo privado sin cobro real",
+    "prioridad": "Media",
+    "estado": "Pendiente",
+    "dependencias": [
+      "DC-02"
+    ],
+    "archivos": [
+      "pago.js",
+      "reservar.js",
+      "tests/payments.mjs"
+    ],
+    "criterios_aceptacion": [
+      "Regulares pago directo; privadas no pagan antes de aprobación; tarjeta invitada según PayPal"
+    ],
+    "pruebas_requeridas": [
+      "node tests/payments.mjs",
+      "Prueba sandbox/mocks"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-20T04:17:00-04:00",
+    "siguiente_accion": "Ejecutar pruebas de pago/formulario afectadas y verificar guest card sin cargo real."
+  }
+]

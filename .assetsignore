@@ -1,3 +1,7 @@
 supabase/
 tests/
 .assetsignore
+AGENTS.md
+.devcore/
+scripts/
+.github/

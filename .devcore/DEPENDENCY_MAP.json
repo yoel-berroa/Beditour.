@@ -1,0 +1,68 @@
+{
+  "runtime": {
+    "frontend": "HTML CSS JS, Sin build npm detectado",
+    "edge": "Deno / TypeScript",
+    "database": "Supabase Postgres 17",
+    "tools": "Python 3 estándar + Node 24 para pruebas; Playwright opcional existente"
+  },
+  "direct": {
+    "ai-core": [
+      "seo",
+      "infrastructure"
+    ],
+    "seo": [
+      "ai-core"
+    ],
+    "social-ai": [
+      "telegram",
+      "infrastructure",
+      "ai-core"
+    ],
+    "reservations": [
+      "payments",
+      "notifications"
+    ],
+    "payments": [
+      "reservations"
+    ],
+    "telegram": [
+      "notifications",
+      "social-ai",
+      "devcore"
+    ],
+    "notifications": [
+      "reservations",
+      "telegram"
+    ],
+    "control-center": [
+      "reservations",
+      "ai-core",
+      "social-ai",
+      "notifications",
+      "devcore"
+    ],
+    "infrastructure": [],
+    "security": [
+      "infrastructure"
+    ],
+    "maintenance": [
+      "devcore"
+    ],
+    "devcore": [
+      "control-center",
+      "telegram",
+      "security"
+    ]
+  },
+  "external": [
+    "GitHub",
+    "Cloudflare",
+    "Supabase",
+    "PayPal",
+    "Resend",
+    "Telegram",
+    "Meta",
+    "Search Console"
+  ],
+  "note": "Sin dependencia nueva de pago ni paquete para DEV CORE."
+}

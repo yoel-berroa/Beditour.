@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "id": "LIMIT-01",
+      "estado": "Abierta",
+      "descripcion": "Repositorio GitHub público; memoria contiene documentación no sensible, nunca detalles privados. Considerar cambio de visibilidad con autorización y verificar Cloudflare."
+    },
+    {
+      "id": "LIMIT-02",
+      "estado": "Abierta",
+      "descripcion": "No se dispone de telemetría autorizada de consumo real de tokens; indicadores indirectos solamente."
+    },
+    {
+      "id": "LIMIT-03",
+      "estado": "Abierta",
+      "descripcion": "La publicación y el acceso real autenticado del panel deben verificarse; código y despliegue no son equivalentes."
+    },
+    {
+      "id": "LIMIT-04",
+      "estado": "Abierta",
+      "descripcion": "La vigencia de autorización y publicación social real debe consultarse en su ciclo; no inferir de la función activa."
+    }
+  ]
+}

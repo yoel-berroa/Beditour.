@@ -38,7 +38,8 @@ const groups=[
  [["Ventas día","day"],["Semana","week"],["Mes","month"]],
  [["Cobros y saldos","balance"],["Notificaciones","stats"]],
  [["Sistema y SEO","seo"],["Guías","guides"],["Tráfico","traffic"]],
- [["Alertas y errores","errors"],["Social AI","social"]]
+ [["Alertas y errores","errors"],["Social AI","social"]],
+ [["DEV CORE","devcore"]]
 ];
 const cb=(text,callback_data)=>({text,callback_data}),back=[cb("‹ Menú","menu"),urlButton];
 const labels=Object.fromEntries(groups.flat().map(([label,k])=>[k,label]));
@@ -323,8 +324,21 @@ async function handle(u){
   }catch{return say("No se guardó. Pulsa otra vez el botón y verifica el formato de la hora o del punto de encuentro.")}
  }
  const command=(m.text||"").split(/[ @]/)[0].toLowerCase();
- const [k,arg,extra]=String(q?.data||({"/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social"})[command]||"menu").split(":");
+ const [k,arg,extra]=String(q?.data||({"/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore"})[command]||"menu").split(":");
  if(k.startsWith("social")||stActions.has(k))return socialAction(k,arg,extra);
+ if(k==="devcore"||["dc_tasks","dc_tests","dc_issues","dc_history"].includes(k)){
+  const navigation=[[cb("Tareas","dc_tasks"),cb("Pruebas","dc_tests")],[cb("Errores y bloqueos","dc_issues"),cb("Avances","dc_history")],[{text:"Abrir DEV CORE",url:panel+"#devcore"}],[cb("‹ DEV CORE","devcore"),cb("‹ Menú","menu")]];
+  try{
+   const key=env("SUPABASE_SERVICE_ROLE_KEY");
+   const r=await fetch(root+"/rest/v1/rpc/beditour_devcore_bot",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:"{}",signal:AbortSignal.timeout(6500)});
+   if(!r.ok)throw Error("devcore_rpc");
+   const d=await r.json();if(!d.available)return say("DEV CORE · Aún no hay copia sincronizada.",navigation);
+   const tasks=d.tasks||[],n=tasks.filter(t=>t.estado==="Verificada").length,total=tasks.filter(t=>t.estado!=="Cancelada").length;
+   const rows=k==="dc_tasks"?tasks.map(t=>t.id+" · "+t.estado+" · "+t.descripcion):k==="dc_tests"?(d.tests||[]).map(t=>t.id+" · "+t.resultado+" · "+t.detalle):k==="dc_issues"?[...(d.blockers||[]),...(d.issues||[]).map(t=>t.id+" · "+t.estado+" · "+t.descripcion)]:k==="dc_history"?(d.history||[]).map(t=>t.fecha+" · "+t.resumen):[
+    "Estado: "+d.state,"Verificadas: "+n+"/"+total,"Activa: "+(d.active?.descripcion||"Ninguna"),"Siguiente: "+(d.next?.siguiente_accion||"Sin tarea resoluble"),"Último avance: "+(d.last_completed||"Sin registro"),"Commit: "+d.commit,"Memoria: "+time(d.updated_at),"Sincronizada: "+time(d.synced_at),"Despliegue: "+(d.deployment||"Sin verificar")];
+   return say("BEDITOURS DEV CORE — consulta\n"+(rows.join("\n")||"Sin registros.")+"\nEl bot solo consulta; no ejecuta desarrollo.",navigation);
+  }catch{return say("No se pudo consultar DEV CORE. Revisa la sincronización en el panel.",navigation)}
+ }
  if(k==="menu")return say("BEDITOURS · Operaciones\nRepública Dominicana · elige una consulta",menu);
  if(["contact","time","meeting","detail"].includes(k)&&/^BED-[A-F0-9]{12}$/.test(arg)){
   if(k==="contact"){await manage({op:"contact",ref:arg});return say("✅ Contacto registrado · "+arg)}

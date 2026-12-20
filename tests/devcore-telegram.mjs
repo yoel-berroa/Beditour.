@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+let handler;const log=[];
+const env={TELEGRAM_BOT_TOKEN:"123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijk",TELEGRAM_CHAT_ID:"123456789",SUPABASE_URL:"https://project.invalid",SUPABASE_SERVICE_ROLE_KEY:"QA-only"};
+globalThis.Deno={env:{get:k=>env[k]},serve:fn=>handler=fn};
+globalThis.fetch=async(u,o={})=>{
+ const url=String(u),body=JSON.parse(o.body||"{}");log.push([url.replace(env.TELEGRAM_BOT_TOKEN,"REDACTED"),body]);
+ if(url.endsWith('/rpc/bt_notify_bot'))return Response.json(true);
+ if(url.endsWith('/rpc/beditour_devcore_bot'))return Response.json({available:true,state:"En desarrollo",commit:"a".repeat(40),updated_at:"2026-12-20T08:00:00Z",synced_at:"2026-12-20T08:00:00Z",tasks:[{id:"DC-1",estado:"Verificada",descripcion:"Memoria"}],tests:[{id:"T",resultado:"Correcta",detalle:"mock"}],issues:[],history:[]});
+ if(url.endsWith('/sendMessage')||url.endsWith('/answerCallbackQuery'))return Response.json({ok:true,result:{message_id:1}});
+ throw Error('unexpected');
+};
+await import('../.github/beditours-notifications/operations.ts');
+const auth=createHash('sha256').update("beditours-webhook-v1:"+env.TELEGRAM_BOT_TOKEN+":"+env.SUPABASE_SERVICE_ROLE_KEY).digest('hex');
+let i=0;
+const req=(text,id=123456789,secret=auth)=>new Request("https://project.invalid/functions/v1/beditours-operations",{method:"POST",headers:{"X-Telegram-Bot-Api-Secret-Token":secret},body:JSON.stringify({update_id:++i,message:{chat:{type:"private",id},from:{id,is_bot:false},text}})});
+assert.equal((await handler(req('/devcore',123456789,'wrong'))).status,403);assert.equal(log.length,0);
+assert.equal((await handler(req('/devcore',987654321))).status,204);assert.equal(log.length,0);
+assert.equal((await handler(req('/menu'))).status,204);assert.ok(log.some(([u,b])=>u.endsWith('/sendMessage')&&JSON.stringify(b.reply_markup).includes('DEV CORE')));
+assert.equal((await handler(req('/devcore'))).status,204);assert.ok(log.some(([u,b])=>u.endsWith('/sendMessage')&&b.text.includes("Verificadas: 1/1")&&b.text.includes('solo consulta')));
+assert.ok(log.some(([u])=>u.endsWith('/rpc/beditour_devcore_bot')));
+const q=new Request('https://project.invalid/functions/v1/beditours-operations',{method:'POST',headers:{"X-Telegram-Bot-Api-Secret-Token":auth},body:JSON.stringify({update_id:++i,callback_query:{id:"q",data:"dc_tests",from:{id:123456789,is_bot:false},message:{chat:{type:"private",id:123456789},from:{is_bot:true}}}})});
+assert.equal((await handler(q)).status,204);assert.ok(log.some(([u,b])=>u.endsWith('/sendMessage')&&b.text.includes('T · Correcta · mock')));
+console.log('DEV CORE Telegram: autorización, menú, consulta, callback y solo lectura OK');

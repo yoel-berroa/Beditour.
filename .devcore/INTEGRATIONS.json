@@ -1,0 +1,109 @@
+{
+  "verified_at": "2026-12-20T04:17:00-04:00",
+  "supabase": {
+    "status": "ACTIVE_HEALTHY",
+    "edge_functions": [
+      {
+        "slug": "booking-notices",
+        "version": 8,
+        "verify_jwt": true,
+        "status": "ACTIVE"
+      },
+      {
+        "slug": "paypal-sandbox-check",
+        "version": 12,
+        "verify_jwt": true,
+        "status": "ACTIVE"
+      },
+      {
+        "slug": "saona-availability",
+        "version": 12,
+        "verify_jwt": true,
+        "status": "ACTIVE"
+      },
+      {
+        "slug": "beditours-operations",
+        "version": 13,
+        "verify_jwt": false,
+        "status": "ACTIVE"
+      },
+      {
+        "slug": "beditours-dispatch",
+        "version": 6,
+        "verify_jwt": true,
+        "status": "ACTIVE"
+      },
+      {
+        "slug": "create-reservation",
+        "version": 18,
+        "verify_jwt": true,
+        "status": "ACTIVE"
+      },
+      {
+        "slug": "paypal-live",
+        "version": 13,
+        "verify_jwt": true,
+        "status": "ACTIVE"
+      },
+      {
+        "slug": "social-cycle",
+        "version": 10,
+        "verify_jwt": true,
+        "status": "ACTIVE"
+      },
+      {
+        "slug": "growth-cycle",
+        "version": 9,
+        "verify_jwt": true,
+        "status": "ACTIVE"
+      },
+      {
+        "slug": "paypal-sandbox-checkout",
+        "version": 13,
+        "verify_jwt": true,
+        "status": "ACTIVE"
+      }
+    ],
+    "cron": [
+      {
+        "name": "beditours-growth",
+        "schedule": "0,5,15,35 * * * *"
+      },
+      {
+        "name": "beditours-social",
+        "schedule": "17 * * * *"
+      },
+      {
+        "name": "bt-notify-recovery",
+        "schedule": "* * * * *"
+      }
+    ],
+    "devcore": "RPC administrativo y servicio; sin cron nuevo"
+  },
+  "github": {
+    "repo": "yoel-berroa/Beditour.",
+    "branch": "main",
+    "visibility": "public",
+    "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+  },
+  "cloudflare": {
+    "status": "Configuración previa; verificación de publicación pendiente",
+    "source": ".assetsignore"
+  },
+  "paypal": {
+    "status": "Funciones Live y sandbox activas; no se hizo un cobro real",
+    "credentials": "Secretos PayPal de Supabase"
+  },
+  "resend": {
+    "status": "Integración en código; recepción anteriormente confirmada por propietario",
+    "credentials": "RESEND_API_KEY, BEDITOUR_FROM"
+  },
+  "telegram": {
+    "status": "Webhook existente; fuente desplegada comparada con repo",
+    "credentials": "TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID"
+  },
+  "social": {
+    "status": "Edge activa; publicación pública y métricas no verificadas en esta auditoría",
+    "credentials": "Secretos Meta de Supabase; TikTok asistido"
+  }
+}

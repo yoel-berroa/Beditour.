@@ -1,0 +1,21 @@
+{
+  "estado": "Memoria y recuperación verificadas; integración pendiente de despliegue y prueba real",
+  "updated_at": "2026-12-20T04:17:00-04:00",
+  "rama": "main",
+  "baseline_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a",
+  "ultimo_avance": "Inventario, memoria y recuperación de contexto comprobados; RPC privado y pruebas simuladas del panel y bot correctas.",
+  "archivos_modificados": [
+    "AGENTS.md",
+    ".devcore/",
+    "scripts/devcore.py",
+    "devcore.js",
+    "admin-reservas.html",
+    ".assetsignore",
+    ".github/beditours-notifications/operations.ts",
+    "supabase/migrations/20261220081651_beditours_devcore_snapshot.sql",
+    "tests/devcore*",
+    ".github/workflows/devcore.yml"
+  ],
+  "cambios": "Memoria, mapa inicial, RPC privado, módulo panel, consulta Telegram y pruebas específicas.",
+  "despliegue": "Migración DEV CORE aplicada; panel y bot por verificar; no se repitieron pruebas globales."
+}

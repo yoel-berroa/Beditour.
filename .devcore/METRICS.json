@@ -1,0 +1,20 @@
+{
+  "fecha": "2026-12-20T04:17:00-04:00",
+  "inventario_archivos_git": 195,
+  "archivos_texto_obtenidos": 87,
+  "funciones_edge_activas": 10,
+  "trabajos_cron_existentes": 3,
+  "archivos_modificados": 41,
+  "pruebas_ejecutadas": 6,
+  "consultas_servicios_externos": null,
+  "tiempo_segundos": null,
+  "tareas_completadas": null,
+  "trabajo_repetido_evitado": null,
+  "errores_detectados": null,
+  "tokens_reales": null,
+  "ahorro_tokens": null,
+  "nota": "Null = dato no medido; no estimación de consumo ni ahorro. Tamaño activo excluye archivo METRICS y archive.",
+  "memoria_activa_bytes": 68350,
+  "tareas_verificadas": 3,
+  "tareas_registradas": 8
+}

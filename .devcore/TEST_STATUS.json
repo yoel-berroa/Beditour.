@@ -1,0 +1,47 @@
+{
+  "tests": [
+    {
+      "id": "DC-DB-GRANTS",
+      "modulo": "devcore",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:17:00-04:00",
+      "detalle": "Consulta real: anónimo sin RPC admin, authenticated sin acceso bot/publicación/tabla; service_role con bot/publicación; admin RPC requiere control del propietario."
+    },
+    {
+      "id": "DC-UI",
+      "modulo": "control-center",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:17:00-04:00",
+      "detalle": "Mock DOM: no consulta sin sesión, limpia datos al salir, descarta respuestas tardías, RPC admin."
+    },
+    {
+      "id": "DC-TG",
+      "modulo": "telegram",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:17:00-04:00",
+      "detalle": "Mock webhook inválido / usuario ajeno / menú /devcore / callback y solo lectura."
+    },
+    {
+      "id": "DC-RECOVERY",
+      "modulo": "devcore",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:17:00-04:00",
+      "detalle": "3 unittest: selección y dependencias, recuperación desde memoria + módulo, snapshot y SHA válido. Mapa/exclusiones comprobados."
+    },
+    {
+      "id": "SOCIAL-REG",
+      "modulo": "social-ai",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:17:00-04:00",
+      "detalle": "tests/social.mjs y tests/social-telegram.mjs (mocks)."
+    },
+    {
+      "id": "PAYMENT-REG",
+      "modulo": "payments",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T04:17:00-04:00",
+      "detalle": "tests/payments.mjs: guest card, niveles privados, anticipo 40%, idempotencia y avisos simulados; sin cargo real."
+    }
+  ],
+  "nota": "Pruebas históricas en documentos originales; no equivalen a nueva verificación. pruebas globales no ejecutadas."
+}
