@@ -33,7 +33,15 @@ with sync_playwright() as pw:
  assert page.locator('h1').inner_text()=='Saona Vip 4 playas'
  assert page.locator('.cat-itinerary-list li').count()==10
  assert page.locator('.vip-photos img').count()==17
- assert page.locator('video source').count()==1
+ assert page.locator('#itinerario video source').count()==1
+ gallery=page.locator('#vip-gallery .cat-grid')
+ assert gallery.locator('img').count()==18
+ assert gallery.locator('video source').count()==1
+ assert set(gallery.locator('img').evaluate_all('(imgs)=>imgs.map(i=>i.getAttribute("src"))'))==set(page.locator('.tour-cover img, .vip-photos img').evaluate_all('(imgs)=>imgs.map(i=>i.getAttribute("src"))'))
+ assert gallery.evaluate('(g)=>g.scrollWidth>g.clientWidth && getComputedStyle(g).overflowX==="auto"')
+ gallery.evaluate('(g)=>g.scrollLeft=g.scrollWidth')
+ assert gallery.evaluate('(g)=>g.scrollLeft>0')
+ assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
  assert page.locator('#total').inner_text()=='Total: US$105'
  page.select_option('#origin','Bayahibe')
  page.click('[data-group=child][data-delta="1"]')
