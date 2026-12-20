@@ -146,7 +146,7 @@ function mk(tag,cls,text){const node=document.createElement(tag);if(cls)node.cla
 function field(dl,title,value,wide=false){const wrap=mk("div",wide?"wide":"");wrap.append(mk("dt","",title),mk("dd","",value||"—"));dl.append(wrap)}
 function dateLabel(value){const parts=String(value).split("-");if(parts.length===3)return parts[2]+"/"+parts[1]+"/"+parts[0];return value||"—"}
 function selector(title,options,selected){const label=mk("label","",title),s=mk("select");for(const [key,value] of Object.entries(options)){const option=mk("option","",value);option.value=key;option.selected=key===selected;s.append(option)}label.append(s);return {label,s}}
-const tours={'Isla Saona':'isla-saona','Isla Catalina':'isla-catalina','Santo Domingo':'santo-domingo','Samaná':'samana','Buggy':'buggy','Lancha privada':'lancha-privada','Barco privado':'barco-privado'};
+const tours={'Isla Saona':'isla-saona','Saona Vip 4 playas':'saona-vip-4-playas','Isla Catalina':'isla-catalina','Santo Domingo':'santo-domingo','Samaná':'samana','Buggy':'buggy','Lancha privada':'lancha-privada','Barco privado':'barco-privado'};
 const stages={requested:'Pendiente de disponibilidad',proposed:'Fecha propuesta',approved:'Aprobada · falta el anticipo',secured:'Anticipo verificado',rejected:'Rechazada'};
 const tourField=e('rule-tour'),dayField=e('rule-date'),timeField=e('rule-time');
 let settings=null;

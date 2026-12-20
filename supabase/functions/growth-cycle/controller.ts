@@ -4,7 +4,7 @@ import {providers,compareOffer} from "./sources.ts";
 // No generative API or writes to public pages, orders, inventory, or payment functions.
 const site="https://beditours.com";
 const env=(k:string)=>Deno.env.get(k)||"";
-const routes=["/","/isla-saona","/isla-catalina","/santo-domingo","/samana","/buggy","/lancha-privada","/barco-privado","/guias","/guia-saona-o-catalina","/guia-excursiones-punta-cana-en-familia","/guia-que-ver-en-santo-domingo","/guia-recogida-punta-cana-bayahibe","/guia-samana-o-santo-domingo"];
+const routes=["/","/isla-saona","/saona-vip-4-playas","/isla-catalina","/santo-domingo","/samana","/buggy","/lancha-privada","/barco-privado","/guias","/guia-saona-o-catalina","/guia-excursiones-punta-cana-en-familia","/guia-que-ver-en-santo-domingo","/guia-recogida-punta-cana-bayahibe","/guia-samana-o-santo-domingo"];
 const places=["Punta Cana","Bávaro","Bayahíbe","La Romana","Santo Domingo","Samaná","Isla Saona","Isla Catalina","Macao"];
 const normalize=(s:string)=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g," ").trim();
 const visible=(s:string)=>s.replace(/<(script|style|svg|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi," ").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();

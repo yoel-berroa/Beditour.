@@ -8,7 +8,7 @@ function dateValid(s:string){if(!dateReg.test(s))return false;const d=new Date(s
 function validInt(v:unknown){return Number.isInteger(v)&&Number(v)>=0&&Number(v)<=1000}
 async function keyedHash(value:string,secret:string){const enc=new TextEncoder();const key=await crypto.subtle.importKey("raw",enc.encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);const result=await crypto.subtle.sign("HMAC",key,enc.encode(value));return Array.from(new Uint8Array(result),b=>b.toString(16).padStart(2,"0")).join("")}
 const catalog = {
- "isla-saona": "Isla Saona", "isla-catalina": "Isla Catalina", "santo-domingo": "Santo Domingo",
+ "isla-saona": "Isla Saona", "saona-vip-4-playas": "Saona Vip 4 playas", "isla-catalina": "Isla Catalina", "santo-domingo": "Santo Domingo",
  "samana": "Samaná", "buggy": "Buggy", "barco-privado": "Barco privado", "lancha-privada": "Lancha privada"
 };
 function quote(b:any){
@@ -28,10 +28,10 @@ function quote(b:any){
    return {...fields,group_size:g,extra_usd:rate,hotel_zone:zone||null};
  }
  const {adults:a,children:c,infants:i}=b;
- const saona=slug==="isla-saona", sd=origin==="Santo Domingo", sam=slug==="samana";
+ const saona=slug==="isla-saona", sd=origin==="Santo Domingo", sam=slug==="samana", vip=slug==="saona-vip-4-playas";
  if(![a,c,i].every(validInt)||a+c<1||a+c+i>(saona?1000:999)||!["Punta Cana","Bayahibe","Santo Domingo"].includes(origin))return null;
  if((sd&&(!saona||a+c<6))||(sam&&origin!=="Punta Cana"))return null;
- return {...fields,adults:a,children:c,infants:i,adult_rate_usd:sam?125:sd?95:65,child_rate_usd:sam?70:sd?65:45,extra_usd:!saona&&origin==="Bayahibe"?30:0};
+ return {...fields,adults:a,children:c,infants:i,adult_rate_usd:vip?105:sam?125:sd?95:65,child_rate_usd:vip?70:sam?70:sd?65:45,extra_usd:!saona&&!vip&&origin==="Bayahibe"?30:0};
 }
 const result=(r:any)=>({ok:true,tracking:r.tracking_key||null,availability:r.availability,paypal_link:r.availability?null:r.paypal_link||null,reference:r.reference,total_usd:r.total_usd,passenger_count:r.passenger_count,reservation_status:r.reservation_status,payment_status:r.payment_status,email_notice:r.email_notice,whatsapp_notice:r.whatsapp_notice});
 Deno.serve(async(req:Request)=>{

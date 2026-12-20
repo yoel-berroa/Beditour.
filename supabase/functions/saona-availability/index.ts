@@ -1,5 +1,5 @@
 const catalog = {
- "isla-saona": "Isla Saona", "isla-catalina": "Isla Catalina", "santo-domingo": "Santo Domingo",
+ "isla-saona": "Isla Saona", "saona-vip-4-playas": "Saona Vip 4 playas", "isla-catalina": "Isla Catalina", "santo-domingo": "Santo Domingo",
  "samana": "Samaná", "buggy": "Buggy", "barco-privado": "Barco privado", "lancha-privada": "Lancha privada"
 };
 const siteOrigins=["https://beditours.com","https://beditour.yoelberroa59.workers.dev"];
