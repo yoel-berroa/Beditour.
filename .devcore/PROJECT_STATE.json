@@ -1,13 +1,14 @@
 {
-  "estado": "Saona Vip 4 playas publicada; inventario SEO en producción y prueba integral simulada verificados",
-  "updated_at": "2026-12-20T14:24:10-04:00",
+  "estado": "Saona Vip 4 playas: galería superior deslizable publicada y verificada",
+  "updated_at": "2026-12-20T14:31:26-04:00",
   "rama": "main",
-  "baseline_commit": "9a3cae37bbedbba2eb3b362b8e95ad7b259d2f3b",
-  "ultimo_avance": "Growth-cycle v10 activo con ruta VIP, JWT y demás fuentes conservados. Reserva efectiva y orden/captura simuladas con tarjeta y PayPal, total US$175, sin duplicados ni gastos; prueba guardada. No se hizo captura real ni aviso real.",
+  "baseline_commit": "9efa5c476bc1a7abbdff93b4133cd3a8900e50e7",
+  "ultimo_avance": "Galería superior de 18 fotos y video, orden del recorrido; se conservan las 17 fotos y video del itinerario. Desplazamiento horizontal comprobado en producción, sin cambios comerciales.",
   "archivos_modificados": [
-    "tests/saona-vip-payment-e2e.mjs",
+    "saona-vip-4-playas.html",
+    "tests/saona-vip.py",
     ".devcore/"
   ],
-  "cambios": "Propietario autorizó redeploy exclusivo del inventario y seleccionó prueba sin dinero real. Sin cron nuevo, sin cambio de credenciales, proveedores o reglas comerciales.",
-  "despliegue": "Growth-cycle v10 ACTIVE y fuente verificada idéntica a main (solo ruta VIP añadida respecto a v9). Código de reserva v19, pago v13 y avisos v8 comparados con main; prueba E2E con dependencias simuladas. Página previamente comprobada en Cloudflare. Sin cobro real."
+  "cambios": "Reutilización de CSS de galería responsive del catálogo; enlaces de ampliación, imágenes lazy, video con controles. Sin cambios de tarifas, reservas, assets, reglas o cron.",
+  "despliegue": "Cloudflare Workers Builds éxito para el commit de código. Ficha publicada verificada con ?galeria=1 (la URL sin parámetro servía aún caché anterior en navegador). 18 fotos, video, scroll horizontal real de 291 px, 17 fotos en itinerario; precio US$105. Playwright móvil local pendiente por falta de binario Chromium."
 }

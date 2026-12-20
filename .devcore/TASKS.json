@@ -466,5 +466,28 @@
     "bloqueos": [],
     "actualizada": "2026-12-20T14:24:10-04:00",
     "siguiente_accion": "Growth-cycle v10 ACTIVE; fuente exacta comprobada, única modificación es la ruta VIP. Mantener el ciclo cron vigente."
+  },
+  {
+    "id": "VIP-03",
+    "modulo": "reservations",
+    "descripcion": "Galería horizontal superior de Saona Vip 4 playas",
+    "prioridad": "Media",
+    "estado": "Verificada",
+    "dependencias": [
+      "VIP-01"
+    ],
+    "archivos": [
+      "saona-vip-4-playas.html",
+      "tests/saona-vip.py"
+    ],
+    "criterios_aceptacion": [
+      "Las 18 fotografías y video en carrusel superior, enlace a ampliación, conservar las fotos de itinerario y reglas de reserva"
+    ],
+    "pruebas_requeridas": [
+      "Conteo estático y assets existentes; Cloudflare build; desplazamiento horizontal comprobado en ficha publicada; prueba automatizada móvil cuando haya Chromium"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-20T14:31:26-04:00",
+    "siguiente_accion": "No repetir. Si el usuario solicita auditoría móvil, ejecutar tests/saona-vip.py con Chromium disponible."
   }
 ]

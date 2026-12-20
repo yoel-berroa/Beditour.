@@ -15,3 +15,6 @@ Ficha /saona-vip-4-playas; migración supabase/migrations/20261220181055_beditou
 
 ## 2026-12-20T14:24:10-04:00: cierre VIP-01
 El propietario eligió prueba sin dinero real. Node 24 ejecutó los handlers de reserva v19 y PayPal v13 con DB/proveedor en memoria: efectivo, tarjeta y PayPal; importe US$175, tres pasajeros, rechazo de valores alterados/días inválidos/aforo, deduplicación y captura única. Sin reserva o aviso real. OP-07 conserva verificación irreversiblemente real pendiente.
+
+## 2026-12-20T14:31:26-04:00: galería VIP
+Saona VIP: galería superior de 18 fotografías y video desplegada (Cloudflare build exitoso), desplazamiento horizontal verificado en URL con ?galeria=1; itinerario, tarifas y reservas conservados. Sin gasto adicional. Prueba móvil local no disponible por falta de Chromium.

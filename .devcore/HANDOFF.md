@@ -1,15 +1,15 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-20T14:24:10-04:00
+- Fecha: 2026-12-20T14:31:26-04:00
 - Rama: main
-- Último commit base verificado: `9a3cae37bbedbba2eb3b362b8e95ad7b259d2f3b` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Growth-cycle v10 activo con ruta VIP, JWT y demás fuentes conservados. Reserva efectiva y orden/captura simuladas con tarjeta y PayPal, total US$175, sin duplicados ni gastos; prueba guardada. No se hizo captura real ni aviso real.
+- Último commit base verificado: `9efa5c476bc1a7abbdff93b4133cd3a8900e50e7` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Galería superior de 18 fotos y video, orden del recorrido; se conservan las 17 fotos y video del itinerario. Desplazamiento horizontal comprobado en producción, sin cambios comerciales.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmación/rechazo de reservas privadas directamente desde el bot
-- Archivos modificados: tests/saona-vip-payment-e2e.mjs, .devcore/
-- Cambios: Propietario autorizó redeploy exclusivo del inventario y seleccionó prueba sin dinero real. Sin cron nuevo, sin cambio de credenciales, proveedores o reglas comerciales.
+- Archivos modificados: saona-vip-4-playas.html, tests/saona-vip.py, .devcore/
+- Cambios: Reutilización de CSS de galería responsive del catálogo; enlaces de ampliación, imágenes lazy, video con controles. Sin cambios de tarifas, reservas, assets, reglas o cron.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
-- Despliegue: Growth-cycle v10 ACTIVE y fuente verificada idéntica a main (solo ruta VIP añadida respecto a v9). Código de reserva v19, pago v13 y avisos v8 comparados con main; prueba E2E con dependencias simuladas. Página previamente comprobada en Cloudflare. Sin cobro real.
+- Despliegue: Cloudflare Workers Builds éxito para el commit de código. Ficha publicada verificada con ?galeria=1 (la URL sin parámetro servía aún caché anterior en navegador). 18 fotos, video, scroll horizontal real de 291 px, 17 fotos en itinerario; precio US$105. Playwright móvil local pendiente por falta de binario Chromium.
 - Siguiente acción exacta: Reutilizar manage privado con una interfaz de servicio restringida; diseñar intentos de confirmación idempotentes y probar antes de permitir escrituras.
 - Archivos de continuación: .github/beditours-notifications/operations.ts, admin-reservas.html
 - Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-04: Esperar ventana editorial autorizada y siguiente ciclo del 20-dic 16:17 RD; no forzar publicaciones; OP-05: Autorización del propietario para fuentes externas aún no conectadas; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal

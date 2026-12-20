@@ -64,6 +64,11 @@
       "id": "LIMIT-13",
       "estado": "Resuelta",
       "descripcion": "Growth-cycle v10 activo; nueva ruta en inventario de código desplegado y fuente comprobada."
+    },
+    {
+      "id": "LIMIT-14",
+      "estado": "Abierta",
+      "descripcion": "Tras el despliegue de galería VIP, el navegador con URL previa aún mostraba versión almacenada; URL con ?galeria=1 mostró actualización y scroll correcto. No se alteraron reglas de caché globales; enlace de actualización entregado."
     }
   ]
 }

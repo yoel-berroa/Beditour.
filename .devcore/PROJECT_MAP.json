@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base_commit": "9a3cae37bbedbba2eb3b362b8e95ad7b259d2f3b",
+  "base_commit": "9efa5c476bc1a7abbdff93b4133cd3a8900e50e7",
   "modules": [
     {
       "id": "ai-core",
@@ -323,8 +323,8 @@
         "tests/saona-vip.py",
         "tests/saona-vip-payment-e2e.mjs"
       ],
-      "ultima_modificacion": "2026-12-20T14:24:10-04:00",
-      "ultima_verificacion": "2026-12-20T14:24:10-04:00",
+      "ultima_modificacion": "2026-12-20T14:31:26-04:00",
+      "ultima_verificacion": "2026-12-20T14:31:26-04:00",
       "tareas_pendientes": [
         "OP-06"
       ],
@@ -332,7 +332,7 @@
       "documentacion_reutilizada": [
         "supabase/README.md"
       ],
-      "base_commit": "9a3cae37bbedbba2eb3b362b8e95ad7b259d2f3b"
+      "base_commit": "9efa5c476bc1a7abbdff93b4133cd3a8900e50e7"
     },
     {
       "id": "payments",

@@ -228,8 +228,8 @@
       "id": "VIP-UI-LOCAL",
       "modulo": "reservations",
       "resultado": "Pendiente",
-      "fecha": "2026-12-20T14:14:34-04:00",
-      "detalle": "Prueba Playwright añadida; Chromium local no disponible (binario ausente). Se verificó la ficha y calendario en navegador Cloudflare real."
+      "fecha": "2026-12-20T14:31:26-04:00",
+      "detalle": "Prueba Playwright ampliada para galería, Chromium local no disponible. Se verificó la nueva galería publicada, 18 fotos y video, y desplazamiento en navegador real de escritorio."
     },
     {
       "id": "VIP-E2E",
@@ -251,6 +251,13 @@
       "resultado": "Correcta",
       "fecha": "2026-12-20T14:24:10-04:00",
       "detalle": "Node 24 tests/payments.mjs y tests/saona-vip-quote.mjs correctos: 10 tarifas privadas, tarjeta invitada simulada, 40%, consentimiento y plantillas con proveedores simulados, VIP 105/70/0."
+    },
+    {
+      "id": "VIP-GALLERY",
+      "modulo": "reservations",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T14:31:26-04:00",
+      "detalle": "Validación de archivos, 18 fotos únicas, video, posición previa a precios, itinerario idéntico; Cloudflare build exitoso y ficha con ?galeria=1 verificada. Scroll real 291 px, 18 fotos y 1 video; miniatura 298x168; 17 fotos de itinerario y US$105 conservados. Vista de escritorio; no se ejecutó prueba móvil local por Chromium ausente."
     }
   ],
   "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."
