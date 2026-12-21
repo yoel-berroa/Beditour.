@@ -53,7 +53,11 @@ assert len({p.desc for p in pages.values()})==len(pages)
 for name in [p.lstrip('/') for p in private]:
  h=Path(name+'.html').read_text()
  assert 'noindex' in h and '/medicion.js' not in h
-inventory=set(json.loads(re.search(r'const routes=(\[.*?\]);',Path('supabase/functions/growth-cycle/controller.ts').read_text())[1]))
+routes_literal=re.search(r'const routes=(\[.*?\]);',Path('supabase/functions/growth-cycle/controller.ts').read_text())[1]
+if '...excursionPages' in routes_literal:
+ excursion_literal=re.search(r'const excursionPages=(\[.*?\]);',Path('supabase/functions/growth-cycle/optimizer.ts').read_text())[1]
+ routes_literal=routes_literal.replace('...excursionPages',excursion_literal[1:-1])
+inventory=set(json.loads(routes_literal))
 linked={a.get('href','') for a in pages['/guias'].get('a') if re.fullmatch('/guia-[a-z0-9-]{1,100}',a.get('href',''))}
 assert {p for p in pages if p.startswith('/guia-')}==linked
 inventory.update(linked)

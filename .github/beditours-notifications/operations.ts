@@ -394,7 +394,7 @@ async function handle(u){
     const t=action==="approve"?d.requested:action.slice(-1);
     if(action.startsWith("slot")&&!choices.includes(t))return say("Turno no válido.");
     const label=action==="reject"?"Rechazar sin cobrar":(action==="approve"?"Confirmar":"Proponer")+" turno "+t+" · "+d.route.slots[t][0];
-    return say(prefix+" · "+label,[[button(label,action==="reject"?"close":action==="approve"?"confirm":"yes"+t)],back]);
+    return say(prefix+" · "+label+(d.route.schedule_review&&action!=="reject"?" · Verifica previamente la recogida con el operador.":""),[[button(label,action==="reject"?"close":action==="approve"?"confirm":"yes"+t)],back]);
    }
    const op=action==="confirm"?"approve":action==="close"?"reject":"propose";
    await run(op,op==="propose"?action.slice(-1):null);

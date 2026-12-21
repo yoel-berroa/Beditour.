@@ -7,10 +7,10 @@ begin
  for item in select * from (values ('online','paypal','approve'),('online','card','accept'),('cash','cash','approve'),('cash','cash','reject'),('online','paypal','decline')) cases(method,choice,act)
  loop
  insert into public.beditour_reservations(request_id,excursion,excursion_date,origin,adults,children,infants,adult_rate_usd,child_rate_usd,customer_name,whatsapp,email,pickup,payment_method,rate_key,dolphin)
- values(gen_random_uuid(),'Delfines en Punta Cana',date '2090-04-10','Punta Cana',0,0,0,0,0,'Prueba Controlada','+18095550101','fixture@example.invalid','Nickelodeon',item.method,'fixture',
- jsonb_build_object('qty','[1,1,1,1,2]'::jsonb,'requested','3','method',item.choice))
+ values(gen_random_uuid(),'Delfines en Punta Cana',date '2090-04-10','Punta Cana',0,0,0,0,0,'Prueba Controlada','+18095550101','fixture@example.invalid','Majestic Mirage',item.method,'fixture',
+ jsonb_build_object('qty','[1,1,1,1,2]'::jsonb,'requested','3','method',item.choice,'quote_version','dolphin-2026-12-21-v3','expected_total',475))
  returning * into r;
- assert r.total_usd=454 and r.passenger_count=6 and r.reservation_status='pending' and r.paypal_link is null and r.dolphin->>'cost' is not null;
+ assert r.total_usd=475 and r.passenger_count=6 and r.reservation_status='pending' and r.paypal_link is null and r.dolphin->>'cost' is not null;
  assert not public.beditour_payable(r.tracking_key);
  assert (public.beditour_window(r.excursion,r.excursion_date,null)->>'reason') is null;
  assert jsonb_array_length(bt_notify.manage(jsonb_build_object('op','record','ref',r.reference))->'jobs')=3;
@@ -23,7 +23,7 @@ begin
  resp:=public.bt_notify_dolphin(jsonb_build_object('track',r.tracking_key,'op','track'));
  assert not (resp->'details'?'cost') and resp->>'link' is null;
  begin
-  perform public.bt_notify_dolphin(jsonb_build_object('ref',r.reference,'rev',0,'op','propose','slot','1'));
+  perform public.bt_notify_dolphin(jsonb_build_object('ref',r.reference,'rev',0,'op','propose','slot','2'));
   raise exception 'wrong slot';exception when raise_exception then if sqlerrm<>'INVALID_ACTION' then raise;end if;end;
  if item.act in ('accept','decline') then
   perform public.bt_notify_dolphin(jsonb_build_object('ref',r.reference,'rev',0,'op','propose','slot','5'));
@@ -49,7 +49,7 @@ begin
    update public.beditour_reservations set paypal_state='creating',paypal_attempt=gen_random_uuid() where id=r.id;
    update public.beditour_reservations set paypal_state='created',paypal_order_id=gen_random_uuid()::text where id=r.id;
    update public.beditour_reservations set paypal_state='capturing' where id=r.id;
-   update public.beditour_reservations set paypal_state='paid',paypal_received_usd=454,paypal_received_at=now(),paypal_capture_id=gen_random_uuid()::text,payment_status='paid',dolphin_fee=11.50 where id=r.id;
+   update public.beditour_reservations set paypal_state='paid',paypal_received_usd=475,paypal_received_at=now(),paypal_capture_id=gen_random_uuid()::text,payment_status='paid',dolphin_fee=11.50 where id=r.id;
    assert not public.beditour_payable(r.paypal_link);
   else
    assert r.paypal_link is null;
@@ -59,6 +59,19 @@ begin
  select count(*) into n from bt_notify.jobs where booking=r.id;
  assert n=(case item.act when 'reject' then 6 when 'accept' then 12 else 9 end);
  assert not exists(select from bt_notify.jobs where booking=r.id and channel='client' and (payload->'dolphin'?'cost' or payload->>'track' is null));
+ end loop;
+ -- Bayahibe: one paid entry plus three free participants, no transport for free entries.
+ for item in select * from (values (date '2099-02-02',true),(date '2099-02-05',true),(date '2099-02-03',false)) x(day,valid)
+ loop
+  begin
+   insert into public.beditour_reservations(request_id,excursion,excursion_date,origin,adults,children,infants,adult_rate_usd,child_rate_usd,customer_name,whatsapp,email,pickup,payment_method,rate_key,dolphin)
+   values(gen_random_uuid(),'Delfines en Punta Cana',item.day,'Bayahibe',0,0,0,0,0,'Prueba Controlada','+18095550101','fixture@example.invalid','Sunscape Dominicus','cash','fixture',
+    jsonb_build_object('qty','[1,0,0,0,3]'::jsonb,'requested','B','method','cash','quote_version','dolphin-2026-12-21-v3','expected_total',135))
+   returning * into r;
+   assert item.valid and r.total_usd=135 and r.passenger_count=4 and r.dolphin->>'transport_supplement'='15';
+  exception when raise_exception then
+   if item.valid or sqlerrm<>'INVALID_DOLPHIN_REQUEST' then raise;end if;
+  end;
  end loop;
  if not exists(select 1 from bt_notify.jobs where state in ('sending','pending','quota') and due<=now() and payload->>'customer' is distinct from 'Prueba Controlada') then
   resp:=public.bt_notify_claim('telegram');

@@ -62,11 +62,11 @@ function dolphinDetails(x,admin,l){
  const title=w[d.state==="rejected"?5:d.state==="requested"?0:d.state==="proposed"?1:x.paid==="paid"?4:d.method==="cash"?3:2];
  const current=d.final||d.offer||d.requested,slot=d.route.slots[current];
  const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email)],["Autorización WhatsApp",x.consent?"Sí":"Sin marcar"]]:[]),
- [l[2],"Dolphin Explorer · Punta Cana"],[l[3],day(x.date)],[l[4],x.pickup+" · "+d.route.meeting],[w[10],d.requested],
- ...(d.offer?[[w[11],d.offer]]:d.final?[[w[12],d.final]]:[]),[w[7],slot[0]],
- ...["Funtastic","Explorer","Excellent",w[8],w[9]].map((k,i)=>[k,d.qty[i]]),[l[5],x.people],
+ [l[2],"Dolphin Explorer · Punta Cana"],[l[3],day(x.date)],[l[4],x.pickup+" · "+d.route.meeting],[w[10],d.requested==="B"?w[7]:d.requested],
+ ...(d.offer?[[w[11],d.offer]]:d.final?[[w[12],d.final==='B'?w[7]:d.final]]:[]),[w[7],slot[0]],
+ ...["Funtastic","Explorer","Excellen",w[8],w[9]].map((k,i)=>[k,d.qty[i]]),[l[5],x.people],
  [l[10],d.method==="cash"?l[12]:d.method==="card"?l[13]:"PayPal"],[l[7],money(x.total)],[l[11],title],
- ...(admin?[["Costo del proveedor",money(d.cost)],["Beneficio bruto",money(x.total-d.cost)]]:[])];
+ ...(admin?[["Costo del proveedor",money(d.cost)],...(d.transport_supplement?[["Suplemento de transporte",money(d.transport_supplement)]]:[]),[d.transport_supplement?"Margen de programas (sin transporte)":"Beneficio bruto",money(x.total-d.cost-(d.transport_supplement||0))],...(d.route.schedule_review?[["Horario","Confirmar recogida con el operador antes de aprobar"]]:[])]:[])];
  const url=site+(x.lang==="es"?"":"/"+x.lang)+"/delfines-punta-cana#solicitud="+x.track;
  return {rows,l,title,action:[w[6],url]};
 }
@@ -91,7 +91,7 @@ function buttons(x){
   const d=x.dolphin,button=(text,op)=>({text,callback_data:"df:"+ref+":"+op+"."+d.rev});
   return {inline_keyboard:[
    ...(d.state==="requested"?[[button("Confirmar turno solicitado","approve")]]:[]),
-   ...(["requested","proposed"].includes(d.state)?[[button("Proponer otro turno","list")],[button("Sin disponibilidad","reject")]]:[]),
+   ...(["requested","proposed"].includes(d.state)?[...(Object.keys(d.route.slots).some(t=>t!==d.requested&&t!==d.offer)?[[button("Proponer otro turno","list")]]:[]),[button("Sin disponibilidad","reject")]]:[]),
    ...(wa&&x.consent?[[{text:"Contactar por WhatsApp",url:wa}]]:[]),
    [{text:"Ver detalles",url:link(ref)}],[{text:"Marcar como contactado",callback_data:"contact:"+ref}]]};
  }

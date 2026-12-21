@@ -1,18 +1,20 @@
 // Only called by the authenticated reservations panel. Postgres applies the existing owner policy.
-const dfNames=['Funtastic','Explorer','Excellent','Acompañante','Funtastic < 1 m'];
+const dfNames=['Funtastic','Explorer','Excellen','Acompañante','Funtastic < 1 m'];
 const dfMoney=n=>'US$'+n.toLocaleString('en-US',{maximumFractionDigits:2});
 const dfStage={requested:'Pendiente de disponibilidad',proposed:'Esperando aceptación',confirmed:'Turno confirmado',rejected:'Cerrada sin cobro'};
 const dfMethod={card:'Tarjeta',paypal:'PayPal',cash:'Efectivo'};
 function dfCard(r,article,dl){
  const d=r.dolphin,slots=d.route.slots;
- const slot=t=>t+' · Recogida '+slots[t][0];
+ const slot=t=>(t==='B'?'Único':t)+' · Recogida '+slots[t][0];
  field(dl,'Turno solicitado',slot(d.requested));
  field(dl,'Encuentro',d.route.meeting);
  if(d.offer)field(dl,'Propuesta pendiente',slot(d.offer));
  if(d.final)field(dl,'Turno definitivo',slot(d.final));
  field(dl,'Programas',d.qty.map((n,i)=>n?dfNames[i]+' × '+n:null).filter(Boolean).join(' · '),true);
  field(dl,'Costo del proveedor',dfMoney(d.cost));
- field(dl,'Beneficio bruto',dfMoney(r.total_usd-d.cost));
+ if(d.transport_supplement)field(dl,'Suplemento de transporte cobrado',dfMoney(d.transport_supplement));
+ field(dl,d.transport_supplement?'Margen de programas (sin transporte)':'Beneficio bruto',dfMoney(r.total_usd-(d.transport_supplement||0)-d.cost));
+ if(d.route.schedule_review)field(dl,'Horario','Pendiente de cotejo con la nueva hoja. Confirmar con el operador antes de aprobar.');
  field(dl,'Comisión',r.dolphin_fee!=null?dfMoney(r.dolphin_fee):d.method==='cash'?'Sin comisión':'Sin dato del proveedor');
  if(!['requested','proposed'].includes(d.state))return;
  const group=mk('div','edit-actions');
@@ -20,7 +22,7 @@ function dfCard(r,article,dl){
   const b=mk('button',op==='approve'?'primary':'secondary',label);
   b.type='button';group.append(b);
   b.onclick=async()=>{
-   if(!session||!confirm(r.reference+' · '+label+'\n'+r.pickup+' · '+dateLabel(r.excursion_date)))return;
+   if(!session||!confirm(r.reference+' · '+label+'\n'+r.pickup+' · '+dateLabel(r.excursion_date)+(d.route.schedule_review?'\nVerifica la hora de recogida con la nueva hoja antes de confirmar.':'')))return;
    for(const x of group.children)x.disabled=true;
    const token=session;
    try{
@@ -59,10 +61,11 @@ async function dfMetrics(){
   pair('Turnos confirmados',sales.length);pair('Conversión a turno confirmado',rows.length?(100*sales.length/rows.length).toFixed(1)+' %':'—');
   pair('Pagos pendientes tras confirmar',sales.length-paid.length);pair('Pagos ejecutados',paid.length);
   pair('Pasajeros confirmados',sum(sales,x=>x.passenger_count));pair('Venta confirmada',dfMoney(income));pair('Ingresos cobrados',dfMoney(sum(paid,x=>x.total_usd)));
-  pair('Costo previsto',dfMoney(cost));pair('Beneficio bruto',dfMoney(income-cost));pair('Comisiones conocidas',dfMoney(fees));
-  pair('Beneficio tras comisiones conocidas',dfMoney(income-cost-fees));
+  const transport=sum(sales,x=>x.dolphin.transport_supplement||0);
+  pair('Costo previsto de programas',dfMoney(cost));pair('Suplementos de transporte cobrados',dfMoney(transport));pair('Margen de programas (sin transporte)',dfMoney(income-transport-cost));pair('Comisiones conocidas',dfMoney(fees));
+  pair('Margen tras comisiones conocidas (sin transporte)',dfMoney(income-transport-cost-fees));
   pair('Cobros en línea sin comisión informada',paid.filter(x=>x.dolphin.method!=='cash'&&x.dolphin_fee==null).length);
-  dfNames.forEach((name,i)=>{const n=sum(sales,x=>x.dolphin.qty[i]);pair(name,n+' · '+dfMoney(n*[110,110,199,35,0][i]))});
+  dfNames.forEach((name,i)=>{const n=sum(sales,x=>x.dolphin.qty[i]);const total=sum(sales,x=>x.dolphin.qty[i]*(x.dolphin.unit_rates||[110,110,199,35,0])[i]);pair(name,n+' · '+dfMoney(total))});
   for(const [title,by] of [['Hotel',x=>x.pickup],['Turno',x=>x.dolphin.final]]){
    const groups=new Map();
    for(const row of sales){const key=by(row);groups.set(key,(groups.get(key)||0)+row.passenger_count)}

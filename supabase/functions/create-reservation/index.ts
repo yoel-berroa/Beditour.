@@ -19,11 +19,12 @@ function quote(b:any){
  const fields:any={excursion,origin,adults:0,children:0,infants:0,adult_rate_usd:0,child_rate_usd:0,extra_usd:0,group_size:null,buggy_double:null,buggy_family:null,buggy_shift:null,hotel_zone:null};
  if(slug==="delfines-punta-cana"){
    const q=b.qty;
-   if(origin!=="Punta Cana"||!Array.isArray(q)||q.length!==5||!q.every(validInt)||q.reduce((a:number,n:number)=>a+n,0)>1000||
-      !q.slice(0,4).some(Boolean)||!["1","2","3","5"].includes(b.slot)||!["paypal","card","cash"].includes(b.payment_method)||b.invite||
-      ["dolphin","pickup_time","meeting","group_size","cost","dolphin_fee","rev","requested","final","offer","state"].some(k=>Object.hasOwn(b,k)))return null;
+   if(b.quote_version!=="dolphin-2026-12-21-v3"||!Number.isSafeInteger(b.expected_total)||b.expected_total<1||b.expected_total>215000)return null;
+   if(!["Punta Cana","Bayahibe"].includes(origin)||!Array.isArray(q)||q.length!==5||!q.every(validInt)||q.reduce((a:number,n:number)=>a+n,0)>1000||
+      !q.slice(0,4).some(Boolean)||!(origin==="Bayahibe"?b.slot==="B":["1","3","5"].includes(b.slot))||!["paypal","card","cash"].includes(b.payment_method)||b.invite||
+      ["dolphin","pickup_time","meeting","group_size","cost","dolphin_fee","rev","requested","final","offer","state","transport_supplement","unit_rates"].some(k=>Object.hasOwn(b,k)))return null;
    // PostgreSQL validates the exact hotel-slot pair, reads its route and computes the quote independently.
-   return {...fields,dolphin:{qty:q,requested:b.slot,method:b.payment_method}};
+   return {...fields,dolphin:{qty:q,requested:b.slot,method:b.payment_method,quote_version:b.quote_version,expected_total:b.expected_total}};
  }
  if(slug==="buggy"){
    const {buggy_double:d,buggy_family:f,buggy_shift:s,group_size:g}=b;
@@ -58,7 +59,7 @@ Deno.serve(async(req:Request)=>{
    if(!b||typeof b!=="object"||Array.isArray(b)||text(b.website))return json({ok:false,message:"No se pudo registrar la solicitud."},400);
    if(b.tour==="delfines-punta-cana"&&b.action){
      if(!["track","accept","decline"].includes(b.action)||!uuid.test(text(b.track))||
-       (b.action!=="track"&&(!Number.isSafeInteger(b.rev)||!["1","2","3","5"].includes(b.slot))))return json({ok:false},400);
+       (b.action!=="track"&&(!Number.isSafeInteger(b.rev)||!["1","2","3","5","B"].includes(b.slot))))return json({ok:false},400);
      const secret=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
      const r=await fetch(Deno.env.get("SUPABASE_URL")+"/rest/v1/rpc/bt_notify_dolphin",{
       method:"POST",headers:{apikey:secret,Authorization:"Bearer "+secret,"Content-Type":"application/json"},
@@ -97,7 +98,7 @@ Deno.serve(async(req:Request)=>{
      const [saved]=await db({request_id:"eq."+request_id,select:"*",limit:"1"});
      if(!saved)return null;
      if(dolphin&&(!saved.dolphin||saved.dolphin.method!==b.payment_method||saved.dolphin.requested!==b.slot||
-       JSON.stringify(saved.dolphin.qty)!==JSON.stringify(b.qty)))return json({ok:false},409);
+       JSON.stringify(saved.dolphin.qty)!==JSON.stringify(b.qty)||saved.total_usd!==b.expected_total))return json({ok:false},409);
      const same=Object.entries(info).every(([k,v])=>(dolphin&&["dolphin","group_size","hotel_zone","extra_usd"].includes(k))||saved[k]===v||(k==="payment_method"&&v==="cash"&&saved[k]==="pickup"))&&!!saved.whatsapp_opt_in_at===consent;
      return same?json(dolphin?{...result(saved),paypal_link:null}:result(saved)):json({ok:false,message:"Este código ya se usó para otra reserva."},409);
    };
