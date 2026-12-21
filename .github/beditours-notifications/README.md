@@ -5,7 +5,7 @@ La reserva se guarda con el endpoint existente. Cada alta nueva crea tres filas 
 ## Uso
 
 * Abre el panel en https://beditours.com/admin-reservas con la cuenta administrativa confirmada. En Contacto e historial puedes editar el seguimiento. Las actualizaciones simultáneas del panel se comprueban mediante un número de revisión.
-* En el chat privado del bot usa /menu, /hoy, /manana, /estado o /seo. Para guardar la hora, responde directamente al mensaje de la reserva en formato HH:MM de 24 horas de República Dominicana. El punto definitivo también se guarda respondiendo al mensaje correspondiente. Las solicitudes expiran en 15 minutos.
+* En el chat privado del bot usa /menu, /visitas, /hoy, /manana, /estado o /seo. Para guardar la hora, responde directamente al mensaje de la reserva en formato HH:MM de 24 horas de República Dominicana. El punto definitivo también se guarda respondiendo al mensaje correspondiente. Las solicitudes expiran en 15 minutos.
 * El enlace de WhatsApp abre un borrador en el idioma de la reserva. Revisa el número y la autorización del cliente antes de enviarlo personalmente. No hay integración de envío automático en estos dos servicios.
 * La consulta de ventas agrupa las reservas por su fecha de registro en República Dominicana y excluye cancelaciones. Muestra importes confirmados, cobros registrados y saldos. Los cobros de este resumen corresponden a esas reservas y pueden haberse realizado otro día. La lectura de Cloudflare es la última disponible. Las sesiones internas corresponden a 24 horas.
 * El formulario guarda el idioma en la primera línea de las observaciones. Se admiten es, en, fr, pt, it y de. En Saona se reservan 12 caracteres para esa línea. El servidor valida el idioma al insertar. El panel distingue contactos, horarios y puntos definitivos de los datos originales.
@@ -25,3 +25,9 @@ El archivo estado.sql documenta el esquema aplicado en el proyecto existente. No
 Ejecuta node test.mjs y node events.mjs desde este directorio para comprobar plantillas, borradores, autorización y firmas de ejemplo. No se conectan a clientes ni a proveedores. En la prueba integral se utilizó una sola reserva interna cancelada después de enviar ambas plantillas al responsable, sin cobro ni mensajes de WhatsApp.
 
 Para pausar el sistema nuevo utiliza el procedimiento de rollback.sql en una ventana de mantenimiento. Conserva el historial y restituye las altas al flujo anterior. Revertir los cambios web por GitHub devuelve la interfaz anterior. Antes de reactivar revisa los envíos inciertos y las reservas creadas durante la pausa. Nunca reenvíes automáticamente una fila ya aceptada.
+
+## Visitas de la web
+
+El titular puede escribir `/visitas` en el chat privado o pulsar **Visitas de la web** en `/menu`. La consulta usa el mismo informe de solo lectura del panel. El día comienza a medianoche en República Dominicana. El botón Actualizar vuelve a consultar el periodo. Los botones de 7, 30 y 90 días incluyen el día en curso. Las comparaciones requieren cobertura del periodo anterior.
+
+Una sesión puede aparecer en varias páginas. Se cuentan sesiones iniciadas con permiso de medición. Pueden incluir visitas del propietario. El informe de Cloudflare aparece separado con las fechas disponibles. Nunca se usa una lectura histórica para rellenar el total de hoy.

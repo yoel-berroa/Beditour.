@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-let handler;const log=[];
+let handler,visits;const log=[];
 const env={TELEGRAM_BOT_TOKEN:"123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijk",TELEGRAM_CHAT_ID:"123456789",SUPABASE_URL:"https://project.invalid",SUPABASE_SERVICE_ROLE_KEY:"QA-only"};
 globalThis.Deno={env:{get:k=>env[k]},serve:fn=>handler=fn};
 globalThis.fetch=async(u,o={})=>{
  const url=String(u),body=JSON.parse(o.body||"{}");log.push([url.replace(env.TELEGRAM_BOT_TOKEN,"REDACTED"),body]);
  if(url.endsWith("/rpc/bt_notify_dolphin"))return Response.json({hotel:'Aqua',date:'2090-04-10',details:{requested:'3',rev:0,state:'requested',route:{slots:{3:['09:30','10:40'],5:['12:00','13:10']}}}});
  if(url.endsWith("/rpc/bt_notify_bot"))return Response.json(true);
+ if(url.endsWith("/rpc/beditour_control_bot")&&visits)return visits==='error'?new Response(null,{status:503}):Response.json(visits);
  if(url.endsWith("/rpc/beditour_control_bot"))return Response.json({period:{from:"2026-12-14",to:"2026-12-20"},commercial:{current:{reservations:7,confirmed:4,booked_value:2755,recorded_received:0}},seo:{index:{indexed:8,inspected:14}},web:{current:{sessions:0}},social:{config:{mode:"autonomous",authorized:true},pending:6,last_run:{state:"ok"}},ai:{last_run:{state:"ok"}},infrastructure:{cron:[{active:true}]}});
  if(url.endsWith("/sendMessage")||url.endsWith("/answerCallbackQuery"))return Response.json({ok:true,result:{message_id:1}});
  throw Error("Unexpected request");
@@ -37,3 +38,48 @@ for(const [button,op] of [['confirm','approve'],['yes5','propose'],['close','rej
 }
 assert((await callback('confirm.1')).includes('ya cambió'));
 console.log('Delfines Telegram · solo titular, alternativa válida, confirmación, rechazo y revisión OK');
+
+const trafficCb=async (data,id=123456789)=>{
+ log.length=0;
+ const query={id:"qa",data,from:{id,is_bot:false},message:{chat:{type:"private",id},from:{is_bot:true}}};
+ await handler(new Request("https://project.invalid/functions/v1/beditours-operations",{method:"POST",headers:{"X-Telegram-Bot-Api-Secret-Token":auth},body:JSON.stringify({update_id:++i,callback_query:query})}));
+ return log.find(([u])=>u.endsWith("/sendMessage"))?.[1];
+};
+const report=async(command="/visitas")=>{
+ log.length=0;
+ assert.equal((await handler(req(command))).status,204);
+ return log.find(([u])=>u.endsWith("/sendMessage"))?.[1];
+};
+const shortcuts=(await report("/menu")).reply_markup.inline_keyboard.flat();
+assert(shortcuts.some(b=>b.text.includes("Visitas de la web")&&b.callback_data==="traffic"));
+assert.equal(await trafficCb("traffic",123456777),undefined);
+assert.equal(log.length,0);
+assert.equal((await handler(req("/visitas",123456777))).status,204);assert(!log.length);
+assert.equal((await handler(req("/visitas",123456789,"bad"))).status,403);assert(!log.length);
+visits={period:{from:"2026-12-21",to:"2026-12-21",own_full:true,own_prior_full:true,today_partial:true},
+ measured_at:"2026-12-21T05:32:00Z",web:{current:{sessions:0},prior:{sessions:2},external:{cf:{status:"missing"}},recorded_readings:[{source:"cloudflare",visits:981,day:"2026-11-20"}]}};
+const empty=await report("/visitas@BeditoursReservasBot");
+assert(empty.text.includes("Sesiones registradas · 0")&&empty.text.includes("Ayer (día completo) · 2")&&empty.text.includes("01:32")&&!empty.text.includes("981"));
+assert(empty.protect_content&&log.some(([u,b])=>u.endsWith("/rpc/beditour_control_bot")&&b.p_days===1));
+assert((await trafficCb("traffic")).text===empty.text);
+const hist=await trafficCb("cc_cf:1");
+assert(hist.text.includes("981")&&hist.text.includes("histórico")&&hist.text.includes("no está documentado"));
+const buttons=empty.reply_markup.inline_keyboard.flat();
+for(const n of [1,7,30,90]){
+ assert(buttons.some(b=>b.callback_data==="cc_web:"+n));
+ const v=await trafficCb("cc_web:"+n);
+ assert(v.reply_markup.inline_keyboard.flat().some(b=>b.text.includes("Actualizar")&&b.callback_data==="cc_web:"+n));
+ assert(log.some(([u,b])=>u.endsWith("/rpc/beditour_control_bot")&&b.p_days===n));
+}
+visits.web={current:{sessions:10,starts:5,registered:3,converted:2,contacts:4},sources:[{channel:"google",sessions:6}],devices:[{device:"Móvil",sessions:8}],pages:[{page:"/samana",sessions:5},{page:"/",sessions:8}]};
+visits.period.granularity="day";visits.series=[{date:"2026-12-20",sessions:3}];
+const ranked=await trafficCb("cc_web:7");
+for(const x of ["Google · 6","Móvil · 8","Samaná · 5","Inicio · 8","Conversión · 20 %","20/12 · 3","Clic en WhatsApp · 4"])assert(ranked.text.includes(x),x);
+assert(ranked.text.indexOf("Inicio · 8")<ranked.text.indexOf("Samaná · 5"));
+visits.period.own_full=false;visits.period.own_prior_full=false;
+assert((await trafficCb("cc_web:30")).text.includes("Cobertura parcial"));
+visits.web.current={};
+assert((await report()).text.includes("Medición no disponible"));
+visits="error";
+assert((await report()).text.includes("No se pudo consultar"));
+console.log("Visitas · acceso privado, jornadas RD, periodos, páginas, dispositivos, origen y separación de históricos OK");

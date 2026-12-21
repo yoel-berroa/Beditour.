@@ -30,6 +30,7 @@ function stats(s){
 const panel="https://beditours.com/admin-reservas";
 const urlButton={text:"Abrir panel privado",url:panel};
 const groups=[
+ [["📊 Visitas de la web","traffic"]],
  [["Nuevas de hoy","new"],["Hoy","today"],["Mañana","tomorrow"]],
  [["Próximas","next"],["Confirmadas","confirmed"],["Canceladas","cancelled"]],
  [["Sin contactar","uncontacted"],["Contactados","contacted"]],
@@ -37,7 +38,7 @@ const groups=[
  [["Pago pendiente","unpaid"],["Con pagos","paid"]],
  [["Ventas día","day"],["Semana","week"],["Mes","month"]],
  [["Cobros y saldos","balance"],["Notificaciones","stats"]],
- [["Sistema y SEO","seo"],["Guías","guides"],["Tráfico","traffic"]],
+ [["Sistema y SEO","seo"],["Guías","guides"]],
  [["Alertas y errores","errors"],["Social AI","social"]],
  [["Control general","control"],["DEV CORE","devcore"]]
 ];
@@ -303,6 +304,60 @@ async function socialAction(k,arg,extra){
   }
  }catch(e){return say(e?.message&&e.message.length<150&&!e.message.includes("http")&&!e.message.includes("rpc")?e.message:"No se pudo completar. Vuelve a abrir Social AI.",[stBack])}
 }
+// Only aggregate data from the same read-only control RPC used by the panel.
+// Session start determines the Dominican calendar day. Page counts can overlap.
+function visitReport(data,days,cloudflare){
+ const web=data.web||{},period=data.period||{},current=web.current||{};
+ const count=v=>Number.isSafeInteger(v)&&v>=0?v.toLocaleString("es-DO"):"N/D";
+ const stamp=s=>new Intl.DateTimeFormat("es-DO",{timeZone:"America/Santo_Domingo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(s));
+ const entries=a=>Array.isArray(a)?a:[];
+ if(cloudflare){
+  const cf=web.external?.cf;
+  const rows=["Cloudflare · beditours.com"];
+  if(cf?.status==="ok"&&cf.start&&cf.end&&Number.isSafeInteger(cf.visits)){
+   rows.push("Último intervalo disponible (RD)",time(cf.start)+" – "+time(cf.end),count(cf.visits)+" visitas");
+  }else{
+   rows.push("Sin lectura automática de Cloudflare.");
+   const reading=entries(web.recorded_readings).find(r=>r.source==="cloudflare"&&r.day&&Number.isSafeInteger(r.visits));
+   if(reading)rows.push("","Registro histórico del "+date(reading.day),
+    reading.period_end?"Hasta el "+date(reading.period_end):"El intervalo de esa lectura no está documentado.",
+    count(reading.visits)+" visitas en ese registro.");
+  }
+  rows.push("","La cifra de Cloudflare se consulta por separado. Pulsa Hoy para ver las sesiones de la web.");
+  return rows.join("\n");
+ }
+ const label=days===1?"Hoy":"Últimos "+days+" días";
+ const rows=["📊 Visitas de beditours.com · "+label];
+ if(period.from&&period.to)rows.push((days===1?"":date(period.from)+" – ")+date(period.to)+(data.measured_at?" · "+stamp(data.measured_at):"")+" (RD)");
+ if(!Number.isSafeInteger(current.sessions)||current.sessions<0||period.own_started===null)
+  return rows.concat("","Medición no disponible. Pulsa Actualizar para volver a consultar.").join("\n");
+ rows.push("","Sesiones registradas · "+count(current.sessions));
+ const prior=web.prior?.sessions;
+ if(period.own_prior_full&&Number.isSafeInteger(prior)){
+  rows.push((days===1?"Ayer (día completo)":"Periodo anterior completo")+" · "+count(prior));
+ }
+ if(period.today_partial)rows.push("Hoy sigue en curso.");
+ if(!period.own_full)rows.push("Cobertura parcial del periodo."+(period.own_started?" Medición desde "+time(period.own_started)+" (RD).":""));
+ if(current.sessions>0){
+  const source={direct:"Directo o sin referencia",google:"Google",bing:"Bing",search:"Otros buscadores",social:"Redes sociales",paid:"Publicidad",chatgpt:"ChatGPT",perplexity:"Perplexity",claude:"Claude",copilot:"Copilot",gemini:"Gemini",other:"Otros"};
+  const paths={"/":"Inicio","/samana":"Samaná","/isla-saona":"Isla Saona","/saona-vip-4-playas":"Saona Vip 4 playas","/delfines-punta-cana":"Delfines en Punta Cana","/buggy":"Buggies","/guias":"Guías","/isla-catalina":"Isla Catalina","/santo-domingo":"Santo Domingo","/barco-privado":"Barco privado","/lancha-privada":"Lancha privada"};
+  const top=(label,list,name,limit)=>{
+   const ranked=entries(list).filter(r=>r&&Number.isSafeInteger(r.sessions)&&r.sessions>0).slice().sort((a,b)=>b.sessions-a.sessions).slice(0,limit);
+   if(ranked.length)rows.push("",label,...ranked.map(x=>name(x)+" · "+count(x.sessions)));
+  };
+  top("Páginas más visitadas · sesiones",web.pages,x=>paths[x.page]||String(x.page).split(/[?#]/)[0].slice(0,90),5);
+  top("Origen de las visitas",web.sources,x=>source[x.channel]||"Otros",5);
+  top("Dispositivos",web.devices,x=>x.device,3);
+  const rate=Number.isSafeInteger(current.converted)?(100*current.converted/current.sessions).toLocaleString("es-DO",{maximumFractionDigits:2})+" %":"N/D";
+  rows.push("","Sesiones con actividad","Clic en WhatsApp · "+count(current.contacts),"Inicio de reserva · "+count(current.starts),"Reserva registrada · "+count(current.registered),"Con reserva confirmada o completada · "+count(current.converted),"Conversión · "+rate);
+  if(days===7&&period.own_full&&period.granularity==="day"){
+   const daily=entries(data.series).slice(-7);
+   if(daily.length)rows.push("","Sesiones por día",...daily.map(x=>date(x.date).slice(0,5)+" · "+count(x.sessions)));
+  }
+ }else rows.push("Sin sesiones medidas en este periodo. Puede haber visitas sin registrar.");
+ rows.push("","Solo se cuentan sesiones con permiso de medición. Una persona puede generar varias sesiones y visitar varias páginas. Las visitas propias pueden contar.");
+ return rows.join("\n");
+}
 async function handle(u){
  const q=u.callback_query,m=q?.message||u.message;
  if(q)await tg("answerCallbackQuery",{callback_query_id:q.id});
@@ -324,7 +379,7 @@ async function handle(u){
   }catch{return say("No se guardó. Pulsa otra vez el botón y verifica el formato de la hora o del punto de encuentro.")}
  }
  const command=(m.text||"").split(/[ @]/)[0].toLowerCase();
- const [k,arg,extra]=String(q?.data||({"/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore","/control":"control"})[command]||"menu").split(":");
+ const [k,arg,extra]=String(q?.data||({"/visitas":"traffic","/trafico":"traffic","/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore","/control":"control"})[command]||"menu").split(":");
  if(k==="df"&&/^BED-[A-F0-9]{12}$/.test(arg)&&/^(approve|reject|list|slot[1235]|yes[1235]|confirm|close)[.][0-9]{1,8}$/.test(extra||"")){
   const [action,revision]=extra.split("."),rev=Number(revision);
   const run=(op,slot=null)=>db("dolphin",{p:{op,slot,rev,ref:arg}});
@@ -347,10 +402,16 @@ async function handle(u){
   }catch{return say("No se pudo verificar la acción. Revisa el estado de "+arg+" en el panel antes de reintentar.")}
  }
  if(k.startsWith("social")||stActions.has(k))return socialAction(k,arg,extra);
- if(k==="control"||["cc_sales","cc_web","cc_seo","cc_social","cc_ai","cc_system"].includes(k)){
-  const days=[1,7,30,90,365].includes(Number(arg))?Number(arg):30;
-  const mode=k==="control"?"control":k;
-  const nav=[[cb("Hoy",mode+":1"),cb("7 días",mode+":7"),cb("30 días",mode+":30"),cb("365 días",mode+":365")],
+ if(k==="control"||["traffic","cc_cf","cc_sales","cc_web","cc_seo","cc_social","cc_ai","cc_system"].includes(k)){
+  const web=k==="cc_web"||k==="traffic"||k==="cc_cf";
+  const days=[1,7,30,90,365].includes(Number(arg))?Number(arg):web?1:30;
+  const mode=web?"cc_web":k;
+  const nav=web?[
+   [cb("Hoy","cc_web:1"),cb("7 días","cc_web:7"),cb("30 días","cc_web:30"),cb("90 días","cc_web:90")],
+   [cb("↻ Actualizar",mode+":"+days),cb("Cloudflare","cc_cf:"+days)],
+   [cb("Control general","control:"+days),cb("‹ Menú","menu")],
+   [{text:"Abrir estadísticas en el panel",url:panel+"#control"}]
+  ]:[[cb("Hoy",mode+":1"),cb("7 días",mode+":7"),cb("30 días",mode+":30"),cb("365 días",mode+":365")],
    [cb("Comercial","cc_sales:"+days),cb("Tráfico","cc_web:"+days),cb("SEO","cc_seo:"+days)],
    [cb("Redes","cc_social:"+days),cb("IA","cc_ai:"+days),cb("Sistema","cc_system:"+days)],
    [{text:"Abrir centro de control",url:panel+"#control"}],[cb("‹ Menú","menu")]];
@@ -361,9 +422,9 @@ async function handle(u){
    const d=await r.json(),a=d.commercial?.current||{},w=d.web?.current||{},seo=d.seo||{},i=seo.index||{},s=d.social||{},ai=d.ai||{},f=d.infrastructure||{},g=seo.google?.totals||{};
    const n=v=>v==null?"N/D":Number(v).toLocaleString("es-DO");const usd=v=>v==null?"N/D":money(v);
    const status=v=>({ok:"Correcto",partial:"Parcial",error:"Error",succeeded:"Correcto",failed:"Falló",autonomous:"Autónomo",semi:"Supervisado",evaluation:"Manual / evaluación",connected:"Conectado",assisted:"Asistido",missing:"Pendiente de conexión"})[v]||v||"N/D";
+   if(web)return say(visitReport(d,days,k==="cc_cf"),nav);
    const lines=({
     cc_sales:["Reservas: "+n(a.reservations)+" · Confirmadas: "+n(a.confirmed)+" · Completadas: "+n(a.completed),"Pendientes: "+n(a.pending)+" · Canceladas: "+n(a.cancelled),"Clientes por correo distinto: "+n(a.clients),"Valor reservado: "+usd(a.booked_value),"Cobros registrados: "+usd(a.recorded_received),"Saldo no canceladas: "+usd(a.outstanding),"Capturas PayPal en periodo: "+usd(d.commercial?.paypal_captured_period),"Comisiones y neto: no registrados",...(d.commercial?.tours||[]).slice(0,8).map(x=>x.excursion+": "+n(x.confirmed)+" confirmadas/completadas")],
-    cc_web:["Sesiones propias: "+n(w.sessions),"Inicios: "+n(w.starts)+" · Registros: "+n(w.registered),"Sin completar: "+n(w.abandoned),"Conversión: "+(w.sessions? n(100*w.converted/w.sessions)+" %":"N/D"),"Cloudflare API: "+status(d.web?.external?.cf?.status),"GA4: "+status(d.web?.external?.ga4?.status),"Cobertura de medición: "+(d.period?.own_full?"completa":"parcial"),...(d.web?.sources||[]).slice(0,8).map(x=>x.channel+": "+n(x.sessions))],
     cc_seo:["Indexación confirmada: "+n(i.indexed)+" / "+n(i.inspected),"Sin confirmación: "+n(i.pending)+" · "+(i.day||"sin fecha"),"Sitemap: "+n(seo.sitemap_urls)+" · Artículos: "+n(seo.articles),"Impresiones Google: "+n(g.impressions)+" · Clics: "+n(g.clicks),"CTR: "+(g.ctr==null?"N/D":n(100*g.ctr)+" %")+" · Posición: "+n(g.position),"Oportunidades: "+n(seo.opportunities)+" · Incidencias: "+n(seo.issues)],
     cc_social:["Modo: "+status(s.config?.mode)+" · Autorización: "+(s.config?.authorized===true?"Sí":s.config?.authorized===false?"No":"N/D"),"Pendientes: "+n(s.pending)+" · Publicadas: "+n(s.published)+" · Generadas: "+n(s.created),...(s.platforms||[]).map(x=>x.platform+" · "+status(x.status)+" · Seguidores: "+n(x.followers)),"Reservas atribuidas a post: "+n(s.attributed_bookings),"Último ciclo: "+status(s.last_run?.state)+" · "+time(s.last_run?.finished)],
     cc_ai:["Crecimiento: "+(ai.enabled?"Activo":"Pausado o sin dato"),"Ciclos: "+n(ai.runs)+" · Errores/parciales: "+n(ai.errors),"Tareas abiertas: "+n(ai.tasks_open)+" · Resueltas: "+n(ai.tasks_resolved),"Consultas: "+n(ai.calls),"Último ciclo: "+status(ai.last_run?.state)+" · "+time(ai.last_run?.finished),"Decisión: "+(ai.decision||"N/D")],
@@ -402,11 +463,10 @@ async function handle(u){
   const s=await bot({op:"sales",key:k});
   return say(labels[k]+" · por fecha de registro, sin canceladas\nReservas: "+s.n+"\nVentas confirmadas: "+money(s.total)+"\nRecibido: "+money(s.paid)+"\nSaldo de solicitudes y reservas: "+money(s.balance));
  }
- if(["seo","guides","traffic","errors"].includes(k)){
+ if(["seo","guides","errors"].includes(k)){
   const a=await bot({op:"ai"});
   return say(({seo:"BEDITOURS AI 2.0 · "+(a.active?"activo":"pausado")+"\nÚltimo ciclo: "+(a.run?.[0]||"—")+" · "+time(a.run?.[1])+"\nPáginas en sitemap: "+(a.pages??"—")+"\n"+stats(await manage({op:"stats"})),
    guides:"Guías enlazadas en la web · "+a.guides.length+"\n"+a.guides.map(x=>"https://beditours.com"+x).join("\n"),
-   traffic:"Cloudflare · última lectura: "+(a.traffic?.join(" · ")||"sin datos")+" visitas\nSesiones internas registradas en 24 h: "+a.sessions,
    errors:"Errores de ciclos en 24 h: "+a.errors+"\nTareas abiertas recientes\n"+(a.alerts||[]).join("\n")+"\n"+stats(await manage({op:"stats"}))})[k]);
  }
  const offset=/^\d{1,6}$/.test(arg)?Number(arg):0;

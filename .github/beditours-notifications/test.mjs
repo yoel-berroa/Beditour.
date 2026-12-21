@@ -41,3 +41,18 @@ for(const lang of Object.keys(dictionaries)){
  }
 }
 console.log('Delfines · 30 pares de plantillas, separación de importes y botones OK');
+
+const shortcut=live.slice(live.indexOf('async function visitShortcut()'),live.indexOf('async function health('));
+const installShortcut=new Function('tg','chat',shortcut+';return visitShortcut');
+let chatCommands=[{command:"menu",description:"Menú"},{command:"especial",description:"Acceso anterior"}],writes=0;
+const owner=installShortcut(async(op,body)=>{
+ assert.deepEqual(body.scope,{type:'chat',chat_id:'owner'});
+ if(op==='getMyCommands')return {ok:true,data:{result:chatCommands}};
+ assert.equal(op,'setMyCommands');
+ chatCommands=body.commands;writes++;return {ok:true,data:{result:true}};
+},'owner');
+assert(await owner());assert(await owner());assert.equal(writes,1);
+assert.deepEqual(chatCommands.map(c=>c.command),['menu','visitas','especial']);
+chatCommands=[];assert(await owner());assert(chatCommands.some(c=>c.command==='hoy'));
+assert.equal(await installShortcut(async op=>{assert.equal(op,'getMyCommands');return {ok:false}},'owner')(),false);
+console.log('Atajo /visitas solo en el chat titular, registro idempotente y conservación de comandos OK');

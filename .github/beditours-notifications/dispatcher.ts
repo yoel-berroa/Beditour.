@@ -133,6 +133,23 @@ async function alertOwner(email){
  const r=await tg("sendMessage",{chat_id:chat,text});
  if(!r.ok&&await bot({op:"alert_mail"}))await mail("emails",{from:sender,to:[email],subject:"Beditours · Revisar notificaciones",text},"warning-"+Math.floor(Date.now()/21600000));
 }
+// Keep existing owner shortcuts and never replace commands for other chats.
+async function visitShortcut(){
+ const scope={type:"chat",chat_id:chat};
+ const get=async()=>{
+  const r=await tg("getMyCommands",{scope});
+  return r.ok&&Array.isArray(r.data.result)?r.data.result:null;
+ };
+ const before=await get();
+ if(!before)return false;
+ if(before.some(c=>c.command==="visitas"))return true;
+ const commands=before.length?[...before]:[{command:"menu",description:"Centro de operaciones"},{command:"hoy",description:"Salidas de hoy"},{command:"manana",description:"Salidas de mañana"},{command:"estado",description:"Estado de notificaciones"},{command:"seo",description:"Beditours AI 2.0"}];
+ commands.splice(1,0,{command:"visitas",description:"Visitas de la web de hoy y por periodo"});
+ const set=await tg("setMyCommands",{scope,commands});
+ if(!set.ok||!set.data.result)return false;
+ const after=await get();
+ return !!after&&commands.every(c=>after.some(x=>x.command===c.command&&x.description===c.description));
+}
 async function health(install){
  const url=root+"/functions/v1/beditours-operations";
  const [h,me,who]=await Promise.all([tg("getWebhookInfo"),tg("getMe"),tg("getChat",{chat_id:chat})]);
@@ -144,17 +161,17 @@ async function health(install){
  if(install&&!h.data.result.url){
   const r=await tg("setWebhook",{url,secret_token:await hookSecret(),allowed_updates:["message","callback_query"],max_connections:1,drop_pending_updates:false});
   installed=r.data.ok;
-  await tg("setMyCommands",{scope:{type:"chat",chat_id:chat},commands:[{command:"menu",description:"Centro de operaciones"},{command:"hoy",description:"Salidas de hoy"},{command:"manana",description:"Salidas de mañana"},{command:"estado",description:"Estado de notificaciones"},{command:"seo",description:"Beditours AI 2.0"}]});
  }
  const info=(await tg("getWebhookInfo")).data.result;
  const hook=info?.url===url;
+ const visits=install&&hook?await visitShortcut():undefined;
  let guides;
  try{
   const page=await fetch(site+"/guias",{signal:AbortSignal.timeout(4500)});
   if(page.ok)guides=[...new Set([...(await page.text()).matchAll(/href="(\/guia-[a-z0-9-]+)"/g)].map(x=>x[1]))].slice(0,35);
  }catch{}
  await bot({op:"health",hook,guides});
- return {hook,installed,waiting:info?.pending_update_count,problem:!!info?.last_error_date,guides:guides?.length};
+ return {hook,installed,visits,waiting:info?.pending_update_count,problem:!!info?.last_error_date,guides:guides?.length};
 }
 async function work(job){
  if(["install","health"].includes(job.kind)){
