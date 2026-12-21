@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base_commit": "a9547665316a2698c8fd0e3d93db79d1e375ecec",
+  "base_commit": "314f2d0288a6910495ed45c0698ecbc89aa2d2c6",
   "modules": [
     {
       "id": "ai-core",
@@ -366,8 +366,8 @@
         "tests/dolphin-ui.py",
         "tests/dolphin.mjs"
       ],
-      "ultima_modificacion": "2026-12-21T00:58:28-04:00",
-      "ultima_verificacion": "2026-12-21T00:58:28-04:00",
+      "ultima_modificacion": "2026-12-21T01:05:51-04:00",
+      "ultima_verificacion": "2026-12-21T01:05:51-04:00",
       "tareas_pendientes": [
         "OP-06"
       ],
@@ -375,7 +375,7 @@
       "documentacion_reutilizada": [
         "supabase/README.md"
       ],
-      "base_commit": "a9547665316a2698c8fd0e3d93db79d1e375ecec"
+      "base_commit": "314f2d0288a6910495ed45c0698ecbc89aa2d2c6"
     },
     {
       "id": "payments",
@@ -486,8 +486,8 @@
         "tests/devcore-telegram.mjs",
         "tests/control-telegram.mjs"
       ],
-      "ultima_modificacion": "2026-12-21T00:58:28-04:00",
-      "ultima_verificacion": "2026-12-21T00:58:28-04:00",
+      "ultima_modificacion": "2026-12-21T01:05:51-04:00",
+      "ultima_verificacion": "2026-12-21T01:05:51-04:00",
       "tareas_pendientes": [
         "CC-03",
         "DC-04",
@@ -498,7 +498,7 @@
         ".github/beditours-notifications/README.md",
         "supabase/SOCIAL.md"
       ],
-      "base_commit": "a9547665316a2698c8fd0e3d93db79d1e375ecec"
+      "base_commit": "314f2d0288a6910495ed45c0698ecbc89aa2d2c6"
     },
     {
       "id": "notifications",
@@ -549,15 +549,15 @@
         ".github/beditours-notifications/test.mjs",
         "tests/payments.mjs"
       ],
-      "ultima_modificacion": "2026-12-21T00:58:28-04:00",
-      "ultima_verificacion": "2026-12-21T00:58:28-04:00",
+      "ultima_modificacion": "2026-12-21T01:05:51-04:00",
+      "ultima_verificacion": "2026-12-21T01:05:51-04:00",
       "tareas_pendientes": [],
       "documentacion": ".devcore/modules/notifications.md",
       "documentacion_reutilizada": [
         ".github/beditours-notifications/README.md",
         "supabase/README.md"
       ],
-      "base_commit": "a9547665316a2698c8fd0e3d93db79d1e375ecec"
+      "base_commit": "314f2d0288a6910495ed45c0698ecbc89aa2d2c6"
     },
     {
       "id": "control-center",
@@ -625,8 +625,8 @@
         "tests/control-browser.py",
         "tests/dolphin-ui.py"
       ],
-      "ultima_modificacion": "2026-12-21T00:58:28-04:00",
-      "ultima_verificacion": "2026-12-21T00:58:28-04:00",
+      "ultima_modificacion": "2026-12-21T01:05:51-04:00",
+      "ultima_verificacion": "2026-12-21T01:05:51-04:00",
       "tareas_pendientes": [
         "CC-02",
         "DC-05"
@@ -636,7 +636,7 @@
         "supabase/GROWTH.md",
         "supabase/SOCIAL.md"
       ],
-      "base_commit": "a9547665316a2698c8fd0e3d93db79d1e375ecec"
+      "base_commit": "314f2d0288a6910495ed45c0698ecbc89aa2d2c6"
     },
     {
       "id": "infrastructure",

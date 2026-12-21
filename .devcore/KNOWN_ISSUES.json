@@ -93,7 +93,7 @@
     {
       "id": "DEL-EXT",
       "estado": "Abierta",
-      "descripcion": "No se hicieron cobros reales ni envíos de prueba a clientes. Validación del bot, correo y panel con datos simulados. Pendiente comprobar entrega efectiva, elegibilidad de tarjeta como invitado, sesión del titular e indexación de la URL."
+      "descripcion": "No se hicieron cobros reales ni envíos de prueba a clientes. Validación del bot, correo y panel con datos simulados. Pendiente comprobar entrega efectiva, elegibilidad de tarjeta como invitado, sesión del titular e indexación de la URL. DEL-02 afecta a los avisos nuevos. Los ya enviados conservan su contenido original."
     }
   ]
 }

@@ -1,10 +1,10 @@
 {
-  "fecha": "2026-12-21T00:58:28-04:00",
+  "fecha": "2026-12-21T01:05:51-04:00",
   "inventario_archivos_git": 444,
   "archivos_texto_obtenidos": null,
   "funciones_edge_activas": 10,
   "trabajos_cron_existentes": 3,
-  "archivos_modificados": 67,
+  "archivos_modificados": 18,
   "pruebas_ejecutadas": null,
   "consultas_servicios_externos": null,
   "tiempo_segundos": null,
@@ -14,11 +14,11 @@
   "tokens_reales": null,
   "ahorro_tokens": null,
   "nota": "Cambios del commit de producto sin incluir memoria. Null indica dato no medido. Los conteos de hoteles y horarios excluyen Bayahibe.",
-  "memoria_activa_bytes": 134462,
-  "tareas_verificadas": 15,
-  "tareas_registradas": 25,
+  "memoria_activa_bytes": 133617,
+  "tareas_verificadas": 16,
+  "tareas_registradas": 26,
   "suites_locales_registradas": 6,
-  "pruebas_con_resultado_correcto": 40,
+  "pruebas_con_resultado_correcto": 47,
   "pruebas_pendientes": 5,
   "pruebas_con_advertencia": 1,
   "delfines": {
@@ -26,7 +26,7 @@
     "combinaciones": 284,
     "idiomas": 6,
     "fotos": 10,
-    "funciones_desplegadas": 5,
+    "funciones_desplegadas": 1,
     "cobros_reales_pruebas": 0,
     "gasto_adicional_usd": 0
   }

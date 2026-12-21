@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-12-21T00:58:28-04:00",
+  "verified_at": "2026-12-21T01:05:51-04:00",
   "supabase": {
     "status": "ACTIVE_HEALTHY",
     "edge_functions": [
@@ -17,7 +17,7 @@
       },
       {
         "slug": "beditours-dispatch",
-        "version": 7,
+        "version": 8,
         "status": "ACTIVE",
         "verify_jwt": true
       },
@@ -86,7 +86,7 @@
     "repo": "yoel-berroa/Beditour.",
     "branch": "main",
     "visibility": "public",
-    "base_commit": "a9547665316a2698c8fd0e3d93db79d1e375ecec"
+    "base_commit": "314f2d0288a6910495ed45c0698ecbc89aa2d2c6"
   },
   "cloudflare": {
     "status": "Cloudflare Workers correcto. Verificadas la ficha de Delfines, el acceso desde el catálogo, diez fotos y la cotización.",

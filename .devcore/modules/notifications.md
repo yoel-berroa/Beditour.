@@ -13,3 +13,7 @@
 ## DEL-01 · 21 de diciembre de 2026
 
 Dispatcher v7. Delfines registra eventos por revisión en la cola actual de correo de cliente, correo administrativo y Telegram. Confirmación y habilitación del pago van juntas. WhatsApp requiere consentimiento para el acceso directo.
+
+## DEL-02 · 21 de diciembre de 2026
+
+Delfines muestra solo la hora de recogida por turno en el selector, el seguimiento, el panel y los avisos nuevos de correo y Telegram. Se conservan las rutas del proveedor y los puntos de encuentro. La hora de recogida está en la primera posición de cada turno. Dispatcher v8.

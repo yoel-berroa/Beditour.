@@ -35,3 +35,7 @@ Solo se ofrecen combinaciones de las dos hojas de Punta Cana. El turno correspon
 Funtastic y Explorer cuestan US$110. Excellent cuesta US$199 y el acceso para observar US$35. Solo los menores de un metro en Funtastic participan gratis. Se solicita al menos una entrada pagada. El propietario confirmó los derechos de uso de las diez imágenes.
 
 La aprobación del turno original o la aceptación expresa del alternativo habilitan el pago íntegro en línea hasta la recogida. El rechazo de la propuesta cierra la solicitud. El efectivo queda confirmado y pendiente de registro de cobro. Se usan los importes publicados y se descuentan del margen únicamente las comisiones en USD que informe el proveedor. No se modifican las privadas ni las demás excursiones.
+
+## DEL-02 · Horarios de Delfines
+
+Por indicación del propietario se muestra exclusivamente la hora de recogida para cada turno. La hora de llegada se conserva en las hojas de referencia y no se comunica en la interfaz ni en los avisos.

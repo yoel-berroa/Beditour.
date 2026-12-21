@@ -26,3 +26,7 @@ Al actualizar contenidos: mantener diccionario scripts/i18n/translations.json y 
 ## DEL-01 · 21 de diciembre de 2026
 
 Delfines usa el catálogo de hoteles en assets/delfines/hoteles.json y su copia validada en Postgres. Las tarifas internas se configuran aparte y nunca se versionan. No publicar fechas de inicio a partir de la hora de llegada. Para probar en SQL, conservar el bloque completo con ROLLBACK.
+
+## DEL-02 · 21 de diciembre de 2026
+
+Delfines muestra solo la hora de recogida por turno en el selector, el seguimiento, el panel y los avisos nuevos de correo y Telegram. Se conservan las rutas del proveedor y los puntos de encuentro. La hora de recogida está en la primera posición de cada turno. Dispatcher v8.

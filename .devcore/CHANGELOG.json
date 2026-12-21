@@ -47,6 +47,10 @@
     {
       "fecha": "2026-12-21T00:58:28-04:00",
       "resumen": "Delfines en Punta Cana publicada y verificada en el catálogo. Hay 79 hoteles, 284 combinaciones de hotel y turno, 10 fotos autorizadas y seis idiomas. Solicitud sin cobro y pago completo solo tras confirmar el turno original o aceptar una propuesta. Panel, Telegram y correos comparten el estado de la reserva. Cloudflare Workers y GitHub Actions correctos para a9547665. Supabase con migración 20261221045255 y cinco funciones activas verificadas contra el código. En vivo se comprobó la galería y una cotización sin envío. Cobros y entrega de avisos externos simulados."
+    },
+    {
+      "fecha": "2026-12-21T01:05:51-04:00",
+      "resumen": "Delfines muestra solo la hora de recogida por turno en el selector, el seguimiento, el panel y los avisos nuevos de correo y Telegram. Se conservan las rutas del proveedor y los puntos de encuentro. GitHub y Cloudflare correctos en 314f2d02. Verificada la página publicada con el hotel Nickelodeon. Supabase beditours-dispatch v8 activa y cotejada con el código. Sin cambios de base de datos, cron ni pagos."
     }
   ]
 }

@@ -363,6 +363,13 @@
       "fecha": "2026-12-21T00:58:28-04:00",
       "resultado": "Correcta",
       "detalle": "Catálogo de 96 páginas validado. Ninguna cadena pendiente en el generador. Once pruebas del motor ejecutadas con adaptador Node y respuestas simuladas. GitHub Actions y Cloudflare correctos."
+    },
+    {
+      "id": "DEL-02",
+      "modulo": "reservations",
+      "fecha": "2026-12-21T01:05:51-04:00",
+      "resultado": "Correcta",
+      "detalle": "Chromium local en seis idiomas. Se comprobó una sola hora por opción en las 284 combinaciones, el detalle de la alternativa y el panel simulado. Pasaron 30 pares de plantillas de Delfines y 42 casos anteriores, las pruebas de Telegram y el catálogo de 96 páginas. Sin mensajes reales."
     }
   ],
   "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."

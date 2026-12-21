@@ -638,5 +638,30 @@
     "bloqueos": [],
     "actualizada": "2026-12-21T00:58:28-04:00",
     "siguiente_accion": "Observar la primera reserva legítima y el próximo ciclo SEO. Revisar DEL-EXT sin enviar pruebas a clientes."
+  },
+  {
+    "id": "DEL-02",
+    "modulo": "reservations",
+    "prioridad": "Alta",
+    "estado": "Verificada",
+    "descripcion": "Mostrar únicamente la hora de recogida de Delfines",
+    "dependencias": [
+      "DEL-01"
+    ],
+    "archivos": [
+      "delfines-punta-cana.html",
+      "delfines.js",
+      "delfines-admin.js",
+      ".github/beditours-notifications/dispatcher.ts"
+    ],
+    "criterios_aceptacion": [
+      "Conservar turno y recogida y omitir llegada en todos los idiomas."
+    ],
+    "pruebas_requeridas": [
+      "Selector y seguimiento, panel, plantillas y sitio publicado"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-21T01:05:51-04:00",
+    "siguiente_accion": "Conservar esta presentación al actualizar las hojas del proveedor."
   }
 ]
