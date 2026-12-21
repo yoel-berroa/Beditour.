@@ -1,67 +1,67 @@
 {
-  "verified_at": "2026-12-20T14:24:10-04:00",
+  "verified_at": "2026-12-21T00:58:28-04:00",
   "supabase": {
     "status": "ACTIVE_HEALTHY",
     "edge_functions": [
       {
         "slug": "booking-notices",
         "version": 8,
-        "verify_jwt": true,
-        "status": "ACTIVE"
+        "status": "ACTIVE",
+        "verify_jwt": true
+      },
+      {
+        "slug": "create-reservation",
+        "version": 20,
+        "status": "ACTIVE",
+        "verify_jwt": true
+      },
+      {
+        "slug": "beditours-dispatch",
+        "version": 7,
+        "status": "ACTIVE",
+        "verify_jwt": true
+      },
+      {
+        "slug": "beditours-operations",
+        "version": 16,
+        "status": "ACTIVE",
+        "verify_jwt": false
       },
       {
         "slug": "paypal-sandbox-check",
         "version": 12,
-        "verify_jwt": true,
-        "status": "ACTIVE"
+        "status": "ACTIVE",
+        "verify_jwt": true
       },
       {
         "slug": "saona-availability",
         "version": 13,
-        "verify_jwt": true,
-        "status": "ACTIVE"
-      },
-      {
-        "slug": "beditours-operations",
-        "version": 15,
-        "verify_jwt": false,
-        "status": "ACTIVE"
-      },
-      {
-        "slug": "beditours-dispatch",
-        "version": 6,
-        "verify_jwt": true,
-        "status": "ACTIVE"
-      },
-      {
-        "slug": "create-reservation",
-        "version": 19,
-        "verify_jwt": true,
-        "status": "ACTIVE"
-      },
-      {
-        "slug": "paypal-live",
-        "version": 13,
-        "verify_jwt": true,
-        "status": "ACTIVE"
-      },
-      {
-        "slug": "social-cycle",
-        "version": 10,
-        "verify_jwt": true,
-        "status": "ACTIVE"
-      },
-      {
-        "slug": "growth-cycle",
-        "version": 10,
-        "verify_jwt": true,
-        "status": "ACTIVE"
+        "status": "ACTIVE",
+        "verify_jwt": true
       },
       {
         "slug": "paypal-sandbox-checkout",
         "version": 13,
-        "verify_jwt": true,
-        "status": "ACTIVE"
+        "status": "ACTIVE",
+        "verify_jwt": true
+      },
+      {
+        "slug": "paypal-live",
+        "version": 14,
+        "status": "ACTIVE",
+        "verify_jwt": true
+      },
+      {
+        "slug": "social-cycle",
+        "version": 10,
+        "status": "ACTIVE",
+        "verify_jwt": true
+      },
+      {
+        "slug": "growth-cycle",
+        "version": 14,
+        "status": "ACTIVE",
+        "verify_jwt": true
       }
     ],
     "cron": [
@@ -86,10 +86,10 @@
     "repo": "yoel-berroa/Beditour.",
     "branch": "main",
     "visibility": "public",
-    "base_commit": "9a3cae37bbedbba2eb3b362b8e95ad7b259d2f3b"
+    "base_commit": "a9547665316a2698c8fd0e3d93db79d1e375ecec"
   },
   "cloudflare": {
-    "status": "Saona Vip 4 playas servida y tarjeta visible; panel Control Center previamente comprobado",
+    "status": "Cloudflare Workers correcto. Verificadas la ficha de Delfines, el acceso desde el catálogo, diez fotos y la cotización.",
     "source": ".assetsignore",
     "analytics_status": "API automatizada pendiente de token; lecturas manuales conservadas"
   },
@@ -102,7 +102,7 @@
     "credentials": "RESEND_API_KEY, BEDITOUR_FROM"
   },
   "telegram": {
-    "status": "beditours-operations v15 ACTIVE; fuente igual al commit, comando real propietario pendiente",
+    "status": "Operaciones v16 activa. Acciones de Delfines verificadas con simulaciones. Sin envío a la cuenta real.",
     "credentials": "TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID"
   },
   "social": {

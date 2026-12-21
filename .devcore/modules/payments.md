@@ -12,3 +12,7 @@
 
 ## 2026-12-20T14:24:10-04:00: QA VIP
 Prueba Node de reserva a estado pagado con DB/proveedor interceptados: efectivo, tarjeta y PayPal; captura única y validación importe. Sin pago real ni prueba de elegibilidad invitado del proveedor.
+
+## DEL-01 · 21 de diciembre de 2026
+
+PayPal Live v14. Cobro total de Delfines condicionado al turno definitivo y al vencimiento de la recogida. Se registra la comisión en USD cuando se informa. Las privadas mantienen el 40 %.

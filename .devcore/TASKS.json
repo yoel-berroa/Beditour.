@@ -608,5 +608,35 @@
     "bloqueos": [],
     "actualizada": "2026-12-20T21:47:55-04:00",
     "siguiente_accion": "Conservar el orden confirmado en futuras guías."
+  },
+  {
+    "id": "DEL-01",
+    "modulo": "reservations",
+    "descripcion": "Delfines en Punta Cana con disponibilidad por turno",
+    "prioridad": "Alta",
+    "estado": "Verificada",
+    "dependencias": [],
+    "archivos": [
+      "delfines-punta-cana.html",
+      "delfines.js",
+      "delfines.css",
+      "assets/delfines/",
+      "admin-reservas.html",
+      "delfines-admin.js",
+      "supabase/functions/create-reservation",
+      "supabase/functions/paypal-live",
+      "supabase/functions/growth-cycle",
+      ".github/beditours-notifications/",
+      "supabase/migrations/20261221045255_beditours_delfines_punta_cana.sql"
+    ],
+    "criterios_aceptacion": [
+      "Solicitud sin cobro, confirmación o aceptación expresa, pago completo, avisos y gestión privada"
+    ],
+    "pruebas_requeridas": [
+      "Catálogo, rutas, servidor, notificaciones y móvil con datos ficticios"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-21T00:58:28-04:00",
+    "siguiente_accion": "Observar la primera reserva legítima y el próximo ciclo SEO. Revisar DEL-EXT sin enviar pruebas a clientes."
   }
 ]

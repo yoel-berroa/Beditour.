@@ -27,3 +27,11 @@ DEV CORE: memoria persistente, contexto selectivo, sin segundo coordinador, exac
 Nombre exacto; Punta Cana y Bayahibe; 0–3 gratis, 4–8 US$70, 9+ US$105. Lunes/miércoles/viernes; 999 plazas independientes por salida; 23:59 día anterior, sin 25/12 ni 1/1. Reserva directa y mismas opciones de pago regular. Itinerario y fotos/video del propietario, almuerzo y bebidas ilimitadas; alcohol solo adultos. No suplemento de origen. Confirmado expresamente por propietario.
 
 - 2026-12-20T20:24:04-04:00 · Autorización del propietario para publicar nuevas guías automáticamente. Hasta una guía por día RD con sus seis idiomas al superar controles editoriales. Se conserva reserva semanal para mejoras de guías anteriores. Procedimiento de altas en supabase/GROWTH.md.
+
+## Delfines en Punta Cana · 21 de diciembre de 2026
+
+Solo se ofrecen combinaciones de las dos hojas de Punta Cana. El turno corresponde a la llegada al parque y cada hotel tiene su propia recogida. Quedan fuera Bayahibe y el cuarto turno. Cierre a las 23:59 RD del día anterior. Se excluyen el 25 de diciembre y el 1 de enero de cada año.
+
+Funtastic y Explorer cuestan US$110. Excellent cuesta US$199 y el acceso para observar US$35. Solo los menores de un metro en Funtastic participan gratis. Se solicita al menos una entrada pagada. El propietario confirmó los derechos de uso de las diez imágenes.
+
+La aprobación del turno original o la aceptación expresa del alternativo habilitan el pago íntegro en línea hasta la recogida. El rechazo de la propuesta cierra la solicitud. El efectivo queda confirmado y pendiente de registro de cobro. Se usan los importes publicados y se descuentan del margen únicamente las comisiones en USD que informe el proveedor. No se modifican las privadas ni las demás excursiones.

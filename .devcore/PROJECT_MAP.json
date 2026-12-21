@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base_commit": "f497787bc0e9b2e9256d40fecf47c9a095e04577",
+  "base_commit": "a9547665316a2698c8fd0e3d93db79d1e375ecec",
   "modules": [
     {
       "id": "ai-core",
@@ -62,8 +62,8 @@
         "tests/studio-panel.mjs",
         "tests/studio-ui.py"
       ],
-      "ultima_modificacion": "2026-12-20T20:24:04-04:00",
-      "ultima_verificacion": "2026-12-20T20:24:04-04:00",
+      "ultima_modificacion": "2026-12-21T00:58:28-04:00",
+      "ultima_verificacion": "2026-12-21T00:58:28-04:00",
       "tareas_pendientes": [
         "OP-05",
         "AI3-01"
@@ -73,7 +73,7 @@
         "supabase/GROWTH.md",
         "supabase/INFORME-AI-2.0.md"
       ],
-      "base_commit": "6b605ad0aa4271bb5efbdaaed2a04ead76a5d601"
+      "base_commit": "a9547665316a2698c8fd0e3d93db79d1e375ecec"
     },
     {
       "id": "seo",
@@ -165,8 +165,8 @@
         "tests/growth_ui.py",
         "tests/catalog.py"
       ],
-      "ultima_modificacion": "2026-12-20T20:24:04-04:00",
-      "ultima_verificacion": "2026-12-20T20:24:04-04:00",
+      "ultima_modificacion": "2026-12-21T00:58:28-04:00",
+      "ultima_verificacion": "2026-12-21T00:58:28-04:00",
       "tareas_pendientes": [
         "OP-05",
         "AI3-01"
@@ -175,7 +175,7 @@
       "documentacion_reutilizada": [
         "supabase/GROWTH.md"
       ],
-      "base_commit": "6b605ad0aa4271bb5efbdaaed2a04ead76a5d601"
+      "base_commit": "a9547665316a2698c8fd0e3d93db79d1e375ecec"
     },
     {
       "id": "social-ai",
@@ -260,7 +260,7 @@
       "id": "reservations",
       "nombre": "Reservas y catálogo",
       "proposito": "Disponibilidad, cupos, precios, formularios, privadas y catálogo",
-      "estado": "Catálogo ES/EN/FR/PT/IT/DE; cotización VIP EN y selector FR verificados; backend y tarifas intactos.",
+      "estado": "Delfines en Punta Cana publicada y verificada en el catálogo. Hay 79 hoteles, 284 combinaciones de hotel y turno, 10 fotos autorizadas y seis idiomas. Solicitud sin cobro y pago completo solo tras confirmar el turno original o aceptar una propuesta. Panel, Telegram y correos comparten el estado de la reserva.",
       "archivos": [
         "index.html",
         "isla-saona.html",
@@ -281,7 +281,12 @@
         "supabase/migrations/20261219042655_beditour_availability.sql",
         "saona-vip-4-playas.html",
         "assets/saona-vip",
-        "supabase/migrations/20261220181055_beditours_saona_vip_4_playas.sql"
+        "supabase/migrations/20261220181055_beditours_saona_vip_4_playas.sql",
+        "delfines-punta-cana.html",
+        "delfines.js",
+        "delfines.css",
+        "assets/delfines",
+        "supabase/migrations/20261221045255_beditours_delfines_punta_cana.sql"
       ],
       "componentes": [
         "index.html",
@@ -303,12 +308,20 @@
         "supabase/migrations/20261219042655_beditour_availability.sql",
         "saona-vip-4-playas.html",
         "assets/saona-vip",
-        "supabase/migrations/20261220181055_beditours_saona_vip_4_playas.sql"
+        "supabase/migrations/20261220181055_beditours_saona_vip_4_playas.sql",
+        "delfines-punta-cana.html",
+        "delfines.js",
+        "delfines.css",
+        "assets/delfines",
+        "supabase/migrations/20261221045255_beditours_delfines_punta_cana.sql"
       ],
       "funciones": [
         "quote",
         "create-reservation",
-        "saona-availability"
+        "saona-availability",
+        "bt_notify_dolphin",
+        "dolphin_guard",
+        "dolphin_action"
       ],
       "rutas_web": [
         "/",
@@ -319,7 +332,8 @@
         "/buggy",
         "/lancha-privada",
         "/barco-privado",
-        "/saona-vip-4-playas"
+        "/saona-vip-4-playas",
+        "/delfines-punta-cana"
       ],
       "tablas": [
         "public.beditour_reservations",
@@ -328,7 +342,9 @@
         "beditour_private.cutoffs",
         "beditour_private.last_minutes",
         "beditour_private.notifications",
-        "beditour_private.vessels"
+        "beditour_private.vessels",
+        "beditour_private.dolphin_routes",
+        "beditour_private.dolphin_rates"
       ],
       "apis": [
         "create-reservation",
@@ -345,10 +361,13 @@
         "tests/ui.py",
         "tests/saona-vip-quote.mjs",
         "tests/saona-vip.py",
-        "tests/saona-vip-payment-e2e.mjs"
+        "tests/saona-vip-payment-e2e.mjs",
+        "tests/dolphin.sql",
+        "tests/dolphin-ui.py",
+        "tests/dolphin.mjs"
       ],
-      "ultima_modificacion": "2026-12-20T19:29:00-04:00",
-      "ultima_verificacion": "2026-12-20T19:29:00-04:00",
+      "ultima_modificacion": "2026-12-21T00:58:28-04:00",
+      "ultima_verificacion": "2026-12-21T00:58:28-04:00",
       "tareas_pendientes": [
         "OP-06"
       ],
@@ -356,7 +375,7 @@
       "documentacion_reutilizada": [
         "supabase/README.md"
       ],
-      "base_commit": "14a367be0db3e65e4904d55b52434164da22393f"
+      "base_commit": "a9547665316a2698c8fd0e3d93db79d1e375ecec"
     },
     {
       "id": "payments",
@@ -403,10 +422,12 @@
         "tests/payments.mjs",
         "tests/reservas.sql",
         "tests/ui.py",
-        "tests/saona-vip-payment-e2e.mjs"
+        "tests/saona-vip-payment-e2e.mjs",
+        "tests/dolphin.mjs",
+        "tests/dolphin.sql"
       ],
-      "ultima_modificacion": null,
-      "ultima_verificacion": "2026-12-20T14:24:10-04:00",
+      "ultima_modificacion": "2026-12-21T00:58:28-04:00",
+      "ultima_verificacion": "2026-12-21T00:58:28-04:00",
       "tareas_pendientes": [
         "OP-07"
       ],
@@ -414,7 +435,7 @@
       "documentacion_reutilizada": [
         "supabase/README.md"
       ],
-      "base_commit": "9a3cae37bbedbba2eb3b362b8e95ad7b259d2f3b"
+      "base_commit": "a9547665316a2698c8fd0e3d93db79d1e375ecec"
     },
     {
       "id": "telegram",
@@ -465,8 +486,8 @@
         "tests/devcore-telegram.mjs",
         "tests/control-telegram.mjs"
       ],
-      "ultima_modificacion": "2026-12-20T04:47:33-04:00",
-      "ultima_verificacion": "2026-12-20T04:50:42-04:00",
+      "ultima_modificacion": "2026-12-21T00:58:28-04:00",
+      "ultima_verificacion": "2026-12-21T00:58:28-04:00",
       "tareas_pendientes": [
         "CC-03",
         "DC-04",
@@ -477,7 +498,7 @@
         ".github/beditours-notifications/README.md",
         "supabase/SOCIAL.md"
       ],
-      "base_commit": "eb7b7ac608533d618d8e9e4dc892f7c12267bcdf"
+      "base_commit": "a9547665316a2698c8fd0e3d93db79d1e375ecec"
     },
     {
       "id": "notifications",
@@ -528,15 +549,15 @@
         ".github/beditours-notifications/test.mjs",
         "tests/payments.mjs"
       ],
-      "ultima_modificacion": null,
-      "ultima_verificacion": "2026-12-20T04:47:33-04:00",
+      "ultima_modificacion": "2026-12-21T00:58:28-04:00",
+      "ultima_verificacion": "2026-12-21T00:58:28-04:00",
       "tareas_pendientes": [],
       "documentacion": ".devcore/modules/notifications.md",
       "documentacion_reutilizada": [
         ".github/beditours-notifications/README.md",
         "supabase/README.md"
       ],
-      "base_commit": "d5ed8647129dfbe81c93f2b9dfff23ef7b70d75a"
+      "base_commit": "a9547665316a2698c8fd0e3d93db79d1e375ecec"
     },
     {
       "id": "control-center",
@@ -550,7 +571,8 @@
         "devcore.js",
         "control.js",
         "control.css",
-        "supabase/migrations/20261220083728_beditours_control_center.sql"
+        "supabase/migrations/20261220083728_beditours_control_center.sql",
+        "delfines-admin.js"
       ],
       "componentes": [
         "admin-reservas.html",
@@ -559,7 +581,8 @@
         "devcore.js",
         "control.js",
         "control.css",
-        "supabase/migrations/20261220083728_beditours_control_center.sql"
+        "supabase/migrations/20261220083728_beditours_control_center.sql",
+        "delfines-admin.js"
       ],
       "funciones": [
         "enter",
@@ -599,10 +622,11 @@
         "tests/growth_ui.py",
         "tests/devcore-ui.mjs",
         "tests/control-ui.mjs",
-        "tests/control-browser.py"
+        "tests/control-browser.py",
+        "tests/dolphin-ui.py"
       ],
-      "ultima_modificacion": "2026-12-20T04:47:33-04:00",
-      "ultima_verificacion": "2026-12-20T04:50:42-04:00",
+      "ultima_modificacion": "2026-12-21T00:58:28-04:00",
+      "ultima_verificacion": "2026-12-21T00:58:28-04:00",
       "tareas_pendientes": [
         "CC-02",
         "DC-05"
@@ -612,7 +636,7 @@
         "supabase/GROWTH.md",
         "supabase/SOCIAL.md"
       ],
-      "base_commit": "eb7b7ac608533d618d8e9e4dc892f7c12267bcdf"
+      "base_commit": "a9547665316a2698c8fd0e3d93db79d1e375ecec"
     },
     {
       "id": "infrastructure",

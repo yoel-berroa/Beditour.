@@ -27,3 +27,7 @@ Beditours AI 3.0 desplegado: plan de ocho temas, prioridad con evidencia, borrad
 Autorización del propietario para publicar nuevas guías automáticamente. Hasta una guía por día RD con sus seis idiomas al superar controles editoriales. Se conserva reserva semanal para mejoras de guías anteriores. Growth-cycle v13 ACTIVE, JWT y cinco archivos verificados, CI y Cloudflare correctos. Tarea diaria habilitada, texto y horario verificados para 21/12 06:15 RD. Primera alta real pendiente. Sin cambios de negocio, facturación ni cron.
 
 Santo Domingo: santo-domingo.html, 37 imágenes recorrido-01 a recorrido-37 en assets/santo-domingo/. Santo Domingo City Tour: 17 etapas y 37 fotos en galería superior y por parada. Almuerzo entre Malecón y Zona Colonial. Guía y excursión en seis idiomas, sin cambios de tarifas ni de reservas.
+
+## DEL-01 · 21 de diciembre de 2026
+
+La página de Delfines y sus cinco traducciones están en el sitemap con enlaces de dos guías. Se comprobaron 96 páginas públicas y seis rutas de pago privadas. Inspección de Search Console condicionada a conexión y al ciclo normal.

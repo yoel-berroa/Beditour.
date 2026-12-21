@@ -20,3 +20,5 @@
 - 2026-12-20T20:24:04-04:00 · Autorización del propietario para publicar nuevas guías automáticamente. Hasta una guía por día RD con sus seis idiomas al superar controles editoriales. Se conserva reserva semanal para mejoras de guías anteriores. Procedimiento de altas en supabase/GROWTH.md.
 
 - 2026-12-20T21:47:55-04:00 — Santo Domingo City Tour: 17 etapas y 37 fotos en galería superior y por parada. Almuerzo entre Malecón y Zona Colonial. Guía y excursión en seis idiomas, sin cambios de tarifas ni de reservas.
+
+- 2026-12-21T00:58:28-04:00 · DEL-01 · Delfines en Punta Cana publicada y verificada en el catálogo. Hay 79 hoteles, 284 combinaciones de hotel y turno, 10 fotos autorizadas y seis idiomas. Solicitud sin cobro y pago completo solo tras confirmar el turno original o aceptar una propuesta. Panel, Telegram y correos comparten el estado de la reserva. Cloudflare Workers y GitHub Actions correctos para a9547665. Supabase con migración 20261221045255 y cinco funciones activas verificadas contra el código. En vivo se comprobó la galería y una cotización sin envío. Cobros y entrega de avisos externos simulados.

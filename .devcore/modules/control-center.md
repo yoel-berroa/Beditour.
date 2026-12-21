@@ -9,3 +9,7 @@
 **Pruebas disponibles:** tests/ui.py, tests/growth_ui.py, tests/devcore-ui.mjs, tests/control-ui.mjs, tests/control-browser.py (resultados en TEST_STATUS.json).
 **Pendientes / problemas:** CC-02, DC-05
 **Documentación existente:** supabase/GROWTH.md, supabase/SOCIAL.md; no duplicar procedimientos. Consultar DECISIONS.md solo si corresponde.
+
+## DEL-01 · 21 de diciembre de 2026
+
+Panel de reservas con filtro Delfines y sección de ventas, costos, conversión y distribución por hotel y turno. Los márgenes usan solo comisiones conocidas. Actualizar la vista para consultar cambios realizados en Telegram.

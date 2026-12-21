@@ -22,3 +22,7 @@ Saona VIP: galería superior de 18 fotografías y video desplegada (Cloudflare b
 ## 2026-12-20T19:29:00-04:00: I18N-01
 Seis idiomas ES/EN/FR/PT/IT/DE, 90 páginas públicas, 6 páginas de pago noindex, selector y detección en portada, scripts traducidos, hreflang recíproco, sitemap internacional; se preservan IDs de excursiones, tarifas, cupos, reglas, pago y Cron. Cloudflare Workers Builds y GitHub Actions verify exitosos para 14a367b. Navegador público: portada EN, ficha VIP EN, cotización US$175 (1 adulto y 1 niño), contacto EN, cambio de selector a FR con título, tarifa US$105 y contacto FR. Growth-cycle v11 ACTIVE y archivos iguales al código, JWT conservado. No hubo reservas ni cargos reales.
 Al actualizar contenidos: mantener diccionario scripts/i18n/translations.json y ejecutar build.py (Python + lxml), luego tests/catalog.py; ES es fuente canónica de código y negocio.
+
+## DEL-01 · 21 de diciembre de 2026
+
+Delfines usa el catálogo de hoteles en assets/delfines/hoteles.json y su copia validada en Postgres. Las tarifas internas se configuran aparte y nunca se versionan. No publicar fechas de inicio a partir de la hora de llegada. Para probar en SQL, conservar el bloque completo con ROLLBACK.

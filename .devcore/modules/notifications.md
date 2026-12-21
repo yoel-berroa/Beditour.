@@ -9,3 +9,7 @@
 **Pruebas disponibles:** .github/beditours-notifications/test.mjs, tests/payments.mjs (resultados en TEST_STATUS.json).
 **Pendientes / problemas:** Consultar TASKS.json si surge una incidencia.
 **Documentación existente:** .github/beditours-notifications/README.md, supabase/README.md; no duplicar procedimientos. Consultar DECISIONS.md solo si corresponde.
+
+## DEL-01 · 21 de diciembre de 2026
+
+Dispatcher v7. Delfines registra eventos por revisión en la cola actual de correo de cliente, correo administrativo y Telegram. Confirmación y habilitación del pago van juntas. WhatsApp requiere consentimiento para el acceso directo.

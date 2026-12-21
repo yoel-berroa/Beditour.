@@ -31,3 +31,7 @@ flowchart TD
   SNAP --> BOT
 ```
 La lista exacta de rutas, tablas y funciones está en PROJECT_MAP.json, DATABASE_MAP.json e INTEGRATIONS.json. Los documentos preexistentes en supabase/ y .github/beditours-notifications/ conservan procedimientos detallados. No hay un segundo cron de DEV CORE.
+
+## Delfines en Punta Cana
+
+El formulario de la excursión y la función de reservas validan el hotel y el turno. Postgres determina el importe y guarda la solicitud. El panel autenticado y el bot privado realizan las mismas acciones por referencia y revisión. Solo el enlace privado del cliente permite aceptar la propuesta vigente. Tras la confirmación, la función de pago vuelve a consultar el estado y el plazo. El sistema existente de avisos procesa cada cambio por canal y revisión, con el mismo Cron.

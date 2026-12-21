@@ -225,6 +225,16 @@
       "schema": "bt_devcore",
       "name": "snapshot",
       "rls": true
+    },
+    {
+      "schema": "beditour_private",
+      "name": "dolphin_rates",
+      "rls": true
+    },
+    {
+      "schema": "beditour_private",
+      "name": "dolphin_routes",
+      "rls": true
     }
   ],
   "migrations_live": [
@@ -335,6 +345,14 @@
     {
       "version": "20261220083728",
       "name": "beditours_control_center"
+    },
+    {
+      "version": "20261220181055",
+      "name": "beditours_saona_vip_4_playas"
+    },
+    {
+      "version": "20261221045255",
+      "name": "beditours_delfines_punta_cana"
     }
   ],
   "note": "Inventario de esquema sin filas de clientes. Migraciones en repositorio y live pueden diferir; no reejecutar migraciones históricas.",
@@ -343,5 +361,15 @@
     "admin": "public.beditour_control_admin(integer,date)",
     "bot": "public.beditour_control_bot(integer)",
     "note": "Solo agregados, sin tablas nuevas, verificación de roles y periodos. No datos de clientes."
+  },
+  "dolphin": {
+    "verified_at": "2026-12-21T00:58:28-04:00",
+    "rpc": "public.bt_notify_dolphin(jsonb)",
+    "columns": [
+      "beditour_reservations.dolphin",
+      "beditour_reservations.dolphin_fee",
+      "bt_notify.jobs.revision"
+    ],
+    "note": "Tablas privadas con RLS y sin acceso directo. Configurar el registro de tarifas por separado al restaurar una base nueva."
   }
 }

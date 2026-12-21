@@ -9,3 +9,7 @@
 **Pruebas disponibles:** tests/social.mjs, tests/social-telegram.mjs, tests/devcore-telegram.mjs, tests/control-telegram.mjs (resultados en TEST_STATUS.json).
 **Pendientes / problemas:** CC-03, DC-04, OP-06
 **Documentación existente:** .github/beditours-notifications/README.md, supabase/SOCIAL.md; no duplicar procedimientos. Consultar DECISIONS.md solo si corresponde.
+
+## DEL-01 · 21 de diciembre de 2026
+
+Operaciones v16. Las decisiones del bot privado sobre Delfines usan la referencia y revisión actuales. Una tarjeta anterior no permite sobrescribir otra decisión. Bot y panel consultan la misma reserva.

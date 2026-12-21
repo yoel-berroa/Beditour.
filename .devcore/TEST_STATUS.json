@@ -328,6 +328,41 @@
       "fecha": "2026-12-20T21:47:55-04:00",
       "resultado": "Correcta",
       "detalle": "90 páginas válidas, 0 cadenas sin traducir. Seis versiones con 37 archivos distintos en el mismo orden en ambas galerías y 17 etapas. Formulario y lógica de precios ES idénticos. Cloudflare correcto. En vivo: 17 etapas, 37 fotos, desplazamiento horizontal, un adulto US$65 desde Punta Cana y US$95 con taxi desde Bayahibe. Sin transacciones."
+    },
+    {
+      "id": "DEL-DB",
+      "modulo": "reservations",
+      "fecha": "2026-12-21T00:58:28-04:00",
+      "resultado": "Correcta",
+      "detalle": "Supabase en transacciones revertidas. Cinco flujos de decisión, bloqueo de cobro anticipado y de repetición, horario de cierre, feriados, rol sin permiso y avisos por revisión. Configuración de los 79 hoteles idéntica al JSON. Cinco pruebas adicionales de precio, costo y atribución revertidas."
+    },
+    {
+      "id": "DEL-PAY",
+      "modulo": "payments",
+      "fecha": "2026-12-21T00:58:28-04:00",
+      "resultado": "Correcta",
+      "detalle": "Node 24 con IO simulado. Efectivo, tarjeta y PayPal, rechazo de importes y estados inválidos, US$454 íntegros con captura única y comisión. Regresión de pagos, privadas y VIP correcta."
+    },
+    {
+      "id": "DEL-UI",
+      "modulo": "control-center",
+      "fecha": "2026-12-21T00:58:28-04:00",
+      "resultado": "Correcta",
+      "detalle": "Chromium local a 320–1440 px, seis idiomas, 284 horarios, alternativa aceptada y panel con importes sintéticos. Autocompletado corregido. En producción se verificaron Nickelodeon, turnos 3 y 5, seis personas por US$454 y diez fotos. Sin enviar."
+    },
+    {
+      "id": "DEL-MSG",
+      "modulo": "telegram",
+      "fecha": "2026-12-21T00:58:28-04:00",
+      "resultado": "Correcta",
+      "detalle": "Bot privado simulado con control de titular, acciones y revisión. 30 pares de plantillas de Delfines en seis idiomas sin costos en la copia del cliente. 42 plantillas previas correctas."
+    },
+    {
+      "id": "DEL-SEO",
+      "modulo": "seo",
+      "fecha": "2026-12-21T00:58:28-04:00",
+      "resultado": "Correcta",
+      "detalle": "Catálogo de 96 páginas validado. Ninguna cadena pendiente en el generador. Once pruebas del motor ejecutadas con adaptador Node y respuestas simuladas. GitHub Actions y Cloudflare correctos."
     }
   ],
   "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."
