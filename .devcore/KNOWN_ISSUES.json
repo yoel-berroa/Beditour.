@@ -114,6 +114,11 @@
       "id": "GSC-BRAND-VERIFY",
       "estado": "Resuelta",
       "descripcion": "El propietario guardó información de marca y mostró publicación OAuth en producción. No implica verificación jurídica profesional ni revisión independiente de Google."
+    },
+    {
+      "id": "AI4-CATALOGO-LIVE",
+      "estado": "Pendiente",
+      "descripcion": "Esperar ciclo posterior a v19 y lectura GSC normal; panel publicado en Git, no comprobado en vivo."
     }
   ],
   "ultima_revision_samana": {

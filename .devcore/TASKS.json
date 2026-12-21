@@ -822,5 +822,35 @@
     ],
     "actualizada": "2026-12-21T10:41:07-04:00",
     "siguiente_accion": "OAuth en producción confirmado; OP-05 controla lectura del servidor. Mantener páginas actuales y revisarlas al cambiar prácticas."
+  },
+  {
+    "id": "AI4-CATALOGO",
+    "modulo": "ai-core",
+    "descripcion": "Verificar operación AI 4.0 para todas las excursiones",
+    "prioridad": "Crítica",
+    "estado": "Desplegada",
+    "dependencias": [
+      "AI4-EDGE"
+    ],
+    "archivos": [
+      "supabase/functions/growth-cycle/controller.ts",
+      "supabase/functions/growth-cycle/optimizer.ts",
+      "supabase/functions/growth-cycle/studio.ts",
+      "crecimiento.js",
+      "supabase/GROWTH.md",
+      "supabase/STUDIO-3.md",
+      "tests/growth-controller.ts",
+      "tests/growth-optimizer.ts",
+      "tests/studio-panel.mjs"
+    ],
+    "criterios_aceptacion": [
+      "54 fichas, mismas reglas de puntuación por oportunidad, rotación sin sesgo fijo, JWT y límites intactos; observar ciclo normal y GSC diario; panel publicado"
+    ],
+    "pruebas_requeridas": [
+      "15 pruebas simuladas y panel mock; cotejo 6 fuentes Edge; lectura agregada del próximo ciclo y de GSC"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-21T13:32:49-04:00",
+    "siguiente_accion": "Comprobar siguiente ciclo normal: 54 checks y estado sano; validar sincronización GSC diaria sin forzar ciclos. Revisar CI/Cloudflare para panel."
   }
 ]

@@ -475,6 +475,27 @@
       "resultado": "Pendiente",
       "fecha": "2026-12-21T10:41:07-04:00",
       "detalle": "Último ciclo observado 10:00 anterior a los secretos; lectura automática prevista primer ciclo nueva fecha RD. Informe diario 06:15 verificará."
+    },
+    {
+      "id": "AI4-CATALOGO-MOCK",
+      "modulo": "ai-core",
+      "resultado": "Correcta",
+      "fecha": "2026-12-21T13:32:49-04:00",
+      "detalle": "15/15 casos con adaptador Node de Deno; nueve excursiones con misma evidencia tienen misma puntuación; 54 rutas, 23 días simulados cubren 45 variantes y 9 inicios españoles; <=65 solicitudes, panel mock correcto."
+    },
+    {
+      "id": "AI4-CATALOGO-EDGE",
+      "modulo": "ai-core",
+      "resultado": "Correcta",
+      "fecha": "2026-12-21T13:32:49-04:00",
+      "detalle": "v19 ACTIVE, JWT true, 6/6 archivos exactos de revisión Git."
+    },
+    {
+      "id": "AI4-CATALOGO-LIVE",
+      "modulo": "ai-core",
+      "resultado": "Pendiente",
+      "fecha": "2026-12-21T13:32:49-04:00",
+      "detalle": "Siguiente ciclo ordinario, GSC y publicación del panel aún no observados."
     }
   ],
   "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."

@@ -1,15 +1,15 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-21T10:41:07-04:00
+- Fecha: 2026-12-21T13:32:49-04:00
 - Rama: main
-- Último commit base verificado: `f8338cc060d0a05a0dcae99aae3641124ac41eb4` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Google OAuth: captura confirma app en producción y autorización exitosa HTTP 200 del cliente propio con alcance webmasters.readonly. Propietario confirmó haber guardado los cuatro secretos GSC en Supabase; no se leen ni registran sus valores. Conexión del servidor aún no verificada: ciclo 10:00 RD AI 4.0 ok anterior a configuración, sin lectura GSC. Función claim confirma lectura diaria en primer ciclo de nueva fecha RD; próxima prevista 22-dic a las 00:00. Informe existente de investigación 06:15 actualizado para comprobar lectura agregada y distinguir cero de ausencia. No se modificaron infraestructura, Cron, reservas ni gastos.
+- Último commit base verificado: `ea5523b2952b2c03de988663d6c048862eeca4be` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: El propietario pidió eliminar la concentración en Isla Saona y aplicar el motor a todas las excursiones. Código AI 4.0 en main: nueve fichas × seis idiomas (54), filtro comercial global, consultas diversas y puntuaciones con las mismas reglas, orden de inspección rotativo, rotación de 45 variantes localizadas, cobertura de Barco privado en intención/embudo, y reserva de solicitudes en el ciclo diario sin elevar 65/80 s. 15/15 casos simulados y panel mock correctos. Growth-cycle v19 ACTIVE, JWT true, 6/6 fuentes cotejadas. Último ciclo ordinario observado 13:00 todavía corresponde a la revisión anterior (12 fichas); verificar siguiente normal, lectura GSC diaria prevista 22-dic 00:00. Informe 06:15 actualizado para todo el catálogo, mismo horario. Sin cambios de reservas, condiciones, credenciales, Cron ni presupuesto. Publicación del panel no comprobada en vivo.
 - Tarea activa: Ninguna resoluble registrada
-- Objetivo: Confirmación/rechazo de reservas privadas directamente desde el bot
-- Archivos modificados: .devcore/
-- Cambios: Registro de configuración externa y seguimiento en informe existente.
+- Objetivo: Verificar operación AI 4.0 para todas las excursiones
+- Archivos modificados: supabase/functions/growth-cycle/controller.ts, supabase/functions/growth-cycle/optimizer.ts, supabase/functions/growth-cycle/studio.ts, crecimiento.js, supabase/GROWTH.md, supabase/STUDIO-3.md, tests/growth-controller.ts, tests/growth-optimizer.ts, tests/studio-panel.mjs
+- Cambios: Cobertura comercial de nueve excursiones y seis idiomas; rotación sin bonificación fija; investigación diaria actualizada.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
-- Despliegue: Growth-cycle v15 ACTIVE, ciclo 4.0 verificado. API Google autorizada por titular, lectura del servidor aún pendiente.
-- Siguiente acción exacta: Reutilizar manage privado con una interfaz de servicio restringida; diseñar intentos de confirmación idempotentes y probar antes de permitir escrituras.
-- Archivos de continuación: .github/beditours-notifications/operations.ts, admin-reservas.html
+- Despliegue: Growth-cycle v19 ACTIVE y JWT true; código exacto verificado; próximo ciclo y publicación del panel pendientes.
+- Siguiente acción exacta: Comprobar siguiente ciclo normal: 54 checks y estado sano; validar sincronización GSC diaria sin forzar ciclos. Revisar CI/Cloudflare para panel.
+- Archivos de continuación: supabase/functions/growth-cycle/controller.ts, supabase/functions/growth-cycle/optimizer.ts, supabase/functions/growth-cycle/studio.ts, crecimiento.js, supabase/GROWTH.md, supabase/STUDIO-3.md, tests/growth-controller.ts, tests/growth-optimizer.ts, tests/studio-panel.mjs
 - Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-04: Esperar ventana editorial autorizada y siguiente ciclo del 20-dic 16:17 RD; no forzar publicaciones; OP-05: Primera lectura GSC del servidor pendiente; otras API de analítica no conectadas; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal; AI3-01: Verificar el siguiente informe con acceso correcto al repositorio y el panel con sesión del propietario; SEO-SAONA-02: Google aún no confirma inclusión; esperar rastreo normal; GSC-BRAND: Sin revisión jurídica profesional; Google no ha emitido confirmación independiente de revisión de marca
