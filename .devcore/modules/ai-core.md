@@ -35,3 +35,6 @@ AI 4.0 comercial: código y mejoras de navegación en main; página Saona en viv
 
 ## 2026-12-21T09:21:51-04:00 · AI4-EDGE
 Propietario autorizó expresamente el reemplazo de growth-cycle. Supabase v15 ACTIVE, JWT true; los seis archivos coinciden exactamente con el commit de producto 2b731be. Salud previa: DB 16.78 MB, 3 Cron activos, 0 ejecuciones en curso. Último ciclo normal 09:00 RD (3.0, ok); primer ciclo 4.0 previsto 10:00 RD, todavía no observado. Search Console API continúa sin conexión. Sin cambios a reservas, precios, base de datos de negocio, Cron o presupuesto.
+
+## 2026-12-21T10:00:25-04:00 · OP-05
+Configuración Search Console: propietario reportó API habilitada y permiso webmasters.readonly agregado; capturas confirman creación de configuración OAuth y cliente web. Publicación, consentimiento, token offline y secretos de Edge aún pendientes. Consola Cloud devuelve HTTP 403 en navegador de trabajo. No se han recibido ni guardado valores de credenciales; no instalar terceros ni activar facturación. Primer ciclo ordinario 4.0 verificado: 2026-12-21 14:00:00+00, estado ok, optimization presente, 36 solicitudes.

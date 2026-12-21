@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "base_commit": "b21dcd627d237cffcafb28a19054fe3727367e06",
+  "base_commit": "67e00253cefc0ad34922ad98a9ab8bfb728ef895",
   "modules": [
     {
       "id": "ai-core",
       "nombre": "BEDITOURS AI 4.0",
       "proposito": "Coordinar crecimiento orgánico y sus motores",
-      "estado": "Growth-cycle v15 ACTIVE y JWT true; 6/6 archivos exactos. Primer ciclo 4.0 pendiente; fuente GSC sin OAuth.",
+      "estado": "Growth-cycle v15 ACTIVE y JWT true; 6/6 archivos exactos. Primer ciclo 4.0 pendiente; fuente GSC sin OAuth. Primer ciclo ordinario 4.0 verificado: 2026-12-21 14:00:00+00, estado ok, optimization presente, 36 solicitudes. OAuth cliente creado, autorización/secretos pendientes.",
       "archivos": [
         "supabase/functions/growth-cycle",
         "crecimiento.js",
@@ -65,25 +65,24 @@
         "tests/studio-ui.py",
         "tests/growth-optimizer.ts"
       ],
-      "ultima_modificacion": "2026-12-21T09:21:51-04:00",
-      "ultima_verificacion": "2026-12-21T09:21:51-04:00",
+      "ultima_modificacion": "2026-12-21T10:00:25-04:00",
+      "ultima_verificacion": "2026-12-21T10:00:25-04:00",
       "tareas_pendientes": [
         "OP-05",
-        "AI3-01",
-        "AI4-EDGE"
+        "AI3-01"
       ],
       "documentacion": ".devcore/modules/ai-core.md",
       "documentacion_reutilizada": [
         "supabase/GROWTH.md",
         "supabase/INFORME-AI-2.0.md"
       ],
-      "base_commit": "b21dcd627d237cffcafb28a19054fe3727367e06"
+      "base_commit": "67e00253cefc0ad34922ad98a9ab8bfb728ef895"
     },
     {
       "id": "seo",
       "nombre": "SEO y guías",
       "proposito": "Contenido informativo, sitemap, medición y evidencias de indexación",
-      "estado": "12 fichas Saona regular/VIP en seis idiomas con enlaces de conversión verificados. Saona ES en vivo con acceso #precios. Solicitud de indexación aceptada previamente; inclusión y API pendientes. Motor AI 4.0 desplegado; falta observar primer ciclo real.",
+      "estado": "12 fichas Saona regular/VIP en seis idiomas con enlaces de conversión verificados. Saona ES en vivo con acceso #precios. Solicitud de indexación aceptada previamente; inclusión y API pendientes. Motor AI 4.0 desplegado; falta observar primer ciclo real. Primer ciclo ordinario 4.0 verificado: 2026-12-21 14:00:00+00, estado ok, optimization presente, 36 solicitudes. OAuth cliente creado, autorización/secretos pendientes.",
       "archivos": [
         "guias.html",
         "sitemap.xml",
@@ -173,8 +172,8 @@
         "tests/saona-seo.py",
         "tests/growth-optimizer.ts"
       ],
-      "ultima_modificacion": "2026-12-21T09:21:51-04:00",
-      "ultima_verificacion": "2026-12-21T09:21:51-04:00",
+      "ultima_modificacion": "2026-12-21T10:00:25-04:00",
+      "ultima_verificacion": "2026-12-21T10:00:25-04:00",
       "tareas_pendientes": [
         "OP-05",
         "AI3-01",
@@ -184,7 +183,7 @@
       "documentacion_reutilizada": [
         "supabase/GROWTH.md"
       ],
-      "base_commit": "b21dcd627d237cffcafb28a19054fe3727367e06"
+      "base_commit": "67e00253cefc0ad34922ad98a9ab8bfb728ef895"
     },
     {
       "id": "social-ai",

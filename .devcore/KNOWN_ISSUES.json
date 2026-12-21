@@ -28,7 +28,7 @@
     {
       "id": "LIMIT-06",
       "estado": "Abierta",
-      "descripcion": "Search Console API, Cloudflare Analytics API, GA4 y Bing no conectados; indicadores sin fuente muestran N/D. No inferir visitas reales a partir de sesiones consentidas."
+      "descripcion": "Search Console API, Cloudflare Analytics API, GA4 y Bing no conectados; indicadores sin fuente muestran N/D. No inferir visitas reales a partir de sesiones consentidas. El propietario inició OAuth y creó el cliente. Falta publicación, consentimiento y secretos; no aceptar datos de GSC hasta lectura autenticada."
     },
     {
       "id": "LIMIT-07",
@@ -107,8 +107,8 @@
     },
     {
       "id": "AI4-FIRST-RUN",
-      "estado": "Abierta",
-      "descripcion": "Primer ciclo normal AI 4.0 pendiente de verificar; API GSC sigue sin conectar. No inferir datos de rendimiento ni repetir indexaciones."
+      "estado": "Resuelta",
+      "descripcion": "Primer ciclo ordinario 4.0 verificado: 2026-12-21 14:00:00+00, estado ok, optimization presente, 36 solicitudes."
     }
   ],
   "ultima_revision_samana": {

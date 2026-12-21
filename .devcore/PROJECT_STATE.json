@@ -1,12 +1,12 @@
 {
-  "estado": "AI 4.0 · desplegado y fuente cotejada",
-  "updated_at": "2026-12-21T09:21:51-04:00",
+  "estado": "AI 4.0 · Search Console OAuth en preparación",
+  "updated_at": "2026-12-21T10:00:25-04:00",
   "rama": "main",
-  "baseline_commit": "b21dcd627d237cffcafb28a19054fe3727367e06",
-  "ultimo_avance": "Propietario autorizó expresamente el reemplazo de growth-cycle. Supabase v15 ACTIVE, JWT true; los seis archivos coinciden exactamente con el commit de producto 2b731be. Salud previa: DB 16.78 MB, 3 Cron activos, 0 ejecuciones en curso. Último ciclo normal 09:00 RD (3.0, ok); primer ciclo 4.0 previsto 10:00 RD, todavía no observado. Search Console API continúa sin conexión. Sin cambios a reservas, precios, base de datos de negocio, Cron o presupuesto.",
+  "baseline_commit": "67e00253cefc0ad34922ad98a9ab8bfb728ef895",
+  "ultimo_avance": "Configuración Search Console: propietario reportó API habilitada y permiso webmasters.readonly agregado; capturas confirman creación de configuración OAuth y cliente web. Publicación, consentimiento, token offline y secretos de Edge aún pendientes. Consola Cloud devuelve HTTP 403 en navegador de trabajo. No se han recibido ni guardado valores de credenciales; no instalar terceros ni activar facturación. Primer ciclo ordinario 4.0 verificado: 2026-12-21 14:00:00+00, estado ok, optimization presente, 36 solicitudes.",
   "archivos_modificados": [
     ".devcore/"
   ],
-  "cambios": "Despliegue autorizado de growth-cycle v15, mismos JWT, límites y Cron. Memoria de cierre.",
-  "despliegue": "Supabase growth-cycle v15 ACTIVE: 6/6 archivos idénticos; primer ciclo normal pendiente. Sitio Saona verificado y CI 50808593924 exitosa."
+  "cambios": "Registro incremental de configuración manual del propietario; sin secretos ni modificación de servicio.",
+  "despliegue": "Growth-cycle v15 ACTIVE y JWT true; Google API no conectada. Primer ciclo ordinario 4.0 verificado: 2026-12-21 14:00:00+00, estado ok, optimization presente, 36 solicitudes."
 }
