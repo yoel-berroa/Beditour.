@@ -496,6 +496,13 @@
       "resultado": "Pendiente",
       "fecha": "2026-12-21T13:32:49-04:00",
       "detalle": "Siguiente ciclo ordinario, GSC y publicación del panel aún no observados."
+    },
+    {
+      "id": "AI4-LECTURA-20261221",
+      "modulo": "ai-core",
+      "resultado": "Correcta",
+      "fecha": "2026-12-21T19:55:00-04:00",
+      "detalle": "Consulta de solo lectura: ciclo 19:00 RD ok, 54 checks; GSC sin datos."
     }
   ],
   "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."

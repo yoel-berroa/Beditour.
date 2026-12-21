@@ -1,20 +1,12 @@
 {
   "estado": "AI 4.0 · catálogo completo desplegado; lectura/ejecución real pendiente",
-  "updated_at": "2026-12-21T13:32:49-04:00",
+  "updated_at": "2026-12-21T19:55:00-04:00",
   "rama": "main",
-  "baseline_commit": "ea5523b2952b2c03de988663d6c048862eeca4be",
-  "ultimo_avance": "El propietario pidió eliminar la concentración en Isla Saona y aplicar el motor a todas las excursiones. Código AI 4.0 en main: nueve fichas × seis idiomas (54), filtro comercial global, consultas diversas y puntuaciones con las mismas reglas, orden de inspección rotativo, rotación de 45 variantes localizadas, cobertura de Barco privado en intención/embudo, y reserva de solicitudes en el ciclo diario sin elevar 65/80 s. 15/15 casos simulados y panel mock correctos. Growth-cycle v19 ACTIVE, JWT true, 6/6 fuentes cotejadas. Último ciclo ordinario observado 13:00 todavía corresponde a la revisión anterior (12 fichas); verificar siguiente normal, lectura GSC diaria prevista 22-dic 00:00. Informe 06:15 actualizado para todo el catálogo, mismo horario. Sin cambios de reservas, condiciones, credenciales, Cron ni presupuesto. Publicación del panel no comprobada en vivo.",
+  "baseline_commit": "efcca9f07a23f8b893d60d33380e37d3c9fdf2d8",
+  "ultimo_avance": "Conexiones desde Claude: GitHub con escritura (simulación), Supabase, Cloudflare, PayPal y Resend (dominio verificado). Lectura real: 3 Cron con último run correcto; ciclo AI 4.0 de las 19:00 RD en estado ok con 54 checks; lectura GSC todavía sin datos. El propietario confirmó las recogidas en Bayahibe para Delfines (efcca9f). Solo memoria; sin cambios de código ni producción.",
   "archivos_modificados": [
-    "supabase/functions/growth-cycle/controller.ts",
-    "supabase/functions/growth-cycle/optimizer.ts",
-    "supabase/functions/growth-cycle/studio.ts",
-    "crecimiento.js",
-    "supabase/GROWTH.md",
-    "supabase/STUDIO-3.md",
-    "tests/growth-controller.ts",
-    "tests/growth-optimizer.ts",
-    "tests/studio-panel.mjs"
+    ".devcore"
   ],
-  "cambios": "Cobertura comercial de nueve excursiones y seis idiomas; rotación sin bonificación fija; investigación diaria actualizada.",
-  "despliegue": "Growth-cycle v19 ACTIVE y JWT true; código exacto verificado; próximo ciclo y publicación del panel pendientes."
+  "cambios": "Actualización de memoria: conexiones, verificación de 54 checks y decisión Bayahibe.",
+  "despliegue": "Worker beditour actualizado 2026-12-21 13:56 RD, tras efcca9f (inferido por hora). Sin despliegues en esta sesión."
 }

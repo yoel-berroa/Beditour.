@@ -14,7 +14,7 @@
   "tokens_reales": null,
   "ahorro_tokens": null,
   "nota": "El propietario pidió eliminar la concentración en Isla Saona y aplicar el motor a todas las excursiones. Código AI 4.0 en main: nueve fichas × seis idiomas (54), filtro comercial global, consultas diversas y puntuaciones con las mismas reglas, orden de inspección rotativo, rotación de 45 variantes localizadas, cobertura de Barco privado en intención/embudo, y reserva de solicitudes en el ciclo diario sin elevar 65/80 s. 15/15 casos simulados y panel mock correctos. Growth-cycle v19 ACTIVE, JWT true, 6/6 fuentes cotejadas. Último ciclo ordinario observado 13:00 todavía corresponde a la revisión anterior (12 fichas); verificar siguiente normal, lectura GSC diaria prevista 22-dic 00:00. Informe 06:15 actualizado para todo el catálogo, mismo horario. Sin cambios de reservas, condiciones, credenciales, Cron ni presupuesto. Publicación del panel no comprobada en vivo.",
-  "memoria_activa_bytes": 167720,
+  "memoria_activa_bytes": 167150,
   "tareas_verificadas": 21,
   "tareas_registradas": 33,
   "suites_locales_registradas": 6,

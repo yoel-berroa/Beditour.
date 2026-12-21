@@ -850,7 +850,7 @@
       "15 pruebas simuladas y panel mock; cotejo 6 fuentes Edge; lectura agregada del próximo ciclo y de GSC"
     ],
     "bloqueos": [],
-    "actualizada": "2026-12-21T13:32:49-04:00",
-    "siguiente_accion": "Comprobar siguiente ciclo normal: 54 checks y estado sano; validar sincronización GSC diaria sin forzar ciclos. Revisar CI/Cloudflare para panel."
+    "actualizada": "2026-12-21T19:55:00-04:00",
+    "siguiente_accion": "54 checks y estado ok comprobados (21-dic 19:00 RD). Falta validar la lectura GSC diaria (22-dic 00:00) y la publicación del panel."
   }
 ]

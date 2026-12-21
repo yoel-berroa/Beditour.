@@ -39,3 +39,9 @@ La aprobación del turno original o la aceptación expresa del alternativo habil
 ## DEL-02 · Horarios de Delfines
 
 Por indicación del propietario se muestra exclusivamente la hora de recogida para cada turno. La hora de llegada se conserva en las hojas de referencia y no se comunica en la interfaz ni en los avisos.
+
+## Delfines · recogidas en Bayahibe (confirmado por el propietario, 21/12/2026)
+
+Sustituye la exclusión de Bayahibe indicada arriba para Delfines. Según la migración 20261221175351: en Bayahibe, lunes y jueves, turno B, suplemento de transporte US$15 por persona de las categorías de pago.
+
+Pendiente de confirmar: el mismo código usa US$120 (Funtastic y Explorer) y US$200 (Excellent); las decisiones anteriores indican US$110 y US$199. No cambiar precios hasta que el propietario lo confirme.
