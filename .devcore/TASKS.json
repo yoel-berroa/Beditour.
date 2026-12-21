@@ -585,5 +585,28 @@
     "bloqueos": [],
     "actualizada": "2026-12-20T20:24:04-04:00",
     "siguiente_accion": "Observar primera alta en ciclo ordinario. Aplicar procedimiento inicial de supabase/GROWTH.md."
+  },
+  {
+    "id": "SD-01",
+    "modulo": "seo",
+    "descripcion": "Publicar itinerario de Santo Domingo",
+    "prioridad": "Alta",
+    "estado": "Verificada",
+    "dependencias": [],
+    "archivos": [
+      "santo-domingo.html",
+      "guia-que-ver-en-santo-domingo.html",
+      "scripts/i18n/translations.json",
+      "assets/santo-domingo/"
+    ],
+    "criterios_aceptacion": [
+      "17 etapas y 37 fotos en seis idiomas"
+    ],
+    "pruebas_requeridas": [
+      "Catálogo, galerías y tarifas"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-20T21:47:55-04:00",
+    "siguiente_accion": "Conservar el orden confirmado en futuras guías."
   }
 ]

@@ -18,3 +18,5 @@
 - 2026-12-20T20:15:30-04:00 · Beditours AI 3.0 desplegado: plan de ocho temas, prioridad con evidencia, borradores breves privados sin repetir ruta en 30 días, archivo, portadas compuestas y desglose de consultas por idioma. Investigación diaria actualizada a las 06:15 RD; sin coste nuevo ni cambios de reserva o Cron. Cloudflare y CI exitosos. Growth-cycle v12 ACTIVE, cinco archivos iguales al commit y JWT conservado. Un solo coordinador activo. Último ciclo 20:00 RD anterior al despliegue. Verificar siguiente lectura 21:00 y la investigación de las 06:15. Panel probado con DOM simulado, Chromium local incompleto.
 
 - 2026-12-20T20:24:04-04:00 · Autorización del propietario para publicar nuevas guías automáticamente. Hasta una guía por día RD con sus seis idiomas al superar controles editoriales. Se conserva reserva semanal para mejoras de guías anteriores. Procedimiento de altas en supabase/GROWTH.md.
+
+- 2026-12-20T21:47:55-04:00 — Santo Domingo City Tour: 17 etapas y 37 fotos en galería superior y por parada. Almuerzo entre Malecón y Zona Colonial. Guía y excursión en seis idiomas, sin cambios de tarifas ni de reservas.

@@ -84,6 +84,11 @@
       "id": "LIMIT-17",
       "estado": "Abierta",
       "descripcion": "Pendiente primer alta automática en producción. Las rutas nuevas no están incluidas en la lista de medición interna de bt_growth.signal. Sin medición de estas sesiones hasta ampliar la lista."
+    },
+    {
+      "id": "SD-EDITORIAL",
+      "estado": "Abierta",
+      "descripcion": "El borrador interno de studio.ts para Santo Domingo exige la frase anterior del almuerzo, ausente en la nueva página. No es elegible. Actualizar antes de reactivar ese tema."
     }
   ]
 }

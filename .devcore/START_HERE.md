@@ -1,10 +1,10 @@
 # DEV CORE · Inicio rápido
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
-- Estado: Beditours AI 3.0 · nuevas guías autorizadas
-- Memoria: 2026-12-20T20:24:04-04:00
-- Último avance confirmado: Autorización del propietario para publicar nuevas guías automáticamente. Hasta una guía por día RD con sus seis idiomas al superar controles editoriales. Se conserva reserva semanal para mejoras de guías anteriores.
-- Base Git comprobada: `6b605ad0aa4271bb5efbdaaed2a04ead76a5d601` (el commit de memoria es posterior, comprobar diff).
+- Estado: Catálogo · Santo Domingo
+- Memoria: 2026-12-20T21:47:55-04:00
+- Último avance confirmado: Santo Domingo City Tour: 17 etapas y 37 fotos en galería superior y por parada. Almuerzo entre Malecón y Zona Colonial. Guía y excursión en seis idiomas, sin cambios de tarifas ni de reservas.
+- Base Git comprobada: `f497787bc0e9b2e9256d40fecf47c9a095e04577` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: OP-06 — Confirmación/rechazo de reservas privadas directamente desde el bot
 - Acción exacta: Reutilizar manage privado con una interfaz de servicio restringida; diseñar intentos de confirmación idempotentes y probar antes de permitir escrituras.

@@ -1,15 +1,15 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-20T20:24:04-04:00
+- Fecha: 2026-12-20T21:47:55-04:00
 - Rama: main
-- Último commit base verificado: `6b605ad0aa4271bb5efbdaaed2a04ead76a5d601` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Autorización del propietario para publicar nuevas guías automáticamente. Hasta una guía por día RD con sus seis idiomas al superar controles editoriales. Se conserva reserva semanal para mejoras de guías anteriores.
+- Último commit base verificado: `f497787bc0e9b2e9256d40fecf47c9a095e04577` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Santo Domingo City Tour: 17 etapas y 37 fotos en galería superior y por parada. Almuerzo entre Malecón y Zona Colonial. Guía y excursión en seis idiomas, sin cambios de tarifas ni de reservas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmación/rechazo de reservas privadas directamente desde el bot
-- Archivos modificados: supabase/GROWTH.md, supabase/STUDIO-3.md, supabase/functions/growth-cycle/controller.ts, supabase/functions/growth-cycle/studio.ts, crecimiento.js, admin-reservas.html, scripts/i18n/publicaciones.json, tests/growth-controller.ts, tests/catalog.py, .devcore/
-- Cambios: Autorización del propietario para publicar nuevas guías automáticamente. Hasta una guía por día RD con sus seis idiomas al superar controles editoriales. Se conserva reserva semanal para mejoras de guías anteriores.
+- Archivos modificados: santo-domingo.html, guia-que-ver-en-santo-domingo.html, scripts/i18n/translations.json, assets/santo-domingo/, en/santo-domingo.html, en/guia-que-ver-en-santo-domingo.html, fr/santo-domingo.html, fr/guia-que-ver-en-santo-domingo.html, pt/santo-domingo.html, pt/guia-que-ver-en-santo-domingo.html, it/santo-domingo.html, it/guia-que-ver-en-santo-domingo.html, de/santo-domingo.html, de/guia-que-ver-en-santo-domingo.html, .devcore/
+- Cambios: Santo Domingo City Tour: 17 etapas y 37 fotos en galería superior y por parada. Almuerzo entre Malecón y Zona Colonial. Guía y excursión en seis idiomas, sin cambios de tarifas ni de reservas.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
-- Despliegue: Growth-cycle v13 ACTIVE, JWT y cinco archivos verificados, CI y Cloudflare correctos. Tarea diaria habilitada, texto y horario verificados para 21/12 06:15 RD. Primera alta real pendiente. Sin cambios de negocio, facturación ni cron.
+- Despliegue: Cloudflare correcto. En vivo: 17 etapas, 37 fotos, desplazamiento horizontal, un adulto US$65 desde Punta Cana y US$95 con taxi desde Bayahibe. Sin transacciones.
 - Siguiente acción exacta: Reutilizar manage privado con una interfaz de servicio restringida; diseñar intentos de confirmación idempotentes y probar antes de permitir escrituras.
 - Archivos de continuación: .github/beditours-notifications/operations.ts, admin-reservas.html
 - Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-04: Esperar ventana editorial autorizada y siguiente ciclo del 20-dic 16:17 RD; no forzar publicaciones; OP-05: Autorización del propietario para fuentes externas aún no conectadas; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal; AI3-01: Esperar al ciclo ordinario y primer informe diario sin forzar ejecuciones

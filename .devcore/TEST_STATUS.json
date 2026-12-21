@@ -321,6 +321,13 @@
       "resultado": "Correcta",
       "fecha": "2026-12-20T20:24:04-04:00",
       "detalle": "11 pruebas simuladas de motor, guía nueva +6 URLs y detección de idioma ausente, 90 páginas reales en catálogo local, DOM simulado de panel. Growth-cycle v13 ACTIVE, JWT y cinco archivos verificados, CI y Cloudflare correctos. Tarea diaria habilitada, texto y horario verificados para 21/12 06:15 RD. Primera alta real pendiente. Sin cambios de negocio, facturación ni cron."
+    },
+    {
+      "id": "SD-01",
+      "modulo": "seo",
+      "fecha": "2026-12-20T21:47:55-04:00",
+      "resultado": "Correcta",
+      "detalle": "90 páginas válidas, 0 cadenas sin traducir. Seis versiones con 37 archivos distintos en el mismo orden en ambas galerías y 17 etapas. Formulario y lógica de precios ES idénticos. Cloudflare correcto. En vivo: 17 etapas, 37 fotos, desplazamiento horizontal, un adulto US$65 desde Punta Cana y US$95 con taxi desde Bayahibe. Sin transacciones."
     }
   ],
   "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."

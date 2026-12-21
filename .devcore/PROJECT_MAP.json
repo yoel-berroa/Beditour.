@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base_commit": "6b605ad0aa4271bb5efbdaaed2a04ead76a5d601",
+  "base_commit": "f497787bc0e9b2e9256d40fecf47c9a095e04577",
   "modules": [
     {
       "id": "ai-core",
@@ -103,7 +103,8 @@
         "pt",
         "it",
         "de",
-        "scripts/i18n/publicaciones.json"
+        "scripts/i18n/publicaciones.json",
+        "santo-domingo.html"
       ],
       "componentes": [
         "guias.html",
