@@ -1,12 +1,12 @@
 {
-  "estado": "Samaná · cierre a las 20:00 RD",
-  "updated_at": "2026-12-21T01:17:41-04:00",
+  "estado": "SEO · Isla Saona en cola de rastreo prioritario",
+  "updated_at": "2026-12-21T08:51:04-04:00",
   "rama": "main",
-  "baseline_commit": "3c084af77b9f64a3d0db9e03c6d858cb1e43bd0e",
-  "ultimo_avance": "Samaná cierra las reservas a las 20:00 del día anterior, hora de República Dominicana. Se mantienen los horarios de las otras ocho excursiones.",
+  "baseline_commit": "c3d93bd3c00c2417cdbf5980b53209b7fcf56c20",
+  "ultimo_avance": "Isla Saona: se verificó disponibilidad para rastreo e indexación en Search Console y se confirmó la aceptación de la solicitud de indexación. Pendiente inclusión efectiva. AI 3.0 operativo; seguimiento diario prioriza Saona y usa el identificador exacto del repositorio.",
   "archivos_modificados": [
     ".devcore/"
   ],
-  "cambios": "Actualizado el valor de cierre de Samaná en la configuración de Supabase.",
-  "despliegue": "Configuración en producción verificada con la consulta del calendario y la regla de reservas. Sin cambios de código ni de esquema."
+  "cambios": "Seguimiento editorial existente actualizado (sin cambiar horario); registro privado de evidencia y confirmación de Google. Sin cambios en HTML, tarifas, reservas, infraestructura ni Cron.",
+  "despliegue": "Solicitud individual confirmada por Search Console; ciclo AI 3.0 sano con studio y sitemap de 96 URL. Configuración de seguimiento diario guardada. Sin despliegue web requerido; indexación final pendiente."
 }

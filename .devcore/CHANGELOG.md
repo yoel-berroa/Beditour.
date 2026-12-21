@@ -26,3 +26,5 @@
 - 2026-12-21T01:05:51-04:00 · DEL-02 · Delfines muestra solo la hora de recogida por turno en el selector, el seguimiento, el panel y los avisos nuevos de correo y Telegram. Se conservan las rutas del proveedor y los puntos de encuentro. GitHub y Cloudflare correctos en 314f2d02. Verificada la página publicada con el hotel Nickelodeon. Supabase beditours-dispatch v8 activa y cotejada con el código. Sin cambios de base de datos, cron ni pagos.
 
 - 2026-12-21T01:17:41-04:00 · SAM-01 · Samaná cierra las reservas a las 20:00 del día anterior, hora de República Dominicana. Se mantienen los horarios de las otras ocho excursiones.
+
+- 2026-12-21T08:51:04-04:00 — Isla Saona: se verificó disponibilidad para rastreo e indexación en Search Console y se confirmó la aceptación de la solicitud de indexación. Pendiente inclusión efectiva. AI 3.0 operativo; seguimiento diario prioriza Saona y usa el identificador exacto del repositorio. Sin modificación del sitio ni Cron.

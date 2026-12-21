@@ -1,7 +1,7 @@
 {
-  "fecha": "2026-12-21T01:17:41-04:00",
+  "fecha": "2026-12-21T08:51:04-04:00",
   "inventario_archivos_git": 444,
-  "archivos_texto_obtenidos": null,
+  "archivos_texto_obtenidos": 32,
   "funciones_edge_activas": 10,
   "trabajos_cron_existentes": 3,
   "archivos_modificados": 0,
@@ -13,12 +13,12 @@
   "errores_detectados": null,
   "tokens_reales": null,
   "ahorro_tokens": null,
-  "nota": "Cambio de configuración de Samaná sin archivos de producto. La memoria se contabiliza aparte. Null indica dato no medido.",
-  "memoria_activa_bytes": 134107,
-  "tareas_verificadas": 17,
-  "tareas_registradas": 27,
+  "nota": "Intervención operativa sin archivos de producto. Memoria verificada en proyección del árbol Git y archivos DEV CORE originales; no se ejecutaron pruebas de catálogo ajenas.",
+  "memoria_activa_bytes": 139513,
+  "tareas_verificadas": 18,
+  "tareas_registradas": 29,
   "suites_locales_registradas": 6,
-  "pruebas_con_resultado_correcto": 48,
+  "pruebas_con_resultado_correcto": 51,
   "pruebas_pendientes": 5,
   "pruebas_con_advertencia": 1,
   "delfines": {
@@ -28,6 +28,16 @@
     "fotos": 10,
     "funciones_desplegadas": 1,
     "cobros_reales_pruebas": 0,
+    "gasto_adicional_usd": 0
+  },
+  "seo": {
+    "urls_sitemap": 96,
+    "urls_saona_regular": 6,
+    "urls_saona_vip": 6,
+    "paginas_revisadas_ultimo_ciclo": 19,
+    "incidencias_ultimo_ciclo": 0,
+    "solicitud_prioritaria_aceptada": true,
+    "indexacion_confirmada": false,
     "gasto_adicional_usd": 0
   }
 }

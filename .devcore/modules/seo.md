@@ -31,3 +31,6 @@ Santo Domingo: santo-domingo.html, 37 imágenes recorrido-01 a recorrido-37 en a
 ## DEL-01 · 21 de diciembre de 2026
 
 La página de Delfines y sus cinco traducciones están en el sitemap con enlaces de dos guías. Se comprobaron 96 páginas públicas y seis rutas de pago privadas. Inspección de Search Console condicionada a conexión y al ciclo normal.
+
+## 2026-12-21T08:51:04-04:00 · SEO Saona
+Isla Saona: se verificó disponibilidad para rastreo e indexación en Search Console y se confirmó la aceptación de la solicitud de indexación. Pendiente inclusión efectiva. AI 3.0 operativo; seguimiento diario prioriza Saona y usa el identificador exacto del repositorio. Mantener seguimiento con el ciclo diario existente, sin reenvío rutinario; API Search Console aún sin lectura.

@@ -94,6 +94,11 @@
       "id": "DEL-EXT",
       "estado": "Abierta",
       "descripcion": "No se hicieron cobros reales ni envíos de prueba a clientes. Validación del bot, correo y panel con datos simulados. Pendiente comprobar entrega efectiva, elegibilidad de tarjeta como invitado, sesión del titular e indexación de la URL. DEL-02 afecta a los avisos nuevos. Los ya enviados conservan su contenido original."
+    },
+    {
+      "id": "SEO-SAONA-INDEX",
+      "estado": "Abierta",
+      "descripcion": "Search Console confirma solicitud, no inclusión. Mantener diagnóstico individual sin rellenar veredictos del inventario completo ni reenviar como rutina; confirmar en próxima revisión autorizada."
     }
   ],
   "ultima_revision_samana": {

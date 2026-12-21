@@ -318,8 +318,8 @@
     "bloqueos": [
       "Autorización del propietario para fuentes externas aún no conectadas"
     ],
-    "actualizada": "2026-12-20T04:47:33-04:00",
-    "siguiente_accion": "Priorizar Search Console; usar procedimiento autorizado y secretos de Supabase, nunca valores en Git."
+    "actualizada": "2026-12-21T08:51:04-04:00",
+    "siguiente_accion": "Search Console accesible manualmente; API de lectura aún sin datos. Mantener revisión individual de Saona en la tarea diaria y conectar OAuth autorizado sin guardar secretos en Git."
   },
   {
     "id": "OP-06",
@@ -550,10 +550,10 @@
       "Consulta agregada de runs"
     ],
     "bloqueos": [
-      "Esperar al ciclo ordinario y primer informe diario sin forzar ejecuciones"
+      "Verificar el siguiente informe con acceso correcto al repositorio y el panel con sesión del propietario"
     ],
-    "actualizada": "2026-12-20T20:15:30-04:00",
-    "siguiente_accion": "Comprobar en bt_growth.runs el estado y studio de un ciclo posterior a las 20:15 RD. Verificar informe del 21/12 06:15 y panel con sesión del propietario."
+    "actualizada": "2026-12-21T08:51:04-04:00",
+    "siguiente_accion": "Ciclo 3.0 sano y studio presente; informe de 21/12 observado con 404. Revalidar el informe de 22/12 después de corregir el identificador de repositorio y comprobar el panel."
   },
   {
     "id": "AI3-02",
@@ -684,5 +684,60 @@
     "bloqueos": [],
     "actualizada": "2026-12-21T01:17:41-04:00",
     "siguiente_accion": "Conservar la configuración hasta nueva instrucción del propietario."
+  },
+  {
+    "id": "SEO-SAONA-01",
+    "modulo": "seo",
+    "descripcion": "Inspeccionar Isla Saona y solicitar rastreo prioritario",
+    "prioridad": "Alta",
+    "estado": "Verificada",
+    "dependencias": [
+      "OP-01"
+    ],
+    "archivos": [
+      "isla-saona.html",
+      "sitemap.xml",
+      "robots.txt",
+      "supabase/GROWTH.md"
+    ],
+    "criterios_aceptacion": [
+      "Prueba en vivo de Google permite el rastreo y la indexación",
+      "Solicitud aceptada, sin afirmar que la URL ya esté en el índice"
+    ],
+    "pruebas_requeridas": [
+      "Inspección real de Google y confirmación de solicitud",
+      "Lectura de salud del motor y verificación del sitemap"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-21T08:51:04-04:00",
+    "siguiente_accion": "Continuar con SEO-SAONA-02; evitar reenviar la misma URL sin motivo."
+  },
+  {
+    "id": "SEO-SAONA-02",
+    "modulo": "seo",
+    "descripcion": "Verificar inclusión de Isla Saona y priorizar su clúster temático",
+    "prioridad": "Alta",
+    "estado": "Bloqueada",
+    "dependencias": [
+      "SEO-SAONA-01"
+    ],
+    "archivos": [
+      "isla-saona.html",
+      "saona-vip-4-playas.html",
+      "supabase/GROWTH.md",
+      "supabase/STUDIO-3.md"
+    ],
+    "criterios_aceptacion": [
+      "Veredicto real de Google, distinto de prueba en vivo",
+      "Seguimiento diario sin cron nuevo, sin reenvío repetitivo ni contenido duplicado"
+    ],
+    "pruebas_requeridas": [
+      "Inspección individual autorizada de Search Console y siguiente informe editorial"
+    ],
+    "bloqueos": [
+      "Google aún no confirma inclusión; esperar rastreo normal"
+    ],
+    "actualizada": "2026-12-21T08:51:04-04:00",
+    "siguiente_accion": "En la siguiente revisión diaria, leer el veredicto individual; si se confirma, monitorizar datos de rendimiento disponibles. Priorizar intenciones útiles sin duplicación."
   }
 ]

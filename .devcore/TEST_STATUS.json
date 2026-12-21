@@ -377,6 +377,27 @@
       "fecha": "2026-12-21T01:17:41-04:00",
       "resultado": "Correcta",
       "detalle": "La consulta pública beditour_window para Samaná devuelve 20:00. En un día habilitado la regla permite las 19:59:59 y devuelve cutoff a las 20:00 y a las 21:00. Comparadas las ocho horas restantes antes y después. Sin reservas de prueba."
+    },
+    {
+      "id": "SAONA-LIVE-GSC",
+      "modulo": "seo",
+      "fecha": "2026-12-21T08:51:04-04:00",
+      "resultado": "Correcta",
+      "detalle": "La URL canónica /isla-saona estaba descubierta sin indexar; prueba publicada: obtención correcta, rastreo e indexación permitidos. Solicitud de rastreo prioritario aceptada. No equivale a inclusión."
+    },
+    {
+      "id": "SEO-AI3-STATUS",
+      "modulo": "ai-core",
+      "fecha": "2026-12-21T08:51:04-04:00",
+      "resultado": "Correcta",
+      "detalle": "Último ciclo ordinario sano de AI 3.0 con studio; 19 páginas revisadas, 0 incidencias, 96 URL en sitemap, sin presión de almacenamiento. API de Search Console aún sin resultado."
+    },
+    {
+      "id": "SEO-FOLLOWUP",
+      "modulo": "seo",
+      "fecha": "2026-12-21T08:51:04-04:00",
+      "resultado": "Correcta",
+      "detalle": "Automatización diaria existente actualizada y releída: identificador exacto del repositorio con punto final y seguimiento de Saona. Horario conservado."
     }
   ],
   "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."

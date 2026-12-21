@@ -1,15 +1,15 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-21T01:17:41-04:00
+- Fecha: 2026-12-21T08:51:04-04:00
 - Rama: main
-- Último commit base verificado: `3c084af77b9f64a3d0db9e03c6d858cb1e43bd0e` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Samaná cierra las reservas a las 20:00 del día anterior, hora de República Dominicana. Se mantienen los horarios de las otras ocho excursiones.
+- Último commit base verificado: `c3d93bd3c00c2417cdbf5980b53209b7fcf56c20` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Isla Saona: se verificó disponibilidad para rastreo e indexación en Search Console y se confirmó la aceptación de la solicitud de indexación. Pendiente inclusión efectiva. AI 3.0 operativo; seguimiento diario prioriza Saona y usa el identificador exacto del repositorio.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmación/rechazo de reservas privadas directamente desde el bot
 - Archivos modificados: .devcore/
-- Cambios: Actualizado el valor de cierre de Samaná en la configuración de Supabase.
+- Cambios: Seguimiento editorial existente actualizado (sin cambiar horario); registro privado de evidencia y confirmación de Google. Sin cambios en HTML, tarifas, reservas, infraestructura ni Cron.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
-- Despliegue: Configuración en producción verificada con la consulta del calendario y la regla de reservas. Sin cambios de código ni de esquema.
+- Despliegue: Solicitud individual confirmada por Search Console; ciclo AI 3.0 sano con studio y sitemap de 96 URL. Configuración de seguimiento diario guardada. Sin despliegue web requerido; indexación final pendiente.
 - Siguiente acción exacta: Reutilizar manage privado con una interfaz de servicio restringida; diseñar intentos de confirmación idempotentes y probar antes de permitir escrituras.
 - Archivos de continuación: .github/beditours-notifications/operations.ts, admin-reservas.html
-- Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-04: Esperar ventana editorial autorizada y siguiente ciclo del 20-dic 16:17 RD; no forzar publicaciones; OP-05: Autorización del propietario para fuentes externas aún no conectadas; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal; AI3-01: Esperar al ciclo ordinario y primer informe diario sin forzar ejecuciones
+- Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-04: Esperar ventana editorial autorizada y siguiente ciclo del 20-dic 16:17 RD; no forzar publicaciones; OP-05: Autorización del propietario para fuentes externas aún no conectadas; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal; AI3-01: Verificar el siguiente informe con acceso correcto al repositorio y el panel con sesión del propietario; SEO-SAONA-02: Google aún no confirma inclusión; esperar rastreo normal
