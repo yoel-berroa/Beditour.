@@ -44,4 +44,4 @@ Por indicación del propietario se muestra exclusivamente la hora de recogida pa
 
 Sustituye la exclusión de Bayahibe indicada arriba para Delfines. Según la migración 20261221175351: en Bayahibe, lunes y jueves, turno B, suplemento de transporte US$15 por persona de las categorías de pago (suplemento confirmado por el propietario el 21/12/2026).
 
-Pendiente de confirmar: el mismo código usa US$120 (Funtastic y Explorer) y US$200 (Excellent); las decisiones anteriores indican US$110 y US$199. No cambiar precios hasta que el propietario lo confirme.
+Precios nuevos confirmados por el propietario (21/12/2026): Funtastic y Explorer US$120; Excellent US$200. Sustituyen US$110 y US$199 indicados arriba. Acceso para observar: US$35, sin cambio.
