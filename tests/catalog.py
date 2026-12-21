@@ -54,6 +54,14 @@ for name in [p.lstrip('/') for p in private]:
  h=Path(name+'.html').read_text()
  assert 'noindex' in h and '/medicion.js' not in h
 inventory=set(json.loads(re.search(r'const routes=(\[.*?\]);',Path('supabase/functions/growth-cycle/controller.ts').read_text())[1]))
+linked={a.get('href','') for a in pages['/guias'].get('a') if re.fullmatch('/guia-[a-z0-9-]{1,100}',a.get('href',''))}
+assert {p for p in pages if p.startswith('/guia-')}==linked
+inventory.update(linked)
+from datetime import date
+entries=json.loads(Path('scripts/i18n/publicaciones.json').read_text())
+assert len({date.fromisoformat(e['date']) for e in entries})==len(entries)
+assert len({e['path'] for e in entries})==len(entries)
+assert all(re.fullmatch('/guia-[a-z0-9-]{1,100}',e['path']) for e in entries)
 assert set(pages)==inventory|{'/'+l+p for l in langs[1:] for p in inventory}
 sitemap=Path('sitemap.xml')
 robots=Path('robots.txt')

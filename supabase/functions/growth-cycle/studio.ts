@@ -23,10 +23,11 @@ export function studio(c:Row,pages:Map<string,string>,issues:string[],gsc:Row|nu
  const local=(path:string,l:string)=>l==="es"?path:"/"+l+path;
  const valid=(p:string)=>pages.has(p)&&!issues.some(i=>i.startsWith(p+" · "))&&pages.get(p)!.includes('rel="canonical" href="'+root+p+'"');
  const guides=[...pages].filter(([p])=>p.startsWith("/guia-")).map(([p,h])=>({p,body:norm(visible(h))}));
+ const indexText=norm(visible(pages.get("/guias")||""));
  const queue=topics.flatMap(([slug,pattern,title,answer,required,related,heading,body,closing])=>{
   const page="/"+slug,link="/"+related,h=pages.get(page)||"",copy=norm(visible(h)),patternRe=new RegExp(pattern);
   const image=h.match(/<img\b[^>]*?src="\/?(assets\/[a-zA-Z0-9_./-]+\.(?:webp|jpg|jpeg|png))"/i)?.[1];
-  if(!image||image.includes("..")||!valid(page)||!valid(link)||(slug==="isla-saona"&&!norm(visible(pages.get(link)||"")).includes("snorkeling en catuano"))||!required.split("|").every(k=>copy.includes(k.trim()))||guides.some(g=>g.body.includes(norm(title))))return [];
+  if(!image||image.includes("..")||!valid(page)||!valid(link)||(slug==="isla-saona"&&!norm(visible(pages.get(link)||"")).includes("snorkeling en catuano"))||!required.split("|").every(k=>copy.includes(k.trim()))||indexText.includes(norm(title))||guides.some(g=>g.body.includes(norm(title))))return [];
   const queries:Row[]=(gsc?.queries||[]).filter((q:Row)=>locales.some(l=>root+local(page,l)===q.keys?.[1])&&Number(q.impressions)>0);
   const best=queries.sort((a,b)=>b.impressions-a.impressions)[0];
   const match=inputs.filter(x=>patternRe.test(norm(x.topic||"")));
@@ -49,10 +50,10 @@ export function studio(c:Row,pages:Map<string,string>,issues:string[],gsc:Row|nu
  const history:Row[]=(previous.history||[]).filter((x:Row)=>recent(x.date,29));
  const prior=history.find(x=>x.date===c.date);
  const selected=prior?queue.find(x=>x.brief.page===prior.page):queue.find(x=>!history.some(y=>y.page===x.brief.page));
- const reason=pressure?"Almacenamiento en observación":guides.length!==5||guides.some(g=>!valid(g.p))?"Faltan guías válidas para comparar":!selected?"Sin temas nuevos validados. Consulta las preguntas pendientes y el archivo.":null;
+ const reason=pressure?"Almacenamiento en observación":guides.length<5||guides.some(g=>!valid(g.p))?"Faltan guías válidas para comparar":!selected?"Sin temas nuevos validados. Consulta las preguntas pendientes y el archivo.":null;
  if(!reason&&selected&&!prior)history.unshift({date:c.date,page:selected.brief.page});
  return {date:c.date,leads,history,reason,queue:queue.map(x=>x.brief),draft:reason?null:selected?.draft,
-  archive:pressure||guides.length!==5||guides.some(g=>!valid(g.p))?[]:history.filter(x=>x.date!==c.date).slice(0,7).flatMap(item=>{const r=queue.find(x=>x.brief.page===item.page);return r?[{date:item.date,...r.draft}]:[]}),
+  archive:pressure||guides.length<5||guides.some(g=>!valid(g.p))?[]:history.filter(x=>x.date!==c.date).slice(0,7).flatMap(item=>{const r=queue.find(x=>x.brief.page===item.page);return r?[{date:item.date,...r.draft}]:[]}),
   languages:locales.map(lang=>{const rows=(gsc?.queries||[]).filter((r:Row)=>(r.keys[1].slice(root.length).match(/^\/(en|fr|pt|it|de)\//)?.[1]||"es")===lang);
    return {lang,queries:rows.length||null,impressions:rows.length?rows.reduce((s:number,r:Row)=>s+r.impressions,0):null,clicks:rows.length?rows.reduce((s:number,r:Row)=>s+r.clicks,0):null}})};
 }

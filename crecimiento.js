@@ -122,7 +122,7 @@
     const f=l.feature,preview=mk('details');
     preview.append(mk('summary','','Borrador privado · '+f.title),text(f.intro));
     for(const item of f.sections){const a=mk('a','',item.head);a.href=item.link;a.rel='noopener';a.target='_blank';preview.append(a,text(item.body))}
-    preview.append(text(f.closing),text('No publicado. Verificar el contenido, la intención y las rutas antes de abrir otra página.'));
+    preview.append(text(f.closing),text('No publicado. Revisar contenido, intención y enlaces antes de publicar.'));
     strategy.append(preview)
   }
   strategy.append(mk('h3','','Aprendizaje por página'),text('Dos periodos completos de siete días con al menos 30 sesiones por periodo. El cambio de registro se expresa en puntos porcentuales.'));
@@ -172,7 +172,7 @@
     const a=mk('a');a.download=d.page.slice(1)+'.txt';a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
    });parent.append(download)
   }
-  box.append(text('Borrador privado · '+st.date+' · Las páginas nuevas requieren aprobación.'));
+  box.append(text('Borrador privado · '+st.date+' · Publicación de nuevas guías autorizada tras validar fuentes, enlaces e idiomas.'));
   if(st.draft)show(box,st.draft);else box.append(text(st.reason));
   for(const d of st.archive||[]){const older=mk('details');older.append(mk('summary','',d.date+' · '+d.title));older.addEventListener('toggle',()=>{if(older.open&&older.children.length===1)show(older,d)});box.append(older)}
   box.append(mk('h3','','Oportunidades por excursión'),text('La prioridad combina impresiones, preguntas documentadas, dominios observados y visitas con consentimiento. Los puntos no representan búsquedas mensuales.'));

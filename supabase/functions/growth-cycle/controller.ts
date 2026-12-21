@@ -7,8 +7,7 @@ const site="https://beditours.com";
 const env=(k:string)=>Deno.env.get(k)||"";
 const routes=["/","/isla-saona","/saona-vip-4-playas","/isla-catalina","/santo-domingo","/samana","/buggy","/lancha-privada","/barco-privado","/guias","/guia-saona-o-catalina","/guia-excursiones-punta-cana-en-familia","/guia-que-ver-en-santo-domingo","/guia-recogida-punta-cana-bayahibe","/guia-samana-o-santo-domingo"];
 const localeCodes=["en","fr","pt","it","de"];
-const localizedRoutes=localeCodes.flatMap(lang=>routes.map(p=>"/"+lang+p));
-const allRoutes=[...routes,...localizedRoutes];
+
 const places=["Punta Cana","Bávaro","Bayahíbe","La Romana","Santo Domingo","Samaná","Isla Saona","Isla Catalina","Macao"];
 const normalize=(s:string)=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g," ").trim();
 const visible=(s:string)=>s.replace(/<(script|style|svg|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi," ").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim();
@@ -25,7 +24,7 @@ async function rpc(fn:string,body:object){
 }
 type Data=Record<string,any>;
 const safeQuery=(s:string)=>s.length<100&&!/[0-9]{5}|@|https?:/i.test(s);
-async function google(date:string,send:(u:string,b:RequestInit)=>Promise<Response>){
+async function google(date:string,allRoutes:string[],send:(u:string,b:RequestInit)=>Promise<Response>){
  const property=env("GSC_PROPERTY");
  if(!["sc-domain:beditours.com",site+"/"].includes(property)||!env("GSC_REFRESH_TOKEN")||!env("GSC_CLIENT_ID")||!env("GSC_CLIENT_SECRET"))return null;
  const token=await send("https://oauth2.googleapis.com/token",{method:"POST",body:new URLSearchParams({
@@ -85,7 +84,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
     try{
      const r=await send(site+path,{method:head?"HEAD":"GET",headers:{"User-Agent":"Beditours-Health/3.0 (+https://beditours.com/)"}});
      if(r.status===200){
-      if(!head){const s=await r.text();if(s.length>220000)throw Error("size");crawled.set(path,s)}
+      if(!head){const s=await r.text();if(s.length>(path==="/sitemap.xml"?4000000:path==="/guias"?800000:220000))throw Error("size");crawled.set(path,s)}
       else await r.body?.cancel();
       verified.add(path);
       return;
@@ -100,18 +99,28 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
    incomplete=true;failures.push(path+" · consulta incompleta");
  }
  const batch=async(items:string[],head=false)=>{for(let n=0;n<items.length;n+=4)await Promise.all(items.slice(n,n+4).map(p=>read(p,head)))};
- const localeOffset=(Math.floor(Date.parse(c.slot)/3600000)*3||0)%localizedRoutes.length;
+ await batch(["/robots.txt","/sitemap.xml",...routes]);
+ // Discover new Spanish guide paths only from linked editorial cards, never arbitrary URLs.
+ const extra=uniq(Array.from((crawled.get("/guias")||"").matchAll(/<a\b[^>]*?\shref=["'](\/guia-[a-z0-9-]{1,100})["']/gi),x=>x[1]).filter(p=>!routes.includes(p))).sort();
+ const inventory=[...routes,...extra];
+ const localizedRoutes=localeCodes.flatMap(lang=>inventory.map(p=>"/"+lang+p));
+ const allRoutes=[...inventory,...localizedRoutes];
+ const hour=Math.floor(Date.parse(c.slot)/3600000)||0;
+ const localeOffset=(hour*3)%localizedRoutes.length;
  const localeSample=localizedRoutes.concat(localizedRoutes).slice(localeOffset,localeOffset+3);
- await batch(["/robots.txt","/sitemap.xml",...routes,...localeSample]);
+ const startGuide=extra.length?(hour*2)%extra.length:0;
+ const guideSample=extra.concat(extra).slice(startGuide,startGuide+Math.min(2,extra.length));
+ await batch([...guideSample,...localeSample]);
  if(!crawled.get("/"))throw Error("home");
  const robots=crawled.get("/robots.txt")||"",map=crawled.get("/sitemap.xml")||"";
  const locs=Array.from(map.matchAll(/<loc>([^<]+)<\/loc>/g),x=>x[1]);
  if(!robots.includes("Sitemap: "+site+"/sitemap.xml")||/^Disallow:\s*\/\s*$/mi.test(robots))failures.push("robots.txt · acceso o mapa");
- if(locs.length!==allRoutes.length||allRoutes.some(p=>!locs.includes(site+p)))failures.push("sitemap.xml · inventario");
+ const mapped=new Set(locs);
+ if(locs.length!==allRoutes.length||allRoutes.some(p=>!mapped.has(site+p)))failures.push("sitemap.xml · inventario");
  const assets=new Set<string>(),keys=new Map<string,string>(),inbound=new Map<string,number>(),keywords:Data[]=[];
  const coverage:Data={};const questions:string[]=[];let schemas=0,links=0,unsized=0,entities=0;
  const textset=new Map<string,Set<string>>();
- for(const p of routes){
+ for(const p of [...routes,...guideSample]){
   const h=crawled.get(p);if(!h)continue;
   const main=h.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1]||h;
   const title=label(h.match(/<title>(.*?)<\/title>/is)?.[1]||"");
@@ -176,7 +185,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
   if(!title||!h.includes('lang="'+lang+'"')||canonical!==site+p||alternates.length!==expected.length||expected.some(([l,u])=>!alternates.some(([a,b])=>a===l&&b===u))||/name="robots"[^>]+noindex/i.test(h))failures.push(p+" · idioma, canonical, hreflang o robots");
   audit.push({page:p,title,inbound:0,questions:0,images:0,canonical:canonical===site+p,language:lang});
  }
- for(const p of routes.slice(1))if(!inbound.has(p))failures.push(p+" · sin enlace de entrada");
+ for(const p of inventory.slice(1))if(!inbound.has(p))failures.push(p+" · sin enlace de entrada");
  for(const [a,x] of textset)for(const [b,y] of textset)if(b>a){
    const overlap=[...x].filter(w=>y.has(w)).length/Math.max(1,new Set([...x,...y]).size);
    if(overlap>0.63)failures.push(a+" · revisar solapamiento con "+b);
@@ -186,7 +195,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  const urgent=watch.filter(p=>all.includes(p)),interval=pressure?6:urgent.length||prev.issues?.length?1:3;
  const rotate=!prev.rotation||Date.parse(c.slot)-Date.parse(prev.rotation)>=interval*3600000;
  const startIndex=(prev.offset||0)%Math.max(1,pool.length);
- const sample=uniq([...urgent,...all.filter(i=>!i.startsWith("/assets/")),...(rotate?pool.concat(pool).slice(startIndex,startIndex+12):[])]).slice(0,20);
+ const sample=uniq([...urgent,...all.filter(i=>!i.startsWith("/assets/")),...(rotate?pool.concat(pool).slice(startIndex,startIndex+12):[])]).slice(0,20-guideSample.length);
  await batch(sample,true);
  const advanced=rotate?pool.concat(pool).slice(startIndex,startIndex+12).filter(p=>sample.includes(p)).length:0;
  const offset=(startIndex+advanced)%Math.max(1,pool.length);
@@ -199,7 +208,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  if(unsized)task("SEO","images","Reservar espacio para imágenes",unsized+" etiquetas sin dimensiones explícitas",3,2,1);
  let gsc=prev.gsc||null,gscError=prev.gscError||false;
  const refresh=(c.daily||prev.release!=="2.1")&&!pressure;
- if(refresh)try{gsc=await google(c.date,send);gscError=!!gsc&&!gsc.inspectionComplete}catch{gscError=true}
+ if(refresh)try{gsc=await google(c.date,allRoutes,send);gscError=!!gsc&&!gsc.inspectionComplete}catch{gscError=true}
  const external=refresh?await providers(c.date,send,env):prev.external||null;
  const research=intelligence(c.inputs||[],c.date);
  // Recheck the public reference weekly. A differing price is a review signal only.
@@ -290,7 +299,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  const error=issues[0]||(gscError?"Search Console incompleto":providerErrors.length?"Revisar fuente externa":null);
  // release is the database protocol consumed by growth_finish.
  const plan=studio(c,crawled,issues,gscError?null:gsc,pressure);
- const result={engineVersion:"3.0",studio:plan,state:error?"partial":"ok",error,calls,incomplete,issues,verified:[...verified],release:"2.1",articleCount,
+ const result={engineVersion:"3.0",guideInventory:inventory.filter(p=>p.startsWith("/guia-")).length,studio:plan,state:error?"partial":"ok",error,calls,incomplete,issues,verified:[...verified],release:"2.1",articleCount,
   rotation,offset,interval,trends,external,research,benchmark,feature,editorial:draft,pressure,
   tasks:tasks.sort((a,b)=>b.score-a.score).slice(0,45),changes,summary,audit,locs:locs.length,links,assets:sample.length,assetPool:all.length,schemas,unsized,
   coverage,keywords,gsc,gscError,experiment,decision,daily:updateDaily?snapshot:prev.daily,weekly:c.weekly?c.slot:prev.weekly,monthly:c.monthly?c.slot:prev.monthly};
