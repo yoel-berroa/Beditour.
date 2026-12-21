@@ -1,4 +1,4 @@
-import {growthPlan,mergeSearchQueries,priorityPages} from "../supabase/functions/growth-cycle/optimizer.ts";
+import {growthPlan,mergeSearchQueries,priorityPages,excursionPages,excursionRegex} from "../supabase/functions/growth-cycle/optimizer.ts";
 const assert=(v:unknown,m:string)=>{if(!v)throw Error(m)};
 const date="2026-12-21",slot=date+"T12:00:00Z";
 const page="/isla-saona",vip="/saona-vip-4-playas",en="/en/isla-saona";
@@ -12,7 +12,7 @@ Deno.test("4.0 deduplicates search rows and prevents unknown external URLs or se
 });
 Deno.test("4.0 keeps index evidence, business priority, consented stages and confirmed sales separate",()=>{
  const x=growthPlan(date,slot,routes,[{page,canonical:true}],metrics,current,[],false);
- assert(x.checks.length===12&&x.checks.find(v=>v.page===page)?.status==="unconfirmed","real individual verdict");
+ assert(x.checks.length===54&&x.checks.find(v=>v.page===page)?.status==="unconfirmed","real individual verdict");
  assert(x.checks.find(v=>v.page===en)?.status==="indexed"&&x.checks.find(v=>v.page===vip)?.status==="not_checked","no invented indexation");
  assert(x.wins.length===1&&x.wins[0].intent==="commercial"&&x.wins[0].ctr===2,"commercial observed queries");
  assert(x.funnels.length===2&&x.funnels[0].bottleneck==="Formulario"&&x.funnels[0].loss===120&&!x.funnels[1].adequate,"stage-specific valid sample");
@@ -24,4 +24,14 @@ Deno.test("4.0 does not treat missing, stale or pressure as traffic or indexatio
  assert(a.search.state==="stale"&&a.wins.length===0&&a.checks.every(r=>r.status==="not_checked")&&a.sales.rate===null,"stale and empty");
  const b=growthPlan(date,slot,routes,[],metrics,current,["/isla-saona · HTTP 503"],true);
  assert(b.status==="pressure"&&b.wins.length===0&&b.checks.find(r=>r.page===page)?.technical==="issue","guard");
+});
+
+Deno.test("All nine excursions in six languages: equal search score, one opportunity each, no invented status",()=>{
+ const same=excursionPages.map(page=>({keys:["excursion tour","https://beditours.com"+page],clicks:1,impressions:100,position:8}));
+ const gsc={checked:date,queries:same,priorityQueries:same};
+ const p=growthPlan(date,slot,priorityPages,[],{pages:excursionPages.map(page=>({page,visits:100,starts:30,submits:20,forms:10}))},gsc,[],false);
+ assert(priorityPages.length===54&&priorityPages.every(p=>new RegExp(excursionRegex).test("https://beditours.com"+p)),"catalog regex");
+ assert(p.wins.length===9&&new Set(p.wins.map(w=>w.score)).size===1,"same evidence same priority");
+ assert(excursionPages.every(x=>p.wins.some(w=>w.page===x)&&p.funnels.some(f=>f.page===x)),"coverage");
+ assert(p.checks.every(x=>x.status==="not_checked"),"no invented verdict");
 });

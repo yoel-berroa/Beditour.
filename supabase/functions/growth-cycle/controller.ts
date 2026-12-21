@@ -1,12 +1,12 @@
 import {studio} from "./studio.ts";
-import {growthPlan,mergeSearchQueries,priorityPages,saonaPages} from "./optimizer.ts";
+import {growthPlan,mergeSearchQueries,priorityPages,excursionPages,excursionRegex,diversify,base} from "./optimizer.ts";
 import {decideAB,demand,editorial,intelligence,featureDraft} from "./analysis.ts";
 import {providers,compareOffer} from "./sources.ts";
 // Autonomous hourly controller. Only pg_cron can mint a valid ticket.
 // No generative API or writes to public pages, orders, inventory, or payment functions.
 const site="https://beditours.com";
 const env=(k:string)=>Deno.env.get(k)||"";
-const routes=["/","/isla-saona","/saona-vip-4-playas","/isla-catalina","/santo-domingo","/samana","/buggy","/delfines-punta-cana","/lancha-privada","/barco-privado","/guias","/guia-saona-o-catalina","/guia-excursiones-punta-cana-en-familia","/guia-que-ver-en-santo-domingo","/guia-recogida-punta-cana-bayahibe","/guia-samana-o-santo-domingo"];
+const routes=["/",...excursionPages,"/guias","/guia-saona-o-catalina","/guia-excursiones-punta-cana-en-familia","/guia-que-ver-en-santo-domingo","/guia-recogida-punta-cana-bayahibe","/guia-samana-o-santo-domingo"];
 const localeCodes=["en","fr","pt","it","de"];
 
 const places=["Punta Cana","Bávaro","Bayahíbe","La Romana","Santo Domingo","Samaná","Isla Saona","Isla Catalina","Macao"];
@@ -36,17 +36,17 @@ async function google(date:string,allRoutes:string[],send:(u:string,b:RequestIni
  const range={startDate:day(30),endDate:day(3)};
  async function query(dimensions:string[],priority=false){
   const r=await send("https://www.googleapis.com/webmasters/v3/sites/"+encodeURIComponent(property)+"/searchAnalytics/query",
-    {method:"POST",headers,body:JSON.stringify({...range,dimensions,rowLimit:50,type:"web",dataState:"final",...(priority?{dimensionFilterGroups:[{filters:[{dimension:"page",operator:"includingRegex",expression:"^https://beditours[.]com/(en/|fr/|pt/|it/|de/)?(isla-saona|saona-vip-4-playas)$"}]}]}:{})})});
+    {method:"POST",headers,body:JSON.stringify({...range,dimensions,rowLimit:priority?250:50,type:"web",dataState:"final",...(priority?{dimensionFilterGroups:[{filters:[{dimension:"page",operator:"includingRegex",expression:excursionRegex}]}]}:{})})});
   if(!r.ok)throw Error("query");
   return (await r.json()).rows||[];
  }
  const totals=(await query([]))[0]||null;
  const queries=(await query(["query","page"])).filter((r:Data)=>safeQuery(r.keys[0])&&allRoutes.some(p=>site+p===r.keys[1])).slice(0,20);
  const countries=(await query(["country"])).filter((r:Data)=>/^[a-z]{3}$/i.test(r.keys?.[0])).slice(0,12).map((r:Data)=>({country:r.keys[0],impressions:r.impressions,clicks:r.clicks}));
- // Prefer the selected commercial cluster, preserving the existing complete Spanish evidence contract.
+ // Read the entire commercial catalogue under the same single additional request.
  let priorityQueries:Data[]=[],priorityQueryState="deferred";
  if(remaining()>routes.length+1)try{
-   priorityQueries=(await query(["query","page"],true)).filter((r:Data)=>safeQuery(r.keys?.[0]||"")&&priorityPages.some(p=>site+p===r.keys?.[1])).slice(0,20);
+   priorityQueries=diversify(mergeSearchQueries({queries:await query(["query","page"],true)},priorityPages.filter(p=>allRoutes.includes(p))).sort((a,b)=>b.impressions-a.impressions),r=>r.keys[1].slice(site.length),36);
    priorityQueryState="ok";
  }catch{priorityQueryState="error"}
  const index:Data[]=[],priorityIndex:Data[]=[];
@@ -59,12 +59,15 @@ async function google(date:string,allRoutes:string[],send:(u:string,b:RequestIni
    if(!allowed.includes(v?.verdict))return null;
    return {page:p,verdict:v.verdict,coverage:typeof v.coverageState==="string"?v.coverageState.slice(0,140):null};
  };
- for(const p of [...saonaPages,...routes.filter(p=>!saonaPages.includes(p))]){
+ const dayIndex=Math.floor(Date.parse(date)/86400000);
+ const first=dayIndex%excursionPages.length;
+ const commercialOrder=excursionPages.concat(excursionPages).slice(first,first+excursionPages.length);
+ for(const p of [...commercialOrder,...routes.filter(p=>!excursionPages.includes(p))]){
    if(remaining()<1)break;
    try{const row=await inspect(p);if(row)index.push(row);else break}catch{break}
  }
  // Optional localized spot checks must never consume the reserve for other sources.
- const localized=priorityPages.filter(p=>!saonaPages.includes(p)&&allRoutes.includes(p));
+ const localized=localeCodes.flatMap(l=>excursionPages.map(p=>"/"+l+p)).filter(p=>allRoutes.includes(p));
  const offset=(Math.floor(Date.parse(date)/86400000)*2)%Math.max(1,localized.length);
  if(index.length===routes.length)for(const p of localized.concat(localized).slice(offset,offset+2)){
    if(remaining()<=7)break;
@@ -91,9 +94,8 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
   const conversion=win.visits>=100?Math.min(5,Math.round((win.converted||0)/win.visits*100)):1;
   const fatigue=prior?.state==="deferred"?30:prior?.state==="resolved"?18:0;
   const shift=trends.find(x=>name.includes(x.page)&&x.page!=="/"&&x.advice!=="Mantener seguimiento");
-  const businessBoost=engine==="SEO"||engine==="CRO"?(/saona/i.test(name)?6:0):0;
   const boost=shift&&((engine==="CRO"&&shift.advice==="Revisar embudo")||engine==="SEO")?7:0;
-  const score=Math.max(1,Math.min(100,Math.round(17+boost+businessBoost+impact*8+intent*5+quality*4+conversion*2-effort*3-risk*4-competition*2-fatigue+(engine==="CRO"?trend:0))));
+  const score=Math.max(1,Math.min(100,Math.round(17+boost+impact*8+intent*5+quality*4+conversion*2-effort*3-risk*4-competition*2-fatigue+(engine==="CRO"?trend:0))));
   if(!tasks.some(t=>t.code===code))tasks.push({engine,code,label:name,why,score,confidence,impact,intent,effort,risk,quality,competition,conversion});
  }
  function change(engine:string,action:string,before:any,after:any,hypothesis:string,outcome:string,next:string,confidence="Media",impact:number|null=null){
@@ -182,12 +184,12 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
   if(p.startsWith("/guia-")){
     textset.set(p,new Set(content.split(" ").filter(t=>t.length>4)));
     const linksInGuide=new Set(Array.from(main.matchAll(/href="([^"]+)"/g),x=>x[1].split("#")[0]));
-    const related=[["saona","/isla-saona"],["catalina","/isla-catalina"],["samana","/samana"],["santo domingo","/santo-domingo"],["macao","/buggy"],["delfines","/delfines-punta-cana"]];
+    const related=[["saona vip","/saona-vip-4-playas"],["saona","/isla-saona"],["catalina","/isla-catalina"],["samana","/samana"],["santo domingo","/santo-domingo"],["macao","/buggy"],["delfines","/delfines-punta-cana"],["lancha privada","/lancha-privada"],["barco privado","/barco-privado"]];
     const match=related.find(([word,path])=>content.includes(word)&&!linksInGuide.has(path)&&crawled.has(path));
     if(match)task("SEO","link:"+p,"Valorar enlace desde "+p+" a "+match[1],"El destino se menciona sin enlace directo. Incluir solo si facilita la decisión.",2,3,1);
   }
   const topic=p==="/"?title.split("|")[0].trim():h1[0]||title;
-  const commercial=routes.indexOf(p)>0&&routes.indexOf(p)<9;
+  const commercial=excursionPages.includes(p);
   const intent=commercial?"Reserva":p==="/guias"||p==="/"?"Exploración":p.includes("recogida")?"Transporte":p.includes("que-ver")?"Información":"Comparación";
   const headline=topic.replace(/^excursi[oó]n (a )?/i,"");
   const origin=/desde |salida /i.test(headline)?"":content.includes("punta cana")?" desde Punta Cana":content.includes("bayahibe")?" desde Bayahíbe":"";
@@ -216,7 +218,11 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  const urgent=watch.filter(p=>all.includes(p)),interval=pressure?6:urgent.length||prev.issues?.length?1:3;
  const rotate=!prev.rotation||Date.parse(c.slot)-Date.parse(prev.rotation)>=interval*3600000;
  const startIndex=(prev.offset||0)%Math.max(1,pool.length);
- const sample=uniq([...urgent,...all.filter(i=>!i.startsWith("/assets/")),...(rotate?pool.concat(pool).slice(startIndex,startIndex+12):[])]).slice(0,20-guideSample.length);
+ // On the daily GSC cycle, reserve room for all Spanish inspections, the two rotating
+ // locale checks, and other providers; only defer routine asset HEADs.
+ const gscDue=(c.daily||prev.release!=="2.1")&&!pressure&&!!env("GSC_PROPERTY");
+ const limit=gscDue?Math.max(0,Math.min(20-guideSample.length,65-calls-(5+routes.length+2+7))):20-guideSample.length;
+ const sample=uniq([...urgent,...all.filter(i=>!i.startsWith("/assets/")),...(rotate?pool.concat(pool).slice(startIndex,startIndex+12):[])]).slice(0,limit);
  await batch(sample,true);
  const advanced=rotate?pool.concat(pool).slice(startIndex,startIndex+12).filter(p=>sample.includes(p)).length:0;
  const offset=(startIndex+advanced)%Math.max(1,pool.length);
@@ -286,7 +292,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  for(const e of find("directory").concat(find("collaboration")).slice(0,2))task("ORM","partner:"+e.topic,"Evaluar "+e.topic,e.note,3,3,2,2);
  for(const v of m.vitals||[])if((v.nlcp>=30&&v.lcp>2500)||(v.ncls>=30&&v.cls>0.1)||(v.ninp>=30&&v.inp>200))
     task("CRO","vitals:"+v.mobile,"Revisar rendimiento "+(v.mobile?"móvil":"de escritorio"),"El percentil 75 de la muestra propia supera una referencia de velocidad, estabilidad o respuesta.",4,4,3);
- for(const v of m.pages||[])if(v.visits>=100&&v.forms/v.visits<0.02&&routes.slice(1,9).includes(v.page))
+ for(const v of m.pages||[])if(v.visits>=100&&v.forms/v.visits<0.02&&excursionPages.includes(base(v.page)))
    task("CRO","low:"+v.page,"Revisar abandono en "+v.page,v.visits+" sesiones, "+v.starts+" inicios, "+v.forms+" registros verificados.",5,5,2);
  const langs=(m.languages||[]).filter((l:Data)=>!["es","other"].includes(l.lang)).sort((a:Data,b:Data)=>b.visits-a.visits);
  if(langs[0]?.visits>=50)task("LSEO","lang:"+langs[0].lang,"Preparar adaptación para "+langs[0].lang,"Idioma de navegador con "+langs[0].visits+" sesiones. Comprobar demanda de búsqueda antes de publicar.");
@@ -332,7 +338,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  const bytes=()=>new TextEncoder().encode(JSON.stringify(result)).length;
  if(bytes()>91000)plan.archive=[];
  if(bytes()>94000)plan.queue=[];
- if(bytes()>97000){optimization.wins=[];optimization.funnels=optimization.funnels.slice(0,6)}
+ if(bytes()>97000){optimization.wins=[];optimization.funnels=diversify(optimization.funnels,f=>f.page,excursionPages.length)}
  return result;
 }
 export async function serve(req:Request){

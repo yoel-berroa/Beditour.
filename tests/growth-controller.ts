@@ -1,3 +1,4 @@
+import {excursionPages,excursionRegex} from "../supabase/functions/growth-cycle/optimizer.ts";
 import { cycle } from "../supabase/functions/growth-cycle/controller.ts";
 const local = async (url: any, init?: RequestInit) => {
   const path = new URL(url).pathname;
@@ -209,7 +210,9 @@ Deno.test("GSC closed dates, safe queries, countries and inspection with synthet
         return Response.json({ inspectionResult: { indexStatusResult: { verdict: "PASS" } } });
       }
       if (String(url).includes("www.googleapis.")) {
-        const dims = JSON.parse(String(init?.body)).dimensions;
+        const request = JSON.parse(String(init?.body));
+        const dims = request.dimensions;
+        if(request.dimensionFilterGroups)assert(request.dimensionFilterGroups[0].filters[0].expression===excursionRegex&&request.rowLimit===250,"all catalogue filter");
         return Response.json({
           rows: dims[0] === "country"
             ? [{ keys: ["dom"], impressions: 28, clicks: 4 }]
@@ -221,12 +224,22 @@ Deno.test("GSC closed dates, safe queries, countries and inspection with synthet
       return local(url, init);
     };
     const a = await cycle(sample, reply);
+    const localeCoverage=new Set<string>();
+    const firsts=new Set<string>();
+    for(let i=0;i<23;i++){
+      const date=new Date(Date.parse(sample.date)+i*86400000).toISOString().slice(0,10);
+      const v=await cycle({...sample,date,slot:date+"T04:00:00Z"},reply);
+      assert(v.gsc.inspectionComplete&&v.gsc.priorityIndex.length===2&&v.calls<=65,"daily inspection with reserve");
+      for(const r of v.gsc.priorityIndex)localeCoverage.add(r.page);
+      firsts.add(v.gsc.index[0].page);
+    }
+    assert(localeCoverage.size===45&&firsts.size===9,"full localized and rotated priority coverage");
     assert(
       a.gsc.index.length === 16 && a.gsc.countries[0].country === "dom" && a.gsc.queries.length === 1 && a.gsc.queries[0].keys[1].includes("/en/"),
       "query filters",
     );
     assert(
-      a.gsc.endDate === "2026-12-16" && a.gsc.priorityQueries.length===1 && a.gsc.index[0].page==="/isla-saona" && a.calls <= 65 && !JSON.stringify(a).includes("sample-value"),
+      a.gsc.endDate === "2026-12-16" && a.gsc.priorityQueries.length===1 && excursionPages.includes(a.gsc.index[0].page)&&excursionPages.every(p=>a.gsc.index.some((r:any)=>r.page===p)) && a.calls <= 65 && !JSON.stringify(a).includes("sample-value"),
       "gsc limits",
     );
   } finally {
@@ -258,7 +271,7 @@ Deno.test("4.0: private plans, rotation, source withdrawal, storage, search evid
  for(let i=0;i<9;i++){
   const date="2026-12-"+(20+i);
   const a:any=await cycle({...sample,date,slot:date+"T10:00:00Z",previous},local);
-  assert(a.engineVersion==="4.0"&&a.calls<=65&&a.studio.queue.length<=8,"queue");
+  assert(a.engineVersion==="4.0"&&a.calls<=65&&a.studio.queue.length<=9,"queue");
   if(i<8){
    assert(!seen.has(a.studio.draft.page)&&a.studio.draft.alternatives.length===6,"rotation");
    seen.add(a.studio.draft.page);

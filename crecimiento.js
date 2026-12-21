@@ -175,7 +175,7 @@
   box.append(text('Borrador privado · '+st.date+' · Publicación de nuevas guías autorizada tras validar fuentes, enlaces e idiomas.'));
   if(st.draft)show(box,st.draft);else box.append(text(st.reason));
   for(const d of st.archive||[]){const older=mk('details');older.append(mk('summary','',d.date+' · '+d.title));older.addEventListener('toggle',()=>{if(older.open&&older.children.length===1)show(older,d)});box.append(older)}
-  box.append(mk('h3','','Oportunidades por excursión'),text('La prioridad combina impresiones, preguntas documentadas, dominios observados y visitas con consentimiento, más una preferencia estratégica explícita por Saona. Los puntos no representan búsquedas mensuales.'));
+  box.append(mk('h3','','Oportunidades por excursión'),text('La prioridad combina impresiones, preguntas documentadas, dominios observados y visitas con consentimiento, sin una preferencia fija por excursión. Los puntos no representan búsquedas mensuales.'));
   table(box,['Tema','Prioridad','Origen','Consulta','Impresiones','Visitas','Dominios'],st.queue.map(r=>[link(r.page,r.title),fmt(r.score),r.evidence,r.query||NA,fmt(r.impressions),fmt(r.visits),r.domains.join(', ')||NA]));
   box.append(mk('h3','','Preguntas pendientes de contrastar'));
   table(box,['Pregunta','Fuente','Fecha','Fichas relacionadas'],st.leads.map(r=>[r.question,r.host,r.date,r.targets.join(', ')||NA]));
@@ -188,11 +188,11 @@
   const state={missing:'Sin acceso API',stale:'Lectura anterior; no se usa para sugerir cambios',available:'Lectura del día'};
   const status={indexed:'Indexada por Google',unconfirmed:'Por confirmar',not_checked:'Sin lectura API del día'};
   const tech={issue:'Revisar hallazgo',canonical_ok:'Canónica comprobada',not_checked:'Sin sondeo en este ciclo'};
-  box.append(text(a.priorityReason+' · '+time(a.checked)),text('Search Console: '+(state[a.search?.state]||NA)+' · Ventana hasta '+(a.search?.periodEnd||NA)+'. Consultas del clúster: '+(a.search?.priorityQueryState==='ok'?'lectura válida':a.search?.priorityQueryState==='error'?'falló la lectura':NA)+'. '+a.next));
+  box.append(text(a.priorityReason+' · '+time(a.checked)),text('Search Console: '+(state[a.search?.state]||NA)+' · Ventana hasta '+(a.search?.periodEnd||NA)+'. Consultas del catálogo: '+(a.search?.priorityQueryState==='ok'?'lectura válida':a.search?.priorityQueryState==='error'?'falló la lectura':NA)+'. '+a.next));
   metrics(box,[['Sesiones medidas (30 días)',fmt(a.sales?.visits)],['Sesiones con reserva confirmada',fmt(a.sales?.converted)],['Conversión medida',a.sales?.rate==null?NA:fmt(a.sales.rate)+' %'],['Reservas confirmadas atribuidas',fmt(a.sales?.bookings)]]);
   box.append(text(a.sales?.source||'La falta de muestra no equivale a falta de visitantes.'));
   const link=p=>{if(typeof p!=='string'||!/^\/(?:[a-z]{2}\/)?[a-z0-9-]+$/.test(p))return NA;const e=mk('a','',p);e.href=p;e.rel='noopener noreferrer';e.target='_blank';return e};
-  table(box,['Ficha prioritaria','Índice de Google','Prueba técnica','Próxima acción'],a.checks?.map(x=>[link(x.page),(status[x.status]||NA)+(x.checked?' · '+x.checked:''),tech[x.technical]||NA,x.next]));
+  table(box,['Ficha de excursión','Índice de Google','Prueba técnica','Próxima acción'],a.checks?.map(x=>[link(x.page),(status[x.status]||NA)+(x.checked?' · '+x.checked:''),tech[x.technical]||NA,x.next]));
   box.append(mk('h3','','Oportunidades con evidencia'),text('No se estima volumen de búsqueda: se emplean impresiones reales de la muestra disponible. No se editan fichas automáticamente.'));
   table(box,['Consulta','Página','Impresiones','Clics','CTR','Posición','Acción'],a.wins?.map(x=>[x.query,link(x.page),fmt(x.impressions),fmt(x.clicks),x.ctr==null?NA:fmt(x.ctr)+' %',fmt(x.position),x.action]));
   box.append(mk('h3','','Embudo por ficha'),text('No sumar sesiones entre fichas: una persona puede consultar varias. El registro no equivale a reserva confirmada; muestra mínima de 100 sesiones de página para sugerir un cambio.'));
