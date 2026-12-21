@@ -1,15 +1,12 @@
 {
-  "estado": "AI 4.0 · documentación pública para OAuth",
-  "updated_at": "2026-12-21T10:14:24-04:00",
+  "estado": "AI 4.0 · OAuth autorizado; verificación de servidor pendiente",
+  "updated_at": "2026-12-21T10:41:07-04:00",
   "rama": "main",
-  "baseline_commit": "5db6acd6978312f1bc95b24ced379a5845d72b78",
-  "ultimo_avance": "Propietario autorizó crear y publicar documentos de marca para OAuth de Search Console. Tres rutas independientes y públicas: /seo-ai/, /seo-ai/privacidad y /seo-ai/condiciones; alcance exclusivo del módulo SEO, contacto de asistencia designado y política de datos Google de solo lectura. Se añadió aviso enlazado en panel privado. No se cambian condiciones de excursiones, reservas, pagos, sitemap turístico, Cron ni infraestructura. Pruebas de catálogo (96 URL), panel mock, tres documentos y CI correctas. Cloudflare Workers Builds confirmó despliegue exitoso; la primera consulta web antes de terminar dio 404, no se revalidaron páginas en navegador. Pendientes completar Branding, publicación OAuth, consentimiento, secretos y lectura efectiva. No se realizó revisión jurídica profesional ni verificación de Google.",
+  "baseline_commit": "f8338cc060d0a05a0dcae99aae3641124ac41eb4",
+  "ultimo_avance": "Google OAuth: captura confirma app en producción y autorización exitosa HTTP 200 del cliente propio con alcance webmasters.readonly. Propietario confirmó haber guardado los cuatro secretos GSC en Supabase; no se leen ni registran sus valores. Conexión del servidor aún no verificada: ciclo 10:00 RD AI 4.0 ok anterior a configuración, sin lectura GSC. Función claim confirma lectura diaria en primer ciclo de nueva fecha RD; próxima prevista 22-dic a las 00:00. Informe existente de investigación 06:15 actualizado para comprobar lectura agregada y distinguir cero de ausencia. No se modificaron infraestructura, Cron, reservas ni gastos.",
   "archivos_modificados": [
-    "seo-ai/",
-    "admin-reservas.html",
-    "tests/seo-ai-branding.py",
     ".devcore/"
   ],
-  "cambios": "Documentación pública y aviso en panel de AI únicamente; scope webmasters.readonly.",
-  "despliegue": "Código de marca en 5db6acd6978312f1bc95b24ced379a5845d72b78; GitHub CI 50819362482 exitosa; Cloudflare exitoso. API GSC aún no conectada."
+  "cambios": "Registro de configuración externa y seguimiento en informe existente.",
+  "despliegue": "Growth-cycle v15 ACTIVE, ciclo 4.0 verificado. API Google autorizada por titular, lectura del servidor aún pendiente."
 }

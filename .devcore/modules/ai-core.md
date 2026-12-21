@@ -38,3 +38,6 @@ Propietario autorizó expresamente el reemplazo de growth-cycle. Supabase v15 AC
 
 ## 2026-12-21T10:00:25-04:00 · OP-05
 Configuración Search Console: propietario reportó API habilitada y permiso webmasters.readonly agregado; capturas confirman creación de configuración OAuth y cliente web. Publicación, consentimiento, token offline y secretos de Edge aún pendientes. Consola Cloud devuelve HTTP 403 en navegador de trabajo. No se han recibido ni guardado valores de credenciales; no instalar terceros ni activar facturación. Primer ciclo ordinario 4.0 verificado: 2026-12-21 14:00:00+00, estado ok, optimization presente, 36 solicitudes.
+
+## 2026-12-21T10:41:07-04:00 · OP-05
+Google OAuth: captura confirma app en producción y autorización exitosa HTTP 200 del cliente propio con alcance webmasters.readonly. Propietario confirmó haber guardado los cuatro secretos GSC en Supabase; no se leen ni registran sus valores. Conexión del servidor aún no verificada: ciclo 10:00 RD AI 4.0 ok anterior a configuración, sin lectura GSC. Función claim confirma lectura diaria en primer ciclo de nueva fecha RD; próxima prevista 22-dic a las 00:00. Informe existente de investigación 06:15 actualizado para comprobar lectura agregada y distinguir cero de ausencia. No se modificaron infraestructura, Cron, reservas ni gastos.

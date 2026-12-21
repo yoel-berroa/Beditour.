@@ -28,7 +28,7 @@
     {
       "id": "LIMIT-06",
       "estado": "Abierta",
-      "descripcion": "Search Console API, Cloudflare Analytics API, GA4 y Bing no conectados; indicadores sin fuente muestran N/D. No inferir visitas reales a partir de sesiones consentidas. El propietario inició OAuth y creó el cliente. Falta publicación, consentimiento y secretos; no aceptar datos de GSC hasta lectura autenticada."
+      "descripcion": "OAuth GSC autorizado y secretos reportados guardados; lectura real pendiente. Cloudflare Analytics API, GA4 y Bing aún no conectados; N/D no es cero."
     },
     {
       "id": "LIMIT-07",
@@ -112,8 +112,8 @@
     },
     {
       "id": "GSC-BRAND-VERIFY",
-      "estado": "Abierta",
-      "descripcion": "Tres documentos publicados en código. Cloudflare build success; revisar accesibilidad de URL y aceptación en Google Cloud; contenido operativo, no revisión jurídica profesional."
+      "estado": "Resuelta",
+      "descripcion": "El propietario guardó información de marca y mostró publicación OAuth en producción. No implica verificación jurídica profesional ni revisión independiente de Google."
     }
   ],
   "ultima_revision_samana": {

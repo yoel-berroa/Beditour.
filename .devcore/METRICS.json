@@ -1,10 +1,10 @@
 {
-  "fecha": "2026-12-21T10:14:24-04:00",
+  "fecha": "2026-12-21T10:41:07-04:00",
   "inventario_archivos_git": 452,
   "archivos_texto_obtenidos": null,
   "funciones_edge_activas": 10,
   "trabajos_cron_existentes": 3,
-  "archivos_modificados": 6,
+  "archivos_modificados": 0,
   "pruebas_ejecutadas": null,
   "consultas_servicios_externos": null,
   "tiempo_segundos": null,
@@ -13,9 +13,9 @@
   "errores_detectados": null,
   "tokens_reales": null,
   "ahorro_tokens": null,
-  "nota": "Propietario autorizó crear y publicar documentos de marca para OAuth de Search Console. Tres rutas independientes y públicas: /seo-ai/, /seo-ai/privacidad y /seo-ai/condiciones; alcance exclusivo del módulo SEO, contacto de asistencia designado y política de datos Google de solo lectura. Se añadió aviso enlazado en panel privado. No se cambian condiciones de excursiones, reservas, pagos, sitemap turístico, Cron ni infraestructura. Pruebas de catálogo (96 URL), panel mock, tres documentos y CI correctas. Cloudflare Workers Builds confirmó despliegue exitoso; la primera consulta web antes de terminar dio 404, no se revalidaron páginas en navegador. Pendientes completar Branding, publicación OAuth, consentimiento, secretos y lectura efectiva. No se realizó revisión jurídica profesional ni verificación de Google.",
-  "memoria_activa_bytes": 158234,
-  "tareas_verificadas": 20,
+  "nota": "Google OAuth: captura confirma app en producción y autorización exitosa HTTP 200 del cliente propio con alcance webmasters.readonly. Propietario confirmó haber guardado los cuatro secretos GSC en Supabase; no se leen ni registran sus valores. Conexión del servidor aún no verificada: ciclo 10:00 RD AI 4.0 ok anterior a configuración, sin lectura GSC. Función claim confirma lectura diaria en primer ciclo de nueva fecha RD; próxima prevista 22-dic a las 00:00. Informe existente de investigación 06:15 actualizado para comprobar lectura agregada y distinguir cero de ausencia. No se modificaron infraestructura, Cron, reservas ni gastos.",
+  "memoria_activa_bytes": 160247,
+  "tareas_verificadas": 21,
   "tareas_registradas": 32,
   "suites_locales_registradas": 6,
   "pruebas_con_resultado_correcto": 51,
@@ -49,6 +49,9 @@
     "primer_ciclo_4_verificado": true,
     "archivos_edge_cotejados": 6,
     "solicitudes_primer_ciclo_4": 36,
-    "documentos_oauth_publicos": 3
+    "documentos_oauth_publicos": 3,
+    "oauth_autorizado": true,
+    "secretos_reportados_configurados": true,
+    "verificacion_lectura_pendiente": true
   }
 }
