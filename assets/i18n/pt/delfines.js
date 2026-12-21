@@ -1,0 +1,134 @@
+(()=>{
+ 'use strict';
+ const $=id=>document.getElementById(id),form=$('bt-form'),hotel=$('hotel'),date=$('day');
+ const tour='delfines-punta-cana',lang=document.documentElement.lang;
+ const key='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhnaWl1dGRzdGdxZG9ydmRveXd3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1NjgyOTksImV4cCI6MjExMzE0NDI5OX0.-J0Ci45Z8U0Q6fyJoRl8EfWAQ3srT_QG5S38OkfE9GY';
+ const api=async data=>{
+  const r=await fetch('https://hgiiutdstgqdorvdoyww.supabase.co/functions/v1/create-reservation',{method:'POST',
+   headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},
+   body:JSON.stringify({tour,...data}),cache:'no-store',signal:AbortSignal.timeout(23000)});
+  const result=await r.json();
+  if(!r.ok||!result.ok)throw Error(result.code||'retry');
+  return result;
+ };
+ const labels={requested:"Aguardando disponibilidade. Nada foi cobrado.",proposed:"Confira o novo horário antes de aceitar.",confirmed:"Horário confirmado",rejected:"Solicitação encerrada sem cobrança",paid:"Pagamento verificado"};
+ const pick="Embarque",arrive="Chegada ao parque",shift="Horário",alt="Alternativa",choose="Selecione um hotel da lista.",badDate="Data indisponível. Escolha outra ou consulte pelo WhatsApp.",again="Atualize o status ou tente com os mesmos dados.";
+ const money=n=>'US$'+Number(n).toLocaleString('en-US');
+ const methods=Object.fromEntries(Array.from($('method').options,o=>[o.value,o.text]));
+ const qtyInputs=[0,1,2,3,4].map(i=>$('q'+i)),names=qtyInputs.map(i=>i.labels[0].firstChild.textContent);
+ const times=([a,b])=>pick+' '+a+' · '+arrive+' '+b;
+ const tokenRE=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
+ let track=new URLSearchParams(location.hash.slice(1)).get('solicitud'),last,locked=false;
+ async function follow(action='track',offer=null){
+  if(locked)return;
+  locked=true;$('shop').hidden=true;$('follow').hidden=false;$('reload').disabled=true;
+  for(const id of ['yes','no','pay'])$(id).hidden=true;
+  $('df-state').textContent='…';
+  try{
+   const r=await api({action,track,rev:offer?.rev,slot:offer?.offer}),d=r.details;
+   const turn=n=>shift+' '+n+' · '+times(d.route.slots[n]);
+   $('df-state').textContent=r.reference+' · '+labels[r.paid?'paid':d.state];
+   $('df-details').textContent=[r.date.split('-').reverse().join('/'),r.hotel+' · '+d.route.meeting,
+    turn(d.final||d.requested),d.offer&&alt+' · '+turn(d.offer),
+    ...d.qty.map((n,i)=>n&&names[i]+' × '+n),methods[d.method]+' · '+money(r.total)].filter(Boolean).join('\n');
+   if(d.state==='proposed'){
+    $('yes').hidden=$('no').hidden=false;
+    $('yes').onclick=()=>follow('accept',d);
+    $('no').onclick=()=>{if(confirm($('no').textContent+'?'))follow('decline',d)};
+   }
+   if(d.state==='confirmed'&&!r.paid&&d.method!=='cash'&&tokenRE.test(r.link)){
+    $('pay').href=(lang==='es'?'':'/'+lang)+'/pago'+(d.method==='card'?'?metodo=tarjeta':'')+'#'+r.link;
+    $('pay').hidden=false;
+   }
+  }catch{$('df-state').textContent=again}
+  finally{locked=false;$('reload').disabled=false;$('follow').focus()}
+ }
+ $('reload').onclick=()=>follow();
+ // Keep the floating chat clear of the quote, consent and payment controls.
+ const chat=document.querySelector('.bt-whatsapp');
+ if(chat&&'IntersectionObserver' in window){
+  const regions=new Set();
+  const observer=new IntersectionObserver(entries=>{
+   for(const e of entries)e.isIntersecting?regions.add(e.target):regions.delete(e.target);
+   chat.hidden=regions.size>0;
+  });
+  observer.observe($('reserva'));observer.observe($('follow'));
+ }
+ if(track){follow();return}
+ const gallery=document.querySelector('.gallery');
+ for(const id of ['prev','next'])$(id).onclick=()=>{
+  const i=(Math.round(gallery.scrollLeft/gallery.clientWidth)+(id==='next'?1:9))%10;
+  gallery.scrollTo({left:i*gallery.clientWidth,behavior:'smooth'});
+ };
+ gallery.onscroll=()=>$('photo').textContent=(1+Math.round(gallery.scrollLeft/gallery.clientWidth))+' / 10';
+ const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\bhotel\b/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ let routes={},selected='',current='',sending=false;
+ function showHotel(){
+  const query=clean(hotel.value),names=Object.keys(routes),name=names.find(h=>clean(h)===query);
+  $('matches').replaceChildren();hotel.setCustomValidity(name?'':choose);
+  if(!name&&query)for(const h of names.filter(h=>query.split(' ').every(k=>clean(h+' '+routes[h].zone).includes(k))).slice(0,6)){
+   const b=document.createElement('button');b.type='button';b.textContent=h+' · '+routes[h].zone;
+   b.onclick=()=>{hotel.value=h;showHotel()};$('matches').append(b);
+  }
+  if(name===current)return;
+  current=name;selected='';$('slots').replaceChildren();
+  $('meeting').textContent=name?routes[name].zone+' · '+routes[name].meeting:choose;
+  if(!name){$('slots').textContent=choose;return}
+  for(const [n,pair] of Object.entries(routes[name].slots)){
+   const label=document.createElement('label'),input=document.createElement('input'),txt=document.createElement('div'),hint=document.createElement('small');
+   input.type='radio';input.name='turn';input.value=n;input.required=true;
+   input.onchange=()=>{selected=n};txt.textContent=shift+' '+n;hint.textContent=times(pair);
+   txt.append(hint);label.append(input,txt);$('slots').append(label);
+  }
+ }
+ hotel.oninput=showHotel;
+ const qty=()=>qtyInputs.map(el=>el.valueAsNumber||0);
+ function price(){
+  const q=qty(),n=q.reduce((a,b)=>a+b,0),total=110*(q[0]+q[1])+199*q[2]+35*q[3];
+  $('people').textContent=n;$('sum').textContent=money(total);
+  qtyInputs.forEach(el=>{el.previousElementSibling.disabled=el.valueAsNumber<=0;el.nextElementSibling.disabled=n>=1000});
+  return n<=1000&&total>0;
+ }
+ qtyInputs.forEach((input,i)=>{
+  input.oninput=price;
+  for(const b of input.parentElement.querySelectorAll('button')){
+   b.setAttribute('aria-label',b.getAttribute('aria-label')+' · '+names[i]);
+   b.onclick=()=>{input.value=Math.max(0,(input.valueAsNumber||0)+Number(b.dataset.delta));price()};
+  }
+ });
+ const rd=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Santo_Domingo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+ function checkDay(){
+  const [day,clock]=rd.format(new Date()).split(' ');
+  date.min=new Date(Date.parse(day+'T00:00Z')+(clock>='23:59'?2:1)*86400000).toISOString().slice(0,10);
+  const invalid=date.value&&(date.value<date.min||/(12-25|01-01)$/.test(date.value));
+  date.setCustomValidity(invalid?badDate:'');$('error').textContent=invalid?badDate:'';
+ }
+ date.oninput=date.onchange=checkDay;checkDay();price();
+ form.onsubmit=async event=>{
+  event.preventDefault();if(sending)return;
+  checkDay();showHotel();if(!form.reportValidity())return;
+  if(!price()){$('error').textContent="Selecione pelo menos uma entrada paga e confira as quantidades.";qtyInputs[0].focus();return}
+  if(!current||!routes[current].slots[selected]){hotel.focus();return}
+  const phone=window.beditoursPhone?.()||'';
+  if(!phone||$('name').value.trim().split(/\s+/).length<2){$('error').textContent="Confira nome, sobrenome e WhatsApp.";return}
+  const body={origin:'Punta Cana',excursion_date:date.value,pickup:current,slot:selected,qty:qty(),payment_method:$('method').value,
+   customer_name:$('name').value.trim(),whatsapp:phone,email:$('email').value.trim(),whatsapp_opt_in:$('wa').checked,notes:'Idioma: '+lang,website:$('site').value};
+  const signature=JSON.stringify(body);
+  if(last?.signature!==signature)last={signature,id:crypto.randomUUID()};
+  sending=true;$('fields').disabled=true;$('error').textContent='…';
+  try{
+   const result=await api({...body,request_id:last.id});
+   if(!tokenRE.test(result.tracking)||!result.reference)throw Error();
+   track=result.tracking;
+   window.dispatchEvent(new CustomEvent('bt-registered',{detail:{proof:last.id,ref:result.reference}}));
+   history.replaceState(null,'',location.pathname+'#solicitud='+track);
+   $('df-details').textContent=result.reference+' · '+money(result.total_usd);
+   await follow();
+  }catch(err){$('fields').disabled=false;$('error').textContent=err.message==='NO_AVAILABILITY'?badDate:again}
+  finally{sending=false}
+ };
+ fetch('/assets/delfines/hoteles.json').then(r=>r.json()).then(data=>{
+  routes=data;
+  $('fields').disabled=false;showHotel();
+ }).catch(()=>{$('error').textContent=again});
+})();

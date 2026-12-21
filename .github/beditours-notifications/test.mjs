@@ -25,3 +25,16 @@ const message={chat:{id:123,type:'private'},from:{id:123,is_bot:false}};
 assert(allowed({message}));assert(!allowed({message:{...message,chat:{type:"group",id:123}}}));assert(!allowed({message:{...message,from:{id:124}}}));
 assert(!allowed({callback_query:{message:{...message,from:{is_bot:true}},from:{id:125}}}));
 console.log('42 formularios multilingües, borradores, escape y acceso del bot OK');
+for(const lang of Object.keys(dictionaries)){
+ for(const state of ['requested','proposed','confirmed','rejected','paid']){
+  const x={lang,reference:'BED-AAAAAAAAAAAA',tour:'Delfines en Punta Cana',pickup:'Aqua',date:'2090-04-10',phone:'+18095550101',consent:true,email:'test@example.invalid',customer:'QA <script>',people:6,total:454,track:'test-private',paid:state==='paid'?'paid':'pending',
+   dolphin:{state:state==='paid'?'confirmed':state,requested:'3',rev:0,offer:state==='proposed'?'5':null,cost:123,qty:[1,1,1,1,2],route:{meeting:'Recepción',slots:{3:['09:30','10:40'],5:['12:00','13:10']}},method:'card'}};
+  const msg=envelope(x,false,x.email),admin=envelope(x,true,'admin@example.invalid');
+  assert(!/undefined|<script>|Costo del proveedor|Beneficio bruto|123/.test(msg.html));
+  assert(msg.text.includes('#solicitud=test-private')&&admin.text.includes('Costo del proveedor')&&admin.text.includes('Beneficio bruto')&&!admin.text.includes('test-private'));
+  if(state==='proposed')assert(msg.text.includes('12:00'));
+  if(state==='requested')assert.equal(buttons(x).inline_keyboard.flat().length,6);
+  assert(!JSON.stringify(buttons({...x,consent:false})).includes('wa.me'));
+ }
+}
+console.log('Delfines · 30 pares de plantillas, separación de importes y botones OK');

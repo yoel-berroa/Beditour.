@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[2]; D=Path(__file__).parent
 SITE='https://beditours.com'; LANGS=['es','en','fr','pt','it','de']
 NAMES=['Español','English','Français','Português','Italiano','Deutsch']
 LANG_LABEL={'es':'Idioma','en':'Language','fr':'Langue','pt':'Idioma','it':'Lingua','de':'Sprache'}
-SCRIPTS=['reservar.js','salidas.js','telefono.js','pago.js','medicion.js']
+SCRIPTS=['delfines.js','reservar.js','salidas.js','telefono.js','pago.js','medicion.js']
 TR=json.loads((D/'translations.json').read_text())
 TEXT=TR['text']; DYN=TR['dynamic']
 PAGES=sorted(p for p in ROOT.glob('*.html') if p.stem not in ('admin-reservas','404'))

@@ -325,6 +325,27 @@ async function handle(u){
  }
  const command=(m.text||"").split(/[ @]/)[0].toLowerCase();
  const [k,arg,extra]=String(q?.data||({"/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore","/control":"control"})[command]||"menu").split(":");
+ if(k==="df"&&/^BED-[A-F0-9]{12}$/.test(arg)&&/^(approve|reject|list|slot[1235]|yes[1235]|confirm|close)[.][0-9]{1,8}$/.test(extra||"")){
+  const [action,revision]=extra.split("."),rev=Number(revision);
+  const run=(op,slot=null)=>db("dolphin",{p:{op,slot,rev,ref:arg}});
+  const button=(title,op)=>cb(title,"df:"+arg+":"+op+"."+rev);
+  try{
+   const x=await run("details"),d=x.details;
+   if(rev!==d.rev||!["requested","proposed"].includes(d.state))return say("Esta tarjeta ya cambió. Abre los detalles actualizados.");
+   const choices=Object.keys(d.route.slots).filter(t=>t!==d.requested&&t!==d.offer);
+   const prefix=arg+" · "+x.hotel+" · "+date(x.date);
+   if(action==="list")return say(prefix+" · Elige una alternativa según la hora de recogida.",[...choices.map(t=>[button("Turno "+t+" · "+d.route.slots[t][0],"slot"+t)]),back]);
+   if(action==="approve"||action==="reject"||action.startsWith("slot")){
+    const t=action==="approve"?d.requested:action.slice(-1);
+    if(action.startsWith("slot")&&!choices.includes(t))return say("Turno no válido.");
+    const label=action==="reject"?"Rechazar sin cobrar":(action==="approve"?"Confirmar":"Proponer")+" turno "+t+" · "+d.route.slots[t][0];
+    return say(prefix+" · "+label,[[button(label,action==="reject"?"close":action==="approve"?"confirm":"yes"+t)],back]);
+   }
+   const op=action==="confirm"?"approve":action==="close"?"reject":"propose";
+   await run(op,op==="propose"?action.slice(-1):null);
+   return say(prefix+" · "+({approve:"Turno confirmado",reject:"Cerrada sin cobro",propose:"Esperando aceptación del cliente"})[op]);
+  }catch{return say("No se pudo verificar la acción. Revisa el estado de "+arg+" en el panel antes de reintentar.")}
+ }
  if(k.startsWith("social")||stActions.has(k))return socialAction(k,arg,extra);
  if(k==="control"||["cc_sales","cc_web","cc_seo","cc_social","cc_ai","cc_system"].includes(k)){
   const days=[1,7,30,90,365].includes(Number(arg))?Number(arg):30;

@@ -7,7 +7,7 @@ const dbKey=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const dbRoot=Deno.env.get("SUPABASE_URL")!+"/rest/v1/beditour_reservations";
 const idOK=(s:any)=>typeof s==="string"&&/^[A-Z0-9]{8,40}$/.test(s);
 const uuid=(s:any)=>typeof s==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(s);
-const cols="availability,reference,excursion,excursion_date,total_usd,reservation_status,payment_status,paypal_order_id,paypal_attempt,paypal_state,paypal_received_usd,paypal_checkout_method";
+const cols="dolphin,availability,reference,excursion,excursion_date,total_usd,reservation_status,payment_status,paypal_order_id,paypal_attempt,paypal_state,paypal_received_usd,paypal_checkout_method";
 const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santo_Domingo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 let authCache:any=null;
 let availableAfter=0;
@@ -61,6 +61,9 @@ Deno.serve(async(req:Request)=>{
   };
   let row=await db();if(!row)return fail("Enlace no válido. Solicita el enlace de tu reserva a Beditour.",404);
   const privateTour=["Barco privado","Lancha privada"].includes(row.excursion);
+  const dolphin=row.excursion==="Delfines en Punta Cana";
+  if(dolphin&&(row.dolphin?.state!=="confirmed"||!row.dolphin.final||!row.dolphin.route?.slots?.[row.dolphin.final]))
+    return fail("Turno pendiente de confirmación.",409);
   const amount=privateTour?row.total_usd*2/5:row.total_usd;
   if(!Number.isSafeInteger(amount)||amount<=0)return fail("Consulta el importe con Beditour.",409);
   const allowed=async()=>{
@@ -90,7 +93,9 @@ Deno.serve(async(req:Request)=>{
    const cap=captures[0];
    if(captures.length!==1||!matches(cap.amount)||!idOK(cap.id)){await change({paypal_state:"review"});return}
    if(cap.status==="COMPLETED"&&o.status==="COMPLETED"){
-    await change({...(privateTour?{availability:"secured",reservation_status:"confirmed"}:{}),paypal_state:"paid",paypal_capture_id:cap.id,paypal_received_usd:amount,paypal_received_at:new Date().toISOString(),payment_status:privateTour?"pending":"paid"});
+    const fee=cap.seller_receivable_breakdown?.paypal_fee;
+    const withFee=dolphin&&fee?.currency_code==="USD"&&/^[0-9]{1,8}([.][0-9]{1,2})?$/.test(fee.value);
+    await change({...(withFee?{dolphin_fee:Number(fee.value)}:{}),...(privateTour?{availability:"secured",reservation_status:"confirmed"}:{}),paypal_state:"paid",paypal_capture_id:cap.id,paypal_received_usd:amount,paypal_received_at:new Date().toISOString(),payment_status:privateTour?"pending":"paid"});
    }else if(cap.status==="PENDING"||cap.status==="COMPLETED"){
     if(row.paypal_state!=="pending")await change({paypal_state:"pending"});
    }else await change({paypal_state:"review"});

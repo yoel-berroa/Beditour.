@@ -204,6 +204,7 @@
     if(d.availability==="approved")return tell(d.can_pay?"Disponibilidad aprobada. Tu reserva se confirma al verificar el anticipo del 40 %. Elige tarjeta o PayPal, según disponibilidad.":"El pago no está disponible. Consulta el plazo con Beditour por WhatsApp.");
     if(d.deposit&&d.reservation==="pending")return tell("Esperando confirmación de disponibilidad. Guarda este enlace para pagar cuando Beditour confirme tu reserva.");
     if(!d.can_pay)return tell("El pago no está disponible. Comprueba la fecha y actualiza el estado antes de volver a intentarlo.");
+    if(d.excursion==="Delfines en Punta Cana")return tell("Turno confirmado. Puedes pagar el total con tarjeta o PayPal.");
     tell((returning==="cancelado"?"Saliste de PayPal. Tu reserva sigue registrada. ":"")+"Puedes pagar el total ahora. No necesitas aprobación de Beditours. Elige tarjeta o PayPal para pagar.");
   };
   // Retry verification only. A status query never sends a capture request.

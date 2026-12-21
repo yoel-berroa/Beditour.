@@ -21,7 +21,7 @@ Deno.test("Site inventory and daily schedule", async () => {
   const a = await cycle(sample, local);
   console.log(a.issues, a.audit.length, a.calls, a.unsized, a.coverage, a.schemas, a.links);
   if (
-    a.state !== "ok" || a.audit.length !== 18+Math.min(2,a.guideInventory-5) || a.locs !== (10+a.guideInventory)*6 || a.calls > 65 || a.unsized || !a.monthly ||
+    a.state !== "ok" || a.audit.length !== 19+Math.min(2,a.guideInventory-5) || a.locs !== (11+a.guideInventory)*6 || a.calls > 65 || a.unsized || !a.monthly ||
     a.gsc !== null
   ) throw Error("audit");
   const b = await cycle({
@@ -222,7 +222,7 @@ Deno.test("GSC closed dates, safe queries, countries and inspection with synthet
     };
     const a = await cycle(sample, reply);
     assert(
-      a.gsc.index.length === 15 && a.gsc.countries[0].country === "dom" && a.gsc.queries.length === 1 && a.gsc.queries[0].keys[1].includes("/en/"),
+      a.gsc.index.length === 16 && a.gsc.countries[0].country === "dom" && a.gsc.queries.length === 1 && a.gsc.queries[0].keys[1].includes("/en/"),
       "query filters",
     );
     assert(

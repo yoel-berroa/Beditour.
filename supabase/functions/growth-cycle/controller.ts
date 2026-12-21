@@ -5,7 +5,7 @@ import {providers,compareOffer} from "./sources.ts";
 // No generative API or writes to public pages, orders, inventory, or payment functions.
 const site="https://beditours.com";
 const env=(k:string)=>Deno.env.get(k)||"";
-const routes=["/","/isla-saona","/saona-vip-4-playas","/isla-catalina","/santo-domingo","/samana","/buggy","/lancha-privada","/barco-privado","/guias","/guia-saona-o-catalina","/guia-excursiones-punta-cana-en-familia","/guia-que-ver-en-santo-domingo","/guia-recogida-punta-cana-bayahibe","/guia-samana-o-santo-domingo"];
+const routes=["/","/isla-saona","/saona-vip-4-playas","/isla-catalina","/santo-domingo","/samana","/buggy","/delfines-punta-cana","/lancha-privada","/barco-privado","/guias","/guia-saona-o-catalina","/guia-excursiones-punta-cana-en-familia","/guia-que-ver-en-santo-domingo","/guia-recogida-punta-cana-bayahibe","/guia-samana-o-santo-domingo"];
 const localeCodes=["en","fr","pt","it","de"];
 
 const places=["Punta Cana","Bávaro","Bayahíbe","La Romana","Santo Domingo","Samaná","Isla Saona","Isla Catalina","Macao"];
@@ -161,7 +161,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
   if(p.startsWith("/guia-")){
     textset.set(p,new Set(content.split(" ").filter(t=>t.length>4)));
     const linksInGuide=new Set(Array.from(main.matchAll(/href="([^"]+)"/g),x=>x[1].split("#")[0]));
-    const related=[["saona","/isla-saona"],["catalina","/isla-catalina"],["samana","/samana"],["santo domingo","/santo-domingo"],["macao","/buggy"]];
+    const related=[["saona","/isla-saona"],["catalina","/isla-catalina"],["samana","/samana"],["santo domingo","/santo-domingo"],["macao","/buggy"],["delfines","/delfines-punta-cana"]];
     const match=related.find(([word,path])=>content.includes(word)&&!linksInGuide.has(path)&&crawled.has(path));
     if(match)task("SEO","link:"+p,"Valorar enlace desde "+p+" a "+match[1],"El destino se menciona sin enlace directo. Incluir solo si facilita la decisión.",2,3,1);
   }

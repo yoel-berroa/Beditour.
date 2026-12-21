@@ -8,6 +8,7 @@ function dateValid(s:string){if(!dateReg.test(s))return false;const d=new Date(s
 function validInt(v:unknown){return Number.isInteger(v)&&Number(v)>=0&&Number(v)<=1000}
 async function keyedHash(value:string,secret:string){const enc=new TextEncoder();const key=await crypto.subtle.importKey("raw",enc.encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);const result=await crypto.subtle.sign("HMAC",key,enc.encode(value));return Array.from(new Uint8Array(result),b=>b.toString(16).padStart(2,"0")).join("")}
 const catalog = {
+ "delfines-punta-cana":"Delfines en Punta Cana",
  "isla-saona": "Isla Saona", "saona-vip-4-playas": "Saona Vip 4 playas", "isla-catalina": "Isla Catalina", "santo-domingo": "Santo Domingo",
  "samana": "Samaná", "buggy": "Buggy", "barco-privado": "Barco privado", "lancha-privada": "Lancha privada"
 };
@@ -16,6 +17,14 @@ function quote(b:any){
  if(!Object.hasOwn(catalog,slug))return null;
  const excursion=catalog[slug as keyof typeof catalog], origin=text(b.origin);
  const fields:any={excursion,origin,adults:0,children:0,infants:0,adult_rate_usd:0,child_rate_usd:0,extra_usd:0,group_size:null,buggy_double:null,buggy_family:null,buggy_shift:null,hotel_zone:null};
+ if(slug==="delfines-punta-cana"){
+   const q=b.qty;
+   if(origin!=="Punta Cana"||!Array.isArray(q)||q.length!==5||!q.every(validInt)||q.reduce((a:number,n:number)=>a+n,0)>1000||
+      !q.slice(0,4).some(Boolean)||!["1","2","3","5"].includes(b.slot)||!["paypal","card","cash"].includes(b.payment_method)||b.invite||
+      ["dolphin","pickup_time","meeting","group_size","cost","dolphin_fee","rev","requested","final","offer","state"].some(k=>Object.hasOwn(b,k)))return null;
+   // PostgreSQL validates the exact hotel-slot pair, reads its route and computes the quote independently.
+   return {...fields,dolphin:{qty:q,requested:b.slot,method:b.payment_method}};
+ }
  if(slug==="buggy"){
    const {buggy_double:d,buggy_family:f,buggy_shift:s,group_size:g}=b;
    if(origin!=="Punta Cana"||![d,f,g].every(validInt)||d>100||f>100||d+f===0||![1,2,3].includes(s)||g<1)return null;
@@ -47,10 +56,21 @@ Deno.serve(async(req:Request)=>{
    if(raw.length>10000)return json({ok:false,message:"Solicitud demasiado larga."},413);
    let b;try{b=JSON.parse(raw)}catch{return json({ok:false,message:"Solicitud inválida."},400)}
    if(!b||typeof b!=="object"||Array.isArray(b)||text(b.website))return json({ok:false,message:"No se pudo registrar la solicitud."},400);
+   if(b.tour==="delfines-punta-cana"&&b.action){
+     if(!["track","accept","decline"].includes(b.action)||!uuid.test(text(b.track))||
+       (b.action!=="track"&&(!Number.isSafeInteger(b.rev)||!["1","2","3","5"].includes(b.slot))))return json({ok:false},400);
+     const secret=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+     const r=await fetch(Deno.env.get("SUPABASE_URL")+"/rest/v1/rpc/bt_notify_dolphin",{
+      method:"POST",headers:{apikey:secret,Authorization:"Bearer "+secret,"Content-Type":"application/json"},
+      body:JSON.stringify({p:{op:b.action,track:b.track,rev:b.rev,slot:b.slot}}),signal:AbortSignal.timeout(6500)});
+     if(!r.ok)return json({ok:false},409);
+     return json(await r.json());
+   }
    const request_id=text(b.request_id), excursion_date=text(b.excursion_date), price=quote(b);
    if(!uuid.test(request_id)||!dateValid(excursion_date)||!price)return json({ok:false,message:"Revisa la excursión, la fecha, la salida y el tamaño del grupo."},400);
    const customer_name=text(b.customer_name).replace(/\s+/g," "),pickup=text(b.pickup),notes=text(b.notes)||null;
    const email=text(b.email).toLowerCase(),whatsapp=text(b.whatsapp).replace(/[\s().-]/g,"");
+   const dolphin=b.tour==="delfines-punta-cana";
    const boat=["Lancha privada","Barco privado"].includes(price.excursion);
    const isPayPal=!boat&&["paypal","card"].includes(b.payment_method);
    if(["availability","vessel","late","paypal_state","paypal_link","paypal_received_usd","total_usd","extra_usd","tracking_key"].some(k=>Object.hasOwn(b,k)))
@@ -76,8 +96,10 @@ Deno.serve(async(req:Request)=>{
    const replay=async()=>{
      const [saved]=await db({request_id:"eq."+request_id,select:"*",limit:"1"});
      if(!saved)return null;
-     const same=Object.entries(info).every(([k,v])=>saved[k]===v||(k==="payment_method"&&v==="cash"&&saved[k]==="pickup"))&&!!saved.whatsapp_opt_in_at===consent;
-     return same?json(result(saved)):json({ok:false,message:"Este código ya se usó para otra reserva."},409);
+     if(dolphin&&(!saved.dolphin||saved.dolphin.method!==b.payment_method||saved.dolphin.requested!==b.slot||
+       JSON.stringify(saved.dolphin.qty)!==JSON.stringify(b.qty)))return json({ok:false},409);
+     const same=Object.entries(info).every(([k,v])=>(dolphin&&["dolphin","group_size","hotel_zone","extra_usd"].includes(k))||saved[k]===v||(k==="payment_method"&&v==="cash"&&saved[k]==="pickup"))&&!!saved.whatsapp_opt_in_at===consent;
+     return same?json(dolphin?{...result(saved),paypal_link:null}:result(saved)):json({ok:false,message:"Este código ya se usó para otra reserva."},409);
    };
    const previous=await replay();if(previous)return previous;
    const pre=await fetch(root+"/rest/v1/rpc/beditour_window",{method:"POST",headers,body:JSON.stringify({p_tour:price.excursion,p_date:excursion_date,p_token:late_token}),signal:AbortSignal.timeout(6000)});
@@ -91,11 +113,12 @@ Deno.serve(async(req:Request)=>{
    const limits:[string,string,number][]=[["whatsapp",whatsapp,5],["email",email,5],["rate_key",rate_key,20]];
    const exceeded=await Promise.all(limits.map(async([k,v,limit])=>(await db({select:"id",[k]:"eq."+v,created_at:"gte."+since,limit:String(limit)})).length>=limit));
    if(exceeded.some(Boolean))return json({ok:false,message:"Hay varias solicitudes recientes. Espera unos minutos o contacta con Beditour."},429);
-   const row={...info,request_id,rate_key,...(isPayPal?{paypal_link:crypto.randomUUID()}:{}),reservation_status:boat?"pending":"confirmed",payment_status:"pending",
+   const row={...info,request_id,rate_key,...(isPayPal&&!dolphin?{paypal_link:crypto.randomUUID()}:{}),reservation_status:boat||dolphin?"pending":"confirmed",payment_status:"pending",
     whatsapp_opt_in_at:consent?new Date().toISOString():null,email_notice:"unconfigured",whatsapp_notice:consent?"unconfigured":"declined"};
    let saved;
    try{[saved]=await db({select:"tracking_key,availability,paypal_link,reference,total_usd,passenger_count,reservation_status,payment_status,email_notice,whatsapp_notice"},"POST",row)}
    catch(e:any){
+     if(dolphin&&(["P0002","23514"].includes(e?.code)||e?.issue==="INVALID_DOLPHIN_REQUEST"))return json({ok:false,message:"Revisa el hotel, el turno y las cantidades."},400);
      if(e?.code==="23505"){const prev=await replay();if(prev)return prev}
      if(["BEDITOUR_CLOSED","BEDITOUR_INVALID_INVITATION"].includes(e?.issue))return closed();
      if(e?.issue==="BEDITOUR_NO_AVAILABILITY")return json({ok:false,code:"NO_AVAILABILITY",message:"No quedan plazas suficientes. Cambia la fecha o el tamaño del grupo."},409);

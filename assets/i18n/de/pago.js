@@ -204,6 +204,7 @@
     if(d.availability==="approved")return tell(d.can_pay?"Verfügbarkeit bestätigt. Buchung nach Prüfung der 40 % Anzahlung bestätigt. Karte oder PayPal nach Verfügbarkeit.":"Zahlung nicht verfügbar. Frist per WhatsApp bei Beditour erfragen.");
     if(d.deposit&&d.reservation==="pending")return tell("Verfügbarkeitsbestätigung ausstehend. Link zur Zahlung nach Bestätigung aufbewahren.");
     if(!d.can_pay)return tell("Zahlung nicht verfügbar. Datum und Status vor erneutem Versuch prüfen.");
+    if(d.excursion==="Delfines en Punta Cana")return tell("Termin bestätigt. Gesamtbetrag per Karte oder PayPal zahlen.");
     tell((returning==="cancelado"?"Sie haben PayPal verlassen. Buchung bleibt erfasst. ":"")+"Sie können sofort ohne Beditours-Freigabe zahlen. Karte oder PayPal wählen.");
   };
   // Retry verification only. A status query never sends a capture request.

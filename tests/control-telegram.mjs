@@ -5,6 +5,7 @@ const env={TELEGRAM_BOT_TOKEN:"123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijk",TEL
 globalThis.Deno={env:{get:k=>env[k]},serve:fn=>handler=fn};
 globalThis.fetch=async(u,o={})=>{
  const url=String(u),body=JSON.parse(o.body||"{}");log.push([url.replace(env.TELEGRAM_BOT_TOKEN,"REDACTED"),body]);
+ if(url.endsWith("/rpc/bt_notify_dolphin"))return Response.json({hotel:'Aqua',date:'2090-04-10',details:{requested:'3',rev:0,state:'requested',route:{slots:{3:['09:30','10:40'],5:['12:00','13:10']}}}});
  if(url.endsWith("/rpc/bt_notify_bot"))return Response.json(true);
  if(url.endsWith("/rpc/beditour_control_bot"))return Response.json({period:{from:"2026-12-14",to:"2026-12-20"},commercial:{current:{reservations:7,confirmed:4,booked_value:2755,recorded_received:0}},seo:{index:{indexed:8,inspected:14}},web:{current:{sessions:0}},social:{config:{mode:"autonomous",authorized:true},pending:6,last_run:{state:"ok"}},ai:{last_run:{state:"ok"}},infrastructure:{cron:[{active:true}]}});
  if(url.endsWith("/sendMessage")||url.endsWith("/answerCallbackQuery"))return Response.json({ok:true,result:{message_id:1}});
@@ -20,3 +21,19 @@ assert.equal((await handler(req("/control"))).status,204);assert.ok(log.some(([u
 const q=new Request("https://project.invalid/functions/v1/beditours-operations",{method:"POST",headers:{"X-Telegram-Bot-Api-Secret-Token":auth},body:JSON.stringify({update_id:++i,callback_query:{id:"q",data:"cc_sales:7",from:{id:123456789,is_bot:false},message:{chat:{type:"private",id:123456789},from:{is_bot:true}}}})});
 assert.equal((await handler(q)).status,204);assert.ok(log.some(([u,b])=>u.endsWith("/rpc/beditour_control_bot")&&b.p_days===7));assert.ok(log.some(([u,b])=>u.endsWith("/sendMessage")&&b.text.includes("Comisiones y neto: no registrados")));
 console.log("Control Telegram: private owner, menu, summary, filters and financial warnings OK");
+
+const callback=async (action,id=123456789)=>{
+ log.length=0;
+ const query={id:'q',data:'df:BED-AAAAAAAAAAAA:'+action,from:{id,is_bot:false},message:{chat:{type:'private',id},from:{is_bot:true}}};
+ await handler(new Request('https://project.invalid/functions/v1/beditours-operations',{method:'POST',headers:{'X-Telegram-Bot-Api-Secret-Token':auth},body:JSON.stringify({update_id:++i,callback_query:query})}));
+ return JSON.stringify(log);
+};
+assert.equal(await callback('confirm.0',123456777),'[]');
+const list=await callback('list.0');
+assert(list.includes('slot5.0')&&!list.includes('slot1.0')&&!list.includes('slot3.0'));
+for(const [button,op] of [['confirm','approve'],['yes5','propose'],['close','reject']]){
+ await callback(button+'.0');
+ assert(log.some(([u,b])=>u.endsWith('/rpc/bt_notify_dolphin')&&b.p.op===op));
+}
+assert((await callback('confirm.1')).includes('ya cambió'));
+console.log('Delfines Telegram · solo titular, alternativa válida, confirmación, rechazo y revisión OK');
