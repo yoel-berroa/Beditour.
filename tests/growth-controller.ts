@@ -226,7 +226,7 @@ Deno.test("GSC closed dates, safe queries, countries and inspection with synthet
       "query filters",
     );
     assert(
-      a.gsc.endDate === "2026-12-16" && a.calls <= 65 && !JSON.stringify(a).includes("sample-value"),
+      a.gsc.endDate === "2026-12-16" && a.gsc.priorityQueries.length===1 && a.gsc.index[0].page==="/isla-saona" && a.calls <= 65 && !JSON.stringify(a).includes("sample-value"),
       "gsc limits",
     );
   } finally {
@@ -252,13 +252,13 @@ Deno.test("Prepublication checks require two intact tour sources and a distinct 
   assert(two.feature === null, "withdraw");
 });
 
-Deno.test("3.0: private plans, rotation, source withdrawal, storage, search evidence",async()=>{
+Deno.test("4.0: private plans, rotation, source withdrawal, storage, search evidence",async()=>{
  let previous:any;
  const seen=new Set();
  for(let i=0;i<9;i++){
   const date="2026-12-"+(20+i);
   const a:any=await cycle({...sample,date,slot:date+"T10:00:00Z",previous},local);
-  assert(a.engineVersion==="3.0"&&a.calls<=65&&a.studio.queue.length<=8,"queue");
+  assert(a.engineVersion==="4.0"&&a.calls<=65&&a.studio.queue.length<=8,"queue");
   if(i<8){
    assert(!seen.has(a.studio.draft.page)&&a.studio.draft.alternatives.length===6,"rotation");
    seen.add(a.studio.draft.page);

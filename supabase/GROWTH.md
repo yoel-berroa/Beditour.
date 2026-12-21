@@ -1,4 +1,18 @@
-# Beditours AI 3.0
+# Beditours AI 4.0
+
+## Ampliación 4.0 · 21 de diciembre de 2026
+
+Se conserva el controlador horario de Supabase, seis motores, protocolo de persistencia 2.1, límites de 65 intentos y 80 segundos, política de editorial y presupuesto de US$0 adicionales. No hay publicación automática de fichas comerciales, reseñas ni solicitudes de indexación. El módulo optimizer.ts añade decisiones verificables a result.optimization; no escribe en tablas comerciales.
+
+- **Indexación prioritaria:** si Search Console API está autorizada, se inspeccionan primero /isla-saona y /saona-vip-4-playas. El contrato anterior de inspección de las 16 rutas españolas se conserva para index_history. Los sondeos opcionales de hasta dos variantes localizadas se guardan aparte y rotan solo si hay margen de solicitudes. Una inspección incompleta no acredita cobertura completa. Sin credenciales o lectura del día, el panel distingue falta de lectura de falta de indexación. Revisar evidencia manual existente. No usar la Indexing API de empleo y transmisiones en directo para páginas turísticas.
+- **Consultas comerciales:** una consulta adicional de Search Analytics filtra las dos fichas en los seis idiomas; se deduplican pares consulta/URL de ambas muestras y se descartan URL o consultas no válidas. Las oportunidades usan impresiones >=40, posición media 3–20 y CTR inferior al 4%, con preferencia estratégica explícita para Saona. Son señales de revisión, no previsiones de tráfico. Una lectura anterior no motiva nuevas sugerencias basadas en consultas.
+- **Embudo y rendimiento:** panel SEO comercial distingue sesiones de página, inicios, intentos, registros y reservas confirmadas atribuidas. No suma sesiones por fichas. Sugiere revisión con >=100 sesiones en la ficha, >=30 en el paso y pérdida comprobada, sin cambiar automáticamente la compra. Umbrales orientativos de LCP, CLS e interacción se aplican a muestras propias de >=30 registros, no equivalen a datos CrUX. Los datos faltantes no se convierten en tasas cero.
+- **Contenido y autoridad:** misma autorización de alta de hasta una guía/día en seis idiomas; preferencia estratégica acotada por Saona sin demand estimates. Solo evidencia pública verificada para competencia, directorios, reputación y enlaces. No comprar enlaces ni contactar terceros automáticamente. Accesos directos a cotización de Saona y enlaces contextuales entre sus dos fichas y portada en seis idiomas; intactos precios, campos, itinerario y pago.
+- **Conexión pendiente si no existen secretos:** GSC_PROPERTY=sc-domain:beditours.com y GSC_CLIENT_ID, GSC_CLIENT_SECRET, GSC_REFRESH_TOKEN son exclusivamente secretos del servidor, con OAuth webmasters.readonly autorizado por el titular. Sin terceros ni costes adicionales. No registrar tokens en Git, SQL, logs ni páginas públicas. El apoyo diario puede consultar informes existentes si tiene sesión autorizada, sin inventar datos ni reenviar el sitemap.
+
+Validación focalizada: tests/growth-controller.ts, tests/growth-optimizer.ts, tests/studio-panel.mjs, scripts/i18n/build.py y tests/catalog.py. El panel es compatible con resultados 3.0 anteriores. Para recuperación, revertir exclusivamente el commit 4.0, restaurar growth-cycle de la revisión anterior con JWT verificado; no modificar Cron ni tablas. Esperar un ciclo ordinario para confirmar ejecución real.
+
+# Historial: Beditours AI 3.0
 
 ## Autorización de guías nuevas · 20 de diciembre de 2026
 

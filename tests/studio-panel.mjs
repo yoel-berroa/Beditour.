@@ -24,7 +24,7 @@ await e('growth-refresh').onclick();assert.equal(requests,0);
 ctx.session='fixture';await e('growth-refresh').onclick();assert.equal(requests,1);
 const flatten=n=>[n,...n.children.flatMap(flatten)];
 const nodes=flatten(e('growth-body')),labels=nodes.map(n=>n.textContent).join(' ');
-assert.match(labels,/Plan editorial/);assert.ok(labels.includes(latest.studio.draft.title));assert.equal(draws,1);
+assert.match(labels,/Plan editorial/);assert.match(labels,/SEO comercial · Beditours AI 4.0/);assert.match(labels,/Sin lectura API del día/);assert.match(labels,/Embudo por ficha/);assert.equal(latest.optimization.checks.length,12);assert.ok(labels.includes(latest.studio.draft.title));assert.equal(draws,1);
 assert.equal(nodes.filter(n=>n.tag==='a'&&n.href.endsWith('/isla-saona')).length>=7,true);
 assert.ok(nodes.some(n=>n.textContent==='Descargar portada PNG'&&!n.disabled));
 ctx.window.clearGrowth();assert.equal(e('growth-body').children.length,0);

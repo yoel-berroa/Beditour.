@@ -35,10 +35,11 @@ export function studio(c:Row,pages:Map<string,string>,issues:string[],gsc:Row|nu
   const domains=[...new Set(match.filter(x=>["organic","offer"].includes(x.kind)).map(x=>origin(x.url)))].slice(0,3);
   const questions=match.filter(x=>x.kind==="question");
   const visits=c.metrics?.pages?.find((v:Row)=>v.page===page)?.visits;
-  const score=(best?Math.min(40,Math.round(Math.log2(1+best.impressions)*5)):0)+Math.min(20,questions.length*5)+domains.length*3+Math.min(15,Math.floor(Math.sqrt(visits||0)));
+  const strategic=slug==="isla-saona"||slug==="saona-vip-4-playas";
+  const score=(strategic?4:0)+(best?Math.min(40,Math.round(Math.log2(1+best.impressions)*5)):0)+Math.min(20,questions.length*5)+domains.length*3+Math.min(15,Math.floor(Math.sqrt(visits||0)));
   const language=best?.keys[1].match(/^https:\/\/beditours\.com\/(en|fr|pt|it|de)\//)?.[1]||"es";
   const evidence=best?"Search Console":questions.length?"Pregunta documentada":domains.length?"Oferta o resultado observado":"Hipótesis del catálogo";
-  const brief={page,title,score,language,evidence,query:best?.keys[0]||null,impressions:best?.impressions??null,visits:visits??null,domains};
+  const brief={page,title,score,language,evidence,strategic,query:best?.keys[0]||null,impressions:best?.impressions??null,visits:visits??null,domains};
   const source=match.find(x=>x.kind==="question")||match.find(x=>["organic","offer"].includes(x.kind));
   const draft={page,title,answer,heading,body,closing,image:"/"+image,link,reference:source?{host:origin(source.url),date:source.observed}:null,
    alternatives:locales.map(l=>local(page,l)),checks:["Respuesta directa","Dos enlaces canónicos","Foto del catálogo","Sin pregunta idéntica en guías"]};

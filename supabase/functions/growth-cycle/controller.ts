@@ -1,4 +1,5 @@
 import {studio} from "./studio.ts";
+import {growthPlan,mergeSearchQueries,priorityPages,saonaPages} from "./optimizer.ts";
 import {decideAB,demand,editorial,intelligence,featureDraft} from "./analysis.ts";
 import {providers,compareOffer} from "./sources.ts";
 // Autonomous hourly controller. Only pg_cron can mint a valid ticket.
@@ -23,8 +24,8 @@ async function rpc(fn:string,body:object){
  return r.json();
 }
 type Data=Record<string,any>;
-const safeQuery=(s:string)=>s.length<100&&!/[0-9]{5}|@|https?:/i.test(s);
-async function google(date:string,allRoutes:string[],send:(u:string,b:RequestInit)=>Promise<Response>){
+const safeQuery=(s:string)=>typeof s==="string"&&s.length>0&&s.length<100&&!/[0-9]{5}|@|https?:/i.test(s);
+async function google(date:string,allRoutes:string[],send:(u:string,b:RequestInit)=>Promise<Response>,remaining:()=>number){
  const property=env("GSC_PROPERTY");
  if(!["sc-domain:beditours.com",site+"/"].includes(property)||!env("GSC_REFRESH_TOKEN")||!env("GSC_CLIENT_ID")||!env("GSC_CLIENT_SECRET"))return null;
  const token=await send("https://oauth2.googleapis.com/token",{method:"POST",body:new URLSearchParams({
@@ -33,24 +34,43 @@ async function google(date:string,allRoutes:string[],send:(u:string,b:RequestIni
  const headers={Authorization:"Bearer "+(await token.json()).access_token,"Content-Type":"application/json"};
  const day=(n:number)=>new Date(Date.parse(date)-86400000*n).toISOString().slice(0,10);
  const range={startDate:day(30),endDate:day(3)};
- async function query(dimensions:string[]){
+ async function query(dimensions:string[],priority=false){
   const r=await send("https://www.googleapis.com/webmasters/v3/sites/"+encodeURIComponent(property)+"/searchAnalytics/query",
-    {method:"POST",headers,body:JSON.stringify({...range,dimensions,rowLimit:50,type:"web",dataState:"final"})});
+    {method:"POST",headers,body:JSON.stringify({...range,dimensions,rowLimit:50,type:"web",dataState:"final",...(priority?{dimensionFilterGroups:[{filters:[{dimension:"page",operator:"includingRegex",expression:"^https://beditours[.]com/(en/|fr/|pt/|it/|de/)?(isla-saona|saona-vip-4-playas)$"}]}]}:{})})});
   if(!r.ok)throw Error("query");
   return (await r.json()).rows||[];
  }
  const totals=(await query([]))[0]||null;
  const queries=(await query(["query","page"])).filter((r:Data)=>safeQuery(r.keys[0])&&allRoutes.some(p=>site+p===r.keys[1])).slice(0,20);
  const countries=(await query(["country"])).filter((r:Data)=>/^[a-z]{3}$/i.test(r.keys?.[0])).slice(0,12).map((r:Data)=>({country:r.keys[0],impressions:r.impressions,clicks:r.clicks}));
- const index:Data[]=[];
- for(const p of routes){
+ // Prefer the selected commercial cluster, preserving the existing complete Spanish evidence contract.
+ let priorityQueries:Data[]=[],priorityQueryState="deferred";
+ if(remaining()>routes.length+1)try{
+   priorityQueries=(await query(["query","page"],true)).filter((r:Data)=>safeQuery(r.keys?.[0]||"")&&priorityPages.some(p=>site+p===r.keys?.[1])).slice(0,20);
+   priorityQueryState="ok";
+ }catch{priorityQueryState="error"}
+ const index:Data[]=[],priorityIndex:Data[]=[];
+ const inspect=async(p:string)=>{
    const r=await send("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
-    {method:"POST",headers,body:JSON.stringify({siteUrl:property,inspectionUrl:site+p})});
-   if(!r.ok){await r.body?.cancel();break;}
+    {method:"POST",headers,body:JSON.stringify({siteUrl:property,inspectionUrl:site+p,languageCode:"en-US"})});
+   if(!r.ok){await r.body?.cancel();return null}
    const v=(await r.json()).inspectionResult?.indexStatusResult;
-   if(v?.verdict)index.push({page:p,verdict:v.verdict});
+   const allowed=["PASS","NEUTRAL","FAIL","PARTIAL","VERDICT_UNSPECIFIED"];
+   if(!allowed.includes(v?.verdict))return null;
+   return {page:p,verdict:v.verdict,coverage:typeof v.coverageState==="string"?v.coverageState.slice(0,140):null};
+ };
+ for(const p of [...saonaPages,...routes.filter(p=>!saonaPages.includes(p))]){
+   if(remaining()<1)break;
+   try{const row=await inspect(p);if(row)index.push(row);else break}catch{break}
  }
- return {...range,totals,queries,index,countries,checked:date,inspectionComplete:index.length===routes.length};
+ // Optional localized spot checks must never consume the reserve for other sources.
+ const localized=priorityPages.filter(p=>!saonaPages.includes(p)&&allRoutes.includes(p));
+ const offset=(Math.floor(Date.parse(date)/86400000)*2)%Math.max(1,localized.length);
+ if(index.length===routes.length)for(const p of localized.concat(localized).slice(offset,offset+2)){
+   if(remaining()<=7)break;
+   try{const row=await inspect(p);if(row)priorityIndex.push(row)}catch{break}
+ }
+ return {...range,totals,queries,index,countries,priorityQueries,priorityQueryState,priorityIndex,checked:date,inspectionComplete:index.length===routes.length};
 }
 export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  const verified=new Set<string>();
@@ -71,8 +91,9 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
   const conversion=win.visits>=100?Math.min(5,Math.round((win.converted||0)/win.visits*100)):1;
   const fatigue=prior?.state==="deferred"?30:prior?.state==="resolved"?18:0;
   const shift=trends.find(x=>name.includes(x.page)&&x.page!=="/"&&x.advice!=="Mantener seguimiento");
+  const businessBoost=engine==="SEO"||engine==="CRO"?(/saona/i.test(name)?6:0):0;
   const boost=shift&&((engine==="CRO"&&shift.advice==="Revisar embudo")||engine==="SEO")?7:0;
-  const score=Math.max(1,Math.min(100,Math.round(17+boost+impact*8+intent*5+quality*4+conversion*2-effort*3-risk*4-competition*2-fatigue+(engine==="CRO"?trend:0))));
+  const score=Math.max(1,Math.min(100,Math.round(17+boost+businessBoost+impact*8+intent*5+quality*4+conversion*2-effort*3-risk*4-competition*2-fatigue+(engine==="CRO"?trend:0))));
   if(!tasks.some(t=>t.code===code))tasks.push({engine,code,label:name,why,score,confidence,impact,intent,effort,risk,quality,competition,conversion});
  }
  function change(engine:string,action:string,before:any,after:any,hypothesis:string,outcome:string,next:string,confidence="Media",impact:number|null=null){
@@ -208,7 +229,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  if(unsized)task("SEO","images","Reservar espacio para imágenes",unsized+" etiquetas sin dimensiones explícitas",3,2,1);
  let gsc=prev.gsc||null,gscError=prev.gscError||false;
  const refresh=(c.daily||prev.release!=="2.1")&&!pressure;
- if(refresh)try{gsc=await google(c.date,allRoutes,send);gscError=!!gsc&&!gsc.inspectionComplete}catch{gscError=true}
+ if(refresh)try{gsc=await google(c.date,allRoutes,send,()=>65-calls);gscError=!!gsc&&!gsc.inspectionComplete}catch{gscError=true}
  const external=refresh?await providers(c.date,send,env):prev.external||null;
  const research=intelligence(c.inputs||[],c.date);
  // Recheck the public reference weekly. A differing price is a review signal only.
@@ -245,11 +266,11 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  if(interval!==prev.interval&&prev.interval)change("Central","Frecuencia de recursos",prev.interval,interval,"Revisar antes los fallos conocidos","Intervalo de rotación en horas","Seguir comprobando las páginas cada hora");
  if(!gsc||gscError)task("SEO","gsc","Revisar la API de Search Console","La propiedad de dominio y el acceso de lectura del servidor se comprueban por separado.",5,4,2,2,5);
  const positions=new Map<string,string>();
- for(const r of gscError?[]:gsc?.queries||[]){
+ for(const r of gsc?.checked===c.date?mergeSearchQueries(gsc,allRoutes):[]){
    const [query,url]=r.keys;const p=url.slice(site.length);
-   if(positions.has(query)&&positions.get(query)!==p)task("SEO","overlap:"+query,"Revisar la intención de dos páginas",query+" aparece en "+p+" y "+positions.get(query));
-   positions.set(query,p);
-   if(r.impressions>=40&&r.position>3&&r.position<=18&&r.ctr<0.04)task("SEO","query:"+query,"Mejorar la respuesta y el título en "+p,query+" · "+r.impressions+" impresiones. Posición accesible como indicio, competencia desconocida.",4,4,2,1,4,2);
+   const group=(p.match(/^\/(en|fr|pt|it|de)\//)?.[1]||"es")+"|"+query;
+   if(positions.has(group)&&positions.get(group)!==p)task("SEO","overlap:"+group,"Revisar la intención de dos páginas",query+" aparece en "+p+" y "+positions.get(group));
+   positions.set(group,p);
  }
  const evidence:Data[]=(c.inputs||[]).filter((x:Data)=>x.observed<=c.date&&Date.parse(c.date)-Date.parse(x.observed)<=30*86400000),find=(kind:string)=>evidence.filter(x=>x.kind===kind);
  const competitors=find("organic"),faq=find("question"),reviews=find("review");
@@ -298,8 +319,12 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  if(JSON.stringify(prev.issues)!==JSON.stringify(issues))change("SEO","Auditoría de incidencias",prev.issues||[],issues,"Facilitar el rastreo","Cambios observados","Verificar tras despliegues","Alta");
  const error=issues[0]||(gscError?"Search Console incompleto":providerErrors.length?"Revisar fuente externa":null);
  // release is the database protocol consumed by growth_finish.
- const plan=studio(c,crawled,issues,gscError?null:gsc,pressure);
- const result={engineVersion:"3.0",guideInventory:inventory.filter(p=>p.startsWith("/guia-")).length,studio:plan,state:error?"partial":"ok",error,calls,incomplete,issues,verified:[...verified],release:"2.1",articleCount,
+ const optimization=growthPlan(c.date,c.slot,allRoutes,audit,m,gsc,issues,pressure);
+ for(const w of optimization.wins)task("SEO","win:"+w.page+":"+w.query,"Oportunidad de búsqueda en "+w.page,w.query+" · "+w.impressions+" impresiones, "+w.clicks+" clics. Revisar intención, título y contenido.",4,w.intent==="commercial"?5:3,2,1,4,2,"Alta");
+ for(const f of optimization.funnels)if(f.bottleneck)task("CRO","funnel:"+f.page,"Revisar "+f.bottleneck+" en "+f.page,f.visits+" sesiones de página con permiso; "+f.loss+" sin avanzar en ese paso. Validar antes de cambiar la experiencia.",5,5,2,1,4,2,"Media");
+ const usableGsc=gsc?.checked===c.date?{...gsc,queries:mergeSearchQueries(gsc,allRoutes)}:null;
+ const plan=studio(c,crawled,issues,usableGsc,pressure);
+ const result={engineVersion:"4.0",optimization,guideInventory:inventory.filter(p=>p.startsWith("/guia-")).length,studio:plan,state:error?"partial":"ok",error,calls,incomplete,issues,verified:[...verified],release:"2.1",articleCount,
   rotation,offset,interval,trends,external,research,benchmark,feature,editorial:draft,pressure,
   tasks:tasks.sort((a,b)=>b.score-a.score).slice(0,45),changes,summary,audit,locs:locs.length,links,assets:sample.length,assetPool:all.length,schemas,unsized,
   coverage,keywords,gsc,gscError,experiment,decision,daily:updateDaily?snapshot:prev.daily,weekly:c.weekly?c.slot:prev.weekly,monthly:c.monthly?c.slot:prev.monthly};
@@ -307,6 +332,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  const bytes=()=>new TextEncoder().encode(JSON.stringify(result)).length;
  if(bytes()>91000)plan.archive=[];
  if(bytes()>94000)plan.queue=[];
+ if(bytes()>97000){optimization.wins=[];optimization.funnels=optimization.funnels.slice(0,6)}
  return result;
 }
 export async function serve(req:Request){

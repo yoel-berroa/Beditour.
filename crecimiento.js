@@ -136,8 +136,8 @@
   if(d.config.experiment&&!d.config.stopped)strategy.append(btn('Detener prueba y volver al texto original',()=>{if(confirm('¿Detener la prueba en Guías?'))load({action:'stop_ab'})}))
  }
  function studioPanel(l){
-  const st=l.studio,box=block('Plan editorial · Beditours AI 3.0',true);
-  if(!st){box.append(text('Esperando el primer ciclo de la versión 3.0.'));return}
+  const st=l.studio,box=block('Plan editorial · Beditours AI '+(l.engineVersion||'3.0'),true);
+  if(!st){box.append(text('Esperando el primer ciclo editorial.'));return}
   const route=p=>typeof p==='string'&&/^\/[a-z0-9-]+(?:\/[a-z0-9-]+)?$/.test(p);
   const link=(p,name)=>{if(!route(p))return text('Enlace pendiente');const a=mk('a','',name);a.href=p;a.target='_blank';a.rel='noopener';return a};
   function show(parent,d){
@@ -175,12 +175,30 @@
   box.append(text('Borrador privado · '+st.date+' · Publicación de nuevas guías autorizada tras validar fuentes, enlaces e idiomas.'));
   if(st.draft)show(box,st.draft);else box.append(text(st.reason));
   for(const d of st.archive||[]){const older=mk('details');older.append(mk('summary','',d.date+' · '+d.title));older.addEventListener('toggle',()=>{if(older.open&&older.children.length===1)show(older,d)});box.append(older)}
-  box.append(mk('h3','','Oportunidades por excursión'),text('La prioridad combina impresiones, preguntas documentadas, dominios observados y visitas con consentimiento. Los puntos no representan búsquedas mensuales.'));
+  box.append(mk('h3','','Oportunidades por excursión'),text('La prioridad combina impresiones, preguntas documentadas, dominios observados y visitas con consentimiento, más una preferencia estratégica explícita por Saona. Los puntos no representan búsquedas mensuales.'));
   table(box,['Tema','Prioridad','Origen','Consulta','Impresiones','Visitas','Dominios'],st.queue.map(r=>[link(r.page,r.title),fmt(r.score),r.evidence,r.query||NA,fmt(r.impressions),fmt(r.visits),r.domains.join(', ')||NA]));
   box.append(mk('h3','','Preguntas pendientes de contrastar'));
   table(box,['Pregunta','Fuente','Fecha','Fichas relacionadas'],st.leads.map(r=>[r.question,r.host,r.date,r.targets.join(', ')||NA]));
   box.append(mk('h3','','Consultas por idioma de la página'),text('Muestra de Search Console limitada a las consultas disponibles. Una referencia de IA no acredita una recomendación.'));
   table(box,['Idioma','Consultas','Impresiones','Clics'],st.languages.map(r=>[r.lang.toUpperCase(),fmt(r.queries),fmt(r.impressions),fmt(r.clicks)]));
+ }
+ function growth4Panel(l){
+  const a=l.optimization,box=block('SEO comercial · Beditours AI 4.0',true);
+  if(!a){box.append(text('Esperando el primer ciclo de optimización comercial.'));return}
+  const state={missing:'Sin acceso API',stale:'Lectura anterior; no se usa para sugerir cambios',available:'Lectura del día'};
+  const status={indexed:'Indexada por Google',unconfirmed:'Por confirmar',not_checked:'Sin lectura API del día'};
+  const tech={issue:'Revisar hallazgo',canonical_ok:'Canónica comprobada',not_checked:'Sin sondeo en este ciclo'};
+  box.append(text(a.priorityReason+' · '+time(a.checked)),text('Search Console: '+(state[a.search?.state]||NA)+' · Ventana hasta '+(a.search?.periodEnd||NA)+'. Consultas del clúster: '+(a.search?.priorityQueryState==='ok'?'lectura válida':a.search?.priorityQueryState==='error'?'falló la lectura':NA)+'. '+a.next));
+  metrics(box,[['Sesiones medidas (30 días)',fmt(a.sales?.visits)],['Sesiones con reserva confirmada',fmt(a.sales?.converted)],['Conversión medida',a.sales?.rate==null?NA:fmt(a.sales.rate)+' %'],['Reservas confirmadas atribuidas',fmt(a.sales?.bookings)]]);
+  box.append(text(a.sales?.source||'La falta de muestra no equivale a falta de visitantes.'));
+  const link=p=>{if(typeof p!=='string'||!/^\/(?:[a-z]{2}\/)?[a-z0-9-]+$/.test(p))return NA;const e=mk('a','',p);e.href=p;e.rel='noopener noreferrer';e.target='_blank';return e};
+  table(box,['Ficha prioritaria','Índice de Google','Prueba técnica','Próxima acción'],a.checks?.map(x=>[link(x.page),(status[x.status]||NA)+(x.checked?' · '+x.checked:''),tech[x.technical]||NA,x.next]));
+  box.append(mk('h3','','Oportunidades con evidencia'),text('No se estima volumen de búsqueda: se emplean impresiones reales de la muestra disponible. No se editan fichas automáticamente.'));
+  table(box,['Consulta','Página','Impresiones','Clics','CTR','Posición','Acción'],a.wins?.map(x=>[x.query,link(x.page),fmt(x.impressions),fmt(x.clicks),x.ctr==null?NA:fmt(x.ctr)+' %',fmt(x.position),x.action]));
+  box.append(mk('h3','','Embudo por ficha'),text('No sumar sesiones entre fichas: una persona puede consultar varias. El registro no equivale a reserva confirmada; muestra mínima de 100 sesiones de página para sugerir un cambio.'));
+  table(box,['Ficha','Sesiones','Inicios','Intentos','Registros','Punto a revisar'],a.funnels?.map(x=>[link(x.page),fmt(x.visits),fmt(x.starts),fmt(x.submits),fmt(x.forms),x.adequate?(x.bottleneck||'Sin señal suficiente de abandono'):'Muestra insuficiente']));
+  box.append(mk('h3','','Rendimiento por dispositivo'),text('Percentiles observados con consentimiento, no métricas oficiales de CrUX. Se señala un problema solo con al menos 30 muestras.'));
+  table(box,['Dispositivo','Métrica','Lectura','Muestras','Referencia'],a.vitals?.flatMap(x=>x.values.map(v=>[x.device,v.name,fmt(v.value),fmt(v.samples),fmt(v.threshold)])));
  }
  function render(d){
   const openSections=Array.from(out.querySelectorAll('details.growth-block')).map(s=>s.open);
@@ -199,6 +217,7 @@
     const alert=mk('div','notice error',stale?'Alerta · Verifica el último ciclo y Cron.':'Alerta · Revisa el historial de ejecución.');
     alert.setAttribute('role','alert');out.append(alert)
   }
+  growth4Panel(l);
   studioPanel(l);
   sections(d,l,on,g,m,summary,latest);
   out.append(text('Inicio de la medición · '+time(m.started)+' · Conversión medida de todas las fuentes · '+pct(summary.converted,summary.visits)+' · Sesiones desde IA · '+(summary.visits?fmt(ai):NA)));
