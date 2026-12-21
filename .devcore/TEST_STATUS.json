@@ -286,6 +286,34 @@
       "resultado": "Correcta",
       "fecha": "2026-12-20T19:29:00-04:00",
       "detalle": "Cloudflare Workers Builds y GitHub Actions verify exitosos para 14a367b. Navegador público: portada EN, ficha VIP EN, cotización US$175 (1 adulto y 1 niño), contacto EN, cambio de selector a FR con título, tarifa US$105 y contacto FR. Growth-cycle v11 ACTIVE y archivos iguales al código, JWT conservado. No hubo reservas ni cargos reales."
+    },
+    {
+      "id": "AI3-ENGINE",
+      "modulo": "ai-core",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T20:15:30-04:00",
+      "detalle": "10 pruebas con adaptador Node, 8 temas rotados, sin repetir al día 9, retirada de fuente y presión. Ensayo local con observaciones existentes propone Samaná."
+    },
+    {
+      "id": "AI3-PANEL",
+      "modulo": "ai-core",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T20:15:30-04:00",
+      "detalle": "DOM simulado: requiere sesión, enlaces en seis idiomas, generación de portada simulada, limpieza, regresión de control y DEV CORE."
+    },
+    {
+      "id": "AI3-DEPLOY",
+      "modulo": "ai-core",
+      "resultado": "Correcta",
+      "fecha": "2026-12-20T20:15:30-04:00",
+      "detalle": "Cloudflare y CI exitosos. Growth-cycle v12 ACTIVE, cinco archivos iguales al commit y JWT conservado. Un solo coordinador activo. Último ciclo 20:00 RD anterior al despliegue. Verificar siguiente lectura 21:00 y la investigación de las 06:15. Panel probado con DOM simulado, Chromium local incompleto."
+    },
+    {
+      "id": "AI3-BROWSER",
+      "modulo": "ai-core",
+      "resultado": "Pendiente",
+      "fecha": "2026-12-20T20:15:30-04:00",
+      "detalle": "Falta binario real de Chromium, prueba de descargas y vista móvil preparada."
     }
   ],
   "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."

@@ -1,16 +1,17 @@
 {
   "version": 1,
-  "base_commit": "14a367be0db3e65e4904d55b52434164da22393f",
+  "base_commit": "fb77ecca7eb30ed669a57aa8435a6b72522527ea",
   "modules": [
     {
       "id": "ai-core",
-      "nombre": "BEDITOURS AI 2.0",
+      "nombre": "BEDITOURS AI 3.0",
       "proposito": "Coordinar crecimiento orgánico y sus motores",
-      "estado": "Growth-cycle v11 ACTIVE fuente verificada; inventario 90 páginas, sondeo rotativo de tres localizadas por hora con límites existentes; próximos ciclos por Cron.",
+      "estado": "Cloudflare y CI exitosos. Growth-cycle v12 ACTIVE, cinco archivos iguales al commit y JWT conservado. Un solo coordinador activo. Último ciclo 20:00 RD anterior al despliegue. Verificar siguiente lectura 21:00 y la investigación de las 06:15. Panel probado con DOM simulado, Chromium local incompleto.",
       "archivos": [
         "supabase/functions/growth-cycle",
         "crecimiento.js",
-        "medicion.js"
+        "medicion.js",
+        "supabase/STUDIO-3.md"
       ],
       "componentes": [
         "supabase/functions/growth-cycle",
@@ -21,7 +22,9 @@
         "controller.ts",
         "intelligence",
         "demand",
-        "featureDraft"
+        "featureDraft",
+        "studio",
+        "studioPanel"
       ],
       "rutas_web": [
         "/admin-reservas#growth"
@@ -55,25 +58,28 @@
       "pruebas": [
         "tests/growth-controller.ts",
         "tests/growth.sql",
-        "tests/growth_ui.py"
+        "tests/growth_ui.py",
+        "tests/studio-panel.mjs",
+        "tests/studio-ui.py"
       ],
-      "ultima_modificacion": "2026-12-20T19:29:00-04:00",
-      "ultima_verificacion": "2026-12-20T19:29:00-04:00",
+      "ultima_modificacion": "2026-12-20T20:15:30-04:00",
+      "ultima_verificacion": "2026-12-20T20:15:30-04:00",
       "tareas_pendientes": [
-        "OP-05"
+        "OP-05",
+        "AI3-01"
       ],
       "documentacion": ".devcore/modules/ai-core.md",
       "documentacion_reutilizada": [
         "supabase/GROWTH.md",
         "supabase/INFORME-AI-2.0.md"
       ],
-      "base_commit": "14a367be0db3e65e4904d55b52434164da22393f"
+      "base_commit": "fb77ecca7eb30ed669a57aa8435a6b72522527ea"
     },
     {
       "id": "seo",
       "nombre": "SEO y guías",
       "proposito": "Contenido informativo, sitemap, medición y evidencias de indexación",
-      "estado": "Seis idiomas públicos y 90 URLs con hreflang y sitemap; monitoreo rotativo localizado; indexación real pendiente por falta de GSC.",
+      "estado": "90 páginas públicas, motor 3.0 y análisis por idioma de la muestra de Search Console cuando esté disponible. Se conserva publicación restringida.",
       "archivos": [
         "guias.html",
         "sitemap.xml",
@@ -157,16 +163,17 @@
         "tests/growth_ui.py",
         "tests/catalog.py"
       ],
-      "ultima_modificacion": "2026-12-20T19:29:00-04:00",
-      "ultima_verificacion": "2026-12-20T19:29:00-04:00",
+      "ultima_modificacion": "2026-12-20T20:15:30-04:00",
+      "ultima_verificacion": "2026-12-20T20:15:30-04:00",
       "tareas_pendientes": [
-        "OP-05"
+        "OP-05",
+        "AI3-01"
       ],
       "documentacion": ".devcore/modules/seo.md",
       "documentacion_reutilizada": [
         "supabase/GROWTH.md"
       ],
-      "base_commit": "14a367be0db3e65e4904d55b52434164da22393f"
+      "base_commit": "fb77ecca7eb30ed669a57aa8435a6b72522527ea"
     },
     {
       "id": "social-ai",

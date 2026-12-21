@@ -74,6 +74,11 @@
       "id": "LIMIT-15",
       "estado": "Abierta",
       "descripcion": "Traducir futuros cambios de catálogo/guías y regenerar seis versiones; cotejar traducción editorial nativa si se requiere. PayPal y WhatsApp externos pueden mostrar español/idioma del proveedor. No verificada indexación Google de 75 rutas nuevas, ni compra real. Verificar siguiente ciclo normal Growth v11."
+    },
+    {
+      "id": "LIMIT-16",
+      "estado": "Abierta",
+      "descripcion": "Pendientes primer resultado programado 3.0, informe diario y panel autenticado. Sin Chromium local. Ocho temas predefinidos, fotos de catálogo y borradores privados; no habilita publicación diaria ni mide recomendaciones de IA sin evidencia."
     }
   ]
 }

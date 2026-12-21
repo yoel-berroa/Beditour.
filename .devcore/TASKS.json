@@ -521,5 +521,38 @@
     "bloqueos": [],
     "actualizada": "2026-12-20T19:29:00-04:00",
     "siguiente_accion": "Al modificar páginas españolas, actualizar las traducciones y reconstruir con python scripts/i18n/build.py; comprobar cero textos no traducidos y ejecutar tests/catalog.py. Revisar el siguiente ciclo normal de Growth (no forzar). Solicitar Search Console para medir indexación real."
+  },
+  {
+    "id": "AI3-01",
+    "modulo": "ai-core",
+    "descripcion": "Comprobar el primer ciclo 3.0 y el informe editorial diario",
+    "prioridad": "Alta",
+    "estado": "Desplegada",
+    "dependencias": [],
+    "archivos": [
+      "admin-reservas.html",
+      "crecimiento.js",
+      "supabase/functions/growth-cycle/controller.ts",
+      "supabase/functions/growth-cycle/studio.ts",
+      "tests/growth-controller.ts",
+      "tests/studio-panel.mjs",
+      "tests/studio-ui.py",
+      "supabase/STUDIO-3.md"
+    ],
+    "criterios_aceptacion": [
+      "Growth-cycle v12 activo y sin cron duplicado",
+      "Verificar result.engineVersion 3.0 y studio en próxima ejecución normal y observar informe de investigación"
+    ],
+    "pruebas_requeridas": [
+      "tests/growth-controller.ts",
+      "tests/studio-panel.mjs",
+      "tests/studio-ui.py con Chromium y fixture",
+      "Consulta agregada de runs"
+    ],
+    "bloqueos": [
+      "Esperar al ciclo ordinario y primer informe diario sin forzar ejecuciones"
+    ],
+    "actualizada": "2026-12-20T20:15:30-04:00",
+    "siguiente_accion": "Comprobar en bt_growth.runs el estado y studio de un ciclo posterior a las 20:15 RD. Verificar informe del 21/12 06:15 y panel con sesión del propietario."
   }
 ]
