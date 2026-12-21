@@ -12,11 +12,11 @@
   return result;
  };
  const labels={requested:"Aguardando disponibilidade. Nada foi cobrado.",proposed:"Confira o novo horário antes de aceitar.",confirmed:"Horário confirmado",rejected:"Solicitação encerrada sem cobrança",paid:"Pagamento verificado"};
- const pick="Embarque",arrive="Chegada ao parque",shift="Horário",alt="Alternativa",choose="Selecione um hotel da lista.",badDate="Data indisponível. Escolha outra ou consulte pelo WhatsApp.",again="Atualize o status ou tente com os mesmos dados.";
+ const pick="Embarque",shift="Horário",alt="Alternativa",choose="Selecione um hotel da lista.",badDate="Data indisponível. Escolha outra ou consulte pelo WhatsApp.",again="Atualize o status ou tente com os mesmos dados.";
  const money=n=>'US$'+Number(n).toLocaleString('en-US');
  const methods=Object.fromEntries(Array.from($('method').options,o=>[o.value,o.text]));
  const qtyInputs=[0,1,2,3,4].map(i=>$('q'+i)),names=qtyInputs.map(i=>i.labels[0].firstChild.textContent);
- const times=([a,b])=>pick+' '+a+' · '+arrive+' '+b;
+ const pickupTime=([time])=>pick+' '+time;
  const tokenRE=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
  let track=new URLSearchParams(location.hash.slice(1)).get('solicitud'),last,locked=false;
  async function follow(action='track',offer=null){
@@ -26,7 +26,7 @@
   $('df-state').textContent='…';
   try{
    const r=await api({action,track,rev:offer?.rev,slot:offer?.offer}),d=r.details;
-   const turn=n=>shift+' '+n+' · '+times(d.route.slots[n]);
+   const turn=n=>shift+' '+n+' · '+pickupTime(d.route.slots[n]);
    $('df-state').textContent=r.reference+' · '+labels[r.paid?'paid':d.state];
    $('df-details').textContent=[r.date.split('-').reverse().join('/'),r.hotel+' · '+d.route.meeting,
     turn(d.final||d.requested),d.offer&&alt+' · '+turn(d.offer),
@@ -77,7 +77,7 @@
   for(const [n,pair] of Object.entries(routes[name].slots)){
    const label=document.createElement('label'),input=document.createElement('input'),txt=document.createElement('div'),hint=document.createElement('small');
    input.type='radio';input.name='turn';input.value=n;input.required=true;
-   input.onchange=()=>{selected=n};txt.textContent=shift+' '+n;hint.textContent=times(pair);
+   input.onchange=()=>{selected=n};txt.textContent=shift+' '+n;hint.textContent=pickupTime(pair);
    txt.append(hint);label.append(input,txt);$('slots').append(label);
   }
  }

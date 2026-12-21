@@ -5,8 +5,8 @@ const dfStage={requested:'Pendiente de disponibilidad',proposed:'Esperando acept
 const dfMethod={card:'Tarjeta',paypal:'PayPal',cash:'Efectivo'};
 function dfCard(r,article,dl){
  const d=r.dolphin,slots=d.route.slots;
- const slot=t=>t+' · '+slots[t][0]+' → '+slots[t][1];
- field(dl,'Turno solicitado · recogida → llegada',slot(d.requested));
+ const slot=t=>t+' · Recogida '+slots[t][0];
+ field(dl,'Turno solicitado',slot(d.requested));
  field(dl,'Encuentro',d.route.meeting);
  if(d.offer)field(dl,'Propuesta pendiente',slot(d.offer));
  if(d.final)field(dl,'Turno definitivo',slot(d.final));

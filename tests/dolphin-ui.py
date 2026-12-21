@@ -61,12 +61,14 @@ with sync_playwright() as pw:
    assert page.evaluate("""hotels=>Object.entries(hotels).every(([name,r])=>{
     const h=document.querySelector('#hotel');h.value=name;h.dispatchEvent(new Event('input'));
     const buttons=Array.from(document.querySelectorAll('#slots input'));
-    return buttons.length===Object.keys(r.slots).length&&buttons.every(x=>r.slots[x.value].every(a=>x.parentNode.textContent.includes(a)))&&document.querySelector('#meeting').textContent.includes(r.meeting)
+    return buttons.length===Object.keys(r.slots).length&&buttons.every(x=>JSON.stringify(x.parentNode.textContent.match(/[0-9]{2}:[0-9]{2}/g))===JSON.stringify([r.slots[x.value][0]]))&&document.querySelector('#meeting').textContent.includes(r.meeting)
    })""",hotels)
   page.fill('#hotel','nickel')
   page.locator('#matches button').first.click()
   assert page.input_value('#hotel')=='Nickelodeon',page.input_value('#hotel')
   for i,n in enumerate(d['qty']):page.fill('#q'+str(i),str(n))
+  assert page.locator('#slots').inner_text().count(':')==2
+  assert '10:10' in page.inner_text('#slots') and '12:40' in page.inner_text('#slots')
   page.check('#slots input[value="3"]')
   assert page.inner_text('#sum')=='US$454' and page.inner_text('#people')=='6'
   assert page.evaluate('document.documentElement.scrollWidth')<=width
@@ -82,9 +84,12 @@ with sync_playwright() as pw:
  d.update(state='proposed',rev=1,offer='5')
  page.click('#reload')
  page.wait_for_selector('#yes')
+ info=page.inner_text('#df-details')
+ assert '10:10' in info and '12:40' in info and '10:40' not in info and '13:10' not in info
  assert not page.is_visible('#pay')
  page.click('#yes')
  page.wait_for_selector('#pay')
+ assert '12:40' in page.inner_text('#df-details') and '13:10' not in page.inner_text('#df-details')
  assert page.get_attribute('#pay','href')=='/pago?metodo=tarjeta#'+link
  assert not errors,errors
  print('Solicitud, alternativa y pago condicionado OK')
@@ -98,6 +103,8 @@ with sync_playwright() as pw:
    row.dolphin.state='requested';delete row.dolphin.final;
    return [confirmed,card(row).textContent,e('df-data').textContent]
  }""",row)
+ assert 'Recogida 12:40' in result[0] and 'Recogida 10:10' in result[1]
+ assert all('10:40' not in s and '13:10' not in s and 'llegada' not in s.lower() for s in result[:2])
  assert 'US$100' in result[0] and 'Proponer turno 5' in result[1] and 'Proponer turno 1' not in result[1] and 'US$344' in result[2],result
  assert not errors,errors
  print('Panel de administrador, botones y margen OK')

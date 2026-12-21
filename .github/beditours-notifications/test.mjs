@@ -32,7 +32,10 @@ for(const lang of Object.keys(dictionaries)){
   const msg=envelope(x,false,x.email),admin=envelope(x,true,'admin@example.invalid');
   assert(!/undefined|<script>|Costo del proveedor|Beneficio bruto|123/.test(msg.html));
   assert(msg.text.includes('#solicitud=test-private')&&admin.text.includes('Costo del proveedor')&&admin.text.includes('Beneficio bruto')&&!admin.text.includes('test-private'));
-  if(state==='proposed')assert(msg.text.includes('12:00'));
+  const pickup=state==='proposed'?'12:00':'09:30';
+  for(const body of [msg.text,msg.html,admin.text,admin.html,JSON.stringify(details(x,true).rows)]){
+   assert(body.includes(pickup)&&!body.includes('10:40')&&!body.includes('13:10'));
+  }
   if(state==='requested')assert.equal(buttons(x).inline_keyboard.flat().length,6);
   assert(!JSON.stringify(buttons({...x,consent:false})).includes('wa.me'));
  }
