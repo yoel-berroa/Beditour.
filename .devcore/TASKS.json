@@ -316,10 +316,10 @@
       "Consulta autenticada del proveedor"
     ],
     "bloqueos": [
-      "Publicación OAuth, consentimiento y secretos de Edge pendientes; Google Cloud 403 en navegador de trabajo"
+      "Completar Branding con las tres URL públicas; publicación OAuth, consentimiento y secretos pendientes; Google Cloud 403 en navegador de trabajo"
     ],
-    "actualizada": "2026-12-21T10:00:25-04:00",
-    "siguiente_accion": "Propietario reportó API y scope de lectura, captura confirma cliente OAuth. Publicar app para evitar token de prueba de siete días; usar Google OAuth Playground con credenciales propias, Offline y scope webmasters.readonly. Guardar GSC_PROPERTY, GSC_CLIENT_ID, GSC_CLIENT_SECRET, GSC_REFRESH_TOKEN en secretos Edge, no en Git, SQL, chat ni logs. Confirmar lectura real en ciclo diario."
+    "actualizada": "2026-12-21T10:14:24-04:00",
+    "siguiente_accion": "Propietario usa /seo-ai/, /seo-ai/privacidad, /seo-ai/condiciones y dominio autorizado beditours.com. Guardar Branding y publicar OAuth; generar token offline de scope webmasters.readonly, guardar solo en secretos de Edge. Verificar lectura ordinaria de Search Console."
   },
   {
     "id": "OP-06",
@@ -792,5 +792,35 @@
     "bloqueos": [],
     "actualizada": "2026-12-21T10:00:25-04:00",
     "siguiente_accion": "No repetir despliegue; continuar OP-05 y evidencia de la API."
+  },
+  {
+    "id": "GSC-BRAND",
+    "modulo": "seo",
+    "descripcion": "Crear identidad y documentación pública de Beditours AI para OAuth",
+    "prioridad": "Alta",
+    "estado": "Desplegada",
+    "dependencias": [],
+    "archivos": [
+      "seo-ai/index.html",
+      "seo-ai/privacidad.html",
+      "seo-ai/condiciones.html",
+      "seo-ai/app.css",
+      "admin-reservas.html",
+      "tests/seo-ai-branding.py"
+    ],
+    "criterios_aceptacion": [
+      "Enlaces de marca en dominio propio, información exacta del acceso de Google, documentos accesibles, sin modificación comercial ni sitemap turístico"
+    ],
+    "pruebas_requeridas": [
+      "python tests/seo-ai-branding.py",
+      "python tests/catalog.py",
+      "tests/studio-panel.mjs",
+      "GitHub CI y Cloudflare"
+    ],
+    "bloqueos": [
+      "Verificación de Google pendiente; no revisión jurídica profesional"
+    ],
+    "actualizada": "2026-12-21T10:14:24-04:00",
+    "siguiente_accion": "Confirmar acceso de tres rutas y usar las URL en Branding; completar OP-05."
   }
 ]

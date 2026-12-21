@@ -71,6 +71,10 @@
     {
       "fecha": "2026-12-21T10:00:25-04:00",
       "resumen": "Configuración Search Console: propietario reportó API habilitada y permiso webmasters.readonly agregado; capturas confirman creación de configuración OAuth y cliente web. Publicación, consentimiento, token offline y secretos de Edge aún pendientes. Consola Cloud devuelve HTTP 403 en navegador de trabajo. No se han recibido ni guardado valores de credenciales; no instalar terceros ni activar facturación. Primer ciclo ordinario 4.0 verificado: 2026-12-21 14:00:00+00, estado ok, optimization presente, 36 solicitudes."
+    },
+    {
+      "fecha": "2026-12-21T10:14:24-04:00",
+      "resumen": "Propietario autorizó crear y publicar documentos de marca para OAuth de Search Console. Tres rutas independientes y públicas: /seo-ai/, /seo-ai/privacidad y /seo-ai/condiciones; alcance exclusivo del módulo SEO, contacto de asistencia designado y política de datos Google de solo lectura. Se añadió aviso enlazado en panel privado. No se cambian condiciones de excursiones, reservas, pagos, sitemap turístico, Cron ni infraestructura. Pruebas de catálogo (96 URL), panel mock, tres documentos y CI correctas. Cloudflare Workers Builds confirmó despliegue exitoso; la primera consulta web antes de terminar dio 404, no se revalidaron páginas en navegador. Pendientes completar Branding, publicación OAuth, consentimiento, secretos y lectura efectiva. No se realizó revisión jurídica profesional ni verificación de Google."
     }
   ]
 }

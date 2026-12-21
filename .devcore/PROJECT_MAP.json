@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base_commit": "67e00253cefc0ad34922ad98a9ab8bfb728ef895",
+  "base_commit": "5db6acd6978312f1bc95b24ced379a5845d72b78",
   "modules": [
     {
       "id": "ai-core",
@@ -65,8 +65,8 @@
         "tests/studio-ui.py",
         "tests/growth-optimizer.ts"
       ],
-      "ultima_modificacion": "2026-12-21T10:00:25-04:00",
-      "ultima_verificacion": "2026-12-21T10:00:25-04:00",
+      "ultima_modificacion": "2026-12-21T10:14:24-04:00",
+      "ultima_verificacion": "2026-12-21T10:14:24-04:00",
       "tareas_pendientes": [
         "OP-05",
         "AI3-01"
@@ -76,13 +76,13 @@
         "supabase/GROWTH.md",
         "supabase/INFORME-AI-2.0.md"
       ],
-      "base_commit": "67e00253cefc0ad34922ad98a9ab8bfb728ef895"
+      "base_commit": "5db6acd6978312f1bc95b24ced379a5845d72b78"
     },
     {
       "id": "seo",
       "nombre": "SEO y guías",
       "proposito": "Contenido informativo, sitemap, medición y evidencias de indexación",
-      "estado": "12 fichas Saona regular/VIP en seis idiomas con enlaces de conversión verificados. Saona ES en vivo con acceso #precios. Solicitud de indexación aceptada previamente; inclusión y API pendientes. Motor AI 4.0 desplegado; falta observar primer ciclo real. Primer ciclo ordinario 4.0 verificado: 2026-12-21 14:00:00+00, estado ok, optimization presente, 36 solicitudes. OAuth cliente creado, autorización/secretos pendientes.",
+      "estado": "12 fichas Saona regular/VIP en seis idiomas con enlaces de conversión verificados. Saona ES en vivo con acceso #precios. Solicitud de indexación aceptada previamente; inclusión y API pendientes. Motor AI 4.0 desplegado; falta observar primer ciclo real. Primer ciclo ordinario 4.0 verificado: 2026-12-21 14:00:00+00, estado ok, optimization presente, 36 solicitudes. OAuth cliente creado, autorización/secretos pendientes. Tres documentos específicos Beditours AI para OAuth, publicación Cloudflare confirmada.",
       "archivos": [
         "guias.html",
         "sitemap.xml",
@@ -109,7 +109,11 @@
         "scripts/i18n/publicaciones.json",
         "santo-domingo.html",
         "isla-saona.html",
-        "supabase/functions/growth-cycle/optimizer.ts"
+        "supabase/functions/growth-cycle/optimizer.ts",
+        "seo-ai/index.html",
+        "seo-ai/privacidad.html",
+        "seo-ai/condiciones.html",
+        "seo-ai/app.css"
       ],
       "componentes": [
         "guias.html",
@@ -123,7 +127,10 @@
         "guia-recogida-punta-cana-bayahibe.html",
         "guia-samana-o-santo-domingo.html",
         "guia-saona-o-catalina.html",
-        "saona-vip-4-playas.html"
+        "saona-vip-4-playas.html",
+        "seo-ai/index.html",
+        "seo-ai/privacidad.html",
+        "seo-ai/condiciones.html"
       ],
       "funciones": [
         "editorial",
@@ -138,7 +145,10 @@
         "/fr/",
         "/pt/",
         "/it/",
-        "/de/"
+        "/de/",
+        "/seo-ai/",
+        "/seo-ai/privacidad",
+        "/seo-ai/condiciones"
       ],
       "tablas": [
         "bt_growth.attribution",
@@ -170,20 +180,22 @@
         "tests/growth_ui.py",
         "tests/catalog.py",
         "tests/saona-seo.py",
-        "tests/growth-optimizer.ts"
+        "tests/growth-optimizer.ts",
+        "tests/seo-ai-branding.py"
       ],
-      "ultima_modificacion": "2026-12-21T10:00:25-04:00",
-      "ultima_verificacion": "2026-12-21T10:00:25-04:00",
+      "ultima_modificacion": "2026-12-21T10:14:24-04:00",
+      "ultima_verificacion": "2026-12-21T10:14:24-04:00",
       "tareas_pendientes": [
         "OP-05",
         "AI3-01",
-        "SEO-SAONA-02"
+        "SEO-SAONA-02",
+        "GSC-BRAND"
       ],
       "documentacion": ".devcore/modules/seo.md",
       "documentacion_reutilizada": [
         "supabase/GROWTH.md"
       ],
-      "base_commit": "67e00253cefc0ad34922ad98a9ab8bfb728ef895"
+      "base_commit": "5db6acd6978312f1bc95b24ced379a5845d72b78"
     },
     {
       "id": "social-ai",
@@ -571,7 +583,7 @@
       "id": "control-center",
       "nombre": "Centro de Control Unificado (panel existente)",
       "proposito": "Panel administrativo con reservas, AI, Social, notificaciones y DEV CORE",
-      "estado": "Panel AI 4.0 preparado con compatibilidad del motor 3.0; pruebas DOM simuladas correctas; sesión real propietaria pendiente.",
+      "estado": "Panel AI 4.0 preparado con compatibilidad del motor 3.0; pruebas DOM simuladas correctas; sesión real propietaria pendiente. Aviso de privacidad y términos del módulo OAuth enlazado en AI.",
       "archivos": [
         "admin-reservas.html",
         "crecimiento.js",
@@ -633,8 +645,8 @@
         "tests/control-browser.py",
         "tests/dolphin-ui.py"
       ],
-      "ultima_modificacion": "2026-12-21T09:18:19-04:00",
-      "ultima_verificacion": "2026-12-21T09:18:19-04:00",
+      "ultima_modificacion": "2026-12-21T10:14:24-04:00",
+      "ultima_verificacion": "2026-12-21T10:14:24-04:00",
       "tareas_pendientes": [
         "CC-02",
         "DC-05"
@@ -644,7 +656,7 @@
         "supabase/GROWTH.md",
         "supabase/SOCIAL.md"
       ],
-      "base_commit": "2b731beccc3eb8e7f75d5d3509342a63b783f76b"
+      "base_commit": "5db6acd6978312f1bc95b24ced379a5845d72b78"
     },
     {
       "id": "infrastructure",

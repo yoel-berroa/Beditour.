@@ -1,10 +1,10 @@
 {
-  "fecha": "2026-12-21T10:00:25-04:00",
-  "inventario_archivos_git": 447,
+  "fecha": "2026-12-21T10:14:24-04:00",
+  "inventario_archivos_git": 452,
   "archivos_texto_obtenidos": null,
   "funciones_edge_activas": 10,
   "trabajos_cron_existentes": 3,
-  "archivos_modificados": 0,
+  "archivos_modificados": 6,
   "pruebas_ejecutadas": null,
   "consultas_servicios_externos": null,
   "tiempo_segundos": null,
@@ -13,10 +13,10 @@
   "errores_detectados": null,
   "tokens_reales": null,
   "ahorro_tokens": null,
-  "nota": "Configuración Search Console: propietario reportó API habilitada y permiso webmasters.readonly agregado; capturas confirman creación de configuración OAuth y cliente web. Publicación, consentimiento, token offline y secretos de Edge aún pendientes. Consola Cloud devuelve HTTP 403 en navegador de trabajo. No se han recibido ni guardado valores de credenciales; no instalar terceros ni activar facturación. Primer ciclo ordinario 4.0 verificado: 2026-12-21 14:00:00+00, estado ok, optimization presente, 36 solicitudes.",
-  "memoria_activa_bytes": 152054,
+  "nota": "Propietario autorizó crear y publicar documentos de marca para OAuth de Search Console. Tres rutas independientes y públicas: /seo-ai/, /seo-ai/privacidad y /seo-ai/condiciones; alcance exclusivo del módulo SEO, contacto de asistencia designado y política de datos Google de solo lectura. Se añadió aviso enlazado en panel privado. No se cambian condiciones de excursiones, reservas, pagos, sitemap turístico, Cron ni infraestructura. Pruebas de catálogo (96 URL), panel mock, tres documentos y CI correctas. Cloudflare Workers Builds confirmó despliegue exitoso; la primera consulta web antes de terminar dio 404, no se revalidaron páginas en navegador. Pendientes completar Branding, publicación OAuth, consentimiento, secretos y lectura efectiva. No se realizó revisión jurídica profesional ni verificación de Google.",
+  "memoria_activa_bytes": 158234,
   "tareas_verificadas": 20,
-  "tareas_registradas": 31,
+  "tareas_registradas": 32,
   "suites_locales_registradas": 6,
   "pruebas_con_resultado_correcto": 51,
   "pruebas_pendientes": 5,
@@ -48,6 +48,7 @@
     "api_gsc_conectada": false,
     "primer_ciclo_4_verificado": true,
     "archivos_edge_cotejados": 6,
-    "solicitudes_primer_ciclo_4": 36
+    "solicitudes_primer_ciclo_4": 36,
+    "documentos_oauth_publicos": 3
   }
 }

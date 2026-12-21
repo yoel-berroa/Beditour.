@@ -447,6 +447,20 @@
       "resultado": "Pendiente",
       "fecha": "2026-12-21T10:00:25-04:00",
       "detalle": "Capturas: cliente OAuth creado. API y scope reportados por propietario. Falta conexión real y token."
+    },
+    {
+      "id": "GSC-BRAND-PAGES",
+      "modulo": "seo",
+      "resultado": "Correcta",
+      "fecha": "2026-12-21T10:14:24-04:00",
+      "detalle": "Tres documentos, enlaces recíprocos, canonical, noindex, sin scripts ni formularios, catálogo 96 y sitemap intacto. Panel mock correcto. CI 50819362482 exitosa."
+    },
+    {
+      "id": "GSC-BRAND-DEPLOY",
+      "modulo": "seo",
+      "resultado": "Correcta",
+      "fecha": "2026-12-21T10:14:24-04:00",
+      "detalle": "Cloudflare build success; acceso en vivo individual aún sin comprobación posterior."
     }
   ],
   "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."

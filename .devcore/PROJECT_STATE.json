@@ -1,12 +1,15 @@
 {
-  "estado": "AI 4.0 · Search Console OAuth en preparación",
-  "updated_at": "2026-12-21T10:00:25-04:00",
+  "estado": "AI 4.0 · documentación pública para OAuth",
+  "updated_at": "2026-12-21T10:14:24-04:00",
   "rama": "main",
-  "baseline_commit": "67e00253cefc0ad34922ad98a9ab8bfb728ef895",
-  "ultimo_avance": "Configuración Search Console: propietario reportó API habilitada y permiso webmasters.readonly agregado; capturas confirman creación de configuración OAuth y cliente web. Publicación, consentimiento, token offline y secretos de Edge aún pendientes. Consola Cloud devuelve HTTP 403 en navegador de trabajo. No se han recibido ni guardado valores de credenciales; no instalar terceros ni activar facturación. Primer ciclo ordinario 4.0 verificado: 2026-12-21 14:00:00+00, estado ok, optimization presente, 36 solicitudes.",
+  "baseline_commit": "5db6acd6978312f1bc95b24ced379a5845d72b78",
+  "ultimo_avance": "Propietario autorizó crear y publicar documentos de marca para OAuth de Search Console. Tres rutas independientes y públicas: /seo-ai/, /seo-ai/privacidad y /seo-ai/condiciones; alcance exclusivo del módulo SEO, contacto de asistencia designado y política de datos Google de solo lectura. Se añadió aviso enlazado en panel privado. No se cambian condiciones de excursiones, reservas, pagos, sitemap turístico, Cron ni infraestructura. Pruebas de catálogo (96 URL), panel mock, tres documentos y CI correctas. Cloudflare Workers Builds confirmó despliegue exitoso; la primera consulta web antes de terminar dio 404, no se revalidaron páginas en navegador. Pendientes completar Branding, publicación OAuth, consentimiento, secretos y lectura efectiva. No se realizó revisión jurídica profesional ni verificación de Google.",
   "archivos_modificados": [
+    "seo-ai/",
+    "admin-reservas.html",
+    "tests/seo-ai-branding.py",
     ".devcore/"
   ],
-  "cambios": "Registro incremental de configuración manual del propietario; sin secretos ni modificación de servicio.",
-  "despliegue": "Growth-cycle v15 ACTIVE y JWT true; Google API no conectada. Primer ciclo ordinario 4.0 verificado: 2026-12-21 14:00:00+00, estado ok, optimization presente, 36 solicitudes."
+  "cambios": "Documentación pública y aviso en panel de AI únicamente; scope webmasters.readonly.",
+  "despliegue": "Código de marca en 5db6acd6978312f1bc95b24ced379a5845d72b78; GitHub CI 50819362482 exitosa; Cloudflare exitoso. API GSC aún no conectada."
 }

@@ -109,6 +109,11 @@
       "id": "AI4-FIRST-RUN",
       "estado": "Resuelta",
       "descripcion": "Primer ciclo ordinario 4.0 verificado: 2026-12-21 14:00:00+00, estado ok, optimization presente, 36 solicitudes."
+    },
+    {
+      "id": "GSC-BRAND-VERIFY",
+      "estado": "Abierta",
+      "descripcion": "Tres documentos publicados en código. Cloudflare build success; revisar accesibilidad de URL y aceptación en Google Cloud; contenido operativo, no revisión jurídica profesional."
     }
   ],
   "ultima_revision_samana": {
