@@ -663,5 +663,26 @@
     "bloqueos": [],
     "actualizada": "2026-12-21T01:05:51-04:00",
     "siguiente_accion": "Conservar esta presentación al actualizar las hojas del proveedor."
+  },
+  {
+    "id": "SAM-01",
+    "modulo": "reservations",
+    "descripcion": "Adelantar a las 20:00 el límite para Samaná",
+    "estado": "Verificada",
+    "prioridad": "Alta",
+    "dependencias": [],
+    "archivos": [
+      ".devcore/DECISIONS.md",
+      ".devcore/modules/reservations.md"
+    ],
+    "criterios_aceptacion": [
+      "Cierre a las 20:00 RD del día anterior únicamente para Samaná"
+    ],
+    "pruebas_requeridas": [
+      "Calendario y límite de la regla en Supabase"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-21T01:17:41-04:00",
+    "siguiente_accion": "Conservar la configuración hasta nueva instrucción del propietario."
   }
 ]

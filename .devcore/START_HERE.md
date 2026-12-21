@@ -1,10 +1,10 @@
 # DEV CORE · Inicio rápido
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
-- Estado: Delfines · solo hora de recogida
-- Memoria: 2026-12-21T01:05:51-04:00
-- Último avance confirmado: Delfines muestra solo la hora de recogida por turno en el selector, el seguimiento, el panel y los avisos nuevos de correo y Telegram. Se conservan las rutas del proveedor y los puntos de encuentro.
-- Base Git comprobada: `314f2d0288a6910495ed45c0698ecbc89aa2d2c6` (el commit de memoria es posterior, comprobar diff).
+- Estado: Samaná · cierre a las 20:00 RD
+- Memoria: 2026-12-21T01:17:41-04:00
+- Último avance confirmado: Samaná cierra las reservas a las 20:00 del día anterior, hora de República Dominicana. Se mantienen los horarios de las otras ocho excursiones.
+- Base Git comprobada: `3c084af77b9f64a3d0db9e03c6d858cb1e43bd0e` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: OP-06 — Confirmación/rechazo de reservas privadas directamente desde el bot
 - Acción exacta: Reutilizar manage privado con una interfaz de servicio restringida; diseñar intentos de confirmación idempotentes y probar antes de permitir escrituras.

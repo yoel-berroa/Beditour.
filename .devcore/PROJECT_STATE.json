@@ -1,30 +1,12 @@
 {
-  "estado": "Delfines · solo hora de recogida",
-  "updated_at": "2026-12-21T01:05:51-04:00",
+  "estado": "Samaná · cierre a las 20:00 RD",
+  "updated_at": "2026-12-21T01:17:41-04:00",
   "rama": "main",
-  "baseline_commit": "314f2d0288a6910495ed45c0698ecbc89aa2d2c6",
-  "ultimo_avance": "Delfines muestra solo la hora de recogida por turno en el selector, el seguimiento, el panel y los avisos nuevos de correo y Telegram. Se conservan las rutas del proveedor y los puntos de encuentro.",
+  "baseline_commit": "3c084af77b9f64a3d0db9e03c6d858cb1e43bd0e",
+  "ultimo_avance": "Samaná cierra las reservas a las 20:00 del día anterior, hora de República Dominicana. Se mantienen los horarios de las otras ocho excursiones.",
   "archivos_modificados": [
-    ".github/beditours-notifications/dispatcher.ts",
-    ".github/beditours-notifications/test.mjs",
-    "admin-reservas.html",
-    "assets/i18n/de/delfines.js",
-    "assets/i18n/en/delfines.js",
-    "assets/i18n/fr/delfines.js",
-    "assets/i18n/it/delfines.js",
-    "assets/i18n/pt/delfines.js",
-    "de/delfines-punta-cana.html",
-    "delfines-admin.js",
-    "delfines-punta-cana.html",
-    "delfines.js",
-    "en/delfines-punta-cana.html",
-    "fr/delfines-punta-cana.html",
-    "it/delfines-punta-cana.html",
-    "pt/delfines-punta-cana.html",
-    "scripts/i18n/translations.json",
-    "tests/dolphin-ui.py",
     ".devcore/"
   ],
-  "cambios": "Se eliminó la hora de llegada de las vistas y plantillas en los seis idiomas. Se conservaron las horas originales en los datos del proveedor para uso interno.",
-  "despliegue": "GitHub y Cloudflare correctos en 314f2d02. Verificada la página publicada con el hotel Nickelodeon. Supabase beditours-dispatch v8 activa y cotejada con el código. Sin cambios de base de datos, cron ni pagos."
+  "cambios": "Actualizado el valor de cierre de Samaná en la configuración de Supabase.",
+  "despliegue": "Configuración en producción verificada con la consulta del calendario y la regla de reservas. Sin cambios de código ni de esquema."
 }

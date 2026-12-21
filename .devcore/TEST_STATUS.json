@@ -370,6 +370,13 @@
       "fecha": "2026-12-21T01:05:51-04:00",
       "resultado": "Correcta",
       "detalle": "Chromium local en seis idiomas. Se comprobó una sola hora por opción en las 284 combinaciones, el detalle de la alternativa y el panel simulado. Pasaron 30 pares de plantillas de Delfines y 42 casos anteriores, las pruebas de Telegram y el catálogo de 96 páginas. Sin mensajes reales."
+    },
+    {
+      "id": "SAM-01",
+      "modulo": "reservations",
+      "fecha": "2026-12-21T01:17:41-04:00",
+      "resultado": "Correcta",
+      "detalle": "La consulta pública beditour_window para Samaná devuelve 20:00. En un día habilitado la regla permite las 19:59:59 y devuelve cutoff a las 20:00 y a las 21:00. Comparadas las ocho horas restantes antes y después. Sin reservas de prueba."
     }
   ],
   "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."

@@ -30,3 +30,7 @@ Delfines usa el catálogo de hoteles en assets/delfines/hoteles.json y su copia 
 ## DEL-02 · 21 de diciembre de 2026
 
 Delfines muestra solo la hora de recogida por turno en el selector, el seguimiento, el panel y los avisos nuevos de correo y Telegram. Se conservan las rutas del proveedor y los puntos de encuentro. La hora de recogida está en la primera posición de cada turno. Dispatcher v8.
+
+## SAM-01 · 21 de diciembre de 2026
+
+Samaná cierra las reservas a las 20:00 del día anterior, hora de República Dominicana. Se mantienen los horarios de las otras ocho excursiones. La fuente es beditour_private.cutoffs. El calendario usa la respuesta de saona-availability.

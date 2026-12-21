@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "base_commit": "314f2d0288a6910495ed45c0698ecbc89aa2d2c6",
+  "base_commit": "3c084af77b9f64a3d0db9e03c6d858cb1e43bd0e",
   "modules": [
     {
       "id": "ai-core",
@@ -260,7 +260,7 @@
       "id": "reservations",
       "nombre": "Reservas y catálogo",
       "proposito": "Disponibilidad, cupos, precios, formularios, privadas y catálogo",
-      "estado": "Delfines en Punta Cana publicada y verificada en el catálogo. Hay 79 hoteles, 284 combinaciones de hotel y turno, 10 fotos autorizadas y seis idiomas. Solicitud sin cobro y pago completo solo tras confirmar el turno original o aceptar una propuesta. Panel, Telegram y correos comparten el estado de la reserva.",
+      "estado": "Delfines en Punta Cana publicada y verificada en el catálogo. Hay 79 hoteles, 284 combinaciones de hotel y turno, 10 fotos autorizadas y seis idiomas. Solicitud sin cobro y pago completo solo tras confirmar el turno original o aceptar una propuesta. Panel, Telegram y correos comparten el estado de la reserva. Samaná cierra las reservas a las 20:00 del día anterior, hora de República Dominicana. Se mantienen los horarios de las otras ocho excursiones.",
       "archivos": [
         "index.html",
         "isla-saona.html",
@@ -366,8 +366,8 @@
         "tests/dolphin-ui.py",
         "tests/dolphin.mjs"
       ],
-      "ultima_modificacion": "2026-12-21T01:05:51-04:00",
-      "ultima_verificacion": "2026-12-21T01:05:51-04:00",
+      "ultima_modificacion": "2026-12-21T01:17:41-04:00",
+      "ultima_verificacion": "2026-12-21T01:17:41-04:00",
       "tareas_pendientes": [
         "OP-06"
       ],
@@ -375,7 +375,7 @@
       "documentacion_reutilizada": [
         "supabase/README.md"
       ],
-      "base_commit": "314f2d0288a6910495ed45c0698ecbc89aa2d2c6"
+      "base_commit": "3c084af77b9f64a3d0db9e03c6d858cb1e43bd0e"
     },
     {
       "id": "payments",

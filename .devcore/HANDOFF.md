@@ -1,15 +1,15 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-21T01:05:51-04:00
+- Fecha: 2026-12-21T01:17:41-04:00
 - Rama: main
-- Último commit base verificado: `314f2d0288a6910495ed45c0698ecbc89aa2d2c6` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Delfines muestra solo la hora de recogida por turno en el selector, el seguimiento, el panel y los avisos nuevos de correo y Telegram. Se conservan las rutas del proveedor y los puntos de encuentro.
+- Último commit base verificado: `3c084af77b9f64a3d0db9e03c6d858cb1e43bd0e` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Samaná cierra las reservas a las 20:00 del día anterior, hora de República Dominicana. Se mantienen los horarios de las otras ocho excursiones.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmación/rechazo de reservas privadas directamente desde el bot
-- Archivos modificados: .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/test.mjs, admin-reservas.html, assets/i18n/de/delfines.js, assets/i18n/en/delfines.js, assets/i18n/fr/delfines.js, assets/i18n/it/delfines.js, assets/i18n/pt/delfines.js, de/delfines-punta-cana.html, delfines-admin.js, delfines-punta-cana.html, delfines.js, en/delfines-punta-cana.html, fr/delfines-punta-cana.html, it/delfines-punta-cana.html, pt/delfines-punta-cana.html, scripts/i18n/translations.json, tests/dolphin-ui.py, .devcore/
-- Cambios: Se eliminó la hora de llegada de las vistas y plantillas en los seis idiomas. Se conservaron las horas originales en los datos del proveedor para uso interno.
+- Archivos modificados: .devcore/
+- Cambios: Actualizado el valor de cierre de Samaná en la configuración de Supabase.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
-- Despliegue: GitHub y Cloudflare correctos en 314f2d02. Verificada la página publicada con el hotel Nickelodeon. Supabase beditours-dispatch v8 activa y cotejada con el código. Sin cambios de base de datos, cron ni pagos.
+- Despliegue: Configuración en producción verificada con la consulta del calendario y la regla de reservas. Sin cambios de código ni de esquema.
 - Siguiente acción exacta: Reutilizar manage privado con una interfaz de servicio restringida; diseñar intentos de confirmación idempotentes y probar antes de permitir escrituras.
 - Archivos de continuación: .github/beditours-notifications/operations.ts, admin-reservas.html
 - Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-04: Esperar ventana editorial autorizada y siguiente ciclo del 20-dic 16:17 RD; no forzar publicaciones; OP-05: Autorización del propietario para fuentes externas aún no conectadas; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal; AI3-01: Esperar al ciclo ordinario y primer informe diario sin forzar ejecuciones

@@ -12,7 +12,7 @@ Catalina y City Tour desde Bayahibe: taxi US$30 por grupo. Buggies Punta Cana: d
 
 ## Reserva y pago
 - Regulares: reserva directa; efectivo/tarjeta/PayPal según configuración, opción tarjeta invitado habilitada sin exigir cuenta cuando PayPal la ofrece. Privadas: solicitud, disponibilidad confirmada por administrador, unidad asignada usando identificador estable, anticipo 40% solo después de aprobación. Se eliminó anticipo mínimo de 4 días del barco.
-- Saona: 999 cupos diarios para 365 días, cierre 23:59 día anterior. Catalina, Santo Domingo y buggies 23:59; Samaná y privadas 22:00. Zona America/Santo_Domingo. Excepciones 25/12 y 01/01; Catalina no sábados/domingo, Samaná no domingo. Última hora: WhatsApp y enlace especial, no abrir indiscriminadamente.
+- Saona: 999 cupos diarios para 365 días, cierre 23:59 día anterior. Catalina, Santo Domingo y buggies mantienen las 23:59. Samaná cierra a las 20:00 y las privadas a las 22:00. Zona America/Santo_Domingo. Excepciones 25/12 y 01/01; Catalina no sábados/domingo, Samaná no domingo. Última hora: WhatsApp y enlace especial, no abrir indiscriminadamente.
 - Datos necesarios: nombre, recogida, fecha, correo, WhatsApp, cantidades, método y estado. Prefijo internacional fácil. Mantener políticas de custodia privacidad.
 - Historial: se consideró ITBIS 18%, luego propietario ordenó olvidar impuesto y cobrar comisión de PayPal al cliente; precios base sin cambio. No modificar cobros ni asegurar condiciones del proveedor sin verificar normativa y contrato aplicables.
 
