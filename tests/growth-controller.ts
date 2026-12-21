@@ -251,3 +251,28 @@ Deno.test("Prepublication checks require two intact tour sources and a distinct 
   const two = await cycle({ ...sample, previous: one }, missing);
   assert(two.feature === null, "withdraw");
 });
+
+Deno.test("3.0: private plans, rotation, source withdrawal, storage, search evidence",async()=>{
+ let previous:any;
+ const seen=new Set();
+ for(let i=0;i<9;i++){
+  const date="2026-12-"+(20+i);
+  const a:any=await cycle({...sample,date,slot:date+"T10:00:00Z",previous},local);
+  assert(a.engineVersion==="3.0"&&a.calls<=65&&a.studio.queue.length===8,"queue");
+  if(i<8){
+   assert(!seen.has(a.studio.draft.page)&&a.studio.draft.alternatives.length===6,"rotation");
+   seen.add(a.studio.draft.page);
+   const again=await cycle({...sample,date,slot:date+"T11:00:00Z",previous:a},local);
+   assert(again.studio.draft?.page===a.studio.draft.page,"same day");
+  }else assert(a.studio.draft===null,"no repeats");
+  previous=a;
+ }
+ const paused=await cycle({...sample,storageBytes:360000000},local);
+ assert(!paused.studio.draft&&!paused.studio.archive.length,"pressure");
+ const evidence={kind:"question",observed:sample.date,topic:"¿Qué incluye Saona VIP?",url:"https://example.org/saona"};
+ const a=await cycle({...sample,inputs:[evidence,{...evidence,observed:"2025-01-01"}]},local);
+ assert(a.studio.leads.length===1&&a.studio.draft?.page==="/saona-vip-4-playas","observed priority");
+ const missing=async(url:any,init?:RequestInit)=>String(url).endsWith("/saona-vip-4-playas")?new Response(null,{status:404}):local(url,init);
+ const b=await cycle({...sample,previous:a},missing);
+ assert(!b.studio.draft&&!b.studio.queue.some(x=>x.page==="/saona-vip-4-playas"),"withdraw");
+});

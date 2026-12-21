@@ -135,6 +135,53 @@
   table(strategy,['Área','Responsable','Resultado'],mapping);
   if(d.config.experiment&&!d.config.stopped)strategy.append(btn('Detener prueba y volver al texto original',()=>{if(confirm('¿Detener la prueba en Guías?'))load({action:'stop_ab'})}))
  }
+ function studioPanel(l){
+  const st=l.studio,box=block('Plan editorial · Beditours AI 3.0',true);
+  if(!st){box.append(text('Esperando el primer ciclo de la versión 3.0.'));return}
+  const route=p=>typeof p==='string'&&/^\/[a-z0-9-]+(?:\/[a-z0-9-]+)?$/.test(p);
+  const link=(p,name)=>{if(!route(p))return text('Enlace pendiente');const a=mk('a','',name);a.href=p;a.target='_blank';a.rel='noopener';return a};
+  function show(parent,d){
+   if(!route(d.page)||!route(d.link))return;
+   parent.append(mk('h3','',d.title),mk('p','',d.answer));
+   if(/^\/assets\/[a-zA-Z0-9_./-]+\.(webp|png|jpg|jpeg)$/.test(d.image)&&!d.image.includes('..')){
+    const card=mk('canvas'),img=new Image();
+    card.width=1200;card.height=630;card.style.cssText='width:100%;max-width:600px;height:auto;display:block;border-radius:12px';
+    card.setAttribute('role','img');card.setAttribute('aria-label',d.title);
+    const save=btn('Descargar portada PNG',()=>{const a=mk('a');a.href=card.toDataURL('image/png');a.download=d.page.slice(1)+'-beditours.png';a.click()});
+    save.disabled=true;card.hidden=true;
+    img.onload=()=>{
+     const g=card.getContext('2d');if(!g)return;
+     const scale=Math.max(1200/img.width,630/img.height),w=img.width*scale,h=img.height*scale;
+     g.drawImage(img,(1200-w)/2,(630-h)/2,w,h);
+     const shade=g.createLinearGradient(0,130,0,630);shade.addColorStop(0,'rgba(0,28,39,0)');shade.addColorStop(1,'rgba(0,28,39,.97)');g.fillStyle=shade;g.fillRect(0,0,1200,630);
+     g.fillStyle='#fff';g.font='bold 54px system-ui';
+     const lines=[''];for(const word of d.title.split(' ')){const candidate=(lines.at(-1)+' '+word).trim();if(g.measureText(candidate).width>1070)lines.push(word);else lines[lines.length-1]=candidate}
+     lines.forEach((v,i)=>g.fillText(v,58,519-67*(lines.length-1-i)));g.font='600 28px system-ui';g.fillStyle='#a7f0df';g.fillText('BEDITOURS.COM',60,584);
+     card.hidden=false;save.disabled=false;
+    };
+    img.onerror=()=>{card.remove();save.replaceWith(text('Foto no disponible. Revisa la ficha antes de usar la portada.'))};
+    parent.append(card,save);img.src=d.image;
+   }
+   parent.append(mk('h3','',d.heading),mk('p','',d.body),mk('p','',d.closing),link(d.page,'Consultar la excursión'),document.createTextNode(' · '),link(d.link,'Consultar la segunda fuente'));
+   parent.append(text('Revisión automática · '+d.checks.join(' · ')));
+   if(d.reference)parent.append(text('Señal de investigación · '+d.reference.host+' · '+d.reference.date));
+   const langs=mk('p','small','Ver ficha por idioma ');
+   d.alternatives.forEach((path,i)=>langs.append(link(path,['ES','EN','FR','PT','IT','DE'][i]),document.createTextNode(' ')));parent.append(langs);
+   const download=btn('Descargar borrador',()=>{
+    const content=[d.title,d.answer,d.heading,d.body,d.closing,location.origin+d.page,location.origin+d.link].join('\n\n');
+    const a=mk('a');a.download=d.page.slice(1)+'.txt';a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+   });parent.append(download)
+  }
+  box.append(text('Borrador privado · '+st.date+' · Las páginas nuevas requieren aprobación.'));
+  if(st.draft)show(box,st.draft);else box.append(text(st.reason));
+  for(const d of st.archive||[]){const older=mk('details');older.append(mk('summary','',d.date+' · '+d.title));older.addEventListener('toggle',()=>{if(older.open&&older.children.length===1)show(older,d)});box.append(older)}
+  box.append(mk('h3','','Oportunidades por excursión'),text('La prioridad combina impresiones, preguntas documentadas, dominios observados y visitas con consentimiento. Los puntos no representan búsquedas mensuales.'));
+  table(box,['Tema','Prioridad','Origen','Consulta','Impresiones','Visitas','Dominios'],st.queue.map(r=>[link(r.page,r.title),fmt(r.score),r.evidence,r.query||NA,fmt(r.impressions),fmt(r.visits),r.domains.join(', ')||NA]));
+  box.append(mk('h3','','Preguntas pendientes de contrastar'));
+  table(box,['Pregunta','Fuente','Fecha','Fichas relacionadas'],st.leads.map(r=>[r.question,r.host,r.date,r.targets.join(', ')||NA]));
+  box.append(mk('h3','','Consultas por idioma de la página'),text('Muestra de Search Console limitada a las consultas disponibles. Una referencia de IA no acredita una recomendación.'));
+  table(box,['Idioma','Consultas','Impresiones','Clics'],st.languages.map(r=>[r.lang.toUpperCase(),fmt(r.queries),fmt(r.impressions),fmt(r.clicks)]));
+ }
  function render(d){
   const openSections=Array.from(out.querySelectorAll('details.growth-block')).map(s=>s.open);
 
@@ -152,6 +199,7 @@
     const alert=mk('div','notice error',stale?'Alerta · Verifica el último ciclo y Cron.':'Alerta · Revisa el historial de ejecución.');
     alert.setAttribute('role','alert');out.append(alert)
   }
+  studioPanel(l);
   sections(d,l,on,g,m,summary,latest);
   out.append(text('Inicio de la medición · '+time(m.started)+' · Conversión medida de todas las fuentes · '+pct(summary.converted,summary.visits)+' · Sesiones desde IA · '+(summary.visits?fmt(ai):NA)));
   const engine=block('Estado de los seis motores',true);
@@ -212,7 +260,7 @@
     log.append(item)
   }
   const usage=block('Recursos y control del ciclo');
-  usage.append(text('Cron · '+(d.scheduler?.active?'Activo':d.scheduler?'Inactivo':'Sin verificar')+' · Rotación de recursos cada '+fmt(l.interval||1)+' h · Versión '+(l.release||'inicial')));
+  usage.append(text('Cron · '+(d.scheduler?.active?'Activo':d.scheduler?'Inactivo':'Sin verificar')+' · Rotación de recursos cada '+fmt(l.interval||1)+' h · Versión '+(l.engineVersion||l.release||'inicial')));
   table(usage,['Recurso','Consumo observado'],[['Base de datos del proyecto',fmt(d.usage.bytes/1e6)+' MB de 500 MB'],['Señales de hoy',fmt(d.usage.signals)+' de 3.500'],['Ciclos de los últimos 30 días',fmt(d.usage.hourly)],['Envíos al coordinador en 30 días',fmt(d.usage.dispatch)],['Consultas externas del motor en 30 días',fmt(d.usage.fetches)],['Presupuesto adicional','US$0'],['Facturación consolidada','Sin conexión de facturación']]);
   usage.append(btn(on?'Pausar motor y medición':'Reactivar motor y medición',()=>{if(confirm(on?'¿Pausar los ciclos y la recepción de métricas? Las reservas seguirán funcionando.':'¿Reactivar la medición y el ciclo horario?'))load({action:on?'pause':'resume'})}));
   out.querySelectorAll('details.growth-block').forEach((section,index)=>{if(index<openSections.length)section.open=openSections[index]});

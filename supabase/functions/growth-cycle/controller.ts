@@ -1,3 +1,4 @@
+import {studio} from "./studio.ts";
 import {decideAB,demand,editorial,intelligence,featureDraft} from "./analysis.ts";
 import {providers,compareOffer} from "./sources.ts";
 // Autonomous hourly controller. Only pg_cron can mint a valid ticket.
@@ -82,7 +83,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
    if(!/^\/(?!\/)[a-zA-Z0-9._\/-]*$/.test(path)||path.includes(".."))return;
    for(let i=0;i<2;i++){
     try{
-     const r=await send(site+path,{method:head?"HEAD":"GET",headers:{"User-Agent":"Beditours-Health/2.0 (+https://beditours.com/)"}});
+     const r=await send(site+path,{method:head?"HEAD":"GET",headers:{"User-Agent":"Beditours-Health/3.0 (+https://beditours.com/)"}});
      if(r.status===200){
       if(!head){const s=await r.text();if(s.length>220000)throw Error("size");crawled.set(path,s)}
       else await r.body?.cancel();
@@ -156,7 +157,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
     if(match)task("SEO","link:"+p,"Valorar enlace desde "+p+" a "+match[1],"El destino se menciona sin enlace directo. Incluir solo si facilita la decisión.",2,3,1);
   }
   const topic=p==="/"?title.split("|")[0].trim():h1[0]||title;
-  const commercial=routes.indexOf(p)>0&&routes.indexOf(p)<8;
+  const commercial=routes.indexOf(p)>0&&routes.indexOf(p)<9;
   const intent=commercial?"Reserva":p==="/guias"||p==="/"?"Exploración":p.includes("recogida")?"Transporte":p.includes("que-ver")?"Información":"Comparación";
   const headline=topic.replace(/^excursi[oó]n (a )?/i,"");
   const origin=/desde |salida /i.test(headline)?"":content.includes("punta cana")?" desde Punta Cana":content.includes("bayahibe")?" desde Bayahíbe":"";
@@ -247,7 +248,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  const gaps=faq.filter(x=>!questions.some(y=>normalize(y)===normalize(x.topic)));
  for(const q of gaps.filter(x=>x.topic!==draft.topic).slice(0,3))task("AEO","answer:"+q.topic,"Evaluar respuesta a «"+q.topic+"»","Necesidad observada en "+new URL(q.url).hostname+". Verificar con el catálogo propio.",3,4,2,1,4);
  if(!find("ai_citation").length)task("GEO","citations","Verificar citas externas antes de contabilizarlas","Una visita con referente de IA no prueba una cita.",2,2,2);
- if(!entities||entities<audit.length)task("GEO","identity","Vincular todas las guías a la entidad comercial","Identificador de organización ausente en parte del inventario.",3,3,1);
+ if(!entities||entities<audit.filter(a=>!a.language).length)task("GEO","identity","Vincular todas las guías a la entidad comercial","Identificador de organización ausente en parte del inventario.",3,3,1);
  for(const place of places)if(!coverage[place])task("LSEO","local:"+place,"Revisar cobertura de "+place,"Añadir valor práctico si existe una ruta real.");
  task("LSEO","profile","Comprobar la elegibilidad de Google Business Profile","Se requiere verificar el perfil y el área de servicio. Sin publicar direcciones.",4,4,3,3,4);
  for(const t of themes.filter(x=>x.n>=2))task("ORM","theme:"+t.topic,"Analizar reseñas sobre "+t.topic,t.n+" referencias independientes registradas",4,4);
@@ -255,7 +256,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  for(const e of find("directory").concat(find("collaboration")).slice(0,2))task("ORM","partner:"+e.topic,"Evaluar "+e.topic,e.note,3,3,2,2);
  for(const v of m.vitals||[])if((v.nlcp>=30&&v.lcp>2500)||(v.ncls>=30&&v.cls>0.1)||(v.ninp>=30&&v.inp>200))
     task("CRO","vitals:"+v.mobile,"Revisar rendimiento "+(v.mobile?"móvil":"de escritorio"),"El percentil 75 de la muestra propia supera una referencia de velocidad, estabilidad o respuesta.",4,4,3);
- for(const v of m.pages||[])if(v.visits>=100&&v.forms/v.visits<0.02&&routes.slice(1,8).includes(v.page))
+ for(const v of m.pages||[])if(v.visits>=100&&v.forms/v.visits<0.02&&routes.slice(1,9).includes(v.page))
    task("CRO","low:"+v.page,"Revisar abandono en "+v.page,v.visits+" sesiones, "+v.starts+" inicios, "+v.forms+" registros verificados.",5,5,2);
  const langs=(m.languages||[]).filter((l:Data)=>!["es","other"].includes(l.lang)).sort((a:Data,b:Data)=>b.visits-a.visits);
  if(langs[0]?.visits>=50)task("LSEO","lang:"+langs[0].lang,"Preparar adaptación para "+langs[0].lang,"Idioma de navegador con "+langs[0].visits+" sesiones. Comprobar demanda de búsqueda antes de publicar.");
@@ -287,10 +288,17 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  const summary={visits:win.visits,bookings:win.bookings,issues:issues.length,pages:audit.length};
  if(JSON.stringify(prev.issues)!==JSON.stringify(issues))change("SEO","Auditoría de incidencias",prev.issues||[],issues,"Facilitar el rastreo","Cambios observados","Verificar tras despliegues","Alta");
  const error=issues[0]||(gscError?"Search Console incompleto":providerErrors.length?"Revisar fuente externa":null);
- return {state:error?"partial":"ok",error,calls,incomplete,issues,verified:[...verified],release:"2.1",articleCount,
+ // release is the database protocol consumed by growth_finish.
+ const plan=studio(c,crawled,issues,gscError?null:gsc,pressure);
+ const result={engineVersion:"3.0",studio:plan,state:error?"partial":"ok",error,calls,incomplete,issues,verified:[...verified],release:"2.1",articleCount,
   rotation,offset,interval,trends,external,research,benchmark,feature,editorial:draft,pressure,
   tasks:tasks.sort((a,b)=>b.score-a.score).slice(0,45),changes,summary,audit,locs:locs.length,links,assets:sample.length,assetPool:all.length,schemas,unsized,
   coverage,keywords,gsc,gscError,experiment,decision,daily:updateDaily?snapshot:prev.daily,weekly:c.weekly?c.slot:prev.weekly,monthly:c.monthly?c.slot:prev.monthly};
+ // Keep headroom for JSONB space separators under the existing 115 KB limit.
+ const bytes=()=>new TextEncoder().encode(JSON.stringify(result)).length;
+ if(bytes()>91000)plan.archive=[];
+ if(bytes()>94000)plan.queue=[];
+ return result;
 }
 export async function serve(req:Request){
  if(req.method!=="POST")return new Response(null,{status:405});
