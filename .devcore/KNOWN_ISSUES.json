@@ -99,6 +99,11 @@
       "id": "SEO-SAONA-INDEX",
       "estado": "Abierta",
       "descripcion": "Search Console confirma solicitud, no inclusión. Mantener diagnóstico individual sin rellenar veredictos del inventario completo ni reenviar como rutina; confirmar en próxima revisión autorizada."
+    },
+    {
+      "id": "AI4-EDGE-AUTH",
+      "estado": "Abierta",
+      "descripcion": "Versión 4.0 compilada y main verificado. Control de seguridad bloqueó sustitución de Edge en producción; v14/3.0 activo. Requiere aprobación específica, no intentar vías alternativas. GSC aún sin OAuth de lectura."
     }
   ],
   "ultima_revision_samana": {

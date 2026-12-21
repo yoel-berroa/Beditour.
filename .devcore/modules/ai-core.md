@@ -29,3 +29,6 @@ Growth-cycle v14 incluye la ruta de Delfines y su tema editorial. Se probaron lo
 
 ## 2026-12-21T08:51:04-04:00 · SEO Saona
 Isla Saona: se verificó disponibilidad para rastreo e indexación en Search Console y se confirmó la aceptación de la solicitud de indexación. Pendiente inclusión efectiva. AI 3.0 operativo; seguimiento diario prioriza Saona y usa el identificador exacto del repositorio. Mantener seguimiento con el ciclo diario existente, sin reenvío rutinario; API Search Console aún sin lectura.
+
+## 2026-12-21T09:18:19-04:00 · AI4-CODE / AI4-EDGE
+AI 4.0 comercial: código y mejoras de navegación en main; página Saona en vivo verificada, 12 fichas localizadas comprobadas, 96 URL públicas, traducciones completas. El motor de producción sigue en 3.0 (Edge v14 ACTIVE con JWT); despliegue 4.0 pendiente de autorización específica. GSC API sin conexión. No se alteraron tarifas, reservas, Cron ni presupuesto. Ver supabase/GROWTH.md y supabase/STUDIO-3.md; reglas de muestra y prueba en optimizer.ts.

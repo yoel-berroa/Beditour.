@@ -1,12 +1,27 @@
 {
-  "estado": "SEO · Isla Saona en cola de rastreo prioritario",
-  "updated_at": "2026-12-21T08:51:04-04:00",
+  "estado": "AI 4.0 · código verificado; ejecución en producción pendiente",
+  "updated_at": "2026-12-21T09:18:19-04:00",
   "rama": "main",
-  "baseline_commit": "c3d93bd3c00c2417cdbf5980b53209b7fcf56c20",
-  "ultimo_avance": "Isla Saona: se verificó disponibilidad para rastreo e indexación en Search Console y se confirmó la aceptación de la solicitud de indexación. Pendiente inclusión efectiva. AI 3.0 operativo; seguimiento diario prioriza Saona y usa el identificador exacto del repositorio.",
+  "baseline_commit": "2b731beccc3eb8e7f75d5d3509342a63b783f76b",
+  "ultimo_avance": "AI 4.0 comercial: código y mejoras de navegación en main; página Saona en vivo verificada, 12 fichas localizadas comprobadas, 96 URL públicas, traducciones completas. El motor de producción sigue en 3.0 (Edge v14 ACTIVE con JWT); despliegue 4.0 pendiente de autorización específica. GSC API sin conexión. No se alteraron tarifas, reservas, Cron ni presupuesto.",
   "archivos_modificados": [
+    "supabase/functions/growth-cycle/",
+    "crecimiento.js",
+    "admin-reservas.html",
+    "index.html",
+    "isla-saona.html",
+    "saona-vip-4-playas.html",
+    "en/",
+    "fr/",
+    "pt/",
+    "it/",
+    "de/",
+    "scripts/i18n/translations.json",
+    "tests/",
+    "supabase/GROWTH.md",
+    "supabase/STUDIO-3.md",
     ".devcore/"
   ],
-  "cambios": "Seguimiento editorial existente actualizado (sin cambiar horario); registro privado de evidencia y confirmación de Google. Sin cambios en HTML, tarifas, reservas, infraestructura ni Cron.",
-  "despliegue": "Solicitud individual confirmada por Search Console; ciclo AI 3.0 sano con studio y sitemap de 96 URL. Configuración de seguimiento diario guardada. Sin despliegue web requerido; indexación final pendiente."
+  "cambios": "Oportunidades de búsqueda, priorización, embudo, móvil y panel privado. Enlaces descriptivos y acceso a precios; traducciones ES/EN/FR/PT/IT/DE.",
+  "despliegue": "Git main 2b731beccc3eb8e7f75d5d3509342a63b783f76b; CI 50808593924 exitosa; página pública Saona verificada con acceso a #precios. Supabase v14 sin cambio."
 }

@@ -13,3 +13,6 @@
 ## DEL-01 · 21 de diciembre de 2026
 
 Panel de reservas con filtro Delfines y sección de ventas, costos, conversión y distribución por hotel y turno. Los márgenes usan solo comisiones conocidas. Actualizar la vista para consultar cambios realizados en Telegram.
+
+## 2026-12-21T09:18:19-04:00 · AI4-CODE / AI4-EDGE
+AI 4.0 comercial: código y mejoras de navegación en main; página Saona en vivo verificada, 12 fichas localizadas comprobadas, 96 URL públicas, traducciones completas. El motor de producción sigue en 3.0 (Edge v14 ACTIVE con JWT); despliegue 4.0 pendiente de autorización específica. GSC API sin conexión. No se alteraron tarifas, reservas, Cron ni presupuesto. Ver supabase/GROWTH.md y supabase/STUDIO-3.md; reglas de muestra y prueba en optimizer.ts.

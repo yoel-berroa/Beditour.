@@ -318,8 +318,8 @@
     "bloqueos": [
       "Autorización del propietario para fuentes externas aún no conectadas"
     ],
-    "actualizada": "2026-12-21T08:51:04-04:00",
-    "siguiente_accion": "Search Console accesible manualmente; API de lectura aún sin datos. Mantener revisión individual de Saona en la tarea diaria y conectar OAuth autorizado sin guardar secretos en Git."
+    "actualizada": "2026-12-21T09:18:19-04:00",
+    "siguiente_accion": "Conectar credenciales OAuth de solo lectura Search Console en almacén de secretos autorizado, no en Git. AI4 cuenta con soporte probado en simulación; API real aún sin conectar. Mantener inspección manual y resto de fuentes sin datos."
   },
   {
     "id": "OP-06",
@@ -739,5 +739,60 @@
     ],
     "actualizada": "2026-12-21T08:51:04-04:00",
     "siguiente_accion": "En la siguiente revisión diaria, leer el veredicto individual; si se confirma, monitorizar datos de rendimiento disponibles. Priorizar intenciones útiles sin duplicación."
+  },
+  {
+    "id": "AI4-CODE",
+    "modulo": "ai-core",
+    "descripcion": "Preparar motor SEO comercial AI 4.0 y rutas Saona de conversión",
+    "prioridad": "Alta",
+    "estado": "Verificada",
+    "dependencias": [],
+    "archivos": [
+      "supabase/functions/growth-cycle/optimizer.ts",
+      "supabase/functions/growth-cycle/controller.ts",
+      "crecimiento.js",
+      "isla-saona.html",
+      "saona-vip-4-playas.html",
+      "tests/growth-optimizer.ts",
+      "tests/saona-seo.py"
+    ],
+    "criterios_aceptacion": [
+      "Plan con datos reales y mínimos de muestras; no inferir ceros ni indexación; enlaces y traducción sin afectar reservas"
+    ],
+    "pruebas_requeridas": [
+      "14 casos del controlador/optimizer con adaptador Node de Deno",
+      "tests/catalog.py",
+      "tests/saona-seo.py",
+      "tests/studio-panel.mjs",
+      "CI y comprobación de enlace público"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-21T09:18:19-04:00",
+    "siguiente_accion": "No repetir cambios; activar por AI4-EDGE y observar datos reales."
+  },
+  {
+    "id": "AI4-EDGE",
+    "modulo": "ai-core",
+    "descripcion": "Activar motor comercial AI 4.0 en la función Edge growth-cycle",
+    "prioridad": "Alta",
+    "estado": "Bloqueada",
+    "dependencias": [
+      "AI4-CODE"
+    ],
+    "archivos": [
+      "supabase/functions/growth-cycle",
+      "supabase/GROWTH.md"
+    ],
+    "criterios_aceptacion": [
+      "Autorización específica de sustitución de función de producción; conservar JWT y Cron; código exacto de Git; observar ciclo ordinario"
+    ],
+    "pruebas_requeridas": [
+      "Comprobar estado/versión/igualdad de archivos y próximo ciclo normal"
+    ],
+    "bloqueos": [
+      "Control de seguridad requiere autorización específica del propietario; no desplegar por vías alternativas"
+    ],
+    "actualizada": "2026-12-21T09:18:19-04:00",
+    "siguiente_accion": "Tras autorización explícita, revisar salud y desplegar código aprobado; verificar JWT y versión. Sin forzar ciclo ni introducir Cron."
   }
 ]

@@ -398,6 +398,41 @@
       "fecha": "2026-12-21T08:51:04-04:00",
       "resultado": "Correcta",
       "detalle": "Automatización diaria existente actualizada y releída: identificador exacto del repositorio con punto final y seguimiento de Saona. Horario conservado."
+    },
+    {
+      "id": "AI4-CTRL",
+      "modulo": "ai-core",
+      "resultado": "Correcta",
+      "fecha": "2026-12-21T09:18:19-04:00",
+      "detalle": "14/14 casos, Node 24 con adaptador local de Deno; fixtures del repositorio, Google simulado. No ejecución real AI 4.0."
+    },
+    {
+      "id": "AI4-PANEL",
+      "modulo": "control-center",
+      "resultado": "Correcta",
+      "fecha": "2026-12-21T09:18:19-04:00",
+      "detalle": "Panel privado, sesión, DOM simulado y compatibilidad."
+    },
+    {
+      "id": "AI4-I18N",
+      "modulo": "seo",
+      "resultado": "Correcta",
+      "fecha": "2026-12-21T09:18:19-04:00",
+      "detalle": "build.py: 96 páginas públicas, seis rutas privadas, 0 cadenas sin traducir; catalog.py correcto; 12 fichas Saona probadas."
+    },
+    {
+      "id": "AI4-LIVE",
+      "modulo": "seo",
+      "resultado": "Correcta",
+      "fecha": "2026-12-21T09:18:19-04:00",
+      "detalle": "Sitio público Saona español muestra nuevos enlaces a precios y VIP; clic llega a #precios, conserva cotización y precios. CI 50808593924 exitosa."
+    },
+    {
+      "id": "AI4-EDGE-LIVE",
+      "modulo": "ai-core",
+      "resultado": "Pendiente",
+      "fecha": "2026-12-21T09:18:19-04:00",
+      "detalle": "Supabase v14 sigue activo, JWT true; sustitución 4.0 bloqueada pendiente de autorización específica. API Google y panel autenticado no verificados."
     }
   ],
   "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."
