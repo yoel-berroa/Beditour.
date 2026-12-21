@@ -1,15 +1,15 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-20T20:15:30-04:00
+- Fecha: 2026-12-20T20:24:04-04:00
 - Rama: main
-- Último commit base verificado: `fb77ecca7eb30ed669a57aa8435a6b72522527ea` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Beditours AI 3.0 desplegado: plan de ocho temas, prioridad con evidencia, borradores breves privados sin repetir ruta en 30 días, archivo, portadas compuestas y desglose de consultas por idioma. Investigación diaria actualizada a las 06:15 RD; sin coste nuevo ni cambios de reserva o Cron.
+- Último commit base verificado: `6b605ad0aa4271bb5efbdaaed2a04ead76a5d601` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Autorización del propietario para publicar nuevas guías automáticamente. Hasta una guía por día RD con sus seis idiomas al superar controles editoriales. Se conserva reserva semanal para mejoras de guías anteriores.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmación/rechazo de reservas privadas directamente desde el bot
-- Archivos modificados: admin-reservas.html, crecimiento.js, supabase/functions/growth-cycle/controller.ts, supabase/functions/growth-cycle/studio.ts, tests/growth-controller.ts, tests/studio-panel.mjs, tests/studio-ui.py, supabase/STUDIO-3.md, .devcore/
-- Cambios: Beditours AI 3.0 desplegado: plan de ocho temas, prioridad con evidencia, borradores breves privados sin repetir ruta en 30 días, archivo, portadas compuestas y desglose de consultas por idioma. Investigación diaria actualizada a las 06:15 RD; sin coste nuevo ni cambios de reserva o Cron.
+- Archivos modificados: supabase/GROWTH.md, supabase/STUDIO-3.md, supabase/functions/growth-cycle/controller.ts, supabase/functions/growth-cycle/studio.ts, crecimiento.js, admin-reservas.html, scripts/i18n/publicaciones.json, tests/growth-controller.ts, tests/catalog.py, .devcore/
+- Cambios: Autorización del propietario para publicar nuevas guías automáticamente. Hasta una guía por día RD con sus seis idiomas al superar controles editoriales. Se conserva reserva semanal para mejoras de guías anteriores.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
-- Despliegue: Cloudflare y CI exitosos. Growth-cycle v12 ACTIVE, cinco archivos iguales al commit y JWT conservado. Un solo coordinador activo. Último ciclo 20:00 RD anterior al despliegue. Verificar siguiente lectura 21:00 y la investigación de las 06:15. Panel probado con DOM simulado, Chromium local incompleto.
+- Despliegue: Growth-cycle v13 ACTIVE, JWT y cinco archivos verificados, CI y Cloudflare correctos. Tarea diaria habilitada, texto y horario verificados para 21/12 06:15 RD. Primera alta real pendiente. Sin cambios de negocio, facturación ni cron.
 - Siguiente acción exacta: Reutilizar manage privado con una interfaz de servicio restringida; diseñar intentos de confirmación idempotentes y probar antes de permitir escrituras.
 - Archivos de continuación: .github/beditours-notifications/operations.ts, admin-reservas.html
 - Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-04: Esperar ventana editorial autorizada y siguiente ciclo del 20-dic 16:17 RD; no forzar publicaciones; OP-05: Autorización del propietario para fuentes externas aún no conectadas; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal; AI3-01: Esperar al ciclo ordinario y primer informe diario sin forzar ejecuciones

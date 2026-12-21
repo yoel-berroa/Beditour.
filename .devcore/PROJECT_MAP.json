@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "base_commit": "fb77ecca7eb30ed669a57aa8435a6b72522527ea",
+  "base_commit": "6b605ad0aa4271bb5efbdaaed2a04ead76a5d601",
   "modules": [
     {
       "id": "ai-core",
       "nombre": "BEDITOURS AI 3.0",
       "proposito": "Coordinar crecimiento orgánico y sus motores",
-      "estado": "Cloudflare y CI exitosos. Growth-cycle v12 ACTIVE, cinco archivos iguales al commit y JWT conservado. Un solo coordinador activo. Último ciclo 20:00 RD anterior al despliegue. Verificar siguiente lectura 21:00 y la investigación de las 06:15. Panel probado con DOM simulado, Chromium local incompleto.",
+      "estado": "Autorización del propietario para publicar nuevas guías automáticamente. Hasta una guía por día RD con sus seis idiomas al superar controles editoriales. Se conserva reserva semanal para mejoras de guías anteriores. Growth-cycle v13 ACTIVE, JWT y cinco archivos verificados, CI y Cloudflare correctos. Tarea diaria habilitada, texto y horario verificados para 21/12 06:15 RD. Primera alta real pendiente. Sin cambios de negocio, facturación ni cron.",
       "archivos": [
         "supabase/functions/growth-cycle",
         "crecimiento.js",
@@ -62,8 +62,8 @@
         "tests/studio-panel.mjs",
         "tests/studio-ui.py"
       ],
-      "ultima_modificacion": "2026-12-20T20:15:30-04:00",
-      "ultima_verificacion": "2026-12-20T20:15:30-04:00",
+      "ultima_modificacion": "2026-12-20T20:24:04-04:00",
+      "ultima_verificacion": "2026-12-20T20:24:04-04:00",
       "tareas_pendientes": [
         "OP-05",
         "AI3-01"
@@ -73,13 +73,13 @@
         "supabase/GROWTH.md",
         "supabase/INFORME-AI-2.0.md"
       ],
-      "base_commit": "fb77ecca7eb30ed669a57aa8435a6b72522527ea"
+      "base_commit": "6b605ad0aa4271bb5efbdaaed2a04ead76a5d601"
     },
     {
       "id": "seo",
       "nombre": "SEO y guías",
       "proposito": "Contenido informativo, sitemap, medición y evidencias de indexación",
-      "estado": "90 páginas públicas, motor 3.0 y análisis por idioma de la muestra de Search Console cuando esté disponible. Se conserva publicación restringida.",
+      "estado": "Autorización del propietario para publicar nuevas guías automáticamente. Hasta una guía por día RD con sus seis idiomas al superar controles editoriales. Se conserva reserva semanal para mejoras de guías anteriores. Growth-cycle v13 ACTIVE, JWT y cinco archivos verificados, CI y Cloudflare correctos. Tarea diaria habilitada, texto y horario verificados para 21/12 06:15 RD. Primera alta real pendiente. Sin cambios de negocio, facturación ni cron.",
       "archivos": [
         "guias.html",
         "sitemap.xml",
@@ -102,7 +102,8 @@
         "fr",
         "pt",
         "it",
-        "de"
+        "de",
+        "scripts/i18n/publicaciones.json"
       ],
       "componentes": [
         "guias.html",
@@ -163,8 +164,8 @@
         "tests/growth_ui.py",
         "tests/catalog.py"
       ],
-      "ultima_modificacion": "2026-12-20T20:15:30-04:00",
-      "ultima_verificacion": "2026-12-20T20:15:30-04:00",
+      "ultima_modificacion": "2026-12-20T20:24:04-04:00",
+      "ultima_verificacion": "2026-12-20T20:24:04-04:00",
       "tareas_pendientes": [
         "OP-05",
         "AI3-01"
@@ -173,7 +174,7 @@
       "documentacion_reutilizada": [
         "supabase/GROWTH.md"
       ],
-      "base_commit": "fb77ecca7eb30ed669a57aa8435a6b72522527ea"
+      "base_commit": "6b605ad0aa4271bb5efbdaaed2a04ead76a5d601"
     },
     {
       "id": "social-ai",

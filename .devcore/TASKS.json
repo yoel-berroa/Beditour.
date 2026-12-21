@@ -554,5 +554,36 @@
     ],
     "actualizada": "2026-12-20T20:15:30-04:00",
     "siguiente_accion": "Comprobar en bt_growth.runs el estado y studio de un ciclo posterior a las 20:15 RD. Verificar informe del 21/12 06:15 y panel con sesión del propietario."
+  },
+  {
+    "id": "AI3-02",
+    "modulo": "seo",
+    "descripcion": "Autorizar y habilitar publicación de nuevas guías",
+    "prioridad": "Alta",
+    "estado": "Verificada",
+    "dependencias": [],
+    "archivos": [
+      "supabase/GROWTH.md",
+      "supabase/STUDIO-3.md",
+      "supabase/functions/growth-cycle/controller.ts",
+      "supabase/functions/growth-cycle/studio.ts",
+      "crecimiento.js",
+      "admin-reservas.html",
+      "scripts/i18n/publicaciones.json",
+      "tests/growth-controller.ts",
+      "tests/catalog.py"
+    ],
+    "criterios_aceptacion": [
+      "Tarea activa con aprobación permanente para guías en seis idiomas, inventario dinámico, prueba de alta simulada"
+    ],
+    "pruebas_requeridas": [
+      "tests/growth-controller.ts",
+      "tests/catalog.py",
+      "tests/studio-panel.mjs",
+      "Verificar automatización y función desplegada"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-20T20:24:04-04:00",
+    "siguiente_accion": "Observar primera alta en ciclo ordinario. Aplicar procedimiento inicial de supabase/GROWTH.md."
   }
 ]

@@ -79,6 +79,11 @@
       "id": "LIMIT-16",
       "estado": "Abierta",
       "descripcion": "Pendientes primer resultado programado 3.0, informe diario y panel autenticado. Sin Chromium local. Ocho temas predefinidos, fotos de catálogo y borradores privados; no habilita publicación diaria ni mide recomendaciones de IA sin evidencia."
+    },
+    {
+      "id": "LIMIT-17",
+      "estado": "Abierta",
+      "descripcion": "Pendiente primer alta automática en producción. Las rutas nuevas no están incluidas en la lista de medición interna de bt_growth.signal. Sin medición de estas sesiones hasta ampliar la lista."
     }
   ]
 }
