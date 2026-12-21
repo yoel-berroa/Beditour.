@@ -102,8 +102,13 @@
     },
     {
       "id": "AI4-EDGE-AUTH",
+      "estado": "Resuelta",
+      "descripcion": "Autorización explícita recibida y despliegue vía conector Supabase completado, v15 ACTIVE con JWT y seis archivos exactos."
+    },
+    {
+      "id": "AI4-FIRST-RUN",
       "estado": "Abierta",
-      "descripcion": "Versión 4.0 compilada y main verificado. Control de seguridad bloqueó sustitución de Edge en producción; v14/3.0 activo. Requiere aprobación específica, no intentar vías alternativas. GSC aún sin OAuth de lectura."
+      "descripcion": "Primer ciclo normal AI 4.0 pendiente de verificar; API GSC sigue sin conectar. No inferir datos de rendimiento ni repetir indexaciones."
     }
   ],
   "ultima_revision_samana": {

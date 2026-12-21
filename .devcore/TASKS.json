@@ -775,7 +775,7 @@
     "modulo": "ai-core",
     "descripcion": "Activar motor comercial AI 4.0 en la función Edge growth-cycle",
     "prioridad": "Alta",
-    "estado": "Bloqueada",
+    "estado": "Desplegada",
     "dependencias": [
       "AI4-CODE"
     ],
@@ -790,9 +790,9 @@
       "Comprobar estado/versión/igualdad de archivos y próximo ciclo normal"
     ],
     "bloqueos": [
-      "Control de seguridad requiere autorización específica del propietario; no desplegar por vías alternativas"
+      "Primer ciclo 4.0 programado aún no observado"
     ],
-    "actualizada": "2026-12-21T09:18:19-04:00",
-    "siguiente_accion": "Tras autorización explícita, revisar salud y desplegar código aprobado; verificar JWT y versión. Sin forzar ciclo ni introducir Cron."
+    "actualizada": "2026-12-21T09:21:51-04:00",
+    "siguiente_accion": "Consultar próximo ciclo normal: result.engineVersion=4.0, optimization presente, estado y presupuesto. No forzar ejecuciones. OP-05 sigue pendiente."
   }
 ]

@@ -430,9 +430,16 @@
     {
       "id": "AI4-EDGE-LIVE",
       "modulo": "ai-core",
+      "resultado": "Correcta",
+      "fecha": "2026-12-21T09:21:51-04:00",
+      "detalle": "Supabase v15 ACTIVE, JWT true, seis archivos exactos al código. Último ciclo aún 3.0; validación de ejecución separada."
+    },
+    {
+      "id": "AI4-CYCLE-LIVE",
+      "modulo": "ai-core",
       "resultado": "Pendiente",
-      "fecha": "2026-12-21T09:18:19-04:00",
-      "detalle": "Supabase v14 sigue activo, JWT true; sustitución 4.0 bloqueada pendiente de autorización específica. API Google y panel autenticado no verificados."
+      "fecha": "2026-12-21T09:21:51-04:00",
+      "detalle": "Primer ciclo ordinario AI 4.0 previsto 10:00 RD; no forzar ni afirmar resultado, observar engineVersion y optimization."
     }
   ],
   "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."

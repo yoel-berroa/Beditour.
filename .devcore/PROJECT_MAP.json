@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "base_commit": "2b731beccc3eb8e7f75d5d3509342a63b783f76b",
+  "base_commit": "b21dcd627d237cffcafb28a19054fe3727367e06",
   "modules": [
     {
       "id": "ai-core",
-      "nombre": "BEDITOURS AI 4.0 (código); AI 3.0 (ejecución)",
+      "nombre": "BEDITOURS AI 4.0",
       "proposito": "Coordinar crecimiento orgánico y sus motores",
-      "estado": "AI 4.0 probado en código y main; AI 3.0 v14 activo hasta aprobación de despliegue; GSC API pendiente.",
+      "estado": "Growth-cycle v15 ACTIVE y JWT true; 6/6 archivos exactos. Primer ciclo 4.0 pendiente; fuente GSC sin OAuth.",
       "archivos": [
         "supabase/functions/growth-cycle",
         "crecimiento.js",
@@ -65,8 +65,8 @@
         "tests/studio-ui.py",
         "tests/growth-optimizer.ts"
       ],
-      "ultima_modificacion": "2026-12-21T09:18:19-04:00",
-      "ultima_verificacion": "2026-12-21T09:18:19-04:00",
+      "ultima_modificacion": "2026-12-21T09:21:51-04:00",
+      "ultima_verificacion": "2026-12-21T09:21:51-04:00",
       "tareas_pendientes": [
         "OP-05",
         "AI3-01",
@@ -77,13 +77,13 @@
         "supabase/GROWTH.md",
         "supabase/INFORME-AI-2.0.md"
       ],
-      "base_commit": "2b731beccc3eb8e7f75d5d3509342a63b783f76b"
+      "base_commit": "b21dcd627d237cffcafb28a19054fe3727367e06"
     },
     {
       "id": "seo",
       "nombre": "SEO y guías",
       "proposito": "Contenido informativo, sitemap, medición y evidencias de indexación",
-      "estado": "12 fichas Saona regular/VIP en seis idiomas con enlaces de conversión verificados. Saona ES en vivo con acceso #precios. Solicitud de indexación aceptada previamente; inclusión y API pendientes.",
+      "estado": "12 fichas Saona regular/VIP en seis idiomas con enlaces de conversión verificados. Saona ES en vivo con acceso #precios. Solicitud de indexación aceptada previamente; inclusión y API pendientes. Motor AI 4.0 desplegado; falta observar primer ciclo real.",
       "archivos": [
         "guias.html",
         "sitemap.xml",
@@ -173,8 +173,8 @@
         "tests/saona-seo.py",
         "tests/growth-optimizer.ts"
       ],
-      "ultima_modificacion": "2026-12-21T09:18:19-04:00",
-      "ultima_verificacion": "2026-12-21T09:18:19-04:00",
+      "ultima_modificacion": "2026-12-21T09:21:51-04:00",
+      "ultima_verificacion": "2026-12-21T09:21:51-04:00",
       "tareas_pendientes": [
         "OP-05",
         "AI3-01",
@@ -184,7 +184,7 @@
       "documentacion_reutilizada": [
         "supabase/GROWTH.md"
       ],
-      "base_commit": "2b731beccc3eb8e7f75d5d3509342a63b783f76b"
+      "base_commit": "b21dcd627d237cffcafb28a19054fe3727367e06"
     },
     {
       "id": "social-ai",

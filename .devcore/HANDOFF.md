@@ -1,15 +1,15 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-21T09:18:19-04:00
+- Fecha: 2026-12-21T09:21:51-04:00
 - Rama: main
-- Último commit base verificado: `2b731beccc3eb8e7f75d5d3509342a63b783f76b` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: AI 4.0 comercial: código y mejoras de navegación en main; página Saona en vivo verificada, 12 fichas localizadas comprobadas, 96 URL públicas, traducciones completas. El motor de producción sigue en 3.0 (Edge v14 ACTIVE con JWT); despliegue 4.0 pendiente de autorización específica. GSC API sin conexión. No se alteraron tarifas, reservas, Cron ni presupuesto.
+- Último commit base verificado: `b21dcd627d237cffcafb28a19054fe3727367e06` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Propietario autorizó expresamente el reemplazo de growth-cycle. Supabase v15 ACTIVE, JWT true; los seis archivos coinciden exactamente con el commit de producto 2b731be. Salud previa: DB 16.78 MB, 3 Cron activos, 0 ejecuciones en curso. Último ciclo normal 09:00 RD (3.0, ok); primer ciclo 4.0 previsto 10:00 RD, todavía no observado. Search Console API continúa sin conexión. Sin cambios a reservas, precios, base de datos de negocio, Cron o presupuesto.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmación/rechazo de reservas privadas directamente desde el bot
-- Archivos modificados: supabase/functions/growth-cycle/, crecimiento.js, admin-reservas.html, index.html, isla-saona.html, saona-vip-4-playas.html, en/, fr/, pt/, it/, de/, scripts/i18n/translations.json, tests/, supabase/GROWTH.md, supabase/STUDIO-3.md, .devcore/
-- Cambios: Oportunidades de búsqueda, priorización, embudo, móvil y panel privado. Enlaces descriptivos y acceso a precios; traducciones ES/EN/FR/PT/IT/DE.
+- Archivos modificados: .devcore/
+- Cambios: Despliegue autorizado de growth-cycle v15, mismos JWT, límites y Cron. Memoria de cierre.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
-- Despliegue: Git main 2b731beccc3eb8e7f75d5d3509342a63b783f76b; CI 50808593924 exitosa; página pública Saona verificada con acceso a #precios. Supabase v14 sin cambio.
+- Despliegue: Supabase growth-cycle v15 ACTIVE: 6/6 archivos idénticos; primer ciclo normal pendiente. Sitio Saona verificado y CI 50808593924 exitosa.
 - Siguiente acción exacta: Reutilizar manage privado con una interfaz de servicio restringida; diseñar intentos de confirmación idempotentes y probar antes de permitir escrituras.
 - Archivos de continuación: .github/beditours-notifications/operations.ts, admin-reservas.html
-- Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-04: Esperar ventana editorial autorizada y siguiente ciclo del 20-dic 16:17 RD; no forzar publicaciones; OP-05: Autorización del propietario para fuentes externas aún no conectadas; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal; AI3-01: Verificar el siguiente informe con acceso correcto al repositorio y el panel con sesión del propietario; SEO-SAONA-02: Google aún no confirma inclusión; esperar rastreo normal; AI4-EDGE: Control de seguridad requiere autorización específica del propietario; no desplegar por vías alternativas
+- Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-04: Esperar ventana editorial autorizada y siguiente ciclo del 20-dic 16:17 RD; no forzar publicaciones; OP-05: Autorización del propietario para fuentes externas aún no conectadas; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal; AI3-01: Verificar el siguiente informe con acceso correcto al repositorio y el panel con sesión del propietario; SEO-SAONA-02: Google aún no confirma inclusión; esperar rastreo normal; AI4-EDGE: Primer ciclo 4.0 programado aún no observado
