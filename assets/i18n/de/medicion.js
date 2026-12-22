@@ -2,6 +2,29 @@
 (()=>{
  'use strict';
  const page=location.pathname.replace(/^\/(en|fr|pt|it|de)(?=\/|$)/,'').replace(/\.html$/,'').replace(/^\/index$/,'/');
+ // Dispositivos del propietario: ?no-contar=1 los excluye de las estadísticas y ?no-contar=0 los vuelve a incluir.
+ try{
+  const mark=new URLSearchParams(location.search).get('no-contar');
+  if(mark==='1')localStorage.setItem('beditours.propio','1');
+  if(mark==='0')localStorage.removeItem('beditours.propio');
+  const own=localStorage.getItem('beditours.propio')==='1';
+  if(mark==='1'||mark==='0'){
+   const note=document.createElement('p');note.id='bt-no-contar';note.setAttribute('role','status');
+   note.textContent=own?'✅ Este dispositivo ya no se cuenta en las estadísticas.':'Este dispositivo vuelve a contarse en las estadísticas.';
+   note.style.cssText='position:sticky;top:0;z-index:9999;margin:0;padding:14px;text-align:center;font:700 16px system-ui;background:#087567;color:#fff';
+   document.body.prepend(note);
+  }
+  if(own){
+   // El contador de Cloudflare lo inserta la red después de este archivo; se bloquea solo su envío.
+   const counter=u=>String(u&&u.url||u).includes('/cdn-cgi/rum');
+   const beacon=navigator.sendBeacon?.bind(navigator),get=window.fetch.bind(window),open=XMLHttpRequest.prototype.open,send=XMLHttpRequest.prototype.send;
+   if(beacon)navigator.sendBeacon=(u,d)=>counter(u)||beacon(u,d);
+   window.fetch=(u,o)=>counter(u)?Promise.resolve(new Response(null,{status:204})):get(u,o);
+   XMLHttpRequest.prototype.open=function(m,u,...rest){this.btSkip=counter(u);return open.call(this,m,u,...rest)};
+   XMLHttpRequest.prototype.send=function(body){if(!this.btSkip)return send.call(this,body)};
+   return;
+  }
+ }catch{}
  if(navigator.globalPrivacyControl||navigator.doNotTrack==='1'||navigator.webdriver||/bot|spider|crawler|lighthouse|headless/i.test(navigator.userAgent)
    ||new URLSearchParams(location.search).has('sandbox')||['/admin-reservas','/pago'].includes(page))return;
  const storage='beditours.analitica.1',id='beditours.visita.1';

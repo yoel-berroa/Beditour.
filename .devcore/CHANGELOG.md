@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-22: Dispositivos del propietario excluibles de las estadísticas: /?no-contar=1 (y =0 para revertir) bloquea en medicion.js el envío del contador de Cloudflare y la medición propia.
 - 2026-12-22: Carrusel «Reseñas destacadas de Google» (resenas.js) con 11 reseñas de 5 estrellas elegidas por el propietario; texto original, solo nombre, sin fotos; «[…]» donde la captura venía cortada.
 - 2026-12-22: Reseñas de Google (autorizado): sección «Opiniones en Google» (ver y dejar reseña) en portada y páginas de excursiones; Telegram pregunta al día siguiente de cada excursión si se pide la reseña (correo en el idioma del cliente, WhatsApp manual solo con consentimiento, o No). Migración 20261222052000; sin cron nuevo; canceladas y reservas de delfines/barcos sin confirmar quedan fuera.
 - 2026-12-22: Samaná: itinerario de 10 pasos relatado por el propietario (igual en ambas versiones; ballenas solo en temporada) con galería por parada, fotos entregadas por el propietario más las existentes; 6 idiomas. El propietario confirmó permiso de todas las fotos y que el desayuno está incluido.
