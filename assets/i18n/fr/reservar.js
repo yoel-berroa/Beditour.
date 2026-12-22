@@ -79,11 +79,7 @@
     const note=$('bt-status');
     if(!/^\+[1-9]\d{6,14}$/.test(body.whatsapp)){note.textContent="Indiquez l'indicatif. Exemple : +1 809 000 0000.";$('bt-phone').focus();return}
     if(body.customer_name.split(/\s+/).length<2){note.textContent="Saisissez votre prénom et nom.";$('bt-name').focus();return}
-    if(boat){
-      if(data.get('regreso')<=data.get('salida')){note.textContent=$('bt-time-error').textContent;$('bt-return').focus();return}
-      const plan=String(data.get('plan')||'').replace(/\s+/g,' ').trim();
-      body.notes+='\nDestino: '+data.get('destino')+' · Salida: '+data.get('salida')+' · Regreso: '+data.get('regreso')+(plan?' · Tiempo en cada lugar: '+plan:'');
-    }
+    if(boat)body.notes+='\nDestino: '+data.get('destino');
     const signature=JSON.stringify(body);
     if(!last||signature!==last.signature)last={signature,id:crypto.randomUUID()};
     busy=true;note.textContent='';submit.textContent="Enregistrement…";
@@ -101,7 +97,7 @@
       $('bt-detail').textContent=[tourName+' · '+body.excursion_date.split('-').reverse().join('/'), "Personnes : "+saved.passenger_count+' · '+usd(saved.total_usd),"Réservation : "+status,"Paiement : "+method+' · '+(saved.payment_status==='paid'?"Payé":"En attente")].join('\n');
       if(boat){
         $('bt-detail').textContent=[tourName+' · '+body.excursion_date.split('-').reverse().join('/'),"Personnes : "+saved.passenger_count+' · '+usd(saved.total_usd),
-          "Acompte après approbation (40 %) : "+usd(saved.total_usd*2/5),"Solde après acompte (60 %) : "+usd(saved.total_usd*3/5)].join('\n')+'\n'+data.get('destino')+' · '+data.get('salida')+' – '+data.get('regreso');
+          "Acompte après approbation (40 %) : "+usd(saved.total_usd*2/5),"Solde après acompte (60 %) : "+usd(saved.total_usd*3/5)].join('\n')+'\n'+data.get('destino');
         if(saved.tracking){
           const track=$('bt-track'),copy=$('bt-copy-track');
           track.href='/fr/pago#solicitud='+saved.tracking;track.hidden=false;

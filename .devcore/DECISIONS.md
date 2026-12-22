@@ -67,4 +67,4 @@ Del 15/1 al 30/3 (fecha de la actividad) solo se vende «con avistamiento de bal
 
 ## Excursiones privadas personalizables (orden del propietario, 21/12/2026)
 
-Lancha y barco privado: el cliente elige Isla Saona o Isla Catalina, hora de salida, hora de regreso y (opcional) tiempo en cada lugar. Se guarda en las observaciones de la reserva; lo ve el administrador en el panel y en su correo. Precios por grupo sin cambios para ambos destinos.
+Lancha y barco privado: en el formulario el cliente solo elige Isla Saona o Isla Catalina (queda en observaciones). NO pedir horarios ni duraciones en formularios: el propietario sugiere la hora de salida por WhatsApp después de la reserva y el tiempo en cada lugar se decide durante la excursión. Precios por grupo sin cambios.

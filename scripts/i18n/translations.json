@@ -7490,13 +7490,6 @@
       "it": "US$125 adulto · US$70 bambino",
       "de": "125 US$ Erwachsene · 70 US$ Kind"
     },
-    "Excursión 100 % personalizable: elige Isla Saona o Isla Catalina, la hora de salida y de regreso y cuánto tiempo estarás en cada lugar.": {
-      "en": "100% customisable excursion: choose Saona Island or Catalina Island, your departure and return times and how long you spend at each place.",
-      "fr": "Excursion 100 % personnalisable : choisissez l’île Saona ou l’île Catalina, l’heure de départ et de retour et le temps passé à chaque endroit.",
-      "pt": "Passeio 100 % personalizável: escolha a Ilha Saona ou a Ilha Catalina, a hora de partida e de regresso e quanto tempo fica em cada lugar.",
-      "it": "Escursione personalizzabile al 100 %: scegli Isola Saona o Isola Catalina, l’orario di partenza e di rientro e quanto restare in ogni posto.",
-      "de": "100 % individueller Ausflug: Wählen Sie Insel Saona oder Insel Catalina, Abfahrts- und Rückkehrzeit und die Dauer an jedem Ort."
-    },
     "Diseña tu excursión": {
       "en": "Design your excursion",
       "fr": "Composez votre excursion",
@@ -7553,12 +7546,19 @@
       "it": "Posso personalizzare la mia escursione privata?",
       "de": "Kann ich meinen privaten Ausflug individuell gestalten?"
     },
-    "Sí, es 100 % personalizable: eliges Isla Saona o Isla Catalina, la hora de salida y de regreso y cuánto tiempo estarás en cada lugar.": {
-      "en": "Yes, it is 100% customisable: you choose Saona Island or Catalina Island, the departure and return times and how long you spend at each place.",
-      "fr": "Oui, elle est 100 % personnalisable : vous choisissez l’île Saona ou l’île Catalina, l’heure de départ et de retour et le temps passé à chaque endroit.",
-      "pt": "Sim, é 100 % personalizável: escolhe a Ilha Saona ou a Ilha Catalina, a hora de partida e de regresso e quanto tempo fica em cada lugar.",
-      "it": "Sì, è personalizzabile al 100 %: scegli Isola Saona o Isola Catalina, l’orario di partenza e di rientro e quanto restare in ogni posto.",
-      "de": "Ja, zu 100 %: Sie wählen Insel Saona oder Insel Catalina, Abfahrts- und Rückkehrzeit und die Dauer an jedem Ort."
+    "Excursión 100 % personalizable: elige Isla Saona o Isla Catalina. Después de reservar te sugerimos la hora de salida por WhatsApp, y el tiempo en cada lugar lo decides durante la excursión.": {
+      "en": "100% customisable excursion: choose Saona Island or Catalina Island. After booking we suggest the departure time on WhatsApp, and you decide how long to stay at each place during the excursion.",
+      "fr": "Excursion 100 % personnalisable : choisissez l’île Saona ou l’île Catalina. Après la réservation, nous vous proposons l’heure de départ sur WhatsApp, et vous décidez du temps à chaque endroit pendant l’excursion.",
+      "pt": "Passeio 100 % personalizável: escolha a Ilha Saona ou a Ilha Catalina. Depois de reservar, sugerimos a hora de partida pelo WhatsApp, e o tempo em cada lugar decide-o durante o passeio.",
+      "it": "Escursione personalizzabile al 100 %: scegli Isola Saona o Isola Catalina. Dopo la prenotazione ti suggeriamo l’orario di partenza su WhatsApp, e quanto restare in ogni posto lo decidi durante l’escursione.",
+      "de": "100 % individueller Ausflug: Wählen Sie Insel Saona oder Insel Catalina. Nach der Buchung schlagen wir die Abfahrtszeit per WhatsApp vor, und wie lange Sie an jedem Ort bleiben, entscheiden Sie während des Ausflugs."
+    },
+    "Sí, es 100 % personalizable: eliges Isla Saona o Isla Catalina al reservar. Después te sugerimos la hora de salida por WhatsApp, coordinamos el regreso, y el tiempo en cada lugar lo decides durante la excursión.": {
+      "en": "Yes, it is 100% customisable: you choose Saona Island or Catalina Island when booking. We then suggest the departure time on WhatsApp and arrange the return, and you decide how long to stay at each place during the excursion.",
+      "fr": "Oui, elle est 100 % personnalisable : vous choisissez l’île Saona ou l’île Catalina à la réservation. Nous vous proposons ensuite l’heure de départ sur WhatsApp, convenons du retour, et vous décidez du temps à chaque endroit pendant l’excursion.",
+      "pt": "Sim, é 100 % personalizável: escolhe a Ilha Saona ou a Ilha Catalina ao reservar. Depois sugerimos a hora de partida pelo WhatsApp, combinamos o regresso, e o tempo em cada lugar decide-o durante o passeio.",
+      "it": "Sì, è personalizzabile al 100 %: scegli Isola Saona o Isola Catalina alla prenotazione. Poi ti suggeriamo l’orario di partenza su WhatsApp, concordiamo il rientro, e quanto restare in ogni posto lo decidi durante l’escursione.",
+      "de": "Ja, zu 100 %: Sie wählen bei der Buchung Insel Saona oder Insel Catalina. Danach schlagen wir die Abfahrtszeit per WhatsApp vor, stimmen die Rückkehr ab, und wie lange Sie an jedem Ort bleiben, entscheiden Sie während des Ausflugs."
     }
   },
   "dynamic": {

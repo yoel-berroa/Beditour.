@@ -56,3 +56,4 @@
 - 2026-12-21T21:50:00-04:00 · Publicada /guia-preguntas-frecuentes (seis idiomas) con respuestas y políticas confirmadas por el propietario (cancelación 24 h, anticipo privado 40 % no reembolsable, buggy, ballenas 15/1–30/3, almuerzo y entradas incluidos).
 - 2026-12-21T22:10:00-04:00 · Samaná: dos versiones por temporada (con ballenas US$125/70; sin ballenas US$105/65) en web, servidor y base.
 - 2026-12-21T22:20:00-04:00 · Privadas: elección de destino (Saona/Catalina), horarios y tiempo por lugar.
+- 2026-12-21T22:25:00-04:00 · Privadas: retirados horarios y duraciones del formulario; solo destino.
