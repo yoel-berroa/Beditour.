@@ -8245,6 +8245,20 @@
       "pt": "Buscamos você no hotel e seguimos por estrada até Bayahíbe, onde você embarca em um catamarã ou lancha. O transporte de volta está incluído.",
       "it": "Ti veniamo a prendere in hotel e raggiungiamo Bayahíbe su strada; lì ti imbarchi su un catamarano o un motoscafo. Il trasporto di ritorno è incluso.",
       "de": "Wir holen Sie am Hotel ab und fahren nach Bayahíbe, wo Sie an Bord eines Katamarans oder Schnellboots gehen. Der Rücktransport ist inbegriffen."
+    },
+    "¿A qué hora se regresa de Isla Saona?": {
+      "en": "What time do you get back from Saona Island?",
+      "fr": "À quelle heure revient-on de l’île Saona ?",
+      "pt": "A que horas se volta da Ilha Saona?",
+      "it": "A che ora si torna dall’isola Saona?",
+      "de": "Wann ist man von der Insel Saona zurück?"
+    },
+    "Normalmente estamos de regreso en tierra, en Bayahíbe, entre las 4:30 y las 5:30 p. m. Desde allí te llevamos por carretera a tu hotel.": {
+      "en": "We are usually back on land in Bayahíbe between 4:30 and 5:30 p.m. From there we drive you back to your hotel.",
+      "fr": "Nous sommes généralement de retour à terre, à Bayahíbe, entre 16 h 30 et 17 h 30. De là, nous vous ramenons à votre hôtel par la route.",
+      "pt": "Normalmente estamos de volta em terra, em Bayahíbe, entre 16h30 e 17h30. De lá, levamos você por estrada até o hotel.",
+      "it": "Di solito siamo di nuovo a terra, a Bayahíbe, tra le 16:30 e le 17:30. Da lì ti riportiamo in hotel su strada.",
+      "de": "Normalerweise sind wir zwischen 16:30 und 17:30 Uhr wieder an Land in Bayahíbe. Von dort fahren wir Sie zurück zu Ihrem Hotel."
     }
   },
   "dynamic": {
