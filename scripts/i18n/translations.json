@@ -7629,6 +7629,34 @@
       "pt": "Transporte terrestre privado, guia turístico, almoço buffet privado, champanhe, rum dominicano, vodka, a cerveja da sua preferência, frutas, água e refrigerantes. Um fotógrafo profissional acompanha-vos todo o dia; a compra das fotografias é opcional e não está incluída.",
       "it": "Trasporto terrestre privato, guida turistica, pranzo a buffet privato, champagne, rum dominicano, vodka, la birra che preferisci, frutta, acqua e bibite. Un fotografo professionista vi accompagna tutto il giorno; l’acquisto delle foto è facoltativo e non incluso.",
       "de": "Privater Landtransfer, Reiseleiter, privates Mittagsbuffet, Champagner, dominikanischer Rum, Wodka, Bier Ihrer Wahl, Obst, Wasser und Softdrinks. Ein professioneller Fotograf begleitet Sie den ganzen Tag; der Fotokauf ist freiwillig und nicht inbegriffen."
+    },
+    "Lancha privada a tu medida": {
+      "en": "Your own private speedboat",
+      "fr": "Votre vedette privée sur mesure",
+      "pt": "A sua lancha privada à medida",
+      "it": "Il tuo motoscafo privato su misura",
+      "de": "Ihr privates Schnellboot nach Maß"
+    },
+    "Saona o Catalina, a tu ritmo. Con almuerzo bufé, bebidas y fotógrafo (fotos opcionales aparte).": {
+      "en": "Saona or Catalina, at your own pace. With buffet lunch, drinks and a photographer (photos optional, extra).",
+      "fr": "Saona ou Catalina, à votre rythme. Avec déjeuner buffet, boissons et photographe (photos en option, en supplément).",
+      "pt": "Saona ou Catalina, ao seu ritmo. Com almoço buffet, bebidas e fotógrafo (fotografias opcionais à parte).",
+      "it": "Saona o Catalina, al tuo ritmo. Con pranzo a buffet, bevande e fotografo (foto facoltative a parte).",
+      "de": "Saona oder Catalina, in Ihrem Tempo. Mit Mittagsbuffet, Getränken und Fotograf (Fotos optional gegen Aufpreis)."
+    },
+    "Barco privado a tu medida": {
+      "en": "Your own private boat",
+      "fr": "Votre bateau privé sur mesure",
+      "pt": "O seu barco privado à medida",
+      "it": "La tua barca privata su misura",
+      "de": "Ihr privates Boot nach Maß"
+    },
+    "Saona o Catalina para celebrar juntos. Con almuerzo bufé, bebidas y fotógrafo (fotos opcionales aparte).": {
+      "en": "Saona or Catalina to celebrate together. With buffet lunch, drinks and a photographer (photos optional, extra).",
+      "fr": "Saona ou Catalina pour fêter ensemble. Avec déjeuner buffet, boissons et photographe (photos en option, en supplément).",
+      "pt": "Saona ou Catalina para celebrar juntos. Com almoço buffet, bebidas e fotógrafo (fotografias opcionais à parte).",
+      "it": "Saona o Catalina per festeggiare insieme. Con pranzo a buffet, bevande e fotografo (foto facoltative a parte).",
+      "de": "Saona oder Catalina zum gemeinsamen Feiern. Mit Mittagsbuffet, Getränken und Fotograf (Fotos optional gegen Aufpreis)."
     }
   },
   "dynamic": {

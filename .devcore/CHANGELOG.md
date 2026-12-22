@@ -58,3 +58,4 @@
 - 2026-12-21T22:20:00-04:00 · Privadas: elección de destino (Saona/Catalina), horarios y tiempo por lugar.
 - 2026-12-21T22:25:00-04:00 · Privadas: retirados horarios y duraciones del formulario; solo destino.
 - 2026-12-21T22:30:00-04:00 · Privadas: descripción con lo que incluyen, en seis idiomas.
+- 2026-12-21T22:35:00-04:00 · Portada: nuevos títulos y descripciones de las tarjetas privadas.
