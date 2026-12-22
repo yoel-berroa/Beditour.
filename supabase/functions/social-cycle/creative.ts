@@ -39,29 +39,43 @@ function fitText(r:Raster,a:Uint8Array,s:string,x:number,y:number,maxWidth:numbe
 function photoCrop(r:Raster,photo:Uint8Array,x:number,y:number,w:number,h:number){
  if(photo.length>6_000_000)throw Error("photo_too_large_for_transform");
  const d=decode(photo,{useTArray:true,formatAsRGBA:true,maxResolutionInMP:12,maxMemoryUsageInMB:104,tolerantDecoding:false});
- const scale=Math.max(w/d.width,h/d.height),ox=(d.width-w/scale)/2,oy=(d.height-h/scale)/2;
- // Conservative color correction and central crop; no alteration of people, objects or destination.
- for(let j=0;j<h;j++)for(let i=0;i<w;i++){const sx=clamp(Math.floor(ox+i/scale),0,d.width-1),sy=clamp(Math.floor(oy+j/scale),0,d.height-1);const q=(sy*d.width+sx)*4,p=((y+j)*r.width+x+i)*4;const l=0.213*d.data[q]+0.715*d.data[q+1]+0.072*d.data[q+2];for(let v=0;v<3;v++)r.data[p+v]=clamp(Math.round((l+(d.data[q+v]-l)*1.035-128)*1.025+129),0,255);r.data[p+3]=255}
+ const scale=Math.max(w/d.width,h/d.height),ox=(d.width-w/scale)/2,oy=(d.height-h/scale)/2,src=d.data;
+ // Interpolación bilineal (2x2 muestras al reducir mucho) para no producir dientes de sierra.
+ const n=scale<0.6?2:1,cols=new Int32Array(w*n*2),frac=new Float64Array(w*n);
+ for(let i=0;i<w;i++)for(let s=0;s<n;s++){const u=clamp(ox+(i+(s+.5)/n)/scale-.5,0,d.width-1),a=Math.floor(u),k=i*n+s;cols[k*2]=a*4;cols[k*2+1]=Math.min(a+1,d.width-1)*4;frac[k]=u-a}
+ const px=[0,0,0];
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+  px[0]=px[1]=px[2]=0;
+  for(let t=0;t<n;t++){const v=clamp(oy+(j+(t+.5)/n)/scale-.5,0,d.height-1),b=Math.floor(v),fv=v-b,r0=b*d.width*4,r1=Math.min(b+1,d.height-1)*d.width*4;
+   for(let s=0;s<n;s++){const k=i*n+s,c0=cols[k*2],c1=cols[k*2+1],fu=frac[k];
+    for(let ch=0;ch<3;ch++){const top=src[r0+c0+ch]+(src[r0+c1+ch]-src[r0+c0+ch])*fu,low=src[r1+c0+ch]+(src[r1+c1+ch]-src[r1+c0+ch])*fu;px[ch]+=top+(low-top)*fv}}}
+  // Conservative color correction and central crop; no alteration of people, objects or destination.
+  const p=((y+j)*r.width+x+i)*4,m=n*n,l=(0.213*px[0]+0.715*px[1]+0.072*px[2])/m;
+  for(let ch=0;ch<3;ch++)r.data[p+ch]=clamp(Math.round((l+(px[ch]/m-l)*1.035-128)*1.025+129),0,255);r.data[p+3]=255;
+ }
 }
 // Degradado oscuro para que el texto se lea sobre la fotografía.
 function shade(r:Raster,from:number,to:number,a0:number,a1:number){for(let y=from;y<to;y++){const k=a0+(a1-a0)*(y-from)/(to-from);for(let x=0,i=y*r.width*4;x<r.width;x++,i+=4)for(let v=0;v<3;v++)r.data[i+v]=Math.round(r.data[i+v]*(1-k)+C.deep[v]*k)}}
 // Publicación con foto real a pantalla completa. Sin precios (decisión del propietario).
 function photoDesign(r:Raster,a:Uint8Array,design:Design,photo:Uint8Array,vertical:boolean,slide:number){
  const W=r.width,H=r.height,es=design.language==="es";
+ // La composición se define a 720 px de ancho y se escala (publicación: 1080 px).
+ const k=W/720,z=(v:number)=>Math.round(v*k);
  photoCrop(r,photo,0,0,W,H);
  // En video se deja libre la franja inferior que tapa la interfaz de Instagram y TikTok.
- const bottom=vertical?H-240:H-36,top=bottom-390;
- shade(r,0,170,0.6,0);shade(r,top-90,top+90,0,0.72);shade(r,top+90,H,0.72,0.92);
- rect(r,40,36,86,7,C.gold);write(r,a,"BEDITOURS",40,90,32,"bold",C.white);
- let y=fitText(r,a,design.title,40,top+30,W-80,2,vertical?70:64,"bold",C.white)+28;
+ const bottom=H-z(vertical?240:36),top=bottom-z(465);
+ shade(r,0,z(170),0.6,0);shade(r,top-z(90),top+z(90),0,0.72);shade(r,top+z(90),H,0.72,0.92);
+ rect(r,z(40),z(36),z(86),z(7),C.gold);write(r,a,"BEDITOURS",z(40),z(90),z(32),"bold",C.white);
+ let y=fitText(r,a,design.title,z(40),top+z(30),W-z(80),2,z(vertical?70:64),"bold",C.white)+z(28);
  const line=vertical&&slide>0?design.tips[slide%design.tips.length]:design.tips.join(" · ");
- y=fitText(r,a,line,40,y,W-80,2,31,"regular",C.white)+30;
- const cta=es?"Reserva en beditours.com":"Book at beditours.com",cw=Math.round(measure(cta,30,"bold"))+52;
- rounded(r,40,y,cw,70,18,C.gold);write(r,a,cta,66,y+46,30,"bold",C.ink);
- write(r,a,"WhatsApp +1 829 977 2410",42,y+122,26,"regular",C.mint);
+ y=fitText(r,a,line,z(40),y,W-z(80),2,z(31),"regular",C.white)+z(30);
+ const cta=es?"Reserva en beditours.com":"Book at beditours.com",cw=Math.round(measure(cta,z(30),"bold"))+z(52);
+ rounded(r,z(40),y,cw,z(70),z(18),C.gold);write(r,a,cta,z(66),y+z(46),z(30),"bold",C.ink);
+ write(r,a,"WhatsApp +1 829 977 2410",z(42),y+z(122),z(26),"regular",C.mint);
 }
 export async function renderDesign(design:Design,vertical=false,photo?:Uint8Array,slide=0):Promise<Raster>{
- const a=await getAtlas(),W=720,H=vertical?1280:900,r=canvas(W,H);
+ // El video queda en 720x1280 (H.264 sin compresión); la publicación con foto sale en 1080x1350.
+ const a=await getAtlas(),big=!!photo&&!vertical,W=big?1080:720,H=vertical?1280:big?1350:900,r=canvas(W,H);
  if(photo){photoDesign(r,a,design,photo,vertical,slide);return r}
  // Restrained abstract graphic, not a photorealistic tourism image.
  circle(r,675,85,168,[23,116,108]);circle(r,705,50,105,[33,145,130]);rect(r,48,42,86,7,C.gold);
@@ -80,4 +94,4 @@ export async function renderDesign(design:Design,vertical=false,photo?:Uint8Arra
  const note=design.language==="es"?"DISEÑO ORIGINAL":"ORIGINAL DESIGN";write(r,a,note,720-48-measure(note,15,"regular"),H-36,15,"regular",C.mint);
  return r;
 }
-export async function makeGraphic(design:Design,photo?:Uint8Array){const r=await renderDesign(design,false,photo);return new Uint8Array(encode(r,83).data)}
+export async function makeGraphic(design:Design,photo?:Uint8Array){const r=await renderDesign(design,false,photo);return new Uint8Array(encode(r,photo?90:83).data)}

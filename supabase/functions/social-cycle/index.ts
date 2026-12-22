@@ -131,7 +131,7 @@ async function sitePhoto(topic:string,key:string,slide:number){
  try{
   const r=await fetch("https://beditours.com/assets/social/"+topic+"-"+n+".jpg",{signal:AbortSignal.timeout(8000),redirect:"error"});
   if(!r.ok||!r.headers.get("content-type")?.startsWith("image/jpeg"))return;
-  const b=new Uint8Array(await r.arrayBuffer());return b.length<=600000?b:undefined;
+  const b=new Uint8Array(await r.arrayBuffer());return b.length<=900000?b:undefined;
  }catch{return}
 }
 async function createNext(ticket:string){
@@ -276,8 +276,9 @@ async function sendToOwner(bytes:Uint8Array,video:boolean,caption:string){
  const form=new FormData();
  form.set("chat_id",chat);
  form.set("caption",("📲 Para subir a TikTok y estados de WhatsApp. Mantén pulsado el texto para copiarlo.\n\n"+caption).slice(0,1020));
- form.set(video?"video":"photo",new Blob([bytes as BlobPart],{type:video?"video/mp4":"image/jpeg"}),video?"beditours-video.mp4":"beditours-foto.jpg");
- try{const r=await fetch("https://api.telegram.org/bot"+token+(video?"/sendVideo":"/sendPhoto"),{method:"POST",body:form,signal:AbortSignal.timeout(20000)});return r.ok}catch{return false}
+ // La foto va como documento: Telegram no la recomprime y se descarga con toda la calidad.
+ form.set(video?"video":"document",new Blob([bytes as BlobPart],{type:video?"video/mp4":"image/jpeg"}),video?"beditours-video.mp4":"beditours-foto.jpg");
+ try{const r=await fetch("https://api.telegram.org/bot"+token+(video?"/sendVideo":"/sendDocument"),{method:"POST",body:form,signal:AbortSignal.timeout(20000)});return r.ok}catch{return false}
 }
 async function telegramDigest(planned:number,delivery:any[]){
  const {token,chat}=telegramTarget();
