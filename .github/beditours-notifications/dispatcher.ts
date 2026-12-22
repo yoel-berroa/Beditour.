@@ -1,3 +1,4 @@
+import {question} from "./reviews.ts";
 const env=k=>Deno.env.get(k)?.trim()||"";
 const rawToken=env("TELEGRAM_BOT_TOKEN"),rawChat=env("TELEGRAM_CHAT_ID");
 const token=rawToken.replace(/[\s\u200B-\u200F\uFEFF]/g,"").replace(/%3A/ig,":").replace(/：/g,":").match(/(?:^|\D)([0-9]{5,15}:[A-Za-z0-9_-]{30,60})(?![\w-])/)?.[1]||"";
@@ -173,7 +174,19 @@ async function health(install){
  await bot({op:"health",hook,guides});
  return {hook,installed,visits,waiting:info?.pending_update_count,problem:!!info?.last_error_date,guides:guides?.length};
 }
+async function askReviews(){
+ let sent=0;
+ for(let i=0;i<5;i++){
+  const x=await db("review",{p:{op:"next"}});if(!x)break;
+  const r=await tg("sendMessage",{chat_id:chat,...question(x),protect_content:true});
+  // Solo se reintenta si Telegram rechazó el mensaje; un resultado incierto no se duplica.
+  if(!r.ok){if(r.status>=400&&r.status<500)await db("review",{p:{op:"release",ref:x.reference}});break;}
+  sent++;await new Promise(done=>setTimeout(done,1100));
+ }
+ return {asked:sent};
+}
 async function work(job){
+ if(job.kind==="reviews")return askReviews();
  if(["install","health"].includes(job.kind)){
   const r=await health(job.kind==="install");if(job.kind==="health")await alertOwner(job.email);return r;
  }

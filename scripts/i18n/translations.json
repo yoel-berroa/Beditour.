@@ -7972,6 +7972,34 @@
       "pt": "Antes de embarcar tomamos o café da manhã no píer. O café da manhã está incluído.",
       "it": "Prima di imbarcarci facciamo colazione al molo. La colazione è inclusa.",
       "de": "Vor dem Einschiffen frühstücken wir am Anleger. Das Frühstück ist inbegriffen."
+    },
+    "★ Opiniones en Google": {
+      "en": "★ Google reviews",
+      "fr": "★ Avis Google",
+      "pt": "★ Avaliações no Google",
+      "it": "★ Recensioni su Google",
+      "de": "★ Google-Bewertungen"
+    },
+    "¿Ya viajaste con nosotros? Comparte tu experiencia o mira lo que cuentan otros viajeros.": {
+      "en": "Have you travelled with us? Share your experience or see what other travellers say.",
+      "fr": "Vous avez déjà voyagé avec nous ? Partagez votre expérience ou découvrez les avis d’autres voyageurs.",
+      "pt": "Já viajou conosco? Compartilhe a sua experiência ou veja o que outros viajantes contam.",
+      "it": "Hai già viaggiato con noi? Condividi la tua esperienza o scopri cosa raccontano altri viaggiatori.",
+      "de": "Waren Sie schon mit uns unterwegs? Teilen Sie Ihre Erfahrung oder lesen Sie, was andere Reisende berichten."
+    },
+    "Ver reseñas en Google": {
+      "en": "See reviews on Google",
+      "fr": "Voir les avis sur Google",
+      "pt": "Ver avaliações no Google",
+      "it": "Vedi le recensioni su Google",
+      "de": "Bewertungen auf Google ansehen"
+    },
+    "Dejar mi reseña": {
+      "en": "Write my review",
+      "fr": "Laisser mon avis",
+      "pt": "Deixar minha avaliação",
+      "it": "Lascia la mia recensione",
+      "de": "Bewertung schreiben"
     }
   },
   "dynamic": {

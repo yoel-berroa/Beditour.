@@ -1,4 +1,5 @@
 import {read,report,periods,MissingToken} from "./visitas.ts";
+import {email as reviewEmail,whatsappLink} from "./reviews.ts";
 const env=k=>Deno.env.get(k)?.trim()||"";
 const rawToken=env("TELEGRAM_BOT_TOKEN"),rawChat=env("TELEGRAM_CHAT_ID");
 const token=rawToken.replace(/[\s\u200B-\u200F\uFEFF]/g,"").replace(/%3A/ig,":").replace(/：/g,":").match(/(?:^|\D)([0-9]{5,15}:[A-Za-z0-9_-]{30,60})(?![\w-])/)?.[1]||"";
@@ -396,6 +397,22 @@ async function handle(u){
    await run(op,op==="propose"?action.slice(-1):null);
    return say(prefix+" · "+({approve:"Turno confirmado",reject:x.paid?"Cerrada · Devuelve el dinero desde PayPal":"Cerrada sin cobro",propose:"Esperando aceptación del cliente"})[op]);
   }catch{return say("No se pudo verificar la acción. Revisa el estado de "+arg+" en el panel antes de reintentar.")}
+ }
+ if(k==="rv"&&/^BED-[A-F0-9]{12}$/.test(arg)&&["mail","wa","no"].includes(extra)){
+  try{
+   const x=await db("review",{p:{op:"choose",ref:arg,choice:extra}});
+   if(!x)return say("Ya habías respondido sobre "+arg+".");
+   if(extra==="no")return say("De acuerdo, no se le pedirá reseña · "+arg);
+   if(extra==="wa"){
+    const url=whatsappLink(x);
+    if(url)return say("Mensaje listo para "+x.customer+". Toca para abrir WhatsApp y envíalo.",[[{text:"💬 Abrir WhatsApp",url}],back]);
+   }else{
+    const r=await mail("emails",reviewEmail(x,sender),"review-"+arg);
+    if(r.ok&&r.data.id)return say("✉️ Solicitud de reseña enviada a "+x.customer+" · "+arg);
+   }
+   await db("review",{p:{op:"undo",ref:arg}});
+   return say("No se pudo completar. Vuelve a pulsar el botón en la pregunta.");
+  }catch{return say("No se pudo completar. Vuelve a intentarlo.")}
  }
  if(k==="traffic"||k==="v"||k==="cc_cf")return liveVisits(k==="v"&&Object.hasOwn(periods,arg)?arg:"1");
  if(k.startsWith("social")||stActions.has(k))return socialAction(k,arg,extra);

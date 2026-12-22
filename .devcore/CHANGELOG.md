@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-22: Reseñas de Google (autorizado): sección «Opiniones en Google» (ver y dejar reseña) en portada y páginas de excursiones; Telegram pregunta al día siguiente de cada excursión si se pide la reseña (correo en el idioma del cliente, WhatsApp manual solo con consentimiento, o No). Migración 20261222052000; sin cron nuevo; canceladas y reservas de delfines/barcos sin confirmar quedan fuera.
 - 2026-12-22: Samaná: itinerario de 10 pasos relatado por el propietario (igual en ambas versiones; ballenas solo en temporada) con galería por parada, fotos entregadas por el propietario más las existentes; 6 idiomas. El propietario confirmó permiso de todas las fotos y que el desayuno está incluido.
 - 2026-12-22: Borrado automático (autorizado) de archivos de redes 2 h después de publicados (lo que solo va a TikTok/WhatsApp, tras enviarlo al bot), incluidos los subidos por el propietario; generado sin publicar, a los 7 días. Nunca borra pendientes ni dudosos. RPC beditour_social_cleanup (migración 20261222041500).
 - 2026-12-21: Reels con música original sintetizada (scripts/social/music.py, sin derechos de terceros). Videos del propietario (MP4 con uso automático autorizado) se publican con su sonido en Instagram y Facebook; Facebook video exige prueba privada vigente (migración 20261222035500).

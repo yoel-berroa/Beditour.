@@ -1,0 +1,6 @@
+.bt-reviews{box-sizing:border-box;max-width:720px;margin:36px auto;padding:28px 20px;text-align:center;background:#eef7f5;border-radius:18px;color:#143c42}
+.bt-reviews h2{margin:0 0 8px;color:#143c42}
+.bt-reviews p{margin:0 0 18px}
+.bt-reviews div{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.bt-reviews a{display:inline-block;padding:13px 20px;border-radius:10px;border:2px solid #087567;font-weight:700;text-decoration:none;color:#087567;background:#fff}
+.bt-reviews a.bt-review-write{background:#087567;color:#fff}
