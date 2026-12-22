@@ -25,7 +25,7 @@ async function rpc(fn:string,body:object){
 }
 type Data=Record<string,any>;
 const safeQuery=(s:string)=>typeof s==="string"&&s.length>0&&s.length<100&&!/[0-9]{5}|@|https?:/i.test(s);
-async function google(date:string,allRoutes:string[],send:(u:string,b:RequestInit)=>Promise<Response>,remaining:()=>number){
+async function google(date:string,allRoutes:string[],send:(u:string,b:RequestInit,ms?:number)=>Promise<Response>,remaining:()=>number){
  const property=env("GSC_PROPERTY");
  if(!["sc-domain:beditours.com",site+"/"].includes(property)||!env("GSC_CLIENT_ID")||!env("GSC_CLIENT_SECRET"))return null;
  // Secreto de Edge si existe; si no, el token que guarda gsc-connect en Vault.
@@ -55,7 +55,7 @@ async function google(date:string,allRoutes:string[],send:(u:string,b:RequestIni
  const index:Data[]=[],priorityIndex:Data[]=[];
  const inspect=async(p:string)=>{
    const r=await send("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect",
-    {method:"POST",headers,body:JSON.stringify({siteUrl:property,inspectionUrl:site+p,languageCode:"en-US"})});
+    {method:"POST",headers,body:JSON.stringify({siteUrl:property,inspectionUrl:site+p,languageCode:"en-US"})},20000);
    if(!r.ok){await r.body?.cancel();return null}
    const v=(await r.json()).inspectionResult?.indexStatusResult;
    const allowed=["PASS","NEUTRAL","FAIL","PARTIAL","VERDICT_UNSPECIFIED"];
@@ -65,9 +65,16 @@ async function google(date:string,allRoutes:string[],send:(u:string,b:RequestIni
  const dayIndex=Math.floor(Date.parse(date)/86400000);
  const first=dayIndex%excursionPages.length;
  const commercialOrder=excursionPages.concat(excursionPages).slice(first,first+excursionPages.length);
+ const pending:string[]=[];
  for(const p of [...commercialOrder,...routes.filter(p=>!excursionPages.includes(p))]){
-   if(remaining()<1)break;
-   try{const row=await inspect(p);if(row)index.push(row);else break}catch{break}
+   pending.push(p);
+ }
+ // La API tarda unos 6 s por URL: grupos de 6 en paralelo; se detiene en el primer grupo con fallos.
+ while(pending.length){
+   const group=pending.splice(0,Math.min(6,remaining()));if(!group.length)break;
+   const rows=await Promise.all(group.map(p=>inspect(p).catch(()=>null)));
+   index.push(...rows.filter((x):x is Data=>!!x));
+   if(rows.some(x=>!x))break;
  }
  // Optional localized spot checks must never consume the reserve for other sources.
  const localized=localeCodes.flatMap(l=>excursionPages.map(p=>"/"+l+p)).filter(p=>allRoutes.includes(p));
@@ -87,10 +94,10 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  const pressure=c.storageBytes>=350000000;
  const watch:string[]=(c.watch||[]).map((k:string)=>k.slice(5).split(" · ")[0]);
  const trend=win.comparable&&win.prior>=100&&win.visits>=100?Math.max(-8,Math.min(8,Math.round(500*(win.previous_bookings/win.prior-win.bookings/win.visits)))):0;
- const send=(url:string,init:RequestInit={})=>{
+ const send=(url:string,init:RequestInit={},ms=6500)=>{
   if(calls>=65||Date.now()-start>80000)throw Error("limit");
   calls++;
-  return fetcher(url,{...init,redirect:"manual",signal:AbortSignal.timeout(6500)});
+  return fetcher(url,{...init,redirect:"manual",signal:AbortSignal.timeout(ms)});
  };
  function task(engine:string,code:string,name:string,why:string,impact=3,intent=3,effort=2,risk=1,quality=3,competition=3,confidence="Media"){
   const prior=c.memory?.find((t:Data)=>t.code===code);
@@ -223,7 +230,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  const startIndex=(prev.offset||0)%Math.max(1,pool.length);
  // On the daily GSC cycle, reserve room for all Spanish inspections, the two rotating
  // locale checks, and other providers; only defer routine asset HEADs.
- const gscDue=(c.daily||!prev.gsc||prev.release!=="2.1")&&!pressure&&!!env("GSC_PROPERTY");
+ const gscDue=(c.daily||!prev.gsc||prev.gscError||prev.release!=="2.1")&&!pressure&&!!env("GSC_PROPERTY");
  const limit=gscDue?Math.max(0,Math.min(20-guideSample.length,65-calls-(5+routes.length+2+7))):20-guideSample.length;
  const sample=uniq([...urgent,...all.filter(i=>!i.startsWith("/assets/")),...(rotate?pool.concat(pool).slice(startIndex,startIndex+12):[])]).slice(0,limit);
  await batch(sample,true);
@@ -237,7 +244,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  for(const msg of issues)task("SEO","tech:"+msg,"Revisar "+msg,"Hallazgo del sondeo propio. Confirmar antes de modificar.",5,5,1,1,5,1,"Alta");
  if(unsized)task("SEO","images","Reservar espacio para imágenes",unsized+" etiquetas sin dimensiones explícitas",3,2,1);
  let gsc=prev.gsc||null,gscError=prev.gscError||false;
- const refresh=(c.daily||!prev.gsc||prev.release!=="2.1")&&!pressure;
+ const refresh=(c.daily||!prev.gsc||prev.gscError||prev.release!=="2.1")&&!pressure;
  if(refresh)try{gsc=await google(c.date,allRoutes,send,()=>65-calls);gscError=!!gsc&&!gsc.inspectionComplete}catch{gscError=true}
  const external=refresh?await providers(c.date,send,env):prev.external||null;
  const research=intelligence(c.inputs||[],c.date);
