@@ -4,88 +4,80 @@
     "meeting": "Recepción",
     "slots": {
       "3": [
-        "09:30",
+        "09:00",
         "10:40"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Secrets Excellence": {
     "zone": "Uvero Alto",
     "meeting": "Recepción",
     "slots": {
       "3": [
-        "09:35",
+        "09:05",
         "10:40"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Sirenis": {
     "zone": "Uvero Alto",
     "meeting": "Meeting Point",
     "slots": {
       "3": [
-        "09:45",
+        "09:15",
         "10:40"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Excellence del Carmen": {
     "zone": "Uvero Alto",
     "meeting": "Recepción",
     "slots": {
       "3": [
-        "09:50",
+        "09:20",
         "10:40"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "The Finest": {
     "zone": "Uvero Alto",
     "meeting": "Recepción",
     "slots": {
       "3": [
-        "09:50",
+        "09:20",
         "10:40"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Breathless": {
     "zone": "Uvero Alto",
     "meeting": "Recepción",
     "slots": {
       "3": [
-        "09:55",
+        "09:25",
         "10:40"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Dreams Onyx": {
     "zone": "Uvero Alto",
     "meeting": "Recepción",
     "slots": {
       "3": [
-        "10:00",
+        "09:30",
         "10:40"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Live Aqua": {
     "zone": "Uvero Alto",
     "meeting": "Recepción",
     "slots": {
       "3": [
-        "10:00",
+        "09:30",
         "10:40"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Jewel Punta Cana": {
     "zone": "Uvero Alto",
@@ -103,44 +95,40 @@
     "meeting": "Recepción",
     "slots": {
       "3": [
-        "10:10",
+        "09:40",
         "10:40"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Nickelodeon": {
     "zone": "Uvero Alto",
     "meeting": "Recepción",
     "slots": {
       "3": [
-        "10:10",
+        "09:40",
         "10:40"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Chic": {
     "zone": "Uvero Alto",
     "meeting": "Recepción",
     "slots": {
       "3": [
-        "10:15",
+        "09:45",
         "10:40"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Ocean El Faro": {
     "zone": "Uvero Alto",
     "meeting": "Recepción",
     "slots": {
       "3": [
-        "10:20",
+        "09:50",
         "10:40"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Dreams Macao": {
     "zone": "Macao / Bávaro",
@@ -158,8 +146,7 @@
         "12:05",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Majestic Mirage": {
     "zone": "Macao / Bávaro",
@@ -177,8 +164,7 @@
         "12:20",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Majestic Elegance": {
     "zone": "Macao / Bávaro",
@@ -196,8 +182,7 @@
         "12:25",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Majestic Colonial": {
     "zone": "Macao / Bávaro",
@@ -215,8 +200,7 @@
         "12:25",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Bahía Príncipe Punta Cana": {
     "zone": "Macao / Bávaro",
@@ -234,8 +218,7 @@
         "12:35",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Bahía Príncipe Fantasía": {
     "zone": "Macao / Bávaro",
@@ -253,8 +236,7 @@
         "12:35",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Bahía Príncipe Bávaro": {
     "zone": "Macao / Bávaro",
@@ -272,8 +254,7 @@
         "12:40",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Bahía Príncipe Aquamarina": {
     "zone": "Macao / Bávaro",
@@ -291,8 +272,7 @@
         "12:40",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Hard Rock": {
     "zone": "Bávaro",
@@ -310,8 +290,7 @@
         "12:10",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Riu República": {
     "zone": "Bávaro",
@@ -329,8 +308,7 @@
         "12:20",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Occidental Caribe Grand": {
     "zone": "Bávaro",
@@ -348,8 +326,7 @@
         "12:30",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Royalton": {
     "zone": "Bávaro",
@@ -367,8 +344,7 @@
         "12:40",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Memories": {
     "zone": "Bávaro",
@@ -386,8 +362,7 @@
         "12:40",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Royalton Bávaro": {
     "zone": "Bávaro",
@@ -405,8 +380,7 @@
         "12:45",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Riu Bambu": {
     "zone": "Bávaro",
@@ -424,8 +398,7 @@
         "12:05",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "RIU Palace Punta Cana": {
     "zone": "Bávaro",
@@ -443,8 +416,7 @@
         "12:10",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Meeting Point Riu": {
     "zone": "Bávaro",
@@ -462,8 +434,7 @@
         "12:15",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Riu Naiboa": {
     "zone": "Bávaro",
@@ -481,8 +452,7 @@
         "12:15",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Riu Palace Bávaro": {
     "zone": "Bávaro",
@@ -500,8 +470,7 @@
         "12:20",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Iberostar Punta Cana": {
     "zone": "Bávaro",
@@ -519,8 +488,7 @@
         "12:30",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Iberostar Dominicana": {
     "zone": "Bávaro",
@@ -538,8 +506,7 @@
         "12:35",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Iberostar Bávaro": {
     "zone": "Bávaro",
@@ -557,8 +524,7 @@
         "12:40",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Iberostar Grand": {
     "zone": "Bávaro",
@@ -576,8 +542,7 @@
         "12:40",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Urban Whalas": {
     "zone": "Bávaro",
@@ -595,8 +560,7 @@
         "12:50",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Punta Cana Princess": {
     "zone": "Bávaro",
@@ -614,8 +578,7 @@
         "11:45",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "VICK": {
     "zone": "Bávaro",
@@ -633,8 +596,7 @@
         "11:50",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Ocean Blue": {
     "zone": "Bávaro",
@@ -652,8 +614,7 @@
         "12:00",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Caribe Club Princess": {
     "zone": "Bávaro",
@@ -671,8 +632,7 @@
         "12:10",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Paradisus": {
     "zone": "Bávaro",
@@ -690,8 +650,7 @@
         "12:25",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Princess Bávaro": {
     "zone": "Bávaro",
@@ -709,8 +668,7 @@
         "12:35",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Occidental Punta Cana": {
     "zone": "Bávaro",
@@ -728,8 +686,7 @@
         "12:40",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Palladium Royal": {
     "zone": "Bávaro",
@@ -747,8 +704,7 @@
         "12:20",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Palladium TRS Turquesa": {
     "zone": "Bávaro",
@@ -766,8 +722,7 @@
         "12:20",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Palladium Punta Cana": {
     "zone": "Bávaro",
@@ -785,8 +740,7 @@
         "12:25",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Palladium Palace": {
     "zone": "Bávaro",
@@ -804,8 +758,7 @@
         "12:30",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Palladium Bávaro": {
     "zone": "Bávaro",
@@ -823,8 +776,7 @@
         "12:35",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Vista Sol": {
     "zone": "Bávaro",
@@ -842,8 +794,7 @@
         "12:45",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Presidential Suites": {
     "zone": "Bávaro",
@@ -861,8 +812,7 @@
         "12:45",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Impressive Bávaro": {
     "zone": "Bávaro",
@@ -870,18 +820,17 @@
     "slots": {
       "1": [
         "08:00",
-        "08:40"
+        "08:50"
       ],
       "3": [
         "10:00",
-        "10:40"
+        "10:50"
       ],
       "5": [
         "12:30",
-        "13:10"
+        "13:20"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Impressive Premium": {
     "zone": "Bávaro",
@@ -889,18 +838,17 @@
     "slots": {
       "1": [
         "08:00",
-        "08:40"
+        "08:50"
       ],
       "3": [
         "10:00",
-        "10:40"
+        "10:50"
       ],
       "5": [
         "12:30",
-        "13:10"
+        "13:20"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Whalas Bávaro": {
     "zone": "Bávaro",
@@ -908,75 +856,71 @@
     "slots": {
       "1": [
         "08:05",
-        "08:40"
+        "08:50"
       ],
       "3": [
         "10:05",
-        "10:40"
+        "10:50"
       ],
       "5": [
         "12:35",
-        "13:10"
+        "13:20"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Secrets Royal": {
     "zone": "Bávaro",
     "meeting": "Recepción",
     "slots": {
       "1": [
-        "08:10",
-        "08:40"
+        "08:20",
+        "08:50"
       ],
       "3": [
-        "10:10",
-        "10:40"
+        "10:20",
+        "10:50"
       ],
       "5": [
-        "12:40",
-        "13:10"
+        "12:50",
+        "13:20"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Dreams Royal": {
     "zone": "Bávaro",
     "meeting": "Recepción",
     "slots": {
       "1": [
-        "08:10",
-        "08:40"
+        "08:20",
+        "08:50"
       ],
       "3": [
-        "10:10",
-        "10:40"
+        "10:20",
+        "10:50"
       ],
       "5": [
-        "12:40",
-        "13:10"
+        "12:50",
+        "13:20"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Lopesan": {
     "zone": "Bávaro",
     "meeting": "Meeting Point",
     "slots": {
       "1": [
-        "08:20",
-        "08:40"
+        "08:30",
+        "08:50"
       ],
       "3": [
-        "10:20",
-        "10:40"
+        "10:30",
+        "10:50"
       ],
       "5": [
-        "12:50",
-        "13:10"
+        "13:00",
+        "13:20"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Meliá Punta Cana": {
     "zone": "Bávaro",
@@ -994,8 +938,7 @@
         "12:30",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Meliá Caribe": {
     "zone": "Bávaro",
@@ -1013,8 +956,7 @@
         "12:30",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Palma Real": {
     "zone": "Bávaro",
@@ -1032,8 +974,7 @@
         "12:35",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Garden Suites": {
     "zone": "Bávaro",
@@ -1089,8 +1030,7 @@
         "12:45",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Barceló Palace": {
     "zone": "Bávaro",
@@ -1108,65 +1048,61 @@
         "12:50",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Catalonia Bávaro/Royal": {
     "zone": "Cabeza de Toro",
     "meeting": "Recepción",
     "slots": {
       "1": [
-        "08:30",
-        "08:40"
+        "08:40",
+        "08:55"
       ],
       "3": [
-        "10:30",
-        "10:40"
+        "10:40",
+        "10:55"
       ],
       "5": [
-        "13:00",
-        "13:10"
+        "13:10",
+        "13:25"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Serenade": {
     "zone": "Cabeza de Toro",
     "meeting": "Recepción",
     "slots": {
       "1": [
-        "08:40",
-        "08:40"
+        "08:50",
+        "08:55"
       ],
       "3": [
-        "10:40",
-        "10:40"
+        "10:50",
+        "10:55"
       ],
       "5": [
-        "13:10",
-        "13:10"
+        "13:20",
+        "13:25"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Radisson Blue": {
     "zone": "Cabeza de Toro",
     "meeting": "Recepción",
     "slots": {
       "1": [
-        "08:40",
-        "08:40"
+        "08:50",
+        "08:55"
       ],
       "3": [
-        "10:40",
-        "10:40"
+        "10:50",
+        "10:55"
       ],
       "5": [
-        "13:10",
-        "13:10"
+        "13:25",
+        "13:30"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Belive": {
     "zone": "Cabeza de Toro",
@@ -1192,38 +1128,36 @@
     "meeting": "Recepción",
     "slots": {
       "1": [
-        "08:35",
-        "08:45"
+        "08:40",
+        "08:55"
       ],
       "3": [
-        "10:35",
-        "10:40"
+        "10:40",
+        "10:55"
       ],
       "5": [
-        "13:05",
-        "13:15"
+        "13:15",
+        "13:30"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Dreams Flora": {
     "zone": "Cabeza de Toro",
     "meeting": "Recepción",
     "slots": {
       "1": [
-        "08:20",
-        "08:45"
+        "08:35",
+        "08:55"
       ],
       "3": [
-        "10:20",
-        "10:40"
+        "10:35",
+        "10:55"
       ],
       "5": [
-        "12:50",
-        "13:15"
+        "13:10",
+        "13:30"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Sanctuary Cap Cana": {
     "zone": "Cap Cana",
@@ -1241,8 +1175,7 @@
         "12:25",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Margaritaville": {
     "zone": "Cap Cana",
@@ -1279,8 +1212,7 @@
         "12:35",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Hyatt Ziva Zilara": {
     "zone": "Cap Cana",
@@ -1298,8 +1230,7 @@
         "12:40",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Sport Illustrated (ex Ancora)": {
     "zone": "Cap Cana",
@@ -1317,8 +1248,7 @@
         "12:45",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "TRS Cap Cana": {
     "zone": "Cap Cana",
@@ -1336,8 +1266,7 @@
         "12:45",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Club Med": {
     "zone": "Punta Cana",
@@ -1355,8 +1284,7 @@
         "12:25",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Tortuga Bay": {
     "zone": "Punta Cana",
@@ -1374,8 +1302,7 @@
         "12:35",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Westin": {
     "zone": "Punta Cana",
@@ -1393,8 +1320,7 @@
         "12:45",
         "13:10"
       ]
-    },
-    "schedule_review": true
+    }
   },
   "Sunscape Dominicus": {
     "zone": "Bayahibe",
@@ -1521,5 +1447,107 @@
       4
     ],
     "supplement": 15
+  },
+  "JW Marriott": {
+    "zone": "Uvero Alto",
+    "meeting": "Recepción",
+    "slots": {
+      "3": [
+        "09:05",
+        "10:40"
+      ]
+    }
+  },
+  "Secrets Tides": {
+    "zone": "Uvero Alto",
+    "meeting": "Recepción",
+    "slots": {
+      "3": [
+        "09:25",
+        "10:40"
+      ]
+    }
+  },
+  "Wyndham Alltra": {
+    "zone": "Uvero Alto",
+    "meeting": "Recepción",
+    "slots": {
+      "3": [
+        "09:35",
+        "10:40"
+      ]
+    }
+  },
+  "Meliá Zel": {
+    "zone": "Bávaro",
+    "meeting": "Recepción",
+    "slots": {
+      "1": [
+        "08:05",
+        "08:40"
+      ],
+      "3": [
+        "10:05",
+        "10:40"
+      ],
+      "5": [
+        "12:35",
+        "13:10"
+      ]
+    }
+  },
+  "Meliá Grand Cana": {
+    "zone": "Bávaro",
+    "meeting": "Recepción",
+    "slots": {
+      "1": [
+        "08:05",
+        "08:40"
+      ],
+      "3": [
+        "10:05",
+        "10:40"
+      ],
+      "5": [
+        "12:35",
+        "13:10"
+      ]
+    }
+  },
+  "Sunscape Coco": {
+    "zone": "Cabeza de Toro",
+    "meeting": "Recepción",
+    "slots": {
+      "1": [
+        "08:45",
+        "08:55"
+      ],
+      "3": [
+        "10:45",
+        "10:55"
+      ],
+      "5": [
+        "13:20",
+        "13:30"
+      ]
+    }
+  },
+  "Dreams Cap Cana": {
+    "zone": "Cap Cana",
+    "meeting": "Recepción",
+    "slots": {
+      "1": [
+        "08:00",
+        "08:40"
+      ],
+      "3": [
+        "10:00",
+        "10:40"
+      ],
+      "5": [
+        "12:30",
+        "13:10"
+      ]
+    }
   }
 }

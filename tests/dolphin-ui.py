@@ -5,15 +5,16 @@ from pathlib import Path
 import json,shutil,uuid
 root=Path(__file__).resolve().parents[1]
 hotels=json.loads((root/'assets/delfines/hoteles.json').read_text())
-assert len(hotels)==88 and sum(len(h['slots']) for h in hotels.values())==220
+assert len(hotels)==95 and sum(len(h['slots']) for h in hotels.values())==235
 assert sum(h['zone']=='Bayahibe' for h in hotels.values())==9
+assert {n for n,h in hotels.items() if h.get('schedule_review')}=={'Jewel Punta Cana','Garden Suites','Falcon’s Resort','Belive','Margaritaville'}
 for h in hotels.values():
  assert h['meeting']
  if h['zone']=='Bayahibe':
   assert set(h['slots'])=={'B'} and h['supplement']==15 and h['days']==[1,4]
   assert len(h['slots']['B'])==1
  else:
-  assert set(h['slots'])<=set('135') and h['schedule_review']
+  assert set(h['slots'])<=set('135')
   if h['zone']=='Uvero Alto':assert set(h['slots'])=={'3'}
 track,link=str(uuid.uuid4()),str(uuid.uuid4())
 d={'qty':[1,1,1,1,2],'requested':'3','method':'card','route':hotels['Majestic Mirage'],'state':'requested','rev':0}

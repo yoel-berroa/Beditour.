@@ -45,3 +45,7 @@ Por indicación del propietario se muestra exclusivamente la hora de recogida pa
 Sustituye la exclusión de Bayahibe indicada arriba para Delfines. Según la migración 20261221175351: en Bayahibe, lunes y jueves, turno B, suplemento de transporte US$15 por persona de las categorías de pago (suplemento confirmado por el propietario el 21/12/2026).
 
 Precios nuevos confirmados por el propietario (21/12/2026): Funtastic y Explorer US$120; Excellent US$200. Sustituyen US$110 y US$199 indicados arriba. Acceso para observar: US$35, sin cambio.
+
+## Delfines · recogidas según hojas Dolphin Explorer (21/12/2026)
+
+El propietario entregó las hojas y pidió actualizar las recogidas. 81 hoteles de Punta Cana actualizados (7 nuevos); Bayahibe sin cambios. Pendiente de confirmar, fuera de las hojas y con horario anterior marcado `schedule_review`: Jewel Punta Cana, Garden Suites, Falcon’s Resort, Belive y Margaritaville.
