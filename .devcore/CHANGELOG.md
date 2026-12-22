@@ -1,6 +1,6 @@
 # Historial DEV CORE
 
-- 2026-12-22: Samaná: itinerario de 10 pasos relatado por el propietario (igual en ambas versiones; ballenas solo en temporada) con galería por parada, fotos entregadas por el propietario más las existentes; 6 idiomas. Procedencia de las fotos nuevas pendiente de confirmar.
+- 2026-12-22: Samaná: itinerario de 10 pasos relatado por el propietario (igual en ambas versiones; ballenas solo en temporada) con galería por parada, fotos entregadas por el propietario más las existentes; 6 idiomas. El propietario confirmó permiso de todas las fotos y que el desayuno está incluido.
 - 2026-12-22: Borrado automático (autorizado) de archivos de redes 2 h después de publicados (lo que solo va a TikTok/WhatsApp, tras enviarlo al bot), incluidos los subidos por el propietario; generado sin publicar, a los 7 días. Nunca borra pendientes ni dudosos. RPC beditour_social_cleanup (migración 20261222041500).
 - 2026-12-21: Reels con música original sintetizada (scripts/social/music.py, sin derechos de terceros). Videos del propietario (MP4 con uso automático autorizado) se publican con su sonido en Instagram y Facebook; Facebook video exige prueba privada vigente (migración 20261222035500).
 - 2026-12-21: Calidad de fotos en redes: originales a 1080x1440 (scripts/social/photos.py, Lanczos), recorte bilineal sin dientes de sierra, publicación a 1080x1350, foto a Telegram como documento (sin recompresión), texto de WhatsApp ya no se corta.
