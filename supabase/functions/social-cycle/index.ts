@@ -294,6 +294,18 @@ async function telegramDigest(planned:number,delivery:any[]){
  try{await fetch("https://api.telegram.org/bot"+token+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chat,protect_content:true,text:"BEDITOURS SOCIAL AI\nNuevos borradores: "+planned+"\n"+(delivery.some(d=>d.status==="review")?"Hay una publicación que requiere revisión manual.\n":"")+"Abrir /social en el bot o el panel privado: https://beditours.com/admin-reservas#social",link_preview_options:{is_disabled:true}}),redirect:"error",signal:AbortSignal.timeout(8000)});}catch{}
 }
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+// Borra del almacenamiento los archivos ya publicados; la base decide cuáles.
+async function cleanupPublished(ticket:string){
+ const call=async(body:object)=>{const r=await fetch(env("SUPABASE_URL")+"/rest/v1/rpc/beditour_social_cleanup",{method:"POST",headers:{...serviceHeaders(),"Content-Type":"application/json"},body:JSON.stringify({p_ticket:ticket,...body}),signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error("cleanup_db");return r.json()};
+ try{
+  const list=await call({p_action:"take"});
+  const items=(Array.isArray(list)?list:[]).filter((x:any)=>/^[0-9a-f-]{36}\.(jpg|png|webp|mp4|mov)$/.test(x.path));
+  if(!items.length)return 0;
+  await storage("/object/"+bucket,"DELETE",JSON.stringify({prefixes:items.map((x:any)=>x.path)}));
+  await call({p_action:"done",p_ids:items.map((x:any)=>x.id)});
+  return items.length;
+ }catch{return -1}
+}
 Deno.serve(async (req:Request)=>{
  if(req.method!=="POST")return new Response(null,{status:405});
  let ticket:string="";
@@ -302,11 +314,13 @@ Deno.serve(async (req:Request)=>{
   const qaCycle=input.qa!==true&&input.renderOnly!==true?await dueQA(ticket):null;
   const connections=(claim.probe||input.qa===true||qaCycle)?await readProbe():[];
   const tests=input.qa===true?(input.creativeQa===true?await creativePrivateTests(connections,input.format,input.sample===true):await privateTests(connections)):qaCycle==="legacy"?await privateTests(connections):qaCycle?await creativePrivateTests(connections,qaCycle):[];
+  // Antes de crear, para liberar espacio.
+  const purged=input.qa===true?0:await cleanupPublished(ticket);
   let creative:any={status:"idle"};if(input.qa!==true&&!qaCycle){try{await editorialRPC(ticket,"research");creative=await createNext(ticket);if(claim.probe)await collectPostInsights(ticket)}catch{creative={status:"review"}}}
   const delivery=input.qa===true||input.renderOnly===true||qaCycle?[]:await publishDue(ticket);
   if(input.qa!==true&&(claim.planned>0||delivery.some((x:any)=>x.status==="review")||creative.status==="review"))await telegramDigest(claim.planned,delivery);
   const status=connections.some((x:any)=>!["connected","assisted"].includes(x.status))||tests.some((x:any)=>x.status!=="passed")||delivery.some((x:any)=>x.status==="review")||creative.status==="review"?"partial":"ok";
-  await rpc(ticket,"finish",{status,connections,planned:claim.planned,mode:claim.mode,tests,delivery,creative,qa_cycle:qaCycle,public_posts:delivery.filter((x:any)=>x.status==="published").length});
+  await rpc(ticket,"finish",{status,connections,planned:claim.planned,mode:claim.mode,tests,delivery,creative,purged,qa_cycle:qaCycle,public_posts:delivery.filter((x:any)=>x.status==="published").length});
   return new Response(null,{status:204});
  }catch{if(UUID.test(ticket))try{await rpc(ticket,"finish",{status:"partial",error:"worker_failed",connections:[],public_posts:0})}catch{};return new Response(null,{status:503})}
 });
