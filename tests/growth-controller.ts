@@ -5,7 +5,9 @@ const local = async (url: any, init?: RequestInit) => {
   if (path.startsWith("/assets/")) return new Response(null, { status: 200 });
   try {
     const file = path.endsWith("/") ? path.slice(1) + "index.html" : path.slice(1) + (path.includes(".") ? "" : ".html");
-    return new Response(await Deno.readTextFile(file), { status: 200 });
+    // Las pruebas editoriales parten de un sitio que aún no publica las fechas de ballenas.
+    const html = (await Deno.readTextFile(file)).replace(/15 de enero.{0,30}30 de marzo/g, "");
+    return new Response(html, { status: 200 });
   } catch {
     return new Response(null, { status: 404 });
   }

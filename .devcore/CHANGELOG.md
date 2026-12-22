@@ -60,3 +60,4 @@
 - 2026-12-21T22:30:00-04:00 · Privadas: descripción con lo que incluyen, en seis idiomas.
 - 2026-12-21T22:35:00-04:00 · Portada: nuevos títulos y descripciones de las tarjetas privadas.
 - 2026-12-21T22:45:00-04:00 · Privadas: botones Saona/Catalina visibles en el cotizador (parte del formulario de reserva).
+- 2026-12-21T22:55:00-04:00 · Auditoría completa: restaurada en /samana la frase que exige la revisión SEO; actualizadas pruebas desfasadas (ui.py, growth-controller.ts). Pendientes: desplegar growth-cycle (texto Delfines), cierre de reserva de prueba BED-B247092B48FA, protección de contraseñas filtradas, borradores TikTok manuales.

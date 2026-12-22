@@ -7664,6 +7664,13 @@
       "pt": "Para onde quer ir?",
       "it": "Dove vuoi andare?",
       "de": "Wohin möchten Sie?"
+    },
+    "Avistamiento sujeto a la temporada: solo del 15 de enero al 30 de marzo, según las condiciones del mar y el comportamiento de los animales.": {
+      "en": "Sighting subject to season: only from 15 January to 30 March, depending on sea conditions and animal behaviour.",
+      "fr": "Observation soumise à la saison : uniquement du 15 janvier au 30 mars, selon la mer et le comportement des animaux.",
+      "pt": "Observação sujeita à época: apenas de 15 de janeiro a 30 de março, conforme o mar e o comportamento dos animais.",
+      "it": "Avvistamento stagionale: solo dal 15 gennaio al 30 marzo, secondo il mare e il comportamento degli animali.",
+      "de": "Sichtung saisonabhängig: nur vom 15. Januar bis 30. März, je nach Seegang und Verhalten der Tiere."
     }
   },
   "dynamic": {

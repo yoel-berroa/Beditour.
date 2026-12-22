@@ -78,6 +78,7 @@ def run(browser):
     p.wait_for_function("document.body.innerText.includes('BED-TEST')")
    else:
     if boat or slug=='buggy':p.fill('#bt-count','3')
+    if boat:p.check('input[name=destino][value="Isla Catalina"]')
     p.fill('#hotel' if boat else '#bt-pickup','Hotel prueba')
     p.fill('#bt-phone','+18095550123');p.fill('#bt-email','qa@example.invalid');p.fill('#bt-name','Prueba Interna')
     if not boat:p.check('input[value=cash]')
@@ -88,7 +89,7 @@ def run(browser):
    assert calls[-1]['excursion_date']=='2026-12-23'
    print(slug,'ok',flush=True)
   p.goto('https://beditours.com/pago#solicitud='+key)
-  p.wait_for_function("document.body.innerText.includes('pendiente de disponibilidad')")
+  p.wait_for_function("document.body.innerText.includes('revisando la disponibilidad')")
   assert not p.is_visible('#pay-now')
   stage='approved';p.click('#check-payment')
   p.wait_for_selector('#pay-now')
