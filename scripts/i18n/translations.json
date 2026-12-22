@@ -7671,6 +7671,20 @@
       "pt": "Observação sujeita à época: apenas de 15 de janeiro a 30 de março, conforme o mar e o comportamento dos animais.",
       "it": "Avvistamento stagionale: solo dal 15 gennaio al 30 marzo, secondo il mare e il comportamento degli animali.",
       "de": "Sichtung saisonabhängig: nur vom 15. Januar bis 30. März, je nach Seegang und Verhalten der Tiere."
+    },
+    "Cancelación: te devolvemos el dinero si avisas al menos 24 horas antes de la excursión.": {
+      "en": "Cancellation: we refund your money if you let us know at least 24 hours before the tour.",
+      "fr": "Annulation : nous vous remboursons si vous nous prévenez au moins 24 heures avant l’excursion.",
+      "pt": "Cancelamento: devolvemos o seu dinheiro se avisar pelo menos 24 horas antes do passeio.",
+      "it": "Cancellazione: rimborsiamo il denaro se ci avvisi almeno 24 ore prima dell’escursione.",
+      "de": "Stornierung: Wir erstatten Ihr Geld, wenn Sie uns mindestens 24 Stunden vor dem Ausflug Bescheid geben."
+    },
+    "Cancelación: el adelanto del 40 % no es reembolsable bajo ninguna circunstancia. Si somos nosotros quienes cancelamos, te damos otra fecha.": {
+      "en": "Cancellation: the 40% deposit is non-refundable under any circumstances. If we are the ones who cancel, we give you another date.",
+      "fr": "Annulation : l’acompte de 40 % n’est remboursable en aucune circonstance. Si c’est nous qui annulons, nous vous proposons une autre date.",
+      "pt": "Cancelamento: o sinal de 40 % não é reembolsável em nenhuma circunstância. Se formos nós a cancelar, damos-lhe outra data.",
+      "it": "Cancellazione: l’acconto del 40% non è rimborsabile in nessun caso. Se siamo noi a cancellare, ti diamo un’altra data.",
+      "de": "Stornierung: Die Anzahlung von 40 % wird unter keinen Umständen erstattet. Wenn wir absagen, geben wir Ihnen einen neuen Termin."
     }
   },
   "dynamic": {
