@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-21: Reels con música original sintetizada (scripts/social/music.py, sin derechos de terceros). Videos del propietario (MP4 con uso automático autorizado) se publican con su sonido en Instagram y Facebook; Facebook video exige prueba privada vigente (migración 20261222035500).
 - 2026-12-21: Calidad de fotos en redes: originales a 1080x1440 (scripts/social/photos.py, Lanczos), recorte bilineal sin dientes de sierra, publicación a 1080x1350, foto a Telegram como documento (sin recompresión), texto de WhatsApp ya no se corta.
 - 2026-12-20T04:17:00-04:00 — Auditoría inicial, memoria DEV CORE, RPC de lectura y publicación privados, panel, bot y pruebas de regresión focalizadas.
 - 2026-12-20T04:23:38-04:00 — Main guardado, CI exitosa, Telegram v14 activo, panel Cloudflare visible tras protección de sesión, memoria no servida (404); prueba propietaria pendiente.

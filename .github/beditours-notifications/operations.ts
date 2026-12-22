@@ -214,7 +214,7 @@ async function socialConfirmation(purpose,id=null,automatic=false){
  if(purpose==="authorize"){
   const s=await social({action:"status"}),c=s.config;
   message="CONFIRMAR PUBLICACIÓN PÚBLICA\nModo: "+stName(c.mode)+"\nRedes: "+[c.fb?"Facebook":null,c.ig?"Instagram":null].filter(Boolean).join(", ")+"\nAl confirmar, autorizas al sistema a publicar públicamente conforme a las reglas del modo elegido, permisos y pruebas. Puedes revocar el permiso o pausar cuando quieras. TikTok no se publicará automáticamente.";
- }else if(purpose==="rights")message="CONFIRMAR DERECHOS\nDeclaro que soy titular o tengo autorización para publicar este archivo y consentimiento de las personas identificables. "+(automatic?"Permito además el uso automático en publicaciones.":"Solo autorizo su uso en borradores que gestione manualmente.");
+ }else if(purpose==="rights")message="CONFIRMAR DERECHOS\nDeclaro que soy titular o tengo autorización para publicar este archivo y consentimiento de las personas identificables. "+(automatic?"Permito además el uso automático en publicaciones. Si es un video, se publicará pronto en Instagram y Facebook.":"Solo autorizo su uso en borradores que gestione manualmente.");
  else message="ELIMINAR ORIGINAL\nSe retirará el archivo de la biblioteca privada permanentemente. No se eliminarán publicaciones ya realizadas en redes.";
  return say(message+"\nConfirmación válida 5 minutos.",[[cb("CONFIRMAR","stconfirm:"+r.id),cb("Cancelar","stcancel:"+r.id)],stBack]);
 }
@@ -250,7 +250,7 @@ async function socialFile(m){
   const upload=await fetch(root+"/storage/v1/object/beditours-originals/"+encodeURIComponent(reserved.path),{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":mime,"x-upsert":"false"},body:file,signal:AbortSignal.timeout(20000)});
   if(!upload.ok)throw Error("upload");
   await social({action:"finalize_media",id:reserved.id});
-  return say("✅ Archivo guardado en la biblioteca privada. Autoriza sus derechos y consentimiento aquí mismo. No se usará automáticamente sin tu autorización. Para conservar la calidad original, envía fotos como archivo.",[[cb("Autorizar uso automático","strights:"+reserved.id+":a"),cb("Solo uso manual","strights:"+reserved.id+":m")],[cb("Clasificar y gestionar","stfile:"+reserved.id)],stBack]);
+  return say("✅ Archivo guardado en la biblioteca privada. Autoriza sus derechos y consentimiento aquí mismo. No se usará automáticamente sin tu autorización. Para conservar la calidad original, envía fotos y videos como archivo."+(mime==="video/mp4"?"\n🎬 Si tocas «Autorizar uso automático», el video se publica en Instagram y Facebook con su sonido original (máximo uno al día por red). El texto que escribas al enviarlo será la descripción.":""),[[cb("Autorizar uso automático","strights:"+reserved.id+":a"),cb("Solo uso manual","strights:"+reserved.id+":m")],[cb("Clasificar y gestionar","stfile:"+reserved.id)],stBack]);
  }catch{
   if(reserved)try{const key=env("SUPABASE_SERVICE_ROLE_KEY");await fetch(root+"/storage/v1/object/beditours-originals",{method:"DELETE",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({prefixes:[reserved.path]})});await social({action:"delete_media",id:reserved.id})}catch{}
   return say("No se pudo guardar el archivo; puede estar repetido, superar el límite o haber fallado la carga. Revisa la biblioteca.",[stBack]);

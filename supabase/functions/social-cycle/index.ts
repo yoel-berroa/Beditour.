@@ -99,6 +99,13 @@ async function privateTests(connections:any[]){
   finally{if(pid)try{clean=(await graphWrite("/"+pid,{},token,"DELETE")).success===true;}catch(e){results.push({test:"facebook_private_cleanup",status:"failed",failure:safeErr(e)});}}
   if(pid)results.push({test:"facebook_private_photo_upload",status:read&&clean?"passed":"failed",verified:read,cleaned:clean});
  }
+ if(vid&&connections.some(c=>c.platform==="facebook"&&c.status==="connected")){
+  let pid:string|null=null,read=false,clean=false;
+  try{const p=await graphWrite("/"+fb+"/videos",{file_url:vid,published:"false",description:"BEDITOURS QA - NO PUBLICAR"},token);pid=id(p.id);if(!pid)throw Error("invalid_response");read=id((await graph("/"+pid,{fields:"id"},token)).id)===pid;}
+  catch(e){results.push({test:"facebook_private_video_upload",status:"failed",failure:safeErr(e)});}
+  finally{if(pid)try{clean=(await graphWrite("/"+pid,{},token,"DELETE")).success===true;}catch(e){results.push({test:"facebook_private_video_cleanup",status:"failed",failure:safeErr(e)});}}
+  if(pid)results.push({test:"facebook_private_video_upload",status:read&&clean?"passed":"failed",verified:read,cleaned:clean});
+ }
  if(connections.some(c=>c.platform==="instagram"&&c.status==="connected")){
   for(const [kind,url] of [["photo",img],["video",vid]]){
    if(!url)continue;
@@ -121,8 +128,8 @@ async function dueQA(ticket:string){
  if(r.ok){const q=await r.json();if(["legacy","graphic","reel"].includes(q))return q}}catch{}
  return null;
 }
-async function generate(format:string,design:any,photo?:Uint8Array,second?:Uint8Array){
- return format==="reel"?makeReel([await renderDesign(design,true,photo,0),await renderDesign(design,true,second||photo,1)]):await makeGraphic(design,photo);
+async function generate(format:string,design:any,photo?:Uint8Array,second?:Uint8Array,track=0){
+ return format==="reel"?makeReel([await renderDesign(design,true,photo,0),await renderDesign(design,true,second||photo,1)],3,track):await makeGraphic(design,photo);
 }
 // Fotos propias publicadas en la web (assets/social/<tema>-1..3.jpg). Rotan según el borrador.
 async function sitePhoto(topic:string,key:string,slide:number){
@@ -145,7 +152,8 @@ async function createNext(ticket:string){
   }catch{}
   let first=photo,second:Uint8Array|undefined;
   if(!photo){first=await sitePhoto(j.topic||"",j.key,0);if(j.format==="reel")second=await sitePhoto(j.topic||"",j.key,1)}
-  let bytes:Uint8Array;try{bytes=await generate(j.format,j.design,first,second);photoUsed=!!photo;siteUsed=!photo&&!!first}catch{bytes=await generate(j.format,j.design)}
+  const track=[...String(j.key)].reduce((t,c)=>t+c.charCodeAt(0),0);
+  let bytes:Uint8Array;try{bytes=await generate(j.format,j.design,first,second,track);photoUsed=!!photo;siteUsed=!photo&&!!first}catch{bytes=await generate(j.format,j.design,undefined,undefined,track)}
   if(!/^[0-9a-f-]{36}\.(jpg|mp4)$/.test(j.path)||bytes.length>8000000)throw Error("invalid_asset");
   const mime=j.format==="reel"?"video/mp4":"image/jpeg";
   await storage("/object/"+bucket+"/"+j.path,"POST",bytes,mime);uploaded=true;
@@ -238,7 +246,7 @@ async function publishDue(ticket:string){
    if(d.platform==="facebook"){
     const url=d.path?await originalURL(d.path):"";
     if(!await permit()){await save("approved");continue;}
-    const p=url?await graphWrite("/"+fb+"/photos",{url,published:"true",caption:d.caption},token):await graphWrite("/"+fb+"/feed",{message:d.caption},token);
+    const p=url&&d.mime==="video/mp4"?await graphWrite("/"+fb+"/videos",{file_url:url,published:"true",description:d.caption},token):url?await graphWrite("/"+fb+"/photos",{url,published:"true",caption:d.caption},token):await graphWrite("/"+fb+"/feed",{message:d.caption},token);
     knownId=providerID(p.post_id||p.id);
    }else if(d.platform==="instagram"){
     if(!d.container_id){

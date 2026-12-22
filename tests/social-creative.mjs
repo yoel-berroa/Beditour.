@@ -8,5 +8,5 @@ const slide1=await renderDesign(design,true,undefined,0),slide2=await renderDesi
 assert.equal(slide1.width,720);assert.equal(slide1.height,1280);
 assert.notDeepEqual(slide1.data,slide2.data);
 const reel=makeReel([slide1,slide2]);assert.ok(reel.length>1000000&&reel.length<8000000);
-const asText=Buffer.from(reel).toString("latin1");for(const atom of ["ftyp","moov","avc1","avcC","mdat"])assert.ok(asText.includes(atom));
+const asText=Buffer.from(reel).toString("latin1");for(const atom of ["ftyp","moov","avc1","avcC","mp4a","esds","soun","mdat"])assert.ok(asText.includes(atom));
 console.log("Original graphics in ES/EN and vertical H.264 MP4 slideshow generated successfully.");
