@@ -27,9 +27,12 @@ type Data=Record<string,any>;
 const safeQuery=(s:string)=>typeof s==="string"&&s.length>0&&s.length<100&&!/[0-9]{5}|@|https?:/i.test(s);
 async function google(date:string,allRoutes:string[],send:(u:string,b:RequestInit)=>Promise<Response>,remaining:()=>number){
  const property=env("GSC_PROPERTY");
- if(!["sc-domain:beditours.com",site+"/"].includes(property)||!env("GSC_REFRESH_TOKEN")||!env("GSC_CLIENT_ID")||!env("GSC_CLIENT_SECRET"))return null;
+ if(!["sc-domain:beditours.com",site+"/"].includes(property)||!env("GSC_CLIENT_ID")||!env("GSC_CLIENT_SECRET"))return null;
+ // Secreto de Edge si existe; si no, el token que guarda gsc-connect en Vault.
+ const refreshToken=env("GSC_REFRESH_TOKEN")||(await rpc("gsc",{p:{op:"read"}})).token;
+ if(!refreshToken)return null;
  const token=await send("https://oauth2.googleapis.com/token",{method:"POST",body:new URLSearchParams({
-  client_id:env("GSC_CLIENT_ID"),client_secret:env("GSC_CLIENT_SECRET"),refresh_token:env("GSC_REFRESH_TOKEN"),grant_type:"refresh_token"})});
+  client_id:env("GSC_CLIENT_ID"),client_secret:env("GSC_CLIENT_SECRET"),refresh_token:refreshToken,grant_type:"refresh_token"})});
  if(!token.ok)throw Error("oauth");
  const headers={Authorization:"Bearer "+(await token.json()).access_token,"Content-Type":"application/json"};
  const day=(n:number)=>new Date(Date.parse(date)-86400000*n).toISOString().slice(0,10);
@@ -220,7 +223,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  const startIndex=(prev.offset||0)%Math.max(1,pool.length);
  // On the daily GSC cycle, reserve room for all Spanish inspections, the two rotating
  // locale checks, and other providers; only defer routine asset HEADs.
- const gscDue=(c.daily||prev.release!=="2.1")&&!pressure&&!!env("GSC_PROPERTY");
+ const gscDue=(c.daily||!prev.gsc||prev.release!=="2.1")&&!pressure&&!!env("GSC_PROPERTY");
  const limit=gscDue?Math.max(0,Math.min(20-guideSample.length,65-calls-(5+routes.length+2+7))):20-guideSample.length;
  const sample=uniq([...urgent,...all.filter(i=>!i.startsWith("/assets/")),...(rotate?pool.concat(pool).slice(startIndex,startIndex+12):[])]).slice(0,limit);
  await batch(sample,true);
@@ -234,7 +237,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  for(const msg of issues)task("SEO","tech:"+msg,"Revisar "+msg,"Hallazgo del sondeo propio. Confirmar antes de modificar.",5,5,1,1,5,1,"Alta");
  if(unsized)task("SEO","images","Reservar espacio para imágenes",unsized+" etiquetas sin dimensiones explícitas",3,2,1);
  let gsc=prev.gsc||null,gscError=prev.gscError||false;
- const refresh=(c.daily||prev.release!=="2.1")&&!pressure;
+ const refresh=(c.daily||!prev.gsc||prev.release!=="2.1")&&!pressure;
  if(refresh)try{gsc=await google(c.date,allRoutes,send,()=>65-calls);gscError=!!gsc&&!gsc.inspectionComplete}catch{gscError=true}
  const external=refresh?await providers(c.date,send,env):prev.external||null;
  const research=intelligence(c.inputs||[],c.date);
