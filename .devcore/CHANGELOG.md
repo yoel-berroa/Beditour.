@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-22: Dato del propietario: el almuerzo tiene gran variedad, también para vegetarianos; añadido a preguntas frecuentes en 6 idiomas. Primera lectura real de Search Console (19:00 RD): 8 impresiones, 5 clics, posición 2, sin consultas visibles; inspección de URL incompleta.
 - 2026-12-22: Regla del propietario: si Beditours cancela por mal tiempo, se contacta al cliente para cambiar la fecha y, si no se puede, se devuelve el 100 % de lo pagado (en privadas se mantiene otra fecha). En Saona hay chalecos para todos y pueden ir personas que no saben nadar. Añadido a preguntas frecuentes en 6 idiomas.
 - 2026-12-22: Dato del propietario: Samaná, 2 horas de carretera de ida y 2 de regreso; añadido a preguntas frecuentes en 6 idiomas.
 - 2026-12-22: Dato del propietario: en Saona se vuelve a tierra (Bayahíbe) entre 4:30 y 5:30 p. m.; añadido a preguntas frecuentes en 6 idiomas.

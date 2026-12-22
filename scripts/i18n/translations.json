@@ -8301,6 +8301,20 @@
       "pt": "Sim, pessoas que não sabem nadar também podem ir. Há coletes salva-vidas para todos.",
       "it": "Sì, può venire anche chi non sa nuotare. Ci sono giubbotti di salvataggio per tutti.",
       "de": "Ja, auch Nichtschwimmer können mitkommen. Es gibt Schwimmwesten für alle."
+    },
+    "¿Hay comida para vegetarianos?": {
+      "en": "Is there vegetarian food?",
+      "fr": "Y a-t-il des plats végétariens ?",
+      "pt": "Há comida para vegetarianos?",
+      "it": "C’è cibo per vegetariani?",
+      "de": "Gibt es vegetarisches Essen?"
+    },
+    "Sí. El almuerzo tiene una gran variedad de alimentos, también para vegetarianos.": {
+      "en": "Yes. Lunch offers a wide variety of food, including options for vegetarians.",
+      "fr": "Oui. Le déjeuner propose une grande variété de plats, y compris pour les végétariens.",
+      "pt": "Sim. O almoço tem uma grande variedade de alimentos, também para vegetarianos.",
+      "it": "Sì. Il pranzo offre una grande varietà di cibi, anche per vegetariani.",
+      "de": "Ja. Beim Mittagessen gibt es eine große Auswahl, auch für Vegetarier."
     }
   },
   "dynamic": {
