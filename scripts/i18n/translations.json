@@ -7657,6 +7657,13 @@
       "pt": "Saona ou Catalina para celebrar juntos. Com almoço buffet, bebidas e fotógrafo (fotografias opcionais à parte).",
       "it": "Saona o Catalina per festeggiare insieme. Con pranzo a buffet, bevande e fotografo (foto facoltative a parte).",
       "de": "Saona oder Catalina zum gemeinsamen Feiern. Mit Mittagsbuffet, Getränken und Fotograf (Fotos optional gegen Aufpreis)."
+    },
+    "¿A dónde quieres ir?": {
+      "en": "Where do you want to go?",
+      "fr": "Où voulez-vous aller ?",
+      "pt": "Para onde quer ir?",
+      "it": "Dove vuoi andare?",
+      "de": "Wohin möchten Sie?"
     }
   },
   "dynamic": {
