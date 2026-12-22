@@ -1,3 +1,4 @@
+import {read,report,periods,MissingToken} from "./visitas.ts";
 const env=k=>Deno.env.get(k)?.trim()||"";
 const rawToken=env("TELEGRAM_BOT_TOKEN"),rawChat=env("TELEGRAM_CHAT_ID");
 const token=rawToken.replace(/[\s\u200B-\u200F\uFEFF]/g,"").replace(/%3A/ig,":").replace(/：/g,":").match(/(?:^|\D)([0-9]{5,15}:[A-Za-z0-9_-]{30,60})(?![\w-])/)?.[1]||"";
@@ -304,28 +305,23 @@ async function socialAction(k,arg,extra){
   }
  }catch(e){return say(e?.message&&e.message.length<150&&!e.message.includes("http")&&!e.message.includes("rpc")?e.message:"No se pudo completar. Vuelve a abrir Social AI.",[stBack])}
 }
+const liveKeys=[
+ [cb("Ahora","v:now"),cb("Hoy","v:1"),cb("7 días","v:7"),cb("30 días","v:30")],
+];
+async function liveVisits(period){
+ const keys=[...liveKeys,[cb("↻ Actualizar","v:"+period)],[cb("Reservas y clics","cc_web:7"),cb("‹ Menú","menu")]];
+ try{return say(report(await read(env("CF_ANALYTICS_TOKEN"),period),period),keys)}
+ catch(e){return say(e instanceof MissingToken
+  ?"📊 Falta un paso para ver las visitas en vivo: guardar la llave de lectura de Cloudflare (CF_ANALYTICS_TOKEN) en los secretos de Supabase."
+  :"No se pudo consultar Cloudflare. Pulsa Actualizar en unos minutos; si sigue fallando, revisa la llave de lectura.",keys)}
+}
 // Only aggregate data from the same read-only control RPC used by the panel.
 // Session start determines the Dominican calendar day. Page counts can overlap.
-function visitReport(data,days,cloudflare){
+function visitReport(data,days){
  const web=data.web||{},period=data.period||{},current=web.current||{};
  const count=v=>Number.isSafeInteger(v)&&v>=0?v.toLocaleString("es-DO"):"N/D";
  const stamp=s=>new Intl.DateTimeFormat("es-DO",{timeZone:"America/Santo_Domingo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(s));
  const entries=a=>Array.isArray(a)?a:[];
- if(cloudflare){
-  const cf=web.external?.cf;
-  const rows=["Cloudflare · beditours.com"];
-  if(cf?.status==="ok"&&cf.start&&cf.end&&Number.isSafeInteger(cf.visits)){
-   rows.push("Último intervalo disponible (RD)",time(cf.start)+" – "+time(cf.end),count(cf.visits)+" visitas");
-  }else{
-   rows.push("Sin lectura automática de Cloudflare.");
-   const reading=entries(web.recorded_readings).find(r=>r.source==="cloudflare"&&r.day&&Number.isSafeInteger(r.visits));
-   if(reading)rows.push("","Registro histórico del "+date(reading.day),
-    reading.period_end?"Hasta el "+date(reading.period_end):"El intervalo de esa lectura no está documentado.",
-    count(reading.visits)+" visitas en ese registro.");
-  }
-  rows.push("","La cifra de Cloudflare se consulta por separado. Pulsa Hoy para ver las sesiones de la web.");
-  return rows.join("\n");
- }
  const label=days===1?"Hoy":"Últimos "+days+" días";
  const rows=["📊 Visitas de beditours.com · "+label];
  if(period.from&&period.to)rows.push((days===1?"":date(period.from)+" – ")+date(period.to)+(data.measured_at?" · "+stamp(data.measured_at):"")+" (RD)");
@@ -401,14 +397,15 @@ async function handle(u){
    return say(prefix+" · "+({approve:"Turno confirmado",reject:x.paid?"Cerrada · Devuelve el dinero desde PayPal":"Cerrada sin cobro",propose:"Esperando aceptación del cliente"})[op]);
   }catch{return say("No se pudo verificar la acción. Revisa el estado de "+arg+" en el panel antes de reintentar.")}
  }
+ if(k==="traffic"||k==="v"||k==="cc_cf")return liveVisits(k==="v"&&Object.hasOwn(periods,arg)?arg:"1");
  if(k.startsWith("social")||stActions.has(k))return socialAction(k,arg,extra);
- if(k==="control"||["traffic","cc_cf","cc_sales","cc_web","cc_seo","cc_social","cc_ai","cc_system"].includes(k)){
-  const web=k==="cc_web"||k==="traffic"||k==="cc_cf";
+ if(k==="control"||["cc_sales","cc_web","cc_seo","cc_social","cc_ai","cc_system"].includes(k)){
+  const web=k==="cc_web";
   const days=[1,7,30,90,365].includes(Number(arg))?Number(arg):web?1:30;
-  const mode=web?"cc_web":k;
+  const mode=k;
   const nav=web?[
    [cb("Hoy","cc_web:1"),cb("7 días","cc_web:7"),cb("30 días","cc_web:30"),cb("90 días","cc_web:90")],
-   [cb("↻ Actualizar",mode+":"+days),cb("Cloudflare","cc_cf:"+days)],
+   [cb("↻ Actualizar",mode+":"+days),cb("Visitas en vivo","traffic")],
    [cb("Control general","control:"+days),cb("‹ Menú","menu")],
    [{text:"Abrir estadísticas en el panel",url:panel+"#control"}]
   ]:[[cb("Hoy",mode+":1"),cb("7 días",mode+":7"),cb("30 días",mode+":30"),cb("365 días",mode+":365")],
@@ -422,7 +419,7 @@ async function handle(u){
    const d=await r.json(),a=d.commercial?.current||{},w=d.web?.current||{},seo=d.seo||{},i=seo.index||{},s=d.social||{},ai=d.ai||{},f=d.infrastructure||{},g=seo.google?.totals||{};
    const n=v=>v==null?"N/D":Number(v).toLocaleString("es-DO");const usd=v=>v==null?"N/D":money(v);
    const status=v=>({ok:"Correcto",partial:"Parcial",error:"Error",succeeded:"Correcto",failed:"Falló",autonomous:"Autónomo",semi:"Supervisado",evaluation:"Manual / evaluación",connected:"Conectado",assisted:"Asistido",missing:"Pendiente de conexión"})[v]||v||"N/D";
-   if(web)return say(visitReport(d,days,k==="cc_cf"),nav);
+   if(web)return say(visitReport(d,days),nav);
    const lines=({
     cc_sales:["Reservas: "+n(a.reservations)+" · Confirmadas: "+n(a.confirmed)+" · Completadas: "+n(a.completed),"Pendientes: "+n(a.pending)+" · Canceladas: "+n(a.cancelled),"Clientes por correo distinto: "+n(a.clients),"Valor reservado: "+usd(a.booked_value),"Cobros registrados: "+usd(a.recorded_received),"Saldo no canceladas: "+usd(a.outstanding),"Capturas PayPal en periodo: "+usd(d.commercial?.paypal_captured_period),"Comisiones y neto: no registrados",...(d.commercial?.tours||[]).slice(0,8).map(x=>x.excursion+": "+n(x.confirmed)+" confirmadas/completadas")],
     cc_seo:["Indexación confirmada: "+n(i.indexed)+" / "+n(i.inspected),"Sin confirmación: "+n(i.pending)+" · "+(i.day||"sin fecha"),"Sitemap: "+n(seo.sitemap_urls)+" · Artículos: "+n(seo.articles),"Impresiones Google: "+n(g.impressions)+" · Clics: "+n(g.clicks),"CTR: "+(g.ctr==null?"N/D":n(100*g.ctr)+" %")+" · Posición: "+n(g.position),"Oportunidades: "+n(seo.opportunities)+" · Incidencias: "+n(seo.issues)],

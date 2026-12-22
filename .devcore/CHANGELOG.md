@@ -63,3 +63,5 @@
 - 2026-12-21T22:55:00-04:00 · Auditoría completa: restaurada en /samana la frase que exige la revisión SEO; actualizadas pruebas desfasadas (ui.py, growth-controller.ts). Pendientes: desplegar growth-cycle (texto Delfines), cierre de reserva de prueba BED-B247092B48FA, protección de contraseñas filtradas, borradores TikTok manuales.
 
 - 2026-12-21T22:55:00-04:00 — Mejoras de auditoría: política de cancelación junto al botón de reserva en las nueve excursiones (seis idiomas); reserva de prueba BED-B247092B48FA rechazada (se conserva la fila); growth-cycle v21 como import fijado a 75c8ed8 (texto de delfines actualizado). El repositorio debe seguir público mientras las funciones se desplieguen por import fijado desde GitHub.
+
+- 2026-12-21T23:10:00-04:00 — Telegram: «Visitas de la web» muestra en vivo Cloudflare Web Analytics (países, origen, orgánicas, páginas, dispositivos). Requiere el secreto CF_ANALYTICS_TOKEN (Account Analytics: Read), pendiente del propietario. La medición propia con consentimiento sigue en «Reservas y clics» (0 sesiones hasta la fecha: casi nadie pulsa «Permitir medición»).

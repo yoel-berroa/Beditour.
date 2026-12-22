@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-let handler,visits;const log=[];
+let handler,visits,cfRows;const log=[];
 const env={TELEGRAM_BOT_TOKEN:"123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijk",TELEGRAM_CHAT_ID:"123456789",SUPABASE_URL:"https://project.invalid",SUPABASE_SERVICE_ROLE_KEY:"QA-only"};
 globalThis.Deno={env:{get:k=>env[k]},serve:fn=>handler=fn};
 globalThis.fetch=async(u,o={})=>{
@@ -10,6 +10,7 @@ globalThis.fetch=async(u,o={})=>{
  if(url.endsWith("/rpc/beditour_control_bot")&&visits)return visits==='error'?new Response(null,{status:503}):Response.json(visits);
  if(url.endsWith("/rpc/beditour_control_bot"))return Response.json({period:{from:"2026-12-14",to:"2026-12-20"},commercial:{current:{reservations:7,confirmed:4,booked_value:2755,recorded_received:0}},seo:{index:{indexed:8,inspected:14}},web:{current:{sessions:0}},social:{config:{mode:"autonomous",authorized:true},pending:6,last_run:{state:"ok"}},ai:{last_run:{state:"ok"}},infrastructure:{cron:[{active:true}]}});
  if(url.endsWith("/sendMessage")||url.endsWith("/answerCallbackQuery"))return Response.json({ok:true,result:{message_id:1}});
+ if(url==="https://api.cloudflare.com/client/v4/graphql")return cfRows?Response.json({data:{viewer:{accounts:[{r0:cfRows}]}}}):new Response(null,{status:403});
  throw Error("Unexpected request");
 };
 await import("../.github/beditours-notifications/operations.ts");
@@ -58,13 +59,23 @@ assert.equal((await handler(req("/visitas",123456777))).status,204);assert(!log.
 assert.equal((await handler(req("/visitas",123456789,"bad"))).status,403);assert(!log.length);
 visits={period:{from:"2026-12-21",to:"2026-12-21",own_full:true,own_prior_full:true,today_partial:true},
  measured_at:"2026-12-21T05:32:00Z",web:{current:{sessions:0},prior:{sessions:2},external:{cf:{status:"missing"}},recorded_readings:[{source:"cloudflare",visits:981,day:"2026-11-20"}]}};
-const empty=await report("/visitas@BeditoursReservasBot");
-assert(empty.text.includes("Sesiones registradas · 0")&&empty.text.includes("Ayer (día completo) · 2")&&empty.text.includes("01:32")&&!empty.text.includes("981"));
+const empty=await trafficCb("cc_web:1");
+assert(empty.text.includes("Sesiones registradas · 0")&&empty.text.includes("Ayer (día completo) · 2")&&empty.text.includes("01:32"));
 assert(empty.protect_content&&log.some(([u,b])=>u.endsWith("/rpc/beditour_control_bot")&&b.p_days===1));
-assert((await trafficCb("traffic")).text===empty.text);
-const hist=await trafficCb("cc_cf:1");
-assert(hist.text.includes("981")&&hist.text.includes("histórico")&&hist.text.includes("no está documentado"));
 const buttons=empty.reply_markup.inline_keyboard.flat();
+// Informe en vivo: sin llave avisa; con llave resume Cloudflare.
+assert((await report("/visitas@BeditoursReservasBot")).text.includes("CF_ANALYTICS_TOKEN"));
+env.CF_ANALYTICS_TOKEN="QA-only";
+const row=(refererHost,requestPath,countryName,visits,count=visits)=>({count,avg:{sampleInterval:1},sum:{visits},dimensions:{refererHost,requestPath,countryName,deviceType:"mobile"}});
+cfRows=[row("www.google.com","/isla-saona","US",4),row("com.google.android.googlequicksearchbox","/en/samana","DO",2),row("","/","DO",5,9),row("beditours.com","/buggy","DO",0,3),row("m.facebook.com","/","DO",1)];
+const live=await report();
+for(const x of ["Visitas: 12 · Páginas vistas: 19","orgánicas (buscadores): 6","Google (orgánico) · 6","Facebook · 1","Estados Unidos · 4","República Dominicana · 8","Isla Saona · 4","Samaná (EN) · 2","Inicio · 6","Buggy · 3","Móvil · 12"])assert(live.text.includes(x),x);
+assert(live.protect_content&&live.reply_markup.inline_keyboard.flat().some(b=>b.callback_data==="v:30"));
+const month=await trafficCb("v:30");
+assert(month.text.includes("Últimos 30 días")&&log.filter(([u])=>u.includes("cloudflare")).length===1);
+assert((await trafficCb("v:now")).text.includes("30 minutos"));
+assert.equal(await trafficCb("v:1",123456777),undefined);assert(!log.length);
+cfRows=null;assert((await trafficCb("v:1")).text.includes("No se pudo consultar Cloudflare"));
 for(const n of [1,7,30,90]){
  assert(buttons.some(b=>b.callback_data==="cc_web:"+n));
  const v=await trafficCb("cc_web:"+n);
@@ -79,7 +90,7 @@ assert(ranked.text.indexOf("Inicio · 8")<ranked.text.indexOf("Samaná · 5"));
 visits.period.own_full=false;visits.period.own_prior_full=false;
 assert((await trafficCb("cc_web:30")).text.includes("Cobertura parcial"));
 visits.web.current={};
-assert((await report()).text.includes("Medición no disponible"));
+assert((await trafficCb("cc_web:1")).text.includes("Medición no disponible"));
 visits="error";
-assert((await report()).text.includes("No se pudo consultar"));
+assert((await trafficCb("cc_web:1")).text.includes("No se pudo consultar"));
 console.log("Visitas · acceso privado, jornadas RD, periodos, páginas, dispositivos, origen y separación de históricos OK");
