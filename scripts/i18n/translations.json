@@ -7398,6 +7398,97 @@
       "pt": "Perguntas frequentes sobre passeios | Beditour",
       "it": "Domande frequenti sulle escursioni | Beditour",
       "de": "Häufige Fragen zu den Ausflügen | Beditour"
+    },
+    "Con avistamiento de ballenas": {
+      "en": "With whale watching",
+      "fr": "Avec observation des baleines",
+      "pt": "Com observação de baleias",
+      "it": "Con avvistamento balene",
+      "de": "Mit Walbeobachtung"
+    },
+    "Sin avistamiento de ballenas": {
+      "en": "Without whale watching",
+      "fr": "Sans observation des baleines",
+      "pt": "Sem observação de baleias",
+      "it": "Senza avvistamento balene",
+      "de": "Ohne Walbeobachtung"
+    },
+    "Del 15 de enero al 30 de marzo": {
+      "en": "15 January to 30 March",
+      "fr": "Du 15 janvier au 30 mars",
+      "pt": "De 15 de janeiro a 30 de março",
+      "it": "Dal 15 gennaio al 30 marzo",
+      "de": "15. Januar bis 30. März"
+    },
+    "Del 31 de marzo al 14 de enero": {
+      "en": "31 March to 14 January",
+      "fr": "Du 31 mars au 14 janvier",
+      "pt": "De 31 de março a 14 de janeiro",
+      "it": "Dal 31 marzo al 14 gennaio",
+      "de": "31. März bis 14. Januar"
+    },
+    "Del 15 de enero al 30 de marzo, con avistamiento de ballenas: US$125 por adulto y US$70 de 4 a 8 años. El resto del año, sin ballenas: US$105 y US$65. Gratis de 0 a 3. De lunes a sábado.": {
+      "en": "15 January to 30 March, with whale watching: US$125 per adult and US$70 for ages 4–8. The rest of the year, without whales: US$105 and US$65. Free for ages 0–3. Monday to Saturday.",
+      "fr": "Du 15 janvier au 30 mars, avec observation des baleines : 125 US$ par adulte et 70 US$ de 4 à 8 ans. Le reste de l’année, sans baleines : 105 et 65 US$. Gratuit de 0 à 3 ans. Du lundi au samedi.",
+      "pt": "De 15 de janeiro a 30 de março, com observação de baleias: US$125 por adulto e US$70 dos 4 aos 8. No resto do ano, sem baleias: US$105 e US$65. Grátis dos 0 aos 3. De segunda a sábado.",
+      "it": "Dal 15 gennaio al 30 marzo, con avvistamento balene: US$125 per adulto e US$70 da 4 a 8 anni. Il resto dell’anno, senza balene: US$105 e US$65. Gratis da 0 a 3. Dal lunedì al sabato.",
+      "de": "15. Januar bis 30. März mit Walbeobachtung: 125 US$ pro Erwachsenem und 70 US$ von 4 bis 8. Im übrigen Jahr ohne Wale: 105 und 65 US$. Frei von 0 bis 3. Montag bis Samstag."
+    },
+    "Cayo Levantado, recorrido a caballo, Salto El Limón y Santa Bárbara de Samaná. Del 15 de enero al 30 de marzo se añade el avistamiento de ballenas.": {
+      "en": "Cayo Levantado, horse ride, El Limón waterfall and Santa Bárbara de Samaná. From 15 January to 30 March whale watching is added.",
+      "fr": "Cayo Levantado, balade à cheval, cascade El Limón et Santa Bárbara de Samaná. Du 15 janvier au 30 mars s’ajoute l’observation des baleines.",
+      "pt": "Cayo Levantado, passeio a cavalo, Salto El Limón e Santa Bárbara de Samaná. De 15 de janeiro a 30 de março acrescenta-se a observação de baleias.",
+      "it": "Cayo Levantado, passeggiata a cavallo, cascata El Limón e Santa Bárbara de Samaná. Dal 15 gennaio al 30 marzo si aggiunge l’avvistamento balene.",
+      "de": "Cayo Levantado, Ausritt, Wasserfall El Limón und Santa Bárbara de Samaná. Vom 15. Januar bis 30. März kommt die Walbeobachtung hinzu."
+    },
+    "Descubre la bahía de Samaná, sus playas y cascadas. Del 15 de enero al 30 de marzo incluye avistamiento de ballenas, sujeto a las condiciones; el resto del año se realiza sin ballenas.": {
+      "en": "Discover Samaná Bay, its beaches and waterfalls. From 15 January to 30 March it includes whale watching, subject to conditions; the rest of the year it runs without whales.",
+      "fr": "Découvrez la baie de Samaná, ses plages et ses cascades. Du 15 janvier au 30 mars, l’excursion comprend l’observation des baleines, selon les conditions ; le reste de l’année, sans baleines.",
+      "pt": "Descubra a baía de Samaná, as suas praias e cascatas. De 15 de janeiro a 30 de março inclui observação de baleias, sujeita às condições; no resto do ano realiza-se sem baleias.",
+      "it": "Scopri la baia di Samaná, le spiagge e le cascate. Dal 15 gennaio al 30 marzo include l’avvistamento balene, secondo le condizioni; il resto dell’anno si svolge senza balene.",
+      "de": "Entdecken Sie die Bucht von Samaná mit Stränden und Wasserfällen. Vom 15. Januar bis 30. März mit Walbeobachtung, je nach Bedingungen; im übrigen Jahr ohne Wale."
+    },
+    "Dos versiones según la fecha": {
+      "en": "Two versions depending on the date",
+      "fr": "Deux versions selon la date",
+      "pt": "Duas versões conforme a data",
+      "it": "Due versioni in base alla data",
+      "de": "Zwei Varianten je nach Datum"
+    },
+    "Elige una fecha que corresponda a esta versión.": {
+      "en": "Choose a date that matches this version.",
+      "fr": "Choisissez une date correspondant à cette version.",
+      "pt": "Escolha uma data que corresponda a esta versão.",
+      "it": "Scegli una data corrispondente a questa versione.",
+      "de": "Wählen Sie ein Datum, das zu dieser Variante passt."
+    },
+    "Samaná, Cayo Levantado y Cascada El Limón": {
+      "en": "Samaná, Cayo Levantado and El Limón Waterfall",
+      "fr": "Samaná, Cayo Levantado et cascade El Limón",
+      "pt": "Samaná, Cayo Levantado e Cascata El Limón",
+      "it": "Samaná, Cayo Levantado e cascata El Limón",
+      "de": "Samaná, Cayo Levantado und Wasserfall El Limón"
+    },
+    "Solo del 15 de enero al 30 de marzo, según las condiciones del mar y el comportamiento de los animales.": {
+      "en": "Only from 15 January to 30 March, depending on sea conditions and animal behaviour.",
+      "fr": "Uniquement du 15 janvier au 30 mars, selon la mer et le comportement des animaux.",
+      "pt": "Apenas de 15 de janeiro a 30 de março, conforme o mar e o comportamento dos animais.",
+      "it": "Solo dal 15 gennaio al 30 marzo, secondo il mare e il comportamento degli animali.",
+      "de": "Nur vom 15. Januar bis 30. März, je nach Seegang und Verhalten der Tiere."
+    },
+    "US$105 adulto · US$65 niño": {
+      "en": "US$105 adult · US$65 child",
+      "fr": "105 US$ adulte · 65 US$ enfant",
+      "pt": "US$105 adulto · US$65 criança",
+      "it": "US$105 adulto · US$65 bambino",
+      "de": "105 US$ Erwachsene · 65 US$ Kind"
+    },
+    "US$125 adulto · US$70 niño": {
+      "en": "US$125 adult · US$70 child",
+      "fr": "125 US$ adulte · 70 US$ enfant",
+      "pt": "US$125 adulto · US$70 criança",
+      "it": "US$125 adulto · US$70 bambino",
+      "de": "125 US$ Erwachsene · 70 US$ Kind"
     }
   },
   "dynamic": {

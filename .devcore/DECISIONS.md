@@ -60,3 +60,7 @@ Funciones beditours-dispatch, beditours-operations y paypal-live: desplegadas co
 ## Reglas comerciales confirmadas por el propietario (21/12/2026)
 
 Cancelación: reembolso avisando al menos 24 h antes. Privadas: el anticipo del 40 % no es reembolsable bajo ninguna circunstancia; si cancela Beditour, se da otra fecha. Buggy: conduce un mayor de edad (sin licencia); pasajeros de cualquier edad. Embarazo muy avanzado: no en buggy, Saona ni Samaná. Santo Domingo: almuerzo y entradas incluidos; Samaná: almuerzo incluido; ballenas 15/1–30/3. Guías en varios idiomas. La hora exacta de recogida se comunica al reservar, según el hotel. Publicadas en /guia-preguntas-frecuentes.
+
+## Samaná en dos versiones (orden del propietario, 21/12/2026)
+
+Del 15/1 al 30/3 (fecha de la actividad) solo se vende «con avistamiento de ballenas»: US$125 adulto, US$70 niño 4–8. Resto del año «sin ballenas»: US$105 y US$65. Mismo recorrido, mismos días. La excursión sigue siendo «Samaná» en la base; la fecha determina versión y precio (constraint beditour_pricing y create-reservation, desplegada como import fijado a un commit).

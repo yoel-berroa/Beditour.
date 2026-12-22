@@ -5,7 +5,7 @@ from urllib.parse import urlparse
 import os
 root=Path(__file__).resolve().parents[1]
 tours=['isla-saona','isla-catalina','santo-domingo','buggy','samana','barco-privado','lancha-privada']
-prices=[65,65,65,75,125,2565,1050]
+prices=[65,65,65,75,105,2565,1050]
 key='11111111-1111-4111-8111-111111111111'
 link='22222222-2222-4222-8222-222222222222'
 def run(browser):

@@ -39,8 +39,8 @@
       Object.assign(info,{adults:counts.adult,children:counts.child,infants:counts.baby});
       detail="Total de personnes : "+(counts.adult+counts.child+counts.baby)+" · Départ de "+$('origin').selectedOptions[0].textContent;
     }
-    $('bt-summary').textContent=title+' · '+usd(q.total||q.t||0)+'\n'+detail;
-    return {valid,info};
+    $('bt-summary').textContent=title+(q.label?' · '+q.label:'')+' · '+usd(q.total||q.t||0)+'\n'+detail;
+    return {valid,info,label:q.label};
   };
   function update(){
     if(busy||done)return;
@@ -69,7 +69,8 @@
   form.addEventListener('submit',async event=>{
     event.preventDefault();
     if(done||busy||!form.reportValidity())return;
-    const {info,valid}=quote();
+    const {info,valid,label}=quote();
+    const tourName=title+(label?' · '+label:'');
     if(!valid){update();return}
     const data=new FormData(form);
     const body={...info,invite:window.bookingInvite(),customer_name:$('bt-name').value.trim(),excursion_date:date.value,pickup:pickup.value.trim(),
@@ -92,9 +93,9 @@
       const status=saved.paypal_link&&saved.payment_status!=='paid'?"Paiement en attente":({pending:"En attente de confirmation",confirmed:"Confirmée",cancelled:"Annulée",completed:"Terminée"})[saved.reservation_status];
       const method=body.payment_method==='card'?"Carte":body.payment_method==='paypal'?'PayPal':"Espèces";
       $('bt-code').textContent=saved.reference;
-      $('bt-detail').textContent=[title+' · '+body.excursion_date.split('-').reverse().join('/'), "Personnes : "+saved.passenger_count+' · '+usd(saved.total_usd),"Réservation : "+status,"Paiement : "+method+' · '+(saved.payment_status==='paid'?"Payé":"En attente")].join('\n');
+      $('bt-detail').textContent=[tourName+' · '+body.excursion_date.split('-').reverse().join('/'), "Personnes : "+saved.passenger_count+' · '+usd(saved.total_usd),"Réservation : "+status,"Paiement : "+method+' · '+(saved.payment_status==='paid'?"Payé":"En attente")].join('\n');
       if(boat){
-        $('bt-detail').textContent=[title+' · '+body.excursion_date.split('-').reverse().join('/'),"Personnes : "+saved.passenger_count+' · '+usd(saved.total_usd),
+        $('bt-detail').textContent=[tourName+' · '+body.excursion_date.split('-').reverse().join('/'),"Personnes : "+saved.passenger_count+' · '+usd(saved.total_usd),
           "Acompte après approbation (40 %) : "+usd(saved.total_usd*2/5),"Solde après acompte (60 %) : "+usd(saved.total_usd*3/5)].join('\n');
         if(saved.tracking){
           const track=$('bt-track'),copy=$('bt-copy-track');
@@ -115,7 +116,7 @@
           if(saved.payment_status!=='paid')$('bt-detail').textContent+="\nVous pouvez payer maintenant. En cas d'interruption, revenez à ce lien.";
         }
       }
-      $('bt-contact').href='https://wa.me/18299772410?text='+encodeURIComponent('Hola, Beditour. Quiero dar seguimiento a mi reserva '+saved.reference+' de '+title+'.');
+      $('bt-contact').href='https://wa.me/18299772410?text='+encodeURIComponent('Hola, Beditour. Quiero dar seguimiento a mi reserva '+saved.reference+' de '+tourName+'.');
       form.hidden=true;$('bt-receipt').hidden=false;start.textContent=boat?"Voir ma demande":"Voir ma réservation";
       show();
       if(!boat&&['card','paypal'].includes(body.payment_method))window.btStartOnline?.(saved,body.payment_method);

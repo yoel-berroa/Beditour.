@@ -54,3 +54,4 @@
 - 2026-12-21T21:05:00-04:00 · Corrección del propietario: en Delfines el efectivo se paga el día de la actividad, al momento de la recogida o al llegar al parque.
 
 - 2026-12-21T21:50:00-04:00 · Publicada /guia-preguntas-frecuentes (seis idiomas) con respuestas y políticas confirmadas por el propietario (cancelación 24 h, anticipo privado 40 % no reembolsable, buggy, ballenas 15/1–30/3, almuerzo y entradas incluidos).
+- 2026-12-21T22:10:00-04:00 · Samaná: dos versiones por temporada (con ballenas US$125/70; sin ballenas US$105/65) en web, servidor y base.

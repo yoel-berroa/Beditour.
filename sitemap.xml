@@ -11,7 +11,107 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/" />
   </url>
   <url>
+    <loc>https://beditours.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/" />
+  </url>
+  <url>
+    <loc>https://beditours.com/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/" />
+  </url>
+  <url>
+    <loc>https://beditours.com/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/" />
+  </url>
+  <url>
+    <loc>https://beditours.com/it/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/" />
+  </url>
+  <url>
+    <loc>https://beditours.com/de/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/" />
+  </url>
+  <url>
     <loc>https://beditours.com/barco-privado</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/barco-privado" />
+  </url>
+  <url>
+    <loc>https://beditours.com/en/barco-privado</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/barco-privado" />
+  </url>
+  <url>
+    <loc>https://beditours.com/fr/barco-privado</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/barco-privado" />
+  </url>
+  <url>
+    <loc>https://beditours.com/pt/barco-privado</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/barco-privado" />
+  </url>
+  <url>
+    <loc>https://beditours.com/it/barco-privado</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/barco-privado" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/barco-privado" />
+  </url>
+  <url>
+    <loc>https://beditours.com/de/barco-privado</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/barco-privado" />
     <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/barco-privado" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/barco-privado" />
@@ -31,206 +131,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/buggy" />
   </url>
   <url>
-    <loc>https://beditours.com/de/</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/" />
-  </url>
-  <url>
-    <loc>https://beditours.com/de/barco-privado</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/barco-privado" />
-  </url>
-  <url>
-    <loc>https://beditours.com/de/buggy</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/buggy" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/buggy" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/buggy" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/buggy" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/buggy" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/buggy" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/buggy" />
-  </url>
-  <url>
-    <loc>https://beditours.com/de/delfines-punta-cana</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/delfines-punta-cana" />
-  </url>
-  <url>
-    <loc>https://beditours.com/de/guia-excursiones-punta-cana-en-familia</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-excursiones-punta-cana-en-familia" />
-  </url>
-  <url>
-    <loc>https://beditours.com/de/guia-preguntas-frecuentes</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-preguntas-frecuentes" />
-  </url>
-  <url>
-    <loc>https://beditours.com/de/guia-que-ver-en-santo-domingo</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-que-ver-en-santo-domingo" />
-  </url>
-  <url>
-    <loc>https://beditours.com/de/guia-recogida-punta-cana-bayahibe</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-recogida-punta-cana-bayahibe" />
-  </url>
-  <url>
-    <loc>https://beditours.com/de/guia-samana-o-santo-domingo</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-samana-o-santo-domingo" />
-  </url>
-  <url>
-    <loc>https://beditours.com/de/guia-saona-o-catalina</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-saona-o-catalina" />
-  </url>
-  <url>
-    <loc>https://beditours.com/de/guias</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guias" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guias" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guias" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guias" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guias" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guias" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guias" />
-  </url>
-  <url>
-    <loc>https://beditours.com/de/isla-catalina</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/isla-catalina" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/isla-catalina" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/isla-catalina" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/isla-catalina" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/isla-catalina" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/isla-catalina" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/isla-catalina" />
-  </url>
-  <url>
-    <loc>https://beditours.com/de/isla-saona</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/isla-saona" />
-  </url>
-  <url>
-    <loc>https://beditours.com/de/lancha-privada</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/lancha-privada" />
-  </url>
-  <url>
-    <loc>https://beditours.com/de/samana</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/samana" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/samana" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/samana" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/samana" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/samana" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/samana" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/samana" />
-  </url>
-  <url>
-    <loc>https://beditours.com/de/santo-domingo</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/santo-domingo" />
-  </url>
-  <url>
-    <loc>https://beditours.com/de/saona-vip-4-playas</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/saona-vip-4-playas" />
-  </url>
-  <url>
-    <loc>https://beditours.com/delfines-punta-cana</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/delfines-punta-cana" />
-  </url>
-  <url>
-    <loc>https://beditours.com/en/</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/" />
-  </url>
-  <url>
-    <loc>https://beditours.com/en/barco-privado</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/barco-privado" />
-  </url>
-  <url>
     <loc>https://beditours.com/en/buggy</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/buggy" />
     <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/buggy" />
@@ -239,166 +139,6 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/buggy" />
     <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/buggy" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/buggy" />
-  </url>
-  <url>
-    <loc>https://beditours.com/en/delfines-punta-cana</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/delfines-punta-cana" />
-  </url>
-  <url>
-    <loc>https://beditours.com/en/guia-excursiones-punta-cana-en-familia</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-excursiones-punta-cana-en-familia" />
-  </url>
-  <url>
-    <loc>https://beditours.com/en/guia-preguntas-frecuentes</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-preguntas-frecuentes" />
-  </url>
-  <url>
-    <loc>https://beditours.com/en/guia-que-ver-en-santo-domingo</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-que-ver-en-santo-domingo" />
-  </url>
-  <url>
-    <loc>https://beditours.com/en/guia-recogida-punta-cana-bayahibe</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-recogida-punta-cana-bayahibe" />
-  </url>
-  <url>
-    <loc>https://beditours.com/en/guia-samana-o-santo-domingo</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-samana-o-santo-domingo" />
-  </url>
-  <url>
-    <loc>https://beditours.com/en/guia-saona-o-catalina</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-saona-o-catalina" />
-  </url>
-  <url>
-    <loc>https://beditours.com/en/guias</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guias" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guias" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guias" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guias" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guias" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guias" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guias" />
-  </url>
-  <url>
-    <loc>https://beditours.com/en/isla-catalina</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/isla-catalina" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/isla-catalina" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/isla-catalina" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/isla-catalina" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/isla-catalina" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/isla-catalina" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/isla-catalina" />
-  </url>
-  <url>
-    <loc>https://beditours.com/en/isla-saona</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/isla-saona" />
-  </url>
-  <url>
-    <loc>https://beditours.com/en/lancha-privada</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/lancha-privada" />
-  </url>
-  <url>
-    <loc>https://beditours.com/en/samana</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/samana" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/samana" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/samana" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/samana" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/samana" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/samana" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/samana" />
-  </url>
-  <url>
-    <loc>https://beditours.com/en/santo-domingo</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/santo-domingo" />
-  </url>
-  <url>
-    <loc>https://beditours.com/en/saona-vip-4-playas</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/saona-vip-4-playas" />
-  </url>
-  <url>
-    <loc>https://beditours.com/fr/</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/" />
-  </url>
-  <url>
-    <loc>https://beditours.com/fr/barco-privado</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/barco-privado" />
   </url>
   <url>
     <loc>https://beditours.com/fr/buggy</loc>
@@ -411,6 +151,56 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/buggy" />
   </url>
   <url>
+    <loc>https://beditours.com/pt/buggy</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/buggy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/buggy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/buggy" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/buggy" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/buggy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/buggy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/buggy" />
+  </url>
+  <url>
+    <loc>https://beditours.com/it/buggy</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/buggy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/buggy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/buggy" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/buggy" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/buggy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/buggy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/buggy" />
+  </url>
+  <url>
+    <loc>https://beditours.com/de/buggy</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/buggy" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/buggy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/buggy" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/buggy" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/buggy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/buggy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/buggy" />
+  </url>
+  <url>
+    <loc>https://beditours.com/delfines-punta-cana</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/delfines-punta-cana" />
+  </url>
+  <url>
+    <loc>https://beditours.com/en/delfines-punta-cana</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/delfines-punta-cana" />
+  </url>
+  <url>
     <loc>https://beditours.com/fr/delfines-punta-cana</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/delfines-punta-cana" />
     <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/delfines-punta-cana" />
@@ -419,6 +209,56 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/delfines-punta-cana" />
     <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/delfines-punta-cana" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/delfines-punta-cana" />
+  </url>
+  <url>
+    <loc>https://beditours.com/pt/delfines-punta-cana</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/delfines-punta-cana" />
+  </url>
+  <url>
+    <loc>https://beditours.com/it/delfines-punta-cana</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/delfines-punta-cana" />
+  </url>
+  <url>
+    <loc>https://beditours.com/de/delfines-punta-cana</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/delfines-punta-cana" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/delfines-punta-cana" />
+  </url>
+  <url>
+    <loc>https://beditours.com/guia-excursiones-punta-cana-en-familia</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-excursiones-punta-cana-en-familia" />
+  </url>
+  <url>
+    <loc>https://beditours.com/en/guia-excursiones-punta-cana-en-familia</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-excursiones-punta-cana-en-familia" />
   </url>
   <url>
     <loc>https://beditours.com/fr/guia-excursiones-punta-cana-en-familia</loc>
@@ -431,127 +271,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-excursiones-punta-cana-en-familia" />
   </url>
   <url>
-    <loc>https://beditours.com/fr/guia-preguntas-frecuentes</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-preguntas-frecuentes" />
+    <loc>https://beditours.com/pt/guia-excursiones-punta-cana-en-familia</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-excursiones-punta-cana-en-familia" />
   </url>
   <url>
-    <loc>https://beditours.com/fr/guia-que-ver-en-santo-domingo</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-que-ver-en-santo-domingo" />
+    <loc>https://beditours.com/it/guia-excursiones-punta-cana-en-familia</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-excursiones-punta-cana-en-familia" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-excursiones-punta-cana-en-familia" />
   </url>
   <url>
-    <loc>https://beditours.com/fr/guia-recogida-punta-cana-bayahibe</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-recogida-punta-cana-bayahibe" />
-  </url>
-  <url>
-    <loc>https://beditours.com/fr/guia-samana-o-santo-domingo</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-samana-o-santo-domingo" />
-  </url>
-  <url>
-    <loc>https://beditours.com/fr/guia-saona-o-catalina</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-saona-o-catalina" />
-  </url>
-  <url>
-    <loc>https://beditours.com/fr/guias</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guias" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guias" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guias" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guias" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guias" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guias" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guias" />
-  </url>
-  <url>
-    <loc>https://beditours.com/fr/isla-catalina</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/isla-catalina" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/isla-catalina" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/isla-catalina" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/isla-catalina" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/isla-catalina" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/isla-catalina" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/isla-catalina" />
-  </url>
-  <url>
-    <loc>https://beditours.com/fr/isla-saona</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/isla-saona" />
-  </url>
-  <url>
-    <loc>https://beditours.com/fr/lancha-privada</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/lancha-privada" />
-  </url>
-  <url>
-    <loc>https://beditours.com/fr/samana</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/samana" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/samana" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/samana" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/samana" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/samana" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/samana" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/samana" />
-  </url>
-  <url>
-    <loc>https://beditours.com/fr/santo-domingo</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/santo-domingo" />
-  </url>
-  <url>
-    <loc>https://beditours.com/fr/saona-vip-4-playas</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/saona-vip-4-playas" />
-  </url>
-  <url>
-    <loc>https://beditours.com/guia-excursiones-punta-cana-en-familia</loc>
+    <loc>https://beditours.com/de/guia-excursiones-punta-cana-en-familia</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-excursiones-punta-cana-en-familia" />
     <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-excursiones-punta-cana-en-familia" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-excursiones-punta-cana-en-familia" />
@@ -571,7 +311,107 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-preguntas-frecuentes" />
   </url>
   <url>
+    <loc>https://beditours.com/en/guia-preguntas-frecuentes</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-preguntas-frecuentes" />
+  </url>
+  <url>
+    <loc>https://beditours.com/fr/guia-preguntas-frecuentes</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-preguntas-frecuentes" />
+  </url>
+  <url>
+    <loc>https://beditours.com/pt/guia-preguntas-frecuentes</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-preguntas-frecuentes" />
+  </url>
+  <url>
+    <loc>https://beditours.com/it/guia-preguntas-frecuentes</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-preguntas-frecuentes" />
+  </url>
+  <url>
+    <loc>https://beditours.com/de/guia-preguntas-frecuentes</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-preguntas-frecuentes" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-preguntas-frecuentes" />
+  </url>
+  <url>
     <loc>https://beditours.com/guia-que-ver-en-santo-domingo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-que-ver-en-santo-domingo" />
+  </url>
+  <url>
+    <loc>https://beditours.com/en/guia-que-ver-en-santo-domingo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-que-ver-en-santo-domingo" />
+  </url>
+  <url>
+    <loc>https://beditours.com/fr/guia-que-ver-en-santo-domingo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-que-ver-en-santo-domingo" />
+  </url>
+  <url>
+    <loc>https://beditours.com/pt/guia-que-ver-en-santo-domingo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-que-ver-en-santo-domingo" />
+  </url>
+  <url>
+    <loc>https://beditours.com/it/guia-que-ver-en-santo-domingo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-que-ver-en-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-que-ver-en-santo-domingo" />
+  </url>
+  <url>
+    <loc>https://beditours.com/de/guia-que-ver-en-santo-domingo</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-que-ver-en-santo-domingo" />
     <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-que-ver-en-santo-domingo" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-que-ver-en-santo-domingo" />
@@ -591,7 +431,107 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-recogida-punta-cana-bayahibe" />
   </url>
   <url>
+    <loc>https://beditours.com/en/guia-recogida-punta-cana-bayahibe</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-recogida-punta-cana-bayahibe" />
+  </url>
+  <url>
+    <loc>https://beditours.com/fr/guia-recogida-punta-cana-bayahibe</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-recogida-punta-cana-bayahibe" />
+  </url>
+  <url>
+    <loc>https://beditours.com/pt/guia-recogida-punta-cana-bayahibe</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-recogida-punta-cana-bayahibe" />
+  </url>
+  <url>
+    <loc>https://beditours.com/it/guia-recogida-punta-cana-bayahibe</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-recogida-punta-cana-bayahibe" />
+  </url>
+  <url>
+    <loc>https://beditours.com/de/guia-recogida-punta-cana-bayahibe</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-recogida-punta-cana-bayahibe" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-recogida-punta-cana-bayahibe" />
+  </url>
+  <url>
     <loc>https://beditours.com/guia-samana-o-santo-domingo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-samana-o-santo-domingo" />
+  </url>
+  <url>
+    <loc>https://beditours.com/en/guia-samana-o-santo-domingo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-samana-o-santo-domingo" />
+  </url>
+  <url>
+    <loc>https://beditours.com/fr/guia-samana-o-santo-domingo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-samana-o-santo-domingo" />
+  </url>
+  <url>
+    <loc>https://beditours.com/pt/guia-samana-o-santo-domingo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-samana-o-santo-domingo" />
+  </url>
+  <url>
+    <loc>https://beditours.com/it/guia-samana-o-santo-domingo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-samana-o-santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-samana-o-santo-domingo" />
+  </url>
+  <url>
+    <loc>https://beditours.com/de/guia-samana-o-santo-domingo</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-samana-o-santo-domingo" />
     <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-samana-o-santo-domingo" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-samana-o-santo-domingo" />
@@ -611,7 +551,107 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-saona-o-catalina" />
   </url>
   <url>
+    <loc>https://beditours.com/en/guia-saona-o-catalina</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-saona-o-catalina" />
+  </url>
+  <url>
+    <loc>https://beditours.com/fr/guia-saona-o-catalina</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-saona-o-catalina" />
+  </url>
+  <url>
+    <loc>https://beditours.com/pt/guia-saona-o-catalina</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-saona-o-catalina" />
+  </url>
+  <url>
+    <loc>https://beditours.com/it/guia-saona-o-catalina</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-saona-o-catalina" />
+  </url>
+  <url>
+    <loc>https://beditours.com/de/guia-saona-o-catalina</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-saona-o-catalina" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-saona-o-catalina" />
+  </url>
+  <url>
     <loc>https://beditours.com/guias</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guias" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guias" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guias" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guias" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guias" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guias" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guias" />
+  </url>
+  <url>
+    <loc>https://beditours.com/en/guias</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guias" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guias" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guias" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guias" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guias" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guias" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guias" />
+  </url>
+  <url>
+    <loc>https://beditours.com/fr/guias</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guias" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guias" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guias" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guias" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guias" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guias" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guias" />
+  </url>
+  <url>
+    <loc>https://beditours.com/pt/guias</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guias" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guias" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guias" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guias" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guias" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guias" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guias" />
+  </url>
+  <url>
+    <loc>https://beditours.com/it/guias</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guias" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guias" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guias" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guias" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guias" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guias" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guias" />
+  </url>
+  <url>
+    <loc>https://beditours.com/de/guias</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guias" />
     <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guias" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guias" />
@@ -631,127 +671,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/isla-catalina" />
   </url>
   <url>
-    <loc>https://beditours.com/isla-saona</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/isla-saona" />
-  </url>
-  <url>
-    <loc>https://beditours.com/it/</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/" />
-  </url>
-  <url>
-    <loc>https://beditours.com/it/barco-privado</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/barco-privado" />
-  </url>
-  <url>
-    <loc>https://beditours.com/it/buggy</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/buggy" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/buggy" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/buggy" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/buggy" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/buggy" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/buggy" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/buggy" />
-  </url>
-  <url>
-    <loc>https://beditours.com/it/delfines-punta-cana</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/delfines-punta-cana" />
-  </url>
-  <url>
-    <loc>https://beditours.com/it/guia-excursiones-punta-cana-en-familia</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-excursiones-punta-cana-en-familia" />
-  </url>
-  <url>
-    <loc>https://beditours.com/it/guia-preguntas-frecuentes</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-preguntas-frecuentes" />
-  </url>
-  <url>
-    <loc>https://beditours.com/it/guia-que-ver-en-santo-domingo</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-que-ver-en-santo-domingo" />
-  </url>
-  <url>
-    <loc>https://beditours.com/it/guia-recogida-punta-cana-bayahibe</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-recogida-punta-cana-bayahibe" />
-  </url>
-  <url>
-    <loc>https://beditours.com/it/guia-samana-o-santo-domingo</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-samana-o-santo-domingo" />
-  </url>
-  <url>
-    <loc>https://beditours.com/it/guia-saona-o-catalina</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-saona-o-catalina" />
-  </url>
-  <url>
-    <loc>https://beditours.com/it/guias</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guias" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guias" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guias" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guias" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guias" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guias" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guias" />
-  </url>
-  <url>
-    <loc>https://beditours.com/it/isla-catalina</loc>
+    <loc>https://beditours.com/en/isla-catalina</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/isla-catalina" />
     <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/isla-catalina" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/isla-catalina" />
@@ -761,174 +681,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/isla-catalina" />
   </url>
   <url>
-    <loc>https://beditours.com/it/isla-saona</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/isla-saona" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/isla-saona" />
-  </url>
-  <url>
-    <loc>https://beditours.com/it/lancha-privada</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/lancha-privada" />
-  </url>
-  <url>
-    <loc>https://beditours.com/it/samana</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/samana" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/samana" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/samana" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/samana" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/samana" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/samana" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/samana" />
-  </url>
-  <url>
-    <loc>https://beditours.com/it/santo-domingo</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/santo-domingo" />
-  </url>
-  <url>
-    <loc>https://beditours.com/it/saona-vip-4-playas</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/saona-vip-4-playas" />
-  </url>
-  <url>
-    <loc>https://beditours.com/lancha-privada</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/lancha-privada" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/lancha-privada" />
-  </url>
-  <url>
-    <loc>https://beditours.com/pt/</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/" />
-  </url>
-  <url>
-    <loc>https://beditours.com/pt/barco-privado</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/barco-privado" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/barco-privado" />
-  </url>
-  <url>
-    <loc>https://beditours.com/pt/buggy</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/buggy" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/buggy" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/buggy" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/buggy" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/buggy" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/buggy" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/buggy" />
-  </url>
-  <url>
-    <loc>https://beditours.com/pt/delfines-punta-cana</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/delfines-punta-cana" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/delfines-punta-cana" />
-  </url>
-  <url>
-    <loc>https://beditours.com/pt/guia-excursiones-punta-cana-en-familia</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-excursiones-punta-cana-en-familia" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-excursiones-punta-cana-en-familia" />
-  </url>
-  <url>
-    <loc>https://beditours.com/pt/guia-preguntas-frecuentes</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-preguntas-frecuentes" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-preguntas-frecuentes" />
-  </url>
-  <url>
-    <loc>https://beditours.com/pt/guia-que-ver-en-santo-domingo</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-que-ver-en-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-que-ver-en-santo-domingo" />
-  </url>
-  <url>
-    <loc>https://beditours.com/pt/guia-recogida-punta-cana-bayahibe</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-recogida-punta-cana-bayahibe" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-recogida-punta-cana-bayahibe" />
-  </url>
-  <url>
-    <loc>https://beditours.com/pt/guia-samana-o-santo-domingo</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-samana-o-santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-samana-o-santo-domingo" />
-  </url>
-  <url>
-    <loc>https://beditours.com/pt/guia-saona-o-catalina</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guia-saona-o-catalina" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guia-saona-o-catalina" />
-  </url>
-  <url>
-    <loc>https://beditours.com/pt/guias</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/guias" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/guias" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/guias" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/guias" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/guias" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/guias" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/guias" />
+    <loc>https://beditours.com/fr/isla-catalina</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/isla-catalina" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/isla-catalina" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/isla-catalina" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/isla-catalina" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/isla-catalina" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/isla-catalina" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/isla-catalina" />
   </url>
   <url>
     <loc>https://beditours.com/pt/isla-catalina</loc>
@@ -941,6 +701,56 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/isla-catalina" />
   </url>
   <url>
+    <loc>https://beditours.com/it/isla-catalina</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/isla-catalina" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/isla-catalina" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/isla-catalina" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/isla-catalina" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/isla-catalina" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/isla-catalina" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/isla-catalina" />
+  </url>
+  <url>
+    <loc>https://beditours.com/de/isla-catalina</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/isla-catalina" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/isla-catalina" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/isla-catalina" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/isla-catalina" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/isla-catalina" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/isla-catalina" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/isla-catalina" />
+  </url>
+  <url>
+    <loc>https://beditours.com/isla-saona</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/isla-saona" />
+  </url>
+  <url>
+    <loc>https://beditours.com/en/isla-saona</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/isla-saona" />
+  </url>
+  <url>
+    <loc>https://beditours.com/fr/isla-saona</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/isla-saona" />
+  </url>
+  <url>
     <loc>https://beditours.com/pt/isla-saona</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/isla-saona" />
     <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/isla-saona" />
@@ -949,6 +759,56 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/isla-saona" />
     <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/isla-saona" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/isla-saona" />
+  </url>
+  <url>
+    <loc>https://beditours.com/it/isla-saona</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/isla-saona" />
+  </url>
+  <url>
+    <loc>https://beditours.com/de/isla-saona</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/isla-saona" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/isla-saona" />
+  </url>
+  <url>
+    <loc>https://beditours.com/lancha-privada</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/lancha-privada" />
+  </url>
+  <url>
+    <loc>https://beditours.com/en/lancha-privada</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/lancha-privada" />
+  </url>
+  <url>
+    <loc>https://beditours.com/fr/lancha-privada</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/lancha-privada" />
   </url>
   <url>
     <loc>https://beditours.com/pt/lancha-privada</loc>
@@ -961,6 +821,56 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/lancha-privada" />
   </url>
   <url>
+    <loc>https://beditours.com/it/lancha-privada</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/lancha-privada" />
+  </url>
+  <url>
+    <loc>https://beditours.com/de/lancha-privada</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/lancha-privada" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/lancha-privada" />
+  </url>
+  <url>
+    <loc>https://beditours.com/samana</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/samana" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/samana" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/samana" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/samana" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/samana" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/samana" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/samana" />
+  </url>
+  <url>
+    <loc>https://beditours.com/en/samana</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/samana" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/samana" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/samana" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/samana" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/samana" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/samana" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/samana" />
+  </url>
+  <url>
+    <loc>https://beditours.com/fr/samana</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/samana" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/samana" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/samana" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/samana" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/samana" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/samana" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/samana" />
+  </url>
+  <url>
     <loc>https://beditours.com/pt/samana</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/samana" />
     <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/samana" />
@@ -971,27 +881,17 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/samana" />
   </url>
   <url>
-    <loc>https://beditours.com/pt/santo-domingo</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/santo-domingo" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/santo-domingo" />
+    <loc>https://beditours.com/it/samana</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/samana" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/samana" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/samana" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/samana" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/samana" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/samana" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/samana" />
   </url>
   <url>
-    <loc>https://beditours.com/pt/saona-vip-4-playas</loc>
-    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/saona-vip-4-playas" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/saona-vip-4-playas" />
-  </url>
-  <url>
-    <loc>https://beditours.com/samana</loc>
+    <loc>https://beditours.com/de/samana</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/samana" />
     <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/samana" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/samana" />
@@ -1011,7 +911,107 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/santo-domingo" />
   </url>
   <url>
+    <loc>https://beditours.com/en/santo-domingo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/santo-domingo" />
+  </url>
+  <url>
+    <loc>https://beditours.com/fr/santo-domingo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/santo-domingo" />
+  </url>
+  <url>
+    <loc>https://beditours.com/pt/santo-domingo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/santo-domingo" />
+  </url>
+  <url>
+    <loc>https://beditours.com/it/santo-domingo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/santo-domingo" />
+  </url>
+  <url>
+    <loc>https://beditours.com/de/santo-domingo</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/santo-domingo" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/santo-domingo" />
+  </url>
+  <url>
     <loc>https://beditours.com/saona-vip-4-playas</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/saona-vip-4-playas" />
+  </url>
+  <url>
+    <loc>https://beditours.com/en/saona-vip-4-playas</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/saona-vip-4-playas" />
+  </url>
+  <url>
+    <loc>https://beditours.com/fr/saona-vip-4-playas</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/saona-vip-4-playas" />
+  </url>
+  <url>
+    <loc>https://beditours.com/pt/saona-vip-4-playas</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/saona-vip-4-playas" />
+  </url>
+  <url>
+    <loc>https://beditours.com/it/saona-vip-4-playas</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://beditours.com/pt/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://beditours.com/it/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://beditours.com/de/saona-vip-4-playas" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://beditours.com/saona-vip-4-playas" />
+  </url>
+  <url>
+    <loc>https://beditours.com/de/saona-vip-4-playas</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://beditours.com/saona-vip-4-playas" />
     <xhtml:link rel="alternate" hreflang="en" href="https://beditours.com/en/saona-vip-4-playas" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://beditours.com/fr/saona-vip-4-playas" />
