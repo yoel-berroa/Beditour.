@@ -71,6 +71,12 @@ function dolphinDetails(x,admin,l){
  const url=site+(x.lang==="es"?"":"/"+x.lang)+"/delfines-punta-cana#solicitud="+x.track;
  return {rows,l,title,action:[w[6],url]};
 }
+// Orden: ATV, clásico, Kayo, familiar de tubos, Kayo familiar.
+const buggyNames={"es":["ATV / Four Wheel","Clásico de tubos","Kayo","Familiar de tubos","Kayo familiar"],"en":["ATV / quad bike","Classic tube-frame buggy","Kayo","Family tube-frame buggy","Kayo family"],"fr":["Quad (ATV)","Buggy tubulaire classique","Kayo","Buggy tubulaire familial","Kayo familial"],"pt":["Quadriciclo (ATV)","Buggy tubular clássico","Kayo","Buggy tubular familiar","Kayo familiar"],"it":["Quad (ATV)","Buggy tubolare classico","Kayo","Buggy tubolare familiare","Kayo familiare"],"de":["Quad (ATV)","Klassischer Rohrrahmen-Buggy","Kayo","Familien-Rohrrahmen-Buggy","Kayo Familie"]};
+function buggyUnits(x,admin){
+ const names=buggyNames[admin?"es":x.lang]||buggyNames.es;
+ return [x.atv,x.double,x.kayo,x.family,x.kayoFamily].map((n,i)=>[names[i],n]).filter(r=>r[1]>0);
+}
 function details(x,admin){
  const l=admin?dictionaries.es:dictionaries[x.lang]||dictionaries.es;
  if(x.dolphin)return dolphinDetails(x,admin,l);
@@ -79,7 +85,7 @@ function details(x,admin){
  const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email,254)],["Idioma",x.lang],["Autorización WhatsApp",x.consent?"Sí":"Sin marcar"]]:[]),
  [l[2],tour(x,l)],[l[22],x.origin],[l[3],day(x.date)],[l[4],clean(x.pickup)],...(admin&&x.zone?[["Zona",clean(x.zone)]]:[]),
  [l[5],x.size||x.people],...(admin&&!x.size?[["Adultos y niños de 9+",x.adults],["Niños 4–8",x.children],["Niños 0–3",x.infants]]:[]),
- ...(x.shift?[[l[26],x.double],[l[27],x.family],[l[6],x.shift]]:[]),
+ ...(x.shift?[...buggyUnits(x,admin),[l[6],x.shift]]:[]),
  [l[7],money(x.total)],[l[8],money(x.availability?x.deposit:0)],[l[9],money(Math.max(0,x.total-x.received))],
  [l[10],x.method==="online"?"PayPal":x.method==="card"?l[13]:l[12]],[l[23],x.paid==="paid"?l[24]:l[25]],[l[11],l[status]],
  ...(admin?[["Observaciones",clean(x.notes,500)||"—"],["Registro (RD)",rd(x.created)]]:[])];

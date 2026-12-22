@@ -27,9 +27,12 @@ function quote(b:any){
    return {...fields,dolphin:{qty:q,requested:b.slot,method:b.payment_method,quote_version:b.quote_version,expected_total:b.expected_total}};
  }
  if(slug==="buggy"){
-   const {buggy_double:d,buggy_family:f,buggy_shift:s,group_size:g}=b;
-   if(origin!=="Punta Cana"||![d,f,g].every(validInt)||d>100||f>100||d+f===0||![1,2,3].includes(s)||g<1)return null;
-   return {...fields,buggy_double:d,buggy_family:f,buggy_shift:s,group_size:g,extra_usd:75*d+120*f};
+   const units:Record<string,number>={buggy_double:75,buggy_family:120,buggy_kayo:85,buggy_kayo_family:160,buggy_atv:55};
+   const {buggy_shift:s,group_size:g}=b;
+   const n=Object.fromEntries(Object.keys(units).map(k=>[k,b[k]??0]));
+   const counts=Object.values(n);
+   if(origin!=="Punta Cana"||![...counts,g].every(validInt)||counts.some(v=>v>100)||!counts.some(Boolean)||![1,2,3].includes(s)||g<1)return null;
+   return {...fields,...n,buggy_shift:s,group_size:g,extra_usd:Object.entries(units).reduce((t,[k,rate])=>t+rate*n[k],0)};
  }
  if(slug==="lancha-privada"||slug==="barco-privado"){
    const g=b.group_size, launch=slug==="lancha-privada", zone=text(b.hotel_zone);
