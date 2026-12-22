@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-22: Dato del propietario: en Saona hay chalecos también para bebés; actualizado en 6 idiomas.
 - 2026-12-22: Privadas, mal tiempo a última hora (regla del propietario): se sugiere otra fecha; si no la acepta, se le entrega lo comprado con el adelanto del 40 %; gastos como el transporte terrestre no son reembolsables. Por aclarar: qué cuenta como última hora y qué pasa con lo pagado por encima del 40 %.
 - 2026-12-22: Regla nueva del propietario para excursiones privadas (sustituye a la anterior): si cancela Beditours se reembolsa el dinero; si cancela el cliente no hay reembolso, tampoco del 40 %. Actualizado en las fichas privadas y preguntas frecuentes, 6 idiomas.
 - 2026-12-22: Inspección de URL de Search Console: respondía en unos 6,2 s y el límite era 6,5 s; ahora 20 s, en grupos de 6 y con reintento horario si queda incompleta. Diagnóstico directo: 12 páginas principales en español indexadas (portada, 9 excursiones, guías y preguntas frecuentes). Dos pruebas de tests/growth-controller.ts ya fallaban antes de este cambio (contenido de guías actualizado); pendiente revisarlas.

@@ -8274,13 +8274,6 @@
       "it": "Posso andare a Saona se non so nuotare?",
       "de": "Kann ich nach Saona, wenn ich nicht schwimmen kann?"
     },
-    "Sí, también pueden ir personas que no saben nadar. Hay chalecos salvavidas para todos.": {
-      "en": "Yes, people who can’t swim can go too. There are life jackets for everyone.",
-      "fr": "Oui, les personnes qui ne savent pas nager peuvent aussi venir. Il y a des gilets de sauvetage pour tous.",
-      "pt": "Sim, pessoas que não sabem nadar também podem ir. Há coletes salva-vidas para todos.",
-      "it": "Sì, può venire anche chi non sa nuotare. Ci sono giubbotti di salvataggio per tutti.",
-      "de": "Ja, auch Nichtschwimmer können mitkommen. Es gibt Schwimmwesten für alle."
-    },
     "¿Hay comida para vegetarianos?": {
       "en": "Is there vegetarian food?",
       "fr": "Y a-t-il des plats végétariens ?",
@@ -8315,6 +8308,13 @@
       "pt": "Cancelamento: se você cancelar, não há reembolso, nem do sinal de 40%. Se nós cancelarmos, devolvemos o seu dinheiro (exceto cancelamentos em cima da hora por mau tempo). Nos passeios privados cancelados em cima da hora por mau tempo, oferecemos outra data. Se você não aceitar, entregamos tudo o que foi comprado com o sinal de 40%; alguns gastos, como o transporte terrestre, não podem ser reembolsados.",
       "it": "Cancellazione: se annulli tu, non c’è rimborso, nemmeno dell’acconto del 40%. Se annulliamo noi, ti rimborsiamo (salvo annullamenti all’ultimo momento per maltempo). Per le escursioni private annullate all’ultimo momento per maltempo, ti proponiamo un’altra data. Se non la accetti, ti consegniamo tutto ciò che è stato acquistato con l’acconto del 40%; alcune spese, come il trasporto via terra, non sono rimborsabili.",
       "de": "Stornierung: Wenn Sie stornieren, gibt es keine Erstattung, auch nicht für die Anzahlung von 40 %. Wenn wir absagen, erstatten wir Ihr Geld (außer bei kurzfristiger Absage wegen schlechten Wetters). Bei privaten Ausflügen, die wegen schlechten Wetters kurzfristig abgesagt werden, bieten wir Ihnen einen anderen Termin an. Nehmen Sie ihn nicht an, übergeben wir Ihnen alles, was mit der Anzahlung von 40 % gekauft wurde; einige Kosten, etwa der Landtransport, sind nicht erstattbar."
+    },
+    "Sí, también pueden ir personas que no saben nadar. Hay chalecos salvavidas para todos, también para bebés.": {
+      "en": "Yes, people who can’t swim can go too. There are life jackets for everyone, including babies.",
+      "fr": "Oui, les personnes qui ne savent pas nager peuvent aussi venir. Il y a des gilets de sauvetage pour tous, y compris pour les bébés.",
+      "pt": "Sim, pessoas que não sabem nadar também podem ir. Há coletes salva-vidas para todos, também para bebês.",
+      "it": "Sì, può venire anche chi non sa nuotare. Ci sono giubbotti di salvataggio per tutti, anche per i neonati.",
+      "de": "Ja, auch Nichtschwimmer können mitkommen. Es gibt Schwimmwesten für alle, auch für Babys."
     }
   },
   "dynamic": {
