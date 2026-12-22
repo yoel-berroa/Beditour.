@@ -70,7 +70,7 @@ async function uploadFixture(path:string,b64:string,mime:string){
 async function graphWrite(path:string,params:Record<string,string>,token:string,method="POST"){
  if(!/^\/\d{5,30}(?:\/(?:photos|media|feed|media_publish))?$/.test(path))throw Error("route");
  const u=ROOT+path;
- const r=await fetch(u,{method,headers:{Authorization:"Bearer "+token,"Content-Type":"application/x-www-form-urlencoded"},body:method==="DELETE"?undefined:new URLSearchParams(params),redirect:"error",signal:AbortSignal.timeout(12000)});
+ const r=await fetch(u,{method,headers:{Authorization:"Bearer "+token,"Content-Type":"application/x-www-form-urlencoded"},body:method==="DELETE"?undefined:new URLSearchParams(params),redirect:"error",signal:AbortSignal.timeout(path.endsWith("/videos")?45000:12000)});
  let d;try{d=await r.json()}catch{throw new GraphError(r.status,null)}
  if(!r.ok||d?.error)throw new GraphError(r.status,d?.error);return d;
 }
