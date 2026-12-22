@@ -52,3 +52,5 @@
 - 2026-12-21T21:05:00-04:00 · Delfines: textos aclaran que el efectivo se paga en el parque de delfines (página, seguimiento, avisos y panel).
 
 - 2026-12-21T21:05:00-04:00 · Corrección del propietario: en Delfines el efectivo se paga el día de la actividad, al momento de la recogida o al llegar al parque.
+
+- 2026-12-21T21:50:00-04:00 · Publicada /guia-preguntas-frecuentes (seis idiomas) con respuestas y políticas confirmadas por el propietario (cancelación 24 h, anticipo privado 40 % no reembolsable, buggy, ballenas 15/1–30/3, almuerzo y entradas incluidos).

@@ -56,3 +56,7 @@ El propietario pidió que cada recogida coincida con sus hojas: 90 hoteles (81 d
 Sustituye la regla de «pago solo tras aprobar el turno». El cliente en línea puede pagar el total al reservar; el propietario confirma el turno o propone otro. Si el cliente rechaza la alternativa o no hay disponibilidad, la solicitud se cierra y el reembolso se hace a mano desde PayPal (la base conserva el pago como cobrado). Efectivo sin cambios.
 
 Funciones beditours-dispatch, beditours-operations y paypal-live: desplegadas como una línea que importa el archivo del repositorio fijado a un commit (mismo verify_jwt). Para actualizarlas, cambiar el SHA. Pendiente: desplegar growth-cycle (texto de la pregunta frecuente de Delfines en studio.ts).
+
+## Reglas comerciales confirmadas por el propietario (21/12/2026)
+
+Cancelación: reembolso avisando al menos 24 h antes. Privadas: el anticipo del 40 % no es reembolsable bajo ninguna circunstancia; si cancela Beditour, se da otra fecha. Buggy: conduce un mayor de edad (sin licencia); pasajeros de cualquier edad. Embarazo muy avanzado: no en buggy, Saona ni Samaná. Santo Domingo: almuerzo y entradas incluidos; Samaná: almuerzo incluido; ballenas 15/1–30/3. Guías en varios idiomas. La hora exacta de recogida se comunica al reservar, según el hotel. Publicadas en /guia-preguntas-frecuentes.

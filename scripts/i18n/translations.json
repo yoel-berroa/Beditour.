@@ -6698,6 +6698,706 @@
       "pt": "Com cartão ou PayPal paga o total ao reservar; se não houver disponibilidade ou não aceitar outro turno, devolvemos o dinheiro. Em dinheiro, reserva sem pagar agora e paga no dia da atividade, na recolha ou à chegada ao parque. Em ambos os casos confirmaremos o turno ou propomos outro. O cartão sem conta depende do PayPal.",
       "it": "Con carta o PayPal paghi il totale alla prenotazione; se non c’è disponibilità o non accetti un altro turno, ti rimborseremo. In contanti prenoti senza pagare ora e paghi il giorno dell’attività, al prelievo o all’arrivo al parco. In entrambi i casi confermeremo il turno o te ne proporremo un altro. La carta senza conto dipende da PayPal.",
       "de": "Mit Karte oder PayPal zahlen Sie den Gesamtbetrag bei der Buchung; ohne Verfügbarkeit oder wenn Sie einen anderen Termin ablehnen, erstatten wir den Betrag. Bei Barzahlung buchen Sie ohne Zahlung und zahlen am Tag der Aktivität, bei der Abholung oder bei Ankunft im Park. In beiden Fällen bestätigen wir den Termin oder schlagen einen anderen vor. Kartenzahlung ohne Konto hängt von PayPal ab."
+    },
+    "Preguntas frecuentes sobre excursiones": {
+      "en": "Frequently asked questions about excursions",
+      "fr": "Questions fréquentes sur les excursions",
+      "pt": "Perguntas frequentes sobre passeios",
+      "it": "Domande frequenti sulle escursioni",
+      "de": "Häufige Fragen zu den Ausflügen"
+    },
+    "Respuestas sobre reservas, pagos, cancelaciones, recogida y cada excursión de Beditour en República Dominicana.": {
+      "en": "Answers about booking, payment, cancellations, pickup and each Beditour excursion in the Dominican Republic.",
+      "fr": "Réponses sur la réservation, le paiement, l’annulation, la prise en charge et chaque excursion Beditour en République dominicaine.",
+      "pt": "Respostas sobre reservas, pagamentos, cancelamentos, recolha e cada passeio da Beditour na República Dominicana.",
+      "it": "Risposte su prenotazioni, pagamenti, cancellazioni, prelievo e ogni escursione Beditour in Repubblica Dominicana.",
+      "de": "Antworten zu Buchung, Zahlung, Stornierung, Abholung und allen Beditour-Ausflügen in der Dominikanischen Republik."
+    },
+    "Reserva, pago y recogida": {
+      "en": "Booking, payment and pickup",
+      "fr": "Réservation, paiement et prise en charge",
+      "pt": "Reserva, pagamento e recolha",
+      "it": "Prenotazione, pagamento e prelievo",
+      "de": "Buchung, Zahlung und Abholung"
+    },
+    "¿Cómo reservo una excursión?": {
+      "en": "How do I book an excursion?",
+      "fr": "Comment réserver une excursion ?",
+      "pt": "Como reservo um passeio?",
+      "it": "Come prenoto un’escursione?",
+      "de": "Wie buche ich einen Ausflug?"
+    },
+    "Elige la excursión en beditours.com, indica fecha, hotel y número de personas y completa tus datos.": {
+      "en": "Choose the excursion on beditours.com, enter the date, hotel and number of people, and fill in your details.",
+      "fr": "Choisissez l’excursion sur beditours.com, indiquez la date, l’hôtel et le nombre de personnes, puis complétez vos coordonnées.",
+      "pt": "Escolha o passeio em beditours.com, indique a data, o hotel e o número de pessoas e preencha os seus dados.",
+      "it": "Scegli l’escursione su beditours.com, indica data, hotel e numero di persone e inserisci i tuoi dati.",
+      "de": "Wählen Sie den Ausflug auf beditours.com, geben Sie Datum, Hotel und Personenzahl an und füllen Sie Ihre Daten aus."
+    },
+    "¿Puedo pagar en efectivo?": {
+      "en": "Can I pay in cash?",
+      "fr": "Puis-je payer en espèces ?",
+      "pt": "Posso pagar em dinheiro?",
+      "it": "Posso pagare in contanti?",
+      "de": "Kann ich bar bezahlen?"
+    },
+    "Sí, en Saona, Saona VIP, Catalina, Santo Domingo, Samaná, Buggy y Delfines. Pagas el día de la actividad, en la recogida; en Delfines también al llegar al parque.": {
+      "en": "Yes, for Saona, Saona VIP, Catalina, Santo Domingo, Samaná, Buggy and Dolphins. You pay on the day of the activity, at pickup; for Dolphins also on arrival at the park.",
+      "fr": "Oui, pour Saona, Saona VIP, Catalina, Saint-Domingue, Samaná, Buggy et Dauphins. Vous payez le jour de l’activité, à la prise en charge ; pour les dauphins aussi à l’arrivée au parc.",
+      "pt": "Sim, em Saona, Saona VIP, Catalina, Santo Domingo, Samaná, Buggy e Golfinhos. Paga no dia da atividade, na recolha; nos Golfinhos também à chegada ao parque.",
+      "it": "Sì, per Saona, Saona VIP, Catalina, Santo Domingo, Samaná, Buggy e Delfini. Paghi il giorno dell’attività, al prelievo; per i delfini anche all’arrivo al parco.",
+      "de": "Ja, bei Saona, Saona VIP, Catalina, Santo Domingo, Samaná, Buggy und Delfinen. Sie zahlen am Tag der Aktivität bei der Abholung; bei den Delfinen auch bei Ankunft im Park."
+    },
+    "¿Puedo pagar con tarjeta sin tener cuenta PayPal?": {
+      "en": "Can I pay by card without a PayPal account?",
+      "fr": "Puis-je payer par carte sans compte PayPal ?",
+      "pt": "Posso pagar com cartão sem ter conta PayPal?",
+      "it": "Posso pagare con carta senza un conto PayPal?",
+      "de": "Kann ich ohne PayPal-Konto mit Karte zahlen?"
+    },
+    "Sí, cuando la opción de tarjeta está disponible. El pago con tarjeta sin cuenta depende de PayPal.": {
+      "en": "Yes, when the card option is available. Card payment without an account depends on PayPal.",
+      "fr": "Oui, lorsque l’option carte est disponible. Le paiement par carte sans compte dépend de PayPal.",
+      "pt": "Sim, quando a opção de cartão está disponível. O pagamento com cartão sem conta depende do PayPal.",
+      "it": "Sì, quando l’opzione carta è disponibile. Il pagamento con carta senza conto dipende da PayPal.",
+      "de": "Ja, wenn die Kartenoption verfügbar ist. Die Kartenzahlung ohne Konto hängt von PayPal ab."
+    },
+    "¿Qué días no hay excursiones?": {
+      "en": "On which days are there no excursions?",
+      "fr": "Quels jours n’y a-t-il pas d’excursions ?",
+      "pt": "Em que dias não há passeios?",
+      "it": "In quali giorni non ci sono escursioni?",
+      "de": "An welchen Tagen gibt es keine Ausflüge?"
+    },
+    "No hay salidas el 25 de diciembre ni el 1 de enero.": {
+      "en": "There are no departures on 25 December or 1 January.",
+      "fr": "Aucun départ le 25 décembre ni le 1er janvier.",
+      "pt": "Não há saídas a 25 de dezembro nem a 1 de janeiro.",
+      "it": "Non ci sono partenze il 25 dicembre né il 1° gennaio.",
+      "de": "Am 25. Dezember und am 1. Januar gibt es keine Abfahrten."
+    },
+    "¿Los niños pagan?": {
+      "en": "Do children pay?",
+      "fr": "Les enfants paient-ils ?",
+      "pt": "As crianças pagam?",
+      "it": "I bambini pagano?",
+      "de": "Zahlen Kinder?"
+    },
+    "En Saona, Saona VIP, Catalina, Santo Domingo y Samaná, los de 0 a 3 años no pagan y hay tarifa especial de 4 a 8 años. Desde los 9 años pagan como adultos.": {
+      "en": "On Saona, Saona VIP, Catalina, Santo Domingo and Samaná, ages 0–3 go free and there is a special rate for ages 4–8. From age 9 they pay as adults.",
+      "fr": "Pour Saona, Saona VIP, Catalina, Saint-Domingue et Samaná, les 0 à 3 ans ne paient pas et un tarif spécial s’applique de 4 à 8 ans. Dès 9 ans, ils paient le tarif adulte.",
+      "pt": "Em Saona, Saona VIP, Catalina, Santo Domingo e Samaná, dos 0 aos 3 anos não pagam e há tarifa especial dos 4 aos 8. A partir dos 9 anos pagam como adultos.",
+      "it": "Per Saona, Saona VIP, Catalina, Santo Domingo e Samaná, da 0 a 3 anni non si paga e da 4 a 8 anni c’è una tariffa speciale. Dai 9 anni si paga come adulti.",
+      "de": "Bei Saona, Saona VIP, Catalina, Santo Domingo und Samaná sind Kinder von 0 bis 3 Jahren frei, von 4 bis 8 gilt ein Sondertarif. Ab 9 Jahren zahlen sie wie Erwachsene."
+    },
+    "Me hospedo en un apartamento, ¿cómo indico la recogida?": {
+      "en": "I am staying in an apartment. How do I give the pickup point?",
+      "fr": "Je loge dans un appartement, comment indiquer le lieu de prise en charge ?",
+      "pt": "Estou num apartamento, como indico a recolha?",
+      "it": "Alloggio in un appartamento: come indico il prelievo?",
+      "de": "Ich wohne in einer Ferienwohnung. Wie gebe ich den Abholort an?"
+    },
+    "Escribe el nombre y la dirección del alojamiento y confirma el punto de encuentro por WhatsApp.": {
+      "en": "Enter the name and address of your accommodation and confirm the meeting point on WhatsApp.",
+      "fr": "Indiquez le nom et l’adresse de l’hébergement et confirmez le point de rendez-vous sur WhatsApp.",
+      "pt": "Escreva o nome e a morada do alojamento e confirme o ponto de encontro pelo WhatsApp.",
+      "it": "Scrivi nome e indirizzo dell’alloggio e conferma il punto di incontro su WhatsApp.",
+      "de": "Geben Sie Name und Adresse der Unterkunft an und bestätigen Sie den Treffpunkt per WhatsApp."
+    },
+    "¿A qué hora me recogen?": {
+      "en": "What time will I be picked up?",
+      "fr": "À quelle heure vient-on me chercher ?",
+      "pt": "A que horas me vão buscar?",
+      "it": "A che ora mi vengono a prendere?",
+      "de": "Wann werde ich abgeholt?"
+    },
+    "La hora depende de tu hotel. Al hacer la reserva, cuando ya sabemos dónde te hospedas, te decimos la hora exacta de recogida.": {
+      "en": "The time depends on your hotel. When you book, once we know where you are staying, we tell you the exact pickup time.",
+      "fr": "L’heure dépend de votre hôtel. Lors de la réservation, une fois que nous savons où vous logez, nous vous indiquons l’heure exacte de prise en charge.",
+      "pt": "A hora depende do seu hotel. Ao reservar, quando já sabemos onde está hospedado, indicamos a hora exata da recolha.",
+      "it": "L’orario dipende dal tuo hotel. Alla prenotazione, quando sappiamo dove alloggi, ti diciamo l’ora esatta del prelievo.",
+      "de": "Die Uhrzeit hängt von Ihrem Hotel ab. Bei der Buchung, sobald wir wissen, wo Sie wohnen, nennen wir Ihnen die genaue Abholzeit."
+    },
+    "¿Puedo cancelar y recuperar mi dinero?": {
+      "en": "Can I cancel and get my money back?",
+      "fr": "Puis-je annuler et être remboursé ?",
+      "pt": "Posso cancelar e reaver o meu dinheiro?",
+      "it": "Posso annullare e riavere il denaro?",
+      "de": "Kann ich stornieren und mein Geld zurückbekommen?"
+    },
+    "Sí, te devolvemos el dinero si avisas al menos 24 horas antes de la excursión. En las excursiones privadas, el adelanto del 40 % no es reembolsable bajo ninguna circunstancia. Si somos nosotros quienes cancelamos una excursión privada, te damos otra fecha.": {
+      "en": "Yes, we refund your money if you tell us at least 24 hours before the excursion. On private excursions, the 40% deposit is non-refundable under any circumstances. If we are the ones who cancel a private excursion, we give you another date.",
+      "fr": "Oui, nous vous remboursons si vous prévenez au moins 24 heures avant l’excursion. Pour les excursions privées, l’acompte de 40 % n’est remboursable en aucune circonstance. Si c’est nous qui annulons une excursion privée, nous vous proposons une autre date.",
+      "pt": "Sim, devolvemos o dinheiro se avisar pelo menos 24 horas antes do passeio. Nos passeios privados, o adiantamento de 40 % não é reembolsável em nenhuma circunstância. Se formos nós a cancelar um passeio privado, damos-lhe outra data.",
+      "it": "Sì, rimborsiamo il denaro se avvisi almeno 24 ore prima dell’escursione. Nelle escursioni private l’acconto del 40 % non è rimborsabile in nessun caso. Se siamo noi ad annullare un’escursione privata, ti diamo un’altra data.",
+      "de": "Ja, wir erstatten das Geld, wenn Sie mindestens 24 Stunden vor dem Ausflug Bescheid geben. Bei privaten Ausflügen ist die Anzahlung von 40 % unter keinen Umständen erstattungsfähig. Wenn wir einen privaten Ausflug absagen, erhalten Sie einen anderen Termin."
+    },
+    "¿En qué idiomas hablan los guías?": {
+      "en": "What languages do the guides speak?",
+      "fr": "Quelles langues parlent les guides ?",
+      "pt": "Que idiomas falam os guias?",
+      "it": "Quali lingue parlano le guide?",
+      "de": "Welche Sprachen sprechen die Guides?"
+    },
+    "Los guías hablan varios idiomas.": {
+      "en": "The guides speak several languages.",
+      "fr": "Les guides parlent plusieurs langues.",
+      "pt": "Os guias falam vários idiomas.",
+      "it": "Le guide parlano diverse lingue.",
+      "de": "Die Guides sprechen mehrere Sprachen."
+    },
+    "Delfines en Dolphin Explorer, Punta Cana": {
+      "en": "Dolphins at Dolphin Explorer, Punta Cana",
+      "fr": "Dauphins à Dolphin Explorer, Punta Cana",
+      "pt": "Golfinhos no Dolphin Explorer, Punta Cana",
+      "it": "Delfini al Dolphin Explorer, Punta Cana",
+      "de": "Delfine im Dolphin Explorer, Punta Cana"
+    },
+    "¿Cuánto cuesta nadar con delfines?": {
+      "en": "How much does swimming with dolphins cost?",
+      "fr": "Combien coûte la nage avec les dauphins ?",
+      "pt": "Quanto custa nadar com golfinhos?",
+      "it": "Quanto costa nuotare con i delfini?",
+      "de": "Was kostet das Schwimmen mit Delfinen?"
+    },
+    "Funtastic US$120, Explorer US$120 y Excellen US$200 por persona. El acompañante que solo observa paga US$35. Desde Bayahíbe: US$135, US$135, US$215 y US$50.": {
+      "en": "Funtastic US$120, Explorer US$120 and Excellen US$200 per person. A companion who only watches pays US$35. From Bayahíbe: US$135, US$135, US$215 and US$50.",
+      "fr": "Funtastic 120 US$, Explorer 120 US$ et Excellen 200 US$ par personne. L’accompagnateur qui observe seulement paie 35 US$. Depuis Bayahíbe : 135, 135, 215 et 50 US$.",
+      "pt": "Funtastic US$120, Explorer US$120 e Excellen US$200 por pessoa. O acompanhante que só observa paga US$35. Desde Bayahíbe: US$135, US$135, US$215 e US$50.",
+      "it": "Funtastic US$120, Explorer US$120 ed Excellen US$200 a persona. L’accompagnatore che osserva soltanto paga US$35. Da Bayahíbe: US$135, US$135, US$215 e US$50.",
+      "de": "Funtastic 120 US$, Explorer 120 US$ und Excellen 200 US$ pro Person. Begleitpersonen, die nur zuschauen, zahlen 35 US$. Ab Bayahíbe: 135, 135, 215 und 50 US$."
+    },
+    "¿Qué diferencia hay entre los programas?": {
+      "en": "What is the difference between the programmes?",
+      "fr": "Quelle est la différence entre les programmes ?",
+      "pt": "Qual é a diferença entre os programas?",
+      "it": "Che differenza c’è tra i programmi?",
+      "de": "Worin unterscheiden sich die Programme?"
+    },
+    "Funtastic: 40 minutos de interacción con un delfín. Explorer: 50 minutos de nado con un delfín. Excellen: 60 minutos de nado con dos delfines.": {
+      "en": "Funtastic: 40 minutes of interaction with a dolphin. Explorer: 50 minutes swimming with a dolphin. Excellen: 60 minutes swimming with two dolphins.",
+      "fr": "Funtastic : 40 minutes d’interaction avec un dauphin. Explorer : 50 minutes de nage avec un dauphin. Excellen : 60 minutes de nage avec deux dauphins.",
+      "pt": "Funtastic: 40 minutos de interação com um golfinho. Explorer: 50 minutos de natação com um golfinho. Excellen: 60 minutos de natação com dois golfinhos.",
+      "it": "Funtastic: 40 minuti di interazione con un delfino. Explorer: 50 minuti di nuoto con un delfino. Excellen: 60 minuti di nuoto con due delfini.",
+      "de": "Funtastic: 40 Minuten Interaktion mit einem Delfin. Explorer: 50 Minuten Schwimmen mit einem Delfin. Excellen: 60 Minuten Schwimmen mit zwei Delfinen."
+    },
+    "¿Necesito saber nadar?": {
+      "en": "Do I need to know how to swim?",
+      "fr": "Faut-il savoir nager ?",
+      "pt": "Preciso de saber nadar?",
+      "it": "Devo saper nuotare?",
+      "de": "Muss ich schwimmen können?"
+    },
+    "En Funtastic no necesitas saber nadar.": {
+      "en": "For Funtastic you do not need to know how to swim.",
+      "fr": "Pour Funtastic, il n’est pas nécessaire de savoir nager.",
+      "pt": "No Funtastic não precisa de saber nadar.",
+      "it": "Per Funtastic non è necessario saper nuotare.",
+      "de": "Für Funtastic müssen Sie nicht schwimmen können."
+    },
+    "¿Pagan los niños en el parque de delfines?": {
+      "en": "Do children pay at the dolphin park?",
+      "fr": "Les enfants paient-ils au parc des dauphins ?",
+      "pt": "As crianças pagam no parque dos golfinhos?",
+      "it": "I bambini pagano al parco dei delfini?",
+      "de": "Zahlen Kinder im Delfinpark?"
+    },
+    "En Funtastic, los menores de 1 metro participan gratis, incluido el transporte. Desde 1 metro pagan la tarifa normal.": {
+      "en": "In Funtastic, children under 1 metre take part free, transport included. From 1 metre they pay the normal rate.",
+      "fr": "En Funtastic, les enfants de moins de 1 mètre participent gratuitement, transport compris. À partir de 1 mètre, ils paient le tarif normal.",
+      "pt": "No Funtastic, menores de 1 metro participam grátis, transporte incluído. A partir de 1 metro pagam a tarifa normal.",
+      "it": "In Funtastic, i bambini sotto 1 metro partecipano gratis, trasporto incluso. Da 1 metro pagano la tariffa normale.",
+      "de": "Bei Funtastic nehmen Kinder unter 1 Meter kostenlos teil, inklusive Transport. Ab 1 Meter zahlen sie den normalen Preis."
+    },
+    "¿Pueden participar mujeres embarazadas en el parque de delfines?": {
+      "en": "Can pregnant women take part at the dolphin park?",
+      "fr": "Les femmes enceintes peuvent-elles participer au parc des dauphins ?",
+      "pt": "As grávidas podem participar no parque dos golfinhos?",
+      "it": "Le donne incinte possono partecipare al parco dei delfini?",
+      "de": "Können Schwangere im Delfinpark teilnehmen?"
+    },
+    "Sí pueden participar. Las personas con discapacidad, según las condiciones de seguridad y accesibilidad del parque.": {
+      "en": "Yes, they can take part. People with disabilities can take part subject to the park’s safety and accessibility conditions.",
+      "fr": "Oui, elles peuvent participer. Les personnes en situation de handicap, selon les conditions de sécurité et d’accessibilité du parc.",
+      "pt": "Sim, podem participar. Pessoas com deficiência, segundo as condições de segurança e acessibilidade do parque.",
+      "it": "Sì, possono partecipare. Le persone con disabilità, secondo le condizioni di sicurezza e accessibilità del parco.",
+      "de": "Ja, sie können teilnehmen. Menschen mit Behinderungen je nach den Sicherheits- und Zugänglichkeitsbedingungen des Parks."
+    },
+    "¿Qué incluyen los tres programas?": {
+      "en": "What do the three programmes include?",
+      "fr": "Que comprennent les trois programmes ?",
+      "pt": "O que incluem os três programas?",
+      "it": "Cosa includono i tre programmi?",
+      "de": "Was beinhalten die drei Programme?"
+    },
+    "¿Recogen en Bayahíbe para los delfines?": {
+      "en": "Do you pick up in Bayahíbe for the dolphins?",
+      "fr": "Prenez-vous en charge à Bayahíbe pour les dauphins ?",
+      "pt": "Fazem recolha em Bayahíbe para os golfinhos?",
+      "it": "Prelevate a Bayahíbe per i delfini?",
+      "de": "Holen Sie für die Delfine in Bayahíbe ab?"
+    },
+    "Sí, solo lunes y jueves, con un turno único.": {
+      "en": "Yes, only on Mondays and Thursdays, with a single time slot.",
+      "fr": "Oui, seulement les lundis et jeudis, avec un créneau unique.",
+      "pt": "Sim, só à segunda e quinta-feira, com um turno único.",
+      "it": "Sì, solo il lunedì e il giovedì, con un turno unico.",
+      "de": "Ja, nur montags und donnerstags, mit einem einzigen Termin."
+    },
+    "¿Hasta cuándo puedo reservar los delfines?": {
+      "en": "Until when can I book the dolphins?",
+      "fr": "Jusqu’à quand puis-je réserver les dauphins ?",
+      "pt": "Até quando posso reservar os golfinhos?",
+      "it": "Fino a quando posso prenotare i delfini?",
+      "de": "Bis wann kann ich die Delfine buchen?"
+    },
+    "Hasta las 23:59 del día anterior, hora dominicana.": {
+      "en": "Until 23:59 the day before, Dominican time.",
+      "fr": "Jusqu’à 23 h 59 la veille, heure dominicaine.",
+      "pt": "Até às 23:59 do dia anterior, hora dominicana.",
+      "it": "Fino alle 23:59 del giorno precedente, ora dominicana.",
+      "de": "Bis 23:59 Uhr am Vortag, dominikanische Zeit."
+    },
+    "¿Cuándo se paga el nado con delfines?": {
+      "en": "When do I pay for the dolphin swim?",
+      "fr": "Quand paie-t-on la nage avec les dauphins ?",
+      "pt": "Quando se paga a natação com golfinhos?",
+      "it": "Quando si paga il nuoto con i delfini?",
+      "de": "Wann zahlt man das Delfinschwimmen?"
+    },
+    "Con tarjeta o PayPal, al reservar. En efectivo, el día de la actividad, en la recogida o al llegar al parque.": {
+      "en": "By card or PayPal, when you book. In cash, on the day of the activity, at pickup or on arrival at the park.",
+      "fr": "Par carte ou PayPal, à la réservation. En espèces, le jour de l’activité, à la prise en charge ou à l’arrivée au parc.",
+      "pt": "Com cartão ou PayPal, ao reservar. Em dinheiro, no dia da atividade, na recolha ou à chegada ao parque.",
+      "it": "Con carta o PayPal, alla prenotazione. In contanti, il giorno dell’attività, al prelievo o all’arrivo al parco.",
+      "de": "Mit Karte oder PayPal bei der Buchung. Bar am Tag der Aktivität, bei der Abholung oder bei Ankunft im Park."
+    },
+    "¿Y si mi turno no está disponible?": {
+      "en": "What if my time slot is not available?",
+      "fr": "Et si mon créneau n’est pas disponible ?",
+      "pt": "E se o meu turno não estiver disponível?",
+      "it": "E se il mio turno non è disponibile?",
+      "de": "Was, wenn mein Termin nicht verfügbar ist?"
+    },
+    "Te proponemos otro y decides si lo aceptas. Si no lo aceptas y ya pagaste, te devolvemos el dinero.": {
+      "en": "We suggest another one and you decide whether to accept it. If you do not accept it and have already paid, we refund your money.",
+      "fr": "Nous vous en proposons un autre et vous décidez de l’accepter ou non. Si vous refusez et avez déjà payé, nous vous remboursons.",
+      "pt": "Propomos outro e decide se aceita. Se não aceitar e já tiver pago, devolvemos o dinheiro.",
+      "it": "Te ne proponiamo un altro e decidi se accettarlo. Se non lo accetti e hai già pagato, ti rimborsiamo.",
+      "de": "Wir schlagen einen anderen vor und Sie entscheiden, ob Sie ihn annehmen. Wenn nicht und Sie bereits bezahlt haben, erstatten wir den Betrag."
+    },
+    "Saona, Saona VIP y Catalina": {
+      "en": "Saona, Saona VIP and Catalina",
+      "fr": "Saona, Saona VIP et Catalina",
+      "pt": "Saona, Saona VIP e Catalina",
+      "it": "Saona, Saona VIP e Catalina",
+      "de": "Saona, Saona VIP und Catalina"
+    },
+    "¿Cuánto cuesta Isla Saona?": {
+      "en": "How much is Saona Island?",
+      "fr": "Combien coûte l’île Saona ?",
+      "pt": "Quanto custa a Ilha Saona?",
+      "it": "Quanto costa l’Isola Saona?",
+      "de": "Was kostet die Insel Saona?"
+    },
+    "Desde US$65 por adulto (9+ años), US$45 de 4 a 8 años y gratis de 0 a 3. Sale todos los días.": {
+      "en": "From US$65 per adult (9+), US$45 for ages 4–8 and free for ages 0–3. Departs daily.",
+      "fr": "À partir de 65 US$ par adulte (9 ans et plus), 45 US$ de 4 à 8 ans et gratuit de 0 à 3 ans. Départs tous les jours.",
+      "pt": "Desde US$65 por adulto (9+ anos), US$45 dos 4 aos 8 e grátis dos 0 aos 3. Sai todos os dias.",
+      "it": "Da US$65 per adulto (9+ anni), US$45 da 4 a 8 anni e gratis da 0 a 3. Partenze tutti i giorni.",
+      "de": "Ab 65 US$ pro Erwachsenem (ab 9 Jahren), 45 US$ von 4 bis 8 und frei von 0 bis 3. Täglich."
+    },
+    "¿Qué incluye Isla Saona?": {
+      "en": "What does Saona Island include?",
+      "fr": "Que comprend l’île Saona ?",
+      "pt": "O que inclui a Ilha Saona?",
+      "it": "Cosa include l’Isola Saona?",
+      "de": "Was ist bei der Insel Saona enthalten?"
+    },
+    "Transporte de ida y vuelta, catamarán o motomarán, piscina natural, almuerzo buffet, bebidas con y sin alcohol, guía, animación y entrada al parque nacional.": {
+      "en": "Round-trip transport, catamaran or speed catamaran, natural pool, buffet lunch, alcoholic and non-alcoholic drinks, guide, entertainment and national park entry.",
+      "fr": "Transport aller-retour, catamaran ou catamaran à moteur, piscine naturelle, déjeuner buffet, boissons avec et sans alcool, guide, animation et entrée au parc national.",
+      "pt": "Transporte de ida e volta, catamarã ou catamarã a motor, piscina natural, almoço buffet, bebidas com e sem álcool, guia, animação e entrada no parque nacional.",
+      "it": "Trasporto andata e ritorno, catamarano o motomarano, piscina naturale, pranzo a buffet, bevande alcoliche e analcoliche, guida, animazione e ingresso al parco nazionale.",
+      "de": "Hin- und Rücktransport, Katamaran oder Motorkatamaran, Naturpool, Mittagsbuffet, Getränke mit und ohne Alkohol, Guide, Animation und Eintritt in den Nationalpark."
+    },
+    "¿Qué llevo a Saona?": {
+      "en": "What should I bring to Saona?",
+      "fr": "Que faut-il emporter à Saona ?",
+      "pt": "O que levo para Saona?",
+      "it": "Cosa porto a Saona?",
+      "de": "Was soll ich nach Saona mitnehmen?"
+    },
+    "Traje de baño, toalla, protector solar, sombrero, muda de ropa y bolsa impermeable.": {
+      "en": "Swimwear, towel, sunscreen, hat, a change of clothes and a waterproof bag.",
+      "fr": "Maillot de bain, serviette, crème solaire, chapeau, vêtements de rechange et sac imperméable.",
+      "pt": "Fato de banho, toalha, protetor solar, chapéu, muda de roupa e saco impermeável.",
+      "it": "Costume da bagno, asciugamano, crema solare, cappello, un cambio e una borsa impermeabile.",
+      "de": "Badesachen, Handtuch, Sonnenschutz, Hut, Wechselkleidung und wasserdichte Tasche."
+    },
+    "¿Desde dónde puedo salir para Saona?": {
+      "en": "Where can I depart from for Saona?",
+      "fr": "D’où puis-je partir pour Saona ?",
+      "pt": "De onde posso sair para Saona?",
+      "it": "Da dove posso partire per Saona?",
+      "de": "Von wo kann ich nach Saona starten?"
+    },
+    "Hay recogida en Punta Cana, Bayahíbe o Santo Domingo, y se embarca en Bayahíbe. Desde Santo Domingo se requieren mínimo 6 pasajeros de pago.": {
+      "en": "There is pickup in Punta Cana, Bayahíbe or Santo Domingo, and boarding is in Bayahíbe. From Santo Domingo a minimum of 6 paying passengers is required.",
+      "fr": "Prise en charge à Punta Cana, Bayahíbe ou Saint-Domingue, embarquement à Bayahíbe. Depuis Saint-Domingue, 6 passagers payants minimum sont requis.",
+      "pt": "Há recolha em Punta Cana, Bayahíbe ou Santo Domingo, e o embarque é em Bayahíbe. Desde Santo Domingo são necessários no mínimo 6 passageiros pagantes.",
+      "it": "C’è il prelievo a Punta Cana, Bayahíbe o Santo Domingo e ci si imbarca a Bayahíbe. Da Santo Domingo servono almeno 6 passeggeri paganti.",
+      "de": "Abholung in Punta Cana, Bayahíbe oder Santo Domingo, Einschiffung in Bayahíbe. Ab Santo Domingo sind mindestens 6 zahlende Gäste erforderlich."
+    },
+    "¿Qué diferencia tiene Saona VIP 4 playas?": {
+      "en": "What is different about Saona VIP 4 beaches?",
+      "fr": "Quelle est la différence avec Saona VIP 4 plages ?",
+      "pt": "O que tem de diferente Saona VIP 4 praias?",
+      "it": "Cosa ha di diverso Saona VIP 4 spiagge?",
+      "de": "Was ist bei Saona VIP 4 Strände anders?"
+    },
+    "Añade snorkeling en Catuano, Mano Juan y su santuario de tortugas, Playa El Toro, Playa Abanico y los manglares.": {
+      "en": "It adds snorkelling in Catuano, Mano Juan and its turtle sanctuary, El Toro Beach, Abanico Beach and the mangroves.",
+      "fr": "Elle ajoute le snorkeling à Catuano, Mano Juan et son sanctuaire de tortues, la plage El Toro, la plage Abanico et les mangroves.",
+      "pt": "Acrescenta snorkeling em Catuano, Mano Juan e o seu santuário de tartarugas, Praia El Toro, Praia Abanico e os mangais.",
+      "it": "Aggiunge snorkeling a Catuano, Mano Juan con il santuario delle tartarughe, Playa El Toro, Playa Abanico e le mangrovie.",
+      "de": "Zusätzlich: Schnorcheln in Catuano, Mano Juan mit Schildkrötenstation, die Strände El Toro und Abanico und die Mangroven."
+    },
+    "¿Cuánto cuesta y cuándo sale Saona VIP?": {
+      "en": "How much is Saona VIP and when does it leave?",
+      "fr": "Combien coûte Saona VIP et quand a-t-elle lieu ?",
+      "pt": "Quanto custa e quando sai Saona VIP?",
+      "it": "Quanto costa e quando parte Saona VIP?",
+      "de": "Was kostet Saona VIP und wann findet sie statt?"
+    },
+    "Desde US$105 por adulto, US$70 de 4 a 8 años y gratis de 0 a 3. Lunes, miércoles y viernes.": {
+      "en": "From US$105 per adult, US$70 for ages 4–8 and free for ages 0–3. Mondays, Wednesdays and Fridays.",
+      "fr": "À partir de 105 US$ par adulte, 70 US$ de 4 à 8 ans et gratuit de 0 à 3 ans. Lundi, mercredi et vendredi.",
+      "pt": "Desde US$105 por adulto, US$70 dos 4 aos 8 e grátis dos 0 aos 3. Segunda, quarta e sexta-feira.",
+      "it": "Da US$105 per adulto, US$70 da 4 a 8 anni e gratis da 0 a 3. Lunedì, mercoledì e venerdì.",
+      "de": "Ab 105 US$ pro Erwachsenem, 70 US$ von 4 bis 8 und frei von 0 bis 3. Montag, Mittwoch und Freitag."
+    },
+    "¿Cuánto cuesta Isla Catalina y cuándo sale?": {
+      "en": "How much is Catalina Island and when does it leave?",
+      "fr": "Combien coûte l’île Catalina et quand a-t-elle lieu ?",
+      "pt": "Quanto custa a Ilha Catalina e quando sai?",
+      "it": "Quanto costa l’Isola Catalina e quando parte?",
+      "de": "Was kostet die Insel Catalina und wann findet der Ausflug statt?"
+    },
+    "Desde US$65 por adulto, US$45 de 4 a 8 años y gratis de 0 a 3. De lunes a viernes. Desde Bayahíbe se añade un taxi por grupo.": {
+      "en": "From US$65 per adult, US$45 for ages 4–8 and free for ages 0–3. Monday to Friday. From Bayahíbe a taxi per group is added.",
+      "fr": "À partir de 65 US$ par adulte, 45 US$ de 4 à 8 ans et gratuit de 0 à 3 ans. Du lundi au vendredi. Depuis Bayahíbe, un taxi par groupe s’ajoute.",
+      "pt": "Desde US$65 por adulto, US$45 dos 4 aos 8 e grátis dos 0 aos 3. De segunda a sexta. Desde Bayahíbe acresce um táxi por grupo.",
+      "it": "Da US$65 per adulto, US$45 da 4 a 8 anni e gratis da 0 a 3. Dal lunedì al venerdì. Da Bayahíbe si aggiunge un taxi per gruppo.",
+      "de": "Ab 65 US$ pro Erwachsenem, 45 US$ von 4 bis 8 und frei von 0 bis 3. Montag bis Freitag. Ab Bayahíbe kommt ein Taxi pro Gruppe hinzu."
+    },
+    "¿Se hace snorkeling en Catalina?": {
+      "en": "Is there snorkelling at Catalina?",
+      "fr": "Fait-on du snorkeling à Catalina ?",
+      "pt": "Há snorkeling em Catalina?",
+      "it": "Si fa snorkeling a Catalina?",
+      "de": "Kann man bei Catalina schnorcheln?"
+    },
+    "Sí, hay una parada en los arrecifes. El barco sale de La Romana.": {
+      "en": "Yes, there is a stop at the reefs. The boat leaves from La Romana.",
+      "fr": "Oui, avec un arrêt aux récifs. Le bateau part de La Romana.",
+      "pt": "Sim, há uma paragem nos recifes. O barco sai de La Romana.",
+      "it": "Sì, c’è una sosta sulla barriera. La barca parte da La Romana.",
+      "de": "Ja, mit einem Stopp an den Riffen. Das Boot fährt ab La Romana."
+    },
+    "Santo Domingo, Samaná y Buggy": {
+      "en": "Santo Domingo, Samaná and Buggy",
+      "fr": "Saint-Domingue, Samaná et Buggy",
+      "pt": "Santo Domingo, Samaná e Buggy",
+      "it": "Santo Domingo, Samaná e Buggy",
+      "de": "Santo Domingo, Samaná und Buggy"
+    },
+    "¿Cuánto dura el viaje de Punta Cana a Santo Domingo?": {
+      "en": "How long is the trip from Punta Cana to Santo Domingo?",
+      "fr": "Combien de temps dure le trajet de Punta Cana à Saint-Domingue ?",
+      "pt": "Quanto dura a viagem de Punta Cana a Santo Domingo?",
+      "it": "Quanto dura il viaggio da Punta Cana a Santo Domingo?",
+      "de": "Wie lange dauert die Fahrt von Punta Cana nach Santo Domingo?"
+    },
+    "Unas dos horas.": {
+      "en": "About two hours.",
+      "fr": "Environ deux heures.",
+      "pt": "Cerca de duas horas.",
+      "it": "Circa due ore.",
+      "de": "Etwa zwei Stunden."
+    },
+    "¿Qué se visita en Santo Domingo?": {
+      "en": "What do you visit in Santo Domingo?",
+      "fr": "Que visite-t-on à Saint-Domingue ?",
+      "pt": "O que se visita em Santo Domingo?",
+      "it": "Cosa si visita a Santo Domingo?",
+      "de": "Was besichtigt man in Santo Domingo?"
+    },
+    "Los Tres Ojos, Faro a Colón, Palacio Nacional, Malecón y la Zona Colonial, con la Catedral, el Panteón Nacional y el Alcázar de Colón.": {
+      "en": "Los Tres Ojos, the Columbus Lighthouse, the National Palace, the Malecón and the Colonial Zone, with the Cathedral, the National Pantheon and the Alcázar de Colón.",
+      "fr": "Los Tres Ojos, le Phare de Colomb, le Palais national, le Malecón et la Zone coloniale, avec la cathédrale, le Panthéon national et l’Alcázar de Colón.",
+      "pt": "Los Tres Ojos, Farol de Colombo, Palácio Nacional, Malecón e a Zona Colonial, com a Catedral, o Panteão Nacional e o Alcázar de Colón.",
+      "it": "Los Tres Ojos, Faro di Colombo, Palazzo Nazionale, Malecón e la Zona Coloniale, con la Cattedrale, il Pantheon Nazionale e l’Alcázar de Colón.",
+      "de": "Los Tres Ojos, Kolumbus-Leuchtturm, Nationalpalast, Malecón und die Kolonialzone mit Kathedrale, Nationalpantheon und Alcázar de Colón."
+    },
+    "¿Cuánto cuesta Santo Domingo?": {
+      "en": "How much is Santo Domingo?",
+      "fr": "Combien coûte Saint-Domingue ?",
+      "pt": "Quanto custa Santo Domingo?",
+      "it": "Quanto costa Santo Domingo?",
+      "de": "Was kostet Santo Domingo?"
+    },
+    "Desde US$65 por adulto, US$45 de 4 a 8 años y gratis de 0 a 3. Sale todos los días.": {
+      "en": "From US$65 per adult, US$45 for ages 4–8 and free for ages 0–3. Departs daily.",
+      "fr": "À partir de 65 US$ par adulte, 45 US$ de 4 à 8 ans et gratuit de 0 à 3 ans. Départs tous les jours.",
+      "pt": "Desde US$65 por adulto, US$45 dos 4 aos 8 e grátis dos 0 aos 3. Sai todos os dias.",
+      "it": "Da US$65 per adulto, US$45 da 4 a 8 anni e gratis da 0 a 3. Partenze tutti i giorni.",
+      "de": "Ab 65 US$ pro Erwachsenem, 45 US$ von 4 bis 8 und frei von 0 bis 3. Täglich."
+    },
+    "¿Las entradas están incluidas en Santo Domingo?": {
+      "en": "Are entrance tickets included in Santo Domingo?",
+      "fr": "Les entrées sont-elles comprises à Saint-Domingue ?",
+      "pt": "As entradas estão incluídas em Santo Domingo?",
+      "it": "Gli ingressi sono inclusi a Santo Domingo?",
+      "de": "Sind die Eintritte in Santo Domingo inbegriffen?"
+    },
+    "Sí, las entradas a los lugares que se visitan están incluidas.": {
+      "en": "Yes, entrance to the places visited is included.",
+      "fr": "Oui, les entrées des lieux visités sont comprises.",
+      "pt": "Sim, as entradas nos locais visitados estão incluídas.",
+      "it": "Sì, gli ingressi ai luoghi visitati sono inclusi.",
+      "de": "Ja, die Eintritte zu den besuchten Orten sind inbegriffen."
+    },
+    "¿El almuerzo está incluido en Santo Domingo y en Samaná?": {
+      "en": "Is lunch included in Santo Domingo and Samaná?",
+      "fr": "Le déjeuner est-il compris à Saint-Domingue et à Samaná ?",
+      "pt": "O almoço está incluído em Santo Domingo e em Samaná?",
+      "it": "Il pranzo è incluso a Santo Domingo e a Samaná?",
+      "de": "Ist das Mittagessen in Santo Domingo und Samaná inbegriffen?"
+    },
+    "Sí, el almuerzo está incluido en las dos excursiones.": {
+      "en": "Yes, lunch is included in both excursions.",
+      "fr": "Oui, le déjeuner est compris dans les deux excursions.",
+      "pt": "Sim, o almoço está incluído nos dois passeios.",
+      "it": "Sì, il pranzo è incluso in entrambe le escursioni.",
+      "de": "Ja, das Mittagessen ist bei beiden Ausflügen inbegriffen."
+    },
+    "¿Qué se hace en Samaná?": {
+      "en": "What do you do in Samaná?",
+      "fr": "Que fait-on à Samaná ?",
+      "pt": "O que se faz em Samaná?",
+      "it": "Cosa si fa a Samaná?",
+      "de": "Was unternimmt man in Samaná?"
+    },
+    "Cayo Levantado, recorrido a caballo, Salto El Limón, Santa Bárbara de Samaná y avistamiento de ballenas en temporada.": {
+      "en": "Cayo Levantado, horse ride, El Limón waterfall, Santa Bárbara de Samaná and whale watching in season.",
+      "fr": "Cayo Levantado, balade à cheval, cascade El Limón, Santa Bárbara de Samaná et observation des baleines en saison.",
+      "pt": "Cayo Levantado, passeio a cavalo, Salto El Limón, Santa Bárbara de Samaná e observação de baleias na época.",
+      "it": "Cayo Levantado, passeggiata a cavallo, cascata El Limón, Santa Bárbara de Samaná e avvistamento balene in stagione.",
+      "de": "Cayo Levantado, Ausritt, Wasserfall El Limón, Santa Bárbara de Samaná und in der Saison Walbeobachtung."
+    },
+    "¿Cuándo es la temporada de ballenas en Samaná?": {
+      "en": "When is whale season in Samaná?",
+      "fr": "Quand est la saison des baleines à Samaná ?",
+      "pt": "Quando é a época das baleias em Samaná?",
+      "it": "Quando è la stagione delle balene a Samaná?",
+      "de": "Wann ist Walsaison in Samaná?"
+    },
+    "Del 15 de enero al 30 de marzo.": {
+      "en": "From 15 January to 30 March.",
+      "fr": "Du 15 janvier au 30 mars.",
+      "pt": "De 15 de janeiro a 30 de março.",
+      "it": "Dal 15 gennaio al 30 marzo.",
+      "de": "Vom 15. Januar bis 30. März."
+    },
+    "¿Siempre se ven ballenas?": {
+      "en": "Are whales always seen?",
+      "fr": "Voit-on toujours des baleines ?",
+      "pt": "Veem-se sempre baleias?",
+      "it": "Si vedono sempre le balene?",
+      "de": "Sieht man immer Wale?"
+    },
+    "No se garantiza. Depende de la temporada, del mar y del comportamiento de los animales.": {
+      "en": "It is not guaranteed. It depends on the season, the sea and the animals’ behaviour.",
+      "fr": "Ce n’est pas garanti. Cela dépend de la saison, de la mer et du comportement des animaux.",
+      "pt": "Não é garantido. Depende da época, do mar e do comportamento dos animais.",
+      "it": "Non è garantito. Dipende dalla stagione, dal mare e dal comportamento degli animali.",
+      "de": "Nicht garantiert. Es hängt von Saison, Seegang und dem Verhalten der Tiere ab."
+    },
+    "¿Cuánto cuesta Samaná y cuándo sale?": {
+      "en": "How much is Samaná and when does it leave?",
+      "fr": "Combien coûte Samaná et quand a-t-elle lieu ?",
+      "pt": "Quanto custa Samaná e quando sai?",
+      "it": "Quanto costa Samaná e quando parte?",
+      "de": "Was kostet Samaná und wann findet der Ausflug statt?"
+    },
+    "Desde US$125 por adulto, US$70 de 4 a 8 años y gratis de 0 a 3. De lunes a sábado.": {
+      "en": "From US$125 per adult, US$70 for ages 4–8 and free for ages 0–3. Monday to Saturday.",
+      "fr": "À partir de 125 US$ par adulte, 70 US$ de 4 à 8 ans et gratuit de 0 à 3 ans. Du lundi au samedi.",
+      "pt": "Desde US$125 por adulto, US$70 dos 4 aos 8 e grátis dos 0 aos 3. De segunda a sábado.",
+      "it": "Da US$125 per adulto, US$70 da 4 a 8 anni e gratis da 0 a 3. Dal lunedì al sabato.",
+      "de": "Ab 125 US$ pro Erwachsenem, 70 US$ von 4 bis 8 und frei von 0 bis 3. Montag bis Samstag."
+    },
+    "¿El precio del buggy es por persona?": {
+      "en": "Is the buggy price per person?",
+      "fr": "Le prix du buggy est-il par personne ?",
+      "pt": "O preço do buggy é por pessoa?",
+      "it": "Il prezzo del buggy è a persona?",
+      "de": "Gilt der Buggy-Preis pro Person?"
+    },
+    "No, por vehículo: doble US$75 y familiar US$120.": {
+      "en": "No, per vehicle: double US$75 and family US$120.",
+      "fr": "Non, par véhicule : double 75 US$ et familial 120 US$.",
+      "pt": "Não, por veículo: duplo US$75 e familiar US$120.",
+      "it": "No, a veicolo: doppio US$75 e familiare US$120.",
+      "de": "Nein, pro Fahrzeug: Doppelsitzer 75 US$, Familienbuggy 120 US$."
+    },
+    "¿Cuánto dura el recorrido en buggy?": {
+      "en": "How long is the buggy tour?",
+      "fr": "Combien de temps dure le circuit en buggy ?",
+      "pt": "Quanto dura o passeio de buggy?",
+      "it": "Quanto dura il tour in buggy?",
+      "de": "Wie lange dauert die Buggy-Tour?"
+    },
+    "Tres horas, con 3 turnos diarios. Incluye paradas en Playa Macao y el Cenote Taíno. Sale desde Punta Cana.": {
+      "en": "Three hours, with 3 daily time slots. It includes stops at Macao Beach and the Taíno Cenote. Departs from Punta Cana.",
+      "fr": "Trois heures, avec 3 créneaux par jour. Arrêts à la plage de Macao et au cénote Taíno. Départ de Punta Cana.",
+      "pt": "Três horas, com 3 turnos diários. Inclui paragens na Praia Macao e no Cenote Taíno. Sai de Punta Cana.",
+      "it": "Tre ore, con 3 turni al giorno. Include soste a Playa Macao e al Cenote Taíno. Parte da Punta Cana.",
+      "de": "Drei Stunden, 3 Termine täglich. Mit Stopps am Strand Macao und am Cenote Taíno. Ab Punta Cana."
+    },
+    "¿Desde qué edad se puede conducir el buggy?": {
+      "en": "From what age can you drive the buggy?",
+      "fr": "À partir de quel âge peut-on conduire le buggy ?",
+      "pt": "A partir de que idade se pode conduzir o buggy?",
+      "it": "Da che età si può guidare il buggy?",
+      "de": "Ab welchem Alter darf man den Buggy fahren?"
+    },
+    "Para conducir hay que ser mayor de edad. No se pide licencia.": {
+      "en": "You must be an adult to drive. No driving licence is required.",
+      "fr": "Il faut être majeur pour conduire. Aucun permis n’est demandé.",
+      "pt": "Para conduzir é preciso ser maior de idade. Não se pede carta de condução.",
+      "it": "Per guidare bisogna essere maggiorenni. Non è richiesta la patente.",
+      "de": "Zum Fahren muss man volljährig sein. Ein Führerschein wird nicht verlangt."
+    },
+    "¿Pueden ir niños como pasajeros en el buggy?": {
+      "en": "Can children ride as passengers in the buggy?",
+      "fr": "Les enfants peuvent-ils monter en passagers dans le buggy ?",
+      "pt": "As crianças podem ir como passageiras no buggy?",
+      "it": "I bambini possono salire come passeggeri sul buggy?",
+      "de": "Dürfen Kinder im Buggy mitfahren?"
+    },
+    "Sí, como pasajeros pueden ir personas de cualquier edad.": {
+      "en": "Yes, people of any age can ride as passengers.",
+      "fr": "Oui, les passagers peuvent avoir n’importe quel âge.",
+      "pt": "Sim, como passageiros podem ir pessoas de qualquer idade.",
+      "it": "Sì, come passeggeri possono salire persone di qualsiasi età.",
+      "de": "Ja, als Mitfahrer sind Personen jeden Alters erlaubt."
+    },
+    "¿Pueden ir embarazadas al buggy, a Saona o a Samaná?": {
+      "en": "Can pregnant women go on the buggy tour, to Saona or to Samaná?",
+      "fr": "Les femmes enceintes peuvent-elles faire le buggy, Saona ou Samaná ?",
+      "pt": "As grávidas podem ir ao buggy, a Saona ou a Samaná?",
+      "it": "Le donne incinte possono andare in buggy, a Saona o a Samaná?",
+      "de": "Können Schwangere am Buggy, an Saona oder Samaná teilnehmen?"
+    },
+    "No pueden ir si el embarazo está muy avanzado.": {
+      "en": "They cannot go if the pregnancy is very advanced.",
+      "fr": "Elles ne peuvent pas y aller si la grossesse est très avancée.",
+      "pt": "Não podem ir se a gravidez estiver muito avançada.",
+      "it": "Non possono andare se la gravidanza è molto avanzata.",
+      "de": "Bei weit fortgeschrittener Schwangerschaft ist die Teilnahme nicht möglich."
+    },
+    "Lancha y barco privado": {
+      "en": "Private speedboat and private boat",
+      "fr": "Vedette et bateau privés",
+      "pt": "Lancha e barco privativos",
+      "it": "Motoscafo e barca privati",
+      "de": "Privates Schnellboot und Boot"
+    },
+    "¿Cuánto cuesta una lancha privada?": {
+      "en": "How much is a private speedboat?",
+      "fr": "Combien coûte une vedette privée ?",
+      "pt": "Quanto custa uma lancha privativa?",
+      "it": "Quanto costa un motoscafo privato?",
+      "de": "Was kostet ein privates Schnellboot?"
+    },
+    "Por grupo: 2 a 4 personas US$1,050; 5 a 8, US$1,995; 9 a 12, US$2,995; 13 a 16, US$3,995.": {
+      "en": "Per group: 2–4 people US$1,050; 5–8, US$1,995; 9–12, US$2,995; 13–16, US$3,995.",
+      "fr": "Par groupe : 2 à 4 personnes 1 050 US$ ; 5 à 8, 1 995 US$ ; 9 à 12, 2 995 US$ ; 13 à 16, 3 995 US$.",
+      "pt": "Por grupo: 2 a 4 pessoas US$1,050; 5 a 8, US$1,995; 9 a 12, US$2,995; 13 a 16, US$3,995.",
+      "it": "A gruppo: 2–4 persone US$1,050; 5–8, US$1,995; 9–12, US$2,995; 13–16, US$3,995.",
+      "de": "Pro Gruppe: 2–4 Personen 1.050 US$; 5–8, 1.995 US$; 9–12, 2.995 US$; 13–16, 3.995 US$."
+    },
+    "¿Cuánto cuesta un barco privado?": {
+      "en": "How much is a private boat?",
+      "fr": "Combien coûte un bateau privé ?",
+      "pt": "Quanto custa um barco privativo?",
+      "it": "Quanto costa una barca privata?",
+      "de": "Was kostet ein privates Boot?"
+    },
+    "Por grupo: 1 a 10 personas US$2,565; 11 a 20, US$3,675; 21 a 30, US$4,785; 31 a 40, US$5,895; 41 a 50, US$6,995; 51 a 60, US$7,995.": {
+      "en": "Per group: 1–10 people US$2,565; 11–20, US$3,675; 21–30, US$4,785; 31–40, US$5,895; 41–50, US$6,995; 51–60, US$7,995.",
+      "fr": "Par groupe : 1 à 10 personnes 2 565 US$ ; 11 à 20, 3 675 US$ ; 21 à 30, 4 785 US$ ; 31 à 40, 5 895 US$ ; 41 à 50, 6 995 US$ ; 51 à 60, 7 995 US$.",
+      "pt": "Por grupo: 1 a 10 pessoas US$2,565; 11 a 20, US$3,675; 21 a 30, US$4,785; 31 a 40, US$5,895; 41 a 50, US$6,995; 51 a 60, US$7,995.",
+      "it": "A gruppo: 1–10 persone US$2,565; 11–20, US$3,675; 21–30, US$4,785; 31–40, US$5,895; 41–50, US$6,995; 51–60, US$7,995.",
+      "de": "Pro Gruppe: 1–10 Personen 2.565 US$; 11–20, 3.675 US$; 21–30, 4.785 US$; 31–40, 5.895 US$; 41–50, 6.995 US$; 51–60, 7.995 US$."
+    },
+    "¿Los bebés cuentan para el grupo?": {
+      "en": "Do babies count towards the group?",
+      "fr": "Les bébés comptent-ils dans le groupe ?",
+      "pt": "Os bebés contam para o grupo?",
+      "it": "I neonati contano nel gruppo?",
+      "de": "Zählen Babys zur Gruppe?"
+    },
+    "Sí, el grupo incluye a todos, también los niños de 0 a 3 años.": {
+      "en": "Yes, the group includes everyone, including children aged 0–3.",
+      "fr": "Oui, le groupe comprend tout le monde, y compris les enfants de 0 à 3 ans.",
+      "pt": "Sim, o grupo inclui todos, também as crianças dos 0 aos 3 anos.",
+      "it": "Sì, il gruppo comprende tutti, anche i bambini da 0 a 3 anni.",
+      "de": "Ja, zur Gruppe zählen alle, auch Kinder von 0 bis 3 Jahren."
+    },
+    "¿Las excursiones privadas incluyen transporte?": {
+      "en": "Do private excursions include transport?",
+      "fr": "Les excursions privées comprennent-elles le transport ?",
+      "pt": "Os passeios privativos incluem transporte?",
+      "it": "Le escursioni private includono il trasporto?",
+      "de": "Ist bei privaten Ausflügen der Transport inbegriffen?"
+    },
+    "Sí, transporte terrestre privado desde cualquier hotel. Se embarca en Bayahíbe.": {
+      "en": "Yes, private ground transport from any hotel. Boarding is in Bayahíbe.",
+      "fr": "Oui, transport terrestre privé depuis n’importe quel hôtel. Embarquement à Bayahíbe.",
+      "pt": "Sim, transporte terrestre privado desde qualquer hotel. O embarque é em Bayahíbe.",
+      "it": "Sì, trasporto terrestre privato da qualsiasi hotel. Imbarco a Bayahíbe.",
+      "de": "Ja, privater Landtransfer von jedem Hotel. Einschiffung in Bayahíbe."
+    },
+    "¿Cómo se reserva y se paga una excursión privada?": {
+      "en": "How do you book and pay for a private excursion?",
+      "fr": "Comment réserver et payer une excursion privée ?",
+      "pt": "Como se reserva e paga um passeio privativo?",
+      "it": "Come si prenota e si paga un’escursione privata?",
+      "de": "Wie bucht und bezahlt man einen privaten Ausflug?"
+    },
+    "Primero solicitas la fecha sin pagar. Cuando confirmamos disponibilidad, pagas el 40 % y la reserva queda confirmada.": {
+      "en": "First you request the date without paying. When we confirm availability, you pay 40% and the booking is confirmed.",
+      "fr": "Vous demandez d’abord la date sans payer. Quand nous confirmons la disponibilité, vous payez 40 % et la réservation est confirmée.",
+      "pt": "Primeiro pede a data sem pagar. Quando confirmamos a disponibilidade, paga 40 % e a reserva fica confirmada.",
+      "it": "Prima richiedi la data senza pagare. Quando confermiamo la disponibilità, paghi il 40 % e la prenotazione è confermata.",
+      "de": "Zuerst fragen Sie den Termin ohne Zahlung an. Sobald wir die Verfügbarkeit bestätigen, zahlen Sie 40 % und die Buchung ist fest."
+    },
+    "Ver excursiones": {
+      "en": "See excursions",
+      "fr": "Voir les excursions",
+      "pt": "Ver passeios",
+      "it": "Vedi le escursioni",
+      "de": "Ausflüge ansehen"
+    },
+    "Preguntas frecuentes sobre excursiones | Beditour": {
+      "en": "Frequently asked questions about excursions | Beditour",
+      "fr": "Questions fréquentes sur les excursions | Beditour",
+      "pt": "Perguntas frequentes sobre passeios | Beditour",
+      "it": "Domande frequenti sulle escursioni | Beditour",
+      "de": "Häufige Fragen zu den Ausflügen | Beditour"
     }
   },
   "dynamic": {
