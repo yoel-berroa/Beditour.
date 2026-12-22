@@ -13,7 +13,7 @@
  };
  const labels={requested:"Verfügbarkeit wird geprüft. Keine Abbuchung.",proposed:"Bitte prüfen Sie den Ersatztermin vor der Annahme.",confirmed:"Termin bestätigt",rejected:"Anfrage ohne Zahlung geschlossen"};
  const paidLabels={requested:"Zahlung erhalten. Wir bestätigen den Termin oder schlagen einen anderen vor.",proposed:"Zahlung erhalten. Prüfen Sie den Ersatztermin.",confirmed:"Termin bestätigt und Zahlung geprüft",rejected:"Anfrage geschlossen. Wir erstatten die Zahlung."};
- const cashLabels={requested:"Buchung erhalten. Sie zahlen bar im Delfinpark. Wir bestätigen den Termin oder schlagen einen anderen vor.",proposed:"Bitte prüfen Sie den Ersatztermin vor der Annahme.",confirmed:"Termin bestätigt. Sie zahlen bar im Delfinpark.",rejected:"Anfrage ohne Zahlung geschlossen"};
+ const cashLabels={requested:"Buchung erhalten. Sie zahlen bar am Tag der Aktivität, bei der Abholung oder bei Ankunft im Park. Wir bestätigen den Termin oder schlagen einen anderen vor.",proposed:"Bitte prüfen Sie den Ersatztermin vor der Annahme.",confirmed:"Termin bestätigt. Sie zahlen bar am Tag der Aktivität, bei der Abholung oder bei Ankunft im Park.",rejected:"Anfrage ohne Zahlung geschlossen"};
  const unpaid="Schließen Sie die Zahlung ab. Danach bestätigen wir den Termin oder schlagen einen anderen vor.";
  const pick="Abholung",shift="Termin",alt="Alternative",choose="Wählen Sie ein Hotel aus der Liste.",badDate="Datum nicht verfügbar. Anderes Datum wählen oder per WhatsApp anfragen.",again="Status aktualisieren oder mit denselben Daten erneut versuchen.";
  const money=n=>'US$'+Number(n).toLocaleString('en-US');

@@ -13,7 +13,7 @@
  };
  const labels={requested:"In attesa di disponibilità. Nessun addebito.",proposed:"Verifica il nuovo turno prima di accettare.",confirmed:"Turno confermato",rejected:"Richiesta chiusa senza addebiti"};
  const paidLabels={requested:"Pagamento ricevuto. Confermeremo il turno o te ne proporremo un altro.",proposed:"Pagamento ricevuto. Controlla il turno alternativo.",confirmed:"Turno confermato e pagamento verificato",rejected:"Richiesta chiusa. Ti rimborseremo il pagamento."};
- const cashLabels={requested:"Prenotazione ricevuta. Paghi in contanti al parco dei delfini. Confermeremo il turno o te ne proporremo un altro.",proposed:"Verifica il nuovo turno prima di accettare.",confirmed:"Turno confermato. Paghi in contanti al parco dei delfini.",rejected:"Richiesta chiusa senza addebiti"};
+ const cashLabels={requested:"Prenotazione ricevuta. Paghi in contanti il giorno dell’attività, al prelievo o all’arrivo al parco. Confermeremo il turno o te ne proporremo un altro.",proposed:"Verifica il nuovo turno prima di accettare.",confirmed:"Turno confermato. Paghi in contanti il giorno dell’attività, al prelievo o all’arrivo al parco.",rejected:"Richiesta chiusa senza addebiti"};
  const unpaid="Completa il pagamento. Poi confermeremo il turno o te ne proporremo un altro.";
  const pick="Prelievo",shift="Turno",alt="Alternativa",choose="Seleziona un hotel dall’elenco.",badDate="Data non disponibile. Scegli un’altra data o scrivici su WhatsApp.",again="Aggiorna lo stato o riprova con gli stessi dati.";
  const money=n=>'US$'+Number(n).toLocaleString('en-US');

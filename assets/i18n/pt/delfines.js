@@ -13,7 +13,7 @@
  };
  const labels={requested:"Aguardando disponibilidade. Nada foi cobrado.",proposed:"Confira o novo horário antes de aceitar.",confirmed:"Horário confirmado",rejected:"Solicitação encerrada sem cobrança"};
  const paidLabels={requested:"Pagamento recebido. Confirmaremos o turno ou propomos outro.",proposed:"Pagamento recebido. Verifique o turno alternativo.",confirmed:"Turno confirmado e pagamento verificado",rejected:"Pedido encerrado. Devolveremos o pagamento."};
- const cashLabels={requested:"Reserva recebida. Paga em dinheiro no parque dos golfinhos. Confirmaremos o turno ou propomos outro.",proposed:"Confira o novo horário antes de aceitar.",confirmed:"Turno confirmado. Paga em dinheiro no parque dos golfinhos.",rejected:"Solicitação encerrada sem cobrança"};
+ const cashLabels={requested:"Reserva recebida. Paga em dinheiro no dia da atividade, na recolha ou à chegada ao parque. Confirmaremos o turno ou propomos outro.",proposed:"Confira o novo horário antes de aceitar.",confirmed:"Turno confirmado. Paga em dinheiro no dia da atividade, na recolha ou à chegada ao parque.",rejected:"Solicitação encerrada sem cobrança"};
  const unpaid="Conclua o pagamento. Depois confirmaremos o turno ou propomos outro.";
  const pick="Embarque",shift="Horário",alt="Alternativa",choose="Selecione um hotel da lista.",badDate="Data indisponível. Escolha outra ou consulte pelo WhatsApp.",again="Atualize o status ou tente com os mesmos dados.";
  const money=n=>'US$'+Number(n).toLocaleString('en-US');

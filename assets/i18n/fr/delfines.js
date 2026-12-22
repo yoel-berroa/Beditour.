@@ -13,7 +13,7 @@
  };
  const labels={requested:"En attente de disponibilité. Aucun débit.",proposed:"Vérifiez le nouveau créneau avant d’accepter.",confirmed:"Créneau confirmé",rejected:"Demande close sans frais"};
  const paidLabels={requested:"Paiement reçu. Nous confirmerons votre créneau ou vous en proposerons un autre.",proposed:"Paiement reçu. Consultez le créneau alternatif.",confirmed:"Créneau confirmé et paiement vérifié",rejected:"Demande close. Nous vous rembourserons."};
- const cashLabels={requested:"Réservation reçue. Vous payez en espèces au parc des dauphins. Nous confirmerons votre créneau ou vous en proposerons un autre.",proposed:"Vérifiez le nouveau créneau avant d’accepter.",confirmed:"Créneau confirmé. Vous payez en espèces au parc des dauphins.",rejected:"Demande close sans frais"};
+ const cashLabels={requested:"Réservation reçue. Vous payez en espèces le jour de l’activité, à la prise en charge ou à l’arrivée au parc. Nous confirmerons votre créneau ou vous en proposerons un autre.",proposed:"Vérifiez le nouveau créneau avant d’accepter.",confirmed:"Créneau confirmé. Vous payez en espèces le jour de l’activité, à la prise en charge ou à l’arrivée au parc.",rejected:"Demande close sans frais"};
  const unpaid="Terminez le paiement. Nous confirmerons ensuite votre créneau ou vous en proposerons un autre.";
  const pick="Prise en charge",shift="Créneau",alt="Alternative",choose="Sélectionnez un hôtel dans la liste.",badDate="Date fermée. Choisissez une autre date ou contactez-nous sur WhatsApp.",again="Actualisez le statut ou réessayez avec les mêmes données.";
  const money=n=>'US$'+Number(n).toLocaleString('en-US');

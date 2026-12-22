@@ -13,7 +13,7 @@
  };
  const labels={requested:"Awaiting availability. No payment taken.",proposed:"Review the new time slot before accepting.",confirmed:"Time slot confirmed",rejected:"Request closed without charge"};
  const paidLabels={requested:"Payment received. We will confirm your slot or suggest another.",proposed:"Payment received. Check the alternative slot.",confirmed:"Slot confirmed and payment verified",rejected:"Request closed. We will refund your payment."};
- const cashLabels={requested:"Booking received. You pay in cash at the dolphin park. We will confirm your slot or suggest another.",proposed:"Review the new time slot before accepting.",confirmed:"Slot confirmed. You pay in cash at the dolphin park.",rejected:"Request closed without charge"};
+ const cashLabels={requested:"Booking received. You pay in cash on the day of the activity, at pickup or on arrival at the park. We will confirm your slot or suggest another.",proposed:"Review the new time slot before accepting.",confirmed:"Slot confirmed. You pay in cash on the day of the activity, at pickup or on arrival at the park.",rejected:"Request closed without charge"};
  const unpaid="Complete the payment. We will then confirm your slot or suggest another.";
  const pick="Pickup",shift="Time slot",alt="Alternative",choose="Select a hotel from the list.",badDate="Date closed. Choose another date or ask on WhatsApp.",again="Refresh the status or retry with the same details.";
  const money=n=>'US$'+Number(n).toLocaleString('en-US');

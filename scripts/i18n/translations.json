@@ -6685,19 +6685,19 @@
       "it": "Prenota e continua",
       "de": "Buchen und weiter"
     },
-    "Efectivo (pagas en el parque de delfines)": {
-      "en": "Cash (pay at the dolphin park)",
-      "fr": "Espèces (paiement au parc des dauphins)",
-      "pt": "Dinheiro (paga no parque dos golfinhos)",
-      "it": "Contanti (paghi al parco dei delfini)",
-      "de": "Bar (Zahlung im Delfinpark)"
+    "Efectivo (pagas el día de la actividad)": {
+      "en": "Cash (pay on the day of the activity)",
+      "fr": "Espèces (paiement le jour de l’activité)",
+      "pt": "Dinheiro (paga no dia da atividade)",
+      "it": "Contanti (paghi il giorno dell’attività)",
+      "de": "Bar (Zahlung am Tag der Aktivität)"
     },
-    "Con tarjeta o PayPal pagas el total al reservar; si no hay disponibilidad o no aceptas otro turno, te devolveremos el dinero. En efectivo reservas sin pagar ahora y pagas en el parque de delfines. En ambos casos confirmaremos tu turno o te propondremos otro. La tarjeta sin cuenta depende de PayPal.": {
-      "en": "With card or PayPal you pay the total when you book; if there is no availability or you decline another slot, we will refund you. With cash you book without paying now and pay at the dolphin park. Either way we will confirm your slot or suggest another. Card payment without an account depends on PayPal.",
-      "fr": "Par carte ou PayPal, vous payez le total à la réservation ; sans disponibilité ou si vous refusez un autre créneau, nous vous rembourserons. En espèces, vous réservez sans payer maintenant et réglez au parc des dauphins. Dans les deux cas, nous confirmerons votre créneau ou vous en proposerons un autre. La carte sans compte dépend de PayPal.",
-      "pt": "Com cartão ou PayPal paga o total ao reservar; se não houver disponibilidade ou não aceitar outro turno, devolvemos o dinheiro. Em dinheiro, reserva sem pagar agora e paga no parque dos golfinhos. Em ambos os casos confirmaremos o turno ou propomos outro. O cartão sem conta depende do PayPal.",
-      "it": "Con carta o PayPal paghi il totale alla prenotazione; se non c’è disponibilità o non accetti un altro turno, ti rimborseremo. In contanti prenoti senza pagare ora e paghi al parco dei delfini. In entrambi i casi confermeremo il turno o te ne proporremo un altro. La carta senza conto dipende da PayPal.",
-      "de": "Mit Karte oder PayPal zahlen Sie den Gesamtbetrag bei der Buchung; ohne Verfügbarkeit oder wenn Sie einen anderen Termin ablehnen, erstatten wir den Betrag. Bei Barzahlung buchen Sie ohne Zahlung und zahlen im Delfinpark. In beiden Fällen bestätigen wir den Termin oder schlagen einen anderen vor. Kartenzahlung ohne Konto hängt von PayPal ab."
+    "Con tarjeta o PayPal pagas el total al reservar; si no hay disponibilidad o no aceptas otro turno, te devolveremos el dinero. En efectivo reservas sin pagar ahora y pagas el día de la actividad, al momento de la recogida o al llegar al parque. En ambos casos confirmaremos tu turno o te propondremos otro. La tarjeta sin cuenta depende de PayPal.": {
+      "en": "With card or PayPal you pay the total when you book; if there is no availability or you decline another slot, we will refund you. With cash you book without paying now and pay on the day of the activity, at pickup or on arrival at the park. Either way we will confirm your slot or suggest another. Card payment without an account depends on PayPal.",
+      "fr": "Par carte ou PayPal, vous payez le total à la réservation ; sans disponibilité ou si vous refusez un autre créneau, nous vous rembourserons. En espèces, vous réservez sans payer maintenant et réglez le jour de l’activité, à la prise en charge ou à l’arrivée au parc. Dans les deux cas, nous confirmerons votre créneau ou vous en proposerons un autre. La carte sans compte dépend de PayPal.",
+      "pt": "Com cartão ou PayPal paga o total ao reservar; se não houver disponibilidade ou não aceitar outro turno, devolvemos o dinheiro. Em dinheiro, reserva sem pagar agora e paga no dia da atividade, na recolha ou à chegada ao parque. Em ambos os casos confirmaremos o turno ou propomos outro. O cartão sem conta depende do PayPal.",
+      "it": "Con carta o PayPal paghi il totale alla prenotazione; se non c’è disponibilità o non accetti un altro turno, ti rimborseremo. In contanti prenoti senza pagare ora e paghi il giorno dell’attività, al prelievo o all’arrivo al parco. In entrambi i casi confermeremo il turno o te ne proporremo un altro. La carta senza conto dipende da PayPal.",
+      "de": "Mit Karte oder PayPal zahlen Sie den Gesamtbetrag bei der Buchung; ohne Verfügbarkeit oder wenn Sie einen anderen Termin ablehnen, erstatten wir den Betrag. Bei Barzahlung buchen Sie ohne Zahlung und zahlen am Tag der Aktivität, bei der Abholung oder bei Ankunft im Park. In beiden Fällen bestätigen wir den Termin oder schlagen einen anderen vor. Kartenzahlung ohne Konto hängt von PayPal ab."
     }
   },
   "dynamic": {
@@ -8801,19 +8801,19 @@
       "it": "Paga il totale per completare la richiesta. Confermeremo il turno o ne proporremo un altro. Se non c’è disponibilità o non accetti il cambio, ti rimborseremo.",
       "de": "Zahlen Sie den Gesamtbetrag, um die Anfrage abzuschließen. Wir bestätigen den Termin oder schlagen einen anderen vor. Ohne Verfügbarkeit oder bei Ablehnung erstatten wir den Betrag."
     },
-    "Reserva recibida. Pagas en efectivo en el parque de delfines. Te confirmaremos el turno o te propondremos otro.": {
-      "en": "Booking received. You pay in cash at the dolphin park. We will confirm your slot or suggest another.",
-      "fr": "Réservation reçue. Vous payez en espèces au parc des dauphins. Nous confirmerons votre créneau ou vous en proposerons un autre.",
-      "pt": "Reserva recebida. Paga em dinheiro no parque dos golfinhos. Confirmaremos o turno ou propomos outro.",
-      "it": "Prenotazione ricevuta. Paghi in contanti al parco dei delfini. Confermeremo il turno o te ne proporremo un altro.",
-      "de": "Buchung erhalten. Sie zahlen bar im Delfinpark. Wir bestätigen den Termin oder schlagen einen anderen vor."
+    "Reserva recibida. Pagas en efectivo el día de la actividad, en la recogida o al llegar al parque. Te confirmaremos el turno o te propondremos otro.": {
+      "en": "Booking received. You pay in cash on the day of the activity, at pickup or on arrival at the park. We will confirm your slot or suggest another.",
+      "fr": "Réservation reçue. Vous payez en espèces le jour de l’activité, à la prise en charge ou à l’arrivée au parc. Nous confirmerons votre créneau ou vous en proposerons un autre.",
+      "pt": "Reserva recebida. Paga em dinheiro no dia da atividade, na recolha ou à chegada ao parque. Confirmaremos o turno ou propomos outro.",
+      "it": "Prenotazione ricevuta. Paghi in contanti il giorno dell’attività, al prelievo o all’arrivo al parco. Confermeremo il turno o te ne proporremo un altro.",
+      "de": "Buchung erhalten. Sie zahlen bar am Tag der Aktivität, bei der Abholung oder bei Ankunft im Park. Wir bestätigen den Termin oder schlagen einen anderen vor."
     },
-    "Turno confirmado. Pagas en efectivo en el parque de delfines.": {
-      "en": "Slot confirmed. You pay in cash at the dolphin park.",
-      "fr": "Créneau confirmé. Vous payez en espèces au parc des dauphins.",
-      "pt": "Turno confirmado. Paga em dinheiro no parque dos golfinhos.",
-      "it": "Turno confermato. Paghi in contanti al parco dei delfini.",
-      "de": "Termin bestätigt. Sie zahlen bar im Delfinpark."
+    "Turno confirmado. Pagas en efectivo el día de la actividad, en la recogida o al llegar al parque.": {
+      "en": "Slot confirmed. You pay in cash on the day of the activity, at pickup or on arrival at the park.",
+      "fr": "Créneau confirmé. Vous payez en espèces le jour de l’activité, à la prise en charge ou à l’arrivée au parc.",
+      "pt": "Turno confirmado. Paga em dinheiro no dia da atividade, na recolha ou à chegada ao parque.",
+      "it": "Turno confermato. Paghi in contanti il giorno dell’attività, al prelievo o all’arrivo al parco.",
+      "de": "Termin bestätigt. Sie zahlen bar am Tag der Aktivität, bei der Abholung oder bei Ankunft im Park."
     }
   }
 }

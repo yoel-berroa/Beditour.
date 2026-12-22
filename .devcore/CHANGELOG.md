@@ -50,3 +50,5 @@
 - 2026-12-21T21:10:00-04:00 · Delfines: pago en línea al reservar; turno confirmado o alternativo después. Migración 20261222005416 aplicada; prueba SQL revertida y pruebas locales correctas; sin cobros reales.
 
 - 2026-12-21T21:05:00-04:00 · Delfines: textos aclaran que el efectivo se paga en el parque de delfines (página, seguimiento, avisos y panel).
+
+- 2026-12-21T21:05:00-04:00 · Corrección del propietario: en Delfines el efectivo se paga el día de la actividad, al momento de la recogida o al llegar al parque.

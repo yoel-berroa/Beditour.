@@ -13,7 +13,7 @@
  };
  const labels={requested:'Pendiente de disponibilidad. No se ha cobrado nada.',proposed:'Revisa el turno alternativo antes de aceptarlo.',confirmed:'Turno confirmado',rejected:'Solicitud cerrada sin cobro'};
  const paidLabels={requested:'Pago recibido. Te confirmaremos el turno o te propondremos otro.',proposed:'Pago recibido. Revisa el turno alternativo.',confirmed:'Turno confirmado y pago verificado',rejected:'Solicitud cerrada. Te devolveremos el pago.'};
- const cashLabels={requested:'Reserva recibida. Pagas en efectivo en el parque de delfines. Te confirmaremos el turno o te propondremos otro.',proposed:'Revisa el turno alternativo antes de aceptarlo.',confirmed:'Turno confirmado. Pagas en efectivo en el parque de delfines.',rejected:'Solicitud cerrada sin cobro'};
+ const cashLabels={requested:'Reserva recibida. Pagas en efectivo el día de la actividad, en la recogida o al llegar al parque. Te confirmaremos el turno o te propondremos otro.',proposed:'Revisa el turno alternativo antes de aceptarlo.',confirmed:'Turno confirmado. Pagas en efectivo el día de la actividad, en la recogida o al llegar al parque.',rejected:'Solicitud cerrada sin cobro'};
  const unpaid='Completa el pago. Después confirmaremos tu turno o te propondremos otro.';
  const pick='Recogida',shift='Turno',alt='Alternativa',choose='Elige un hotel de la lista.',badDate='Fecha cerrada. Elige otra fecha o consulta por WhatsApp.',again='Actualiza el estado o vuelve a intentarlo con los mismos datos.';
  const money=n=>'US$'+Number(n).toLocaleString('en-US');
