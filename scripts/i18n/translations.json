@@ -6656,6 +6656,34 @@
       "pt": "Apenas entrada e observação. Não inclui interação com golfinhos, show de aves ou beijo do foca.",
       "it": "Solo ingresso e osservazione. Sono esclusi interazione con i delfini, spettacolo di uccelli e bacio del foca.",
       "de": "Nur Eintritt zum Zuschauen. Keine Interaktion mit Delfinen, Vogelshow oder Robbekuss."
+    },
+    "Elige Funtastic, Explorer o Excellen en Dolphin Explorer Punta Cana con recogida en Punta Cana o Bayahibe. Reserva y paga en línea; confirmamos tu turno o te proponemos otro.": {
+      "en": "Choose Funtastic, Explorer or Excellen at Dolphin Explorer Punta Cana with pickup in Punta Cana or Bayahibe. Book and pay online; we confirm your slot or suggest another.",
+      "fr": "Choisissez Funtastic, Explorer ou Excellen à Dolphin Explorer Punta Cana avec prise en charge à Punta Cana ou Bayahibe. Réservez et payez en ligne ; nous confirmons votre créneau ou vous en proposons un autre.",
+      "pt": "Escolha Funtastic, Explorer ou Excellen no Dolphin Explorer Punta Cana com recolha em Punta Cana ou Bayahibe. Reserve e pague online; confirmamos o seu turno ou propomos outro.",
+      "it": "Scegli Funtastic, Explorer o Excellen al Dolphin Explorer Punta Cana con prelievo a Punta Cana o Bayahibe. Prenota e paga online; confermiamo il tuo turno o te ne proponiamo un altro.",
+      "de": "Wählen Sie Funtastic, Explorer oder Excellen im Dolphin Explorer Punta Cana mit Abholung in Punta Cana oder Bayahibe. Online buchen und bezahlen; wir bestätigen Ihren Termin oder schlagen einen anderen vor."
+    },
+    "Paga el total al reservar y confirmaremos tu turno o te propondremos otro. Si no hay disponibilidad o no aceptas el cambio, te devolveremos el dinero. En efectivo no se cobra ahora. La tarjeta sin cuenta depende de PayPal.": {
+      "en": "Pay the total when you book and we will confirm your slot or suggest another. If there is no availability or you decline the change, we will refund you. With cash, nothing is charged now. Card payment without an account depends on PayPal.",
+      "fr": "Payez le total à la réservation et nous confirmerons votre créneau ou vous en proposerons un autre. Sans disponibilité ou si vous refusez le changement, nous vous rembourserons. En espèces, rien n’est débité maintenant. La carte sans compte dépend de PayPal.",
+      "pt": "Pague o total ao reservar e confirmaremos o seu turno ou propomos outro. Se não houver disponibilidade ou não aceitar a alteração, devolvemos o dinheiro. Em dinheiro, nada é cobrado agora. O cartão sem conta depende do PayPal.",
+      "it": "Paga il totale alla prenotazione e confermeremo il tuo turno o te ne proporremo un altro. Se non c’è disponibilità o non accetti il cambio, ti rimborseremo. In contanti non si addebita nulla ora. La carta senza conto dipende da PayPal.",
+      "de": "Zahlen Sie den Gesamtbetrag bei der Buchung; wir bestätigen Ihren Termin oder schlagen einen anderen vor. Ohne Verfügbarkeit oder wenn Sie die Änderung ablehnen, erstatten wir den Betrag. Bei Barzahlung wird jetzt nichts abgebucht. Kartenzahlung ohne Konto hängt von PayPal ab."
+    },
+    "Reserva tu turno": {
+      "en": "Book your slot",
+      "fr": "Réservez votre créneau",
+      "pt": "Reserve o seu turno",
+      "it": "Prenota il tuo turno",
+      "de": "Buchen Sie Ihren Termin"
+    },
+    "Reservar y continuar": {
+      "en": "Book and continue",
+      "fr": "Réserver et continuer",
+      "pt": "Reservar e continuar",
+      "it": "Prenota e continua",
+      "de": "Buchen und weiter"
     }
   },
   "dynamic": {
@@ -8709,6 +8737,55 @@
       "pt": "Horário anterior a conferir com a nova tabela; será confirmado antes do pagamento.",
       "it": "Orario precedente da verificare con la nuova tabella; sarà confermato prima del pagamento.",
       "de": "Bisherige Abholzeit muss mit dem neuen Plan abgeglichen werden; Bestätigung vor der Zahlung."
+    },
+    "Pago recibido. Te confirmaremos el turno o te propondremos otro.": {
+      "en": "Payment received. We will confirm your slot or suggest another.",
+      "fr": "Paiement reçu. Nous confirmerons votre créneau ou vous en proposerons un autre.",
+      "pt": "Pagamento recebido. Confirmaremos o turno ou propomos outro.",
+      "it": "Pagamento ricevuto. Confermeremo il turno o te ne proporremo un altro.",
+      "de": "Zahlung erhalten. Wir bestätigen den Termin oder schlagen einen anderen vor."
+    },
+    "Pago recibido. Revisa el turno alternativo.": {
+      "en": "Payment received. Check the alternative slot.",
+      "fr": "Paiement reçu. Consultez le créneau alternatif.",
+      "pt": "Pagamento recebido. Verifique o turno alternativo.",
+      "it": "Pagamento ricevuto. Controlla il turno alternativo.",
+      "de": "Zahlung erhalten. Prüfen Sie den Ersatztermin."
+    },
+    "Turno confirmado y pago verificado": {
+      "en": "Slot confirmed and payment verified",
+      "fr": "Créneau confirmé et paiement vérifié",
+      "pt": "Turno confirmado e pagamento verificado",
+      "it": "Turno confermato e pagamento verificato",
+      "de": "Termin bestätigt und Zahlung geprüft"
+    },
+    "Solicitud cerrada. Te devolveremos el pago.": {
+      "en": "Request closed. We will refund your payment.",
+      "fr": "Demande close. Nous vous rembourserons.",
+      "pt": "Pedido encerrado. Devolveremos o pagamento.",
+      "it": "Richiesta chiusa. Ti rimborseremo il pagamento.",
+      "de": "Anfrage geschlossen. Wir erstatten die Zahlung."
+    },
+    "Completa el pago. Después confirmaremos tu turno o te propondremos otro.": {
+      "en": "Complete the payment. We will then confirm your slot or suggest another.",
+      "fr": "Terminez le paiement. Nous confirmerons ensuite votre créneau ou vous en proposerons un autre.",
+      "pt": "Conclua o pagamento. Depois confirmaremos o turno ou propomos outro.",
+      "it": "Completa il pagamento. Poi confermeremo il turno o te ne proporremo un altro.",
+      "de": "Schließen Sie die Zahlung ab. Danach bestätigen wir den Termin oder schlagen einen anderen vor."
+    },
+    "Pago recibido. Beditour confirmará tu turno o te propondrá otro. Vuelve a tu solicitud para consultarlo.": {
+      "en": "Payment received. Beditour will confirm your slot or suggest another. Go back to your request to check it.",
+      "fr": "Paiement reçu. Beditour confirmera votre créneau ou vous en proposera un autre. Revenez à votre demande pour le consulter.",
+      "pt": "Pagamento recebido. A Beditour confirmará o turno ou proporá outro. Volte ao seu pedido para consultar.",
+      "it": "Pagamento ricevuto. Beditour confermerà il turno o ne proporrà un altro. Torna alla richiesta per controllare.",
+      "de": "Zahlung erhalten. Beditour bestätigt Ihren Termin oder schlägt einen anderen vor. Sehen Sie in Ihrer Anfrage nach."
+    },
+    "Paga el total para completar tu solicitud. Confirmaremos tu turno o te propondremos otro. Si no hay disponibilidad o no aceptas el cambio, te devolveremos el dinero.": {
+      "en": "Pay the total to complete your request. We will confirm your slot or suggest another. If there is no availability or you decline the change, we will refund you.",
+      "fr": "Payez le total pour compléter votre demande. Nous confirmerons votre créneau ou vous en proposerons un autre. Sans disponibilité ou si vous refusez le changement, nous vous rembourserons.",
+      "pt": "Pague o total para concluir o pedido. Confirmaremos o turno ou propomos outro. Se não houver disponibilidade ou não aceitar a alteração, devolvemos o dinheiro.",
+      "it": "Paga il totale per completare la richiesta. Confermeremo il turno o ne proporremo un altro. Se non c’è disponibilità o non accetti il cambio, ti rimborseremo.",
+      "de": "Zahlen Sie den Gesamtbetrag, um die Anfrage abzuschließen. Wir bestätigen den Termin oder schlagen einen anderen vor. Ohne Verfügbarkeit oder bei Ablehnung erstatten wir den Betrag."
     }
   }
 }

@@ -198,13 +198,14 @@
     if(!card.hidden&&!cardReady)initializeCard();
     if(preferCard&&!card.hidden)card.dataset.preferred="true";
     if(d.reservation==="cancelled")return tell("Booking canceled. If you made a payment, contact Beditour with your reference.");
+    if(d.payment==="paid"&&d.turn&&d.turn!=="confirmed")return tell("Payment received. Beditour will confirm your slot or suggest another. Go back to your request to check it.");
     if(d.payment==="paid")return tell("Booking confirmed and paid. Keep your booking code.");
     if(d.received)return tell("Booking confirmed. Deposit received. Balance due: "+money(d.total-d.received)+". Keep your code.");
     if(unresolved)return tell("We are verifying payment. Do not pay again. Check status or contact Beditour.");
     if(d.availability==="approved")return tell(d.can_pay?"Availability approved. Booking is confirmed after verifying the 40% deposit. Choose card or PayPal if available.":"Payment unavailable. Ask Beditour about the deadline on WhatsApp.");
     if(d.deposit&&d.reservation==="pending")return tell("Awaiting availability confirmation. Keep this link to pay once Beditour confirms.");
     if(!d.can_pay)return tell("Payment unavailable. Check the date and refresh status before retrying.");
-    if(d.excursion==="Delfines en Punta Cana")return tell("Time slot confirmed. Pay in full by card or PayPal.");
+    if(d.excursion==="Delfines en Punta Cana")return tell(d.turn==="requested"?"Pay the total to complete your request. We will confirm your slot or suggest another. If there is no availability or you decline the change, we will refund you.":"Time slot confirmed. Pay in full by card or PayPal.");
     tell((returning==="cancelado"?"You left PayPal. Your booking remains registered. ":"")+"You can pay the full amount now without Beditours approval. Choose card or PayPal.");
   };
   // Retry verification only. A status query never sends a capture request.

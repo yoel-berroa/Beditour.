@@ -49,3 +49,10 @@ Precios nuevos confirmados por el propietario (21/12/2026): Funtastic y Explorer
 ## Delfines · recogidas según hojas Dolphin Explorer (21/12/2026)
 
 El propietario pidió que cada recogida coincida con sus hojas: 90 hoteles (81 de Punta Cana y 9 de Bayahibe). Se retiraron Jewel Punta Cana, Garden Suites, Falcon’s Resort, Belive y Margaritaville por no figurar en ellas; sus rutas anteriores están en la migración 20261222000551.
+
+
+## Delfines · pago al reservar (orden del propietario, 21/12/2026)
+
+Sustituye la regla de «pago solo tras aprobar el turno». El cliente en línea puede pagar el total al reservar; el propietario confirma el turno o propone otro. Si el cliente rechaza la alternativa o no hay disponibilidad, la solicitud se cierra y el reembolso se hace a mano desde PayPal (la base conserva el pago como cobrado). Efectivo sin cambios.
+
+Funciones beditours-dispatch, beditours-operations y paypal-live: desplegadas como una línea que importa el archivo del repositorio fijado a un commit (mismo verify_jwt). Para actualizarlas, cambiar el SHA. Pendiente: desplegar growth-cycle (texto de la pregunta frecuente de Delfines en studio.ts).

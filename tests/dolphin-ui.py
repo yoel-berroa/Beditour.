@@ -36,7 +36,7 @@ def handle(route):
    del d['offer']
   if a:
    assert body['track']==track
-   data.update(date='2090-04-10',hotel='Majestic Mirage',details=d,total=475,link=link if a=='accept' else None)
+   data.update(date='2090-04-10',hotel='Majestic Mirage',details=d,total=475,link=link if a=='accept' or a=='track' and d['state']=='requested' else None)
   return route.fulfill(json=data,headers={'Access-Control-Allow-Origin':'*'})
  route.abort()
 with sync_playwright() as pw:
@@ -94,9 +94,12 @@ with sync_playwright() as pw:
  page.fill('#bt-phone','8095550100')
  page.select_option('#method','card')
  page.click('#send')
- page.wait_for_function("document.getElementById('df-state').textContent.includes('Pendiente')")
- assert len(calls)==2 and calls[0]['qty']==d['qty'] and calls[0]['slot']=='3' and calls[0]['whatsapp']=='+18095550100',calls
- assert not page.is_visible('#pay') and track in page.url
+ # Al reservar se abre directamente el pago; el turno queda sin confirmar.
+ page.wait_for_url('**/pago?metodo=tarjeta#'+link)
+ page.goto('https://beditours.com/delfines-punta-cana#solicitud='+track)
+ page.wait_for_function("document.getElementById('df-state').textContent.includes('Completa el pago')")
+ assert len(calls)==3 and calls[0]['qty']==d['qty'] and calls[0]['slot']=='3' and calls[0]['whatsapp']=='+18095550100',calls
+ assert page.is_visible('#pay') and track in page.url
  d.update(state='proposed',rev=1,offer='5')
  page.click('#reload')
  page.wait_for_selector('#yes')
@@ -108,7 +111,7 @@ with sync_playwright() as pw:
  assert '12:20' in page.inner_text('#df-details') and '13:10' not in page.inner_text('#df-details')
  assert page.get_attribute('#pay','href')=='/pago?metodo=tarjeta#'+link
  assert not errors,errors
- print('Solicitud, alternativa y pago condicionado OK')
+ print('Pago al reservar y turno alternativo OK')
  page.goto('https://beditours.com/admin-reservas')
  row={'dolphin':dict(d,cost=100),'reference':'BED-AAAAAAAAAAAA','pickup':'Majestic Mirage','passenger_count':6,'total_usd':475,'payment_status':'paid','dolphin_fee':10,'excursion_date':'2090-04-10','created_at':'2026-01-01','excursion':'Delfines en Punta Cana','payment_method':'online','reservation_status':'confirmed','customer_name':'Prueba Controlada','group_size':6,'whatsapp':'+18095550100'}
  result=page.evaluate("""async row=>{

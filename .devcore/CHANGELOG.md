@@ -46,3 +46,5 @@
 - 2026-12-21T20:05:00-04:00 · Delfines: recogidas actualizadas según hojas Dolphin Explorer (95 hoteles, 235 combinaciones); migración 20261222000011 aplicada y cotejada; pruebas dolphin.mjs y dolphin-ui.py correctas.
 
 - 2026-12-21T20:08:00-04:00 · Delfines: retirados 5 hoteles ausentes de las hojas; 90 hoteles (222 combinaciones) cotejados entre web y base de datos.
+
+- 2026-12-21T21:10:00-04:00 · Delfines: pago en línea al reservar; turno confirmado o alternativo después. Migración 20261222005416 aplicada; prueba SQL revertida y pruebas locales correctas; sin cobros reales.

@@ -87,6 +87,10 @@
     {
       "fecha": "2026-12-21T19:55:00-04:00",
       "resumen": "Conexiones desde Claude: GitHub con escritura (simulación), Supabase, Cloudflare, PayPal y Resend (dominio verificado). Lectura real: 3 Cron con último run correcto; ciclo AI 4.0 de las 19:00 RD en estado ok con 54 checks; lectura GSC todavía sin datos. El propietario confirmó las recogidas en Bayahibe para Delfines (efcca9f). Solo memoria; sin cambios de código ni producción."
+    },
+    {
+      "fecha": "2026-12-21T21:10:00-04:00",
+      "resumen": "Delfines: pago en línea al reservar; turno confirmado o alternativo después; reembolso manual. Migración 20261222005416, sin cobros reales."
     }
   ]
 }

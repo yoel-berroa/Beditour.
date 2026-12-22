@@ -62,8 +62,6 @@ Deno.serve(async(req:Request)=>{
   let row=await db();if(!row)return fail("Enlace no válido. Solicita el enlace de tu reserva a Beditour.",404);
   const privateTour=["Barco privado","Lancha privada"].includes(row.excursion);
   const dolphin=row.excursion==="Delfines en Punta Cana";
-  if(dolphin&&(row.dolphin?.state!=="confirmed"||!row.dolphin.final||!row.dolphin.route?.slots?.[row.dolphin.final]))
-    return fail("Turno pendiente de confirmación.",409);
   const amount=privateTour?row.total_usd*2/5:row.total_usd;
   if(!Number.isSafeInteger(amount)||amount<=0)return fail("Consulta el importe con Beditour.",409);
   const allowed=async()=>{
@@ -72,12 +70,12 @@ Deno.serve(async(req:Request)=>{
    return await r.json()===true;
   };
   const inWindow=row.paypal_state!=="paid"&&await allowed();
-  const ready=()=>inWindow&&(privateTour?(row.availability==="approved"&&row.reservation_status==="pending"):row.reservation_status==="confirmed")&&row.payment_status==="pending"&&row.excursion_date>=today()&&!row.paypal_received_usd;
+  const ready=()=>inWindow&&(privateTour?(row.availability==="approved"&&row.reservation_status==="pending"):(row.reservation_status==="confirmed"||(dolphin&&row.dolphin?.state==="requested"&&row.reservation_status==="pending")))&&row.payment_status==="pending"&&row.excursion_date>=today()&&!row.paypal_received_usd;
   const checkout=()=>ready()&&![ "pending","capturing","review","paid"].includes(row.paypal_state);
-  const result=(extra:object={})=>reply({ok:true,reference:row.reference,excursion:row.excursion,date:row.excursion_date,total:row.total_usd,deposit:privateTour,availability:row.availability,amount,received:row.paypal_received_usd||0,reservation:row.reservation_status,payment:row.payment_status,state:row.paypal_state,checkout_method:row.paypal_state?(row.paypal_checkout_method||"paypal"):null,can_pay:checkout()&&!!app&&!!secret,...extra});
+  const result=(extra:object={})=>reply({ok:true,reference:row.reference,excursion:row.excursion,date:row.excursion_date,total:row.total_usd,deposit:privateTour,availability:row.availability,turn:row.dolphin?.state||null,amount,received:row.paypal_received_usd||0,reservation:row.reservation_status,payment:row.payment_status,state:row.paypal_state,checkout_method:row.paypal_state?(row.paypal_checkout_method||"paypal"):null,can_pay:checkout()&&!!app&&!!secret,...extra});
   const change=async(patch:object,charge=false)=>{
    const filters:Record<string,string>={paypal_state:row.paypal_state?"eq."+row.paypal_state:"is.null",paypal_attempt:row.paypal_attempt?"eq."+row.paypal_attempt:"is.null"};
-   if(charge)Object.assign(filters,{...(privateTour?{availability:"eq.approved"}:{}),reservation_status:privateTour?"eq.pending":"eq.confirmed",payment_status:"eq.pending",excursion_date:"gte."+today(),total_usd:"eq."+row.total_usd});
+   if(charge)Object.assign(filters,{...(privateTour?{availability:"eq.approved"}:{}),reservation_status:privateTour?"eq.pending":dolphin?"in.(pending,confirmed)":"eq.confirmed",payment_status:"eq.pending",excursion_date:"gte."+today(),total_usd:"eq."+row.total_usd});
    const updated=await db(filters,patch);if(!updated){row=await db();return false}
    row=updated;return true;
   };

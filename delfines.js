@@ -11,7 +11,9 @@
   if(!r.ok||!result.ok)throw Error(result.code||'retry');
   return result;
  };
- const labels={requested:'Pendiente de disponibilidad. No se ha cobrado nada.',proposed:'Revisa el turno alternativo antes de aceptarlo.',confirmed:'Turno confirmado',rejected:'Solicitud cerrada sin cobro',paid:'Pago verificado'};
+ const labels={requested:'Pendiente de disponibilidad. No se ha cobrado nada.',proposed:'Revisa el turno alternativo antes de aceptarlo.',confirmed:'Turno confirmado',rejected:'Solicitud cerrada sin cobro'};
+ const paidLabels={requested:'Pago recibido. Te confirmaremos el turno o te propondremos otro.',proposed:'Pago recibido. Revisa el turno alternativo.',confirmed:'Turno confirmado y pago verificado',rejected:'Solicitud cerrada. Te devolveremos el pago.'};
+ const unpaid='Completa el pago. Después confirmaremos tu turno o te propondremos otro.';
  const pick='Recogida',shift='Turno',alt='Alternativa',choose='Elige un hotel de la lista.',badDate='Fecha cerrada. Elige otra fecha o consulta por WhatsApp.',again='Actualiza el estado o vuelve a intentarlo con los mismos datos.';
  const money=n=>'US$'+Number(n).toLocaleString('en-US');
  const methods=Object.fromEntries(Array.from($('method').options,o=>[o.value,o.text]));
@@ -29,7 +31,7 @@
   try{
    const r=await api({action,track,rev:offer?.rev,slot:offer?.offer}),d=r.details;
    const turn=n=>slotName(n)+' · '+pickupTime(d.route.slots[n]);
-   $('df-state').textContent=r.reference+' · '+labels[r.paid?'paid':d.state];
+   $('df-state').textContent=r.reference+' · '+(r.paid?paidLabels[d.state]:d.state==='requested'&&d.method!=='cash'?unpaid:labels[d.state]);
    $('df-details').textContent=[r.date.split('-').reverse().join('/'),r.hotel+' · '+d.route.meeting,
     turn(d.final||d.requested),d.route.schedule_review&&d.state!=='confirmed'&&'Horario anterior pendiente de cotejo con la nueva hoja; se confirmará antes de pagar.',d.offer&&alt+' · '+turn(d.offer),
     ...d.qty.map((n,i)=>n&&names[i]+' × '+n),methods[d.method]+' · '+money(r.total)].filter(Boolean).join('\n');
@@ -38,7 +40,7 @@
     $('yes').onclick=()=>follow('accept',d);
     $('no').onclick=()=>{if(confirm($('no').textContent+'?'))follow('decline',d)};
    }
-   if(d.state==='confirmed'&&!r.paid&&d.method!=='cash'&&tokenRE.test(r.link)){
+   if((d.state==='requested'||d.state==='confirmed')&&!r.paid&&d.method!=='cash'&&tokenRE.test(r.link)){
     $('pay').href=(lang==='es'?'':'/'+lang)+'/pago'+(d.method==='card'?'?metodo=tarjeta':'')+'#'+r.link;
     $('pay').hidden=false;
    }
@@ -134,6 +136,7 @@
    history.replaceState(null,'',location.pathname+'#solicitud='+track);
    $('df-details').textContent=result.reference+' · '+money(result.total_usd);
    await follow();
+   if(!$('pay').hidden)location.assign($('pay').href);
   }catch(err){$('fields').disabled=false;$('error').textContent=err.message==='NO_AVAILABILITY'?badDate:again}
   finally{sending=false}
  };

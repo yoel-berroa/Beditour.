@@ -393,12 +393,12 @@ async function handle(u){
    if(action==="approve"||action==="reject"||action.startsWith("slot")){
     const t=action==="approve"?d.requested:action.slice(-1);
     if(action.startsWith("slot")&&!choices.includes(t))return say("Turno no válido.");
-    const label=action==="reject"?"Rechazar sin cobrar":(action==="approve"?"Confirmar":"Proponer")+" turno "+t+" · "+d.route.slots[t][0];
+    const label=action==="reject"?(x.paid?"Rechazar (ya pagó: devolver)":"Rechazar sin cobrar"):(action==="approve"?"Confirmar":"Proponer")+" turno "+t+" · "+d.route.slots[t][0];
     return say(prefix+" · "+label+(d.route.schedule_review&&action!=="reject"?" · Verifica previamente la recogida con el operador.":""),[[button(label,action==="reject"?"close":action==="approve"?"confirm":"yes"+t)],back]);
    }
    const op=action==="confirm"?"approve":action==="close"?"reject":"propose";
    await run(op,op==="propose"?action.slice(-1):null);
-   return say(prefix+" · "+({approve:"Turno confirmado",reject:"Cerrada sin cobro",propose:"Esperando aceptación del cliente"})[op]);
+   return say(prefix+" · "+({approve:"Turno confirmado",reject:x.paid?"Cerrada · Devuelve el dinero desde PayPal":"Cerrada sin cobro",propose:"Esperando aceptación del cliente"})[op]);
   }catch{return say("No se pudo verificar la acción. Revisa el estado de "+arg+" en el panel antes de reintentar.")}
  }
  if(k.startsWith("social")||stActions.has(k))return socialAction(k,arg,extra);

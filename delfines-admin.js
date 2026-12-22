@@ -1,11 +1,13 @@
 // Only called by the authenticated reservations panel. Postgres applies the existing owner policy.
 const dfNames=['Funtastic','Explorer','Excellen','Acompañante','Funtastic < 1 m'];
 const dfMoney=n=>'US$'+n.toLocaleString('en-US',{maximumFractionDigits:2});
-const dfStage={requested:'Pendiente de disponibilidad',proposed:'Esperando aceptación',confirmed:'Turno confirmado',rejected:'Cerrada sin cobro'};
+const dfStage={requested:'Pendiente de disponibilidad',proposed:'Esperando aceptación',confirmed:'Turno confirmado',rejected:'Cerrada'};
 const dfMethod={card:'Tarjeta',paypal:'PayPal',cash:'Efectivo'};
 function dfCard(r,article,dl){
  const d=r.dolphin,slots=d.route.slots;
  const slot=t=>(t==='B'?'Único':t)+' · Recogida '+slots[t][0];
+ const paid=r.payment_status==='paid';
+ if(paid)field(dl,'Pago',d.state==='rejected'?'Cobrado · Devuelve el dinero desde PayPal':'Cobrado',true);
  field(dl,'Turno solicitado',slot(d.requested));
  field(dl,'Encuentro',d.route.meeting);
  if(d.offer)field(dl,'Propuesta pendiente',slot(d.offer));
@@ -22,7 +24,7 @@ function dfCard(r,article,dl){
   const b=mk('button',op==='approve'?'primary':'secondary',label);
   b.type='button';group.append(b);
   b.onclick=async()=>{
-   if(!session||!confirm(r.reference+' · '+label+'\n'+r.pickup+' · '+dateLabel(r.excursion_date)+(d.route.schedule_review?'\nVerifica la hora de recogida con la nueva hoja antes de confirmar.':'')))return;
+   if(!session||!confirm(r.reference+' · '+label+'\n'+r.pickup+' · '+dateLabel(r.excursion_date)+(paid&&op==='reject'?'\nEl cliente ya pagó: tendrás que devolverle el dinero desde PayPal.':'')+(d.route.schedule_review?'\nVerifica la hora de recogida con la nueva hoja antes de confirmar.':'')))return;
    for(const x of group.children)x.disabled=true;
    const token=session;
    try{
@@ -58,7 +60,7 @@ async function dfMetrics(){
   pair('Solicitudes recibidas',rows.length);pair('Pendientes de disponibilidad',state('requested').length);
   pair('Solicitudes con alternativa',rows.filter(x=>x.dolphin.offer||x.dolphin.rev>1).length);
   pair('Esperando aceptación',state('proposed').length);pair('Canceladas',state('rejected').length);
-  pair('Turnos confirmados',sales.length);pair('Conversión a turno confirmado',rows.length?(100*sales.length/rows.length).toFixed(1)+' %':'—');
+  pair('Canceladas ya cobradas (revisar reembolso)',state('rejected').filter(x=>x.payment_status==='paid').length);pair('Turnos confirmados',sales.length);pair('Conversión a turno confirmado',rows.length?(100*sales.length/rows.length).toFixed(1)+' %':'—');
   pair('Pagos pendientes tras confirmar',sales.length-paid.length);pair('Pagos ejecutados',paid.length);
   pair('Pasajeros confirmados',sum(sales,x=>x.passenger_count));pair('Venta confirmada',dfMoney(income));pair('Ingresos cobrados',dfMoney(sum(paid,x=>x.total_usd)));
   const transport=sum(sales,x=>x.dolphin.transport_supplement||0);

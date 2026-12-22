@@ -11,7 +11,9 @@
   if(!r.ok||!result.ok)throw Error(result.code||'retry');
   return result;
  };
- const labels={requested:"Awaiting availability. No payment taken.",proposed:"Review the new time slot before accepting.",confirmed:"Time slot confirmed",rejected:"Request closed without charge",paid:"Payment verified"};
+ const labels={requested:"Awaiting availability. No payment taken.",proposed:"Review the new time slot before accepting.",confirmed:"Time slot confirmed",rejected:"Request closed without charge"};
+ const paidLabels={requested:"Payment received. We will confirm your slot or suggest another.",proposed:"Payment received. Check the alternative slot.",confirmed:"Slot confirmed and payment verified",rejected:"Request closed. We will refund your payment."};
+ const unpaid="Complete the payment. We will then confirm your slot or suggest another.";
  const pick="Pickup",shift="Time slot",alt="Alternative",choose="Select a hotel from the list.",badDate="Date closed. Choose another date or ask on WhatsApp.",again="Refresh the status or retry with the same details.";
  const money=n=>'US$'+Number(n).toLocaleString('en-US');
  const methods=Object.fromEntries(Array.from($('method').options,o=>[o.value,o.text]));
@@ -29,7 +31,7 @@
   try{
    const r=await api({action,track,rev:offer?.rev,slot:offer?.offer}),d=r.details;
    const turn=n=>slotName(n)+' · '+pickupTime(d.route.slots[n]);
-   $('df-state').textContent=r.reference+' · '+labels[r.paid?'paid':d.state];
+   $('df-state').textContent=r.reference+' · '+(r.paid?paidLabels[d.state]:d.state==='requested'&&d.method!=='cash'?unpaid:labels[d.state]);
    $('df-details').textContent=[r.date.split('-').reverse().join('/'),r.hotel+' · '+d.route.meeting,
     turn(d.final||d.requested),d.route.schedule_review&&d.state!=='confirmed'&&"Previous pickup time awaiting comparison with the new schedule; it will be confirmed before payment.",d.offer&&alt+' · '+turn(d.offer),
     ...d.qty.map((n,i)=>n&&names[i]+' × '+n),methods[d.method]+' · '+money(r.total)].filter(Boolean).join('\n');
@@ -38,7 +40,7 @@
     $('yes').onclick=()=>follow('accept',d);
     $('no').onclick=()=>{if(confirm($('no').textContent+'?'))follow('decline',d)};
    }
-   if(d.state==='confirmed'&&!r.paid&&d.method!=='cash'&&tokenRE.test(r.link)){
+   if((d.state==='requested'||d.state==='confirmed')&&!r.paid&&d.method!=='cash'&&tokenRE.test(r.link)){
     $('pay').href=(lang==='es'?'':'/'+lang)+'/pago'+(d.method==='card'?'?metodo=tarjeta':'')+'#'+r.link;
     $('pay').hidden=false;
    }
@@ -134,6 +136,7 @@
    history.replaceState(null,'',location.pathname+'#solicitud='+track);
    $('df-details').textContent=result.reference+' · '+money(result.total_usd);
    await follow();
+   if(!$('pay').hidden)location.assign($('pay').href);
   }catch(err){$('fields').disabled=false;$('error').textContent=err.message==='NO_AVAILABILITY'?badDate:again}
   finally{sending=false}
  };

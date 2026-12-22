@@ -92,13 +92,15 @@ for(const method of ['cash','card','paypal']){
  assert.equal((await call(booking,{...req,slot:'5'})).status,409);
  if(method==='cash')continue;
  const link=r.paypal_link=randomUUID(),action=method==='card'?'create_card':'create';
- for(const state of ['requested','proposed']){
+ for(const state of ['proposed','rejected']){
   r.dolphin.state=state;
   const before={...counts};
   for(const a of [action,'capture'])assert.equal((await call(payment,{action:a,link,order:'QAORDER0001'})).status,409);
   assert.deepEqual(counts,before);
  }
- r.reservation_status='confirmed';r.dolphin.state='confirmed';r.dolphin.final='5';
+ // PayPal: se paga al reservar, con el turno sin confirmar. Tarjeta: se paga después de confirmarlo.
+ if(method==='paypal')r.dolphin.state='requested';
+ else{r.reservation_status='confirmed';r.dolphin.state='confirmed';r.dolphin.final='5';}
  const first=await call(payment,{action,link}),order=first.body.order;
  assert.equal(first.status,200);assert.equal(first.body.deposit,false);assert.equal(first.body.amount,475);
  assert.equal((await call(payment,{action,link})).body.order,order);
