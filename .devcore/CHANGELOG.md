@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-22: Privadas (elegido por el propietario): en las 24 horas previas no se admiten cancelaciones del cliente; si cancela antes, el 40 % no se devuelve porque aparta barco y transporte. Fichas privadas y preguntas frecuentes, 6 idiomas.
 - 2026-12-22: Privadas (propietario): «última hora» es el mismo día de la excursión; el 60 % restante se cobra justo antes de embarcar, por lo que no se cobra si se cancela antes. Actualizado en fichas privadas y preguntas frecuentes, 6 idiomas.
 - 2026-12-22: Dato del propietario: en Saona hay chalecos también para bebés; actualizado en 6 idiomas.
 - 2026-12-22: Privadas, mal tiempo a última hora (regla del propietario): se sugiere otra fecha; si no la acepta, se le entrega lo comprado con el adelanto del 40 %; gastos como el transporte terrestre no son reembolsables.
