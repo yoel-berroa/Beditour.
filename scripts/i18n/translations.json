@@ -8315,6 +8315,13 @@
       "pt": "Sim, devolvemos o dinheiro se você avisar pelo menos 24 horas antes do passeio. Nos passeios privados, não são aceitos cancelamentos nas 24 horas antes do passeio. Se você cancelar antes disso, o sinal de 40% não é devolvido, porque é usado para reservar a data do barco e do transporte. Se nós cancelarmos, devolvemos o seu dinheiro (exceto cancelamentos no mesmo dia por mau tempo).",
       "it": "Sì, ti rimborsiamo se avvisi almeno 24 ore prima dell’escursione. Per le escursioni private, nelle 24 ore prima dell’escursione non si accettano cancellazioni. Se annulli prima, l’acconto del 40% non viene rimborsato, perché serve a riservare la data della barca e del trasporto. Se annulliamo noi, ti rimborsiamo (salvo annullamenti il giorno stesso per maltempo).",
       "de": "Ja, wir erstatten Ihr Geld, wenn Sie mindestens 24 Stunden vor dem Ausflug Bescheid geben. Bei privaten Ausflügen gilt: in den 24 Stunden vor dem Ausflug sind keine Stornierungen möglich. Wenn Sie früher stornieren, wird die Anzahlung von 40 % nicht erstattet, da damit der Termin für Boot und Transport reserviert wird. Wenn wir absagen, erstatten wir Ihr Geld (außer bei Absage am selben Tag wegen schlechten Wetters)."
+    },
+    "He leído y acepto la política de cancelación.": {
+      "en": "I have read and accept the cancellation policy.",
+      "fr": "J’ai lu et j’accepte la politique d’annulation.",
+      "pt": "Li e aceito a política de cancelamento.",
+      "it": "Ho letto e accetto la politica di cancellazione.",
+      "de": "Ich habe die Stornierungsbedingungen gelesen und akzeptiere sie."
     }
   },
   "dynamic": {

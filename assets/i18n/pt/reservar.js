@@ -79,7 +79,7 @@
     const note=$('bt-status');
     if(!/^\+[1-9]\d{6,14}$/.test(body.whatsapp)){note.textContent="Inclua código do país. Exemplo: +1 809 000 0000.";$('bt-phone').focus();return}
     if(body.customer_name.split(/\s+/).length<2){note.textContent="Digite nome e sobrenome.";$('bt-name').focus();return}
-    if(boat)body.notes+='\nDestino: '+data.get('destino');
+    if(boat){body.notes+='\nDestino: '+data.get('destino');body.policy_accepted=$('bt-policy').checked}
     const signature=JSON.stringify(body);
     if(!last||signature!==last.signature)last={signature,id:crypto.randomUUID()};
     busy=true;note.textContent='';submit.textContent="Registrando…";
