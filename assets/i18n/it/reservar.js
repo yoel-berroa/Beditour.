@@ -32,8 +32,8 @@
       detail="Gruppo di "+low+" a "+high+" persone · Imbarco a Bayahíbe";
     }else if(buggy){
       valid=q.ok;
-      Object.assign(info,{group_size:people.valueAsNumber,buggy_shift:Number(q.turno),buggy_double:q.d,buggy_family:q.f});
-      detail="Turno "+(q.turno||"da scegliere")+" · Doppi "+q.d+" · Familiari "+q.f;
+      Object.assign(info,{group_size:people.valueAsNumber,buggy_shift:Number(q.turno),buggy_double:q.vehicles.double,buggy_family:q.vehicles.family,buggy_kayo:q.vehicles.kayo,buggy_kayo_family:q.vehicles.kayo_family,buggy_atv:q.vehicles.atv});
+      detail="Turno "+(q.turno||"da scegliere")+" · Veicoli: "+(q.list||'0');
     }else{
       valid=q.valid;
       Object.assign(info,{adults:counts.adult,children:counts.child,infants:counts.baby});

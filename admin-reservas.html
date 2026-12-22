@@ -73,7 +73,7 @@ const BASE="https://hgiiutdstgqdorvdoyww.supabase.co",KEY="sb_publishable_PeOTc5
 const e=id=>document.getElementById(id);
 let session=null, offset=0, loading=false, capacityState=null,capacityVersion=0,capacityBusy=false;
 const statuses={pending:"Pendiente de confirmación",confirmed:"Confirmada",completed:"Completada",cancelled:"Cancelada"},payments={pending:"Pendiente",paid:"Ejecutado"};
-const cols="dolphin,dolphin_fee,availability,vessel,proposed_date,late,owner_wa_notice,id,reference,paypal_link,paypal_state,paypal_order_id,paypal_capture_id,paypal_received_usd,paypal_received_at,excursion,passenger_count,group_size,hotel_zone,buggy_shift,buggy_double,buggy_family,whatsapp_opt_in_at,email_notice,whatsapp_notice,excursion_date,origin,adults,children,infants,adult_rate_usd,child_rate_usd,total_usd,customer_name,whatsapp,email,pickup,notes,payment_method,reservation_status,payment_status,created_at,updated_at";
+const cols="dolphin,dolphin_fee,availability,vessel,proposed_date,late,owner_wa_notice,id,reference,paypal_link,paypal_state,paypal_order_id,paypal_capture_id,paypal_received_usd,paypal_received_at,excursion,passenger_count,group_size,hotel_zone,buggy_shift,buggy_double,buggy_family,buggy_kayo,buggy_kayo_family,buggy_atv,whatsapp_opt_in_at,email_notice,whatsapp_notice,excursion_date,origin,adults,children,infants,adult_rate_usd,child_rate_usd,total_usd,customer_name,whatsapp,email,pickup,notes,payment_method,reservation_status,payment_status,created_at,updated_at";
 function notice(id,message,error=false){e(id).textContent=message;e(id).classList.toggle("error",error)}
 async function api(path,{method="GET",body=null,token=null,prefer=null}={}){
  const headers={apikey:KEY,"Content-Type":"application/json"};
@@ -351,7 +351,7 @@ function card(r){
  field(dl,"Excursión",r.excursion);field(dl,"Fecha",dateLabel(r.excursion_date));
  field(dl,"Salida",r.origin);field(dl,"Cantidad de personas",String(r.passenger_count));
  if(r.group_size==null){field(dl,"9 años en adelante",String(r.adults));field(dl,"4 a 8 / 0 a 3 años",r.children+" / "+r.infants)}
- if(r.buggy_shift){field(dl,"Turno",String(r.buggy_shift));field(dl,"Buggies",r.buggy_double+" dobles · "+r.buggy_family+" familiares")}
+ if(r.buggy_shift){field(dl,"Turno",String(r.buggy_shift));field(dl,"Vehículos",[["ATV / Four Wheel",r.buggy_atv],["Clásico de tubos",r.buggy_double],["Kayo",r.buggy_kayo],["Familiar de tubos",r.buggy_family],["Kayo familiar",r.buggy_kayo_family]].filter(u=>u[1]).map(u=>u[1]+" × "+u[0]).join(" · "))}
  field(dl,"Hotel o dirección",r.pickup,true);if(r.hotel_zone)field(dl,"Zona",r.hotel_zone,true);
  field(dl,"WhatsApp",r.whatsapp);field(dl,"Correo electrónico",r.email||"No indicado");
  field(dl,"Método de pago",method);field(dl,"Estado del pago",payments[r.payment_status]);

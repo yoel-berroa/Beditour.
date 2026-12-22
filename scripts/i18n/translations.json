@@ -441,13 +441,6 @@
       "it": "Scorri per vedere altre foto.",
       "de": "Wischen für weitere Fotos."
     },
-    "Por el lodo en buggy doble": {
-      "en": "Through mud in a double buggy",
-      "fr": "Dans la boue en buggy double",
-      "pt": "Pela lama em buggy duplo",
-      "it": "Nel fango in buggy doppio",
-      "de": "Mit dem Doppelbuggy durch Schlamm"
-    },
     "En caravana por el campo": {
       "en": "Convoy through the countryside",
       "fr": "Convoi dans la campagne",
@@ -4039,13 +4032,6 @@
       "it": "Scrivici su WhatsApp",
       "de": "Schreiben Sie uns per WhatsApp"
     },
-    "Aventura en buggy por caminos de barro, Playa Macao y Cenote Taíno. Elige tu turno y vehículo doble o familiar desde US$75.": {
-      "en": "Buggy adventure along muddy trails, Macao Beach and Taíno Cenote. Choose a time slot and double or family buggy from US$75.",
-      "fr": "Aventure buggy sur chemins boueux, plage Macao et cénote Taíno. Choisissez créneau et buggy double ou familial dès 75 US$.",
-      "pt": "Aventura de buggy por lama, Praia Macao e Cenote Taíno. Escolha turno e buggy duplo ou familiar desde US$75.",
-      "it": "Avventura buggy tra fango, spiaggia Macao e cenote Taíno. Scegli turno e buggy doppio o familiare da 75 US$.",
-      "de": "Buggyabenteuer auf Schlammwegen, Macao-Strand und Taíno-Cenote. Zeitfenster und Doppel- oder Familienbuggy ab 75 US$ wählen."
-    },
     "Dos personas recorriendo un camino de barro en un buggy rojo": {
       "en": "Two people driving a red buggy through mud",
       "fr": "Deux personnes en buggy rouge dans la boue",
@@ -4571,20 +4557,6 @@
       "it": "da scegliere",
       "de": "noch wählen"
     },
-    " · Dobles ": {
-      "en": " · Double ",
-      "fr": " · Doubles ",
-      "pt": " · Duplos ",
-      "it": " · Doppi ",
-      "de": " · Doppel "
-    },
-    " · Familiares ": {
-      "en": " · Family ",
-      "fr": " · Familiaux ",
-      "pt": " · Familiares ",
-      "it": " · Familiari ",
-      "de": " · Familie "
-    },
     "Registrando…": {
       "en": "Registering…",
       "fr": "Enregistrement…",
@@ -4647,20 +4619,6 @@
       "pt": " (horário a confirmar) | ",
       "it": " (orario da confermare) | ",
       "de": " (Uhrzeit zu bestätigen) | "
-    },
-    " dobles, ": {
-      "en": " double, ",
-      "fr": " doubles, ",
-      "pt": " duplos, ",
-      "it": " doppi, ",
-      "de": " Doppel, "
-    },
-    " familiares | Total: ": {
-      "en": " family | Total: ",
-      "fr": " familiaux | Total : ",
-      "pt": " familiares | Total: ",
-      "it": " familiari | Totale: ",
-      "de": " Familie | Gesamt: "
     },
     " | Total ": {
       "en": " | Total ",
@@ -7245,13 +7203,6 @@
       "it": "Il prezzo del buggy è a persona?",
       "de": "Gilt der Buggy-Preis pro Person?"
     },
-    "No, por vehículo: doble US$75 y familiar US$120.": {
-      "en": "No, per vehicle: double US$75 and family US$120.",
-      "fr": "Non, par véhicule : double 75 US$ et familial 120 US$.",
-      "pt": "Não, por veículo: duplo US$75 e familiar US$120.",
-      "it": "No, a veicolo: doppio US$75 e familiare US$120.",
-      "de": "Nein, pro Fahrzeug: Doppelsitzer 75 US$, Familienbuggy 120 US$."
-    },
     "¿Cuánto dura el recorrido en buggy?": {
       "en": "How long is the buggy tour?",
       "fr": "Combien de temps dure le circuit en buggy ?",
@@ -8014,6 +7965,216 @@
       "pt": "Próxima avaliação",
       "it": "Recensione successiva",
       "de": "Nächste Bewertung"
+    },
+    "ATV / Four Wheel": {
+      "en": "ATV / quad bike",
+      "fr": "Quad (ATV)",
+      "pt": "Quadriciclo (ATV)",
+      "it": "Quad (ATV)",
+      "de": "Quad (ATV)"
+    },
+    "Dos personas saludan montadas en un ATV rojo": {
+      "en": "Two people waving from a red ATV",
+      "fr": "Deux personnes saluent depuis un quad rouge",
+      "pt": "Duas pessoas acenam em um quadriciclo vermelho",
+      "it": "Due persone salutano da un quad rosso",
+      "de": "Zwei Personen winken von einem roten Quad"
+    },
+    "Quitar ATV / Four Wheel": {
+      "en": "Remove: ATV / quad bike",
+      "fr": "Retirer : Quad (ATV)",
+      "pt": "Remover: Quadriciclo (ATV)",
+      "it": "Rimuovi: Quad (ATV)",
+      "de": "Entfernen: Quad (ATV)"
+    },
+    "Agregar ATV / Four Wheel": {
+      "en": "Add: ATV / quad bike",
+      "fr": "Ajouter : Quad (ATV)",
+      "pt": "Adicionar: Quadriciclo (ATV)",
+      "it": "Aggiungi: Quad (ATV)",
+      "de": "Hinzufügen: Quad (ATV)"
+    },
+    "US$55 por unidad": {
+      "en": "US$55 per vehicle",
+      "fr": "55 US$ par véhicule",
+      "pt": "US$55 por veículo",
+      "it": "55 US$ per veicolo",
+      "de": "55 US$ pro Fahrzeug"
+    },
+    "Clásico de tubos": {
+      "en": "Classic tube-frame buggy",
+      "fr": "Buggy tubulaire classique",
+      "pt": "Buggy tubular clássico",
+      "it": "Buggy tubolare classico",
+      "de": "Klassischer Rohrrahmen-Buggy"
+    },
+    "Dos personas en un buggy clásico de tubos azul": {
+      "en": "Two people in a blue classic tube-frame buggy",
+      "fr": "Deux personnes dans un buggy tubulaire classique bleu",
+      "pt": "Duas pessoas em um buggy tubular clássico azul",
+      "it": "Due persone su un buggy tubolare classico blu",
+      "de": "Zwei Personen in einem blauen klassischen Rohrrahmen-Buggy"
+    },
+    "Quitar Clásico de tubos": {
+      "en": "Remove: Classic tube-frame buggy",
+      "fr": "Retirer : Buggy tubulaire classique",
+      "pt": "Remover: Buggy tubular clássico",
+      "it": "Rimuovi: Buggy tubolare classico",
+      "de": "Entfernen: Klassischer Rohrrahmen-Buggy"
+    },
+    "Agregar Clásico de tubos": {
+      "en": "Add: Classic tube-frame buggy",
+      "fr": "Ajouter : Buggy tubulaire classique",
+      "pt": "Adicionar: Buggy tubular clássico",
+      "it": "Aggiungi: Buggy tubolare classico",
+      "de": "Hinzufügen: Klassischer Rohrrahmen-Buggy"
+    },
+    "Kayo": {
+      "en": "Kayo",
+      "fr": "Kayo",
+      "pt": "Kayo",
+      "it": "Kayo",
+      "de": "Kayo"
+    },
+    "Buggy Kayo naranja de dos asientos": {
+      "en": "Orange two-seat Kayo buggy",
+      "fr": "Buggy Kayo orange à deux places",
+      "pt": "Buggy Kayo laranja de dois lugares",
+      "it": "Buggy Kayo arancione a due posti",
+      "de": "Orangefarbener Kayo-Buggy mit zwei Sitzen"
+    },
+    "Quitar Kayo": {
+      "en": "Remove: Kayo",
+      "fr": "Retirer : Kayo",
+      "pt": "Remover: Kayo",
+      "it": "Rimuovi: Kayo",
+      "de": "Entfernen: Kayo"
+    },
+    "Agregar Kayo": {
+      "en": "Add: Kayo",
+      "fr": "Ajouter : Kayo",
+      "pt": "Adicionar: Kayo",
+      "it": "Aggiungi: Kayo",
+      "de": "Hinzufügen: Kayo"
+    },
+    "US$85 por unidad": {
+      "en": "US$85 per vehicle",
+      "fr": "85 US$ par véhicule",
+      "pt": "US$85 por veículo",
+      "it": "85 US$ per veicolo",
+      "de": "85 US$ pro Fahrzeug"
+    },
+    "Familiar de tubos": {
+      "en": "Family tube-frame buggy",
+      "fr": "Buggy tubulaire familial",
+      "pt": "Buggy tubular familiar",
+      "it": "Buggy tubolare familiare",
+      "de": "Familien-Rohrrahmen-Buggy"
+    },
+    "Buggy familiar de tubos azul levantando lodo": {
+      "en": "Blue family tube-frame buggy splashing mud",
+      "fr": "Buggy tubulaire familial bleu projetant de la boue",
+      "pt": "Buggy tubular familiar azul espirrando lama",
+      "it": "Buggy tubolare familiare blu che solleva fango",
+      "de": "Blauer Familien-Rohrrahmen-Buggy im spritzenden Schlamm"
+    },
+    "Quitar Familiar de tubos": {
+      "en": "Remove: Family tube-frame buggy",
+      "fr": "Retirer : Buggy tubulaire familial",
+      "pt": "Remover: Buggy tubular familiar",
+      "it": "Rimuovi: Buggy tubolare familiare",
+      "de": "Entfernen: Familien-Rohrrahmen-Buggy"
+    },
+    "Agregar Familiar de tubos": {
+      "en": "Add: Family tube-frame buggy",
+      "fr": "Ajouter : Buggy tubulaire familial",
+      "pt": "Adicionar: Buggy tubular familiar",
+      "it": "Aggiungi: Buggy tubolare familiare",
+      "de": "Hinzufügen: Familien-Rohrrahmen-Buggy"
+    },
+    "Kayo familiar": {
+      "en": "Kayo family",
+      "fr": "Kayo familial",
+      "pt": "Kayo familiar",
+      "it": "Kayo familiare",
+      "de": "Kayo Familie"
+    },
+    "Buggy Kayo familiar naranja de cuatro asientos": {
+      "en": "Orange four-seat Kayo family buggy",
+      "fr": "Buggy Kayo familial orange à quatre places",
+      "pt": "Buggy Kayo familiar laranja de quatro lugares",
+      "it": "Buggy Kayo familiare arancione a quattro posti",
+      "de": "Orangefarbener Kayo-Familienbuggy mit vier Sitzen"
+    },
+    "Quitar Kayo familiar": {
+      "en": "Remove: Kayo family",
+      "fr": "Retirer : Kayo familial",
+      "pt": "Remover: Kayo familiar",
+      "it": "Rimuovi: Kayo familiare",
+      "de": "Entfernen: Kayo Familie"
+    },
+    "Agregar Kayo familiar": {
+      "en": "Add: Kayo family",
+      "fr": "Ajouter : Kayo familial",
+      "pt": "Adicionar: Kayo familiar",
+      "it": "Aggiungi: Kayo familiare",
+      "de": "Hinzufügen: Kayo Familie"
+    },
+    "US$160 por unidad": {
+      "en": "US$160 per vehicle",
+      "fr": "160 US$ par véhicule",
+      "pt": "US$160 por veículo",
+      "it": "160 US$ per veicolo",
+      "de": "160 US$ pro Fahrzeug"
+    },
+    "2 personas": {
+      "en": "2 people",
+      "fr": "2 personnes",
+      "pt": "2 pessoas",
+      "it": "2 persone",
+      "de": "2 Personen"
+    },
+    "4 personas": {
+      "en": "4 people",
+      "fr": "4 personnes",
+      "pt": "4 pessoas",
+      "it": "4 persone",
+      "de": "4 Personen"
+    },
+    "El color y el modelo del ATV pueden variar según disponibilidad.": {
+      "en": "ATV color and model may vary depending on availability.",
+      "fr": "La couleur et le modèle du quad peuvent varier selon la disponibilité.",
+      "pt": "A cor e o modelo do quadriciclo podem variar conforme a disponibilidade.",
+      "it": "Colore e modello del quad possono variare secondo disponibilità.",
+      "de": "Farbe und Modell des Quads können je nach Verfügbarkeit variieren."
+    },
+    "Aventura en buggy o ATV por caminos de barro, Playa Macao y Cenote Taíno. Elige tu turno y entre 5 vehículos de 2 o 4 personas desde US$55.": {
+      "en": "Buggy or ATV adventure along muddy trails, Macao Beach and Taíno Cenote. Choose a time slot and one of 5 vehicles for 2 or 4 people from US$55.",
+      "fr": "Aventure en buggy ou quad sur chemins boueux, plage Macao et cénote Taíno. Choisissez un créneau et parmi 5 véhicules de 2 ou 4 personnes dès 55 US$.",
+      "pt": "Aventura de buggy ou quadriciclo por lama, Praia Macao e Cenote Taíno. Escolha turno e entre 5 veículos para 2 ou 4 pessoas desde US$55.",
+      "it": "Avventura in buggy o quad tra fango, spiaggia Macao e cenote Taíno. Scegli turno e tra 5 veicoli da 2 o 4 persone da 55 US$.",
+      "de": "Buggy- oder Quadabenteuer auf Schlammwegen, Macao-Strand und Taíno-Cenote. Zeitfenster und eines von 5 Fahrzeugen für 2 oder 4 Personen ab 55 US$."
+    },
+    "Por el lodo en el Kayo": {
+      "en": "Through the mud in the Kayo",
+      "fr": "Dans la boue en Kayo",
+      "pt": "Pela lama no Kayo",
+      "it": "Nel fango con il Kayo",
+      "de": "Mit dem Kayo durch den Schlamm"
+    },
+    "ATV azul de camino a la ruta": {
+      "en": "Blue ATV heading out on the route",
+      "fr": "Quad bleu en route pour le parcours",
+      "pt": "Quadriciclo azul a caminho do percurso",
+      "it": "Quad blu in partenza per il percorso",
+      "de": "Blaues Quad auf dem Weg zur Strecke"
+    },
+    "No, por vehículo: ATV US$55, clásico de tubos US$75, Kayo US$85, familiar de tubos US$120 y Kayo familiar US$160.": {
+      "en": "No, per vehicle: ATV US$55, classic tube-frame US$75, Kayo US$85, family tube-frame US$120 and Kayo family US$160.",
+      "fr": "Non, par véhicule : quad 55 US$, tubulaire classique 75 US$, Kayo 85 US$, tubulaire familial 120 US$ et Kayo familial 160 US$.",
+      "pt": "Não, por veículo: quadriciclo US$55, tubular clássico US$75, Kayo US$85, tubular familiar US$120 e Kayo familiar US$160.",
+      "it": "No, a veicolo: quad 55 US$, tubolare classico 75 US$, Kayo 85 US$, tubolare familiare 120 US$ e Kayo familiare 160 US$.",
+      "de": "Nein, pro Fahrzeug: Quad 55 US$, klassischer Rohrrahmen-Buggy 75 US$, Kayo 85 US$, Familien-Rohrrahmen-Buggy 120 US$ und Kayo Familie 160 US$."
     }
   },
   "dynamic": {
@@ -9620,20 +9781,6 @@
       "it": "da scegliere",
       "de": "noch wählen"
     },
-    " · Dobles ": {
-      "en": " · Double ",
-      "fr": " · Doubles ",
-      "pt": " · Duplos ",
-      "it": " · Doppi ",
-      "de": " · Doppel "
-    },
-    " · Familiares ": {
-      "en": " · Family ",
-      "fr": " · Familiaux ",
-      "pt": " · Familiares ",
-      "it": " · Familiari ",
-      "de": " · Familie "
-    },
     "Registrando…": {
       "en": "Registering…",
       "fr": "Enregistrement…",
@@ -9696,20 +9843,6 @@
       "pt": " (horário a confirmar) | ",
       "it": " (orario da confermare) | ",
       "de": " (Uhrzeit zu bestätigen) | "
-    },
-    " dobles, ": {
-      "en": " double, ",
-      "fr": " doubles, ",
-      "pt": " duplos, ",
-      "it": " doppi, ",
-      "de": " Doppel, "
-    },
-    " familiares | Total: ": {
-      "en": " family | Total: ",
-      "fr": " familiaux | Total : ",
-      "pt": " familiares | Total: ",
-      "it": " familiari | Totale: ",
-      "de": " Familie | Gesamt: "
     },
     " | Total ": {
       "en": " | Total ",
@@ -10130,6 +10263,27 @@
       "pt": "Turno confirmado. Paga em dinheiro no dia da atividade, na recolha ou à chegada ao parque.",
       "it": "Turno confermato. Paghi in contanti il giorno dell’attività, al prelievo o all’arrivo al parco.",
       "de": "Termin bestätigt. Sie zahlen bar am Tag der Aktivität, bei der Abholung oder bei Ankunft im Park."
+    },
+    " · Capacidad total: ": {
+      "en": " · Total capacity: ",
+      "fr": " · Capacité totale : ",
+      "pt": " · Capacidade total: ",
+      "it": " · Capienza totale: ",
+      "de": " · Plätze insgesamt: "
+    },
+    " | Total: ": {
+      "en": " | Total: ",
+      "fr": " | Total : ",
+      "pt": " | Total: ",
+      "it": " | Totale: ",
+      "de": " | Gesamt: "
+    },
+    " · Vehículos: ": {
+      "en": " · Vehicles: ",
+      "fr": " · Véhicules : ",
+      "pt": " · Veículos: ",
+      "it": " · Veicoli: ",
+      "de": " · Fahrzeuge: "
     }
   }
 }

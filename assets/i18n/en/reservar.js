@@ -32,8 +32,8 @@
       detail="Group of "+low+" to "+high+" people · Boarding in Bayahíbe";
     }else if(buggy){
       valid=q.ok;
-      Object.assign(info,{group_size:people.valueAsNumber,buggy_shift:Number(q.turno),buggy_double:q.d,buggy_family:q.f});
-      detail="Slot "+(q.turno||"to select")+" · Double "+q.d+" · Family "+q.f;
+      Object.assign(info,{group_size:people.valueAsNumber,buggy_shift:Number(q.turno),buggy_double:q.vehicles.double,buggy_family:q.vehicles.family,buggy_kayo:q.vehicles.kayo,buggy_kayo_family:q.vehicles.kayo_family,buggy_atv:q.vehicles.atv});
+      detail="Slot "+(q.turno||"to select")+" · Vehicles: "+(q.list||'0');
     }else{
       valid=q.valid;
       Object.assign(info,{adults:counts.adult,children:counts.child,infants:counts.baby});
