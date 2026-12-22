@@ -8273,6 +8273,34 @@
       "pt": "Cerca de 2 horas na ida, saindo de Punta Cana, e mais 2 horas na volta ao terminar o passeio.",
       "it": "Circa 2 ore all’andata da Punta Cana e altre 2 ore al ritorno, a fine escursione.",
       "de": "Etwa 2 Stunden ab Punta Cana und nach dem Ausflug weitere 2 Stunden zurück."
+    },
+    "¿Qué pasa si llueve o hay mal tiempo?": {
+      "en": "What happens if it rains or the weather is bad?",
+      "fr": "Que se passe-t-il en cas de pluie ou de mauvais temps ?",
+      "pt": "O que acontece se chover ou fizer mau tempo?",
+      "it": "Cosa succede se piove o c’è maltempo?",
+      "de": "Was passiert bei Regen oder schlechtem Wetter?"
+    },
+    "Si tenemos que cancelar por el tiempo, te contactamos para cambiar la fecha. Si no puedes cambiarla y ya pagaste, te devolvemos el 100 % de tu dinero. En las excursiones privadas te damos otra fecha.": {
+      "en": "If we have to cancel because of the weather, we contact you to change the date. If you cannot change it and have already paid, we refund 100% of your money. For private excursions we give you another date.",
+      "fr": "Si nous devons annuler à cause de la météo, nous vous contactons pour changer la date. Si vous ne pouvez pas la changer et avez déjà payé, nous vous remboursons 100 % du montant. Pour les excursions privées, nous vous proposons une autre date.",
+      "pt": "Se precisarmos cancelar por causa do tempo, entramos em contato para mudar a data. Se você não puder mudar e já tiver pago, devolvemos 100% do seu dinheiro. Nos passeios privados, oferecemos outra data.",
+      "it": "Se dobbiamo annullare per il maltempo, ti contattiamo per cambiare la data. Se non puoi cambiarla e hai già pagato, ti rimborsiamo il 100% dell’importo. Per le escursioni private ti diamo un’altra data.",
+      "de": "Wenn wir wetterbedingt absagen müssen, kontaktieren wir Sie, um das Datum zu ändern. Ist das nicht möglich und haben Sie bereits bezahlt, erstatten wir Ihnen 100 % des Betrags. Bei privaten Ausflügen geben wir Ihnen einen anderen Termin."
+    },
+    "¿Puedo ir a Saona si no sé nadar?": {
+      "en": "Can I go to Saona if I can’t swim?",
+      "fr": "Puis-je aller à Saona si je ne sais pas nager ?",
+      "pt": "Posso ir a Saona se não sei nadar?",
+      "it": "Posso andare a Saona se non so nuotare?",
+      "de": "Kann ich nach Saona, wenn ich nicht schwimmen kann?"
+    },
+    "Sí, también pueden ir personas que no saben nadar. Hay chalecos salvavidas para todos.": {
+      "en": "Yes, people who can’t swim can go too. There are life jackets for everyone.",
+      "fr": "Oui, les personnes qui ne savent pas nager peuvent aussi venir. Il y a des gilets de sauvetage pour tous.",
+      "pt": "Sim, pessoas que não sabem nadar também podem ir. Há coletes salva-vidas para todos.",
+      "it": "Sì, può venire anche chi non sa nuotare. Ci sono giubbotti di salvataggio per tutti.",
+      "de": "Ja, auch Nichtschwimmer können mitkommen. Es gibt Schwimmwesten für alle."
     }
   },
   "dynamic": {

@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-22: Regla del propietario: si Beditours cancela por mal tiempo, se contacta al cliente para cambiar la fecha y, si no se puede, se devuelve el 100 % de lo pagado (en privadas se mantiene otra fecha). En Saona hay chalecos para todos y pueden ir personas que no saben nadar. Añadido a preguntas frecuentes en 6 idiomas.
 - 2026-12-22: Dato del propietario: Samaná, 2 horas de carretera de ida y 2 de regreso; añadido a preguntas frecuentes en 6 idiomas.
 - 2026-12-22: Dato del propietario: en Saona se vuelve a tierra (Bayahíbe) entre 4:30 y 5:30 p. m.; añadido a preguntas frecuentes en 6 idiomas.
 - 2026-12-22: El propietario confirma que las guías sigan de forma automática y autónoma. Cinco preguntas nuevas en /guia-preguntas-frecuentes (6 idiomas). Una tarea programada de Claude (lunes 07:41 RD) publica como máximo un tema por semana con las reglas de GROWTH.md; no cambia precios ni condiciones.
