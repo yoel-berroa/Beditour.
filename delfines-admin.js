@@ -2,7 +2,7 @@
 const dfNames=['Funtastic','Explorer','Excellen','Acompañante','Funtastic < 1 m'];
 const dfMoney=n=>'US$'+n.toLocaleString('en-US',{maximumFractionDigits:2});
 const dfStage={requested:'Pendiente de disponibilidad',proposed:'Esperando aceptación',confirmed:'Turno confirmado',rejected:'Cerrada'};
-const dfMethod={card:'Tarjeta',paypal:'PayPal',cash:'Efectivo'};
+const dfMethod={card:'Tarjeta',paypal:'PayPal',cash:'Efectivo en el parque'};
 function dfCard(r,article,dl){
  const d=r.dolphin,slots=d.route.slots;
  const slot=t=>(t==='B'?'Único':t)+' · Recogida '+slots[t][0];

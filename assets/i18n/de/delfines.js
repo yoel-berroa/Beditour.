@@ -13,6 +13,7 @@
  };
  const labels={requested:"Verfügbarkeit wird geprüft. Keine Abbuchung.",proposed:"Bitte prüfen Sie den Ersatztermin vor der Annahme.",confirmed:"Termin bestätigt",rejected:"Anfrage ohne Zahlung geschlossen"};
  const paidLabels={requested:"Zahlung erhalten. Wir bestätigen den Termin oder schlagen einen anderen vor.",proposed:"Zahlung erhalten. Prüfen Sie den Ersatztermin.",confirmed:"Termin bestätigt und Zahlung geprüft",rejected:"Anfrage geschlossen. Wir erstatten die Zahlung."};
+ const cashLabels={requested:"Buchung erhalten. Sie zahlen bar im Delfinpark. Wir bestätigen den Termin oder schlagen einen anderen vor.",proposed:"Bitte prüfen Sie den Ersatztermin vor der Annahme.",confirmed:"Termin bestätigt. Sie zahlen bar im Delfinpark.",rejected:"Anfrage ohne Zahlung geschlossen"};
  const unpaid="Schließen Sie die Zahlung ab. Danach bestätigen wir den Termin oder schlagen einen anderen vor.";
  const pick="Abholung",shift="Termin",alt="Alternative",choose="Wählen Sie ein Hotel aus der Liste.",badDate="Datum nicht verfügbar. Anderes Datum wählen oder per WhatsApp anfragen.",again="Status aktualisieren oder mit denselben Daten erneut versuchen.";
  const money=n=>'US$'+Number(n).toLocaleString('en-US');
@@ -31,7 +32,7 @@
   try{
    const r=await api({action,track,rev:offer?.rev,slot:offer?.offer}),d=r.details;
    const turn=n=>slotName(n)+' · '+pickupTime(d.route.slots[n]);
-   $('df-state').textContent=r.reference+' · '+(r.paid?paidLabels[d.state]:d.state==='requested'&&d.method!=='cash'?unpaid:labels[d.state]);
+   $('df-state').textContent=r.reference+' · '+(r.paid?paidLabels[d.state]:d.method==='cash'?cashLabels[d.state]:d.state==='requested'?unpaid:labels[d.state]);
    $('df-details').textContent=[r.date.split('-').reverse().join('/'),r.hotel+' · '+d.route.meeting,
     turn(d.final||d.requested),d.route.schedule_review&&d.state!=='confirmed'&&"Bisherige Abholzeit muss mit dem neuen Plan abgeglichen werden; Bestätigung vor der Zahlung.",d.offer&&alt+' · '+turn(d.offer),
     ...d.qty.map((n,i)=>n&&names[i]+' × '+n),methods[d.method]+' · '+money(r.total)].filter(Boolean).join('\n');

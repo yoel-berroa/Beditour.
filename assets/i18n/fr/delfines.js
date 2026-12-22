@@ -13,6 +13,7 @@
  };
  const labels={requested:"En attente de disponibilité. Aucun débit.",proposed:"Vérifiez le nouveau créneau avant d’accepter.",confirmed:"Créneau confirmé",rejected:"Demande close sans frais"};
  const paidLabels={requested:"Paiement reçu. Nous confirmerons votre créneau ou vous en proposerons un autre.",proposed:"Paiement reçu. Consultez le créneau alternatif.",confirmed:"Créneau confirmé et paiement vérifié",rejected:"Demande close. Nous vous rembourserons."};
+ const cashLabels={requested:"Réservation reçue. Vous payez en espèces au parc des dauphins. Nous confirmerons votre créneau ou vous en proposerons un autre.",proposed:"Vérifiez le nouveau créneau avant d’accepter.",confirmed:"Créneau confirmé. Vous payez en espèces au parc des dauphins.",rejected:"Demande close sans frais"};
  const unpaid="Terminez le paiement. Nous confirmerons ensuite votre créneau ou vous en proposerons un autre.";
  const pick="Prise en charge",shift="Créneau",alt="Alternative",choose="Sélectionnez un hôtel dans la liste.",badDate="Date fermée. Choisissez une autre date ou contactez-nous sur WhatsApp.",again="Actualisez le statut ou réessayez avec les mêmes données.";
  const money=n=>'US$'+Number(n).toLocaleString('en-US');
@@ -31,7 +32,7 @@
   try{
    const r=await api({action,track,rev:offer?.rev,slot:offer?.offer}),d=r.details;
    const turn=n=>slotName(n)+' · '+pickupTime(d.route.slots[n]);
-   $('df-state').textContent=r.reference+' · '+(r.paid?paidLabels[d.state]:d.state==='requested'&&d.method!=='cash'?unpaid:labels[d.state]);
+   $('df-state').textContent=r.reference+' · '+(r.paid?paidLabels[d.state]:d.method==='cash'?cashLabels[d.state]:d.state==='requested'?unpaid:labels[d.state]);
    $('df-details').textContent=[r.date.split('-').reverse().join('/'),r.hotel+' · '+d.route.meeting,
     turn(d.final||d.requested),d.route.schedule_review&&d.state!=='confirmed'&&"Ancien horaire à vérifier avec le nouveau planning ; il sera confirmé avant paiement.",d.offer&&alt+' · '+turn(d.offer),
     ...d.qty.map((n,i)=>n&&names[i]+' × '+n),methods[d.method]+' · '+money(r.total)].filter(Boolean).join('\n');
