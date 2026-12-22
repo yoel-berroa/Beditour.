@@ -8175,6 +8175,76 @@
       "pt": "Não, por veículo: quadriciclo US$55, tubular clássico US$75, Kayo US$85, tubular familiar US$120 e Kayo familiar US$160.",
       "it": "No, a veicolo: quad 55 US$, tubolare classico 75 US$, Kayo 85 US$, tubolare familiare 120 US$ e Kayo familiare 160 US$.",
       "de": "Nein, pro Fahrzeug: Quad 55 US$, klassischer Rohrrahmen-Buggy 75 US$, Kayo 85 US$, Familien-Rohrrahmen-Buggy 120 US$ und Kayo Familie 160 US$."
+    },
+    "¿Qué ropa llevo al buggy?": {
+      "en": "What should I wear on the buggy tour?",
+      "fr": "Comment s’habiller pour le buggy ?",
+      "pt": "Que roupa devo usar no buggy?",
+      "it": "Come mi vesto per il buggy?",
+      "de": "Was ziehe ich zur Buggy-Tour an?"
+    },
+    "Ropa que se pueda ensuciar, traje de baño debajo, calzado cerrado, gafas y un pañuelo para el polvo. Lleva también toalla y una muda.": {
+      "en": "Clothes that can get dirty, swimwear underneath, closed shoes, glasses and a bandana for the dust. Bring a towel and a change of clothes too.",
+      "fr": "Des vêtements qui ne craignent rien, un maillot de bain dessous, des chaussures fermées, des lunettes et un foulard contre la poussière. Prévoyez aussi une serviette et des vêtements de rechange.",
+      "pt": "Roupa que possa sujar, roupa de banho por baixo, calçado fechado, óculos e um lenço para a poeira. Leve também toalha e uma muda de roupa.",
+      "it": "Vestiti che si possono sporcare, costume sotto, scarpe chiuse, occhiali e una bandana per la polvere. Porta anche un asciugamano e un cambio.",
+      "de": "Kleidung, die schmutzig werden darf, Badesachen darunter, geschlossene Schuhe, Brille und ein Tuch gegen den Staub. Bringen Sie auch ein Handtuch und Wechselkleidung mit."
+    },
+    "¿Puedo ir en ATV en vez de buggy?": {
+      "en": "Can I ride an ATV instead of a buggy?",
+      "fr": "Puis-je prendre un quad au lieu d’un buggy ?",
+      "pt": "Posso ir de quadriciclo em vez de buggy?",
+      "it": "Posso usare un quad invece del buggy?",
+      "de": "Kann ich statt eines Buggys ein Quad nehmen?"
+    },
+    "Sí. El ATV o four wheel es para 2 personas y cuesta US$55 por unidad. Hace el mismo recorrido.": {
+      "en": "Yes. The ATV carries 2 people and costs US$55 per vehicle. It follows the same route.",
+      "fr": "Oui. Le quad est prévu pour 2 personnes et coûte 55 US$ par véhicule. Le parcours est le même.",
+      "pt": "Sim. O quadriciclo é para 2 pessoas e custa US$55 por veículo. O percurso é o mesmo.",
+      "it": "Sì. Il quad è per 2 persone e costa 55 US$ per veicolo. Il percorso è lo stesso.",
+      "de": "Ja. Das Quad ist für 2 Personen und kostet 55 US$ pro Fahrzeug. Die Strecke ist dieselbe."
+    },
+    "¿Hay que montar a caballo para ver el Salto El Limón?": {
+      "en": "Do I have to ride a horse to see El Limón waterfall?",
+      "fr": "Faut-il monter à cheval pour voir la cascade El Limón ?",
+      "pt": "É preciso andar a cavalo para ver o Salto El Limón?",
+      "it": "Bisogna andare a cavallo per vedere la cascata El Limón?",
+      "de": "Muss man reiten, um den Wasserfall El Limón zu sehen?"
+    },
+    "No. Puedes llegar a caballo o a pie, como prefieras.": {
+      "en": "No. You can get there on horseback or on foot, whichever you prefer.",
+      "fr": "Non. Vous pouvez y aller à cheval ou à pied, selon votre préférence.",
+      "pt": "Não. Você pode ir a cavalo ou a pé, como preferir.",
+      "it": "No. Puoi arrivarci a cavallo o a piedi, come preferisci.",
+      "de": "Nein. Sie können nach Wunsch reiten oder zu Fuß gehen."
+    },
+    "¿Vale la pena Samaná fuera de la temporada de ballenas?": {
+      "en": "Is Samaná worth visiting outside whale season?",
+      "fr": "Samaná vaut-elle le détour hors saison des baleines ?",
+      "pt": "Vale a pena ir a Samaná fora da temporada de baleias?",
+      "it": "Vale la pena visitare Samaná fuori dalla stagione delle balene?",
+      "de": "Lohnt sich Samaná außerhalb der Walsaison?"
+    },
+    "Sí, si buscas naturaleza y playa. El recorrido es el mismo, sin el avistamiento: Salto El Limón, el pueblo de Samaná y Cayo Levantado. Cuesta US$105 por adulto y US$65 de 4 a 8 años.": {
+      "en": "Yes, if you enjoy nature and beaches. The route is the same without whale watching: El Limón waterfall, the town of Samaná and Cayo Levantado. It costs US$105 per adult and US$65 for ages 4 to 8.",
+      "fr": "Oui, si vous aimez la nature et la plage. Le parcours est le même, sans l’observation des baleines : cascade El Limón, ville de Samaná et Cayo Levantado. Prix : 105 US$ par adulte et 65 US$ de 4 à 8 ans.",
+      "pt": "Sim, se você gosta de natureza e praia. O roteiro é o mesmo, sem a observação de baleias: Salto El Limón, a cidade de Samaná e Cayo Levantado. Custa US$105 por adulto e US$65 de 4 a 8 anos.",
+      "it": "Sì, se ami la natura e il mare. Il percorso è lo stesso, senza l’avvistamento: cascata El Limón, il paese di Samaná e Cayo Levantado. Costa 105 US$ per adulto e 65 US$ da 4 a 8 anni.",
+      "de": "Ja, wenn Sie Natur und Strand mögen. Die Route ist dieselbe, nur ohne Walbeobachtung: Wasserfall El Limón, der Ort Samaná und Cayo Levantado. Preis: 105 US$ pro Erwachsenem und 65 US$ von 4 bis 8 Jahren."
+    },
+    "¿Cómo llego a Isla Saona desde Punta Cana?": {
+      "en": "How do I get to Saona Island from Punta Cana?",
+      "fr": "Comment aller à l’île Saona depuis Punta Cana ?",
+      "pt": "Como chego à Ilha Saona saindo de Punta Cana?",
+      "it": "Come si arriva all’isola Saona da Punta Cana?",
+      "de": "Wie komme ich von Punta Cana zur Insel Saona?"
+    },
+    "Te recogemos en tu hotel, vamos por carretera hasta Bayahíbe y allí embarcas en catamarán o motomarán. El transporte de regreso está incluido.": {
+      "en": "We pick you up at your hotel and drive to Bayahíbe, where you board a catamaran or speedboat. Return transport is included.",
+      "fr": "Nous venons vous chercher à votre hôtel et rejoignons Bayahíbe par la route, où vous embarquez sur un catamaran ou une vedette. Le transport retour est inclus.",
+      "pt": "Buscamos você no hotel e seguimos por estrada até Bayahíbe, onde você embarca em um catamarã ou lancha. O transporte de volta está incluído.",
+      "it": "Ti veniamo a prendere in hotel e raggiungiamo Bayahíbe su strada; lì ti imbarchi su un catamarano o un motoscafo. Il trasporto di ritorno è incluso.",
+      "de": "Wir holen Sie am Hotel ab und fahren nach Bayahíbe, wo Sie an Bord eines Katamarans oder Schnellboots gehen. Der Rücktransport ist inbegriffen."
     }
   },
   "dynamic": {
