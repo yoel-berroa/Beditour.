@@ -7685,6 +7685,286 @@
       "pt": "Cancelamento: o sinal de 40 % não é reembolsável em nenhuma circunstância. Se formos nós a cancelar, damos-lhe outra data.",
       "it": "Cancellazione: l’acconto del 40% non è rimborsabile in nessun caso. Se siamo noi a cancellare, ti diamo un’altra data.",
       "de": "Stornierung: Die Anzahlung von 40 % wird unter keinen Umständen erstattet. Wenn wir absagen, geben wir Ihnen einen neuen Termin."
+    },
+    "Itinerario del día": {
+      "en": "Day itinerary",
+      "fr": "Itinéraire de la journée",
+      "pt": "Itinerário do dia",
+      "it": "Itinerario della giornata",
+      "de": "Tagesablauf"
+    },
+    "1. Recogida en tu hotel": {
+      "en": "1. Hotel pickup",
+      "fr": "1. Prise en charge à votre hôtel",
+      "pt": "1. Busca no seu hotel",
+      "it": "1. Prelievo in hotel",
+      "de": "1. Abholung am Hotel"
+    },
+    "Te recogemos en tu hotel de Punta Cana. La hora exacta se confirma al reservar.": {
+      "en": "We pick you up at your Punta Cana hotel. The exact time is confirmed when you book.",
+      "fr": "Nous venons vous chercher à votre hôtel de Punta Cana. L’heure exacte est confirmée à la réservation.",
+      "pt": "Buscamos você no seu hotel em Punta Cana. O horário exato é confirmado na reserva.",
+      "it": "Ti veniamo a prendere nel tuo hotel a Punta Cana. L’orario esatto viene confermato alla prenotazione.",
+      "de": "Wir holen Sie an Ihrem Hotel in Punta Cana ab. Die genaue Uhrzeit wird bei der Buchung bestätigt."
+    },
+    "2. Muelle turístico de Cañitas": {
+      "en": "2. Cañitas tourist pier",
+      "fr": "2. Embarcadère touristique de Cañitas",
+      "pt": "2. Píer turístico de Cañitas",
+      "it": "2. Molo turistico di Cañitas",
+      "de": "2. Touristenanleger Cañitas"
+    },
+    "Desayunamos en el muelle antes de embarcar.": {
+      "en": "We have breakfast at the pier before boarding.",
+      "fr": "Petit-déjeuner à l’embarcadère avant d’embarquer.",
+      "pt": "Tomamos o café da manhã no píer antes de embarcar.",
+      "it": "Facciamo colazione al molo prima di imbarcarci.",
+      "de": "Wir frühstücken am Anleger, bevor wir an Bord gehen."
+    },
+    "3. Avistamiento de ballenas (solo en temporada)": {
+      "en": "3. Whale watching (in season only)",
+      "fr": "3. Observation des baleines (en saison uniquement)",
+      "pt": "3. Observação de baleias (só na temporada)",
+      "it": "3. Avvistamento balene (solo in stagione)",
+      "de": "3. Walbeobachtung (nur in der Saison)"
+    },
+    "Del 15 de enero al 30 de marzo salimos a observar ballenas, según las condiciones del mar y el comportamiento de los animales. El resto del año la excursión es igual, sin este avistamiento.": {
+      "en": "From 15 January to 30 March we head out to watch whales, depending on sea conditions and the animals’ behaviour. The rest of the year the tour is the same, without whale watching.",
+      "fr": "Du 15 janvier au 30 mars, nous partons observer les baleines, selon l’état de la mer et le comportement des animaux. Le reste de l’année, l’excursion est la même, sans cette observation.",
+      "pt": "De 15 de janeiro a 30 de março saímos para observar baleias, conforme as condições do mar e o comportamento dos animais. No resto do ano o passeio é igual, sem essa observação.",
+      "it": "Dal 15 gennaio al 30 marzo usciamo ad avvistare le balene, secondo le condizioni del mare e il comportamento degli animali. Nel resto dell’anno l’escursione è uguale, senza avvistamento.",
+      "de": "Vom 15. Januar bis 30. März fahren wir zur Walbeobachtung hinaus, je nach Seegang und Verhalten der Tiere. Im restlichen Jahr ist der Ausflug gleich, nur ohne Walbeobachtung."
+    },
+    "4. Pueblo de Samaná y casitas de colores": {
+      "en": "4. Samaná town and colourful houses",
+      "fr": "4. Ville de Samaná et maisons colorées",
+      "pt": "4. Cidade de Samaná e casinhas coloridas",
+      "it": "4. Cittadina di Samaná e casette colorate",
+      "de": "4. Stadt Samaná und bunte Häuser"
+    },
+    "Al desembarcar nos espera un camión estilo safari para pasear por el pueblo y visitar las casitas de colores.": {
+      "en": "When we go ashore, a safari-style truck is waiting to take us around town and to the colourful houses.",
+      "fr": "Au débarquement, un camion de type safari nous attend pour parcourir la ville et voir les maisons colorées.",
+      "pt": "Ao desembarcar, um caminhão estilo safári nos espera para passear pela cidade e visitar as casinhas coloridas.",
+      "it": "Allo sbarco ci aspetta un camion in stile safari per girare la cittadina e visitare le casette colorate.",
+      "de": "Nach dem Anlegen wartet ein Safari-Truck auf uns für eine Fahrt durch die Stadt zu den bunten Häusern."
+    },
+    "5. Rancho y camino a la cascada": {
+      "en": "5. Ranch and trail to the waterfall",
+      "fr": "5. Ranch et chemin vers la cascade",
+      "pt": "5. Rancho e caminho até a cachoeira",
+      "it": "5. Ranch e sentiero per la cascata",
+      "de": "5. Ranch und Weg zum Wasserfall"
+    },
+    "En el rancho puedes montar a caballo hasta la cascada o ir a pie, como prefieras.": {
+      "en": "At the ranch you can ride a horse to the waterfall or walk, whichever you prefer.",
+      "fr": "Au ranch, vous pouvez rejoindre la cascade à cheval ou à pied, comme vous préférez.",
+      "pt": "No rancho você pode ir a cavalo até a cachoeira ou a pé, como preferir.",
+      "it": "Al ranch puoi raggiungere la cascata a cavallo o a piedi, come preferisci.",
+      "de": "Am Ranch können Sie zum Wasserfall reiten oder zu Fuß gehen, ganz wie Sie möchten."
+    },
+    "6. Salto El Limón": {
+      "en": "6. El Limón waterfall",
+      "fr": "6. Cascade El Limón",
+      "pt": "6. Cachoeira El Limón",
+      "it": "6. Cascata El Limón",
+      "de": "6. Wasserfall El Limón"
+    },
+    "Disfrutamos de la cascada durante unos 25 minutos.": {
+      "en": "We enjoy the waterfall for about 25 minutes.",
+      "fr": "Nous profitons de la cascade pendant environ 25 minutes.",
+      "pt": "Aproveitamos a cachoeira por cerca de 25 minutos.",
+      "it": "Ci godiamo la cascata per circa 25 minuti.",
+      "de": "Wir genießen den Wasserfall etwa 25 Minuten lang."
+    },
+    "7. Almuerzo buffet": {
+      "en": "7. Buffet lunch",
+      "fr": "7. Déjeuner buffet",
+      "pt": "7. Almoço bufê",
+      "it": "7. Pranzo a buffet",
+      "de": "7. Mittagsbuffet"
+    },
+    "Regresamos de la cascada y almorzamos estilo buffet.": {
+      "en": "We return from the waterfall and have a buffet lunch.",
+      "fr": "Au retour de la cascade, nous déjeunons au buffet.",
+      "pt": "Voltamos da cachoeira e almoçamos em estilo bufê.",
+      "it": "Torniamo dalla cascata e pranziamo a buffet.",
+      "de": "Zurück vom Wasserfall essen wir am Buffet zu Mittag."
+    },
+    "8. Cayo Levantado (Isla Bacardí)": {
+      "en": "8. Cayo Levantado (Bacardí Island)",
+      "fr": "8. Cayo Levantado (île Bacardí)",
+      "pt": "8. Cayo Levantado (Ilha Bacardí)",
+      "it": "8. Cayo Levantado (Isola Bacardí)",
+      "de": "8. Cayo Levantado (Bacardí-Insel)"
+    },
+    "Embarcamos otra vez para disfrutar de su hermosa playa.": {
+      "en": "We board again to enjoy its beautiful beach.",
+      "fr": "Nous embarquons à nouveau pour profiter de sa magnifique plage.",
+      "pt": "Embarcamos novamente para aproveitar sua bela praia.",
+      "it": "Ci imbarchiamo di nuovo per goderci la sua splendida spiaggia.",
+      "de": "Wir gehen wieder an Bord und genießen den herrlichen Strand."
+    },
+    "9. Regreso a tu hotel": {
+      "en": "9. Return to your hotel",
+      "fr": "9. Retour à votre hôtel",
+      "pt": "9. Retorno ao seu hotel",
+      "it": "9. Rientro in hotel",
+      "de": "9. Rückfahrt zum Hotel"
+    },
+    "Volvemos al muelle de Cañitas y desde allí regresamos a tu hotel en Punta Cana.": {
+      "en": "We return to the Cañitas pier and from there back to your hotel in Punta Cana.",
+      "fr": "Nous revenons à l’embarcadère de Cañitas puis rentrons à votre hôtel de Punta Cana.",
+      "pt": "Voltamos ao píer de Cañitas e de lá retornamos ao seu hotel em Punta Cana.",
+      "it": "Torniamo al molo di Cañitas e da lì al tuo hotel a Punta Cana.",
+      "de": "Wir fahren zurück zum Anleger Cañitas und von dort zu Ihrem Hotel in Punta Cana."
+    },
+    "4. Paseo en camión safari por Samaná": {
+      "en": "4. Safari truck ride around Samaná",
+      "fr": "4. Balade en camion safari à Samaná",
+      "pt": "4. Passeio de caminhão safári por Samaná",
+      "it": "4. Giro in camion safari per Samaná",
+      "de": "4. Fahrt im Safari-Truck durch Samaná"
+    },
+    "Al desembarcar nos espera un camión estilo safari para pasear por el pueblo de Samaná.": {
+      "en": "When we go ashore, a safari-style truck is waiting to take us around the town of Samaná.",
+      "fr": "Au débarquement, un camion de type safari nous attend pour parcourir la ville de Samaná.",
+      "pt": "Ao desembarcar, um caminhão estilo safári nos espera para passear pela cidade de Samaná.",
+      "it": "Allo sbarco ci aspetta un camion in stile safari per girare la cittadina di Samaná.",
+      "de": "Nach dem Anlegen wartet ein Safari-Truck auf uns für eine Fahrt durch die Stadt Samaná."
+    },
+    "5. Casitas de colores": {
+      "en": "5. Colourful houses",
+      "fr": "5. Maisons colorées",
+      "pt": "5. Casinhas coloridas",
+      "it": "5. Casette colorate",
+      "de": "5. Bunte Häuser"
+    },
+    "Visitamos las casitas de colores del pueblo.": {
+      "en": "We visit the town’s colourful houses.",
+      "fr": "Nous visitons les maisons colorées de la ville.",
+      "pt": "Visitamos as casinhas coloridas da cidade.",
+      "it": "Visitiamo le casette colorate della cittadina.",
+      "de": "Wir besuchen die bunten Häuser der Stadt."
+    },
+    "6. Rancho y camino a la cascada": {
+      "en": "6. Ranch and trail to the waterfall",
+      "fr": "6. Ranch et chemin vers la cascade",
+      "pt": "6. Rancho e caminho até a cachoeira",
+      "it": "6. Ranch e sentiero per la cascata",
+      "de": "6. Ranch und Weg zum Wasserfall"
+    },
+    "7. Salto El Limón": {
+      "en": "7. El Limón waterfall",
+      "fr": "7. Cascade El Limón",
+      "pt": "7. Cachoeira El Limón",
+      "it": "7. Cascata El Limón",
+      "de": "7. Wasserfall El Limón"
+    },
+    "8. Almuerzo buffet": {
+      "en": "8. Buffet lunch",
+      "fr": "8. Déjeuner buffet",
+      "pt": "8. Almoço bufê",
+      "it": "8. Pranzo a buffet",
+      "de": "8. Mittagsbuffet"
+    },
+    "9. Cayo Levantado (Isla Bacardí)": {
+      "en": "9. Cayo Levantado (Bacardí Island)",
+      "fr": "9. Cayo Levantado (île Bacardí)",
+      "pt": "9. Cayo Levantado (Ilha Bacardí)",
+      "it": "9. Cayo Levantado (Isola Bacardí)",
+      "de": "9. Cayo Levantado (Bacardí-Insel)"
+    },
+    "10. Regreso a tu hotel": {
+      "en": "10. Return to your hotel",
+      "fr": "10. Retour à votre hôtel",
+      "pt": "10. Retorno ao seu hotel",
+      "it": "10. Rientro in hotel",
+      "de": "10. Rückfahrt zum Hotel"
+    },
+    "Embarque en el muelle turístico de Cañitas": {
+      "en": "Boarding at the Cañitas tourist pier",
+      "fr": "Embarquement à l’embarcadère de Cañitas",
+      "pt": "Embarque no píer turístico de Cañitas",
+      "it": "Imbarco al molo turistico di Cañitas",
+      "de": "Einschiffung am Anleger Cañitas"
+    },
+    "Camión safari con viajeros en Samaná": {
+      "en": "Safari truck with travellers in Samaná",
+      "fr": "Camion safari avec des voyageurs à Samaná",
+      "pt": "Caminhão safári com viajantes em Samaná",
+      "it": "Camion safari con viaggiatori a Samaná",
+      "de": "Safari-Truck mit Reisenden in Samaná"
+    },
+    "Caballos en el rancho": {
+      "en": "Horses at the ranch",
+      "fr": "Chevaux au ranch",
+      "pt": "Cavalos no rancho",
+      "it": "Cavalli al ranch",
+      "de": "Pferde auf der Ranch"
+    },
+    "Cascada El Limón y su piscina natural": {
+      "en": "El Limón waterfall and its natural pool",
+      "fr": "La cascade El Limón et son bassin naturel",
+      "pt": "Cachoeira El Limón e sua piscina natural",
+      "it": "Cascata El Limón e la sua piscina naturale",
+      "de": "Wasserfall El Limón mit Naturbecken"
+    },
+    "Almuerzo estilo buffet": {
+      "en": "Buffet-style lunch",
+      "fr": "Déjeuner sous forme de buffet",
+      "pt": "Almoço em estilo bufê",
+      "it": "Pranzo a buffet",
+      "de": "Mittagessen als Buffet"
+    },
+    "Playa de Cayo Levantado": {
+      "en": "Cayo Levantado beach",
+      "fr": "Plage de Cayo Levantado",
+      "pt": "Praia de Cayo Levantado",
+      "it": "Spiaggia di Cayo Levantado",
+      "de": "Strand von Cayo Levantado"
+    },
+    "Embarcaciones en el muelle": {
+      "en": "Boats at the pier",
+      "fr": "Bateaux à l’embarcadère",
+      "pt": "Barcos no píer",
+      "it": "Imbarcazioni al molo",
+      "de": "Boote am Anleger"
+    },
+    "Ballena saltando": {
+      "en": "Whale breaching",
+      "fr": "Baleine qui saute",
+      "pt": "Baleia saltando",
+      "it": "Balena che salta",
+      "de": "Springender Wal"
+    },
+    "Grupo en el camión safari": {
+      "en": "Group on the safari truck",
+      "fr": "Groupe dans le camion safari",
+      "pt": "Grupo no caminhão safári",
+      "it": "Gruppo sul camion safari",
+      "de": "Gruppe auf dem Safari-Truck"
+    },
+    "Casitas de Samaná": {
+      "en": "Houses in Samaná",
+      "fr": "Maisons de Samaná",
+      "pt": "Casinhas de Samaná",
+      "it": "Casette di Samaná",
+      "de": "Häuser in Samaná"
+    },
+    "Paseo a caballo con vistas": {
+      "en": "Horseback ride with a view",
+      "fr": "Balade à cheval avec vue",
+      "pt": "Passeio a cavalo com vista",
+      "it": "Passeggiata a cavallo con vista",
+      "de": "Ausritt mit Aussicht"
+    },
+    "Vista aérea de Cayo Levantado": {
+      "en": "Aerial view of Cayo Levantado",
+      "fr": "Vue aérienne de Cayo Levantado",
+      "pt": "Vista aérea de Cayo Levantado",
+      "it": "Vista aerea di Cayo Levantado",
+      "de": "Luftaufnahme von Cayo Levantado"
     }
   },
   "dynamic": {
