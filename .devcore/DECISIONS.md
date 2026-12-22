@@ -64,3 +64,7 @@ Cancelación: reembolso avisando al menos 24 h antes. Privadas: el anticipo del 
 ## Samaná en dos versiones (orden del propietario, 21/12/2026)
 
 Del 15/1 al 30/3 (fecha de la actividad) solo se vende «con avistamiento de ballenas»: US$125 adulto, US$70 niño 4–8. Resto del año «sin ballenas»: US$105 y US$65. Mismo recorrido, mismos días. La excursión sigue siendo «Samaná» en la base; la fecha determina versión y precio (constraint beditour_pricing y create-reservation, desplegada como import fijado a un commit).
+
+## Excursiones privadas personalizables (orden del propietario, 21/12/2026)
+
+Lancha y barco privado: el cliente elige Isla Saona o Isla Catalina, hora de salida, hora de regreso y (opcional) tiempo en cada lugar. Se guarda en las observaciones de la reserva; lo ve el administrador en el panel y en su correo. Precios por grupo sin cambios para ambos destinos.

@@ -7489,6 +7489,76 @@
       "pt": "US$125 adulto · US$70 criança",
       "it": "US$125 adulto · US$70 bambino",
       "de": "125 US$ Erwachsene · 70 US$ Kind"
+    },
+    "Excursión 100 % personalizable: elige Isla Saona o Isla Catalina, la hora de salida y de regreso y cuánto tiempo estarás en cada lugar.": {
+      "en": "100% customisable excursion: choose Saona Island or Catalina Island, your departure and return times and how long you spend at each place.",
+      "fr": "Excursion 100 % personnalisable : choisissez l’île Saona ou l’île Catalina, l’heure de départ et de retour et le temps passé à chaque endroit.",
+      "pt": "Passeio 100 % personalizável: escolha a Ilha Saona ou a Ilha Catalina, a hora de partida e de regresso e quanto tempo fica em cada lugar.",
+      "it": "Escursione personalizzabile al 100 %: scegli Isola Saona o Isola Catalina, l’orario di partenza e di rientro e quanto restare in ogni posto.",
+      "de": "100 % individueller Ausflug: Wählen Sie Insel Saona oder Insel Catalina, Abfahrts- und Rückkehrzeit und die Dauer an jedem Ort."
+    },
+    "Diseña tu excursión": {
+      "en": "Design your excursion",
+      "fr": "Composez votre excursion",
+      "pt": "Desenhe o seu passeio",
+      "it": "Crea la tua escursione",
+      "de": "Gestalten Sie Ihren Ausflug"
+    },
+    "Hora de salida": {
+      "en": "Departure time",
+      "fr": "Heure de départ",
+      "pt": "Hora de partida",
+      "it": "Orario di partenza",
+      "de": "Abfahrtszeit"
+    },
+    "Hora de regreso": {
+      "en": "Return time",
+      "fr": "Heure de retour",
+      "pt": "Hora de regresso",
+      "it": "Orario di rientro",
+      "de": "Rückkehrzeit"
+    },
+    "¿Cuánto tiempo quieres en cada lugar? (opcional)": {
+      "en": "How long do you want at each place? (optional)",
+      "fr": "Combien de temps souhaitez-vous à chaque endroit ? (facultatif)",
+      "pt": "Quanto tempo quer em cada lugar? (opcional)",
+      "it": "Quanto tempo vuoi in ogni posto? (facoltativo)",
+      "de": "Wie lange möchten Sie an jedem Ort bleiben? (optional)"
+    },
+    "Ejemplo: 2 horas en la playa y 1 hora en la piscina natural": {
+      "en": "Example: 2 hours at the beach and 1 hour at the natural pool",
+      "fr": "Exemple : 2 heures à la plage et 1 heure à la piscine naturelle",
+      "pt": "Exemplo: 2 horas na praia e 1 hora na piscina natural",
+      "it": "Esempio: 2 ore in spiaggia e 1 ora nella piscina naturale",
+      "de": "Beispiel: 2 Stunden am Strand und 1 Stunde im Naturpool"
+    },
+    "Confirmaremos el horario y el recorrido junto con la disponibilidad, antes de cualquier pago.": {
+      "en": "We will confirm the schedule and route together with availability, before any payment.",
+      "fr": "Nous confirmerons l’horaire et le parcours avec la disponibilité, avant tout paiement.",
+      "pt": "Confirmaremos o horário e o percurso juntamente com a disponibilidade, antes de qualquer pagamento.",
+      "it": "Confermeremo orario e itinerario insieme alla disponibilità, prima di qualsiasi pagamento.",
+      "de": "Zeitplan und Route bestätigen wir zusammen mit der Verfügbarkeit, vor jeder Zahlung."
+    },
+    "La hora de regreso debe ser posterior a la de salida.": {
+      "en": "The return time must be later than the departure time.",
+      "fr": "L’heure de retour doit être postérieure à l’heure de départ.",
+      "pt": "A hora de regresso deve ser posterior à de partida.",
+      "it": "L’orario di rientro deve essere successivo a quello di partenza.",
+      "de": "Die Rückkehrzeit muss nach der Abfahrtszeit liegen."
+    },
+    "¿Puedo personalizar mi excursión privada?": {
+      "en": "Can I customise my private excursion?",
+      "fr": "Puis-je personnaliser mon excursion privée ?",
+      "pt": "Posso personalizar o meu passeio privativo?",
+      "it": "Posso personalizzare la mia escursione privata?",
+      "de": "Kann ich meinen privaten Ausflug individuell gestalten?"
+    },
+    "Sí, es 100 % personalizable: eliges Isla Saona o Isla Catalina, la hora de salida y de regreso y cuánto tiempo estarás en cada lugar.": {
+      "en": "Yes, it is 100% customisable: you choose Saona Island or Catalina Island, the departure and return times and how long you spend at each place.",
+      "fr": "Oui, elle est 100 % personnalisable : vous choisissez l’île Saona ou l’île Catalina, l’heure de départ et de retour et le temps passé à chaque endroit.",
+      "pt": "Sim, é 100 % personalizável: escolhe a Ilha Saona ou a Ilha Catalina, a hora de partida e de regresso e quanto tempo fica em cada lugar.",
+      "it": "Sì, è personalizzabile al 100 %: scegli Isola Saona o Isola Catalina, l’orario di partenza e di rientro e quanto restare in ogni posto.",
+      "de": "Ja, zu 100 %: Sie wählen Insel Saona oder Insel Catalina, Abfahrts- und Rückkehrzeit und die Dauer an jedem Ort."
     }
   },
   "dynamic": {
