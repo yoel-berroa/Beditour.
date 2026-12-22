@@ -6783,13 +6783,6 @@
       "it": "Posso annullare e riavere il denaro?",
       "de": "Kann ich stornieren und mein Geld zurückbekommen?"
     },
-    "Sí, te devolvemos el dinero si avisas al menos 24 horas antes de la excursión. En las excursiones privadas, el adelanto del 40 % no es reembolsable bajo ninguna circunstancia. Si somos nosotros quienes cancelamos una excursión privada, te damos otra fecha.": {
-      "en": "Yes, we refund your money if you tell us at least 24 hours before the excursion. On private excursions, the 40% deposit is non-refundable under any circumstances. If we are the ones who cancel a private excursion, we give you another date.",
-      "fr": "Oui, nous vous remboursons si vous prévenez au moins 24 heures avant l’excursion. Pour les excursions privées, l’acompte de 40 % n’est remboursable en aucune circonstance. Si c’est nous qui annulons une excursion privée, nous vous proposons une autre date.",
-      "pt": "Sim, devolvemos o dinheiro se avisar pelo menos 24 horas antes do passeio. Nos passeios privados, o adiantamento de 40 % não é reembolsável em nenhuma circunstância. Se formos nós a cancelar um passeio privado, damos-lhe outra data.",
-      "it": "Sì, rimborsiamo il denaro se avvisi almeno 24 ore prima dell’escursione. Nelle escursioni private l’acconto del 40 % non è rimborsabile in nessun caso. Se siamo noi ad annullare un’escursione privata, ti diamo un’altra data.",
-      "de": "Ja, wir erstatten das Geld, wenn Sie mindestens 24 Stunden vor dem Ausflug Bescheid geben. Bei privaten Ausflügen ist die Anzahlung von 40 % unter keinen Umständen erstattungsfähig. Wenn wir einen privaten Ausflug absagen, erhalten Sie einen anderen Termin."
-    },
     "¿En qué idiomas hablan los guías?": {
       "en": "What languages do the guides speak?",
       "fr": "Quelles langues parlent les guides ?",
@@ -7630,13 +7623,6 @@
       "it": "Cancellazione: rimborsiamo il denaro se ci avvisi almeno 24 ore prima dell’escursione.",
       "de": "Stornierung: Wir erstatten Ihr Geld, wenn Sie uns mindestens 24 Stunden vor dem Ausflug Bescheid geben."
     },
-    "Cancelación: el adelanto del 40 % no es reembolsable bajo ninguna circunstancia. Si somos nosotros quienes cancelamos, te damos otra fecha.": {
-      "en": "Cancellation: the 40% deposit is non-refundable under any circumstances. If we are the ones who cancel, we give you another date.",
-      "fr": "Annulation : l’acompte de 40 % n’est remboursable en aucune circonstance. Si c’est nous qui annulons, nous vous proposons une autre date.",
-      "pt": "Cancelamento: o sinal de 40 % não é reembolsável em nenhuma circunstância. Se formos nós a cancelar, damos-lhe outra data.",
-      "it": "Cancellazione: l’acconto del 40% non è rimborsabile in nessun caso. Se siamo noi a cancellare, ti diamo un’altra data.",
-      "de": "Stornierung: Die Anzahlung von 40 % wird unter keinen Umständen erstattet. Wenn wir absagen, geben wir Ihnen einen neuen Termin."
-    },
     "Itinerario del día": {
       "en": "Day itinerary",
       "fr": "Itinéraire de la journée",
@@ -8281,13 +8267,6 @@
       "it": "Cosa succede se piove o c’è maltempo?",
       "de": "Was passiert bei Regen oder schlechtem Wetter?"
     },
-    "Si tenemos que cancelar por el tiempo, te contactamos para cambiar la fecha. Si no puedes cambiarla y ya pagaste, te devolvemos el 100 % de tu dinero. En las excursiones privadas te damos otra fecha.": {
-      "en": "If we have to cancel because of the weather, we contact you to change the date. If you cannot change it and have already paid, we refund 100% of your money. For private excursions we give you another date.",
-      "fr": "Si nous devons annuler à cause de la météo, nous vous contactons pour changer la date. Si vous ne pouvez pas la changer et avez déjà payé, nous vous remboursons 100 % du montant. Pour les excursions privées, nous vous proposons une autre date.",
-      "pt": "Se precisarmos cancelar por causa do tempo, entramos em contato para mudar a data. Se você não puder mudar e já tiver pago, devolvemos 100% do seu dinheiro. Nos passeios privados, oferecemos outra data.",
-      "it": "Se dobbiamo annullare per il maltempo, ti contattiamo per cambiare la data. Se non puoi cambiarla e hai già pagato, ti rimborsiamo il 100% dell’importo. Per le escursioni private ti diamo un’altra data.",
-      "de": "Wenn wir wetterbedingt absagen müssen, kontaktieren wir Sie, um das Datum zu ändern. Ist das nicht möglich und haben Sie bereits bezahlt, erstatten wir Ihnen 100 % des Betrags. Bei privaten Ausflügen geben wir Ihnen einen anderen Termin."
-    },
     "¿Puedo ir a Saona si no sé nadar?": {
       "en": "Can I go to Saona if I can’t swim?",
       "fr": "Puis-je aller à Saona si je ne sais pas nager ?",
@@ -8315,6 +8294,27 @@
       "pt": "Sim. O almoço tem uma grande variedade de alimentos, também para vegetarianos.",
       "it": "Sì. Il pranzo offre una grande varietà di cibi, anche per vegetariani.",
       "de": "Ja. Beim Mittagessen gibt es eine große Auswahl, auch für Vegetarier."
+    },
+    "Sí, te devolvemos el dinero si avisas al menos 24 horas antes de la excursión. En las excursiones privadas no hay reembolso si cancelas tú, tampoco del adelanto del 40 %. Si cancelamos nosotros, te devolvemos el dinero.": {
+      "en": "Yes, we refund your money if you tell us at least 24 hours before the excursion. On private excursions there is no refund if you cancel, including the 40% deposit. If we cancel, we refund your money.",
+      "fr": "Oui, nous vous remboursons si vous prévenez au moins 24 heures avant l’excursion. Pour les excursions privées, aucun remboursement si vous annulez, y compris l’acompte de 40 %. Si nous annulons, nous vous remboursons.",
+      "pt": "Sim, devolvemos o dinheiro se você avisar pelo menos 24 horas antes do passeio. Nos passeios privados não há reembolso se você cancelar, nem do sinal de 40%. Se nós cancelarmos, devolvemos o seu dinheiro.",
+      "it": "Sì, ti rimborsiamo se avvisi almeno 24 ore prima dell’escursione. Per le escursioni private non c’è rimborso se annulli tu, nemmeno dell’acconto del 40%. Se annulliamo noi, ti rimborsiamo.",
+      "de": "Ja, wir erstatten Ihr Geld, wenn Sie mindestens 24 Stunden vor dem Ausflug Bescheid geben. Bei privaten Ausflügen gibt es keine Erstattung, wenn Sie stornieren, auch nicht für die Anzahlung von 40 %. Wenn wir absagen, erstatten wir Ihr Geld."
+    },
+    "Cancelación: si cancelas tú, no hay reembolso, tampoco del adelanto del 40 %. Si cancelamos nosotros, te devolvemos el dinero.": {
+      "en": "Cancellation: if you cancel, there is no refund, including the 40% deposit. If we cancel, we refund your money.",
+      "fr": "Annulation : si vous annulez, aucun remboursement, y compris l’acompte de 40 %. Si nous annulons, nous vous remboursons.",
+      "pt": "Cancelamento: se você cancelar, não há reembolso, nem do sinal de 40%. Se nós cancelarmos, devolvemos o seu dinheiro.",
+      "it": "Cancellazione: se annulli tu, non c’è rimborso, nemmeno dell’acconto del 40%. Se annulliamo noi, ti rimborsiamo.",
+      "de": "Stornierung: Wenn Sie stornieren, gibt es keine Erstattung, auch nicht für die Anzahlung von 40 %. Wenn wir absagen, erstatten wir Ihr Geld."
+    },
+    "Si tenemos que cancelar por el tiempo, te contactamos para cambiar la fecha. Si no puedes cambiarla y ya pagaste, te devolvemos el 100 % de tu dinero, también en las excursiones privadas.": {
+      "en": "If we have to cancel because of the weather, we contact you to change the date. If you cannot change it and have already paid, we refund 100% of your money, private excursions included.",
+      "fr": "Si nous devons annuler à cause de la météo, nous vous contactons pour changer la date. Si vous ne pouvez pas la changer et avez déjà payé, nous vous remboursons 100 % du montant, y compris pour les excursions privées.",
+      "pt": "Se precisarmos cancelar por causa do tempo, entramos em contato para mudar a data. Se você não puder mudar e já tiver pago, devolvemos 100% do seu dinheiro, também nos passeios privados.",
+      "it": "Se dobbiamo annullare per il maltempo, ti contattiamo per cambiare la data. Se non puoi cambiarla e hai già pagato, ti rimborsiamo il 100% dell’importo, anche per le escursioni private.",
+      "de": "Wenn wir wetterbedingt absagen müssen, kontaktieren wir Sie, um das Datum zu ändern. Ist das nicht möglich und haben Sie bereits bezahlt, erstatten wir Ihnen 100 % des Betrags, auch bei privaten Ausflügen."
     }
   },
   "dynamic": {

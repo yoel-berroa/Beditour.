@@ -59,7 +59,7 @@ Funciones beditours-dispatch, beditours-operations y paypal-live: desplegadas co
 
 ## Reglas comerciales confirmadas por el propietario (21/12/2026)
 
-Cancelación: reembolso avisando al menos 24 h antes. Privadas: el anticipo del 40 % no es reembolsable bajo ninguna circunstancia; si cancela Beditour, se da otra fecha. Buggy: conduce un mayor de edad (sin licencia); pasajeros de cualquier edad. Embarazo muy avanzado: no en buggy, Saona ni Samaná. Santo Domingo: almuerzo y entradas incluidos; Samaná: almuerzo incluido; ballenas 15/1–30/3. Guías en varios idiomas. La hora exacta de recogida se comunica al reservar, según el hotel. Publicadas en /guia-preguntas-frecuentes.
+Cancelación: reembolso avisando al menos 24 h antes. Privadas (regla del 22-dic-2026): si cancela el cliente no hay reembolso, tampoco del 40 %; si cancela Beditour, se reembolsa el dinero. Buggy: conduce un mayor de edad (sin licencia); pasajeros de cualquier edad. Embarazo muy avanzado: no en buggy, Saona ni Samaná. Santo Domingo: almuerzo y entradas incluidos; Samaná: almuerzo incluido; ballenas 15/1–30/3. Guías en varios idiomas. La hora exacta de recogida se comunica al reservar, según el hotel. Publicadas en /guia-preguntas-frecuentes.
 
 ## Samaná en dos versiones (orden del propietario, 21/12/2026)
 
