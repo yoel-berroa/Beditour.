@@ -8259,6 +8259,20 @@
       "pt": "Normalmente estamos de volta em terra, em Bayahíbe, entre 16h30 e 17h30. De lá, levamos você por estrada até o hotel.",
       "it": "Di solito siamo di nuovo a terra, a Bayahíbe, tra le 16:30 e le 17:30. Da lì ti riportiamo in hotel su strada.",
       "de": "Normalerweise sind wir zwischen 16:30 und 17:30 Uhr wieder an Land in Bayahíbe. Von dort fahren wir Sie zurück zu Ihrem Hotel."
+    },
+    "¿Cuánto dura el viaje por carretera a Samaná?": {
+      "en": "How long is the drive to Samaná?",
+      "fr": "Combien de temps dure le trajet par la route vers Samaná ?",
+      "pt": "Quanto dura a viagem por estrada até Samaná?",
+      "it": "Quanto dura il viaggio su strada per Samaná?",
+      "de": "Wie lange dauert die Fahrt nach Samaná?"
+    },
+    "Unas 2 horas de ida desde Punta Cana y otras 2 horas de regreso al terminar la excursión.": {
+      "en": "About 2 hours from Punta Cana, and another 2 hours back at the end of the excursion.",
+      "fr": "Environ 2 heures depuis Punta Cana, puis 2 heures pour le retour à la fin de l’excursion.",
+      "pt": "Cerca de 2 horas na ida, saindo de Punta Cana, e mais 2 horas na volta ao terminar o passeio.",
+      "it": "Circa 2 ore all’andata da Punta Cana e altre 2 ore al ritorno, a fine escursione.",
+      "de": "Etwa 2 Stunden ab Punta Cana und nach dem Ausflug weitere 2 Stunden zurück."
     }
   },
   "dynamic": {
