@@ -160,6 +160,8 @@ async function createNext(ticket:string){
   const done=await editorialRPC(ticket,"complete",{key:j.key,bytes:bytes.length,photo_used:photoUsed,site_photo:siteUsed});
   if(!done?.ok)throw Error("creative_registration");
   const sent=await sendToOwner(bytes,j.format==="reel",typeof done.caption==="string"?done.caption:"");
+  // Anota la entrega para poder borrar el archivo después.
+  if(sent)try{await cleanupRPC(ticket,{p_action:"sent",p_path:j.path})}catch{}
   return {status:"ready",format:j.format,origin:done.origin,bytes:done.bytes,sent};
  }catch{
   try{const r=await editorialRPC(ticket,"fail",{key:j.key,error:"render_or_storage_failed"});if(r?.ok&&uploaded)await storage("/object/"+bucket,"DELETE",JSON.stringify({prefixes:[j.path]}))}catch{}
@@ -295,8 +297,12 @@ async function telegramDigest(planned:number,delivery:any[]){
 }
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 // Borra del almacenamiento los archivos ya publicados; la base decide cuáles.
+async function cleanupRPC(ticket:string,body:object){
+ const r=await fetch(env("SUPABASE_URL")+"/rest/v1/rpc/beditour_social_cleanup",{method:"POST",headers:{...serviceHeaders(),"Content-Type":"application/json"},body:JSON.stringify({p_ticket:ticket,...body}),signal:AbortSignal.timeout(10000)});
+ if(!r.ok)throw Error("cleanup_db");return r.json();
+}
 async function cleanupPublished(ticket:string){
- const call=async(body:object)=>{const r=await fetch(env("SUPABASE_URL")+"/rest/v1/rpc/beditour_social_cleanup",{method:"POST",headers:{...serviceHeaders(),"Content-Type":"application/json"},body:JSON.stringify({p_ticket:ticket,...body}),signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error("cleanup_db");return r.json()};
+ const call=(body:object)=>cleanupRPC(ticket,body);
  try{
   const list=await call({p_action:"take"});
   const items=(Array.isArray(list)?list:[]).filter((x:any)=>/^[0-9a-f-]{36}\.(jpg|png|webp|mp4|mov)$/.test(x.path));
