@@ -151,7 +151,8 @@ async function createNext(ticket:string){
   await storage("/object/"+bucket+"/"+j.path,"POST",bytes,mime);uploaded=true;
   const done=await editorialRPC(ticket,"complete",{key:j.key,bytes:bytes.length,photo_used:photoUsed,site_photo:siteUsed});
   if(!done?.ok)throw Error("creative_registration");
-  return {status:"ready",format:j.format,origin:done.origin,bytes:done.bytes};
+  const sent=await sendToOwner(bytes,j.format==="reel",typeof done.caption==="string"?done.caption:"");
+  return {status:"ready",format:j.format,origin:done.origin,bytes:done.bytes,sent};
  }catch{
   try{const r=await editorialRPC(ticket,"fail",{key:j.key,error:"render_or_storage_failed"});if(r?.ok&&uploaded)await storage("/object/"+bucket,"DELETE",JSON.stringify({prefixes:[j.path]}))}catch{}
   return {status:"review",format:j.format};
@@ -179,7 +180,7 @@ async function collectPostInsights(ticket:string){
   await editorialRPC(ticket,"metric_save",m);
  }
 }
-async function creativePrivateTests(connections:any[],format:string){
+async function creativePrivateTests(connections:any[],format:string,sample=false){
  const results:any[]=[],paths:string[]=[];const token=env("META_PAGE_ACCESS_TOKEN"),fb=env("META_PAGE_ID"),ig=env("META_INSTAGRAM_ID");
  const design={title:"Isla Saona",tips:["Catamarán","Playa","Almuerzo buffet"],label:"Beditours",language:"es"};
  const run=async(kind:string)=>{
@@ -192,6 +193,7 @@ async function creativePrivateTests(connections:any[],format:string){
    const sign=await storage("/object/sign/"+bucket+"/"+path,"POST",JSON.stringify({expiresIn:3600}));
    if(typeof sign.signedURL!=="string"||!sign.signedURL.startsWith("/object/sign/"+bucket+"/"))throw Error("sign_failure");
    url=env("SUPABASE_URL")+"/storage/v1"+sign.signedURL;
+   if(sample)results.push({test:"creative_telegram_"+kind,status:await sendToOwner(bytes,kind==="reel","Ejemplo de prueba · Isla Saona\nReserva en Beditours.com o escríbenos por WhatsApp: +1 829 977 2410.\n#IslaSaona #PuntaCana #RepublicaDominicana #Beditours")?"passed":"failed"});
    results.push({test:"creative_storage_"+kind,status:"passed",bytes:bytes.length});
   }catch(e){results.push({test:"creative_storage_"+kind,status:"failed",failure:safeErr(e)});return}
   if(kind==="graphic"&&connections.some(c=>c.platform==="facebook"&&c.status==="connected")){
@@ -263,9 +265,22 @@ async function publishDue(ticket:string){
  }
  return result;
 }
-async function telegramDigest(planned:number,delivery:any[]){
+function telegramTarget(){
  const raw=env("TELEGRAM_BOT_TOKEN"),token=raw.replace(/[\s\u200B-\u200F\uFEFF]/g,"").replace(/%3A/ig,":").replace(/：/g,":").match(/(?:^|\D)([0-9]{5,15}:[A-Za-z0-9_-]{30,60})(?![\w-])/)?.[1]||"";
  const chat=env("TELEGRAM_CHAT_ID").match(/^(?:(?:TELEGRAM_CHAT_ID|Id)\s*[:=]\s*)?["']?([1-9]\d{4,15})["']?$/i)?.[1]||"";
+ return {token,chat};
+}
+// Entrega al propietario el archivo descargable para TikTok y los estados de WhatsApp.
+async function sendToOwner(bytes:Uint8Array,video:boolean,caption:string){
+ const {token,chat}=telegramTarget();if(!token||!chat)return false;
+ const form=new FormData();
+ form.set("chat_id",chat);
+ form.set("caption",("📲 Para subir a TikTok y estados de WhatsApp. Mantén pulsado el texto para copiarlo.\n\n"+caption).slice(0,1020));
+ form.set(video?"video":"photo",new Blob([bytes as BlobPart],{type:video?"video/mp4":"image/jpeg"}),video?"beditours-video.mp4":"beditours-foto.jpg");
+ try{const r=await fetch("https://api.telegram.org/bot"+token+(video?"/sendVideo":"/sendPhoto"),{method:"POST",body:form,signal:AbortSignal.timeout(20000)});return r.ok}catch{return false}
+}
+async function telegramDigest(planned:number,delivery:any[]){
+ const {token,chat}=telegramTarget();
  if(!token||!chat)return;
  try{await fetch("https://api.telegram.org/bot"+token+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chat,protect_content:true,text:"BEDITOURS SOCIAL AI\nNuevos borradores: "+planned+"\n"+(delivery.some(d=>d.status==="review")?"Hay una publicación que requiere revisión manual.\n":"")+"Abrir /social en el bot o el panel privado: https://beditours.com/admin-reservas#social",link_preview_options:{is_disabled:true}}),redirect:"error",signal:AbortSignal.timeout(8000)});}catch{}
 }
@@ -277,7 +292,7 @@ Deno.serve(async (req:Request)=>{
   const claim=await rpc(ticket,"claim");if(!claim)return new Response(null,{status:403});
   const qaCycle=input.qa!==true&&input.renderOnly!==true?await dueQA(ticket):null;
   const connections=(claim.probe||input.qa===true||qaCycle)?await readProbe():[];
-  const tests=input.qa===true?(input.creativeQa===true?await creativePrivateTests(connections,input.format):await privateTests(connections)):qaCycle==="legacy"?await privateTests(connections):qaCycle?await creativePrivateTests(connections,qaCycle):[];
+  const tests=input.qa===true?(input.creativeQa===true?await creativePrivateTests(connections,input.format,input.sample===true):await privateTests(connections)):qaCycle==="legacy"?await privateTests(connections):qaCycle?await creativePrivateTests(connections,qaCycle):[];
   let creative:any={status:"idle"};if(input.qa!==true&&!qaCycle){try{await editorialRPC(ticket,"research");creative=await createNext(ticket);if(claim.probe)await collectPostInsights(ticket)}catch{creative={status:"review"}}}
   const delivery=input.qa===true||input.renderOnly===true||qaCycle?[]:await publishDue(ticket);
   if(input.qa!==true&&(claim.planned>0||delivery.some((x:any)=>x.status==="review")||creative.status==="review"))await telegramDigest(claim.planned,delivery);

@@ -69,3 +69,5 @@
 - 2026-12-21T23:25:00-04:00 — El propietario guardó CF_ANALYTICS_TOKEN (solo Account Analytics: Read) y confirmó que «Visitas de la web» muestra datos en Telegram.
 
 - 2026-12-21T23:50:00-04:00 — Redes (orden del propietario): publicaciones con fotos reales propias (assets/social), SIN precios, WhatsApp y enlace; 12 temas con Delfines, Saona VIP, barco privado y preguntas frecuentes; rotación por el tema menos reciente. Pendiente: los archivos generados no se depuran solos y la generación se detiene al llegar a 38 MB.
+
+- 2026-12-21T23:55:00-04:00 — social-cycle envía al Telegram del propietario cada foto o video nuevo para subirlo a mano a TikTok y estados de WhatsApp.
