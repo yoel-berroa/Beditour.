@@ -67,3 +67,5 @@
 - 2026-12-21T23:10:00-04:00 — Telegram: «Visitas de la web» muestra en vivo Cloudflare Web Analytics (países, origen, orgánicas, páginas, dispositivos). Requiere el secreto CF_ANALYTICS_TOKEN (Account Analytics: Read), pendiente del propietario. La medición propia con consentimiento sigue en «Reservas y clics» (0 sesiones hasta la fecha: casi nadie pulsa «Permitir medición»).
 
 - 2026-12-21T23:25:00-04:00 — El propietario guardó CF_ANALYTICS_TOKEN (solo Account Analytics: Read) y confirmó que «Visitas de la web» muestra datos en Telegram.
+
+- 2026-12-21T23:50:00-04:00 — Redes (orden del propietario): publicaciones con fotos reales propias (assets/social), SIN precios, WhatsApp y enlace; 12 temas con Delfines, Saona VIP, barco privado y preguntas frecuentes; rotación por el tema menos reciente. Pendiente: los archivos generados no se depuran solos y la generación se detiene al llegar a 38 MB.

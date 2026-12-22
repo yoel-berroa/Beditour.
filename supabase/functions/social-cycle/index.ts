@@ -121,23 +121,35 @@ async function dueQA(ticket:string){
  if(r.ok){const q=await r.json();if(["legacy","graphic","reel"].includes(q))return q}}catch{}
  return null;
 }
-async function generate(format:string,design:any,photo?:Uint8Array){
- return format==="reel"?makeReel([await renderDesign(design,true,photo,0),await renderDesign(design,true,photo,1)]):await makeGraphic(design,photo);
+async function generate(format:string,design:any,photo?:Uint8Array,second?:Uint8Array){
+ return format==="reel"?makeReel([await renderDesign(design,true,photo,0),await renderDesign(design,true,second||photo,1)]):await makeGraphic(design,photo);
+}
+// Fotos propias publicadas en la web (assets/social/<tema>-1..3.jpg). Rotan según el borrador.
+async function sitePhoto(topic:string,key:string,slide:number){
+ if(!/^[a-z]{3,20}$/.test(topic))return;
+ const n=([...key].reduce((t,c)=>t+c.charCodeAt(0),0)+slide)%3+1;
+ try{
+  const r=await fetch("https://beditours.com/assets/social/"+topic+"-"+n+".jpg",{signal:AbortSignal.timeout(8000),redirect:"error"});
+  if(!r.ok||!r.headers.get("content-type")?.startsWith("image/jpeg"))return;
+  const b=new Uint8Array(await r.arrayBuffer());return b.length<=600000?b:undefined;
+ }catch{return}
 }
 async function createNext(ticket:string){
  const j=await editorialRPC(ticket,"take");if(!j)return {status:"idle"};
- let uploaded=false,photoUsed=false;
+ let uploaded=false,photoUsed=false,siteUsed=false;
  try{
   let photo:Uint8Array|undefined;
   if(typeof j.parent_path==="string"&&/^[0-9a-f-]{36}\.jpg$/.test(j.parent_path))try{
    const r=await fetch(env("SUPABASE_URL")+"/storage/v1/object/authenticated/"+bucket+"/"+j.parent_path,{headers:serviceHeaders(),signal:AbortSignal.timeout(10000),redirect:"error"});
    if(r.ok){const b=new Uint8Array(await r.arrayBuffer());if(b.length<=6000000)photo=b}
   }catch{}
-  let bytes:Uint8Array;try{bytes=await generate(j.format,j.design,photo);photoUsed=!!photo}catch{bytes=await generate(j.format,j.design)}
+  let first=photo,second:Uint8Array|undefined;
+  if(!photo){first=await sitePhoto(j.topic||"",j.key,0);if(j.format==="reel")second=await sitePhoto(j.topic||"",j.key,1)}
+  let bytes:Uint8Array;try{bytes=await generate(j.format,j.design,first,second);photoUsed=!!photo;siteUsed=!photo&&!!first}catch{bytes=await generate(j.format,j.design)}
   if(!/^[0-9a-f-]{36}\.(jpg|mp4)$/.test(j.path)||bytes.length>8000000)throw Error("invalid_asset");
   const mime=j.format==="reel"?"video/mp4":"image/jpeg";
   await storage("/object/"+bucket+"/"+j.path,"POST",bytes,mime);uploaded=true;
-  const done=await editorialRPC(ticket,"complete",{key:j.key,bytes:bytes.length,photo_used:photoUsed});
+  const done=await editorialRPC(ticket,"complete",{key:j.key,bytes:bytes.length,photo_used:photoUsed,site_photo:siteUsed});
   if(!done?.ok)throw Error("creative_registration");
   return {status:"ready",format:j.format,origin:done.origin,bytes:done.bytes};
  }catch{
@@ -169,11 +181,13 @@ async function collectPostInsights(ticket:string){
 }
 async function creativePrivateTests(connections:any[],format:string){
  const results:any[]=[],paths:string[]=[];const token=env("META_PAGE_ACCESS_TOKEN"),fb=env("META_PAGE_ID"),ig=env("META_INSTAGRAM_ID");
- const design={title:"Planifica tu excursión",tips:["Consulta el itinerario.","Confirma la recogida.","Revisa las actividades."],label:"Beditours",language:"es"};
+ const design={title:"Isla Saona",tips:["Catamarán","Playa","Almuerzo buffet"],label:"Beditours",language:"es"};
  const run=async(kind:string)=>{
   const path="qa-"+crypto.randomUUID()+(kind==="reel"?".mp4":".jpg");let url="";
   try{
-   const bytes=await generate(kind,design);paths.push(path);
+   const photo=await sitePhoto("saona","qa",0);
+   results.push({test:"creative_site_photo",status:photo?"passed":"failed"});
+   const bytes=await generate(kind,design,photo,kind==="reel"?await sitePhoto("saona","qa",1):undefined);paths.push(path);
    await storage("/object/"+bucket+"/"+path,"POST",bytes,kind==="reel"?"video/mp4":"image/jpeg");
    const sign=await storage("/object/sign/"+bucket+"/"+path,"POST",JSON.stringify({expiresIn:3600}));
    if(typeof sign.signedURL!=="string"||!sign.signedURL.startsWith("/object/sign/"+bucket+"/"))throw Error("sign_failure");

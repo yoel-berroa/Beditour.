@@ -26,22 +26,31 @@ function photoCrop(r:Raster,photo:Uint8Array,x:number,y:number,w:number,h:number
  // Conservative color correction and central crop; no alteration of people, objects or destination.
  for(let j=0;j<h;j++)for(let i=0;i<w;i++){const sx=clamp(Math.floor(ox+i/scale),0,d.width-1),sy=clamp(Math.floor(oy+j/scale),0,d.height-1);const q=(sy*d.width+sx)*4,p=((y+j)*r.width+x+i)*4;const l=0.213*d.data[q]+0.715*d.data[q+1]+0.072*d.data[q+2];for(let v=0;v<3;v++)r.data[p+v]=clamp(Math.round((l+(d.data[q+v]-l)*1.035-128)*1.025+129),0,255);r.data[p+3]=255}
 }
+// Degradado oscuro para que el texto se lea sobre la fotografía.
+function shade(r:Raster,from:number,to:number,a0:number,a1:number){for(let y=from;y<to;y++){const k=a0+(a1-a0)*(y-from)/(to-from);for(let x=0,i=y*r.width*4;x<r.width;x++,i+=4)for(let v=0;v<3;v++)r.data[i+v]=Math.round(r.data[i+v]*(1-k)+C.deep[v]*k)}}
+// Publicación con foto real a pantalla completa. Sin precios (decisión del propietario).
+function photoDesign(r:Raster,a:Uint8Array,design:Design,photo:Uint8Array,vertical:boolean,slide:number){
+ const W=r.width,H=r.height,es=design.language==="es";
+ photoCrop(r,photo,0,0,W,H);
+ // En video se deja libre la franja inferior que tapa la interfaz de Instagram y TikTok.
+ const bottom=vertical?H-240:H-36,top=bottom-390;
+ shade(r,0,170,0.6,0);shade(r,top-90,top+90,0,0.72);shade(r,top+90,H,0.72,0.92);
+ rect(r,40,36,86,7,C.gold);write(r,a,"BEDITOURS",40,90,32,"bold",C.white);
+ let y=fitText(r,a,design.title,40,top+30,W-80,2,vertical?70:64,"bold",C.white)+28;
+ const line=vertical&&slide>0?design.tips[slide%design.tips.length]:design.tips.join(" · ");
+ y=fitText(r,a,line,40,y,W-80,2,31,"regular",C.white)+30;
+ const cta=es?"Reserva en beditours.com":"Book at beditours.com",cw=Math.round(measure(cta,30,"bold"))+52;
+ rounded(r,40,y,cw,70,18,C.gold);write(r,a,cta,66,y+46,30,"bold",C.ink);
+ write(r,a,"WhatsApp +1 829 977 2410",42,y+122,26,"regular",C.mint);
+}
 export async function renderDesign(design:Design,vertical=false,photo?:Uint8Array,slide=0):Promise<Raster>{
  const a=await getAtlas(),W=720,H=vertical?1280:900,r=canvas(W,H);
+ if(photo){photoDesign(r,a,design,photo,vertical,slide);return r}
  // Restrained abstract graphic, not a photorealistic tourism image.
  circle(r,675,85,168,[23,116,108]);circle(r,705,50,105,[33,145,130]);rect(r,48,42,86,7,C.gold);
  write(r,a,"BEDITOURS",48,101,31,"bold",C.white);
  write(r,a,design.language==="es"?"GUÍA DE VIAJE":"TRAVEL GUIDE",48,137,19,"regular",C.mint);
  const x=48,w=624,footer=H-72;
- if(photo){
-   const py=176,ph=vertical?500:330;
-   photoCrop(r,photo,x,py,w,ph);
-   rect(r,x,py+ph-35,w,35,C.deep);write(r,a,design.language==="es"?"FOTO ORIGINAL AUTORIZADA":"AUTHORIZED ORIGINAL PHOTO",x+14,py+ph-11,16,"bold",C.white);
-   const top=py+ph+20,hh=footer-top-22;rounded(r,x,top,w,hh,18,C.ivory);
-   let y=fitText(r,a,design.title,x+26,top+18,w-52,3,vertical?48:36,"bold",C.ink)+15;
-   const tip=design.tips[slide%design.tips.length]||design.label;
-   fitText(r,a,tip,x+26,y,w-52,3,vertical?33:23,"regular",C.ink);
- }else{
    const top=172,hh=footer-top-22;rounded(r,x,top,w,hh,23,C.ivory);
    write(r,a,design.label.toUpperCase().slice(0,35),x+30,top+47,19,"bold",C.teal);
    let y=fitText(r,a,design.title,x+30,top+65,w-60,3,vertical?64:50,"bold",C.ink)+23;
@@ -50,7 +59,6 @@ export async function renderDesign(design:Design,vertical=false,photo?:Uint8Arra
    let idx=vertical?slide+1:1;
    for(const tip of tips){circle(r,x+45,y+21,14,C.teal);write(r,a,String(idx++),x+40,y+27,17,"bold",C.white);y=fitText(r,a,tip,x+72,y,w-100,3,vertical?40:27,"regular",C.ink)+19}
    if(vertical&&y+70<footer-50){const sub=design.language==="es"?"Planifica tu próxima aventura":"Plan your next adventure";fitText(r,a,sub,x+30,footer-140,w-60,2,32,"bold",C.teal)}
- }
  write(r,a,"beditours.com",48,H-34,30,"bold",C.white);
  const note=design.language==="es"?"DISEÑO ORIGINAL":"ORIGINAL DESIGN";write(r,a,note,720-48-measure(note,15,"regular"),H-36,15,"regular",C.mint);
  return r;
