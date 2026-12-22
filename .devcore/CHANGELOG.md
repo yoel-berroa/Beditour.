@@ -57,3 +57,4 @@
 - 2026-12-21T22:10:00-04:00 · Samaná: dos versiones por temporada (con ballenas US$125/70; sin ballenas US$105/65) en web, servidor y base.
 - 2026-12-21T22:20:00-04:00 · Privadas: elección de destino (Saona/Catalina), horarios y tiempo por lugar.
 - 2026-12-21T22:25:00-04:00 · Privadas: retirados horarios y duraciones del formulario; solo destino.
+- 2026-12-21T22:30:00-04:00 · Privadas: descripción con lo que incluyen, en seis idiomas.

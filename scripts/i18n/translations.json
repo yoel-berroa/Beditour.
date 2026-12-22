@@ -7559,6 +7559,76 @@
       "pt": "Sim, é 100 % personalizável: escolhe a Ilha Saona ou a Ilha Catalina ao reservar. Depois sugerimos a hora de partida pelo WhatsApp, combinamos o regresso, e o tempo em cada lugar decide-o durante o passeio.",
       "it": "Sì, è personalizzabile al 100 %: scegli Isola Saona o Isola Catalina alla prenotazione. Poi ti suggeriamo l’orario di partenza su WhatsApp, concordiamo il rientro, e quanto restare in ogni posto lo decidi durante l’escursione.",
       "de": "Ja, zu 100 %: Sie wählen bei der Buchung Insel Saona oder Insel Catalina. Danach schlagen wir die Abfahrtszeit per WhatsApp vor, stimmen die Rückkehr ab, und wie lange Sie an jedem Ort bleiben, entscheiden Sie während des Ausflugs."
+    },
+    "Excursión 100 % personalizable: tú eliges la hora de salida, la hora de regreso y cuánto tiempo estaremos en cada lugar, en Isla Saona o Isla Catalina.": {
+      "en": "A 100% customisable excursion: you choose the departure time, the return time and how long we stay at each place, on Saona Island or Catalina Island.",
+      "fr": "Excursion 100 % personnalisable : vous choisissez l’heure de départ, l’heure de retour et le temps passé à chaque endroit, à l’île Saona ou à l’île Catalina.",
+      "pt": "Passeio 100 % personalizável: você escolhe a hora de partida, a hora de regresso e quanto tempo ficamos em cada lugar, na Ilha Saona ou na Ilha Catalina.",
+      "it": "Escursione personalizzabile al 100 %: scegli tu l’orario di partenza, l’orario di rientro e quanto restiamo in ogni posto, a Isola Saona o Isola Catalina.",
+      "de": "Ein zu 100 % individueller Ausflug: Sie bestimmen Abfahrtszeit, Rückkehrzeit und die Dauer an jedem Ort, auf der Insel Saona oder der Insel Catalina."
+    },
+    "La hora de salida la coordinamos contigo por WhatsApp después de la reserva y el tiempo en cada lugar lo decides durante la excursión.": {
+      "en": "We arrange the departure time with you on WhatsApp after booking, and you decide how long to stay at each place during the excursion.",
+      "fr": "Nous convenons de l’heure de départ avec vous sur WhatsApp après la réservation, et vous décidez du temps à chaque endroit pendant l’excursion.",
+      "pt": "Combinamos a hora de partida consigo pelo WhatsApp depois da reserva, e o tempo em cada lugar decide-o durante o passeio.",
+      "it": "Concordiamo con te l’orario di partenza su WhatsApp dopo la prenotazione, e quanto restare in ogni posto lo decidi durante l’escursione.",
+      "de": "Die Abfahrtszeit stimmen wir nach der Buchung per WhatsApp mit Ihnen ab; die Dauer an jedem Ort entscheiden Sie während des Ausflugs."
+    },
+    "Tu excursión privada incluye": {
+      "en": "Your private excursion includes",
+      "fr": "Votre excursion privée comprend",
+      "pt": "O seu passeio privativo inclui",
+      "it": "La tua escursione privata include",
+      "de": "Ihr privater Ausflug beinhaltet"
+    },
+    "Transporte terrestre privado": {
+      "en": "Private ground transport",
+      "fr": "Transport terrestre privé",
+      "pt": "Transporte terrestre privado",
+      "it": "Trasporto terrestre privato",
+      "de": "Privater Landtransfer"
+    },
+    "Almuerzo bufé privado": {
+      "en": "Private buffet lunch",
+      "fr": "Déjeuner buffet privé",
+      "pt": "Almoço buffet privado",
+      "it": "Pranzo a buffet privato",
+      "de": "Privates Mittagsbuffet"
+    },
+    "Paquete de bebidas: champaña, ron dominicano, vodka, la cerveza de tu preferencia, agua y refrescos": {
+      "en": "Drinks package: champagne, Dominican rum, vodka, the beer of your choice, water and soft drinks",
+      "fr": "Forfait boissons : champagne, rhum dominicain, vodka, la bière de votre choix, eau et sodas",
+      "pt": "Pacote de bebidas: champanhe, rum dominicano, vodka, a cerveja da sua preferência, água e refrigerantes",
+      "it": "Pacchetto bevande: champagne, rum dominicano, vodka, la birra che preferisci, acqua e bibite",
+      "de": "Getränkepaket: Champagner, dominikanischer Rum, Wodka, Bier Ihrer Wahl, Wasser und Softdrinks"
+    },
+    "Frutas": {
+      "en": "Fruit",
+      "fr": "Fruits",
+      "pt": "Frutas",
+      "it": "Frutta",
+      "de": "Obst"
+    },
+    "Un fotógrafo profesional los acompaña y les toma fotos todo el día. La compra de las fotos es opcional y no está incluida en el paquete.": {
+      "en": "A professional photographer accompanies you and takes photos all day. Buying the photos is optional and not included in the package.",
+      "fr": "Un photographe professionnel vous accompagne et prend des photos toute la journée. L’achat des photos est facultatif et n’est pas compris dans le forfait.",
+      "pt": "Um fotógrafo profissional acompanha-vos e tira fotografias durante todo o dia. A compra das fotografias é opcional e não está incluída no pacote.",
+      "it": "Un fotografo professionista vi accompagna e scatta foto tutto il giorno. L’acquisto delle foto è facoltativo e non è incluso nel pacchetto.",
+      "de": "Ein professioneller Fotograf begleitet Sie und fotografiert den ganzen Tag. Der Kauf der Fotos ist freiwillig und nicht im Paket enthalten."
+    },
+    "¿Qué incluye una excursión privada?": {
+      "en": "What does a private excursion include?",
+      "fr": "Que comprend une excursion privée ?",
+      "pt": "O que inclui um passeio privativo?",
+      "it": "Cosa include un’escursione privata?",
+      "de": "Was beinhaltet ein privater Ausflug?"
+    },
+    "Transporte terrestre privado, guía turístico, almuerzo bufé privado, champaña, ron dominicano, vodka, la cerveza de tu preferencia, frutas, agua y refrescos. Un fotógrafo profesional los acompaña todo el día; la compra de las fotos es opcional y no está incluida.": {
+      "en": "Private ground transport, tour guide, private buffet lunch, champagne, Dominican rum, vodka, the beer of your choice, fruit, water and soft drinks. A professional photographer accompanies you all day; buying the photos is optional and not included.",
+      "fr": "Transport terrestre privé, guide touristique, déjeuner buffet privé, champagne, rhum dominicain, vodka, la bière de votre choix, fruits, eau et sodas. Un photographe professionnel vous accompagne toute la journée ; l’achat des photos est facultatif et non compris.",
+      "pt": "Transporte terrestre privado, guia turístico, almoço buffet privado, champanhe, rum dominicano, vodka, a cerveja da sua preferência, frutas, água e refrigerantes. Um fotógrafo profissional acompanha-vos todo o dia; a compra das fotografias é opcional e não está incluída.",
+      "it": "Trasporto terrestre privato, guida turistica, pranzo a buffet privato, champagne, rum dominicano, vodka, la birra che preferisci, frutta, acqua e bibite. Un fotografo professionista vi accompagna tutto il giorno; l’acquisto delle foto è facoltativo e non incluso.",
+      "de": "Privater Landtransfer, Reiseleiter, privates Mittagsbuffet, Champagner, dominikanischer Rum, Wodka, Bier Ihrer Wahl, Obst, Wasser und Softdrinks. Ein professioneller Fotograf begleitet Sie den ganzen Tag; der Fotokauf ist freiwillig und nicht inbegriffen."
     }
   },
   "dynamic": {

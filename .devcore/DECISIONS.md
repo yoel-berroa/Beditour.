@@ -68,3 +68,5 @@ Del 15/1 al 30/3 (fecha de la actividad) solo se vende «con avistamiento de bal
 ## Excursiones privadas personalizables (orden del propietario, 21/12/2026)
 
 Lancha y barco privado: en el formulario el cliente solo elige Isla Saona o Isla Catalina (queda en observaciones). NO pedir horarios ni duraciones en formularios: el propietario sugiere la hora de salida por WhatsApp después de la reserva y el tiempo en cada lugar se decide durante la excursión. Precios por grupo sin cambios.
+
+Privadas incluyen (orden del propietario, 21/12/2026): transporte terrestre privado, guía turístico, almuerzo bufé privado, champaña, ron dominicano, vodka, cerveza a elección, frutas, agua y refrescos; fotógrafo profesional todo el día (fotos opcionales, no incluidas). Descripción: el cliente elige salida, regreso y tiempo por lugar (se coordina por WhatsApp/en la excursión, nunca en formulario).
