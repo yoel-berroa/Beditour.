@@ -4,3 +4,13 @@
 .bt-reviews div{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .bt-reviews a{display:inline-block;padding:13px 20px;border-radius:10px;border:2px solid #087567;font-weight:700;text-decoration:none;color:#087567;background:#fff}
 .bt-reviews a.bt-review-write{background:#087567;color:#fff}
+.bt-carousel{margin:0 0 20px}
+.bt-reviews .bt-track{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.bt-track::-webkit-scrollbar{display:none}
+.bt-review{box-sizing:border-box;flex:0 0 100%;margin:0;padding:20px;scroll-snap-align:start;background:#fff;border-radius:14px}
+.bt-review blockquote{margin:10px 0;padding:0;border:0;line-height:1.5;overflow-wrap:anywhere}
+.bt-review figcaption{font-weight:700}
+.bt-stars{color:#e9a400;font-size:20px;letter-spacing:2px}
+.bt-reviews .bt-arrows{margin-top:10px}
+.bt-arrows button{width:44px;height:44px;border-radius:50%;border:2px solid #087567;background:#fff;color:#087567;font-size:20px;cursor:pointer}
+@media(min-width:700px){.bt-review{flex-basis:calc(50% - 7px)}}

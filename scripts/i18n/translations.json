@@ -7973,20 +7973,6 @@
       "it": "Prima di imbarcarci facciamo colazione al molo. La colazione è inclusa.",
       "de": "Vor dem Einschiffen frühstücken wir am Anleger. Das Frühstück ist inbegriffen."
     },
-    "★ Opiniones en Google": {
-      "en": "★ Google reviews",
-      "fr": "★ Avis Google",
-      "pt": "★ Avaliações no Google",
-      "it": "★ Recensioni su Google",
-      "de": "★ Google-Bewertungen"
-    },
-    "¿Ya viajaste con nosotros? Comparte tu experiencia o mira lo que cuentan otros viajeros.": {
-      "en": "Have you travelled with us? Share your experience or see what other travellers say.",
-      "fr": "Vous avez déjà voyagé avec nous ? Partagez votre expérience ou découvrez les avis d’autres voyageurs.",
-      "pt": "Já viajou conosco? Compartilhe a sua experiência ou veja o que outros viajantes contam.",
-      "it": "Hai già viaggiato con noi? Condividi la tua esperienza o scopri cosa raccontano altri viaggiatori.",
-      "de": "Waren Sie schon mit uns unterwegs? Teilen Sie Ihre Erfahrung oder lesen Sie, was andere Reisende berichten."
-    },
     "Ver reseñas en Google": {
       "en": "See reviews on Google",
       "fr": "Voir les avis sur Google",
@@ -8000,6 +7986,34 @@
       "pt": "Deixar minha avaliação",
       "it": "Lascia la mia recensione",
       "de": "Bewertung schreiben"
+    },
+    "★ Reseñas destacadas de Google": {
+      "en": "★ Featured Google reviews",
+      "fr": "★ Avis Google à la une",
+      "pt": "★ Avaliações em destaque no Google",
+      "it": "★ Recensioni Google in evidenza",
+      "de": "★ Ausgewählte Google-Bewertungen"
+    },
+    "Una selección de opiniones de 5 estrellas, en el idioma en que las escribieron.": {
+      "en": "A selection of 5-star reviews, in the language they were written in.",
+      "fr": "Une sélection d’avis 5 étoiles, dans leur langue d’origine.",
+      "pt": "Uma seleção de avaliações 5 estrelas, no idioma em que foram escritas.",
+      "it": "Una selezione di recensioni a 5 stelle, nella lingua in cui sono state scritte.",
+      "de": "Eine Auswahl von 5-Sterne-Bewertungen in der Originalsprache."
+    },
+    "Reseña anterior": {
+      "en": "Previous review",
+      "fr": "Avis précédent",
+      "pt": "Avaliação anterior",
+      "it": "Recensione precedente",
+      "de": "Vorherige Bewertung"
+    },
+    "Reseña siguiente": {
+      "en": "Next review",
+      "fr": "Avis suivant",
+      "pt": "Próxima avaliação",
+      "it": "Recensione successiva",
+      "de": "Nächste Bewertung"
     }
   },
   "dynamic": {
