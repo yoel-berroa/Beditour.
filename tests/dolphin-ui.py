@@ -5,9 +5,9 @@ from pathlib import Path
 import json,shutil,uuid
 root=Path(__file__).resolve().parents[1]
 hotels=json.loads((root/'assets/delfines/hoteles.json').read_text())
-assert len(hotels)==95 and sum(len(h['slots']) for h in hotels.values())==235
+assert len(hotels)==90 and sum(len(h['slots']) for h in hotels.values())==222
 assert sum(h['zone']=='Bayahibe' for h in hotels.values())==9
-assert {n for n,h in hotels.items() if h.get('schedule_review')}=={'Jewel Punta Cana','Garden Suites','Falcon’s Resort','Belive','Margaritaville'}
+assert not any(h.get('schedule_review') for h in hotels.values())
 for h in hotels.values():
  assert h['meeting']
  if h['zone']=='Bayahibe':

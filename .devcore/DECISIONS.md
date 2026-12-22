@@ -48,4 +48,4 @@ Precios nuevos confirmados por el propietario (21/12/2026): Funtastic y Explorer
 
 ## Delfines · recogidas según hojas Dolphin Explorer (21/12/2026)
 
-El propietario entregó las hojas y pidió actualizar las recogidas. 81 hoteles de Punta Cana actualizados (7 nuevos); Bayahibe sin cambios. Pendiente de confirmar, fuera de las hojas y con horario anterior marcado `schedule_review`: Jewel Punta Cana, Garden Suites, Falcon’s Resort, Belive y Margaritaville.
+El propietario pidió que cada recogida coincida con sus hojas: 90 hoteles (81 de Punta Cana y 9 de Bayahibe). Se retiraron Jewel Punta Cana, Garden Suites, Falcon’s Resort, Belive y Margaritaville por no figurar en ellas; sus rutas anteriores están en la migración 20261222000551.

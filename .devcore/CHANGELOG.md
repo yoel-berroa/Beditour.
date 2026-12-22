@@ -44,3 +44,5 @@
 - 2026-12-21T19:55:00-04:00 · Conexiones desde Claude: GitHub con escritura (simulación), Supabase, Cloudflare, PayPal y Resend (dominio verificado). Lectura real: 3 Cron con último run correcto; ciclo AI 4.0 de las 19:00 RD en estado ok con 54 checks; lectura GSC todavía sin datos. El propietario confirmó las recogidas en Bayahibe para Delfines (efcca9f). Solo memoria; sin cambios de código ni producción.
 
 - 2026-12-21T20:05:00-04:00 · Delfines: recogidas actualizadas según hojas Dolphin Explorer (95 hoteles, 235 combinaciones); migración 20261222000011 aplicada y cotejada; pruebas dolphin.mjs y dolphin-ui.py correctas.
+
+- 2026-12-21T20:08:00-04:00 · Delfines: retirados 5 hoteles ausentes de las hojas; 90 hoteles (222 combinaciones) cotejados entre web y base de datos.
