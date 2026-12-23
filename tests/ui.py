@@ -63,7 +63,7 @@ def run(browser):
   for slug,price in zip(tours,prices):
    boat='privad' in slug;saona=slug=='isla-saona'
    p.goto('https://beditours.com/'+slug)
-   if slug=='buggy':p.select_option('#turno','2')
+   if slug=='buggy':p.check('input[name="turno"][value="2"]')
    p.click('#reserve' if saona else '#bt-start')
    p.wait_for_function("document.body.innerText.includes('Cierre el día')")
    p.locator('[data-salidas] button').first.click()

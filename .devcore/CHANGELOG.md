@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-23 · Buggy: los tres turnos se muestran abiertos, cada uno con su rango de recogida, en lugar del menú desplegable (6 idiomas).
 - 2026-12-23 · Videos: Samaná con el recorrido completo (Cañitas, motomarán, ballenas, safari, rancho, cascada, Cayo Levantado); Saona VIP en el orden de la ficha. Una versión corregida reemplaza a la pendiente y conserva su fecha; cola para no perder videos.
 - 2026-12-23 · Delfines: plazo mostrado como 11:59 PM en 6 idiomas. Panel de crecimiento: textos de Samaná, Santo Domingo y lancha al día (11 de 11 pruebas). Videos: escena con fotos reales y guion de los 5 vehículos de buggy.
 - 2026-12-23 · Buggy: rango de recogida de los 3 turnos (7:10–8:10 AM, 10:10–11:10 AM, 1:10–2:10 PM) en ficha, cotización, preguntas frecuentes, correos, Telegram y panel, en 6 idiomas. La hora exacta se comunica tras reservar, según el hotel.

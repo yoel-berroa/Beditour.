@@ -651,6 +651,48 @@
       "it": "Primo turno, tra le 7:10 e le 8:10; secondo, tra le 10:10 e le 11:10; terzo, tra le 13:10 e le 14:10. Ti comunichiamo l’orario esatto dopo la prenotazione, quando sappiamo il tuo hotel.",
       "de": "Erstes Zeitfenster zwischen 7:10 und 8:10 Uhr, zweites zwischen 10:10 und 11:10 Uhr, drittes zwischen 13:10 und 14:10 Uhr. Die genaue Uhrzeit teilen wir Ihnen nach der Buchung mit, sobald wir Ihr Hotel kennen."
     },
+    "Primer turno": {
+      "en": "First slot",
+      "fr": "Premier créneau",
+      "pt": "Primeiro turno",
+      "it": "Primo turno",
+      "de": "Erstes Zeitfenster"
+    },
+    "Segundo turno": {
+      "en": "Second slot",
+      "fr": "Deuxième créneau",
+      "pt": "Segundo turno",
+      "it": "Secondo turno",
+      "de": "Zweites Zeitfenster"
+    },
+    "Tercer turno": {
+      "en": "Third slot",
+      "fr": "Troisième créneau",
+      "pt": "Terceiro turno",
+      "it": "Terzo turno",
+      "de": "Drittes Zeitfenster"
+    },
+    "Recogida 7:10 – 8:10 AM": {
+      "en": "Pickup 7:10 – 8:10 AM",
+      "fr": "Prise en charge 7:10 – 8:10 AM",
+      "pt": "Recolha 7:10 – 8:10 AM",
+      "it": "Prelievo 7:10 – 8:10 AM",
+      "de": "Abholung 7:10 – 8:10 AM"
+    },
+    "Recogida 10:10 – 11:10 AM": {
+      "en": "Pickup 10:10 – 11:10 AM",
+      "fr": "Prise en charge 10:10 – 11:10 AM",
+      "pt": "Recolha 10:10 – 11:10 AM",
+      "it": "Prelievo 10:10 – 11:10 AM",
+      "de": "Abholung 10:10 – 11:10 AM"
+    },
+    "Recogida 1:10 – 2:10 PM": {
+      "en": "Pickup 1:10 – 2:10 PM",
+      "fr": "Prise en charge 1:10 – 2:10 PM",
+      "pt": "Recolha 1:10 – 2:10 PM",
+      "it": "Prelievo 1:10 – 2:10 PM",
+      "de": "Abholung 1:10 – 2:10 PM"
+    },
     "Turno 1": {
       "en": "Slot 1",
       "fr": "Créneau 1",
