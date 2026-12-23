@@ -143,7 +143,7 @@ def schema(x,lang,path,title,desc,role=None):
     out[k]=local_href(v,lang)
    elif k in ('description',) and isinstance(v,str):out[k]=translate(v,lang) if v.strip() in TEXT else desc
    elif k in ('name','headline','text','alternateName') and isinstance(v,str):
-    out[k]=translate(v,lang) if v.strip() in TEXT or v.strip() in KEEP else title.split('|')[0].strip() if ru in ('TouristTrip','WebPage','Article') else v
+    out[k]=translate(v,lang) if v.strip() in TEXT or v.strip() in KEEP else title.split('|')[0].strip() if ru in ('TouristTrip','WebPage','Article','Product') else v
    else:out[k]=schema(v,lang,path,title,desc)
   return out
  return x

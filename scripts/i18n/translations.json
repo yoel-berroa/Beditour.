@@ -1,5 +1,124 @@
 {
   "text": {
+    "Adulto con avistamiento de ballenas (15 de enero al 30 de marzo)": {
+      "en": "Adult with whale watching (January 15 to March 30)",
+      "fr": "Adulte avec observation des baleines (du 15 janvier au 30 mars)",
+      "pt": "Adulto com observação de baleias (15 de janeiro a 30 de março)",
+      "it": "Adulto con avvistamento delle balene (dal 15 gennaio al 30 marzo)",
+      "de": "Erwachsene mit Walbeobachtung (15. Januar bis 30. März)"
+    },
+    "Niño de 4 a 8 años con avistamiento de ballenas (15 de enero al 30 de marzo)": {
+      "en": "Child aged 4 to 8 with whale watching (January 15 to March 30)",
+      "fr": "Enfant de 4 à 8 ans avec observation des baleines (du 15 janvier au 30 mars)",
+      "pt": "Criança de 4 a 8 anos com observação de baleias (15 de janeiro a 30 de março)",
+      "it": "Bambino da 4 a 8 anni con avvistamento delle balene (dal 15 gennaio al 30 marzo)",
+      "de": "Kind von 4 bis 8 Jahren mit Walbeobachtung (15. Januar bis 30. März)"
+    },
+    "ATV para 2 personas": {
+      "en": "ATV for 2 people",
+      "fr": "Quad pour 2 personnes",
+      "pt": "Quadriciclo para 2 pessoas",
+      "it": "Quad per 2 persone",
+      "de": "ATV für 2 Personen"
+    },
+    "Buggy clásico de tubos, 2 asientos": {
+      "en": "Classic tube-frame buggy, 2 seats",
+      "fr": "Buggy tubulaire classique, 2 places",
+      "pt": "Buggy clássico tubular, 2 lugares",
+      "it": "Buggy classico tubolare, 2 posti",
+      "de": "Klassischer Rohrrahmen-Buggy, 2 Sitze"
+    },
+    "Buggy Kayo, 2 asientos": {
+      "en": "Kayo buggy, 2 seats",
+      "fr": "Buggy Kayo, 2 places",
+      "pt": "Buggy Kayo, 2 lugares",
+      "it": "Buggy Kayo, 2 posti",
+      "de": "Kayo-Buggy, 2 Sitze"
+    },
+    "Buggy familiar de tubos, 4 asientos": {
+      "en": "Family tube-frame buggy, 4 seats",
+      "fr": "Buggy tubulaire familial, 4 places",
+      "pt": "Buggy familiar tubular, 4 lugares",
+      "it": "Buggy familiare tubolare, 4 posti",
+      "de": "Rohrrahmen-Familienbuggy, 4 Sitze"
+    },
+    "Buggy Kayo familiar, 4 asientos": {
+      "en": "Kayo family buggy, 4 seats",
+      "fr": "Buggy Kayo familial, 4 places",
+      "pt": "Buggy Kayo familiar, 4 lugares",
+      "it": "Buggy Kayo familiare, 4 posti",
+      "de": "Kayo-Familienbuggy, 4 Sitze"
+    },
+    "Grupo de 2 a 4 personas": {
+      "en": "Group of 2 to 4 people",
+      "fr": "Groupe de 2 à 4 personnes",
+      "pt": "Grupo de 2 a 4 pessoas",
+      "it": "Gruppo da 2 a 4 persone",
+      "de": "Gruppe von 2 bis 4 Personen"
+    },
+    "Grupo de 5 a 8 personas": {
+      "en": "Group of 5 to 8 people",
+      "fr": "Groupe de 5 à 8 personnes",
+      "pt": "Grupo de 5 a 8 pessoas",
+      "it": "Gruppo da 5 a 8 persone",
+      "de": "Gruppe von 5 bis 8 Personen"
+    },
+    "Grupo de 9 a 12 personas": {
+      "en": "Group of 9 to 12 people",
+      "fr": "Groupe de 9 à 12 personnes",
+      "pt": "Grupo de 9 a 12 pessoas",
+      "it": "Gruppo da 9 a 12 persone",
+      "de": "Gruppe von 9 bis 12 Personen"
+    },
+    "Grupo de 13 a 16 personas": {
+      "en": "Group of 13 to 16 people",
+      "fr": "Groupe de 13 à 16 personnes",
+      "pt": "Grupo de 13 a 16 pessoas",
+      "it": "Gruppo da 13 a 16 persone",
+      "de": "Gruppe von 13 bis 16 Personen"
+    },
+    "Grupo de 1 a 10 personas": {
+      "en": "Group of 1 to 10 people",
+      "fr": "Groupe de 1 à 10 personnes",
+      "pt": "Grupo de 1 a 10 pessoas",
+      "it": "Gruppo da 1 a 10 persone",
+      "de": "Gruppe von 1 bis 10 Personen"
+    },
+    "Grupo de 11 a 20 personas": {
+      "en": "Group of 11 to 20 people",
+      "fr": "Groupe de 11 à 20 personnes",
+      "pt": "Grupo de 11 a 20 pessoas",
+      "it": "Gruppo da 11 a 20 persone",
+      "de": "Gruppe von 11 bis 20 Personen"
+    },
+    "Grupo de 21 a 30 personas": {
+      "en": "Group of 21 to 30 people",
+      "fr": "Groupe de 21 à 30 personnes",
+      "pt": "Grupo de 21 a 30 pessoas",
+      "it": "Gruppo da 21 a 30 persone",
+      "de": "Gruppe von 21 bis 30 Personen"
+    },
+    "Grupo de 31 a 40 personas": {
+      "en": "Group of 31 to 40 people",
+      "fr": "Groupe de 31 à 40 personnes",
+      "pt": "Grupo de 31 a 40 pessoas",
+      "it": "Gruppo da 31 a 40 persone",
+      "de": "Gruppe von 31 bis 40 Personen"
+    },
+    "Grupo de 41 a 50 personas": {
+      "en": "Group of 41 to 50 people",
+      "fr": "Groupe de 41 à 50 personnes",
+      "pt": "Grupo de 41 a 50 pessoas",
+      "it": "Gruppo da 41 a 50 persone",
+      "de": "Gruppe von 41 bis 50 Personen"
+    },
+    "Grupo de 51 a 60 personas": {
+      "en": "Group of 51 to 60 people",
+      "fr": "Groupe de 51 à 60 personnes",
+      "pt": "Grupo de 51 a 60 pessoas",
+      "it": "Gruppo da 51 a 60 persone",
+      "de": "Gruppe von 51 bis 60 Personen"
+    },
     "En pocas palabras": {
       "en": "In short",
       "fr": "En bref",

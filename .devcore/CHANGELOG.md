@@ -127,3 +127,5 @@
 - 2026-12-23T13:00:00-04:00 — Temas de guías con demanda real (orden del propietario): lectura semanal de Keyword Research de Bing en bt_growth.keywords y vista bt_growth.topic_demand, que la une a Search Console. Requiere el secreto BING_WEBMASTER_KEY, pendiente del propietario; sin él todo sigue como antes. Usa el Cron existente.
 
 - 2026-12-23T13:15:00-04:00 — Primera lectura real de Bing correcta (45 consultas). Filtro ajustado con esos datos: fuera hoteles, otras Catalinas y otros Santo Domingo; las frases generales solo entran si indican una actividad o decisión de viaje.
+
+- 2026-12-23T13:30:00-04:00 — Precios de las nueve excursiones en datos estructurados (TouristTrip.offers y Product), seis idiomas, iguales a los visibles y comprobados en tests/catalog.py: al cambiar un precio hay que cambiarlo también ahí. Sin estrellas ni reseñas: las actuales vienen de Google y su política impide marcarlas en la web propia.

@@ -57,6 +57,15 @@ routes_literal=re.search(r'const routes=(\[.*?\]);',Path('supabase/functions/gro
 if '...excursionPages' in routes_literal:
  excursion_literal=re.search(r'const excursionPages=(\[.*?\]);',Path('supabase/functions/growth-cycle/optimizer.ts').read_text())[1]
  routes_literal=routes_literal.replace('...excursionPages',excursion_literal[1:-1])
+# Los precios para buscadores deben coincidir con los que ve el cliente.
+for name in ['isla-saona','saona-vip-4-playas','isla-catalina','santo-domingo','samana','buggy','lancha-privada','barco-privado','delfines-punta-cana']:
+ for prefix in ['/',*('/'+l+'/' for l in langs[1:])]:
+  p=pages[prefix+name];nodes=[n for d in map(json.loads,re.findall(r'<script type="application/ld\+json">(.*?)</script>',p.s,re.S)) for n in d.get('@graph',[d])]
+  trip=next(n for n in nodes if n['@type']=='TouristTrip');product=next(n for n in nodes if n['@type']=='Product')
+  body=re.sub(r'<script type="application/ld\+json">.*?</script>','',p.s,flags=re.S)
+  assert product['url']==p.url and product['name']==trip['name'] and all(o['priceCurrency']=='USD' for o in trip['offers'])
+  for value in [*(o['price'] for o in trip['offers']),*(product['offers'][k] for k in ('price','lowPrice','highPrice') if k in product['offers'])]:
+   assert re.search(r'(?<![0-9])('+str(value)+'|'+format(value,',')+r')(?![0-9])',body),(p.path,value)
 for path,p in pages.items():
  if '/guia-' not in path:continue
  if not path.endswith('/guia-preguntas-frecuentes'):assert p.s.count('class="bt-resumen"')==1 and p.s.count('class="bt-faq"')==1,path
