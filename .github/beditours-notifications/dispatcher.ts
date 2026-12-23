@@ -1,5 +1,6 @@
 import {question} from "./reviews.ts";
 import {bookingReport} from "./embudo.ts";
+import {collect} from "./busquedas.ts";
 import {balanceTelegram,balanceMail} from "./saldo.ts";
 const env=k=>Deno.env.get(k)?.trim()||"";
 const rawToken=env("TELEGRAM_BOT_TOKEN"),rawChat=env("TELEGRAM_CHAT_ID");
@@ -209,6 +210,10 @@ async function sendFunnel(){
 }
 async function work(job){
  if(job.kind==="funnel")return sendFunnel();
+ if(job.kind==="keywords"){
+  const {rows,...state}=await collect(env("BING_WEBMASTER_KEY"));
+  return {...state,saved:rows.length?await db("keywords",{p_rows:rows}):0};
+ }
  if(job.kind==="reviews")return askReviews();
  if(["install","health"].includes(job.kind)){
   const r=await health(job.kind==="install");if(job.kind==="health")await alertOwner(job.email);return r;

@@ -123,3 +123,5 @@
 - 2026-12-23T12:00:00-04:00 — Reservas a medias por personas (orden del propietario): marca diaria local beditours.hoy, sin identificador, y columnas people_*/loose_* en bt_growth.hits. Sustituye el «sin almacenamiento» del recuento anónimo solo para abrir o enviar formularios. Aviso Aceptar/No, gracias en páginas con formulario, solo con zona horaria europea; texto del pie actualizado en seis idiomas. ?ver-aviso=1 lo muestra sin guardar nada.
 
 - 2026-12-23T12:45:00-04:00 — Guías: resumen «En pocas palabras» y preguntas frecuentes visibles en las seis guías, en seis idiomas, con datos ya publicados; build.py genera FAQPage (también en la página de preguntas) y tests/catalog.py lo exige en cada guía nueva. Search Console ya alimenta la elección de temas (result.gsc). Orden del propietario; no consume la reserva semanal.
+
+- 2026-12-23T13:00:00-04:00 — Temas de guías con demanda real (orden del propietario): lectura semanal de Keyword Research de Bing en bt_growth.keywords y vista bt_growth.topic_demand, que la une a Search Console. Requiere el secreto BING_WEBMASTER_KEY, pendiente del propietario; sin él todo sigue como antes. Usa el Cron existente.
