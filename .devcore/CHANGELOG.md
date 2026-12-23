@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-22: «Olvidé mi contraseña» usa la función panel-recovery (correo propio, solo administrador, con límite). Ya no depende de Site URL ni Redirect URLs de Supabase Auth.
 - 2026-12-22: Registro de usuarios cerrado con un trigger en auth.users; retirado del panel el botón de activar acceso.
 - 2026-12-22: Saldo del 60 % de las privadas (beditour_balances): tras el anticipo el cliente elige efectivo, tarjeta o PayPal en /pago o desde su correo; el titular recibe en Telegram un botón según la elección (confirmar efectivo o enviar enlace). El cobro en línea usa paypal-live con enlace propio; al completarse, la reserva queda pagada y salen avisos. Prueba: tests/saldo.mjs.
 - 2026-12-22: Lancha privada con anticipo directo desde pasado mañana (instant); para mañana sigue la revisión. La embarcación se asigna después (Telegram o panel). Si no paga y ya es para mañana, el enlace espera a que se asigne lancha. Nuevo aviso en Telegram al recibir el anticipo de cualquier privada. Barco privado sin cambios.

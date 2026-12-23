@@ -41,8 +41,8 @@
   const field=$('login-email');if(!field.value.trim()||!field.reportValidity()){notice('login-status','Escribe tu correo arriba y toca de nuevo «Olvidé mi contraseña».',true);return}
   $('forgot-button').disabled=true;notice('login-status','Enviando correo…');
   try{
-   await api('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+'/admin-reservas'),{method:'POST',body:{email:field.value.trim()}});
-   notice('login-status','Si el correo está registrado, recibirás un enlace para elegir una contraseña nueva. Revisa también la carpeta de spam. Usa el correo más reciente.');
+   await api('/functions/v1/panel-recovery',{method:'POST',body:{email:field.value.trim()}});
+   notice('login-status','Si el correo está registrado, recibirás un correo de reservas@beditours.com con un enlace para elegir una contraseña nueva. Revisa también la carpeta de spam. Usa el correo más reciente y espera 2 minutos antes de pedir otro.');
   }catch(err){notice('login-status',err.status===429?'Ya se envió un correo hace poco. Revísalo o espera un rato antes de pedir otro.':'No se pudo enviar el correo. Prueba de nuevo en unos minutos.',true)}
   finally{setTimeout(()=>{$('forgot-button').disabled=false},60000)}
  });
@@ -65,6 +65,21 @@
  (async()=>{
   const back=new URLSearchParams(location.hash.slice(1));
   if(back.get('error')&&!back.get('access_token')){history.replaceState(null,'',location.pathname);notice('login-status','El enlace venció o ya se usó. Pide uno nuevo con «Olvidé mi contraseña».',true);return}
+  const once=back.get('recuperar');
+  if(once){
+   // El enlace se gasta al tocar el botón, no al abrir la página.
+   history.replaceState(null,'',location.pathname);$('login-form').hidden=true;$('reset-start').hidden=false;notice('login-status','Toca el botón para elegir tu contraseña nueva.');
+   $('reset-start').onclick=async()=>{
+    $('reset-start').disabled=true;notice('login-status','Comprobando el enlace…');
+    try{
+     const r=await api('/auth/v1/verify',{method:'POST',body:{type:'recovery',token_hash:once}});if(!r?.access_token)throw Error();
+     $('reset-start').hidden=true;
+     if(!await window.secondStep({access_token:r.access_token},async t=>{setTimeout(()=>chooseNew(t))}))chooseNew(r.access_token);
+    }catch{$('reset-start').hidden=true;$('login-form').hidden=false;notice('login-status','El enlace venció o ya se usó. Pide uno nuevo con «Olvidé mi contraseña».',true)}
+    finally{$('reset-start').disabled=false}
+   };
+   return;
+  }
   if(back.get('type')!=='recovery'||!back.get('access_token'))return;
   const token=back.get('access_token');history.replaceState(null,'',location.pathname);
   try{if(!await window.secondStep({access_token:token},async t=>{setTimeout(()=>chooseNew(t))}))chooseNew(token)}
