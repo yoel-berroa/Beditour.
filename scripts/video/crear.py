@@ -19,7 +19,10 @@ def plano(s):return re.sub('[^a-z0-9 ]','',unicodedata.normalize('NFD',s.lower()
 def entendible(wav,dicho,l):
  """Vuelve a transcribir la voz: si no se parece a lo escrito, el video no sale."""
  from faster_whisper import WhisperModel
- seg,_=WhisperModel('small',device='cpu',compute_type='int8').transcribe(wav,language=l,initial_prompt='Beditours, Bayahíbe, Saona, Samaná, Punta Cana.');oido=' '.join(s.text.strip() for s in seg)
+ from scipy.io import wavfile
+ from scipy.signal import resample_poly
+ a=resample_poly(wavfile.read(wav)[1].astype(np.float32)/32768,160,441).astype(np.float32)
+ seg,_=WhisperModel('small',device='cpu',compute_type='int8').transcribe(a,language=l,initial_prompt='Beditours, Bayahíbe, Saona, Samaná, Punta Cana.');oido=' '.join(s.text.strip() for s in seg)
  return max(difflib.SequenceMatcher(None,plano(d).replace(' ',''),plano(oido).replace(' ',''),autojunk=False).ratio() for d in dicho),oido
 def main():
  his=Path(arg('--historial') or 'historial.json');usados=json.loads(his.read_text()) if his.exists() else []
