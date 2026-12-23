@@ -12,6 +12,20 @@
   X-Robots-Tag: noindex, nofollow, noarchive
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
+/confirmar
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Content-Security-Policy: frame-ancestors 'none'
+  Cache-Control: no-store
+/confirmar.html
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Content-Security-Policy: frame-ancestors 'none'
+  Cache-Control: no-store
 /pago
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
@@ -98,17 +112,3 @@
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
 # bt-i18n-payment:end
-/confirmar
-  X-Frame-Options: DENY
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: no-referrer
-  X-Robots-Tag: noindex, nofollow, noarchive
-  Content-Security-Policy: frame-ancestors 'none'
-  Cache-Control: no-store
-/confirmar.html
-  X-Frame-Options: DENY
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: no-referrer
-  X-Robots-Tag: noindex, nofollow, noarchive
-  Content-Security-Policy: frame-ancestors 'none'
-  Cache-Control: no-store

@@ -2,6 +2,8 @@ import {read,report,periods,MissingToken} from "./visitas.ts";
 import {bookingLines,bookingReport} from "./embudo.ts";
 import {email as reviewEmail,whatsappLink} from "./reviews.ts";
 import {privates,parseDate,weekday} from "./privadas.ts";
+import {sendPdf} from "./disputas.ts";
+import {payerWhatsapp} from "./titular.ts";
 import {status as checkinStatus,proof} from "./verificacion.ts";
 const env=k=>Deno.env.get(k)?.trim()||"";
 const rawToken=env("TELEGRAM_BOT_TOKEN"),rawChat=env("TELEGRAM_CHAT_ID");
@@ -466,6 +468,16 @@ async function handle(u){
    return say("No se pudo completar. Vuelve a pulsar el botón en la pregunta.");
   }catch{return say("No se pudo completar. Vuelve a intentarlo.")}
  }
+ if(k==="py"&&/^[0-9a-f-]{36}$/.test(arg)&&["ok","no"].includes(extra)){
+  try{
+   const x=await db("payer",{p:{id:arg,choice:extra}});
+   if(!x)return say("Ese pago ya no existe.");
+   if(x.paid)return say("Ese pago ya se cobró · "+x.reference);
+   if(x.decision==="no")return say("❌ Pagador no aceptado · "+x.reference+"\nNo se cobró nada. El cliente puede pagar con una tarjeta o cuenta a su nombre.");
+   const url=payerWhatsapp(x);
+   return say("✅ Pagador aceptado: "+x.payer+" · "+x.reference+"\nTodavía no se ha cobrado: el cliente tiene que completar el pago en su enlace."+(x.email?"\nSe lo avisamos por correo.":""),[...(url?[[{text:"💬 Avisarle por WhatsApp",url}]]:[]),back]);
+  }catch{return say("No se pudo guardar tu respuesta. Vuelve a pulsar el botón.")}
+ }
  if(k==="checkin"){
   try{const x=await db("checkin",{p:{op:"today"}});for(const m of checkinStatus(x.day,x.rows))await say(m.text,m.reply_markup);return}
   catch{return say("No se pudo consultar la verificación. Pulsa Actualizar en unos minutos.",[[cb("↻ Actualizar","checkin")],back])}
@@ -476,6 +488,7 @@ async function handle(u){
   try{
    const x=await db("checkin",{p:{op:"proof",ref}});
    // Sin protección: el propietario necesita copiar la prueba para PayPal.
+   if(x)await sendPdf(token,chat,x);
    return x?tg("sendMessage",{chat_id:chat,text:proof(x).slice(0,4000),link_preview_options:{is_disabled:true},reply_markup:{inline_keyboard:[back]}}):say("No existe la reserva "+ref+".");
   }catch{return say("No se pudo leer la prueba de "+ref+". Vuelve a intentarlo.")}
  }

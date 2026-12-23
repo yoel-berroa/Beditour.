@@ -7,11 +7,35 @@ const dbKey=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const dbRoot=Deno.env.get("SUPABASE_URL")!+"/rest/v1/beditour_reservations";
 const idOK=(s:any)=>typeof s==="string"&&/^[A-Z0-9]{8,40}$/.test(s);
 const uuid=(s:any)=>typeof s==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(s);
-const cols="dolphin,availability,reference,excursion,excursion_date,total_usd,reservation_status,payment_status,paypal_order_id,paypal_attempt,paypal_state,paypal_received_usd,paypal_checkout_method";
+const cols="customer_name,dolphin,availability,reference,excursion,excursion_date,total_usd,reservation_status,payment_status,paypal_order_id,paypal_attempt,paypal_state,paypal_received_usd,paypal_checkout_method";
 // Saldo del 60 % de una privada: mismo cobro, con su propio registro y enlace. El importe lo fija la base.
 const balanceRoot=dbRoot.replace(/beditour_reservations$/,"beditour_balances");
-const balanceCols="amount,method,paypal_order_id,paypal_attempt,paypal_state,paypal_received_usd,paypal_checkout_method,booking:beditour_reservations!inner(reference,excursion,excursion_date,total_usd,reservation_status,availability,payment_status)";
+const balanceCols="amount,method,paypal_order_id,paypal_attempt,paypal_state,paypal_received_usd,paypal_checkout_method,booking:beditour_reservations!inner(customer_name,reference,excursion,excursion_date,total_usd,reservation_status,availability,payment_status)";
 const today=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santo_Domingo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+// Compara nombre y apellido sin acentos, orden ni segundos nombres; admite iniciales y una letra distinta. null: falta un nombre.
+const words=(s:any)=>[...new Set(String(s||"").toLowerCase().replaceAll("ß","ss").replaceAll("ø","o").replaceAll("ł","l").replaceAll("æ","ae").normalize("NFD").replace(/\p{M}/gu,"").split(/[^\p{L}]+/u).filter(w=>w&&!["de","del","la","las","los","da","dos","do","das","di","van","von","der","mr","mrs","ms","sr","sra"].includes(w)))];
+function near(a:string,b:string){
+ if(a===b)return true;
+ if(a.length===1||b.length===1)return a[0]===b[0];
+ if(Math.min(a.length,b.length)<5||Math.abs(a.length-b.length)>1)return false;
+ let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;
+ return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i);
+}
+export function sameName(booked:any,payer:any):boolean|null{
+ const a=words(booked),b=words(payer);if(!a.length||!b.length)return null;
+ const left=[...b].sort((x,y)=>y.length-x.length);let hits=0,full=0;
+ for(const w of [...a].sort((x,y)=>y.length-x.length)){
+  let i=left.indexOf(w);if(i<0)i=left.findIndex(v=>near(w,v));
+  if(i>=0){hits++;if(w.length>1&&left[i].length>1)full++;left.splice(i,1)}
+ }
+ return full>0&&hits>=Math.min(2,a.length,b.length);
+}
+const payerName=(o:any)=>{
+ const n=o.payment_source?.card?.name||[o.payment_source?.paypal?.name,o.payer?.name].map((v:any)=>[v?.given_name,v?.surname].filter(Boolean).join(" ")).find(Boolean);
+ return typeof n==="string"&&n.trim()?n.trim().slice(0,200):null;
+};
+// Resultado de 3D Secure, si PayPal lo informa.
+const bankCheck=(o:any)=>{const a=o.payment_source?.card?.authentication_result;return a?{shift:a.liability_shift||null,status:a.three_d_secure?.authentication_status||null}:null};
 let authCache:any=null;
 let availableAfter=0;
 async function credential(){
@@ -96,6 +120,14 @@ Deno.serve(async(req:Request)=>{
   };
   const matches=(money:any)=>money?.currency_code==="USD"&&typeof money.value==="string"&&/^\d+(\.\d{1,2})?$/.test(money.value)&&Number(money.value)===amount;
   const verify=(o:any)=>o.id===row.paypal_order_id&&o.intent==="CAPTURE"&&o.purchase_units?.length===1&&o.purchase_units[0].reference_id===row.reference&&o.purchase_units[0].custom_id===row.reference&&matches(o.purchase_units[0].amount);
+  const payerRpc=async(p:object)=>{
+   const r=await fetch(dbRoot.replace(/beditour_reservations$/,"rpc/beditour_payer"),{method:"POST",headers:{apikey:dbKey,Authorization:"Bearer "+dbKey,"Content-Type":"application/json"},body:JSON.stringify({p:{link:b.link,...p}}),signal:AbortSignal.timeout(6000)});
+   if(!r.ok)throw Error("payer");
+   return await r.json();
+  };
+  const payerAllowed=async(o:any,paid=false)=>{const payer=payerName(o);return (await payerRpc({op:"check",order:o.id,payer,same:sameName(row.customer_name,payer),paid,auth:bankCheck(o)})).allow===true};
+  // Sin cobrar: el cliente puede pagar con otra tarjeta o esperar a que se acepte al pagador.
+  const held=()=>result({name_hold:true});
   async function reconcile(o:any){
    if(!verify(o))throw Error("Order mismatch");
    const captures=o.purchase_units[0].payments?.captures||[];
@@ -126,7 +158,7 @@ Deno.serve(async(req:Request)=>{
     const current=await paypal("/"+row.paypal_order_id);
     if(!verify(current))throw Error("Mismatch");
     await reconcile(current);
-    if(current.status==="APPROVED"&&checkout())return result({approved:current.id});
+    if(current.status==="APPROVED"&&checkout())return await payerAllowed(current)?result({approved:current.id}):held();
     if(current.status==="VOIDED"&&row.paypal_state==="created")return result({checkout_method:null});
    }
    return result();
@@ -137,17 +169,21 @@ Deno.serve(async(req:Request)=>{
   if(act==="create"||act==="create_card"){
    const method=act==="create_card"?"card":"paypal";
    if(!checkout())return result();
+   if(b.accept!==true||typeof b.statement!=="string"||b.statement.length<40)return fail("Actualiza la página y marca la casilla de aceptación para pagar.",409);
+   await payerRpc({op:"accept",version:"pago-2026-12-23",statement:b.statement.slice(0,500),method,ip:(req.headers.get("x-forwarded-for")||"").split(",")[0].trim()||null,agent:req.headers.get("user-agent")||null});
    if(row.paypal_state==="created"){
     const existing=await paypal("/"+row.paypal_order_id);
     if(!verify(existing))throw Error("Mismatch");
     if(existing.purchase_units[0].payments?.captures?.length){await reconcile(existing);return result()}
-    if(existing.status==="APPROVED")return result({approved:existing.id});
+    // Una orden detenida nunca se cobró; al pagar otra vez se abandona y se abre una nueva.
+    const stopped=existing.status==="APPROVED"&&!await payerAllowed(existing);
+    if(existing.status==="APPROVED"&&!stopped)return result({approved:existing.id});
     if(["CREATED","PAYER_ACTION_REQUIRED","SAVED"].includes(existing.status)){
      if((row.paypal_checkout_method||"paypal")!==method)return fail("Ya hay una orden en curso. Continúa con el método de pago anterior.",409);
      if(method==="card")return result({order:existing.id});
      if(approval(existing))return result({url:approval(existing),order:existing.id});
     }
-    if(existing.status!=="VOIDED")return fail("La orden requiere revisión. Contacta con Beditour.",409);
+    if(!stopped&&existing.status!=="VOIDED")return fail("La orden requiere revisión. Contacta con Beditour.",409);
     if(!await change({paypal_state:"creating",paypal_order_id:null,paypal_attempt:crypto.randomUUID(),paypal_checkout_method:method},true))return result();
    }
    if(!row.paypal_state&&!await change({paypal_state:"creating",paypal_attempt:crypto.randomUUID(),paypal_checkout_method:method},true))return result();
@@ -171,12 +207,15 @@ Deno.serve(async(req:Request)=>{
   if(approved.status!=="APPROVED")return fail("PayPal todavía no ha aprobado la operación.",409);
   if(!await allowed())return fail("El plazo ha terminado. Consulta con Beditour.",409);
   if(row.paypal_state==="created"){
+   if(!await payerAllowed(approved))return held();
    if(!await change({paypal_state:"capturing"},true))return result();
   }else if(row.paypal_state!=="capturing")return result();
   // One provider request identifier per order, including recovery after a lost response.
   try{await paypal(path+"/capture",{},"p-"+row.paypal_attempt)}catch{ /* Read the order before reporting any payment. */ }
   const checked=await paypal(path);
   await reconcile(checked);
+  // El cobro ya terminó: un fallo aquí no debe ocultar el recibo.
+  if(row.paypal_state==="paid")await payerAllowed(checked,true).catch(()=>console.warn("PayPal Live: payer check"));
   return result();
  }catch{return fail("No pudimos verificar la operación. Actualiza el estado antes de volver a intentar el pago.",503)}
 });

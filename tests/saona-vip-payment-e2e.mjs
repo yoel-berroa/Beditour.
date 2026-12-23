@@ -38,6 +38,7 @@ globalThis.fetch=async(url,opts={})=>{
    const dow=new Date(obj.p_date+'T00:00:00Z').getUTCDay();
    return response({reason:available&&[1,3,5].includes(dow)?null:'schedule'});
   }
+  if(u.pathname.endsWith('/rpc/beditour_payer'))return Response.json({allow:true});
   if(u.pathname.endsWith('/rpc/beditour_payable')){
    return response(available&&rows.some(r=>r.paypal_link===obj.p_link&&r.payment_status==='pending'));
   }
@@ -92,7 +93,7 @@ for(const method of ['card','paypal']){
  assert.equal(res.status,201);assert.equal(res.body.total_usd,175);assert.equal(res.body.payment_status,'pending');
  const link=res.body.paypal_link;assert.match(link,/^[0-9a-f-]{36}$/);
  let p=await call(payment,{action:'status',link});assert.equal(p.body.amount,175);assert.equal(p.body.can_pay,true);assert.equal(p.body.deposit,false);
- const ca={action:method==='card'?'create_card':'create',link};
+ const ca={action:method==='card'?'create_card':'create',link,accept:true,statement:'Acepto el pago y la política de cancelación (prueba).'};
  p=await call(payment,ca);assert.equal(p.status,200);assert.equal(p.body.checkout_method,method);
  assert.equal(p.body.amount,175);assert.equal(p.body.received,0);
  if(method==='card')assert.equal(p.body.url,undefined);else assert(p.body.url.startsWith('https://www.paypal.com/'));

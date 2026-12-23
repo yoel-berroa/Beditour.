@@ -3,6 +3,8 @@ import {bookingReport} from "./embudo.ts";
 import {collect} from "./busquedas.ts";
 import {pick,messages} from "./maps.ts";
 import {balanceTelegram,balanceMail} from "./saldo.ts";
+import {readDisputes,disputeMessage,sendPdf} from "./disputas.ts";
+import {payerMail,payerTelegram} from "./titular.ts";
 import {checkinMail,morning,confirmed,status} from "./verificacion.ts";
 const env=k=>Deno.env.get(k)?.trim()||"";
 const rawToken=env("TELEGRAM_BOT_TOKEN"),rawChat=env("TELEGRAM_CHAT_ID");
@@ -134,7 +136,7 @@ async function sendOne(lane,email){
  const x=j.data,t=j.channel==="telegram",admin=j.channel==="admin",to=admin?email:x.email;
  const valid=t?token&&chat:/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(to||"");
  const res=!valid?{status:422,data:{}}:x.kind?t?
-  await tg("sendMessage",{chat_id:chat,...balanceTelegram(x),link_preview_options:{is_disabled:true},protect_content:true}):await mail("emails",x.kind==="checkin"?checkinMail(x,sender):balanceMail(x,sender),j.key):t?
+  await tg("sendMessage",{chat_id:chat,...(x.kind.startsWith("payer_")?payerTelegram(x):balanceTelegram(x)),link_preview_options:{is_disabled:true},protect_content:true}):await mail("emails",x.kind==="checkin"?checkinMail(x,sender):x.kind==="payer_ok"?payerMail(x,sender):balanceMail(x,sender),j.key):t?
   await tg("sendMessage",{chat_id:chat,text:(x.customer==="Prueba Controlada"?"🧪 PRUEBA SIN COBRO\n":"")+(x.dolphin?"🐬 "+details(x,true).title:x.availability==="secured"?"💰 ANTICIPO RECIBIDO · "+money(x.deposit):x.instant&&x.availability==="approved"?"🔔 NUEVA RESERVA · falta el anticipo":"🔔 NUEVA RESERVA")+" — BEDITOURS\n\n"+plain(details(x,true).rows),reply_markup:buttons(x),link_preview_options:{is_disabled:true},protect_content:true}):
   await mail("emails",envelope(x,admin,to),j.key);
  const provider=t?res.data.result?.message_id:res.data.id;
@@ -240,7 +242,28 @@ async function closeCheckins(){
  const x=await db("checkin",{p:{op:"today"}});
  return {sent:await tellOwner(status(x.day,x.rows,true))};
 }
+async function disputes(){
+ const {known,warned}=await db("dispute",{p:{op:"known"}});
+ const found=await readDisputes(env("PAYPAL_LIVE_CLIENT_ID"),env("PAYPAL_LIVE_CLIENT_SECRET"),known,!Object.keys(known).length);
+ if(found.permission){
+  if(warned)return {permission:false};
+  const ok=await tellOwner([{text:"⚠️ PayPal no deja leer las reclamaciones.\n\nEn developer.paypal.com abre tu aplicación en modo Live, entra en Features y activa «Customer disputes». Mientras tanto, revisa el Centro de resoluciones de PayPal."}]);
+  return {permission:false,warned:ok};
+ }
+ if(found.error)return {failed:found.error};
+ let sent=0;
+ for(const s of found.items){
+  const saved=await db("dispute",{p:{op:"save",...s}});if(!saved.news)continue;
+  const x=saved.reference?await db("checkin",{p:{op:"proof",ref:saved.reference}}):null;
+  // Se libera solo si Telegram rechazó el aviso, para repetirlo en la próxima lectura.
+  if(!await tellOwner([{text:disputeMessage(s,saved.news,x),...(x?{reply_markup:{inline_keyboard:[[{text:"🧾 Ver prueba en texto",callback_data:"proof:"+x.reference}]]}}:{})}])){await db("dispute",{p:{op:"release",id:s.id}});continue}
+  if(x&&s.status!=="RESOLVED")await sendPdf(token,chat,x);
+  sent++;
+ }
+ return {sent};
+}
 async function work(job){
+ if(job.kind==="disputes")return disputes();
  if(job.kind==="checkin")return checkins();
  if(job.kind==="checkin_close")return closeCheckins();
  if(job.kind==="funnel")return sendFunnel();

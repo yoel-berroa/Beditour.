@@ -11411,6 +11411,48 @@
       "pt": "Este pagamento não está mais disponível. Escreva-nos no WhatsApp.",
       "it": "Questo pagamento non è più disponibile. Scrivici su WhatsApp.",
       "de": "Diese Zahlung ist nicht mehr verfügbar. Schreiben Sie uns per WhatsApp."
+    },
+    "Soy titular de la tarjeta o cuenta que voy a usar y su nombre coincide con el de la reserva. Autorizo este pago y acepto la política de cancelación: se devuelve el dinero si aviso al menos 24 horas antes de la excursión.": {
+      "en": "I am the holder of the card or account I am going to use, and its name matches the booking. I authorize this payment and accept the cancellation policy: the money is refunded if I give notice at least 24 hours before the excursion.",
+      "fr": "Je suis titulaire de la carte ou du compte utilisé et son nom correspond à celui de la réservation. J’autorise ce paiement et j’accepte la politique d’annulation : remboursement si je préviens au moins 24 heures avant l’excursion.",
+      "pt": "Sou titular do cartão ou da conta que vou usar e o nome coincide com o da reserva. Autorizo este pagamento e aceito a política de cancelamento: o dinheiro é devolvido se eu avisar pelo menos 24 horas antes do passeio.",
+      "it": "Sono titolare della carta o del conto che userò e il nome corrisponde a quello della prenotazione. Autorizzo questo pagamento e accetto la politica di cancellazione: rimborso se avviso almeno 24 ore prima dell’escursione.",
+      "de": "Ich bin Inhaber der verwendeten Karte oder des Kontos und der Name stimmt mit der Buchung überein. Ich autorisiere diese Zahlung und akzeptiere die Stornobedingungen: Erstattung, wenn ich mindestens 24 Stunden vor dem Ausflug absage."
+    },
+    "Soy titular de la tarjeta o cuenta que voy a usar y su nombre coincide con el de la reserva. Autorizo este pago y acepto la política de cancelación: si yo cancelo, el adelanto del 40 % no se devuelve; si cancela Beditours, sí se devuelve.": {
+      "en": "I am the holder of the card or account I am going to use, and its name matches the booking. I authorize this payment and accept the cancellation policy: if I cancel, the 40% deposit is not refunded; if Beditours cancels, it is refunded.",
+      "fr": "Je suis titulaire de la carte ou du compte utilisé et son nom correspond à celui de la réservation. J’autorise ce paiement et j’accepte la politique d’annulation : si j’annule, l’acompte de 40 % n’est pas remboursé ; si Beditours annule, il est remboursé.",
+      "pt": "Sou titular do cartão ou da conta que vou usar e o nome coincide com o da reserva. Autorizo este pagamento e aceito a política de cancelamento: se eu cancelar, o sinal de 40% não é devolvido; se a Beditours cancelar, é devolvido.",
+      "it": "Sono titolare della carta o del conto che userò e il nome corrisponde a quello della prenotazione. Autorizzo questo pagamento e accetto la politica di cancellazione: se annullo io, l’acconto del 40% non viene rimborsato; se annulla Beditours, viene rimborsato.",
+      "de": "Ich bin Inhaber der verwendeten Karte oder des Kontos und der Name stimmt mit der Buchung überein. Ich autorisiere diese Zahlung und akzeptiere die Stornobedingungen: Storniere ich, wird die Anzahlung von 40 % nicht erstattet; storniert Beditours, wird sie erstattet."
+    },
+    "Soy titular de la tarjeta o cuenta que voy a usar y su nombre coincide con el de la reserva. Autorizo el pago del 60 % restante de esta excursión.": {
+      "en": "I am the holder of the card or account I am going to use, and its name matches the booking. I authorize the payment of the remaining 60% of this excursion.",
+      "fr": "Je suis titulaire de la carte ou du compte utilisé et son nom correspond à celui de la réservation. J’autorise le paiement des 60 % restants de cette excursion.",
+      "pt": "Sou titular do cartão ou da conta que vou usar e o nome coincide com o da reserva. Autorizo o pagamento dos 60% restantes deste passeio.",
+      "it": "Sono titolare della carta o del conto che userò e il nome corrisponde a quello della prenotazione. Autorizzo il pagamento del restante 60% di questa escursione.",
+      "de": "Ich bin Inhaber der verwendeten Karte oder des Kontos und der Name stimmt mit der Buchung überein. Ich autorisiere die Zahlung der restlichen 60 % dieses Ausflugs."
+    },
+    "Marca la casilla para pagar con tarjeta.": {
+      "en": "Tick the box to pay by card.",
+      "fr": "Cochez la case pour payer par carte.",
+      "pt": "Marque a caixa para pagar com cartão.",
+      "it": "Spunta la casella per pagare con carta.",
+      "de": "Kreuzen Sie das Kästchen an, um mit Karte zu zahlen."
+    },
+    "Marca la casilla para continuar con el pago.": {
+      "en": "Tick the box to continue with the payment.",
+      "fr": "Cochez la case pour continuer le paiement.",
+      "pt": "Marque a caixa para continuar o pagamento.",
+      "it": "Spunta la casella per continuare il pagamento.",
+      "de": "Kreuzen Sie das Kästchen an, um fortzufahren."
+    },
+    "No se cobró nada. El nombre de la tarjeta o cuenta no coincide con el de la reserva. Paga con una a tu nombre o escríbenos por WhatsApp. Si ya hablaste con nosotros, pulsa «Actualizar estado».": {
+      "en": "Nothing was charged. The name on the card or account does not match the booking. Pay with one in your name or message us on WhatsApp. If you have already spoken with us, tap “Refresh status”.",
+      "fr": "Rien n’a été débité. Le nom de la carte ou du compte ne correspond pas à la réservation. Payez avec une carte à votre nom ou écrivez-nous sur WhatsApp. Si vous nous avez déjà parlé, touchez « Actualiser le statut ».",
+      "pt": "Nada foi cobrado. O nome do cartão ou da conta não coincide com o da reserva. Pague com um em seu nome ou escreva no WhatsApp. Se já falou conosco, toque em “Atualizar status”.",
+      "it": "Non è stato addebitato nulla. Il nome della carta o del conto non corrisponde alla prenotazione. Paga con una a tuo nome o scrivici su WhatsApp. Se ci hai già parlato, tocca «Aggiorna stato».",
+      "de": "Es wurde nichts berechnet. Der Name der Karte oder des Kontos stimmt nicht mit der Buchung überein. Zahlen Sie auf Ihren Namen oder schreiben Sie uns per WhatsApp. Falls bereits geklärt, tippen Sie auf „Status aktualisieren“."
     }
   }
 }
