@@ -38,7 +38,7 @@ jobs:
           echo '7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5  m.onnx
           bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  v.bin' | sha256sum -c -
       - run: sudo apt-get update -qq && sudo apt-get install -yqq espeak-ng ffmpeg
-      - run: pip install -q numpy scipy onnxruntime playwright faster-whisper && playwright install --with-deps chromium
+      - run: pip install -q numpy scipy onnxruntime playwright faster-whisper && playwright install --with-deps chromium && pip freeze | grep -iE '^(numpy|scipy|onnxruntime|playwright|faster-whisper|ctranslate2|av)='
       - name: Crear
         run: |
           gh release view videos-animados >/dev/null 2>&1 || gh release create videos-animados --prerelease --title 'Videos animados' --notes 'Videos creados automáticamente para las redes de Beditours.' --target main
