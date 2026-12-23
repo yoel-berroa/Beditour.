@@ -4,17 +4,20 @@ const R="BED-AAAAAAAAAAAA",I="11111111-1111-4111-8111-111111111111";let handler,
 const env={TELEGRAM_BOT_TOKEN:"123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijk",TELEGRAM_CHAT_ID:"123456789",SUPABASE_URL:"https://project.invalid",SUPABASE_SERVICE_ROLE_KEY:"QA-only",RESEND_API_KEY:"qa"};
 globalThis.Deno={env:{get:k=>env[k]},serve:fn=>handler=fn};
 const base={ref:R,tour:"Lancha privada",date:"2027-01-12",customer:"Ana <b>",phone:"+18095550101",lang:"en",people:4,pickup:"Hotel",total:1050,deposit:420,state:"requested",policy:true};
-let notice=null;
+let notice=null,dolphin={ref:R,hotel:'Viva',date:'2027-01-18',paid:false,days:['2027-01-14','2027-01-21','2027-01-25'],details:{state:'requested',rev:3,requested:'B',route:{zone:'Bayahibe',slots:{B:['08:45']}}}};
 globalThis.fetch=async(u,o={})=>{
  const url=String(u),b=JSON.parse(o.body||"{}");log.push([url,b]);
  if(url.endsWith('bt_notify_bot')){const p=b.p;if(p.op==='prompt'){prompt=p;return Response.json(true)}if(p.op==='answer')return Response.json(prompt&&p.id===prompt.id?{ref:prompt.ref,op:prompt.key}:null);return Response.json(true)}
  if(url.endsWith('beditour_social_telegram')||url.includes('social'))return Response.json({handled:false});
+ if(url.endsWith('bt_notify_dolphin')){if(b.p.op==='propose'&&b.p.date==='2027-12-25')return Response.json({code:'P0001'},{status:400});return Response.json(dolphin)}
  if(url.endsWith('bt_notify_private')){const p=b.p;
   if(p.op==='list')return Response.json([{...base,customer:"Ana"}]);
-  if(p.op==='read')return Response.json({...base,vessels:vessels.length?vessels:undefined});
+  if(p.op==='read')return Response.json({...base,vessels:vessels.length?vessels:undefined,days:["2027-01-11","2027-01-13","2027-01-14"]});
+  if(p.op==='prepare'&&p.action==='propose')return Response.json({...base,intent:I,offer:p.date,asked:base.date});
   if(p.op==='prepare')return Response.json(p.action==='approve'&&!/^[A-Z0-9 ]+$/i.test(p.vessel)?{error:"BEDITOUR_VESSEL_REQUIRED",ref:R}:{...base,intent:I,vessel:p.vessel});
   if(mode==='again')return Response.json({again:true,ref:R,state:"approved"});
   if(mode==='occupied')return Response.json({error:"OCCUPIED",ref:R});
+  if(mode==='propose')return Response.json({...base,state:'proposed',asked:base.date,date:'2027-01-13'});
   if(mode==='reject')return Response.json({...base,state:"rejected"});
   return Response.json({...base,state:"approved",vessel:"LANCHA1",link:I});}
  if(url.endsWith('beditour_notice_take'))return Response.json(notice);
@@ -45,7 +48,27 @@ mode="again";r=await send({data:"pvgo:"+I});assert.match(r.text,/Ya estaba hecho
 mode="occupied";r=await send({data:"pvgo:"+I});assert.match(r.text,/ya está apartada/);
 r=await send({data:"pv:"+R+":reject"});assert.match(r.text,/CONFIRMAR RECHAZO/);assert.deepEqual(r.ops,["prepare"]);
 mode="reject";r=await send({data:"pvgo:"+I});assert.match(r.text,/Sin cobro/);
+r=await send({data:"pv:"+R+":date"});assert.match(r.keys,new RegExp("pvd:"+R+":2027-01-13"));
+r=await send({data:"pvd:"+R+":2027-01-13"});assert.match(r.text,/Nueva fecha: mié 13\/01\/2027/);
+r=await send({data:"pv:"+R+":write"});assert.equal(prompt.key,"newdate");
+r=await send({text:"15/01/2027",reply:prompt.id});assert.match(r.text,/15\/01\/2027/);
+r=await send({text:"mañana",reply:prompt.id});assert.match(r.text,/No entendí la fecha/);assert.deepEqual(r.ops,[]);
+mode="propose";r=await send({data:"pvgo:"+I});assert.match(r.text,/Propuesta enviada/);assert.match(new URL(r.m.reply_markup.inline_keyboard[0][0].url).searchParams.get("text"),/on 12\/01\/2027, but we can take you on 13\/01\/2027/);
+const {parseDate}=await import('../.github/beditours-notifications/privadas.ts'),now=new Date("2026-12-23T02:00:00Z");
+assert.deepEqual(["5/1","31/12","22/12","30-2-2027","2027-1-5","x"].map(t=>parseDate(t,now)),["2027-01-05","2026-12-31","2026-12-22",null,"2027-01-05",null]);
 for(const bad of ["pvgo:x","pv:BED-1:approve","pv:"+R+":borrar","pvu:"+R+":a b"]){r=await send({data:bad});assert.deepEqual(r.ops,[])}
+const df=a=>send({data:"df:"+R+":"+a+".3"}),sent=()=>log.filter(([u])=>u.endsWith('bt_notify_dolphin')).map(([,b])=>b.p).filter(p=>p.op==='propose');
+r=await df("list");assert.match(r.text,/no tiene otro turno.*lunes y jueves/);assert.match(r.keys,/d20270121\.3/);
+r=await df("d20270121");assert.match(r.text,/jue 21\/01\/2027 · turno único · recogida 08:45/);assert.deepEqual(sent(),[]);assert.match(r.keys,/y20270121B\.3/);
+r=await df("y20270121B");assert.match(r.text,/Propuesta enviada/);assert.deepEqual(sent(),[{op:"propose",ref:R,rev:3,slot:"B",date:"2027-01-21"}]);
+r=await df("y20271225B");assert.match(r.text,/No se pudo proponer ese día/);
+r=await df("write");assert.equal(prompt.key,"dfdate");r=await send({text:"25/1/2027",reply:prompt.id});assert.match(r.text,/lun 25\/01\/2027/);
+r=await send({text:"luego",reply:prompt.id});assert.match(r.text,/No entendí/);
+dolphin={...dolphin,hotel:'Majestic',details:{...dolphin.details,requested:'3',route:{zone:'Bávaro',slots:{1:['07:50'],3:['09:50'],5:['12:20']}}}};
+r=await df("list");assert.match(r.keys,/slot1\.3.*slot5\.3.*otro día/);assert(!r.keys.includes('slot3'));
+r=await df("d20270121");assert.match(r.text,/¿Qué turno/);assert.match(r.keys,/d202701213\.3/);
+r=await df("d202701215");assert.match(r.keys,/y202701215\.3/);
+r=await send({data:"df:"+R+":d20270121.2"});assert.match(r.text,/ya cambió/);
 const {compose}=await import('../supabase/functions/booking-notices/index.ts');
 for(const lang of ["es","en","fr","pt","it","de"])for(const event of ["proposed","approved","rejected","secured"]){
  notice={event,lang,customer:"Ana <b>",tour:"Barco privado",date:"2027-01-12",reference:R,deposit:1026,email:"qa@example.invalid",whatsapp:"+18095550101",link:event==="approved"?I:null};
@@ -55,4 +78,4 @@ for(const lang of ["es","en","fr","pt","it","de"])for(const event of ["proposed"
  const mail=log.find(([u])=>u.includes('resend'))[1];assert(mail.html.includes("&lt;b&gt;")&&!mail.html.includes("<b>Ana"));assert.equal(mail.to[0],"qa@example.invalid");
  assert.equal(log.at(-1)[1].p_email,"accepted");assert(!log.some(([u])=>u.includes('graph.facebook')));
 }
-console.log('Privadas por Telegram: autorización, unidad, confirmación única, rechazo y 24 correos en 6 idiomas OK');
+console.log('Privadas por Telegram: autorización, unidad, confirmación única, rechazo, otra fecha, delfines (turno u otro día) y 24 correos en 6 idiomas OK');

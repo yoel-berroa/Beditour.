@@ -58,13 +58,14 @@ const dolphinText={
  it:["Richiesta ricevuta · Pagamento in attesa","Accetta o rifiuta il turno alternativo","Turno confermato · Pagamento totale disponibile","Turno confermato · Contanti al prelievo o al parco","Pagamento verificato","Richiesta chiusa senza addebito","Vedi richiesta","Prelievo","Accompagnatore","Sotto 1 m · Funtastic","Turno richiesto","Alternativa","Turno confermato","Pagamento ricevuto · Turno da confermare","Richiesta chiusa · Rimborso in attesa","Prenotazione ricevuta · Contanti al prelievo o al parco"],
  de:["Anfrage erhalten · Zahlung ausstehend","Ersatztermin annehmen oder ablehnen","Termin bestätigt · Gesamtzahlung möglich","Termin bestätigt · Barzahlung bei Abholung oder im Park","Zahlung bestätigt","Anfrage ohne Kosten geschlossen","Anfrage ansehen","Abholung","Begleitperson","Unter 1 m · Funtastic","Angefragter Termin","Alternative","Bestätigter Termin","Zahlung erhalten · Termin noch zu bestätigen","Anfrage geschlossen · Erstattung ausstehend","Buchung erhalten · Barzahlung bei Abholung oder im Park"]
 };
+const newDay={es:"Acepta o rechaza el nuevo día",en:"Accept or decline the new day",fr:"Acceptez ou refusez le nouveau jour",pt:"Aceite ou recuse o novo dia",it:"Accetta o rifiuta il nuovo giorno",de:"Neuen Tag annehmen oder ablehnen"};
 function dolphinDetails(x,admin,l){
  const d=x.dolphin,w=dolphinText[admin?"es":x.lang]||dolphinText.es;
- const paid=x.paid==="paid",title=w[d.state==="rejected"?(paid?14:5):d.state==="requested"?(paid?13:d.method==="cash"?15:0):d.state==="proposed"?1:paid?4:d.method==="cash"?3:2];
+ const paid=x.paid==="paid",title=d.state==="proposed"&&d.offer_date?newDay[admin?"es":x.lang]||newDay.es:w[d.state==="rejected"?(paid?14:5):d.state==="requested"?(paid?13:d.method==="cash"?15:0):d.state==="proposed"?1:paid?4:d.method==="cash"?3:2];
  const current=d.final||d.offer||d.requested,slot=d.route.slots[current];
  const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email)],["Autorización WhatsApp",x.consent?"Sí":"Sin marcar"]]:[]),
  [l[2],"Dolphin Explorer · Punta Cana"],[l[3],day(x.date)],[l[4],x.pickup+" · "+d.route.meeting],[w[10],d.requested==="B"?w[7]:d.requested],
- ...(d.offer?[[w[11],d.offer]]:d.final?[[w[12],d.final==='B'?w[7]:d.final]]:[]),[w[7],slot[0]],
+ ...(d.offer?[[w[11],[d.offer_date?day(d.offer_date):"",d.offer==="B"?slot[0]:d.offer].filter(Boolean).join(" · ")]]:d.final?[[w[12],d.final==='B'?w[7]:d.final]]:[]),[w[7],slot[0]],
  ...["Funtastic","Explorer","Excellen",w[8],w[9]].map((k,i)=>[k,d.qty[i]]),[l[5],x.people],
  [l[10],d.method==="cash"?l[12]:d.method==="card"?l[13]:"PayPal"],[l[7],money(x.total)],[l[11],title],
  ...(admin?[["Costo del proveedor",money(d.cost)],...(d.transport_supplement?[["Suplemento de transporte",money(d.transport_supplement)]]:[]),[d.transport_supplement?"Margen de programas (sin transporte)":"Beneficio bruto",money(x.total-d.cost-(d.transport_supplement||0))],...(d.route.schedule_review?[["Horario","Confirmar recogida con el operador antes de aprobar"]]:[])]:[])];
@@ -98,11 +99,11 @@ function buttons(x){
   const d=x.dolphin,button=(text,op)=>({text,callback_data:"df:"+ref+":"+op+"."+d.rev});
   return {inline_keyboard:[
    ...(d.state==="requested"?[[button("Confirmar turno solicitado","approve")]]:[]),
-   ...(["requested","proposed"].includes(d.state)?[...(Object.keys(d.route.slots).some(t=>t!==d.requested&&t!==d.offer)?[[button("Proponer otro turno","list")]]:[]),[button("Sin disponibilidad","reject")]]:[]),
+   ...(["requested","proposed"].includes(d.state)?[[button("Proponer otro turno o día","list")],[button("Sin disponibilidad","reject")]]:[]),
    ...(wa&&x.consent?[[{text:"Contactar por WhatsApp",url:wa}]]:[]),
    [{text:"Ver detalles",url:link(ref)}],[{text:"Marcar como contactado",callback_data:"contact:"+ref}]]};
  }
- return {inline_keyboard:[...(x.availability==="requested"?[[{text:"✅ Aprobar",callback_data:"pv:"+ref+":approve"},{text:"❌ Rechazar",callback_data:"pv:"+ref+":reject"}]]:[]),...(wa?[[{text:"💬 Contactar cliente por WhatsApp",url:wa}]]:[]),
+ return {inline_keyboard:[...(x.availability==="requested"?[[{text:"✅ Aprobar",callback_data:"pv:"+ref+":approve"},{text:"❌ Rechazar",callback_data:"pv:"+ref+":reject"}],[{text:"📅 Proponer otra fecha",callback_data:"pv:"+ref+":date"}]]:[]),...(wa?[[{text:"💬 Contactar cliente por WhatsApp",url:wa}]]:[]),
  [{text:"📋 Ver reserva completa",url:link(ref)}],
  [{text:"✅ Marcar como contactado",callback_data:"contact:"+ref}],
  [{text:"🕐 Registrar hora de recogida",callback_data:"time:"+ref}],

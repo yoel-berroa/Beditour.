@@ -15,6 +15,8 @@
  const paidLabels={requested:"Zahlung erhalten. Wir bestätigen den Termin oder schlagen einen anderen vor.",proposed:"Zahlung erhalten. Prüfen Sie den Ersatztermin.",confirmed:"Termin bestätigt und Zahlung geprüft",rejected:"Anfrage geschlossen. Wir erstatten die Zahlung."};
  const cashLabels={requested:"Buchung erhalten. Sie zahlen bar am Tag der Aktivität, bei der Abholung oder bei Ankunft im Park. Wir bestätigen den Termin oder schlagen einen anderen vor.",proposed:"Bitte prüfen Sie den Ersatztermin vor der Annahme.",confirmed:"Termin bestätigt. Sie zahlen bar am Tag der Aktivität, bei der Abholung oder bei Ankunft im Park.",rejected:"Anfrage ohne Zahlung geschlossen"};
  const unpaid="Schließen Sie die Zahlung ab. Danach bestätigen wir den Termin oder schlagen einen anderen vor.";
+ const newDay="Wir schlagen einen anderen Tag vor. Bitte prüfen Sie ihn vor der Annahme.",paidDay="Zahlung erhalten. Wir schlagen einen anderen Tag vor. Bitte prüfen Sie ihn vor der Annahme.",yesDay="Neuen Tag annehmen";
+ const yesTurn=$('yes').textContent;
  const pick="Abholung",shift="Termin",alt="Alternative",choose="Wählen Sie ein Hotel aus der Liste.",badDate="Datum nicht verfügbar. Anderes Datum wählen oder per WhatsApp anfragen.",again="Status aktualisieren oder mit denselben Daten erneut versuchen.";
  const money=n=>'US$'+Number(n).toLocaleString('en-US');
  const methods=Object.fromEntries(Array.from($('method').options,o=>[o.value,o.text]));
@@ -32,12 +34,12 @@
   try{
    const r=await api({action,track,rev:offer?.rev,slot:offer?.offer}),d=r.details;
    const turn=n=>slotName(n)+' · '+pickupTime(d.route.slots[n]);
-   $('df-state').textContent=r.reference+' · '+(r.paid?paidLabels[d.state]:d.method==='cash'?cashLabels[d.state]:d.state==='requested'?unpaid:labels[d.state]);
+   $('df-state').textContent=r.reference+' · '+(d.state==='proposed'&&d.offer_date?(r.paid?paidDay:newDay):r.paid?paidLabels[d.state]:d.method==='cash'?cashLabels[d.state]:d.state==='requested'?unpaid:labels[d.state]);
    $('df-details').textContent=[r.date.split('-').reverse().join('/'),r.hotel+' · '+d.route.meeting,
-    turn(d.final||d.requested),d.route.schedule_review&&d.state!=='confirmed'&&"Bisherige Abholzeit muss mit dem neuen Plan abgeglichen werden; Bestätigung vor der Zahlung.",d.offer&&alt+' · '+turn(d.offer),
+    turn(d.final||d.requested),d.route.schedule_review&&d.state!=='confirmed'&&"Bisherige Abholzeit muss mit dem neuen Plan abgeglichen werden; Bestätigung vor der Zahlung.",d.offer&&[alt,d.offer_date&&d.offer_date.split('-').reverse().join('/'),turn(d.offer)].filter(Boolean).join(' · '),
     ...d.qty.map((n,i)=>n&&names[i]+' × '+n),methods[d.method]+' · '+money(r.total)].filter(Boolean).join('\n');
    if(d.state==='proposed'){
-    $('yes').hidden=$('no').hidden=false;
+    $('yes').hidden=$('no').hidden=false;$('yes').textContent=d.offer_date?yesDay:yesTurn;
     $('yes').onclick=()=>follow('accept',d);
     $('no').onclick=()=>{if(confirm($('no').textContent+'?'))follow('decline',d)};
    }

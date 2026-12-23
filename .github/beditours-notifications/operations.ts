@@ -1,6 +1,6 @@
 import {read,report,periods,MissingToken} from "./visitas.ts";
 import {email as reviewEmail,whatsappLink} from "./reviews.ts";
-import {privates} from "./privadas.ts";
+import {privates,parseDate,weekday} from "./privadas.ts";
 const env=k=>Deno.env.get(k)?.trim()||"";
 const rawToken=env("TELEGRAM_BOT_TOKEN"),rawChat=env("TELEGRAM_CHAT_ID");
 const token=rawToken.replace(/[\s\u200B-\u200F\uFEFF]/g,"").replace(/%3A/ig,":").replace(/：/g,":").match(/(?:^|\D)([0-9]{5,15}:[A-Za-z0-9_-]{30,60})(?![\w-])/)?.[1]||"";
@@ -362,6 +362,18 @@ function visitReport(data,days){
  rows.push("","Solo se cuentan sesiones con permiso de medición. Una persona puede generar varias sesiones y visitar varias páginas. Las visitas propias pueden contar.");
  return rows.join("\n");
 }
+// Delfines: primero otro turno de la hoja; si no hay, otro día. La base comprueba fecha, turno y versión.
+const turnName=t=>t==="B"?"único":t;
+const dolphinPrefix=x=>x.ref+" · "+x.hotel+" · "+date(x.date);
+async function dolphinDay(ref,day,rev=null,slot=null){
+ const x=await db("dolphin",{p:{op:"details",ref}}),d=x.details,cd=(title,op)=>cb(title,"df:"+ref+":"+op+"."+d.rev);
+ if(rev!==null&&rev!==d.rev||!["requested","proposed"].includes(d.state))return say("Esta tarjeta ya cambió. Abre los detalles actualizados.");
+ if(!day)return say("No entendí la fecha. Escríbela así: 15/01/2027.",[[cd("Volver a elegir día","days")],back]);
+ const slots=Object.keys(d.route.slots),key=day.replaceAll("-","");
+ if(!slot&&slots.length>1)return say(dolphinPrefix(x)+" · ¿Qué turno le propones el "+weekday(day)+" "+date(day)+"?",[...slots.map(t=>[cd("Turno "+t+" · Recogida "+d.route.slots[t][0],"d"+key+t)]),[cd("Elegir otro día","days")],back]);
+ const t=slot||slots[0];
+ return say(dolphinPrefix(x)+"\n\nProponer: "+weekday(day)+" "+date(day)+" · turno "+turnName(t)+" · recogida "+d.route.slots[t][0]+(d.route.schedule_review?"\nVerifica previamente la recogida con el operador.":"")+(x.paid?"\nYa pagó: si no acepta, tendrás que devolverle el dinero.":"")+"\n\nLa fecha solo cambia si el cliente acepta.",[[cd("📅 Sí, proponer","y"+key+t)],[cd("Elegir otro día","days")],back]);
+}
 async function handle(u){
  const q=u.callback_query,m=q?.message||u.message;
  if(q)await tg("answerCallbackQuery",{callback_query_id:q.id});
@@ -377,7 +389,8 @@ async function handle(u){
   }
   const target=await bot({op:"answer",id:m.reply_to_message.message_id});
   if(!target)return say("La solicitud de edición venció. Vuelve a pulsar el botón de la reserva.");
-  if(target.op==="vessel")return boats.answer(target.ref,m.text);
+  if(["vessel","newdate"].includes(target.op))return boats.answer(target.ref,m.text,target.op);
+  if(target.op==="dfdate")return dolphinDay(target.ref,parseDate(m.text));
   try{
    await manage({...target,value:m.text});
    return say("Guardado · "+target.ref+" · "+m.text.trim().slice(0,200));
@@ -385,7 +398,7 @@ async function handle(u){
  }
  const command=(m.text||"").split(/[ @]/)[0].toLowerCase();
  const [k,arg,extra]=String(q?.data||({"/visitas":"traffic","/privadas":"private","/trafico":"traffic","/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore","/control":"control"})[command]||"menu").split(":");
- if(k==="df"&&/^BED-[A-F0-9]{12}$/.test(arg)&&/^(approve|reject|list|slot[1235]|yes[1235]|confirm|close)[.][0-9]{1,8}$/.test(extra||"")){
+ if(k==="df"&&/^BED-[A-F0-9]{12}$/.test(arg)&&/^(approve|reject|list|slot[1235]|yes[1235]|confirm|close|days|write|d20\d{6}[1235B]?|y20\d{6}[1235B])[.][0-9]{1,8}$/.test(extra||"")){
   const [action,revision]=extra.split("."),rev=Number(revision);
   const run=(op,slot=null)=>db("dolphin",{p:{op,slot,rev,ref:arg}});
   const button=(title,op)=>cb(title,"df:"+arg+":"+op+"."+rev);
@@ -394,7 +407,25 @@ async function handle(u){
    if(rev!==d.rev||!["requested","proposed"].includes(d.state))return say("Esta tarjeta ya cambió. Abre los detalles actualizados.");
    const choices=Object.keys(d.route.slots).filter(t=>t!==d.requested&&t!==d.offer);
    const prefix=arg+" · "+x.hotel+" · "+date(x.date);
-   if(action==="list")return say(prefix+" · Elige una alternativa según la hora de recogida.",[...choices.map(t=>[button("Turno "+t+" · "+d.route.slots[t][0],"slot"+t)]),back]);
+   if(action==="days"||action==="list"&&!choices.length){
+    const days=x.days.map(v=>button(weekday(v)+" "+date(v).slice(0,5),"d"+v.replaceAll("-",""))),rows=[];
+    while(days.length)rows.push(days.splice(0,2));
+    return say(prefix+(action==="list"?" · Este hotel no tiene otro turno.":"")+" · ¿Qué día le propones?"+(d.route.zone==="Bayahibe"?" Desde Bayahíbe solo hay salidas lunes y jueves.":""),[...rows,[button("✍️ Escribir otra fecha","write")],back]);
+   }
+   if(action==="write"){
+    const r=await say(prefix+" · Responde a este mensaje con la fecha que propones. Ejemplo: 15/01/2027.",{force_reply:true});
+    if(r.data.result?.message_id)await bot({op:"prompt",id:r.data.result.message_id,key:"dfdate",ref:arg});
+    return;
+   }
+   if(/^[dy]20/.test(action)){
+    const day=action.slice(1,5)+"-"+action.slice(5,7)+"-"+action.slice(7,9),slot=action.slice(9);
+    if(slot&&!Object.hasOwn(d.route.slots,slot))return say("Turno no válido.");
+    if(action[0]==="d")return await dolphinDay(arg,day,rev,slot||null);
+    try{await db("dolphin",{p:{op:"propose",ref:arg,rev,slot,date:day}})}
+    catch(e){if(!/_P0001$/.test(e.message))throw e;return say("⚠️ No se pudo proponer ese día: ya pasó, está cerrado o no hay salida. Elige otro.",[[button("Elegir otro día","days")],back])}
+    return say("📅 Propuesta enviada · "+arg+" · "+weekday(day)+" "+date(day)+" · turno "+turnName(slot)+" · recogida "+d.route.slots[slot][0]+"\nEl cliente recibe un correo para aceptar o rechazar.");
+   }
+   if(action==="list")return say(prefix+" · Elige otro turno. Si ninguno sirve, propón otro día.",[...choices.map(t=>[button("Turno "+t+" · Recogida "+d.route.slots[t][0],"slot"+t)]),[button("📅 No hay turno: otro día","days")],back]);
    if(action==="approve"||action==="reject"||action.startsWith("slot")){
     const t=action==="approve"?d.requested:action.slice(-1);
     if(action.startsWith("slot")&&!choices.includes(t))return say("Turno no válido.");
@@ -406,7 +437,7 @@ async function handle(u){
    return say(prefix+" · "+({approve:"Turno confirmado",reject:x.paid?"Cerrada · Devuelve el dinero desde PayPal":"Cerrada sin cobro",propose:"Esperando aceptación del cliente"})[op]);
   }catch{return say("No se pudo verificar la acción. Revisa el estado de "+arg+" en el panel antes de reintentar.")}
  }
- if(["private","pv","pvu","pvgo"].includes(k))return boats.handle(k,arg,extra);
+ if(["private","pv","pvu","pvd","pvgo"].includes(k))return boats.handle(k,arg,extra);
  if(k==="rv"&&/^BED-[A-F0-9]{12}$/.test(arg)&&["mail","wa","no"].includes(extra)){
   try{
    const x=await db("review",{p:{op:"choose",ref:arg,choice:extra}});

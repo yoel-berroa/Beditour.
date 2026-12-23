@@ -1,13 +1,26 @@
 // Aprobar o rechazar reservas privadas desde el chat del titular. Las reglas viven en la base (manage_core); aquí solo hay pantallas.
 export const reference=/^BED-[A-F0-9]{12}$/;
 const uuid=/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+// Admite 15/01/2027, 15/1 (próxima vez que llegue ese día) y 2027-01-15. Devuelve AAAA-MM-DD o null.
+export function parseDate(text,now=new Date()){
+ const today=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santo_Domingo"}).format(now),t=String(text||"").trim();
+ let m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/),y,mo,d;
+ if(m)[,y,mo,d]=m;
+ else if(m=t.match(/^(\d{1,2})[\/. -](\d{1,2})(?:[\/. -](\d{4}))?$/))[,d,mo,y]=m;
+ else return null;
+ const make=year=>{const v=[year,String(mo).padStart(2,"0"),String(d).padStart(2,"0")].join("-"),x=new Date(v+"T00:00:00Z");return Number.isFinite(x.getTime())&&x.toISOString().slice(0,10)===v?v:null};
+ if(y)return make(y);
+ const year=Number(today.slice(0,4)),first=make(year);
+ return first&&first>=today?first:make(year+1);
+}
+export const weekday=s=>new Date(s+"T00:00:00Z").toLocaleDateString("es-DO",{weekday:"short",timeZone:"UTC"}).replace(".","");
 const day=s=>String(s||"").split("-").reverse().join("/");
 const usd=n=>"US$"+Number(n).toLocaleString("en-US");
 const clean=s=>String(s??"").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g," ").trim().slice(0,200);
 const states={requested:"Pendiente de tu respuesta",proposed:"Otra fecha propuesta al cliente",approved:"Aprobada · falta el anticipo",secured:"Confirmada · anticipo pagado",rejected:"Rechazada"};
 const problems={EXPIRED:"La confirmación venció (dura 10 minutos). Empieza de nuevo.",OCCUPIED:"Esa embarcación ya está apartada ese día. Elige otra.",BEDITOUR_STALE:"La reserva cambió mientras tanto. Ábrela de nuevo para ver su estado actual.",
  BEDITOUR_CLOSED:"No se puede aprobar: la fecha ya pasó o está bloqueada en el calendario.",BEDITOUR_VESSEL_REQUIRED:"El código de la embarcación solo admite letras y números (hasta 40).",BEDITOUR_VESSEL_TYPE:"Ese código ya pertenece al otro tipo de embarcación. Usa uno distinto.",
- BEDITOUR_CHECK_PAYPAL_FIRST:"El cliente tiene un pago en curso o hecho. Revísalo primero en PayPal.",NOT_FOUND:"No encontré esa reserva privada."};
+ BEDITOUR_CHECK_PAYPAL_FIRST:"El cliente tiene un pago en curso o hecho. Revísalo primero en PayPal.",NOT_FOUND:"No encontré esa reserva privada.",INVALID_DATE:"No entendí la fecha. Escríbela así: 15/01/2027.",SAME_DATE:"Esa ya es la fecha pedida o la que propusiste. Elige otra.",CLOSED_DATE:"Esa fecha ya pasó, está bloqueada o cerró para reservar. Elige otra."};
 const approvedText={
  es:"Hola, {n}. ¡Buenas noticias! Tu reserva de {t} para el {d} está aprobada. Para apartar la fecha, paga el anticipo de {a} (40 %) aquí:",
  en:"Hi {n}, good news! Your {t} booking for {d} is approved. To hold the date, please pay the {a} deposit (40%) here:",
@@ -15,23 +28,30 @@ const approvedText={
  pt:"Olá, {n}. Boas notícias! Sua reserva de {t} para {d} foi aprovada. Para garantir a data, pague o sinal de {a} (40%) aqui:",
  it:"Ciao {n}, buone notizie! La tua prenotazione ({t}) del {d} è approvata. Per bloccare la data, paga l’acconto di {a} (40%) qui:",
  de:"Hallo {n}, gute Nachrichten! Ihre Buchung ({t}) am {d} ist genehmigt. Um den Termin zu sichern, zahlen Sie bitte hier die Anzahlung von {a} (40 %):"};
+const proposedText={
+ es:"Hola, {n}. Para el {o} no tenemos disponibilidad de {t}, pero podemos llevarte el {d}. ¿Te va bien esa fecha? No se ha cobrado nada.",
+ en:"Hi {n}, we have no availability for the {t} on {o}, but we can take you on {d}. Does that date work for you? Nothing has been charged.",
+ fr:"Bonjour {n}, nous n’avons pas de disponibilité ({t}) le {o}, mais nous pouvons vous emmener le {d}. Cette date vous convient-elle ? Rien n’a été débité.",
+ pt:"Olá, {n}. Não temos disponibilidade de {t} para {o}, mas podemos levá-lo em {d}. Essa data serve para você? Nada foi cobrado.",
+ it:"Ciao {n}, non abbiamo disponibilità ({t}) per il {o}, ma possiamo accompagnarti il {d}. Ti va bene questa data? Non è stato addebitato nulla.",
+ de:"Hallo {n}, am {o} haben wir leider keine Verfügbarkeit ({t}), aber wir können Sie am {d} mitnehmen. Passt Ihnen dieser Termin? Es wurde nichts berechnet."};
 const boats={"Lancha privada":{es:"lancha privada",en:"private speedboat",fr:"bateau rapide privé",pt:"lancha privativa",it:"motoscafo privato",de:"privates Schnellboot"},"Barco privado":{es:"barco privado",en:"private boat",fr:"bateau privé",pt:"barco privativo",it:"barca privata",de:"privates Boot"}};
 export const payLink=x=>x.link?"https://beditours.com"+(["en","fr","pt","it","de"].includes(x.lang)?"/"+x.lang:"")+"/pago#"+x.link:null;
 export function clientWhatsapp(x){
- const url=payLink(x);if(!url||!/^\+[1-9]\d{6,14}$/.test(x.phone||""))return null;
- const lang=approvedText[x.lang]?x.lang:"es",values={n:clean(x.customer),t:boats[x.tour]?.[lang]||clean(x.tour),d:day(x.date),a:usd(x.deposit)};
- return "https://wa.me/"+x.phone.slice(1)+"?text="+encodeURIComponent(approvedText[lang].replace(/\{([ntda])\}/g,(_,k)=>values[k])+"\n"+url);
+ const url=payLink(x),proposal=x.state==="proposed";if(!url&&!proposal||!/^\+[1-9]\d{6,14}$/.test(x.phone||""))return null;
+ const lang=approvedText[x.lang]?x.lang:"es",values={n:clean(x.customer),o:day(x.asked),t:boats[x.tour]?.[lang]||clean(x.tour),d:day(x.date),a:usd(x.deposit)};
+ return "https://wa.me/"+x.phone.slice(1)+"?text="+encodeURIComponent((proposal?proposedText:approvedText)[lang].replace(/\{([ntdao])\}/g,(_,k)=>values[k])+(proposal?"":"\n"+url));
 }
-const card=x=>["🛥 "+x.tour+" · "+x.ref,"Cliente: "+clean(x.customer)+" · "+x.people+" personas","Fecha: "+day(x.date),"Recogida: "+clean(x.pickup),"Total: "+usd(x.total)+" · Anticipo 40 %: "+usd(x.deposit),"Estado: "+(states[x.state]||x.state)+(x.vessel?" · "+x.vessel:"")].join("\n");
+const card=x=>["🛥 "+x.tour+" · "+x.ref,"Cliente: "+clean(x.customer)+" · "+x.people+" personas","Fecha: "+day(x.date)+(x.state==="proposed"&&x.asked!==x.date?" (propuesta) · pidió "+day(x.asked):""),"Recogida: "+clean(x.pickup),"Total: "+usd(x.total)+" · Anticipo 40 %: "+usd(x.deposit),"Estado: "+(states[x.state]||x.state)+(x.vessel?" · "+x.vessel:"")].join("\n");
 export function privates({call,say,ask,cb,back}){
  const again=ref=>[cb("Ver reserva","pv:"+ref+":open"),cb("Privadas","private")];
  const fail=(x,ref)=>say("⚠️ "+(problems[x.error]||"No se pudo completar. Revisa la reserva en el panel antes de repetir."),[again(x.ref||ref),back]);
  async function open(ref){
   const x=await call({op:"read",ref});if(x.error)return fail(x,ref);
   const keys=[];
-  if(["requested","proposed"].includes(x.state))keys.push([cb("✅ Aprobar","pv:"+ref+":approve"),cb("❌ Rechazar","pv:"+ref+":reject")]);
+  if(["requested","proposed"].includes(x.state))keys.push([cb(x.state==="proposed"?"✅ Aceptó: aprobar "+day(x.date):"✅ Aprobar","pv:"+ref+":approve")],[cb("📅 Proponer otra fecha","pv:"+ref+":date"),cb("❌ Rechazar","pv:"+ref+":reject")]);
   if(x.state==="approved")keys.push([cb("❌ Cancelar aprobación","pv:"+ref+":reject")]);
-  const wa=clientWhatsapp(x);if(wa)keys.push([{text:"💬 Enviar enlace de pago por WhatsApp",url:wa}]);
+  const wa=clientWhatsapp(x);if(wa)keys.push([{text:x.state==="proposed"?"💬 Preguntar por WhatsApp":"💬 Enviar enlace de pago por WhatsApp",url:wa}]);
   return say(card(x),[...keys,back]);
  }
  async function chooseVessel(ref){
@@ -48,6 +68,18 @@ export function privates({call,say,ask,cb,back}){
   return say("CONFIRMAR APROBACIÓN\n\n"+card(x)+(x.late?"\n\n⚠️ Ya pasó la hora de cierre: es una aprobación de última hora.":"")+(x.policy?"":"\n\nEl cliente no tiene registrada la aceptación de la política.")+"\n\nEl cliente recibirá el enlace para pagar el anticipo de "+usd(x.deposit)+". Aprobar no cobra nada.\nVálido 10 minutos.",
    [[cb("✅ Sí, aprobar","pvgo:"+x.intent)],[cb("Cancelar","pv:"+ref+":open")]]);
  }
+ async function chooseDate(ref){
+  const x=await call({op:"read",ref});if(x.error)return fail(x,ref);
+  if(!["requested","proposed"].includes(x.state))return say(card(x)+"\n\nYa no se puede proponer otra fecha.",[back]);
+  const days=(x.days||[]).map(d=>cb(weekday(d)+" "+day(d).slice(0,5),"pvd:"+ref+":"+d)),rows=[];
+  while(days.length)rows.push(days.splice(0,2));
+  return say(card(x)+"\n\n¿Qué fecha le propones?",[...rows,[cb("✍️ Escribir otra fecha","pv:"+ref+":write")],[cb("Cancelar","pv:"+ref+":open")]]);
+ }
+ const writeDate=ref=>ask(ref+" · Responde a este mensaje con la fecha que propones. Ejemplo: 15/01/2027.","newdate",ref);
+ async function confirmDate(ref,date){
+  const x=date?await call({op:"prepare",ref,action:"propose",date}):{error:"INVALID_DATE"};if(x.error)return fail(x,ref);
+  return say("CONFIRMAR PROPUESTA\n\n"+card(x)+"\n\nNueva fecha: "+weekday(x.offer)+" "+day(x.offer)+"\n\nSe envía un correo al cliente. No se cobra nada. Cuando te diga que sí, entra en la reserva y apruébala.\nVálido 10 minutos.",[[cb("📅 Sí, proponer","pvgo:"+x.intent)],[cb("Cancelar","pv:"+ref+":open")]]);
+ }
  async function confirmReject(ref){
   const x=await call({op:"prepare",ref,action:"reject"});if(x.error)return fail(x,ref);
   return say("CONFIRMAR RECHAZO\n\n"+card(x)+"\n\nLa solicitud se cierra sin cobro y se avisa al cliente por correo. No se puede deshacer.\nVálido 10 minutos.",[[cb("❌ Sí, rechazar","pvgo:"+x.intent)],[cb("Volver","pv:"+ref+":open")]]);
@@ -55,6 +87,10 @@ export function privates({call,say,ask,cb,back}){
  async function go(id){
   const x=await call({op:"confirm",id});if(x.error)return fail(x,x.ref);
   if(x.again)return say("Ya estaba hecho · "+x.ref+" · "+(states[x.state]||x.state)+".",[again(x.ref),back]);
+  if(x.state==="proposed"){
+   const wa=clientWhatsapp(x);
+   return say("📅 Propuesta enviada · "+x.ref+" · "+day(x.date)+"\nPregúntale también por WhatsApp. Cuando acepte, abre la reserva y apruébala.",[...(wa?[[{text:"💬 Preguntar por WhatsApp",url:wa}]]:[]),again(x.ref),back]);
+  }
   if(x.state!=="approved")return say("❌ Rechazada · "+x.ref+"\nSin cobro. Se envía el aviso al cliente por correo.",[[cb("Privadas","private")],back]);
   const wa=clientWhatsapp(x);
   return say("✅ Aprobada · "+x.ref+" · "+x.vessel+"\nSe envía al cliente un correo con el enlace de pago. Mándaselo también por WhatsApp con el botón.\n\nQuedará confirmada cuando pague el anticipo de "+usd(x.deposit)+".",[...(wa?[[{text:"💬 Enviar enlace por WhatsApp",url:wa}]]:[]),again(x.ref),back]);
@@ -63,15 +99,16 @@ export function privates({call,say,ask,cb,back}){
   const rows=await call({op:"list"});
   return say(rows.length?"🛥 PRIVADAS POR RESPONDER · "+rows.length:"🛥 No hay reservas privadas por responder.",[...rows.map(r=>[cb(day(r.date)+" · "+clean(r.customer).slice(0,24)+" · "+usd(r.total)+(r.state==="proposed"?" · otra fecha":""),"pv:"+r.ref+":open")]),back]);
  }
- const actions={open,approve:chooseVessel,reject:confirmReject,new:newVessel};
+ const actions={open,approve:chooseVessel,reject:confirmReject,new:newVessel,date:chooseDate,write:writeDate};
  return {
-  answer:(ref,text)=>confirmApprove(ref,text.trim().slice(0,60)),
+  answer:(ref,text,key)=>key==="newdate"?confirmDate(ref,parseDate(text)):confirmApprove(ref,text.trim().slice(0,60)),
   async handle(k,arg,extra){
    try{
     if(k==="private")return await list();
     if(k==="pvgo"&&uuid.test(arg||""))return await go(arg);
     if(!reference.test(arg||""))return;
     if(k==="pvu"&&/^[A-Z0-9]{1,40}$/.test(extra||""))return await confirmApprove(arg,extra);
+    if(k==="pvd"&&/^\d{4}-\d{2}-\d{2}$/.test(extra||""))return await confirmDate(arg,extra);
     if(k==="pv"&&Object.hasOwn(actions,extra||""))return await actions[extra](arg);
    }catch{return say("No se pudo verificar la acción. Abre «Privadas» y revisa el estado antes de repetir.",[[cb("Privadas","private")],back])}
   }

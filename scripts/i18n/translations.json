@@ -10473,6 +10473,27 @@
       "pt": " · Veículos: ",
       "it": " · Veicoli: ",
       "de": " · Fahrzeuge: "
+    },
+    "Te proponemos otro día. Revísalo antes de aceptarlo.": {
+      "en": "We suggest another day. Review it before accepting.",
+      "fr": "Nous vous proposons un autre jour. Vérifiez-le avant d’accepter.",
+      "pt": "Propomos outro dia. Confira antes de aceitar.",
+      "it": "Ti proponiamo un altro giorno. Verificalo prima di accettare.",
+      "de": "Wir schlagen einen anderen Tag vor. Bitte prüfen Sie ihn vor der Annahme."
+    },
+    "Pago recibido. Te proponemos otro día. Revísalo antes de aceptarlo.": {
+      "en": "Payment received. We suggest another day. Review it before accepting.",
+      "fr": "Paiement reçu. Nous vous proposons un autre jour. Vérifiez-le avant d’accepter.",
+      "pt": "Pagamento recebido. Propomos outro dia. Confira antes de aceitar.",
+      "it": "Pagamento ricevuto. Ti proponiamo un altro giorno. Verificalo prima di accettare.",
+      "de": "Zahlung erhalten. Wir schlagen einen anderen Tag vor. Bitte prüfen Sie ihn vor der Annahme."
+    },
+    "Aceptar el nuevo día": {
+      "en": "Accept the new day",
+      "fr": "Accepter le nouveau jour",
+      "pt": "Aceitar o novo dia",
+      "it": "Accetta il nuovo giorno",
+      "de": "Neuen Tag annehmen"
     }
   }
 }

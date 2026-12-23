@@ -26,7 +26,7 @@ export function compose(n:any){
  if(n.event==="requested")return {summary:[n.tour,day,n.reference].join(" · "),message:"Nueva solicitud de disponibilidad. Revisa los datos y asigna una embarcación en el panel.",link:"https://beditours.com/admin-reservas",button:"Abrir panel",hello:""};
  const pay=n.event==="approved"&&n.link;
  return {summary:[w.tours[n.tour]||n.tour,day,n.reference].join(" · "),message:(w as any)[n.event].replace("{a}",()=>"US$"+n.deposit),
-  link:pay?"https://beditours.com"+(lang==="es"?"":"/"+lang)+"/pago#"+n.link:"https://wa.me/18299772410",button:pay?w.pay:w.write,
+  link:pay?"https://beditours.com"+(lang==="es"?"":"/"+lang)+"/pago#"+n.link:"https://wa.me/18299772410?text="+encodeURIComponent("Beditours · "+n.reference+(n.event==="proposed"?" · "+day:"")),button:pay?w.pay:w.write,
   hello:w.hello+(n.customer?", "+String(n.customer).replace(/[\u0000-\u001f\u007f]+/g," ").trim().slice(0,100):"")+"."};
 }
 const html=(c:ReturnType<typeof compose>)=>'<div style="font:16px/1.5 Arial,sans-serif;color:#143c42;max-width:560px;margin:auto"><h2>Beditours</h2>'+(c.hello?"<p>"+esc(c.hello)+"</p>":"")+"<p><b>"+esc(c.summary)+"</b></p><p>"+esc(c.message)+'</p><p><a href="'+esc(c.link)+'" style="display:inline-block;background:#087567;color:white;border-radius:10px;padding:14px 20px;text-decoration:none">'+esc(c.button)+"</a></p></div>";

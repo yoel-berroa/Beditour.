@@ -10,7 +10,7 @@ function dfCard(r,article,dl){
  if(paid)field(dl,'Pago',d.state==='rejected'?'Cobrado · Devuelve el dinero desde PayPal':'Cobrado',true);
  field(dl,'Turno solicitado',slot(d.requested));
  field(dl,'Encuentro',d.route.meeting);
- if(d.offer)field(dl,'Propuesta pendiente',slot(d.offer));
+ if(d.offer)field(dl,'Propuesta pendiente',(d.offer_date?dateLabel(d.offer_date)+' · ':'')+slot(d.offer));
  if(d.final)field(dl,'Turno definitivo',slot(d.final));
  field(dl,'Programas',d.qty.map((n,i)=>n?dfNames[i]+' × '+n:null).filter(Boolean).join(' · '),true);
  field(dl,'Costo del proveedor',dfMoney(d.cost));
@@ -36,7 +36,7 @@ function dfCard(r,article,dl){
   };
  }
  if(d.state==='requested')add('Confirmar turno '+slot(d.requested),'approve');
- for(const t of Object.keys(slots))if(t!==d.requested&&t!==d.offer)add('Proponer turno '+slot(t),'propose',t);
+ for(const t of Object.keys(slots))if(t!==d.requested&&(t!==d.offer||d.offer_date))add('Proponer turno '+slot(t),'propose',t);
  add('Sin disponibilidad','reject');article.append(group);
 }
 let dfSeq=0;

@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-22: Telegram: proponer otra fecha en privadas (un toque o escribiéndola) y, en delfines, otro turno de la hoja o, si no hay, otro día (dolphin.offer_date). La fecha de delfines solo cambia cuando el cliente acepta; Bayahíbe solo lunes y jueves. Sin horas libres de recogida, por decisión del propietario. Página del cliente, correos y panel muestran el día propuesto en 6 idiomas.
 - 2026-12-22: OP-06: aprobar o rechazar privadas desde Telegram (botones en el aviso, /privadas y menú). Reutiliza las reglas del panel (manage_core); cada confirmación es de un solo uso, vence a los 10 minutos y queda en bt_notify.private_intents. El correo al cliente (booking-notices) sale en su idioma y con remitente por defecto. Prueba: tests/privadas-telegram.mjs.
 - 2026-12-22: Corregido: el panel cerraba la sesión porque faltaba permiso de lectura para policy_accepted_at, policy_version, dolphin y dolphin_fee. Regla: toda columna nueva que lea el panel necesita `grant select (columna) ... to authenticated` en la misma migración.
 - 2026-12-22: Panel: «Olvidé mi contraseña» (acceso.js), con enlace al correo, contraseña nueva de 12 caracteres o más y segundo paso si está activo. Requiere que Supabase Auth tenga https://beditours.com/admin-reservas en Redirect URLs.

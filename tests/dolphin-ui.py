@@ -106,6 +106,13 @@ with sync_playwright() as pw:
  info=page.inner_text('#df-details')
  assert '09:50' in info and '12:20' in info and '10:40' not in info and '13:10' not in info
  assert not page.is_visible('#pay')
+ d['offer_date']='2090-04-13'
+ page.click('#reload')
+ page.wait_for_function("document.getElementById('yes').textContent==='Aceptar el nuevo día'")
+ assert '13/04/2090' in page.inner_text('#df-details') and 'otro día' in page.inner_text('#df-state')
+ del d['offer_date']
+ page.click('#reload')
+ page.wait_for_function("document.getElementById('yes').textContent==='Aceptar el nuevo turno'")
  page.click('#yes')
  page.wait_for_selector('#pay')
  assert '12:20' in page.inner_text('#df-details') and '13:10' not in page.inner_text('#df-details')

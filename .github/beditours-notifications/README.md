@@ -35,3 +35,5 @@ Una sesión puede aparecer en varias páginas. Se cuentan sesiones iniciadas con
 ## Reservas privadas
 
 El aviso de una privada trae los botones Aprobar y Rechazar. `/privadas` muestra las que faltan por responder. Para aprobar hay que asignar una embarcación; la primera vez se escribe su código y después aparece como botón. Siempre se pide confirmación. Aprobar no cobra: envía al cliente el enlace del anticipo del 40 %.
+
+En una privada, «Proponer otra fecha» envía un correo al cliente; cuando diga que sí, se abre la reserva y se aprueba. En delfines, «Proponer otro turno o día» ofrece los demás turnos del hotel y, si ninguno sirve, otro día. El cliente acepta o rechaza desde su enlace.

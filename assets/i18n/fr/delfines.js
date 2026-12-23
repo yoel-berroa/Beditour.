@@ -15,6 +15,8 @@
  const paidLabels={requested:"Paiement reçu. Nous confirmerons votre créneau ou vous en proposerons un autre.",proposed:"Paiement reçu. Consultez le créneau alternatif.",confirmed:"Créneau confirmé et paiement vérifié",rejected:"Demande close. Nous vous rembourserons."};
  const cashLabels={requested:"Réservation reçue. Vous payez en espèces le jour de l’activité, à la prise en charge ou à l’arrivée au parc. Nous confirmerons votre créneau ou vous en proposerons un autre.",proposed:"Vérifiez le nouveau créneau avant d’accepter.",confirmed:"Créneau confirmé. Vous payez en espèces le jour de l’activité, à la prise en charge ou à l’arrivée au parc.",rejected:"Demande close sans frais"};
  const unpaid="Terminez le paiement. Nous confirmerons ensuite votre créneau ou vous en proposerons un autre.";
+ const newDay="Nous vous proposons un autre jour. Vérifiez-le avant d’accepter.",paidDay="Paiement reçu. Nous vous proposons un autre jour. Vérifiez-le avant d’accepter.",yesDay="Accepter le nouveau jour";
+ const yesTurn=$('yes').textContent;
  const pick="Prise en charge",shift="Créneau",alt="Alternative",choose="Sélectionnez un hôtel dans la liste.",badDate="Date fermée. Choisissez une autre date ou contactez-nous sur WhatsApp.",again="Actualisez le statut ou réessayez avec les mêmes données.";
  const money=n=>'US$'+Number(n).toLocaleString('en-US');
  const methods=Object.fromEntries(Array.from($('method').options,o=>[o.value,o.text]));
@@ -32,12 +34,12 @@
   try{
    const r=await api({action,track,rev:offer?.rev,slot:offer?.offer}),d=r.details;
    const turn=n=>slotName(n)+' · '+pickupTime(d.route.slots[n]);
-   $('df-state').textContent=r.reference+' · '+(r.paid?paidLabels[d.state]:d.method==='cash'?cashLabels[d.state]:d.state==='requested'?unpaid:labels[d.state]);
+   $('df-state').textContent=r.reference+' · '+(d.state==='proposed'&&d.offer_date?(r.paid?paidDay:newDay):r.paid?paidLabels[d.state]:d.method==='cash'?cashLabels[d.state]:d.state==='requested'?unpaid:labels[d.state]);
    $('df-details').textContent=[r.date.split('-').reverse().join('/'),r.hotel+' · '+d.route.meeting,
-    turn(d.final||d.requested),d.route.schedule_review&&d.state!=='confirmed'&&"Ancien horaire à vérifier avec le nouveau planning ; il sera confirmé avant paiement.",d.offer&&alt+' · '+turn(d.offer),
+    turn(d.final||d.requested),d.route.schedule_review&&d.state!=='confirmed'&&"Ancien horaire à vérifier avec le nouveau planning ; il sera confirmé avant paiement.",d.offer&&[alt,d.offer_date&&d.offer_date.split('-').reverse().join('/'),turn(d.offer)].filter(Boolean).join(' · '),
     ...d.qty.map((n,i)=>n&&names[i]+' × '+n),methods[d.method]+' · '+money(r.total)].filter(Boolean).join('\n');
    if(d.state==='proposed'){
-    $('yes').hidden=$('no').hidden=false;
+    $('yes').hidden=$('no').hidden=false;$('yes').textContent=d.offer_date?yesDay:yesTurn;
     $('yes').onclick=()=>follow('accept',d);
     $('no').onclick=()=>{if(confirm($('no').textContent+'?'))follow('decline',d)};
    }
