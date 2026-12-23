@@ -8322,6 +8322,48 @@
       "pt": "Li e aceito a política de cancelamento.",
       "it": "Ho letto e accetto la politica di cancellazione.",
       "de": "Ich habe die Stornierungsbedingungen gelesen und akzeptiere sie."
+    },
+    "¿Cuánto dura el viaje por carretera de Punta Cana a Bayahíbe?": {
+      "en": "How long is the drive from Punta Cana to Bayahíbe?",
+      "fr": "Combien de temps dure le trajet de Punta Cana à Bayahíbe ?",
+      "pt": "Quanto dura a viagem por estrada de Punta Cana a Bayahíbe?",
+      "it": "Quanto dura il viaggio su strada da Punta Cana a Bayahíbe?",
+      "de": "Wie lange dauert die Fahrt von Punta Cana nach Bayahíbe?"
+    },
+    "Alrededor de 1 hora. La hora de recogida depende de tu hotel.": {
+      "en": "About 1 hour. The pickup time depends on your hotel.",
+      "fr": "Environ 1 heure. L’heure de prise en charge dépend de votre hôtel.",
+      "pt": "Cerca de 1 hora. O horário de busca depende do seu hotel.",
+      "it": "Circa 1 ora. L’orario di prelievo dipende dal tuo hotel.",
+      "de": "Etwa 1 Stunde. Die Abholzeit hängt von Ihrem Hotel ab."
+    },
+    "¿Cuánto tiempo se está en Isla Catalina y a qué hora se regresa?": {
+      "en": "How long do you spend on Catalina Island and what time do you get back?",
+      "fr": "Combien de temps passe-t-on sur l’île Catalina et à quelle heure revient-on ?",
+      "pt": "Quanto tempo se fica na Ilha Catalina e a que horas se volta?",
+      "it": "Quanto tempo si resta sull’isola Catalina e a che ora si torna?",
+      "de": "Wie lange ist man auf der Insel Catalina und wann ist man zurück?"
+    },
+    "En la isla se está alrededor de 2 horas. Normalmente estamos de regreso en tierra entre las 4:00 y las 4:30 p. m.": {
+      "en": "You spend about 2 hours on the island. We are usually back on land between 4:00 and 4:30 p.m.",
+      "fr": "On passe environ 2 heures sur l’île. Nous sommes généralement de retour à terre entre 16 h 00 et 16 h 30.",
+      "pt": "Fica-se cerca de 2 horas na ilha. Normalmente estamos de volta em terra entre 16h00 e 16h30.",
+      "it": "Sull’isola si resta circa 2 ore. Di solito siamo di nuovo a terra tra le 16:00 e le 16:30.",
+      "de": "Auf der Insel ist man etwa 2 Stunden. Normalerweise sind wir zwischen 16:00 und 16:30 Uhr wieder an Land."
+    },
+    "¿A qué hora se sale y se regresa de Samaná?": {
+      "en": "What time does the Samaná excursion leave and return?",
+      "fr": "À quelle heure part et revient l’excursion à Samaná ?",
+      "pt": "A que horas se sai e se volta de Samaná?",
+      "it": "A che ora si parte e si torna da Samaná?",
+      "de": "Wann beginnt und endet der Ausflug nach Samaná?"
+    },
+    "Se sale alrededor de las 6:30 a 6:45 a. m. y se regresa entre las 6:30 y las 7:30 p. m. La hora exacta de recogida te la damos cuando sepamos tu hotel.": {
+      "en": "It leaves around 6:30 to 6:45 a.m. and returns between 6:30 and 7:30 p.m. We give you the exact pickup time once we know your hotel.",
+      "fr": "Départ vers 6 h 30 - 6 h 45 et retour entre 18 h 30 et 19 h 30. Nous vous donnons l’heure exacte de prise en charge dès que nous connaissons votre hôtel.",
+      "pt": "A saída é por volta das 6h30 às 6h45 e a volta entre 18h30 e 19h30. Informamos o horário exato de busca quando soubermos o seu hotel.",
+      "it": "Si parte verso le 6:30-6:45 e si torna tra le 18:30 e le 19:30. Ti diamo l’orario esatto di prelievo quando sappiamo il tuo hotel.",
+      "de": "Abfahrt ist gegen 6:30 bis 6:45 Uhr, Rückkehr zwischen 18:30 und 19:30 Uhr. Die genaue Abholzeit nennen wir Ihnen, sobald wir Ihr Hotel kennen."
     }
   },
   "dynamic": {

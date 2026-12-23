@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-22: Datos del propietario sobre Bayahíbe, Catalina y Samaná añadidos a preguntas frecuentes (6 idiomas) y a PREGUNTAS_GUIA.md; horarios de los turnos de Buggy pendientes.
 - 2026-12-22: El propietario acepta preguntas directas para completar artículos. Registro en .devcore/PREGUNTAS_GUIA.md; la tarea diaria pregunta ahí lo que falte y usa las respuestas.
 - 2026-12-22: El propietario pide un artículo diario: la tarea programada de Claude pasa de semanal a diaria (07:41 RD), máximo una guía nueva al día, sin publicar si no hay tema con datos verificables y con freno si las guías no obtienen impresiones.
 - 2026-12-22: Privadas: casilla obligatoria de la política de cancelación; el servidor la exige y guarda policy_accepted_at y policy_version (privadas-2026-12-22; el texto exacto está en este repositorio). Visible en el panel. Si cambia el texto de la política hay que cambiar la versión en create-reservation.

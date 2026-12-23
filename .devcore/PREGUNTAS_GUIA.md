@@ -4,14 +4,14 @@ Uso: la tarea diaria de artículos y cualquier sesión editorial. Solo informaci
 
 ## Pendientes
 
-- 2026-12-22 · ¿A qué hora, más o menos, empiezan las recogidas en Punta Cana para Saona?
-- 2026-12-22 · ¿Cuánto dura el viaje por carretera de Punta Cana a Bayahíbe?
-- 2026-12-22 · ¿A qué hora es cada uno de los 3 turnos de Buggy?
-- 2026-12-22 · Catalina: ¿a qué hora se regresa y cuánto tiempo libre hay en la isla?
-- 2026-12-22 · Samaná: ¿a qué hora se sale y a qué hora se llega de vuelta al hotel?
+- 2026-12-22 · ¿A qué hora es cada uno de los 3 turnos de Buggy? (El propietario dijo que lo dará más tarde; no insistir antes del 29-dic.)
 
 ## Respondidas
 
+- 2026-12-22 · Saona: la hora de recogida varía según el hotel; no publicar una hora.
+- 2026-12-22 · Punta Cana–Bayahíbe por carretera: alrededor de 1 hora.
+- 2026-12-22 · Catalina: alrededor de 2 horas en la isla; de regreso en tierra entre 4:00 y 4:30 p. m.
+- 2026-12-22 · Samaná: salida alrededor de 6:30 a 6:45 a. m. (hora exacta según hotel); regreso entre 6:30 y 7:30 p. m.
 - 2026-12-22 · Saona: de regreso en tierra (Bayahíbe) entre 4:30 y 5:30 p. m.
 - 2026-12-22 · Samaná: unas 2 horas de carretera de ida y 2 de regreso.
 - 2026-12-22 · Mal tiempo: se cambia la fecha; si no se puede, se devuelve el 100 % (las privadas tienen su propia regla, publicada en sus fichas).
