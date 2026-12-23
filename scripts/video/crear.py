@@ -42,7 +42,7 @@ def main():
   return
  import voz,musica
  from scipy.io import wavfile
- out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True);hoy=datetime.date.today().isoformat();vid=f'{clave}-{hoy}'
+ out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True);hoy=datetime.date.today().isoformat();vid=clave+datetime.datetime.now().strftime('-%Y%m%d-%H%M')
  a=0;voces=[]
  for e in spec['escenas']:
   v=voz.narrar(e['voz'],l);e['dur']=round(max(2.8,.5+len(v)/44100+(1.7 if e['escena']=='cierre' else .55))*FPS)/FPS;voces.append((a+.5,v));a+=e['dur']

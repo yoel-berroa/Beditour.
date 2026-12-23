@@ -48,7 +48,9 @@ def todos():
   if k=='_':continue
   for l in ('es','en'):
    g=v[l]
-   if any(d not in plano[l] for d in g['verifica']):continue
+   ficha=web/('en/' if l=='en' else '')/(v['ruta'].strip('/')+'.html')
+   datos=plano[l]+(' '+texto(re.sub(r'<(script|style)\b.*?</\1>',' ',ficha.read_text(),flags=re.S)) if ficha.exists() else '')
+   if any(d not in datos for d in g['verifica']):continue
    n=0;esc=[]
    for e in g['escenas']:
     e=dict(e)

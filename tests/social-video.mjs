@@ -5,10 +5,10 @@ const env={SUPABASE_URL:"https://project.invalid",SUPABASE_SERVICE_ROLE_KEY:"qa"
 let handler,manifest,isNew=true,stale=false,calls=[],finish;
 globalThis.Deno={env:{get:k=>env[k]},serve:f=>handler=f};
 globalThis.fetch=async(url,o={})=>{const u=String(url),b=typeof o.body==="string"?JSON.parse(o.body):o.body;calls.push([u,b,o.method]);
- if(u.endsWith("ultimo.json"))return manifest?Response.json(manifest):new Response("",{status:404});
+ if(u.endsWith("cola.json"))return manifest?Response.json([{...manifest,id:"viejo-es",archivo:"viejo-es.mp4"},manifest]):new Response("",{status:404});
  if(u.endsWith(".mp4")&&u.includes("/releases/download/videos-animados/"))return new Response(bytes);
  if(u.endsWith("/beditour_social_worker")){if(b.p_action==="finish")finish=b.p_result;return Response.json(b.p_action==="claim"?{probe:false,planned:0,mode:"autonomous"}:{ok:true})}
- if(u.endsWith("/beditour_social_video"))return Response.json(b.p_action==="check"?{new:isNew&&!!b.p_data.id,stale}:{ok:true,cuando:"el viernes 25/12 por la tarde"});
+ if(u.endsWith("/beditour_social_video"))return Response.json(b.p_action==="check"?{new:isNew&&!!b.p_data.id&&b.p_data.id!=="viejo-es",stale}:{ok:true,cuando:"el viernes 25/12 por la tarde"});
  if(u.includes("/storage/v1/"))return Response.json({ok:true});
  if(u.includes("api.telegram.org"))return Response.json({ok:true});
  if(u.includes("/rpc/"))return Response.json(null);
@@ -18,7 +18,7 @@ const run=async()=>{calls=[];finish=null;assert.equal((await handler(new Request
 const has=s=>calls.some(([u,b])=>u.includes(s)),reg=()=>calls.find(([u,b])=>u.endsWith("beditour_social_video")&&b.p_action==="register");
 await run();assert.ok(!has("sendVideo")&&!reg(),"sin manifiesto no hace nada");
 manifest={id:"samana-es-2026-12-23",archivo:"samana-es-2026-12-23.mp4",bytes:200000,sha256:sha,idioma:"es",tour:"Samaná",ruta:"/samana",titulo:"Samaná",caption:"Texto de prueba del video"};
-await run();assert.equal(reg()[1].p_data.digest,sha);const tg=calls.find(([u])=>u.includes("sendVideo"))[1];
+await run();assert.equal(reg()[1].p_data.digest,sha);assert.equal(reg()[1].p_data.id,manifest.id);const tg=calls.find(([u])=>u.includes("sendVideo"))[1];
 assert.match(tg.get("caption"),/viernes 25\/12/);const cb=JSON.parse(tg.get("reply_markup")).inline_keyboard[0][0].callback_data;assert.ok(cb.startsWith("stexclude:")&&cb.length<=64);assert.equal(finish.creative.format,"animated");assert.ok(!has("graph.facebook.com"));
 isNew=false;await run();assert.ok(!has("sendVideo")&&!reg(),"no se repite");
 isNew=true;manifest={...manifest,sha256:"0".repeat(64)};await run();assert.ok(!reg()&&!has("sendVideo")&&!has("/storage/"),"huella distinta: se descarta");

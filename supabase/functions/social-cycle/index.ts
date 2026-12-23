@@ -300,11 +300,12 @@ async function videoRPC(ticket:string,action:string,data:object={}){
 async function animatedVideo(ticket:string){
  let path="";
  try{
-  const m=await fetch(VIDEOS+"ultimo.json",{signal:AbortSignal.timeout(10000)}).then(r=>r.ok?r.json():null).catch(()=>null);
-  const valid=m&&/^[a-z0-9-]{3,90}$/.test(m.id)&&m.archivo===m.id+".mp4"&&/^[0-9a-f]{64}$/.test(m.sha256)&&typeof m.caption==="string"&&m.bytes>1e5&&m.bytes<=19e6;
-  const q=await videoRPC(ticket,"check",{id:valid?m.id:""});
+  const cola=await fetch(VIDEOS+"cola.json",{signal:AbortSignal.timeout(10000)}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const buenos=(Array.isArray(cola)?cola.slice(-6):[]).filter((m:any)=>m&&/^[a-z0-9-]{3,90}$/.test(m.id)&&m.archivo===m.id+".mp4"&&/^[0-9a-f]{64}$/.test(m.sha256)&&typeof m.caption==="string"&&m.bytes>1e5&&m.bytes<=19e6);
+  let m:any=null,q=await videoRPC(ticket,"check",{id:""});
   if(q?.stale){await telegramNote("⚠️ Hace más de 6 días que no entra un video animado. Pídele a Claude que revise la tarea «Videos animados» de GitHub.");}
-  if(!valid||!q?.new)return {status:"idle"};
+  for(const v of buenos)if((await videoRPC(ticket,"check",{id:v.id}))?.new){m=v;break}
+  if(!m)return {status:"idle"};
   const r=await fetch(VIDEOS+m.archivo,{signal:AbortSignal.timeout(40000)});if(!r.ok)throw Error("video_download");
   const bytes=new Uint8Array(await r.arrayBuffer());
   const hash=[...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(b=>b.toString(16).padStart(2,"0")).join("");
@@ -313,7 +314,7 @@ async function animatedVideo(ticket:string){
   await storage("/object/"+bucket+"/"+path,"POST",bytes,"video/mp4");
   const d=await videoRPC(ticket,"register",{id:m.id,media:key,bytes:bytes.length,digest:hash,language:m.idioma,tour:m.tour,route:m.ruta,title:m.titulo,caption:m.caption});
   if(!d?.ok)throw Error("video_register");path="";
-  const sent=await sendToOwner(bytes,true,m.caption,"🎬 Video animado nuevo. Se publica solo en Instagram y Facebook "+d.cuando+".\n📲 Descárgalo para TikTok y tus estados de WhatsApp; mantén pulsado el texto para copiarlo.",[[{text:"🚫 No publicarlo",callback_data:"stexclude:"+key}]]);
+  const sent=await sendToOwner(bytes,true,m.caption,(d.reemplaza?"🎬 Video corregido: reemplaza al anterior.":"🎬 Video animado nuevo.")+" Se publica solo en Instagram y Facebook "+d.cuando+".\n📲 Descárgalo para TikTok y tus estados de WhatsApp; mantén pulsado el texto para copiarlo.",[[{text:"🚫 No publicarlo",callback_data:"stexclude:"+key}]]);
   if(sent)try{await cleanupRPC(ticket,{p_action:"sent",p_path:key+".mp4"})}catch{}
   return {status:"ready",format:"animated",bytes:bytes.length,sent};
  }catch{

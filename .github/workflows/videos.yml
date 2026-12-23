@@ -50,7 +50,10 @@ jobs:
           cd salida
           if [ "$GITHUB_EVENT_NAME" = push ] && grep -q '^prueba ' ../scripts/video/SOLICITUD; then mv *.mp4 prueba.mp4; cp ultimo.json prueba.json; gh release upload videos-animados prueba.mp4 prueba.json --clobber; exit 0; fi
           gh release upload videos-animados *.mp4 --clobber
-          gh release upload videos-animados ultimo.json historial.json --clobber
+          # Cola: si salen dos videos en la misma hora, no se pierde ninguno.
+          gh release download videos-animados -p cola.json -O antes.json 2>/dev/null || gh release download videos-animados -p ultimo.json -O antes.json 2>/dev/null || echo '[]' > antes.json
+          jq -s '((.[0]|if type=="array" then . else [.] end)+[.[1]|del(.dice,.oido)])|.[-6:]' antes.json ultimo.json > cola.json
+          gh release upload videos-animados ultimo.json historial.json cola.json --clobber
           gh release view videos-animados --json assets --jq '[.assets[]|select(.name|endswith(".mp4"))]|sort_by(.createdAt)|reverse|.[9:][].name' | while read -r f; do gh release delete-asset videos-animados "$f" -y; done
       - name: Diagnóstico
         if: failure()
