@@ -129,3 +129,5 @@
 - 2026-12-23T13:15:00-04:00 — Primera lectura real de Bing correcta (45 consultas). Filtro ajustado con esos datos: fuera hoteles, otras Catalinas y otros Santo Domingo; las frases generales solo entran si indican una actividad o decisión de viaje.
 
 - 2026-12-23T13:30:00-04:00 — Precios de las nueve excursiones en datos estructurados (TouristTrip.offers y Product), seis idiomas, iguales a los visibles y comprobados en tests/catalog.py: al cambiar un precio hay que cambiarlo también ahí. Sin estrellas ni reseñas: las actuales vienen de Google y su política impide marcarlas en la web propia.
+
+- 2026-12-23T13:45:00-04:00 — Publicación semanal para la ficha de Google (orden del propietario): cada lunes a las 9:00 (RD) llegan por Telegram foto propia, texto en español e inglés sin precios y enlace; la sube él. 12 temas y 36 fotos en rotación (maps.ts).

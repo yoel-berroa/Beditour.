@@ -1,6 +1,7 @@
 import {question} from "./reviews.ts";
 import {bookingReport} from "./embudo.ts";
 import {collect} from "./busquedas.ts";
+import {pick,messages} from "./maps.ts";
 import {balanceTelegram,balanceMail} from "./saldo.ts";
 const env=k=>Deno.env.get(k)?.trim()||"";
 const rawToken=env("TELEGRAM_BOT_TOKEN"),rawChat=env("TELEGRAM_CHAT_ID");
@@ -208,8 +209,17 @@ async function sendFunnel(){
  // Un resultado incierto cuenta como enviado para no duplicar el informe.
  return {sent:r.ok||!r.status||r.status>=500};
 }
+async function sendMaps(){
+ const p=pick(),m=messages(p);
+ // Sin protección: el propietario necesita guardar la foto y copiar el texto.
+ const photo=await tg("sendPhoto",{chat_id:chat,photo:p.photo,caption:m.caption});
+ if(photo.status>=400&&photo.status<500)return {sent:false,step:"photo"};
+ const text=await tg("sendMessage",{chat_id:chat,text:m.text,parse_mode:"HTML",link_preview_options:{is_disabled:true}});
+ return {sent:text.ok||!text.status||text.status>=500,step:"text"};
+}
 async function work(job){
  if(job.kind==="funnel")return sendFunnel();
+ if(job.kind==="maps")return sendMaps();
  if(job.kind==="keywords"){
   const {rows,...state}=await collect(env("BING_WEBMASTER_KEY"));
   return {...state,saved:rows.length?await db("keywords",{p_rows:rows}):0};
