@@ -8504,6 +8504,363 @@
       "pt": "PayPal",
       "it": "PayPal",
       "de": "PayPal"
+    },
+    "Ver ballenas en Samaná desde Punta Cana: cuándo ir y cómo es el día": {
+      "en": "Whale watching in Samaná from Punta Cana: when to go and what the day is like",
+      "fr": "Voir les baleines à Samaná depuis Punta Cana : quand partir et comment se passe la journée",
+      "pt": "Ver baleias em Samaná saindo de Punta Cana: quando ir e como é o dia",
+      "it": "Vedere le balene a Samaná da Punta Cana: quando andare e come si svolge la giornata",
+      "de": "Wale beobachten in Samaná ab Punta Cana: wann es sich anbietet und wie der Tag abläuft"
+    },
+    "Ballenas en Samaná desde Punta Cana: fechas y plan | Beditour": {
+      "en": "Samaná whale watching from Punta Cana: dates and plan | Beditour",
+      "fr": "Baleines à Samaná depuis Punta Cana : dates et programme | Beditour",
+      "pt": "Baleias em Samaná desde Punta Cana: datas e roteiro | Beditour",
+      "it": "Balene a Samaná da Punta Cana: date e programma | Beditour",
+      "de": "Wale in Samaná ab Punta Cana: Termine und Ablauf | Beditour"
+    },
+    "Fechas de la temporada, precios con y sin ballenas, el día paso a paso y consejos para elegir la fecha si te alojas en Punta Cana.": {
+      "en": "Season dates, prices with and without whales, the day step by step and tips for choosing your date if you are staying in Punta Cana.",
+      "fr": "Dates de la saison, prix avec et sans baleines, déroulé de la journée et conseils pour choisir votre date si vous logez à Punta Cana.",
+      "pt": "Datas da temporada, preços com e sem baleias, o dia passo a passo e dicas para escolher a data se você está hospedado em Punta Cana.",
+      "it": "Date della stagione, prezzi con e senza balene, la giornata passo dopo passo e consigli per scegliere la data se alloggi a Punta Cana.",
+      "de": "Saisontermine, Preise mit und ohne Wale, der Tag Schritt für Schritt und Tipps zur Wahl des Datums, wenn Sie in Punta Cana wohnen."
+    },
+    "Si estás en Punta Cana entre el 15 de enero y el 30 de marzo, puedes salir a buscar ballenas jorobadas en la bahía de Samaná en una excursión de un día, de lunes a sábado. Con nosotros cuesta US$125 por adulto (desde 9 años) y US$70 por niño de 4 a 8 años; de 0 a 3 años no pagan. El resto del año hacemos el mismo recorrido sin el avistamiento, por US$105 y US$65.": {
+      "en": "If you are in Punta Cana between 15 January and 30 March, you can go looking for humpback whales in Samaná Bay on a day trip, Monday to Saturday. With us it costs US$125 per adult (age 9 and over) and US$70 per child aged 4 to 8; ages 0 to 3 go free. The rest of the year we run the same route without whale watching, for US$105 and US$65.",
+      "fr": "Si vous êtes à Punta Cana entre le 15 janvier et le 30 mars, vous pouvez partir à la recherche des baleines à bosse dans la baie de Samaná lors d’une excursion d’une journée, du lundi au samedi. Avec nous, elle coûte 125 US$ par adulte (dès 9 ans) et 70 US$ par enfant de 4 à 8 ans ; c’est gratuit de 0 à 3 ans. Le reste de l’année, le parcours est le même sans l’observation, à 105 US$ et 65 US$.",
+      "pt": "Se você estiver em Punta Cana entre 15 de janeiro e 30 de março, pode sair em busca das baleias-jubarte na baía de Samaná em um passeio de um dia, de segunda a sábado. Conosco custa US$125 por adulto (a partir de 9 anos) e US$70 por criança de 4 a 8 anos; de 0 a 3 anos não pagam. No resto do ano fazemos o mesmo roteiro sem a observação, por US$105 e US$65.",
+      "it": "Se sei a Punta Cana tra il 15 gennaio e il 30 marzo, puoi andare alla ricerca delle megattere nella baia di Samaná con un’escursione di un giorno, dal lunedì al sabato. Con noi costa US$125 per adulto (dai 9 anni) e US$70 per bambino dai 4 agli 8 anni; da 0 a 3 anni è gratis. Nel resto dell’anno facciamo lo stesso percorso senza l’avvistamento, a US$105 e US$65.",
+      "de": "Wenn Sie zwischen dem 15. Januar und dem 30. März in Punta Cana sind, können Sie bei einem Tagesausflug von Montag bis Samstag in der Bucht von Samaná nach Buckelwalen Ausschau halten. Bei uns kostet er 125 US$ pro Erwachsenem (ab 9 Jahren) und 70 US$ pro Kind von 4 bis 8 Jahren; von 0 bis 3 Jahren ist er kostenlos. Im übrigen Jahr fahren wir dieselbe Route ohne Walbeobachtung für 105 US$ und 65 US$."
+    },
+    "¿Por qué hay ballenas en Samaná en invierno?": {
+      "en": "Why are there whales in Samaná in winter?",
+      "fr": "Pourquoi y a-t-il des baleines à Samaná en hiver ?",
+      "pt": "Por que há baleias em Samaná no inverno?",
+      "it": "Perché ci sono balene a Samaná in inverno?",
+      "de": "Warum gibt es im Winter Wale in Samaná?"
+    },
+    "Las jorobadas llegan cada año desde el Atlántico Norte a las aguas cálidas del Caribe, entre diciembre y marzo, para aparearse y tener a sus crías. La bahía de Samaná es una de sus zonas de concentración y forma parte del Santuario de Mamíferos Marinos Bancos de la Plata y la Navidad, según el": {
+      "en": "Every year, between December and March, humpbacks travel from the North Atlantic to the warm waters of the Caribbean to mate and raise their calves. Samaná Bay is one of the areas where they gather and is part of the Silver and Navidad Banks Marine Mammal Sanctuary, according to the",
+      "fr": "Chaque année, entre décembre et mars, les baleines à bosse quittent l’Atlantique Nord pour les eaux chaudes des Caraïbes, où elles s’accouplent et élèvent leurs petits. La baie de Samaná est l’une de leurs zones de rassemblement et fait partie du sanctuaire de mammifères marins des bancs de la Plata et de la Navidad, selon le",
+      "pt": "Todos os anos, entre dezembro e março, as jubartes vêm do Atlântico Norte para as águas quentes do Caribe para acasalar e criar seus filhotes. A baía de Samaná é uma de suas áreas de concentração e faz parte do Santuário de Mamíferos Marinhos Bancos de la Plata y la Navidad, segundo o",
+      "it": "Ogni anno, tra dicembre e marzo, le megattere arrivano dal Nord Atlantico nelle acque calde dei Caraibi per accoppiarsi e allevare i piccoli. La baia di Samaná è una delle zone in cui si concentrano e fa parte del Santuario dei mammiferi marini Bancos de la Plata y la Navidad, secondo il",
+      "de": "Jedes Jahr ziehen die Buckelwale zwischen Dezember und März aus dem Nordatlantik in die warmen Gewässer der Karibik, um sich zu paaren und ihre Kälber aufzuziehen. Die Bucht von Samaná ist eines ihrer Sammelgebiete und gehört zum Meeressäuger-Schutzgebiet Bancos de la Plata y la Navidad, so der"
+    },
+    "plan de manejo del santuario": {
+      "en": "sanctuary management plan",
+      "fr": "plan de gestion du sanctuaire",
+      "pt": "plano de manejo do santuário",
+      "it": "piano di gestione del santuario",
+      "de": "Managementplan des Schutzgebiets"
+    },
+    "¿Qué cambia con ballenas y sin ballenas?": {
+      "en": "What changes with and without whales?",
+      "fr": "Avec ou sans baleines : qu’est-ce qui change ?",
+      "pt": "O que muda com e sem baleias?",
+      "it": "Cosa cambia con e senza balene?",
+      "de": "Was ändert sich mit und ohne Wale?"
+    },
+    "Con ballenas": {
+      "en": "With whales",
+      "fr": "Avec baleines",
+      "pt": "Com baleias",
+      "it": "Con balene",
+      "de": "Mit Walen"
+    },
+    "Sin ballenas": {
+      "en": "Without whales",
+      "fr": "Sans baleines",
+      "pt": "Sem baleias",
+      "it": "Senza balene",
+      "de": "Ohne Wale"
+    },
+    "La misma excursión en dos épocas del año": {
+      "en": "The same tour at two times of year",
+      "fr": "La même excursion à deux périodes de l’année",
+      "pt": "O mesmo passeio em duas épocas do ano",
+      "it": "La stessa escursione in due periodi dell’anno",
+      "de": "Derselbe Ausflug zu zwei Jahreszeiten"
+    },
+    "Qué comparar": {
+      "en": "What to compare",
+      "fr": "À comparer",
+      "pt": "O que comparar",
+      "it": "Cosa confrontare",
+      "de": "Vergleich"
+    },
+    "Fechas": {
+      "en": "Dates",
+      "fr": "Dates",
+      "pt": "Datas",
+      "it": "Date",
+      "de": "Termine"
+    },
+    "Adulto (9+ años)": {
+      "en": "Adult (age 9+)",
+      "fr": "Adulte (9 ans et +)",
+      "pt": "Adulto (9+ anos)",
+      "it": "Adulto (9+ anni)",
+      "de": "Erwachsene (ab 9 Jahren)"
+    },
+    "Niño de 4 a 8 años": {
+      "en": "Child aged 4 to 8",
+      "fr": "Enfant de 4 à 8 ans",
+      "pt": "Criança de 4 a 8 anos",
+      "it": "Bambino da 4 a 8 anni",
+      "de": "Kind von 4 bis 8 Jahren"
+    },
+    "Dos adultos y un niño de 6 años": {
+      "en": "Two adults and a 6-year-old",
+      "fr": "Deux adultes et un enfant de 6 ans",
+      "pt": "Dois adultos e uma criança de 6 anos",
+      "it": "Due adulti e un bambino di 6 anni",
+      "de": "Zwei Erwachsene und ein 6-jähriges Kind"
+    },
+    "Salto El Limón, pueblo y Cayo Levantado": {
+      "en": "El Limón waterfall, town and Cayo Levantado",
+      "fr": "Cascade El Limón, ville et Cayo Levantado",
+      "pt": "Cachoeira El Limón, cidade e Cayo Levantado",
+      "it": "Cascata El Limón, paese e Cayo Levantado",
+      "de": "Wasserfall El Limón, Ort und Cayo Levantado"
+    },
+    "Incluidos": {
+      "en": "Included",
+      "fr": "Inclus",
+      "pt": "Incluídos",
+      "it": "Inclusi",
+      "de": "Inklusive"
+    },
+    "¿Cómo se reparte el día?": {
+      "en": "How is the day organised?",
+      "fr": "Comment se déroule la journée ?",
+      "pt": "Como é dividido o dia?",
+      "it": "Come si svolge la giornata?",
+      "de": "Wie läuft der Tag ab?"
+    },
+    "Es un día largo: unas 12 a 13 horas entre la salida y el regreso, con unas 2 horas de carretera por la mañana y otras 2 por la tarde. En temporada, las ballenas van al principio, justo después de embarcar.": {
+      "en": "It is a long day: around 12 to 13 hours from departure to return, with about 2 hours on the road in the morning and another 2 in the afternoon. In season, the whales come first, right after boarding.",
+      "fr": "C’est une longue journée : environ 12 à 13 heures entre le départ et le retour, avec près de 2 heures de route le matin et 2 autres en fin de journée. En saison, les baleines passent en premier, juste après l’embarquement.",
+      "pt": "É um dia longo: cerca de 12 a 13 horas entre a saída e a volta, com umas 2 horas de estrada pela manhã e outras 2 à tarde. Na temporada, as baleias vêm primeiro, logo após o embarque.",
+      "it": "È una giornata lunga: circa 12-13 ore tra partenza e rientro, con circa 2 ore di strada al mattino e altre 2 nel pomeriggio. In stagione le balene vengono per prime, subito dopo l’imbarco.",
+      "de": "Es ist ein langer Tag: etwa 12 bis 13 Stunden von der Abfahrt bis zur Rückkehr, mit rund 2 Stunden Fahrt am Morgen und weiteren 2 am Nachmittag. In der Saison stehen die Wale am Anfang, direkt nach dem Ablegen."
+    },
+    "Salida de Punta Cana, alrededor de las 6:30 a 6:45 a. m. Te damos la hora exacta de recogida cuando sabemos tu hotel.": {
+      "en": "Departure from Punta Cana at around 6:30 to 6:45 a.m. We give you the exact pick-up time once we know your hotel.",
+      "fr": "Départ de Punta Cana vers 6 h 30 – 6 h 45. Nous vous donnons l’heure exacte de prise en charge dès que nous connaissons votre hôtel.",
+      "pt": "Saída de Punta Cana por volta das 6h30 às 6h45. Informamos o horário exato quando sabemos o seu hotel.",
+      "it": "Partenza da Punta Cana verso le 6:30-6:45. Ti comunichiamo l’orario esatto quando sappiamo qual è il tuo hotel.",
+      "de": "Abfahrt in Punta Cana gegen 6:30 bis 6:45 Uhr. Die genaue Abholzeit nennen wir Ihnen, sobald wir Ihr Hotel kennen."
+    },
+    "Desayuno incluido en el muelle turístico de Cañitas, antes de embarcar.": {
+      "en": "Breakfast, included, at the Cañitas tourist pier before boarding.",
+      "fr": "Petit-déjeuner inclus à l’embarcadère touristique de Cañitas, avant de monter à bord.",
+      "pt": "Café da manhã incluído no píer turístico de Cañitas, antes do embarque.",
+      "it": "Colazione inclusa al molo turistico di Cañitas, prima dell’imbarco.",
+      "de": "Frühstück (inklusive) am Touristenpier von Cañitas vor dem Einsteigen."
+    },
+    "Búsqueda de ballenas en la bahía, solo del 15 de enero al 30 de marzo.": {
+      "en": "Looking for whales in the bay, only from 15 January to 30 March.",
+      "fr": "Recherche des baleines dans la baie, uniquement du 15 janvier au 30 mars.",
+      "pt": "Busca das baleias na baía, somente de 15 de janeiro a 30 de março.",
+      "it": "Ricerca delle balene nella baia, solo dal 15 gennaio al 30 marzo.",
+      "de": "Suche nach Walen in der Bucht, nur vom 15. Januar bis 30. März."
+    },
+    "Paseo en camión safari por el pueblo de Samaná y sus casitas de colores.": {
+      "en": "Safari truck ride through the town of Samaná and its colourful little houses.",
+      "fr": "Balade en camion safari dans la ville de Samaná et ses maisonnettes colorées.",
+      "pt": "Passeio de caminhão safári pela cidade de Samaná e suas casinhas coloridas.",
+      "it": "Giro in camion safari per il paese di Samaná e le sue casette colorate.",
+      "de": "Fahrt im Safari-Truck durch den Ort Samaná mit seinen bunten Häuschen."
+    },
+    "Salto El Limón: llegas a caballo o a pie, como prefieras, y pasamos allí unos 25 minutos.": {
+      "en": "El Limón waterfall: you get there on horseback or on foot, as you prefer, and we spend about 25 minutes there.",
+      "fr": "Cascade El Limón : vous y allez à cheval ou à pied, selon votre préférence, et nous y restons environ 25 minutes.",
+      "pt": "Cachoeira El Limón: você chega a cavalo ou a pé, como preferir, e ficamos ali uns 25 minutos.",
+      "it": "Cascata El Limón: ci arrivi a cavallo o a piedi, come preferisci, e restiamo lì circa 25 minuti.",
+      "de": "Wasserfall El Limón: Sie erreichen ihn nach Wunsch zu Pferd oder zu Fuß, und wir bleiben etwa 25 Minuten."
+    },
+    "Almuerzo buffet incluido, con opciones para vegetarianos.": {
+      "en": "Buffet lunch included, with vegetarian options.",
+      "fr": "Déjeuner buffet inclus, avec des options végétariennes.",
+      "pt": "Almoço em bufê incluído, com opções para vegetarianos.",
+      "it": "Pranzo a buffet incluso, con opzioni vegetariane.",
+      "de": "Mittagsbuffet inklusive, auch mit vegetarischen Speisen."
+    },
+    "Playa en Cayo Levantado, también llamado Isla Bacardí.": {
+      "en": "Beach time on Cayo Levantado, also known as Bacardi Island.",
+      "fr": "Plage à Cayo Levantado, aussi appelée île Bacardi.",
+      "pt": "Praia em Cayo Levantado, também chamada de Ilha Bacardi.",
+      "it": "Spiaggia a Cayo Levantado, detta anche Isola Bacardi.",
+      "de": "Strandzeit auf Cayo Levantado, auch Bacardi-Insel genannt."
+    },
+    "Regreso a Punta Cana entre las 6:30 y las 7:30 p. m.": {
+      "en": "Return to Punta Cana between 6:30 and 7:30 p.m.",
+      "fr": "Retour à Punta Cana entre 18 h 30 et 19 h 30.",
+      "pt": "Volta a Punta Cana entre 18h30 e 19h30.",
+      "it": "Rientro a Punta Cana tra le 18:30 e le 19:30.",
+      "de": "Rückkehr nach Punta Cana zwischen 18:30 und 19:30 Uhr."
+    },
+    "¿Qué día de tus vacaciones conviene elegir?": {
+      "en": "Which day of your holiday should you choose?",
+      "fr": "Quel jour de vos vacances choisir ?",
+      "pt": "Que dia das férias é melhor escolher?",
+      "it": "Quale giorno della vacanza scegliere?",
+      "de": "Welcher Urlaubstag eignet sich am besten?"
+    },
+    "Resérvala para los primeros días del viaje. Si el tiempo obliga a cancelar, te proponemos otra fecha y te quedará margen; si no puedes cambiarla y ya pagaste, te devolvemos el 100 %.": {
+      "en": "Book it for the first days of your trip. If the weather forces us to cancel, we offer you another date and you will still have room to move it; if you cannot change it and have already paid, we refund 100%.",
+      "fr": "Réservez-la pour les premiers jours du séjour. Si la météo nous oblige à annuler, nous vous proposons une autre date et il vous restera de la marge ; si vous ne pouvez pas changer et que vous avez déjà payé, nous vous remboursons à 100 %.",
+      "pt": "Reserve para os primeiros dias da viagem. Se o tempo obrigar a cancelar, propomos outra data e você ainda terá margem; se não puder mudar e já tiver pago, devolvemos 100%.",
+      "it": "Prenotala per i primi giorni del viaggio. Se il maltempo ci costringe ad annullare, ti proponiamo un’altra data e avrai ancora margine; se non puoi cambiarla e hai già pagato, ti rimborsiamo il 100%.",
+      "de": "Buchen Sie ihn für die ersten Urlaubstage. Müssen wir wetterbedingt absagen, schlagen wir Ihnen ein anderes Datum vor und Sie haben noch Spielraum; können Sie nicht verschieben und haben schon bezahlt, erstatten wir 100 %."
+    },
+    "Descarta los domingos, porque no hay salida. En 2027, el 15 de enero cae en viernes: es nuestra primera fecha con ballenas.": {
+      "en": "Rule out Sundays, as there is no departure. In 2027, 15 January falls on a Friday: it is our first date with whale watching.",
+      "fr": "Écartez le dimanche : il n’y a pas de départ. En 2027, le 15 janvier tombe un vendredi : c’est notre première date avec observation des baleines.",
+      "pt": "Descarte os domingos, porque não há saída. Em 2027, 15 de janeiro cai em uma sexta-feira: é a nossa primeira data com observação de baleias.",
+      "it": "Escludi la domenica, perché non ci sono partenze. Nel 2027 il 15 gennaio cade di venerdì: è la nostra prima data con avvistamento delle balene.",
+      "de": "Sonntage scheiden aus, da es keine Abfahrt gibt. 2027 fällt der 15. Januar auf einen Freitag: Das ist unser erster Termin mit Walbeobachtung."
+    },
+    "No la pongas el día de tu vuelo ni con planes temprano esa noche: el regreso puede ser a las 7:30 p. m.": {
+      "en": "Do not plan it for the day of your flight or with early evening plans: you may not be back until 7:30 p.m.",
+      "fr": "Ne la prévoyez pas le jour de votre vol ni avant une soirée qui commence tôt : le retour peut se faire à 19 h 30.",
+      "pt": "Não marque para o dia do seu voo nem com planos cedo naquela noite: a volta pode ser às 19h30.",
+      "it": "Non metterla nel giorno del volo né prima di una serata che inizia presto: il rientro può essere alle 19:30.",
+      "de": "Legen Sie ihn nicht auf Ihren Abflugtag und planen Sie für den frühen Abend nichts: Die Rückkehr kann erst um 19:30 Uhr sein."
+    },
+    "Ver ballenas no se puede garantizar en ninguna fecha: depende del mar y de los animales. Elige esta excursión si también te apetecen la cascada y la playa, no solo por el avistamiento.": {
+      "en": "Seeing whales cannot be guaranteed on any date: it depends on the sea and on the animals. Choose this tour if you also fancy the waterfall and the beach, not only for the whales.",
+      "fr": "Aucune date ne garantit de voir des baleines : cela dépend de la mer et des animaux. Choisissez cette excursion si la cascade et la plage vous tentent aussi, pas seulement pour les baleines.",
+      "pt": "Não é possível garantir que você verá baleias em nenhuma data: depende do mar e dos animais. Escolha este passeio se também quiser a cachoeira e a praia, não só pela observação.",
+      "it": "In nessuna data si può garantire di vedere le balene: dipende dal mare e dagli animali. Scegli questa escursione se ti attirano anche la cascata e la spiaggia, non solo per l’avvistamento.",
+      "de": "Walsichtungen lassen sich an keinem Datum garantieren: Sie hängen vom Meer und von den Tieren ab. Wählen Sie diesen Ausflug, wenn Sie auch Wasserfall und Strand reizen, nicht nur wegen der Wale."
+    },
+    "¿Por qué el barco no se acerca más?": {
+      "en": "Why doesn’t the boat get closer?",
+      "fr": "Pourquoi le bateau ne s’approche-t-il pas davantage ?",
+      "pt": "Por que o barco não chega mais perto?",
+      "it": "Perché la barca non si avvicina di più?",
+      "de": "Warum fährt das Boot nicht näher heran?"
+    },
+    "Porque la observación está regulada. Las normas difundidas para la temporada 2021, por ejemplo, fijaban 80 metros de distancia con las madres y sus crías y 50 metros con las demás, un máximo de tres barcos observando a la vez y 30 minutos por observación (20 con una cría). En la bahía tampoco se permitía nadar con ellas. Puedes leerlas en": {
+      "en": "Because whale watching is regulated. The rules published for the 2021 season, for example, set a distance of 80 metres from mothers with calves and 50 metres from other whales, a maximum of three boats watching at once and 30 minutes per sighting (20 with a calf). Swimming with them in the bay was not allowed either. You can read them in",
+      "fr": "Parce que l’observation est réglementée. Les règles diffusées pour la saison 2021, par exemple, fixaient une distance de 80 mètres avec les mères et leurs petits et de 50 mètres avec les autres, un maximum de trois bateaux en même temps et 30 minutes par observation (20 avec un baleineau). Il n’était pas non plus permis de nager avec elles dans la baie. Vous pouvez les lire dans",
+      "pt": "Porque a observação é regulamentada. As normas divulgadas para a temporada de 2021, por exemplo, fixavam 80 metros de distância das mães com filhotes e 50 metros das demais, no máximo três barcos observando ao mesmo tempo e 30 minutos por observação (20 com filhote). Na baía também não era permitido nadar com elas. Você pode lê-las no",
+      "it": "Perché l’osservazione è regolamentata. Le norme diffuse per la stagione 2021, per esempio, fissavano 80 metri di distanza dalle madri con i piccoli e 50 metri dalle altre, un massimo di tre barche in osservazione contemporanea e 30 minuti per osservazione (20 con un piccolo). Nella baia non era permesso nemmeno nuotare con loro. Puoi leggerle su",
+      "de": "Weil die Walbeobachtung geregelt ist. Die für die Saison 2021 veröffentlichten Regeln sahen zum Beispiel 80 Meter Abstand zu Müttern mit Kälbern und 50 Meter zu den übrigen Walen vor, höchstens drei Boote gleichzeitig und 30 Minuten pro Beobachtung (20 bei einem Kalb). Auch das Schwimmen mit ihnen war in der Bucht nicht erlaubt. Nachzulesen bei"
+    },
+    "Dominican Today": {
+      "en": "Dominican Today",
+      "fr": "Dominican Today",
+      "pt": "Dominican Today",
+      "it": "Dominican Today",
+      "de": "Dominican Today"
+    },
+    "Las autoridades pueden actualizarlas cada temporada. Para la de 2026, el Ministerio de Medio Ambiente anunció 46 permisos, según": {
+      "en": "The authorities may update them each season. For 2026, the Ministry of Environment announced 46 permits, according to",
+      "fr": "Les autorités peuvent les actualiser à chaque saison. Pour 2026, le ministère de l’Environnement a annoncé 46 permis, selon",
+      "pt": "As autoridades podem atualizá-las a cada temporada. Para a de 2026, o Ministério do Meio Ambiente anunciou 46 licenças, segundo o",
+      "it": "Le autorità possono aggiornarle ogni stagione. Per il 2026 il Ministero dell’Ambiente ha annunciato 46 permessi, secondo",
+      "de": "Die Behörden können sie jede Saison anpassen. Für 2026 kündigte das Umweltministerium 46 Genehmigungen an, berichtet"
+    },
+    "Diario Libre": {
+      "en": "Diario Libre",
+      "fr": "Diario Libre",
+      "pt": "Diario Libre",
+      "it": "Diario Libre",
+      "de": "Diario Libre"
+    },
+    "Qué llevar para la bahía, la cascada y la playa": {
+      "en": "What to bring for the bay, the waterfall and the beach",
+      "fr": "Quoi emporter pour la baie, la cascade et la plage",
+      "pt": "O que levar para a baía, a cachoeira e a praia",
+      "it": "Cosa portare per la baia, la cascata e la spiaggia",
+      "de": "Was Sie für Bucht, Wasserfall und Strand mitnehmen sollten"
+    },
+    "Para el barco: una bolsa impermeable para el teléfono o la cámara.": {
+      "en": "For the boat: a waterproof bag for your phone or camera.",
+      "fr": "Pour le bateau : une pochette étanche pour le téléphone ou l’appareil photo.",
+      "pt": "Para o barco: uma bolsa impermeável para o celular ou a câmera.",
+      "it": "Per la barca: una borsa impermeabile per il telefono o la fotocamera.",
+      "de": "Fürs Boot: eine wasserdichte Tasche für Handy oder Kamera."
+    },
+    "Para el camino a la cascada: calzado cómodo que puedas mojar.": {
+      "en": "For the way to the waterfall: comfortable shoes that can get wet.",
+      "fr": "Pour le chemin de la cascade : des chaussures confortables qui peuvent être mouillées.",
+      "pt": "Para o caminho até a cachoeira: calçado confortável que possa molhar.",
+      "it": "Per il percorso verso la cascata: scarpe comode che si possano bagnare.",
+      "de": "Für den Weg zum Wasserfall: bequeme Schuhe, die nass werden dürfen."
+    },
+    "Para Cayo Levantado: traje de baño, toalla, protector solar y sombrero.": {
+      "en": "For Cayo Levantado: swimwear, towel, sunscreen and a hat.",
+      "fr": "Pour Cayo Levantado : maillot de bain, serviette, crème solaire et chapeau.",
+      "pt": "Para Cayo Levantado: roupa de banho, toalha, protetor solar e chapéu.",
+      "it": "Per Cayo Levantado: costume, asciugamano, crema solare e cappello.",
+      "de": "Für Cayo Levantado: Badesachen, Handtuch, Sonnenschutz und Hut."
+    },
+    "Para el regreso: una muda de ropa seca.": {
+      "en": "For the ride back: a dry change of clothes.",
+      "fr": "Pour le retour : des vêtements secs de rechange.",
+      "pt": "Para a volta: uma muda de roupa seca.",
+      "it": "Per il rientro: un cambio di vestiti asciutti.",
+      "de": "Für die Rückfahrt: trockene Wechselkleidung."
+    },
+    "Si dudas entre esta y otra excursión": {
+      "en": "If you are torn between this and another tour",
+      "fr": "Si vous hésitez avec une autre excursion",
+      "pt": "Se você está em dúvida entre este e outro passeio",
+      "it": "Se sei indeciso tra questa e un’altra escursione",
+      "de": "Wenn Sie zwischen diesem und einem anderen Ausflug schwanken"
+    },
+    "Si solo quieres playa y menos carretera, Bayahíbe, de donde salen los barcos a": {
+      "en": "If you just want a beach and less time on the road, Bayahíbe, where the boats leave for",
+      "fr": "Si vous cherchez seulement la plage et moins de route, Bayahíbe, d’où partent les bateaux pour",
+      "pt": "Se você só quer praia e menos estrada, Bayahíbe, de onde saem os barcos para a",
+      "it": "Se vuoi solo spiaggia e meno strada, Bayahíbe, da dove partono le barche per",
+      "de": "Wenn Sie nur Strand und weniger Fahrzeit möchten: Bayahíbe, wo die Boote ablegen zur"
+    },
+    ", está a alrededor de 1 hora de Punta Cana. Si prefieres historia y ciudad, lee la comparación entre": {
+      "en": ", is about 1 hour from Punta Cana. If you prefer history and city life, read our comparison of",
+      "fr": ", est à environ 1 heure de Punta Cana. Si vous préférez l’histoire et la ville, lisez la comparaison entre",
+      "pt": ", fica a cerca de 1 hora de Punta Cana. Se prefere história e cidade, leia a comparação entre",
+      "it": ", è a circa 1 ora da Punta Cana. Se preferisci storia e città, leggi il confronto tra",
+      "de": ", ist etwa 1 Stunde von Punta Cana entfernt. Wenn Sie Geschichte und Stadt bevorzugen, lesen Sie den Vergleich"
+    },
+    "Samaná y Santo Domingo": {
+      "en": "Samaná and Santo Domingo",
+      "fr": "Samaná et Santo Domingo",
+      "pt": "Samaná e Santo Domingo",
+      "it": "Samaná e Santo Domingo",
+      "de": "Samaná oder Santo Domingo"
+    },
+    "Los pagos y las cancelaciones están en las": {
+      "en": "Payments and cancellations are covered in the",
+      "fr": "Les paiements et annulations sont expliqués dans les",
+      "pt": "Pagamentos e cancelamentos estão nas",
+      "it": "Pagamenti e cancellazioni sono nelle",
+      "de": "Zahlung und Stornierung finden Sie in den"
+    },
+    "preguntas frecuentes": {
+      "en": "frequently asked questions",
+      "fr": "questions fréquentes",
+      "pt": "perguntas frequentes",
+      "it": "domande frequenti",
+      "de": "häufigen Fragen"
+    },
+    "Ver fechas y precios de Samaná": {
+      "en": "See Samaná dates and prices",
+      "fr": "Voir dates et prix pour Samaná",
+      "pt": "Ver datas e preços de Samaná",
+      "it": "Vedi date e prezzi di Samaná",
+      "de": "Termine und Preise für Samaná"
+    },
+    "Comparar con Santo Domingo": {
+      "en": "Compare with Santo Domingo",
+      "fr": "Comparer avec Santo Domingo",
+      "pt": "Comparar com Santo Domingo",
+      "it": "Confronta con Santo Domingo",
+      "de": "Mit Santo Domingo vergleichen"
     }
   },
   "dynamic": {

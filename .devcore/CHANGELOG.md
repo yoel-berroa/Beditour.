@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-23 · Guía nueva: /guia-ballenas-samana-desde-punta-cana (fechas, precios con y sin ballenas, plan del día y normas), en 6 idiomas, con tarjeta, registro y sitemap.
 - 2026-12-23 · Buggy: los tres turnos se muestran abiertos, cada uno con su rango de recogida, en lugar del menú desplegable (6 idiomas).
 - 2026-12-23 · Videos: Samaná con el recorrido completo (Cañitas, motomarán, ballenas, safari, rancho, cascada, Cayo Levantado); Saona VIP en el orden de la ficha. Una versión corregida reemplaza a la pendiente y conserva su fecha; cola para no perder videos.
 - 2026-12-23 · Delfines: plazo mostrado como 11:59 PM en 6 idiomas. Panel de crecimiento: textos de Samaná, Santo Domingo y lancha al día (11 de 11 pruebas). Videos: escena con fotos reales y guion de los 5 vehículos de buggy.
