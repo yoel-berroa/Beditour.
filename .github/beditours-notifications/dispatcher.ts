@@ -59,6 +59,8 @@ const dolphinText={
  it:["Richiesta ricevuta · Pagamento in attesa","Accetta o rifiuta il turno alternativo","Turno confermato · Pagamento totale disponibile","Turno confermato · Contanti al prelievo o al parco","Pagamento verificato","Richiesta chiusa senza addebito","Vedi richiesta","Prelievo","Accompagnatore","Sotto 1 m · Funtastic","Turno richiesto","Alternativa","Turno confermato","Pagamento ricevuto · Turno da confermare","Richiesta chiusa · Rimborso in attesa","Prenotazione ricevuta · Contanti al prelievo o al parco"],
  de:["Anfrage erhalten · Zahlung ausstehend","Ersatztermin annehmen oder ablehnen","Termin bestätigt · Gesamtzahlung möglich","Termin bestätigt · Barzahlung bei Abholung oder im Park","Zahlung bestätigt","Anfrage ohne Kosten geschlossen","Anfrage ansehen","Abholung","Begleitperson","Unter 1 m · Funtastic","Angefragter Termin","Alternative","Bestätigter Termin","Zahlung erhalten · Termin noch zu bestätigen","Anfrage geschlossen · Erstattung ausstehend","Buchung erhalten · Barzahlung bei Abholung oder im Park"]
 };
+// Rango de recogida de cada turno de buggy; la hora exacta se comunica después, según el hotel.
+const buggyPickup={1:"7:10 – 8:10 AM",2:"10:10 – 11:10 AM",3:"1:10 – 2:10 PM"};
 const newDay={es:"Acepta o rechaza el nuevo día",en:"Accept or decline the new day",fr:"Acceptez ou refusez le nouveau jour",pt:"Aceite ou recuse o novo dia",it:"Accetta o rifiuta il nuovo giorno",de:"Neuen Tag annehmen oder ablehnen"};
 const clock=t=>{const [h,m]=String(t).split(":");return (h%12||12)+":"+m+(h<12?" AM":" PM")};
 function dolphinDetails(x,admin,l){
@@ -88,7 +90,7 @@ function details(x,admin){
  const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email,254)],["Idioma",x.lang],["Contacto",x.consent?"Por WhatsApp":"Solo por correo (no usa WhatsApp)"]]:[]),
  [l[2],tour(x,l)],[l[22],x.origin],[l[3],day(x.date)],[l[4],clean(x.pickup)],...(admin&&x.zone?[["Zona",clean(x.zone)]]:[]),
  [l[5],x.size||x.people],...(admin&&!x.size?[["Adultos y niños de 9+",x.adults],["Niños 4–8",x.children],["Niños 0–3",x.infants]]:[]),
- ...(x.shift?[...buggyUnits(x,admin),[l[6],x.shift]]:[]),
+ ...(x.shift?[...buggyUnits(x,admin),[l[6],x.shift+" · "+(buggyPickup[x.shift]||"")]]:[]),
  [l[7],money(x.total)],[l[8],money(x.availability?x.deposit:0)],[l[9],money(Math.max(0,x.total-x.received))],
  [l[10],x.method==="online"?"PayPal":x.method==="card"?l[13]:l[12]],...(admin&&["approved","secured"].includes(x.availability)?[["Embarcación",x.vessel||"⚠️ Sin asignar"]]:[]),[l[23],x.paid==="paid"?l[24]:l[25]],[l[11],l[status]],
  ...(admin?[["Observaciones",clean(x.notes,500)||"—"],["Registro (RD)",rd(x.created)]]:[])];

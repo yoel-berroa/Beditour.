@@ -602,6 +602,55 @@
       "it": "Scegli uno dei 3 turni",
       "de": "Eines von 3 Zeitfenstern wählen"
     },
+    "Turno 1 · Recogida 7:10 – 8:10 AM": {
+      "en": "Slot 1 · Pickup 7:10 – 8:10 AM",
+      "fr": "Créneau 1 · Prise en charge 7:10 – 8:10 AM",
+      "pt": "Turno 1 · Recolha 7:10 – 8:10 AM",
+      "it": "Turno 1 · Prelievo 7:10 – 8:10 AM",
+      "de": "Zeitfenster 1 · Abholung 7:10 – 8:10 AM"
+    },
+    "Turno 2 · Recogida 10:10 – 11:10 AM": {
+      "en": "Slot 2 · Pickup 10:10 – 11:10 AM",
+      "fr": "Créneau 2 · Prise en charge 10:10 – 11:10 AM",
+      "pt": "Turno 2 · Recolha 10:10 – 11:10 AM",
+      "it": "Turno 2 · Prelievo 10:10 – 11:10 AM",
+      "de": "Zeitfenster 2 · Abholung 10:10 – 11:10 AM"
+    },
+    "Turno 3 · Recogida 1:10 – 2:10 PM": {
+      "en": "Slot 3 · Pickup 1:10 – 2:10 PM",
+      "fr": "Créneau 3 · Prise en charge 1:10 – 2:10 PM",
+      "pt": "Turno 3 · Recolha 1:10 – 2:10 PM",
+      "it": "Turno 3 · Prelievo 1:10 – 2:10 PM",
+      "de": "Zeitfenster 3 · Abholung 1:10 – 2:10 PM"
+    },
+    "La hora exacta de recogida te la decimos después de reservar, cuando ya sabemos tu hotel.": {
+      "en": "We tell you the exact pickup time after you book, once we know your hotel.",
+      "fr": "Nous vous indiquons l’heure exacte de prise en charge après la réservation, une fois votre hôtel connu.",
+      "pt": "Informamos o horário exato da recolha depois da reserva, quando já soubermos o seu hotel.",
+      "it": "Ti comunichiamo l’orario esatto del prelievo dopo la prenotazione, quando sappiamo il tuo hotel.",
+      "de": "Die genaue Abholzeit teilen wir Ihnen nach der Buchung mit, sobald wir Ihr Hotel kennen."
+    },
+    "Recogida según tu hotel: 7:10 – 8:10 AM · 10:10 – 11:10 AM · 1:10 – 2:10 PM": {
+      "en": "Pickup depending on your hotel: 7:10 – 8:10 AM · 10:10 – 11:10 AM · 1:10 – 2:10 PM",
+      "fr": "Prise en charge selon votre hôtel : 7:10 – 8:10 AM · 10:10 – 11:10 AM · 1:10 – 2:10 PM",
+      "pt": "Recolha conforme o seu hotel: 7:10 – 8:10 AM · 10:10 – 11:10 AM · 1:10 – 2:10 PM",
+      "it": "Prelievo in base al tuo hotel: 7:10 – 8:10 AM · 10:10 – 11:10 AM · 1:10 – 2:10 PM",
+      "de": "Abholung je nach Hotel: 7:10 – 8:10 AM · 10:10 – 11:10 AM · 1:10 – 2:10 PM"
+    },
+    "¿A qué hora es la recogida del buggy?": {
+      "en": "What time is the buggy pickup?",
+      "fr": "À quelle heure est la prise en charge pour le buggy ?",
+      "pt": "A que horas é a recolha para o buggy?",
+      "it": "A che ora è il prelievo per il buggy?",
+      "de": "Um wie viel Uhr ist die Abholung für den Buggy?"
+    },
+    "Primer turno, entre las 7:10 y las 8:10 a. m.; segundo, entre las 10:10 y las 11:10 a. m.; tercero, entre la 1:10 y las 2:10 p. m. La hora exacta te la decimos después de reservar, cuando ya sabemos tu hotel.": {
+      "en": "First slot, between 7:10 and 8:10 a.m.; second, between 10:10 and 11:10 a.m.; third, between 1:10 and 2:10 p.m. We tell you the exact time after you book, once we know your hotel.",
+      "fr": "Premier créneau, entre 7 h 10 et 8 h 10 ; deuxième, entre 10 h 10 et 11 h 10 ; troisième, entre 13 h 10 et 14 h 10. Nous vous indiquons l’heure exacte après la réservation, une fois votre hôtel connu.",
+      "pt": "Primeiro turno, entre 7:10 e 8:10; segundo, entre 10:10 e 11:10; terceiro, entre 13:10 e 14:10. Informamos o horário exato depois da reserva, quando já soubermos o seu hotel.",
+      "it": "Primo turno, tra le 7:10 e le 8:10; secondo, tra le 10:10 e le 11:10; terzo, tra le 13:10 e le 14:10. Ti comunichiamo l’orario esatto dopo la prenotazione, quando sappiamo il tuo hotel.",
+      "de": "Erstes Zeitfenster zwischen 7:10 und 8:10 Uhr, zweites zwischen 10:10 und 11:10 Uhr, drittes zwischen 13:10 und 14:10 Uhr. Die genaue Uhrzeit teilen wir Ihnen nach der Buchung mit, sobald wir Ihr Hotel kennen."
+    },
     "Turno 1": {
       "en": "Slot 1",
       "fr": "Créneau 1",

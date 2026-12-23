@@ -15,7 +15,7 @@ for(const lang of Object.keys(dictionaries)){
   const msg=envelope(x,false,x.email),admin=envelope(x,true,'admin@example.com');
   assert(!msg.html.includes('<script>'));assert(!admin.html.includes('<img'));assert(!msg.text.includes('undefined'));assert(msg.text.includes(dictionaries[lang][19]));
   if(x.availability)assert(msg.text.includes(dictionaries[lang][14]));
-  if(x.shift)assert(msg.text.includes(dictionaries[lang][6]+': 2')&&/ATV[^:]*: 1/.test(msg.text)&&!msg.text.includes('Kayo'));
+  if(x.shift)assert(msg.text.includes(dictionaries[lang][6]+': 2 · 10:10 – 11:10 AM')&&/ATV[^:]*: 1/.test(msg.text)&&!msg.text.includes('Kayo'));
   if(lang==='es')assert.equal(url.searchParams.get('text').replace(/\.$/,''),'Hola, Juan <script>. Te contactamos de Beditours con relación a tu reserva para '+tour+' del día 28/12/2026. Queremos coordinar la hora exacta de recogida desde tu hotel o punto de encuentro');
   assert.equal(whatsapp({...x,phone:'invalid'}),null);
   const quiet={...x,consent:false},soft=envelope(quiet,false,x.email).text;assert(!JSON.stringify(buttons(quiet)).includes('wa.me/18095550127')&&envelope(quiet,true,'a@example.com').text.includes('no usa WhatsApp')&&!soft.includes(dictionaries[lang][19])&&!soft.includes('undefined'));

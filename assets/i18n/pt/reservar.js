@@ -44,7 +44,7 @@
     }else if(buggy){
       valid=q.ok;
       Object.assign(info,{group_size:people.valueAsNumber,buggy_shift:Number(q.turno),buggy_double:q.vehicles.double,buggy_family:q.vehicles.family,buggy_kayo:q.vehicles.kayo,buggy_kayo_family:q.vehicles.kayo_family,buggy_atv:q.vehicles.atv});
-      detail="Turno "+(q.turno||"a selecionar")+" · Veículos: "+(q.list||'0');
+      detail="Turno "+(q.turno?q.turno+' · '+q.range:"a selecionar")+" · Veículos: "+(q.list||'0');
     }else{
       valid=q.valid;
       Object.assign(info,{adults:counts.adult,children:counts.child,infants:counts.baby});

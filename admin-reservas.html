@@ -366,7 +366,7 @@ function card(r){
  field(dl,"Salida",r.origin);field(dl,"Cantidad de personas",String(r.passenger_count));
  if(r.group_size==null){field(dl,"9 años en adelante",String(r.adults));field(dl,"4 a 8 / 0 a 3 años",r.children+" / "+r.infants)}
  if(r.policy_accepted_at)field(dl,"Política de cancelación","Aceptada el "+new Date(r.policy_accepted_at).toLocaleString("es-DO",{timeZone:"America/Santo_Domingo"})+" (RD) · versión "+r.policy_version);
- if(r.buggy_shift){field(dl,"Turno",String(r.buggy_shift));field(dl,"Vehículos",[["ATV / Four Wheel",r.buggy_atv],["Clásico de tubos",r.buggy_double],["Kayo",r.buggy_kayo],["Familiar de tubos",r.buggy_family],["Kayo familiar",r.buggy_kayo_family]].filter(u=>u[1]).map(u=>u[1]+" × "+u[0]).join(" · "))}
+ if(r.buggy_shift){field(dl,"Turno",r.buggy_shift+" · Recogida "+({1:"7:10 – 8:10 AM",2:"10:10 – 11:10 AM",3:"1:10 – 2:10 PM"}[r.buggy_shift]||""));field(dl,"Vehículos",[["ATV / Four Wheel",r.buggy_atv],["Clásico de tubos",r.buggy_double],["Kayo",r.buggy_kayo],["Familiar de tubos",r.buggy_family],["Kayo familiar",r.buggy_kayo_family]].filter(u=>u[1]).map(u=>u[1]+" × "+u[0]).join(" · "))}
  field(dl,"Hotel o dirección",r.pickup,true);if(r.hotel_zone)field(dl,"Zona",r.hotel_zone,true);
  field(dl,"WhatsApp",r.whatsapp);field(dl,"Correo electrónico",r.email||"No indicado");
  field(dl,"Método de pago",method);field(dl,"Estado del pago",payments[r.payment_status]);

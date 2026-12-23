@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-23 · Buggy: rango de recogida de los 3 turnos (7:10–8:10 AM, 10:10–11:10 AM, 1:10–2:10 PM) en ficha, cotización, preguntas frecuentes, correos, Telegram y panel, en 6 idiomas. La hora exacta se comunica tras reservar, según el hotel.
 - 2026-12-23 · Social: videos animados narrados por la cotorra, tres por semana, creados solos con las preguntas y excursiones publicadas; fotos reales martes, jueves y sábado. Copia por Telegram con botón para no publicar. Respuesta sobre pago de privadas corregida.
 - 2026-12-22: Delfines: las horas de recogida se muestran con AM/PM en la web, correos, Telegram y panel (los datos siguen en 24 horas).
 - 2026-12-22: «Olvidé mi contraseña» usa la función panel-recovery (correo propio, solo administrador, con límite). Ya no depende de Site URL ni Redirect URLs de Supabase Auth.
