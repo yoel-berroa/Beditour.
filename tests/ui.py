@@ -74,7 +74,7 @@ def run(browser):
    if saona:
     p.wait_for_function("document.getElementById('date-availability').innerText.includes('disponibles')")
     for k,v in dict(customer_name='Prueba Interna',email='qa@example.invalid',whatsapp='+18095550123',pickup='Hotel prueba').items():p.fill('[name='+k+']',v)
-    p.check('input[value=cash]');p.click('#booking-submit')
+    p.click('#booking-submit');assert not calls,'sin contacto no se envía';p.check('input[value=whatsapp]');p.check('input[value=cash]');p.click('#booking-submit')
     p.wait_for_function("document.body.innerText.includes('BED-TEST')")
    else:
     if boat or slug=='buggy':p.fill('#bt-count','3')
@@ -84,10 +84,13 @@ def run(browser):
     if not boat:p.check('input[value=cash]')
     else:assert not p.locator('input[name=payment_method]').count()
     if boat:p.check('#bt-policy')
+    sent=len(calls);p.click('#bt-submit');p.wait_for_timeout(150);assert len(calls)==sent,'sin contacto no se envía'
+    p.check('input[value=correo]')
     p.click('#bt-submit')
     p.wait_for_selector('#bt-receipt')
     if boat:assert p.is_visible('#bt-track') and not p.is_visible('#bt-pay-online')
    assert calls[-1]['excursion_date']=='2026-12-23'
+   assert (calls[-1]['contact'],calls[-1]['whatsapp_opt_in'])==(('whatsapp',True) if saona else ('email',False)),calls[-1]
    print(slug,'ok',flush=True)
   p.goto('https://beditours.com/pago#solicitud='+key)
   p.wait_for_function("document.body.innerText.includes('revisando la disponibilidad')")

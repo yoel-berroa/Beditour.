@@ -38,11 +38,11 @@ const proposedText={
 const boats={"Lancha privada":{es:"lancha privada",en:"private speedboat",fr:"bateau rapide privé",pt:"lancha privativa",it:"motoscafo privato",de:"privates Schnellboot"},"Barco privado":{es:"barco privado",en:"private boat",fr:"bateau privé",pt:"barco privativo",it:"barca privata",de:"privates Boot"}};
 export const payLink=x=>x.link?"https://beditours.com"+(["en","fr","pt","it","de"].includes(x.lang)?"/"+x.lang:"")+"/pago#"+x.link:null;
 export function clientWhatsapp(x){
- const url=payLink(x),proposal=x.state==="proposed";if(!url&&!proposal||!/^\+[1-9]\d{6,14}$/.test(x.phone||""))return null;
+ const url=payLink(x),proposal=x.state==="proposed";if(x.consent===false||!url&&!proposal||!/^\+[1-9]\d{6,14}$/.test(x.phone||""))return null;
  const lang=approvedText[x.lang]?x.lang:"es",values={n:clean(x.customer),o:day(x.asked),t:boats[x.tour]?.[lang]||clean(x.tour),d:day(x.date),a:usd(x.deposit)};
  return "https://wa.me/"+x.phone.slice(1)+"?text="+encodeURIComponent((proposal?proposedText:approvedText)[lang].replace(/\{([ntdao])\}/g,(_,k)=>values[k])+(proposal?"":"\n"+url));
 }
-const card=x=>["🛥 "+x.tour+" · "+x.ref,"Cliente: "+clean(x.customer)+" · "+x.people+" personas","Fecha: "+day(x.date)+(x.state==="proposed"&&x.asked!==x.date?" (propuesta) · pidió "+day(x.asked):""),"Recogida: "+clean(x.pickup),"Total: "+usd(x.total)+" · Anticipo 40 %: "+usd(x.deposit),"Estado: "+(states[x.state]||x.state)+(x.vessel?" · "+x.vessel:"")].join("\n");
+const card=x=>["🛥 "+x.tour+" · "+x.ref,"Cliente: "+clean(x.customer)+" · "+x.people+" personas","Fecha: "+day(x.date)+(x.state==="proposed"&&x.asked!==x.date?" (propuesta) · pidió "+day(x.asked):""),"Recogida: "+clean(x.pickup),...(x.consent===false?["Contacto: solo por correo · "+clean(x.email)]:[]),"Total: "+usd(x.total)+" · Anticipo 40 %: "+usd(x.deposit),"Estado: "+(states[x.state]||x.state)+(x.vessel?" · "+x.vessel:"")].join("\n");
 export function privates({call,say,ask,cb,back}){
  const again=ref=>[cb("Ver reserva","pv:"+ref+":open"),cb("Privadas","private")];
  const fail=(x,ref)=>say("⚠️ "+(problems[x.error]||"No se pudo completar. Revisa la reserva en el panel antes de repetir."),[again(x.ref||ref),back]);
@@ -89,11 +89,11 @@ export function privates({call,say,ask,cb,back}){
   if(x.again)return say("Ya estaba hecho · "+x.ref+" · "+(states[x.state]||x.state)+".",[again(x.ref),back]);
   if(x.state==="proposed"){
    const wa=clientWhatsapp(x);
-   return say("📅 Propuesta enviada · "+x.ref+" · "+day(x.date)+"\nPregúntale también por WhatsApp. Cuando acepte, abre la reserva y apruébala.",[...(wa?[[{text:"💬 Preguntar por WhatsApp",url:wa}]]:[]),again(x.ref),back]);
+   return say("📅 Propuesta enviada · "+x.ref+" · "+day(x.date)+"\n"+(x.consent===false?"Este cliente no usa WhatsApp: responderá al correo.":"Pregúntale también por WhatsApp.")+" Cuando acepte, abre la reserva y apruébala.",[...(wa?[[{text:"💬 Preguntar por WhatsApp",url:wa}]]:[]),again(x.ref),back]);
   }
   if(x.state!=="approved")return say("❌ Rechazada · "+x.ref+"\nSin cobro. Se envía el aviso al cliente por correo.",[[cb("Privadas","private")],back]);
   const wa=clientWhatsapp(x);
-  return say("✅ Aprobada · "+x.ref+" · "+x.vessel+"\nSe envía al cliente un correo con el enlace de pago. Mándaselo también por WhatsApp con el botón.\n\nQuedará confirmada cuando pague el anticipo de "+usd(x.deposit)+".",[...(wa?[[{text:"💬 Enviar enlace por WhatsApp",url:wa}]]:[]),again(x.ref),back]);
+  return say("✅ Aprobada · "+x.ref+" · "+x.vessel+"\nSe envía al cliente un correo con el enlace de pago. "+(x.consent===false?"Este cliente no usa WhatsApp.":"Mándaselo también por WhatsApp con el botón.")+"\n\nQuedará confirmada cuando pague el anticipo de "+usd(x.deposit)+".",[...(wa?[[{text:"💬 Enviar enlace por WhatsApp",url:wa}]]:[]),again(x.ref),back]);
  }
  async function list(){
   const rows=await call({op:"list"});

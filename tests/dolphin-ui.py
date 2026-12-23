@@ -93,6 +93,7 @@ with sync_playwright() as pw:
  page.fill('#email','qa@example.invalid')
  page.fill('#bt-phone','8095550100')
  page.select_option('#method','card')
+ page.check('#wa')
  page.click('#send')
  # Al reservar se abre directamente el pago; el turno queda sin confirmar.
  page.wait_for_url('**/pago?metodo=tarjeta#'+link)

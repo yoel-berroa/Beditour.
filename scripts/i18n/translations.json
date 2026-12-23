@@ -301,13 +301,6 @@
       "it": "Lingua per email e contatto",
       "de": "Sprache für E-Mail und Kontakt"
     },
-    "Autorizo a Beditours a contactarme personalmente por WhatsApp para coordinar la recogida.": {
-      "en": "I authorize Beditours to contact me personally via WhatsApp to arrange pickup.",
-      "fr": "J'autorise Beditours à me contacter personnellement sur WhatsApp pour organiser le ramassage.",
-      "pt": "Autorizo a Beditours a entrar em contato comigo pelo WhatsApp para combinar a retirada.",
-      "it": "Autorizzo Beditours a contattarmi personalmente su WhatsApp per concordare il prelievo.",
-      "de": "Ich erlaube Beditours, mich persönlich per WhatsApp zur Abholung zu kontaktieren."
-    },
     "Usaremos tus datos para gestionar tu solicitud y contactarte por correo electrónico.": {
       "en": "We'll use your details to manage your request and contact you by email.",
       "fr": "Nous utilisons vos données pour gérer votre demande et vous contacter par e-mail.",
@@ -6153,13 +6146,6 @@
       "it": "Precedente",
       "de": "Zurück"
     },
-    "Autorizo el contacto por WhatsApp para coordinar la recogida.": {
-      "en": "You may contact me on WhatsApp to arrange pickup.",
-      "fr": "J’accepte d’être contacté sur WhatsApp pour organiser la prise en charge.",
-      "pt": "Autorizo contato pelo WhatsApp para combinar o transporte.",
-      "it": "Autorizzo il contatto via WhatsApp per il prelievo.",
-      "de": "Sie dürfen mich zur Abholung über WhatsApp kontaktieren."
-    },
     "Aves tropicales": {
       "en": "Tropical birds",
       "fr": "Oiseaux tropicaux",
@@ -8364,6 +8350,27 @@
       "pt": "A saída é por volta das 6h30 às 6h45 e a volta entre 18h30 e 19h30. Informamos o horário exato de busca quando soubermos o seu hotel.",
       "it": "Si parte verso le 6:30-6:45 e si torna tra le 18:30 e le 19:30. Ti diamo l’orario esatto di prelievo quando sappiamo il tuo hotel.",
       "de": "Abfahrt ist gegen 6:30 bis 6:45 Uhr, Rückkehr zwischen 18:30 und 19:30 Uhr. Die genaue Abholzeit nennen wir Ihnen, sobald wir Ihr Hotel kennen."
+    },
+    "¿Cómo te contactamos?": {
+      "en": "How should we contact you?",
+      "fr": "Comment vous contacter ?",
+      "pt": "Como podemos falar com você?",
+      "it": "Come ti contattiamo?",
+      "de": "Wie dürfen wir Sie kontaktieren?"
+    },
+    "Por WhatsApp. Acepto que Beditours me escriba para coordinar mi reserva y la hora de recogida.": {
+      "en": "By WhatsApp. I agree that Beditours may message me to arrange my booking and pickup time.",
+      "fr": "Par WhatsApp. J’accepte que Beditours m’écrive pour organiser ma réservation et l’heure de prise en charge.",
+      "pt": "Pelo WhatsApp. Aceito que a Beditours me escreva para combinar minha reserva e o horário de saída.",
+      "it": "Su WhatsApp. Accetto che Beditours mi scriva per organizzare la prenotazione e l’orario di prelievo.",
+      "de": "Per WhatsApp. Ich bin einverstanden, dass Beditours mir zu meiner Buchung und Abholzeit schreibt."
+    },
+    "No uso WhatsApp: escríbanme por correo.": {
+      "en": "I don’t use WhatsApp: email me.",
+      "fr": "Je n’utilise pas WhatsApp : écrivez-moi par e-mail.",
+      "pt": "Não uso WhatsApp: escrevam-me por e-mail.",
+      "it": "Non uso WhatsApp: scrivetemi via e-mail.",
+      "de": "Ich nutze kein WhatsApp: bitte per E-Mail."
     }
   },
   "dynamic": {

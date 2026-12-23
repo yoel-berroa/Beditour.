@@ -5,7 +5,7 @@ const t=live.slice(live.indexOf('const site='),live.indexOf('async function send
 const {whatsapp,details,envelope,buttons,dictionaries}=new Function('const sender="test@example.com";'+t+';return {whatsapp,details,envelope,buttons,dictionaries}')();
 for(const lang of Object.keys(dictionaries)){
  for(const tour of ['Isla Saona','Isla Catalina','Santo Domingo','Samaná','Buggy','Lancha privada','Barco privado']){
-  const x={lang,tour,reference:'BED-AAAAAAAAAAAA',customer:'Juan <script>',phone:'+18095550127',email:'test@example.com',date:'2026-12-28',method:'cash',status:'confirmed',total:175,received:0,paid:'pending',created:new Date(),people:3,origin:'Punta Cana',adults:2,children:1,infants:0,pickup:'Hotel & Spa',notes:'<img src=a>',deposit:0};
+  const x={lang,tour,reference:'BED-AAAAAAAAAAAA',customer:'Juan <script>',consent:true,phone:'+18095550127',email:'test@example.com',date:'2026-12-28',method:'cash',status:'confirmed',total:175,received:0,paid:'pending',created:new Date(),people:3,origin:'Punta Cana',adults:2,children:1,infants:0,pickup:'Hotel & Spa',notes:'<img src=a>',deposit:0};
   if(tour==='Buggy')Object.assign(x,{shift:2,size:3,double:2,family:0,atv:1});
   if(tour.includes('privad'))Object.assign(x,{size:3,method:'online',status:'pending',availability:'requested'});
   const url=new URL(whatsapp(x)),all=buttons(x).inline_keyboard,markup=x.availability?all.slice(2):all;
@@ -18,6 +18,7 @@ for(const lang of Object.keys(dictionaries)){
   if(x.shift)assert(msg.text.includes(dictionaries[lang][6]+': 2')&&/ATV[^:]*: 1/.test(msg.text)&&!msg.text.includes('Kayo'));
   if(lang==='es')assert.equal(url.searchParams.get('text').replace(/\.$/,''),'Hola, Juan <script>. Te contactamos de Beditours con relación a tu reserva para '+tour+' del día 28/12/2026. Queremos coordinar la hora exacta de recogida desde tu hotel o punto de encuentro');
   assert.equal(whatsapp({...x,phone:'invalid'}),null);
+  const quiet={...x,consent:false},soft=envelope(quiet,false,x.email).text;assert(!JSON.stringify(buttons(quiet)).includes('wa.me/18095550127')&&envelope(quiet,true,'a@example.com').text.includes('no usa WhatsApp')&&!soft.includes(dictionaries[lang][19])&&!soft.includes('undefined'));
  }
 }
 const source=fs.readFileSync('operations.ts','utf8');

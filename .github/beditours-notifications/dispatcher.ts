@@ -63,7 +63,7 @@ function dolphinDetails(x,admin,l){
  const d=x.dolphin,w=dolphinText[admin?"es":x.lang]||dolphinText.es;
  const paid=x.paid==="paid",title=d.state==="proposed"&&d.offer_date?newDay[admin?"es":x.lang]||newDay.es:w[d.state==="rejected"?(paid?14:5):d.state==="requested"?(paid?13:d.method==="cash"?15:0):d.state==="proposed"?1:paid?4:d.method==="cash"?3:2];
  const current=d.final||d.offer||d.requested,slot=d.route.slots[current];
- const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email)],["Autorización WhatsApp",x.consent?"Sí":"Sin marcar"]]:[]),
+ const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email)],["Contacto",x.consent?"Por WhatsApp":"Solo por correo (no usa WhatsApp)"]]:[]),
  [l[2],"Dolphin Explorer · Punta Cana"],[l[3],day(x.date)],[l[4],x.pickup+" · "+d.route.meeting],[w[10],d.requested==="B"?w[7]:d.requested],
  ...(d.offer?[[w[11],[d.offer_date?day(d.offer_date):"",d.offer==="B"?slot[0]:d.offer].filter(Boolean).join(" · ")]]:d.final?[[w[12],d.final==='B'?w[7]:d.final]]:[]),[w[7],slot[0]],
  ...["Funtastic","Explorer","Excellen",w[8],w[9]].map((k,i)=>[k,d.qty[i]]),[l[5],x.people],
@@ -83,7 +83,7 @@ function details(x,admin){
  if(x.dolphin)return dolphinDetails(x,admin,l);
  const status=x.status==="cancelled"||x.availability==="rejected"?17:x.status==="completed"?18:
  x.availability&&["requested","proposed"].includes(x.availability)?14:x.method==="online"&&x.paid!=="paid"&&!x.received?15:x.status==="confirmed"?16:28;
- const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email,254)],["Idioma",x.lang],["Autorización WhatsApp",x.consent?"Sí":"Sin marcar"]]:[]),
+ const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email,254)],["Idioma",x.lang],["Contacto",x.consent?"Por WhatsApp":"Solo por correo (no usa WhatsApp)"]]:[]),
  [l[2],tour(x,l)],[l[22],x.origin],[l[3],day(x.date)],[l[4],clean(x.pickup)],...(admin&&x.zone?[["Zona",clean(x.zone)]]:[]),
  [l[5],x.size||x.people],...(admin&&!x.size?[["Adultos y niños de 9+",x.adults],["Niños 4–8",x.children],["Niños 0–3",x.infants]]:[]),
  ...(x.shift?[...buggyUnits(x,admin),[l[6],x.shift]]:[]),
@@ -94,13 +94,13 @@ function details(x,admin){
 }
 const plain=rows=>rows.map(([k,v])=>k+": "+v).join("\n");
 function buttons(x){
- const ref=x.reference,wa=whatsapp(x);
+ const ref=x.reference,wa=x.consent?whatsapp(x):null;
  if(x.dolphin){
   const d=x.dolphin,button=(text,op)=>({text,callback_data:"df:"+ref+":"+op+"."+d.rev});
   return {inline_keyboard:[
    ...(d.state==="requested"?[[button("Confirmar turno solicitado","approve")]]:[]),
    ...(["requested","proposed"].includes(d.state)?[[button("Proponer otro turno o día","list")],[button("Sin disponibilidad","reject")]]:[]),
-   ...(wa&&x.consent?[[{text:"Contactar por WhatsApp",url:wa}]]:[]),
+   ...(wa?[[{text:"Contactar por WhatsApp",url:wa}]]:[]),
    [{text:"Ver detalles",url:link(ref)}],[{text:"Marcar como contactado",callback_data:"contact:"+ref}]]};
  }
  return {inline_keyboard:[...(x.availability==="requested"?[[{text:"✅ Aprobar",callback_data:"pv:"+ref+":approve"},{text:"❌ Rechazar",callback_data:"pv:"+ref+":reject"}],[{text:"📅 Proponer otra fecha",callback_data:"pv:"+ref+":date"}]]:[]),...(wa?[[{text:"💬 Contactar cliente por WhatsApp",url:wa}]]:[]),
@@ -110,12 +110,13 @@ function buttons(x){
  [{text:"📍 Confirmar punto de encuentro",callback_data:"meeting:"+ref}],
  [{text:"Menú",callback_data:"menu"}]]};
 }
+const byEmail={es:"Nuestro equipo te escribirá a este correo para comunicarte la hora exacta de recogida.",en:"Our team will email you at this address with the exact pickup time.",fr:"Notre équipe vous écrira à cette adresse e-mail pour vous communiquer l’heure exacte de prise en charge.",pt:"Nossa equipe escreverá para este e-mail para informar o horário exato de saída.",it:"Il nostro team ti scriverà a questo indirizzo e-mail per comunicarti l’orario esatto del prelievo.",de:"Unser Team schreibt Ihnen an diese E-Mail-Adresse, um Ihnen die genaue Abholzeit mitzuteilen."};
 function envelope(x,admin,to){
  const report=details(x,admin),{rows,l}=report,title=report.title||(admin?"Nueva reserva":l[21]);
  const intro=admin?"Beditours":l[0]+", "+clean(x.customer)+".";
- const note=admin?"WhatsApp abre un borrador. Revisa la autorización de contacto antes de escribir.":x.dolphin?"Dolphin Explorer · Punta Cana":l[19];
+ const note=admin?x.consent?"WhatsApp abre un borrador que envías tú.":"Este cliente no usa WhatsApp. Escríbele a su correo: "+clean(x.email,254):x.dolphin?"Dolphin Explorer · Punta Cana":x.consent?l[19]:byEmail[x.lang]||byEmail.es;
  const actions=admin?[["Contactar por WhatsApp",whatsapp(x)],["Ver reserva completa",link(x.reference)]]:[["WhatsApp · +1 829 977 2410","https://wa.me/18299772410"],["beditours.com",site]];
- const parts=actions.filter(a=>a[1]&&(!x.dolphin||!admin||x.consent||a[0]!=="Contactar por WhatsApp"));if(x.dolphin&&!admin)parts.unshift(report.action);
+ const parts=actions.filter(a=>a[1]&&(!admin||x.consent||a[0]!=="Contactar por WhatsApp"));if(x.dolphin&&!admin)parts.unshift(report.action);
  const html='<div style="background:#eff8f6;padding:14px;font:16px/1.5 Arial,sans-serif;color:#143c42"><div style="max-width:560px;margin:auto;background:white;border-radius:16px;overflow:hidden"><div style="background:#064e52;color:white;padding:20px;font-weight:bold;font-size:25px"><span style="color:#f6ce76">☀</span> Beditours</div><div style="padding:20px"><h2>'+esc(title)+'</h2><p>'+esc(intro)+'</p><table style="border-collapse:collapse;width:100%;font-size:15px">'+rows.map(([k,v])=>'<tr><td style="padding:7px 4px;border-bottom:1px solid #deeeea">'+esc(k)+'</td><td style="padding:7px 4px;border-bottom:1px solid #deeeea;overflow-wrap:anywhere"><b>'+esc(v)+'</b></td></tr>').join("")+'</table><p>'+esc(note)+'</p>'+parts.map(([k,v])=>'<a style="text-decoration:none;display:inline-block;color:white;background:#087567;border-radius:10px;padding:12px;margin:4px" href="'+esc(v)+'">'+esc(k)+'</a>').join("")+'</div></div></div>';
  return {from:sender,to:[to],subject:(x.customer==="Prueba Controlada"?"[PRUEBA] ":"")+"Beditours · "+title+" · "+x.reference,html,text:[title,intro,plain(rows),note,...parts.map(a=>a.join(" "))].join("\n\n")};
 }

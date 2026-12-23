@@ -127,7 +127,7 @@
   const phone=window.beditoursPhone?.()||'';
   if(!phone||$('name').value.trim().split(/\s+/).length<2){$('error').textContent="Vor- und Nachnamen und WhatsApp-Nummer prüfen.";return}
   const body={origin:routeOrigin(routes[current]),quote_version:'dolphin-2026-12-21-v3',expected_total:totalQuote(),excursion_date:date.value,pickup:current,slot:selected,qty:qty(),payment_method:$('method').value,
-   customer_name:$('name').value.trim(),whatsapp:phone,email:$('email').value.trim(),whatsapp_opt_in:$('wa').checked,notes:'Idioma: '+lang,website:$('site').value};
+   customer_name:$('name').value.trim(),whatsapp:phone,email:$('email').value.trim(),whatsapp_opt_in:$('wa').checked,contact:$('wa').checked?'whatsapp':'email',notes:'Idioma: '+lang,website:$('site').value};
   const signature=JSON.stringify(body);
   if(last?.signature!==signature)last={signature,id:crypto.randomUUID()};
   sending=true;$('fields').disabled=true;$('error').textContent='…';

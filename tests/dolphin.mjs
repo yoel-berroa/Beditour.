@@ -77,7 +77,7 @@ globalThis.fetch=async(url,opts={})=>{
  return response(order);
 };
 const request=method=>({tour:'delfines-punta-cana',origin:'Punta Cana',excursion_date:date,qty:[1,1,1,1,2],slot:'3',payment_method:method,quote_version:'dolphin-2026-12-21-v3',expected_total:475,
- customer_name:'Prueba Interna',pickup:'Majestic Mirage',email:'qa@example.invalid',whatsapp:'+18095550100',whatsapp_opt_in:false,request_id:randomUUID()});
+ customer_name:'Prueba Interna',pickup:'Majestic Mirage',email:'qa@example.invalid',whatsapp:'+18095550100',whatsapp_opt_in:false,contact:"email",request_id:randomUUID()});
 for(const override of [{origin:'Bayahibe'},{qty:[0,0,0,0,1]},{qty:[1,0,0,0,-1]},{qty:[0,1.5,0,0,0]},{slot:'4'},{slot:'2'},{quote_version:'legacy'},{expected_total:1},{pickup:'Nickelodeon',slot:'5'},{state:'confirmed'},{action:'approve'},{cost:20},{paypal_link:randomUUID()},{payment_status:'paid'}]){
  assert.equal((await call(booking,{...request('cash'),...override})).status,400);
 }

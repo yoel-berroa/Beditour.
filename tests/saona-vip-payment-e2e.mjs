@@ -72,7 +72,7 @@ globalThis.fetch=async(url,opts={})=>{
  return response(order);
 };
 const base={tour:'saona-vip-4-playas',origin:'Bayahibe',excursion_date:date,adults:1,children:1,infants:1,
- customer_name:'Prueba Interna',pickup:'Hotel de prueba',email:'qa@example.invalid',whatsapp:'+18095550100',whatsapp_opt_in:false};
+ customer_name:'Prueba Interna',pickup:'Hotel de prueba',email:'qa@example.invalid',whatsapp:'+18095550100',whatsapp_opt_in:false,contact:"email"};
 const make=(method,extra={})=>({...base,payment_method:method,request_id:randomUUID(),...extra});
 let req=make('cash');
 let res=await call(booking,req);

@@ -90,6 +90,8 @@ Deno.serve(async(req:Request)=>{
    if(customer_name.length>100||customer_name.split(" ").filter(x=>/\p{L}/u.test(x)).length<2)return json({ok:false,message:"Escribe tu nombre completo con apellido."},400);
    if(!/^\+[1-9][0-9]{6,14}$/.test(whatsapp)||email.length>254||!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)||pickup.length<2||pickup.length>200|| (notes&&notes.length>500))return json({ok:false,message:"Revisa el correo, el WhatsApp con código de país y el hotel o dirección."},400);
    const consent=b.whatsapp_opt_in===true;
+   // Siempre queda claro por dónde contactar: WhatsApp con permiso o, si no lo usa, correo.
+   if(!consent&&b.contact!=="email")return json({ok:false,message:"Elige cómo te contactamos: por WhatsApp o por correo."},400);
    if(isPayPal&&(!Deno.env.get("PAYPAL_LIVE_CLIENT_ID")?.trim()||!Deno.env.get("PAYPAL_LIVE_CLIENT_SECRET")?.trim()))return json({ok:false,message:"PayPal no está disponible en este momento. Elige otro método de pago."},503);
    const key=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"),root=Deno.env.get("SUPABASE_URL");
    if(!key||!root)throw new Error("Config");
