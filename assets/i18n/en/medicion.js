@@ -1,8 +1,11 @@
-// 1) Recuento anónimo: sumas por día, sin guardar nada en el dispositivo ni enviar identificadores.
+// 1) Recuento anónimo: sumas por día, sin enviar identificadores. Una marca diaria en el dispositivo evita contar
+//    dos veces a la misma persona en el formulario de reserva; en Europa solo se guarda si la acepta.
 // 2) Medición por sesión: solo con permiso explícito.
 (()=>{
  'use strict';
  const page=location.pathname.replace(/^\/(en|fr|pt|it|de)(?=\/|$)/,'').replace(/\.html$/,'').replace(/^\/index$/,'/');
+ // Vista previa del aviso europeo (?ver-aviso=1): solo lo muestra, no guarda ni cuenta nada.
+ if(new URLSearchParams(location.search).get('ver-aviso')==='1'){ask(()=>{},()=>{});return}
  // Dispositivos del propietario: ?no-contar=1 los excluye de las estadísticas y ?no-contar=0 los vuelve a incluir.
  try{
   const mark=new URLSearchParams(location.search).get('no-contar');
@@ -66,12 +69,33 @@
    if(nav==='reload'||nav==='back_forward')return false;
    try{return !document.referrer||new URL(document.referrer).hostname!==location.hostname}catch{return true}
  };
+ // Marca diaria: páginas cuyo formulario se abrió (s) o envió (e) hoy en este dispositivo. No sale de él.
+ const mark='beditours.hoy',accepted='beditours.marca';
+ const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santo_Domingo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const europe=(()=>{
+   try{return /^(Europe\/|Arctic\/Longyearbyen|Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe|Faeroe)|Asia\/(Nicosia|Famagusta)|Africa\/Ceuta|America\/(Martinique|Guadeloupe|Cayenne|Marigot|St_Barthelemy)|Indian\/(Reunion|Mayotte))/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'Europe/')}catch{return true}
+ })();
+ const mayMark=()=>localStorage.getItem(storage)!=='no'&&(!europe||localStorage.getItem(accepted)==='yes');
+ try{if(localStorage.getItem(mark)&&(!mayMark()||JSON.parse(localStorage.getItem(mark)).d!==today()))localStorage.removeItem(mark)}catch{}
+ // true: primera vez hoy; false: repetición; undefined: no se puede saber sin la marca.
+ function first(kind){
+   try{
+    if(!mayMark())return;
+    let m;try{m=JSON.parse(localStorage.getItem(mark))}catch{}
+    if(m?.d!==today()||!Array.isArray(m.s)||!Array.isArray(m.e))m={d:today(),s:[],e:[]};
+    if(kind==='submit'&&!m.s.includes(page))return;
+    const seen=kind==='start'?m.s:m.e;
+    if(seen.includes(page))return false;
+    seen.push(page);localStorage.setItem(mark,JSON.stringify(m));return true;
+   }catch{}
+ }
  const counted=new Set();
  function hit(event){
    const kind=event==='visit'?'view':event;
    if(choice==='no'||counted.has(kind))return;
    counted.add(kind);
-   try{fetch(api.replace(/beditour_signal$/,'beditour_hit'),{method:'POST',body:JSON.stringify({ev:{...info,event}}),credentials:'omit',referrerPolicy:'no-referrer',
+   const once=kind==='start'||kind==='submit'?first(kind):undefined;
+   try{fetch(api.replace(/beditour_signal$/,'beditour_hit'),{method:'POST',body:JSON.stringify({ev:{...info,event,...(once===undefined?{}:{first:once})}}),credentials:'omit',referrerPolicy:'no-referrer',
      headers:{apikey:key,'Content-Type':'application/json'},keepalive:true}).catch(()=>{})}catch{/* Never interrupt a booking. */}
  }
  hit(arrival()?'visit':'view');
@@ -105,7 +129,7 @@
  function render(){
   options.replaceChildren();notice.style.margin='0 0 6px';
   if(!choice){
-   notice.textContent="We count visits anonymously, without cookies or identifiers. May we improve the website? With your permission we measure page views, source (including originating social post), language, performance and booking progress. We use a session identifier and associate bookings to measure results for up to 181 days. Change your choice at the bottom of the page. If you choose “Not now”, this device is also left out of the anonymous count.";
+   notice.textContent="We count visits anonymously. To avoid counting the same person twice, we store a marker on this device that is valid for one day only and records which booking forms were opened or sent. It does not contain your name, your details or an identifier, and in Europe it is only stored if you accept it. May we improve the website? With your permission we measure page views, source (including originating social post), language, performance and booking progress. We use a session identifier and associate bookings to measure results for up to 181 days. Change your choice at the bottom of the page. If you choose “Not now”, this device is also left out of the anonymous count.";
    button("Allow measurement",()=>choose('yes'));button("Not now",()=>choose('no'));
   }else{
    notice.textContent=choice==='yes'?"Optional measurement enabled.":"Optional measurement disabled.";
@@ -114,7 +138,7 @@
  }
  function choose(v){
   choice=v;
-  try{localStorage.setItem(storage,v);if(v==='no'){sessionStorage.removeItem(id);sessionStorage.removeItem(since);sid=null}}catch{return}
+  try{localStorage.setItem(storage,v);if(v==='no'){localStorage.removeItem(mark);localStorage.removeItem(accepted);sessionStorage.removeItem(id);sessionStorage.removeItem(since);sid=null}}catch{return}
   render();if(v==='yes')start();
   else if(originalCTA&&ctaEl)ctaEl.textContent=originalCTA;
  }
@@ -122,6 +146,22 @@
  const footer=document.querySelector('footer');
  if(!footer)return;
  footer.append(box);render();
+ try{
+  if(europe&&!choice&&localStorage.getItem(accepted)!=='yes'&&document.querySelector('#bt-form,#booking-form'))
+   ask(()=>{try{localStorage.setItem(accepted,'yes')}catch{}},()=>choose('no'));
+ }catch{}
+ function ask(yes,no){
+  const card=document.createElement('section'),text=document.createElement('p'),row=document.createElement('div');
+  card.id='bt-aviso';card.setAttribute('aria-label',"Measurement notice");
+  card.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:29;box-sizing:border-box;max-width:420px;padding:12px 14px;font:14px/1.4 system-ui;color:#143b40;background:white;border:1px solid #bfd5d0;border-radius:14px;box-shadow:0 4px 18px #032f3133';
+  text.style.margin='0 0 8px';row.style.cssText='display:flex;gap:8px';
+  text.textContent="May we store an anonymous one-day marker on this device so we don’t count you twice? It helps us improve the website. It does not store your name or your details.";
+  for(const [label,act] of [["Accept",yes],["No, thanks",no]]){
+   const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{card.remove();act()};
+   b.style.cssText='flex:1;width:auto;min-height:42px;margin:0;padding:8px 10px;font:600 14px system-ui;border-radius:10px;color:#075c57;background:white;border:1px solid #075c57;cursor:pointer';row.append(b);
+  }
+  card.append(text,row);document.body.append(card);
+ }
  function start(){
   try{
    if(!sid){sid=crypto.randomUUID();sessionStorage.setItem(id,sid);sessionStorage.setItem(since,String(Date.now()))}

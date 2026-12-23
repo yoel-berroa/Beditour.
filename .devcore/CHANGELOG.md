@@ -119,3 +119,5 @@
 - 2026-12-22T00:05:00-04:00 — Letras y botones de fotos/videos suavizados (atlas de 96 px con supermuestreo).
 
 - 2026-12-23T11:45:00-04:00 — Reservas a medias: informe diario en Telegram desde las 8:00 (RD) con formularios abiertos, enviados y a medias por excursión; también en /visitas y botón propio. Solo sumas anónimas de bt_growth.hits (RPC bt_notify_funnel, solo servicio), despertado por el Cron existente bt-notify-recovery.
+
+- 2026-12-23T12:00:00-04:00 — Reservas a medias por personas (orden del propietario): marca diaria local beditours.hoy, sin identificador, y columnas people_*/loose_* en bt_growth.hits. Sustituye el «sin almacenamiento» del recuento anónimo solo para abrir o enviar formularios. Aviso Aceptar/No, gracias en páginas con formulario, solo con zona horaria europea; texto del pie actualizado en seis idiomas. ?ver-aviso=1 lo muestra sin guardar nada.

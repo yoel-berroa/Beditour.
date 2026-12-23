@@ -97,17 +97,17 @@ assert((await trafficCb("cc_web:1")).text.includes("No se pudo consultar"));
 console.log("Visitas · acceso privado, jornadas RD, periodos, páginas, dispositivos, origen y separación de históricos OK");
 
 // Reservas a medias: por excursión, con enlace, y sin romper las visitas si la consulta falla.
-funnel={from:"2026-12-17",to:"2026-12-23",total:{starts:3,submits:1,left:2,contacts:1},tours:[{page:"/isla-saona",starts:3,submits:1,left:2,contacts:1}],cases:[{day:"2026-12-23",page:"/isla-saona",channel:"direct",lang:"es",mobile:true,left:2,contacts:1}]};
+funnel={from:"2026-12-17",to:"2026-12-23",total:{starts:6,submits:1,contacts:1,people:3,people_sent:1,people_left:2,loose:1,loose_sent:0},tours:[{page:"/isla-saona",people:3,people_left:2,loose_left:0},{page:"/buggy",people:0,people_left:0,loose_left:1}],cases:[{day:"2026-12-23",page:"/isla-saona",channel:"direct",lang:"es",mobile:true,people_left:2,loose_left:0,contacts:1},{day:"2026-12-23",page:"/buggy",channel:"google",lang:"de",mobile:false,people_left:0,loose_left:1,contacts:0}]};
 const half=await trafficCb("funnel");
-for(const x of ["Abrieron el formulario · 3","Lo enviaron · 1","Isla Saona · 2 de 3","23/12 · Isla Saona · móvil · español · desde directo · 2 veces · hubo clic en WhatsApp","https://beditours.com/isla-saona"])assert(half.text.includes(x),x);
+for(const x of ["Abrieron el formulario · 3 personas","Lo enviaron · 1 persona","Isla Saona · 2 de 3 personas","Sin poder contar personas · 1 vez","Buggy · 1 vez a medias","23/12 · Isla Saona · móvil · español · desde directo · 2 personas · hubo clic en WhatsApp","https://beditours.com/isla-saona"])assert(half.text.includes(x),x);
 assert(half.protect_content&&!/undefined|NaN/.test(half.text));
 assert.equal(await trafficCb("funnel",123456777),undefined);assert(!log.length);
 cfRows=[row("","/","DO",5)];
-assert((await trafficCb("v:7")).text.includes("Isla Saona · 2 de 3")&&log.some(([u,b])=>u.endsWith("/rpc/bt_notify_funnel")&&b.p_days===7));
+assert((await trafficCb("v:7")).text.includes("Isla Saona · 2 de 3 personas")&&log.some(([u,b])=>u.endsWith("/rpc/bt_notify_funnel")&&b.p_days===7));
 funnel=null;
 const plain=await trafficCb("v:7");assert(plain.text.includes("Visitas: 5")&&!plain.text.includes("Formulario de reserva"));
 assert((await trafficCb("funnel")).text.includes("No se pudo leer"));
-funnel={from:"2026-12-23",to:"2026-12-23",total:{starts:0,submits:0,left:0,contacts:0},tours:[],cases:[]};
+funnel={from:"2026-12-23",to:"2026-12-23",total:{starts:0,submits:0,contacts:0},tours:[],cases:[]};
 assert((await trafficCb("funnel")).text.includes("Nadie abrió el formulario"));
 // Informe diario del despachador: un solo envío y reintento solo si Telegram lo rechaza.
 await import("../.github/beditours-notifications/dispatcher.ts");

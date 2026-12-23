@@ -1,12 +1,12 @@
-"""Recuento anónimo: sin permiso cuenta, sin guardar nada ni enviar identificadores. No toca producción."""
+"""Recuento anónimo: sin identificadores; marca diaria local y aviso solo en Europa. No toca producción."""
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 from urllib.parse import urlparse
 root=Path(__file__).resolve().parents[1];UA='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1'
 with sync_playwright() as w:
  b=w.chromium.launch(args=['--disable-blink-features=AutomationControlled'])
- def session(choice=None):
-  c=b.new_context(viewport={'width':390,'height':830},locale='en-US',user_agent=UA);p=c.new_page();hits=[];sig=[]
+ def session(choice=None,zone='America/New_York'):
+  c=b.new_context(viewport={'width':390,'height':830},locale='en-US',user_agent=UA,timezone_id=zone);p=c.new_page();hits=[];sig=[]
   if choice:p.add_init_script("localStorage.setItem('beditours.analitica.1','"+choice+"')")
   def mock(r):
    q=r.request;u=urlparse(q.url);H={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'}
@@ -22,11 +22,34 @@ with sync_playwright() as w:
  assert set(h[0])=={'page','channel','lang','mobile','event'} and h[0]['mobile'] is True
  assert p.evaluate("Object.keys(localStorage).concat(Object.keys(sessionStorage)).filter(k=>k.startsWith('beditours'))")==[]
  assert p.context.cookies()==[]
- p.goto('https://beditours.com/isla-catalina');p.click('#bt-start');p.wait_for_timeout(200);assert h[-1]['event']=='start',h
+ p.goto('https://beditours.com/isla-catalina');p.click('#bt-start');p.wait_for_timeout(200);assert h[-1]['event']=='start' and h[-1]['first'] is True,h
+ assert set(h[-1])=={'page','channel','lang','mobile','event','first'} and p.locator('#bt-aviso').count()==0
+ assert set(p.evaluate("JSON.parse(localStorage.getItem('beditours.hoy'))"))=={'d','s','e'}
  p.reload();p.wait_for_timeout(300);assert h[-1]['event']=='view'
  p.evaluate("location.href='/guia-preguntas-frecuentes'");p.wait_for_timeout(700);assert (h[-1]['event'],h[-1]['page'])==('view','/guia-preguntas-frecuentes'),h[-1]
  p.goto('https://beditours.com/de/buggy');p.wait_for_timeout(300);assert h[-1]['page']=='/buggy' and h[-1]['lang']=='de',h[-1]
+ # Misma persona, mismo día: repite; otro día u otra excursión: vuelve a contar.
+ fire="document.querySelector('#bt-form').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}))"
+ p.goto('https://beditours.com/isla-catalina');p.click('#bt-start');p.wait_for_timeout(200);assert h[-1]['event']=='start' and h[-1]['first'] is False,h[-1]
+ p.evaluate(fire);p.wait_for_timeout(200);assert h[-1]['event']=='submit' and h[-1]['first'] is True,h[-1]
+ p.evaluate("localStorage.setItem('beditours.hoy',JSON.stringify({d:'2020-01-01',s:['/isla-catalina'],e:[]}))")
+ p.goto('https://beditours.com/isla-catalina');assert p.evaluate("localStorage.getItem('beditours.hoy')") is None
+ p.click('#bt-start');p.wait_for_timeout(200);assert h[-1]['first'] is True
+ # Europa: aviso solo donde hay formulario; sin aceptar no se guarda nada; aceptar y rechazar se recuerdan.
+ for zone in ['Europe/Madrid','Atlantic/Canary','Europe/London']:
+  p,h,s=session(zone=zone);p.goto('https://beditours.com/guias');p.wait_for_timeout(200);assert p.locator('#bt-aviso').count()==0
+  p.goto('https://beditours.com/de/isla-catalina');p.wait_for_timeout(200);assert 'Akzeptieren' in p.locator('#bt-aviso').inner_text()
+  p.click('#bt-start');p.wait_for_timeout(200);assert h[-1]['event']=='start' and 'first' not in h[-1],h[-1]
+  assert p.evaluate("Object.keys(localStorage).filter(k=>/^beditours[.](hoy|marca|analitica)/.test(k))")==[]
+  p.goto('https://beditours.com/isla-catalina');p.click('#bt-aviso button:first-of-type');p.click('#bt-start');p.wait_for_timeout(200);assert h[-1]['first'] is True,h[-1]
+  p.reload();p.wait_for_timeout(200);assert p.locator('#bt-aviso').count()==0
+ p,h,s=session(zone='Europe/Paris');p.goto('https://beditours.com/fr/isla-catalina');p.wait_for_timeout(200);n=len(h);p.click('#bt-aviso button:last-of-type');p.click('#bt-start');p.wait_for_timeout(200)
+ assert len(h)==n and p.evaluate("Object.keys(localStorage).filter(k=>/^beditours[.](hoy|marca|analitica)/.test(k))")==['beditours.analitica.1']
+ p.reload();p.wait_for_timeout(200);assert p.locator('#bt-aviso').count()==0 and len(h)==n
+ # Vista previa: se ve en cualquier país y no guarda ni cuenta.
+ p,h,s=session();p.goto('https://beditours.com/isla-saona?ver-aviso=1');p.wait_for_timeout(200);p.click('#bt-aviso button:first-of-type')
+ assert p.locator('#bt-aviso').count()==0 and not h and p.evaluate("Object.keys(localStorage).filter(k=>/^beditours[.](hoy|marca|analitica)/.test(k))")==[]
  p,h,s=session('no');p.goto('https://beditours.com/buggy');p.wait_for_timeout(300);assert not h and not s
  p,h,s=session('yes');p.goto('https://beditours.com/buggy');p.wait_for_timeout(300);assert len(h)==1 and s
  b.close()
-print('Visitas anónimas: cuenta sin permiso, sin almacenamiento, recarga, idiomas y rechazo OK')
+print('Visitas anónimas: marca diaria, aviso europeo, sin identificadores, recarga, idiomas y rechazo OK')

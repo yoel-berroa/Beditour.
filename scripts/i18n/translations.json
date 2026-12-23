@@ -8864,12 +8864,40 @@
     }
   },
   "dynamic": {
-    "Contamos las visitas de forma anónima, sin cookies ni identificadores. ¿Nos ayudas a mejorar la web? Con tu permiso medimos las páginas vistas, el origen (incluida la publicación social de origen), el idioma, el rendimiento y el avance de la reserva. Usamos un identificador de sesión y asociamos la reserva para medir resultados durante un máximo de 181 días. Puedes cambiar tu elección al pie de la página. Si eliges «Ahora no», este dispositivo tampoco se incluye en el recuento anónimo.": {
-      "en": "We count visits anonymously, without cookies or identifiers. May we improve the website? With your permission we measure page views, source (including originating social post), language, performance and booking progress. We use a session identifier and associate bookings to measure results for up to 181 days. Change your choice at the bottom of the page. If you choose “Not now”, this device is also left out of the anonymous count.",
-      "fr": "Nous comptons les visites de façon anonyme, sans cookies ni identifiants. Pouvons-nous améliorer le site ? Avec votre accord, nous mesurons pages vues, origine (y compris publication sociale), langue, performance et réservation. Identifiant de session et association de réservation jusqu'à 181 jours. Modifiez votre choix en bas de page. Si vous choisissez « Pas maintenant », cet appareil est aussi exclu du comptage anonyme.",
-      "pt": "Contamos as visitas de forma anônima, sem cookies nem identificadores. Podemos melhorar o site? Com sua permissão, medimos visualizações, origem (incluindo publicação social), idioma, desempenho e avanço da reserva. Usamos identificador de sessão e associação da reserva por até 181 dias. Altere a escolha no rodapé. Se escolher “Agora não”, este dispositivo também fica fora da contagem anônima.",
-      "it": "Contiamo le visite in forma anonima, senza cookie né identificatori. Possiamo migliorare il sito? Con il tuo consenso misuriamo visualizzazioni, origine (anche post social), lingua, prestazioni e prenotazione. Identificatore di sessione e associazione della prenotazione fino a 181 giorni. Modifica la scelta in fondo alla pagina. Se scegli “Non ora”, anche il conteggio anonimo esclude questo dispositivo.",
-      "de": "Wir zählen Besuche anonym, ohne Cookies oder Kennungen. Dürfen wir die Website verbessern? Mit Zustimmung messen wir Seitenaufrufe, Herkunft (einschließlich Social-Beitrag), Sprache, Leistung und Buchungsfortschritt. Sitzungskennung und Zuordnung der Buchung bis zu 181 Tage. Auswahl unten ändern. Bei „Jetzt nicht“ wird dieses Gerät auch nicht anonym gezählt."
+    "Contamos las visitas de forma anónima. Para no contar dos veces a la misma persona, guardamos en este dispositivo una marca que solo vale por un día e indica qué formularios de reserva se abrieron o enviaron. No contiene tu nombre, tus datos ni un identificador, y en Europa solo se guarda si la aceptas. ¿Nos ayudas a mejorar la web? Con tu permiso medimos las páginas vistas, el origen (incluida la publicación social de origen), el idioma, el rendimiento y el avance de la reserva. Usamos un identificador de sesión y asociamos la reserva para medir resultados durante un máximo de 181 días. Puedes cambiar tu elección al pie de la página. Si eliges «Ahora no», este dispositivo tampoco se incluye en el recuento anónimo.": {
+      "en": "We count visits anonymously. To avoid counting the same person twice, we store a marker on this device that is valid for one day only and records which booking forms were opened or sent. It does not contain your name, your details or an identifier, and in Europe it is only stored if you accept it. May we improve the website? With your permission we measure page views, source (including originating social post), language, performance and booking progress. We use a session identifier and associate bookings to measure results for up to 181 days. Change your choice at the bottom of the page. If you choose “Not now”, this device is also left out of the anonymous count.",
+      "fr": "Nous comptons les visites de façon anonyme. Pour ne pas compter deux fois la même personne, nous enregistrons sur cet appareil un marqueur valable un seul jour, qui indique quels formulaires de réservation ont été ouverts ou envoyés. Il ne contient ni votre nom, ni vos données, ni identifiant et, en Europe, il n’est enregistré que si vous l’acceptez. Pouvons-nous améliorer le site ? Avec votre accord, nous mesurons pages vues, origine (y compris publication sociale), langue, performance et réservation. Identifiant de session et association de réservation jusqu'à 181 jours. Modifiez votre choix en bas de page. Si vous choisissez « Pas maintenant », cet appareil est aussi exclu du comptage anonyme.",
+      "pt": "Contamos as visitas de forma anônima. Para não contar a mesma pessoa duas vezes, guardamos neste dispositivo uma marca válida por apenas um dia, que indica quais formulários de reserva foram abertos ou enviados. Ela não contém seu nome, seus dados nem um identificador e, na Europa, só é guardada se você aceitar. Podemos melhorar o site? Com sua permissão, medimos visualizações, origem (incluindo publicação social), idioma, desempenho e avanço da reserva. Usamos identificador de sessão e associação da reserva por até 181 dias. Altere a escolha no rodapé. Se escolher “Agora não”, este dispositivo também fica fora da contagem anônima.",
+      "it": "Contiamo le visite in forma anonima. Per non contare due volte la stessa persona, salviamo su questo dispositivo un contrassegno valido un solo giorno, che indica quali moduli di prenotazione sono stati aperti o inviati. Non contiene il tuo nome, i tuoi dati né un identificatore e, in Europa, viene salvato solo se lo accetti. Possiamo migliorare il sito? Con il tuo consenso misuriamo visualizzazioni, origine (anche post social), lingua, prestazioni e prenotazione. Identificatore di sessione e associazione della prenotazione fino a 181 giorni. Modifica la scelta in fondo alla pagina. Se scegli “Non ora”, anche il conteggio anonimo esclude questo dispositivo.",
+      "de": "Wir zählen Besuche anonym. Um dieselbe Person nicht doppelt zu zählen, speichern wir auf diesem Gerät eine nur einen Tag gültige Markierung, die angibt, welche Buchungsformulare geöffnet oder gesendet wurden. Sie enthält weder deinen Namen noch deine Daten oder eine Kennung und wird in Europa nur mit deiner Zustimmung gespeichert. Dürfen wir die Website verbessern? Mit Zustimmung messen wir Seitenaufrufe, Herkunft (einschließlich Social-Beitrag), Sprache, Leistung und Buchungsfortschritt. Sitzungskennung und Zuordnung der Buchung bis zu 181 Tage. Auswahl unten ändern. Bei „Jetzt nicht“ wird dieses Gerät auch nicht anonym gezählt."
+    },
+    "¿Podemos guardar una marca anónima de un día en este dispositivo para no contarte dos veces? Nos ayuda a mejorar la web. No guarda tu nombre ni tus datos.": {
+      "en": "May we store an anonymous one-day marker on this device so we don’t count you twice? It helps us improve the website. It does not store your name or your details.",
+      "fr": "Pouvons-nous enregistrer sur cet appareil un marqueur anonyme d’un jour pour ne pas vous compter deux fois ? Cela nous aide à améliorer le site. Il n’enregistre ni votre nom ni vos données.",
+      "pt": "Podemos guardar uma marca anônima de um dia neste dispositivo para não contar você duas vezes? Isso nos ajuda a melhorar o site. Ela não guarda seu nome nem seus dados.",
+      "it": "Possiamo salvare su questo dispositivo un contrassegno anonimo di un giorno per non contarti due volte? Ci aiuta a migliorare il sito. Non salva il tuo nome né i tuoi dati.",
+      "de": "Dürfen wir auf diesem Gerät eine anonyme, nur einen Tag gültige Markierung speichern, um dich nicht doppelt zu zählen? Das hilft uns, die Website zu verbessern. Dein Name und deine Daten werden nicht gespeichert."
+    },
+    "Aceptar": {
+      "en": "Accept",
+      "fr": "Accepter",
+      "pt": "Aceitar",
+      "it": "Accetta",
+      "de": "Akzeptieren"
+    },
+    "No, gracias": {
+      "en": "No, thanks",
+      "fr": "Non, merci",
+      "pt": "Não, obrigado",
+      "it": "No, grazie",
+      "de": "Nein, danke"
+    },
+    "Aviso de medición": {
+      "en": "Measurement notice",
+      "fr": "Avis de mesure",
+      "pt": "Aviso de medição",
+      "it": "Avviso di misurazione",
+      "de": "Hinweis zur Messung"
     },
     "Permitir medición": {
       "en": "Allow measurement",

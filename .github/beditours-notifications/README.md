@@ -34,7 +34,7 @@ Una sesión puede aparecer en varias páginas. Se cuentan sesiones iniciadas con
 
 ## Reservas a medias
 
-Cada mañana desde las 8:00 (RD) llega un informe con cuántas veces se abrió el formulario de reserva, cuántas se envió y en qué excursión se quedó a medias. También está en `/visitas` y en el botón **Reservas a medias**. Son sumas anónimas de `bt_growth.hits`: no identifican a nadie ni guardan lo escrito. Lo despierta `bt-notify-recovery`; no hay un Cron nuevo.
+Cada mañana desde las 8:00 (RD) llega un informe con cuántas veces se abrió el formulario de reserva, cuántas se envió y en qué excursión se quedó a medias. También está en `/visitas` y en el botón **Reservas a medias**. Cuenta personas aproximadas: cada dispositivo suma una vez al día por excursión gracias a una marca local (`beditours.hoy`) que no se envía. En Europa solo se guarda si el visitante acepta un aviso pequeño, que sale en las páginas con formulario; `?ver-aviso=1` lo enseña sin guardar nada. Lo demás aparece como «sin poder contar personas». Son sumas anónimas de `bt_growth.hits`: no identifican a nadie ni guardan lo escrito. Lo despierta `bt-notify-recovery`; no hay un Cron nuevo.
 
 ## Reservas privadas
 
