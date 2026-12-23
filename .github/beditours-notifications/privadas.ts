@@ -96,8 +96,14 @@ export function privates({call,say,ask,cb,back}){
   return say("✅ Aprobada · "+x.ref+" · "+x.vessel+"\nSe envía al cliente un correo con el enlace de pago. "+(x.consent===false?"Este cliente no usa WhatsApp.":"Mándaselo también por WhatsApp con el botón.")+"\n\nQuedará confirmada cuando pague el anticipo de "+usd(x.deposit)+".",[...(wa?[[{text:"💬 Enviar enlace por WhatsApp",url:wa}]]:[]),again(x.ref),back]);
  }
  async function list(){
-  const rows=await call({op:"list"});
-  return say(rows.length?"🛥 PRIVADAS POR RESPONDER · "+rows.length:"🛥 No hay reservas privadas por responder.",[...rows.map(r=>[cb(day(r.date)+" · "+clean(r.customer).slice(0,24)+" · "+usd(r.total)+(r.state==="proposed"?" · otra fecha":""),"pv:"+r.ref+":open")]),back]);
+  const rows=await call({op:"list"}),keys=[],lines=[];
+  const groups=[["⏳ Por responder",["requested","proposed"]],["💳 Aprobadas, falta el anticipo",["approved"]],["✅ Confirmadas, anticipo pagado",["secured"]]];
+  for(const [title,wanted] of groups){
+   const found=rows.filter(r=>wanted.includes(r.state));
+   lines.push(title+": "+(found.length||"ninguna"));
+   for(const r of found)keys.push([cb(title.split(" ")[0]+" "+day(r.date)+" · "+clean(r.customer).slice(0,20)+" · "+(r.vessel?r.vessel.slice(0,16):usd(r.total)),"pv:"+r.ref+":open")]);
+  }
+  return say("🛥 RESERVAS PRIVADAS\n\n"+lines.join("\n")+(rows.length?"\n\nToca una para verla.":""),[...keys,back]);
  }
  const actions={open,approve:chooseVessel,reject:confirmReject,new:newVessel,date:chooseDate,write:writeDate};
  return {

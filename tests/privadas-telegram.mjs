@@ -11,7 +11,7 @@ globalThis.fetch=async(u,o={})=>{
  if(url.endsWith('beditour_social_telegram')||url.includes('social'))return Response.json({handled:false});
  if(url.endsWith('bt_notify_dolphin')){if(b.p.op==='propose'&&b.p.date==='2027-12-25')return Response.json({code:'P0001'},{status:400});return Response.json(dolphin)}
  if(url.endsWith('bt_notify_private')){const p=b.p;
-  if(p.op==='list')return Response.json([{...base,customer:"Ana"}]);
+  if(p.op==='list')return Response.json([{...base,customer:"Ana"},{...base,ref:'BED-BBBBBBBBBBBB',state:'approved',vessel:'LANCHA1'}]);
   if(p.op==='read')return Response.json({...base,vessels:vessels.length?vessels:undefined,days:["2027-01-11","2027-01-13","2027-01-14"]});
   if(p.op==='prepare'&&p.action==='propose')return Response.json({...base,intent:I,offer:p.date,asked:base.date});
   if(p.op==='prepare')return Response.json(p.action==='approve'&&!/^[A-Z0-9 ]+$/i.test(p.vessel)?{error:"BEDITOUR_VESSEL_REQUIRED",ref:R}:{...base,intent:I,vessel:p.vessel});
@@ -34,8 +34,8 @@ const send=async(x,who=123456789)=>{log=[];const from={id:who,is_bot:false},chat
  const m=log.filter(([u])=>u.endsWith('/sendMessage')).at(-1)?.[1];for(const b of m?.reply_markup?.inline_keyboard?.flat()||[])if(b.callback_data)assert(Buffer.byteLength(b.callback_data)<=64,b.callback_data);
  return {m,text:m?.text||"",keys:JSON.stringify(m?.reply_markup||{}),ops:log.filter(([u])=>u.endsWith('bt_notify_private')).map(([,b])=>b.p.op)}};
 let r=await send({data:"pvgo:"+I},987654321);assert.equal(log.length,0);
-r=await send({text:"/menu"});assert.match(r.keys,/Privadas por responder/);
-r=await send({text:"/privadas"});assert.match(r.keys,new RegExp("pv:"+R+":open"));
+r=await send({text:"/menu"});assert.match(r.keys,/Reservas privadas/);
+r=await send({text:"/privadas"});assert.match(r.text,/Por responder: 1[\s\S]*Aprobadas, falta el anticipo: 1[\s\S]*Confirmadas, anticipo pagado: ninguna/);assert.match(r.keys,/LANCHA1.*pv:BED-BBBBBBBBBBBB:open/);assert.match(r.keys,new RegExp("pv:"+R+":open"));
 r=await send({data:"pv:"+R+":open"});assert.match(r.text,/US\$420/);assert.match(r.keys,/:approve/);
 r=await send({data:"pv:"+R+":approve"});assert(r.m.reply_markup.force_reply);assert.equal(prompt.key,"vessel");assert.deepEqual(r.ops,["read"]);
 r=await send({text:"lancha 1",reply:prompt.id});assert.match(r.text,/CONFIRMAR APROBACIÓN/);assert.deepEqual(r.ops,["prepare"]);assert.match(r.keys,new RegExp("pvgo:"+I));

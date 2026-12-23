@@ -34,7 +34,7 @@ const panel="https://beditours.com/admin-reservas";
 const urlButton={text:"Abrir panel privado",url:panel};
 const groups=[
  [["📊 Visitas de la web","traffic"]],
- [["🛥 Privadas por responder","private"]],
+ [["🛥 Reservas privadas","private"]],
  [["Nuevas de hoy","new"],["Hoy","today"],["Mañana","tomorrow"]],
  [["Próximas","next"],["Confirmadas","confirmed"],["Canceladas","cancelled"]],
  [["Sin contactar","uncontacted"],["Contactados","contacted"]],
