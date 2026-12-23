@@ -125,3 +125,5 @@
 - 2026-12-23T12:45:00-04:00 — Guías: resumen «En pocas palabras» y preguntas frecuentes visibles en las seis guías, en seis idiomas, con datos ya publicados; build.py genera FAQPage (también en la página de preguntas) y tests/catalog.py lo exige en cada guía nueva. Search Console ya alimenta la elección de temas (result.gsc). Orden del propietario; no consume la reserva semanal.
 
 - 2026-12-23T13:00:00-04:00 — Temas de guías con demanda real (orden del propietario): lectura semanal de Keyword Research de Bing en bt_growth.keywords y vista bt_growth.topic_demand, que la une a Search Console. Requiere el secreto BING_WEBMASTER_KEY, pendiente del propietario; sin él todo sigue como antes. Usa el Cron existente.
+
+- 2026-12-23T13:15:00-04:00 — Primera lectura real de Bing correcta (45 consultas). Filtro ajustado con esos datos: fuera hoteles, otras Catalinas y otros Santo Domingo; las frases generales solo entran si indican una actividad o decisión de viaje.

@@ -1,21 +1,29 @@
 // Qué se busca mucho: Keyword Research de Bing Webmaster Tools (gratis). Solo lectura y solo frases agregadas.
 // Necesita el secreto BING_WEBMASTER_KEY. La clave viaja únicamente a ssl.bing.com y nunca se registra.
 const base="https://ssl.bing.com/webmaster/api.svc/json/GetRelatedKeywords?";
-const es=["excursiones punta cana","isla saona","isla catalina","samana republica dominicana","ballenas samana","santo domingo que ver","buggy punta cana","delfines punta cana","barco privado punta cana","bayahibe"];
-const en=["punta cana excursions","things to do in punta cana","saona island","catalina island dominican republic","samana whale watching","santo domingo tour","punta cana buggy","punta cana dolphins","private boat punta cana","bayahibe"];
+const es=["excursiones punta cana","que hacer en punta cana","isla saona","excursion isla saona","isla catalina republica dominicana","samana republica dominicana","cayo levantado","ballenas samana","que ver en santo domingo","zona colonial santo domingo","buggy punta cana","delfines punta cana","barco privado punta cana","playa macao","bayahibe"];
+const en=["punta cana excursions","things to do in punta cana","punta cana tours","saona island","saona island tour","catalina island dominican republic","samana dominican republic","dominican republic whale watching","santo domingo tour","zona colonial santo domingo","punta cana buggy","punta cana dolphins","private boat punta cana","snorkeling punta cana","macao beach","bayahibe"];
 // [país, idioma, frases]. Mercados principales primero: si se agota el tiempo, lo último es lo prescindible.
 export const markets:[string,string,string[]][]=[["us","en-US",en],["es","es-ES",es],["mx","es-MX",es.slice(0,7)],["ca","en-CA",en.slice(0,6)],
  ["fr","fr-FR",["excursion punta cana","ile saona","que faire a punta cana"]],["de","de-DE",["punta cana ausfluge","isla saona","samana wale"]],
  ["it","it-IT",["escursioni punta cana","isola saona","cosa vedere punta cana"]],["br","pt-BR",["passeios punta cana","ilha saona","o que fazer em punta cana"]]];
 const plain=(s:string)=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
-const topics:[string,RegExp][]=[["saona",/\bsaona\b/],["catalina",/\b(isla|island|ile|isola|ilha|insel) catalina\b|\bcatalina (island )?(dominican|republica|punta|snorkel)/],["samana",/\bsamana\b|\blevantado\b|\blimon\b|ballenas|\bwhales?\b|\bwale\b|baleines|balene|baleias/],["santo-domingo",/\bsanto domingo\b|saint domingue|tres ojos|zona colonial/],
+const topics:[string,RegExp][]=[["saona",/\bsaona\b/],["catalina",/catalina/],["samana",/\bsamana\b|\blevantado\b|\blimon\b|ballenas|\bwhales?\b|\bwale\b|baleines|balene|baleias/],["santo-domingo",/\bsanto domingo\b|saint domingue|tres ojos|zona colonial|colonial zone/],
  ["buggy",/buggy|\batv\b|\bmacao\b|\bquad\b/],["delfines",/delfin|dolphin|dauphin|delphin|golfinho/],["privadas",/privad|private|\bprive|yate|yacht|catamaran/],["punta-cana",/\bpunta cana\b|\bbavaro\b|\bcap cana\b/],["bayahibe",/\bbayahibe\b/]];
 const place=/punta cana|bavaro|cap cana|saona|catalina|samana|levantado|santo domingo|saint domingue|bayahibe|macao|dominican|republica dominicana|republique dominicaine|dominikanisch|repubblica dominicana/;
-const noise=/hotel|resort|all inclusive|todo incluido|tout compris|vuelo|\bflights?\b|\bvols?\b|\bflug|\bvolo\b|airbnb|airport|aeropuerto|aeroport|flughafen|\bvilla\b|real estate|ecuador|costa rica|california|avalon|\bjobs?\b|empleo/;
+const noise=/hotel|resort|\binn\b|suites|all inclusive|todo incluido|tout (compris|inclus)|vuelo|\bflights?\b|\bvols?\b|\bflug|\bvolo\b|airbnb|airport|aeropuerto|aeroport|flughafen|\bvilla\b|real estate|\bjobs?\b|empleo/;
+// Cadenas y nombres de hoteles; otras Catalinas y otros Santo Domingo.
+const brands=/secrets?\b|dreams|royalton|\briu\b|majestic|hyatt|iberostar|melia|paradisus|barcelo|bahia principe|palladium|breathless|excellence|hard ?rock|moon palace|occidental|sunscape|lopesan|finest|live aqua|club med|zemi|impressive|\bw punta|ocean el faro|serenade|nickelodeon|\bzel\b|zoetry|sirenis|coco bongo|catalonia|wyndham|princess|marriott|whala|vista sol|viva v|\btrs\b|\bvik\b|alma de|eurostars|bakour|el beso|palma real|caribe deluxe|palace/;
+const elsewhere=/lima|peru|mexico|cristobal|calzada|silos|tsachilas|\bprado\b|ecuador|chile|costa rica|california|avalon|long beach|express|flyer|conservancy|ferry|\bsanta catalina\b|savio/;
+// Lo que un viajero busca para decidir una salida. Sin esto, «punta cana» o «santo domingo» a secas no dan tema.
+const intent=/excursi|escursion|ausflug|passeio|\btours?\b|things to do|what to do|que hacer|que ver|que visitar|que faire|que voir|o que fazer|cosa (fare|vedere)|sehenswurdigkeiten|\bvisit|activit|actividad|snorkel|div(e|ing)\b|buceo|\bboats?\b|barco|catamaran|yacht|yate|party|beach|playa|plage|strand|praia|spiaggia|cenote|hoyo azul|buggy|\batv\b|\bquad\b|zip ?line|safari|dolphin|delfin|whale|ballena|zona colonial|colonial zone|tres ojos|itinerar|one day|day trip|from punta cana|desde punta cana|best time|mejor epoca|\bsafe\b|seguro|weather|clima|with kids|con ninos|\bprices?\b|precio|\bcost\b|cuanto|how (far|long|much|to)|como llegar/;
 export function classify(q:string){
  const s=plain(q);
- if(!s||q.length>90||/[0-9]{5}|@|https?:/i.test(q)||!place.test(s)||noise.test(s))return null;
- return topics.find(([,r])=>r.test(s))?.[0]||"punta-cana";
+ if(!s||q.length>90||/[0-9]{5}|@|https?:/i.test(q)||!place.test(s)||noise.test(s)||brands.test(s)||elsewhere.test(s))return null;
+ // En Estados Unidos «Catalina Island» es la de California: se exige contexto dominicano.
+ if(/catalina/.test(s)&&!/\b(isla|ile|isola|ilha|insel) catalina\b|dominican|republica|punta cana|bayahibe/.test(s))return null;
+ const topic=topics.find(([,r])=>r.test(s))?.[0]||"punta-cana";
+ return ["saona","samana","catalina","bayahibe"].includes(topic)||intent.test(s)?topic:null;
 }
 export async function collect(key:string,now=Date.now(),fetcher:typeof fetch=fetch){
  if(!key)return {missing:true,rows:[]};
@@ -36,7 +44,7 @@ export async function collect(key:string,now=Date.now(),fetcher:typeof fetch=fet
    }
   }catch(e){failed++;code=(e as Error).name.slice(0,30)}
  };
- // De tres en tres y con tope de tiempo; con la clave rechazada no se insiste.
- while(jobs.length&&Date.now()-start<45000){await Promise.all(jobs.splice(0,3).map(one));if(!ok&&failed>=3)break}
+ // De cinco en cinco y con tope de tiempo; con la clave rechazada no se insiste.
+ while(jobs.length&&Date.now()-start<45000){await Promise.all(jobs.splice(0,5).map(one));if(!ok&&failed>=3)break}
  return {ok,failed,code,rows:[...found.values()].sort((a,b)=>b.impressions-a.impressions).slice(0,600)};
 }
