@@ -38,16 +38,17 @@ jobs:
           echo '7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5  m.onnx
           bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  v.bin' | sha256sum -c -
       - run: sudo apt-get update -qq && sudo apt-get install -yqq espeak-ng ffmpeg
-      - run: pip install -q numpy scipy onnxruntime playwright faster-whisper && playwright install --with-deps chromium && pip freeze | grep -iE '^(numpy|scipy|onnxruntime|playwright|faster-whisper|ctranslate2|av)='
+      - run: pip install -q numpy==2.5.5 scipy==1.18.1 onnxruntime==1.32.0 playwright==1.66.1 faster-whisper==1.2.1 ctranslate2==4.9.4 av==19.1.0 && playwright install --with-deps chromium
       - name: Crear
         run: |
           gh release view videos-animados >/dev/null 2>&1 || gh release create videos-animados --prerelease --title 'Videos animados' --notes 'Videos creados automáticamente para las redes de Beditours.' --target main
           gh release download videos-animados -p historial.json 2>/dev/null || echo '["saona-es"]' > historial.json
-          if [ "$GITHUB_EVENT_NAME" = push ]; then CLAVE=$(grep -v '^#' scripts/video/SOLICITUD 2>/dev/null | head -1 | grep -E '^[a-z0-9-]+$' || true); fi
+          if [ "$GITHUB_EVENT_NAME" = push ]; then CLAVE=$(grep -v '^#' scripts/video/SOLICITUD 2>/dev/null | head -1 | sed 's/^prueba //' | grep -E '^[a-z0-9-]+$' || true); fi
           PYTHONDONTWRITEBYTECODE=1 python scripts/video/crear.py salida --historial historial.json ${CLAVE:+--clave "$CLAVE"}
       - name: Entregar
         run: |
           cd salida
+          if [ "$GITHUB_EVENT_NAME" = push ] && grep -q '^prueba ' ../scripts/video/SOLICITUD; then mv *.mp4 prueba.mp4; cp ultimo.json prueba.json; gh release upload videos-animados prueba.mp4 prueba.json --clobber; exit 0; fi
           gh release upload videos-animados *.mp4 --clobber
           gh release upload videos-animados ultimo.json historial.json --clobber
           gh release view videos-animados --json assets --jq '[.assets[]|select(.name|endswith(".mp4"))]|sort_by(.createdAt)|reverse|.[9:][].name' | while read -r f; do gh release delete-asset videos-animados "$f" -y; done
