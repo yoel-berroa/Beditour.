@@ -65,7 +65,7 @@ export async function editorial(c: Data, site: Map<string, string>, issues: stri
   }
   const current = clean(site.get(page) || ""), tour = clean(site.get("/samana") || "");
   if (
-    !current.includes("ballenas") || !tour.includes("avistamiento sujeto a la temporada") || issues.length
+    !current.includes("ballenas") || !/avistamiento.{0,20}sujeto a la(?:s condiciones| temporada)/.test(tour) || issues.length
   ) {
     return { ...base, quality: "hold", reason: "Revisar catálogo y auditoría antes de editar" };
   }

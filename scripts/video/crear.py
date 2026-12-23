@@ -13,6 +13,8 @@ def pagina(w,spec):
  b=w.chromium.launch();p=b.new_page();err=[];p.on('pageerror',lambda e:err.append(str(e)));p.set_content(html)
  p.evaluate("async()=>{await document.fonts.load('700 40px Poppins')}")
  if err:raise SystemExit('Error de dibujo: '+err[0])
+ fotos={e['foto']:'data:image/webp;base64,'+base64.b64encode((aqui.parent.parent/e['foto']).read_bytes()).decode() for e in spec['escenas'] if re.fullmatch(r'assets/[a-z0-9/-]+\.webp',e.get('foto',''))}
+ p.evaluate("async f=>{window.FOTOS={};for(const k in f){const i=new Image();i.src=f[k];await i.decode();FOTOS[k]=i}}",fotos)
  p.evaluate("s=>{window.spec=s}",spec);return b,p
 def foto(p,t):return base64.b64decode(p.evaluate("t=>{frame(spec,t);return c.toDataURL('image/jpeg',.93).split(',')[1]}",t))
 def plano(s):return re.sub('[^a-z0-9 ]','',unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').decode())

@@ -270,11 +270,11 @@ Deno.test("Prepublication checks require two intact tour sources and a distinct 
 Deno.test("4.0: private plans, rotation, source withdrawal, storage, search evidence",async()=>{
  let previous:any;
  const seen=new Set();
- for(let i=0;i<9;i++){
+ for(let i=0;i<10;i++){
   const date="2026-12-"+(20+i);
   const a:any=await cycle({...sample,date,slot:date+"T10:00:00Z",previous},local);
   assert(a.engineVersion==="4.0"&&a.calls<=65&&a.studio.queue.length<=9,"queue");
-  if(i<8){
+  if(i<9){
    assert(!seen.has(a.studio.draft.page)&&a.studio.draft.alternatives.length===6,"rotation");
    seen.add(a.studio.draft.page);
    const again=await cycle({...sample,date,slot:date+"T11:00:00Z",previous:a},local);

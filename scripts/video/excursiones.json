@@ -227,5 +227,33 @@
    {"escena": "pago", "titulo": "Choose how to pay", "texto": "Cash, card or PayPal", "voz": "Choose how to pay: card, PayPal, or cash on the day of the excursion."},
    {"escena": "hotel", "titulo": "Get your pickup time", "texto": "And we come for you", "voz": "We tell you the exact pickup time, and that's it."},
    {"escena": "calendario", "titulo": "Change of plans?", "texto": "Tell us 24 hours ahead", "voz": "If you can't go, tell us at least 24 hours ahead and we refund your money. On private excursions, the deposit is not refunded."},
-   {"escena": "cierre", "titulo": "Shall we start?", "precio": "Book today", "voz": "See you soon. Book at Beditours.com."}]}}
+   {"escena": "cierre", "titulo": "Shall we start?", "precio": "Book today", "voz": "See you soon. Book at Beditours.com."}]}},
+"vehiculos":{
+ "tour":"Buggy",
+ "ruta":"/buggy",
+ "tags":"#Buggy #ATV #PuntaCana #RepublicaDominicana",
+ "es":{
+  "verifica":["ATV US$55, clásico de tubos US$75, Kayo US$85, familiar de tubos US$120 y Kayo familiar US$160", "entre las 7:10 y las 8:10"],
+  "caption":"¿Cuál eliges? 🚙💨 5 vehículos para tu aventura en Punta Cana:\n• ATV / Four Wheel (2 personas): US$55\n• Clásico de tubos (2): US$75\n• Kayo (2): US$85\n• Familiar de tubos (4): US$120\n• Kayo familiar (4): US$160\nEl precio es por vehículo, no por persona. Tres horas, con Playa Macao y Cenote Taíno. Para conducir hay que ser mayor de edad.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "5 vehículos, ¿cuál eliges?", "voz": "¡Hola! Para la aventura en buggy tenemos cinco vehículos. ¿Cuál es el tuyo?"},
+   {"escena": "foto", "foto": "assets/buggy/unidad-atv.webp", "titulo": "ATV o four wheel", "texto": "2 personas", "precio": "US$55", "voz": "El ATV, o four wheel, es para dos personas y cuesta US$55."},
+   {"escena": "foto", "foto": "assets/buggy/unidad-clasico.webp", "titulo": "Clásico de tubos", "texto": "2 personas", "precio": "US$75", "voz": "El clásico de tubos, también para dos, cuesta US$75."},
+   {"escena": "foto", "foto": "assets/buggy/unidad-kayo.webp", "titulo": "Kayo", "texto": "2 personas", "precio": "US$85", "voz": "El Kayo, para dos personas, cuesta US$85."},
+   {"escena": "foto", "foto": "assets/buggy/unidad-familiar-tubos.webp", "titulo": "Familiar de tubos", "texto": "4 personas", "precio": "US$120", "voz": "¿Son cuatro? El familiar de tubos cuesta US$120."},
+   {"escena": "foto", "foto": "assets/buggy/unidad-kayo-familiar.webp", "titulo": "Kayo familiar", "texto": "4 personas", "precio": "US$160", "voz": "Y el Kayo familiar, para cuatro personas, cuesta US$160."},
+   {"escena": "calendario", "titulo": "3 turnos cada día", "texto": "Te recogemos en tu hotel", "voz": "Hay tres turnos cada día, y te recogemos en tu hotel. La hora exacta te la decimos después de reservar."},
+   {"escena": "cierre", "titulo": "Precio por vehículo", "precio": "Desde US$55", "voz": "El precio es por vehículo, no por persona. Reserva en Beditours.com."}]},
+ "en":{
+  "verifica":["ATV US$55", "US$160"],
+  "caption":"Which one is yours? 🚙💨 5 vehicles for your adventure in Punta Cana:\n• ATV / Four Wheel (2 people): US$55\n• Classic buggy (2): US$75\n• Kayo (2): US$85\n• Family buggy (4): US$120\n• Kayo family (4): US$160\nPrices are per vehicle, not per person. Three hours, with Macao Beach and the Taíno Cenote. Drivers must be adults.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "5 vehicles: pick yours!", "voz": "Hi! For the buggy adventure we have five vehicles. Which one is yours?"},
+   {"escena": "foto", "foto": "assets/buggy/unidad-atv.webp", "titulo": "ATV / Four wheel", "texto": "2 people", "precio": "US$55", "voz": "The ATV, or four wheel, is for two people and costs US$55."},
+   {"escena": "foto", "foto": "assets/buggy/unidad-clasico.webp", "titulo": "Classic buggy", "texto": "2 people", "precio": "US$75", "voz": "The classic buggy, also for two, costs US$75."},
+   {"escena": "foto", "foto": "assets/buggy/unidad-kayo.webp", "titulo": "Kayo", "texto": "2 people", "precio": "US$85", "voz": "The Kayo, for two people, costs US$85."},
+   {"escena": "foto", "foto": "assets/buggy/unidad-familiar-tubos.webp", "titulo": "Family buggy", "texto": "4 people", "precio": "US$120", "voz": "Four of you? The family buggy costs US$120."},
+   {"escena": "foto", "foto": "assets/buggy/unidad-kayo-familiar.webp", "titulo": "Kayo family", "texto": "4 people", "precio": "US$160", "voz": "And the Kayo family, for four people, costs US$160."},
+   {"escena": "calendario", "titulo": "3 slots every day", "texto": "We pick you up", "voz": "There are three time slots every day, and we pick you up at your hotel. We tell you the exact time after you book."},
+   {"escena": "cierre", "titulo": "Price per vehicle", "precio": "From US$55", "voz": "The price is per vehicle, not per person. Book at Beditours.com."}]}}
 }

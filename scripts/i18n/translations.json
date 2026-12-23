@@ -6398,12 +6398,12 @@
       "it": "Rifiuta e chiudi la richiesta",
       "de": "Ablehnen und Anfrage schließen"
     },
-    "Recogida en Punta Cana. Todos los días excepto el 25 de diciembre y el 1 de enero. Solicita antes de las 23:59 del día anterior, hora dominicana.": {
-      "en": "Pickup in Punta Cana daily except December 25 and January 1. Request before 11:59 pm the day before, Dominican time.",
-      "fr": "Prise en charge à Punta Cana tous les jours sauf le 25 décembre et le 1er janvier. Demande avant 23 h 59 la veille, heure dominicaine.",
-      "pt": "Transporte de Punta Cana todos os dias, exceto 25 de dezembro e 1º de janeiro. Solicite antes das 23h59 da véspera, hora dominicana.",
-      "it": "Prelievo a Punta Cana tutti i giorni tranne il 25 dicembre e il 1º gennaio. Richiedi entro le 23:59 del giorno prima, ora dominicana.",
-      "de": "Abholung in Punta Cana täglich außer am 25. Dezember und 1. Januar. Anfrage vor 23:59 Uhr am Vortag, dominikanische Zeit."
+    "Recogida en Punta Cana. Todos los días excepto el 25 de diciembre y el 1 de enero. Solicita antes de las 11:59 PM del día anterior, hora dominicana.": {
+      "en": "Pickup in Punta Cana daily except December 25 and January 1. Request before 11:59 PM the day before, Dominican time.",
+      "fr": "Prise en charge à Punta Cana tous les jours sauf le 25 décembre et le 1er janvier. Demande avant 11:59 PM la veille, heure dominicaine.",
+      "pt": "Transporte de Punta Cana todos os dias, exceto 25 de dezembro e 1º de janeiro. Solicite antes das 11:59 PM da véspera, hora dominicana.",
+      "it": "Prelievo a Punta Cana tutti i giorni tranne il 25 dicembre e il 1º gennaio. Richiedi entro le 11:59 PM del giorno prima, ora dominicana.",
+      "de": "Abholung in Punta Cana täglich außer am 25. Dezember und 1. Januar. Anfrage vor 11:59 PM am Vortag, dominikanische Zeit."
     },
     "Restar": {
       "en": "Remove",
@@ -6601,12 +6601,12 @@
       "it": "Ingresso alla voliera, trasporto andata e ritorno, spettacolo di uccelli e bacio della foca.",
       "de": "Eintritt in die Voliere, Hin- und Rücktransport, Vogelshow und Kuss der Robbe."
     },
-    "Recogida en Punta Cana y alrededores; Bayahibe solo lunes y jueves con turno único. Cerrado el 25 de diciembre y el 1 de enero. Solicita antes de las 23:59 del día anterior, hora dominicana.": {
-      "en": "Pickup in Punta Cana and nearby areas; Bayahibe on Mondays and Thursdays only, one slot. Closed December 25 and January 1. Request before 11:59 pm the day before, Dominican time.",
-      "fr": "Prise en charge à Punta Cana et environs ; Bayahibe uniquement lundi et jeudi, un seul créneau. Fermé le 25 décembre et le 1er janvier. Demandez avant 23 h 59 la veille, heure dominicaine.",
-      "pt": "Recolha em Punta Cana e arredores; Bayahibe apenas às segundas e quintas, turno único. Fechado em 25 de dezembro e 1 de janeiro. Peça até às 23h59 do dia anterior, hora dominicana.",
-      "it": "Prelievo a Punta Cana e dintorni; Bayahibe solo lunedì e giovedì, un turno. Chiuso il 25 dicembre e il 1 gennaio. Richiedi entro le 23:59 del giorno precedente, ora dominicana.",
-      "de": "Abholung in Punta Cana und Umgebung; Bayahibe nur Montag und Donnerstag, ein Termin. Am 25. Dezember und 1. Januar geschlossen. Anfrage bis 23:59 Uhr am Vortag, dominikanische Zeit."
+    "Recogida en Punta Cana y alrededores; Bayahibe solo lunes y jueves con turno único. Cerrado el 25 de diciembre y el 1 de enero. Solicita antes de las 11:59 PM del día anterior, hora dominicana.": {
+      "en": "Pickup in Punta Cana and nearby areas; Bayahibe on Mondays and Thursdays only, one slot. Closed December 25 and January 1. Request before 11:59 PM the day before, Dominican time.",
+      "fr": "Prise en charge à Punta Cana et environs ; Bayahibe uniquement lundi et jeudi, un seul créneau. Fermé le 25 décembre et le 1er janvier. Demandez avant 11:59 PM la veille, heure dominicaine.",
+      "pt": "Recolha em Punta Cana e arredores; Bayahibe apenas às segundas e quintas, turno único. Fechado em 25 de dezembro e 1 de janeiro. Peça até às 11:59 PM do dia anterior, hora dominicana.",
+      "it": "Prelievo a Punta Cana e dintorni; Bayahibe solo lunedì e giovedì, un turno. Chiuso il 25 dicembre e il 1 gennaio. Richiedi entro le 11:59 PM del giorno precedente, ora dominicana.",
+      "de": "Abholung in Punta Cana und Umgebung; Bayahibe nur Montag und Donnerstag, ein Termin. Am 25. Dezember und 1. Januar geschlossen. Anfrage bis 11:59 PM am Vortag, dominikanische Zeit."
     },
     "Desde Bayahibe: US$135 Funtastic y Explorer; US$215 Excellen; US$50 acompañante. Los menores de 1 metro en Funtastic no pagan transporte.": {
       "en": "From Bayahibe: US$135 Funtastic and Explorer; US$215 Excellen; US$50 spectator. Funtastic children under 1 metre do not pay for transport.",
@@ -6930,12 +6930,12 @@
       "it": "Fino a quando posso prenotare i delfini?",
       "de": "Bis wann kann ich die Delfine buchen?"
     },
-    "Hasta las 23:59 del día anterior, hora dominicana.": {
-      "en": "Until 23:59 the day before, Dominican time.",
-      "fr": "Jusqu’à 23 h 59 la veille, heure dominicaine.",
-      "pt": "Até às 23:59 do dia anterior, hora dominicana.",
-      "it": "Fino alle 23:59 del giorno precedente, ora dominicana.",
-      "de": "Bis 23:59 Uhr am Vortag, dominikanische Zeit."
+    "Hasta las 11:59 PM del día anterior, hora dominicana.": {
+      "en": "Until 11:59 PM the day before, Dominican time.",
+      "fr": "Jusqu’à 11:59 PM la veille, heure dominicaine.",
+      "pt": "Até às 11:59 PM do dia anterior, hora dominicana.",
+      "it": "Fino alle 11:59 PM del giorno precedente, ora dominicana.",
+      "de": "Bis 11:59 PM am Vortag, dominikanische Zeit."
     },
     "¿Cuándo se paga el nado con delfines?": {
       "en": "When do I pay for the dolphin swim?",

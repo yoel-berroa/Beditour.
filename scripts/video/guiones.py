@@ -28,7 +28,7 @@ TAGS={'General':'#PuntaCana #ConsejosDeViaje #RepublicaDominicana'}
 def texto(s):return re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>','',s))).strip()
 def preguntas(l):
  s=(web/('en/' if l=='en' else '')/'guia-preguntas-frecuentes.html').read_text()
- return [(texto(a),texto(b).replace('Hasta las 23:59','Hasta las 11:59 PM').replace('23:59','11:59 PM')) for a,b in re.findall(r'<h3>(.*?)</h3>\s*<p>(.*?)</p>',s,re.S)]
+ return [(texto(a),texto(b)) for a,b in re.findall(r'<h3>(.*?)</h3>\s*<p>(.*?)</p>',s,re.S)]
 def trozos(s,m=150):
  """Frases completas; junta las cortas y parte las largas en un punto y coma o en una coma."""
  fr=re.split(r'(?<=[.!?;])\s+(?=[A-ZÁÉÍÓÚÑ¿¡0-9])',s.replace('p. m.','p.m.').replace('a. m.','a.m.'));r=[]
