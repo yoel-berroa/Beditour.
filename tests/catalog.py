@@ -46,7 +46,7 @@ class Page(HTMLParser):
    for lang,url in self.alts.items():
     target=pages[urlsplit(url).path]
     assert target.url==url and (lang=='x-default' or target.lang==lang) and target.alts==self.alts
-pages={p.path:p for p in (Page(f) for f in sorted([*Path('.').glob('*.html'),*(p for l in langs[1:] for p in Path(l).glob('*.html'))]) if f.stem not in ('admin-reservas','pago','404'))}
+pages={p.path:p for p in (Page(f) for f in sorted([*Path('.').glob('*.html'),*(p for l in langs[1:] for p in Path(l).glob('*.html'))]) if f.stem not in ('admin-reservas','pago','confirmar','404'))}
 for p in pages.values():p.check()
 assert len({p.title for p in pages.values()})==len(pages)
 assert len({p.desc for p in pages.values()})==len(pages)

@@ -3,6 +3,7 @@ import {bookingReport} from "./embudo.ts";
 import {collect} from "./busquedas.ts";
 import {pick,messages} from "./maps.ts";
 import {balanceTelegram,balanceMail} from "./saldo.ts";
+import {checkinMail,morning,confirmed,status} from "./verificacion.ts";
 const env=k=>Deno.env.get(k)?.trim()||"";
 const rawToken=env("TELEGRAM_BOT_TOKEN"),rawChat=env("TELEGRAM_CHAT_ID");
 const token=rawToken.replace(/[\s\u200B-\u200F\uFEFF]/g,"").replace(/%3A/ig,":").replace(/：/g,":").match(/(?:^|\D)([0-9]{5,15}:[A-Za-z0-9_-]{30,60})(?![\w-])/)?.[1]||"";
@@ -133,7 +134,7 @@ async function sendOne(lane,email){
  const x=j.data,t=j.channel==="telegram",admin=j.channel==="admin",to=admin?email:x.email;
  const valid=t?token&&chat:/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(to||"");
  const res=!valid?{status:422,data:{}}:x.kind?t?
-  await tg("sendMessage",{chat_id:chat,...balanceTelegram(x),link_preview_options:{is_disabled:true},protect_content:true}):await mail("emails",balanceMail(x,sender),j.key):t?
+  await tg("sendMessage",{chat_id:chat,...balanceTelegram(x),link_preview_options:{is_disabled:true},protect_content:true}):await mail("emails",x.kind==="checkin"?checkinMail(x,sender):balanceMail(x,sender),j.key):t?
   await tg("sendMessage",{chat_id:chat,text:(x.customer==="Prueba Controlada"?"🧪 PRUEBA SIN COBRO\n":"")+(x.dolphin?"🐬 "+details(x,true).title:x.availability==="secured"?"💰 ANTICIPO RECIBIDO · "+money(x.deposit):x.instant&&x.availability==="approved"?"🔔 NUEVA RESERVA · falta el anticipo":"🔔 NUEVA RESERVA")+" — BEDITOURS\n\n"+plain(details(x,true).rows),reply_markup:buttons(x),link_preview_options:{is_disabled:true},protect_content:true}):
   await mail("emails",envelope(x,admin,to),j.key);
  const provider=t?res.data.result?.message_id:res.data.id;
@@ -217,7 +218,31 @@ async function sendMaps(){
  const text=await tg("sendMessage",{chat_id:chat,text:m.text,parse_mode:"HTML",link_preview_options:{is_disabled:true}});
  return {sent:text.ok||!text.status||text.status>=500,step:"text"};
 }
+async function tellOwner(messages){
+ for(const m of messages){
+  const r=await tg("sendMessage",{chat_id:chat,...m,text:m.text.slice(0,4000),link_preview_options:{is_disabled:true},protect_content:true});
+  // Solo se repite lo que Telegram rechazó; un resultado incierto no se duplica.
+  if(r.status>=400&&r.status<500)return false;
+  await new Promise(done=>setTimeout(done,1100));
+ }
+ return true;
+}
+async function checkins(){
+ const x=await db("checkin",{p:{op:"take"}}),by=ref=>x.rows.find(r=>r.reference===ref);
+ const fresh=x.fresh.map(by).filter(r=>r&&!r.confirmed),done=x.done.map(by).filter(Boolean);
+ const lost={fresh:[],done:[]};
+ if(fresh.length&&!await tellOwner(morning(x.day,fresh,x.rows)))lost.fresh=x.fresh;
+ for(const r of done)if(!await tellOwner([confirmed(r,x.rows)]))lost.done.push(r.reference);
+ if(lost.fresh.length||lost.done.length)await db("checkin",{p:{op:"release",...lost}});
+ return {fresh:fresh.length,done:done.length,released:lost.fresh.length+lost.done.length};
+}
+async function closeCheckins(){
+ const x=await db("checkin",{p:{op:"today"}});
+ return {sent:await tellOwner(status(x.day,x.rows,true))};
+}
 async function work(job){
+ if(job.kind==="checkin")return checkins();
+ if(job.kind==="checkin_close")return closeCheckins();
  if(job.kind==="funnel")return sendFunnel();
  if(job.kind==="maps")return sendMaps();
  if(job.kind==="keywords"){

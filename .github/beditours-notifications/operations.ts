@@ -2,6 +2,7 @@ import {read,report,periods,MissingToken} from "./visitas.ts";
 import {bookingLines,bookingReport} from "./embudo.ts";
 import {email as reviewEmail,whatsappLink} from "./reviews.ts";
 import {privates,parseDate,weekday} from "./privadas.ts";
+import {status as checkinStatus,proof} from "./verificacion.ts";
 const env=k=>Deno.env.get(k)?.trim()||"";
 const rawToken=env("TELEGRAM_BOT_TOKEN"),rawChat=env("TELEGRAM_CHAT_ID");
 const token=rawToken.replace(/[\s\u200B-\u200F\uFEFF]/g,"").replace(/%3A/ig,":").replace(/：/g,":").match(/(?:^|\D)([0-9]{5,15}:[A-Za-z0-9_-]{30,60})(?![\w-])/)?.[1]||"";
@@ -35,6 +36,7 @@ const panel="https://beditours.com/admin-reservas";
 const urlButton={text:"Abrir panel privado",url:panel};
 const groups=[
  [["📊 Visitas de la web","traffic"]],
+ [["✅ Verificación de hoy","checkin"]],
  [["🛥 Reservas privadas","private"]],
  [["Nuevas de hoy","new"],["Hoy","today"],["Mañana","tomorrow"]],
  [["Próximas","next"],["Confirmadas","confirmed"],["Canceladas","cancelled"]],
@@ -407,7 +409,7 @@ async function handle(u){
   }catch{return say("No se guardó. Pulsa otra vez el botón y verifica el formato de la hora o del punto de encuentro.")}
  }
  const command=(m.text||"").split(/[ @]/)[0].toLowerCase();
- const [k,arg,extra]=String(q?.data||({"/visitas":"traffic","/privadas":"private","/trafico":"traffic","/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore","/control":"control"})[command]||"menu").split(":");
+ const [k,arg,extra]=String(q?.data||({"/verificados":"checkin","/visitas":"traffic","/privadas":"private","/trafico":"traffic","/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore","/control":"control"})[command]||"menu").split(":");
  if(k==="df"&&/^BED-[A-F0-9]{12}$/.test(arg)&&/^(approve|reject|list|slot[1235]|yes[1235]|confirm|close|days|write|d20\d{6}[1235B]?|y20\d{6}[1235B])[.][0-9]{1,8}$/.test(extra||"")){
   const [action,revision]=extra.split("."),rev=Number(revision);
   const run=(op,slot=null)=>db("dolphin",{p:{op,slot,rev,ref:arg}});
@@ -464,6 +466,19 @@ async function handle(u){
    return say("No se pudo completar. Vuelve a pulsar el botón en la pregunta.");
   }catch{return say("No se pudo completar. Vuelve a intentarlo.")}
  }
+ if(k==="checkin"){
+  try{const x=await db("checkin",{p:{op:"today"}});for(const m of checkinStatus(x.day,x.rows))await say(m.text,m.reply_markup);return}
+  catch{return say("No se pudo consultar la verificación. Pulsa Actualizar en unos minutos.",[[cb("↻ Actualizar","checkin")],back])}
+ }
+ if(command==="/prueba"||k==="proof"){
+  const ref=(k==="proof"?arg:(m.text||"").trim().split(/\s+/)[1]||"").toUpperCase();
+  if(!/^BED-[A-F0-9]{12}$/.test(ref))return say("Escribe /prueba y el código de la reserva. Ejemplo: /prueba BED-0123456789AB");
+  try{
+   const x=await db("checkin",{p:{op:"proof",ref}});
+   // Sin protección: el propietario necesita copiar la prueba para PayPal.
+   return x?tg("sendMessage",{chat_id:chat,text:proof(x).slice(0,4000),link_preview_options:{is_disabled:true},reply_markup:{inline_keyboard:[back]}}):say("No existe la reserva "+ref+".");
+  }catch{return say("No se pudo leer la prueba de "+ref+". Vuelve a intentarlo.")}
+ }
  if(k==="funnel")return unfinished();
  if(k==="traffic"||k==="v"||k==="cc_cf")return liveVisits(k==="v"&&Object.hasOwn(periods,arg)?arg:"1");
  if(k.startsWith("social")||stActions.has(k))return socialAction(k,arg,extra);
@@ -516,7 +531,7 @@ async function handle(u){
   if(k==="contact"){await manage({op:"contact",ref:arg});return say("✅ Contacto registrado · "+arg)}
   if(k==="detail"){
    const data=await manage({op:"record",ref:arg}),c=data.contact;
-   return say([arg,"Contacto: "+time(c?.contacted),"Recogida: "+(c?.pickup_time?.slice(0,5)||"pendiente"),"Punto: "+(c?.meeting||"pendiente")].join("\n"),[[{text:"Ver reserva completa",url:panel+"?reserva="+arg}],[cb("Contactado","contact:"+arg),cb("Hora","time:"+arg),cb("Punto","meeting:"+arg)],back]);
+   return say([arg,"Contacto: "+time(c?.contacted),"Recogida: "+(c?.pickup_time?.slice(0,5)||"pendiente"),"Punto: "+(c?.meeting||"pendiente")].join("\n"),[[{text:"Ver reserva completa",url:panel+"?reserva="+arg}],[cb("Contactado","contact:"+arg),cb("Hora","time:"+arg),cb("Punto","meeting:"+arg)],[cb("🧾 Prueba de servicio","proof:"+arg)],back]);
   }
   const r=await say(arg+" · "+(k==="time"?"Responde a este mensaje con la hora local en formato HH:MM de 24 horas.":"Responde a este mensaje con el punto de encuentro definitivo (2–200 caracteres)."),{force_reply:true});
   if(r.data.result?.message_id)await bot({op:"prompt",id:r.data.result.message_id,key:k,ref:arg});
