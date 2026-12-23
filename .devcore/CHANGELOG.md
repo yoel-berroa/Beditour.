@@ -117,3 +117,5 @@
 - 2026-12-21T23:55:00-04:00 — social-cycle envía al Telegram del propietario cada foto o video nuevo para subirlo a mano a TikTok y estados de WhatsApp.
 
 - 2026-12-22T00:05:00-04:00 — Letras y botones de fotos/videos suavizados (atlas de 96 px con supermuestreo).
+
+- 2026-12-23T11:45:00-04:00 — Reservas a medias: informe diario en Telegram desde las 8:00 (RD) con formularios abiertos, enviados y a medias por excursión; también en /visitas y botón propio. Solo sumas anónimas de bt_growth.hits (RPC bt_notify_funnel, solo servicio), despertado por el Cron existente bt-notify-recovery.

@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-let handler,visits,cfRows;const log=[];
+let handler,visits,cfRows,funnel;const log=[];
 const env={TELEGRAM_BOT_TOKEN:"123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijk",TELEGRAM_CHAT_ID:"123456789",SUPABASE_URL:"https://project.invalid",SUPABASE_SERVICE_ROLE_KEY:"QA-only"};
 globalThis.Deno={env:{get:k=>env[k]},serve:fn=>handler=fn};
 globalThis.fetch=async(u,o={})=>{
  const url=String(u),body=JSON.parse(o.body||"{}");log.push([url.replace(env.TELEGRAM_BOT_TOKEN,"REDACTED"),body]);
  if(url.endsWith("/rpc/bt_notify_dolphin"))return Response.json({hotel:'Aqua',date:'2090-04-10',details:{requested:'3',rev:0,state:'requested',route:{slots:{3:['09:30','10:40'],5:['12:00','13:10']}}}});
+ if(url.endsWith("/rpc/bt_notify_funnel"))return funnel?Response.json(funnel):new Response(null,{status:503});
  if(url.endsWith("/rpc/bt_notify_bot"))return Response.json(true);
  if(url.endsWith("/rpc/beditour_control_bot")&&visits)return visits==='error'?new Response(null,{status:503}):Response.json(visits);
  if(url.endsWith("/rpc/beditour_control_bot"))return Response.json({period:{from:"2026-12-14",to:"2026-12-20"},commercial:{current:{reservations:7,confirmed:4,booked_value:2755,recorded_received:0}},seo:{index:{indexed:8,inspected:14}},web:{current:{sessions:0}},social:{config:{mode:"autonomous",authorized:true},pending:6,last_run:{state:"ok"}},ai:{last_run:{state:"ok"}},infrastructure:{cron:[{active:true}]}});
@@ -94,3 +95,31 @@ assert((await trafficCb("cc_web:1")).text.includes("Medición no disponible"));
 visits="error";
 assert((await trafficCb("cc_web:1")).text.includes("No se pudo consultar"));
 console.log("Visitas · acceso privado, jornadas RD, periodos, páginas, dispositivos, origen y separación de históricos OK");
+
+// Reservas a medias: por excursión, con enlace, y sin romper las visitas si la consulta falla.
+funnel={from:"2026-12-17",to:"2026-12-23",total:{starts:3,submits:1,left:2,contacts:1},tours:[{page:"/isla-saona",starts:3,submits:1,left:2,contacts:1}],cases:[{day:"2026-12-23",page:"/isla-saona",channel:"direct",lang:"es",mobile:true,left:2,contacts:1}]};
+const half=await trafficCb("funnel");
+for(const x of ["Abrieron el formulario · 3","Lo enviaron · 1","Isla Saona · 2 de 3","23/12 · Isla Saona · móvil · español · desde directo · 2 veces · hubo clic en WhatsApp","https://beditours.com/isla-saona"])assert(half.text.includes(x),x);
+assert(half.protect_content&&!/undefined|NaN/.test(half.text));
+assert.equal(await trafficCb("funnel",123456777),undefined);assert(!log.length);
+cfRows=[row("","/","DO",5)];
+assert((await trafficCb("v:7")).text.includes("Isla Saona · 2 de 3")&&log.some(([u,b])=>u.endsWith("/rpc/bt_notify_funnel")&&b.p_days===7));
+funnel=null;
+const plain=await trafficCb("v:7");assert(plain.text.includes("Visitas: 5")&&!plain.text.includes("Formulario de reserva"));
+assert((await trafficCb("funnel")).text.includes("No se pudo leer"));
+funnel={from:"2026-12-23",to:"2026-12-23",total:{starts:0,submits:0,left:0,contacts:0},tours:[],cases:[]};
+assert((await trafficCb("funnel")).text.includes("Nadie abrió el formulario"));
+// Informe diario del despachador: un solo envío y reintento solo si Telegram lo rechaza.
+await import("../.github/beditours-notifications/dispatcher.ts");
+const dispatchFetch=globalThis.fetch;let telegram=200,result;const sentTexts=[];
+globalThis.fetch=async(u,o={})=>{
+ const url=String(u),body=JSON.parse(o.body||"{}");
+ if(url.endsWith("/rpc/bt_notify_call")){if(body.report){result=body.report;return new Response(null,{status:204})}return Response.json({kind:"funnel",email:"qa@example.invalid"})}
+ if(url.endsWith("/sendMessage")){sentTexts.push(body);return Response.json({ok:telegram===200},{status:telegram})}
+ return dispatchFetch(u,o);
+};
+const wake=()=>handler(new Request("https://project.invalid/functions/v1/beditours-dispatch",{method:"POST",body:JSON.stringify({dispatch:"11111111-1111-4111-8111-111111111111"})}));
+assert.equal((await wake()).status,204);assert.equal(result.sent,true);assert.equal(sentTexts.length,1);assert(sentTexts[0].text.includes("ÚLTIMOS 7 DÍAS")&&sentTexts[0].chat_id==="123456789");
+telegram=400;await wake();assert.equal(result.sent,false);
+telegram=500;await wake();assert.equal(result.sent,true);
+console.log("Reservas a medias · Telegram privado, informe diario, fallo tolerado y sin duplicados OK");

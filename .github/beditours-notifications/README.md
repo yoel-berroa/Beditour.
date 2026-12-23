@@ -32,6 +32,10 @@ El titular puede escribir `/visitas` en el chat privado o pulsar **Visitas de la
 
 Una sesión puede aparecer en varias páginas. Se cuentan sesiones iniciadas con permiso de medición. Pueden incluir visitas del propietario. El informe de Cloudflare aparece separado con las fechas disponibles. Nunca se usa una lectura histórica para rellenar el total de hoy.
 
+## Reservas a medias
+
+Cada mañana desde las 8:00 (RD) llega un informe con cuántas veces se abrió el formulario de reserva, cuántas se envió y en qué excursión se quedó a medias. También está en `/visitas` y en el botón **Reservas a medias**. Son sumas anónimas de `bt_growth.hits`: no identifican a nadie ni guardan lo escrito. Lo despierta `bt-notify-recovery`; no hay un Cron nuevo.
+
 ## Reservas privadas
 
 El aviso de una privada trae los botones Aprobar y Rechazar. `/privadas` muestra las que faltan por responder. Para aprobar hay que asignar una embarcación; la primera vez se escribe su código y después aparece como botón. Siempre se pide confirmación. Aprobar no cobra: envía al cliente el enlace del anticipo del 40 %.

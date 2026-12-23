@@ -1,4 +1,5 @@
 import {read,report,periods,MissingToken} from "./visitas.ts";
+import {bookingLines,bookingReport} from "./embudo.ts";
 import {email as reviewEmail,whatsappLink} from "./reviews.ts";
 import {privates,parseDate,weekday} from "./privadas.ts";
 const env=k=>Deno.env.get(k)?.trim()||"";
@@ -317,11 +318,19 @@ const liveKeys=[
  [cb("Ahora","v:now"),cb("Hoy","v:1"),cb("7 días","v:7"),cb("30 días","v:30")],
 ];
 async function liveVisits(period){
- const keys=[...liveKeys,[cb("↻ Actualizar","v:"+period)],[cb("Reservas y clics","cc_web:7"),cb("‹ Menú","menu")]];
- try{return say(report(await read(env("CF_ANALYTICS_TOKEN"),period),period),keys)}
+ const keys=[...liveKeys,[cb("↻ Actualizar","v:"+period)],[cb("📝 Reservas a medias","funnel")],[cb("Reservas y clics","cc_web:7"),cb("‹ Menú","menu")]];
+ try{
+  const [rows,funnel]=await Promise.all([read(env("CF_ANALYTICS_TOKEN"),period),period==="now"?null:db("funnel",{p_days:Number(period)}).catch(()=>null)]);
+  return say(report(rows,period)+(funnel?"\n\n📝 Formulario de reserva\n"+bookingLines(funnel).join("\n"):""),keys);
+ }
  catch(e){return say(e instanceof MissingToken
   ?"📊 Falta un paso para ver las visitas en vivo: guardar la llave de lectura de Cloudflare (CF_ANALYTICS_TOKEN) en los secretos de Supabase."
   :"No se pudo consultar Cloudflare. Pulsa Actualizar en unos minutos; si sigue fallando, revisa la llave de lectura.",keys)}
+}
+async function unfinished(){
+ const keys=[[cb("↻ Actualizar","funnel")],[cb("Visitas de la web","v:1"),cb("‹ Menú","menu")]];
+ try{return say(bookingReport(await db("funnel",{p_days:1,p_back:1}),await db("funnel",{p_days:7})),keys)}
+ catch{return say("No se pudo leer el formulario de reserva. Pulsa Actualizar en unos minutos.",keys)}
 }
 // Only aggregate data from the same read-only control RPC used by the panel.
 // Session start determines the Dominican calendar day. Page counts can overlap.
@@ -455,6 +464,7 @@ async function handle(u){
    return say("No se pudo completar. Vuelve a pulsar el botón en la pregunta.");
   }catch{return say("No se pudo completar. Vuelve a intentarlo.")}
  }
+ if(k==="funnel")return unfinished();
  if(k==="traffic"||k==="v"||k==="cc_cf")return liveVisits(k==="v"&&Object.hasOwn(periods,arg)?arg:"1");
  if(k.startsWith("social")||stActions.has(k))return socialAction(k,arg,extra);
  if(k==="control"||["cc_sales","cc_web","cc_seo","cc_social","cc_ai","cc_system"].includes(k)){

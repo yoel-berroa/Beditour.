@@ -1,4 +1,5 @@
 import {question} from "./reviews.ts";
+import {bookingReport} from "./embudo.ts";
 import {balanceTelegram,balanceMail} from "./saldo.ts";
 const env=k=>Deno.env.get(k)?.trim()||"";
 const rawToken=env("TELEGRAM_BOT_TOKEN"),rawChat=env("TELEGRAM_CHAT_ID");
@@ -199,7 +200,15 @@ async function askReviews(){
  }
  return {asked:sent};
 }
+async function sendFunnel(){
+ const text=bookingReport(await db("funnel",{p_days:1,p_back:1}),await db("funnel",{p_days:7}));
+ const r=await tg("sendMessage",{chat_id:chat,text:text.slice(0,4000),link_preview_options:{is_disabled:true},protect_content:true,
+  reply_markup:{inline_keyboard:[[{text:"Visitas de la web",callback_data:"v:1"},{text:"Menú",callback_data:"menu"}]]}});
+ // Un resultado incierto cuenta como enviado para no duplicar el informe.
+ return {sent:r.ok||!r.status||r.status>=500};
+}
 async function work(job){
+ if(job.kind==="funnel")return sendFunnel();
  if(job.kind==="reviews")return askReviews();
  if(["install","health"].includes(job.kind)){
   const r=await health(job.kind==="install");if(job.kind==="health")await alertOwner(job.email);return r;
