@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-22: Panel: «Olvidé mi contraseña» (acceso.js), con enlace al correo, contraseña nueva de 12 caracteres o más y segundo paso si está activo. Requiere que Supabase Auth tenga https://beditours.com/admin-reservas en Redirect URLs.
 - 2026-12-22: Visitas anónimas en el panel (Visión general → Visitas a la web), sin permiso previo: solo sumas diarias en bt_growth.hits, sin sesión, identificador, IP ni almacenamiento; «Ahora no» y las señales de privacidad del navegador excluyen. La medición por sesión sigue exigiendo permiso. Prueba: tests/visitas.py.
 - 2026-12-22: Verificación en dos pasos del panel (acceso.js, TOTP de Supabase Auth): si está activa, is_admin() exige sesión aal2 en todo el servidor. La activa el propietario desde el panel; si pierde el celular, se retira el factor desde Supabase. Medición: se aceptan todas las rutas /guia-... (también las futuras). tests/ui.py actualizado con la casilla de política.
 - 2026-12-22: OP-09 revisión de seguridad: 23 accesos probados sin permisos (visitante y cuenta normal), todos rechazados o vacíos; sin claves secretas en el historial de Git; migración beditours_permisos_por_defecto (lo nuevo en public nace cerrado: conceder permisos de forma explícita).

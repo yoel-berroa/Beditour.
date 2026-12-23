@@ -14,7 +14,7 @@
  const why=err=>err.status===429?'Demasiados intentos. Espera un minuto y prueba de nuevo.':err.status>=400&&err.status<500?'Código incorrecto o vencido. Escribe el que muestra la aplicación ahora mismo.':'No se pudo comprobar el código. Revisa tu conexión y prueba de nuevo.';
 
  // Paso 2 del inicio de sesión. Devuelve false si la cuenta aún no lo tiene activado.
- window.secondStep=async data=>{
+ window.secondStep=async(data,next=enter)=>{
   const user=data.user?.factors?data.user:await auth('user',data.access_token);
   const factor=verified(user.factors)[0];
   if(!factor)return false;
@@ -27,7 +27,7 @@
    try{
     let token;
     try{token=await confirmCode(data.access_token,factor.id,code)}catch(err){$('login-code').value='';$('login-code').focus();throw new Error(why(err))}
-    await enter(token);closeCode();notice('login-status','');
+    await next(token);closeCode();notice('login-status','');
    }catch(err){notice('login-status',err.message,true)}
    finally{$('code-button').disabled=false}
   };
@@ -35,6 +35,41 @@
  };
  function closeCode(){$('code-form').hidden=true;$('code-form').onsubmit=null;$('login-code').value='';$('login-form').hidden=false}
  $('code-back').addEventListener('click',()=>{closeCode();notice('login-status','')});
+
+ // Contraseña olvidada: Supabase envía un enlace al correo; al volver, se elige una nueva.
+ $('forgot-button').addEventListener('click',async()=>{
+  const field=$('login-email');if(!field.value.trim()||!field.reportValidity()){notice('login-status','Escribe tu correo arriba y toca de nuevo «Olvidé mi contraseña».',true);return}
+  $('forgot-button').disabled=true;notice('login-status','Enviando correo…');
+  try{
+   await api('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+'/admin-reservas'),{method:'POST',body:{email:field.value.trim()}});
+   notice('login-status','Si el correo está registrado, recibirás un enlace para elegir una contraseña nueva. Revisa también la carpeta de spam. Usa el correo más reciente.');
+  }catch(err){notice('login-status',err.status===429?'Ya se envió un correo hace poco. Revísalo o espera un rato antes de pedir otro.':'No se pudo enviar el correo. Prueba de nuevo en unos minutos.',true)}
+  finally{setTimeout(()=>{$('forgot-button').disabled=false},60000)}
+ });
+ function chooseNew(token){
+  $('login-form').hidden=true;$('code-form').hidden=true;$('reset-form').hidden=false;notice('login-status','Elige una contraseña larga que no uses en ningún otro sitio.');
+  $('reset-form').onsubmit=async ev=>{
+   ev.preventDefault();const a=$('reset-password').value,b=$('reset-repeat').value;
+   if(a.length<12){notice('login-status','Usa al menos 12 caracteres.',true);return}
+   if(a!==b){notice('login-status','Las dos contraseñas no coinciden.',true);return}
+   $('reset-button').disabled=true;notice('login-status','Guardando…');
+   try{
+    try{await auth('user',token,'PUT',{password:a})}
+    catch(err){throw new Error(err.status===401||err.status===403?'El enlace venció. Pide uno nuevo con «Olvidé mi contraseña».':/different/i.test(err.message)?'Esa es la contraseña que ya tenías. Elige otra.':'No se pudo guardar. Prueba con una contraseña más larga, con letras y números.')}
+    $('reset-password').value=$('reset-repeat').value='';$('reset-form').hidden=true;$('reset-form').onsubmit=null;$('login-form').hidden=false;
+    notice('login-status','Contraseña cambiada.');await enter(token);
+   }catch(err){notice('login-status',err.message,true)}
+   finally{$('reset-button').disabled=false}
+  };
+ }
+ (async()=>{
+  const back=new URLSearchParams(location.hash.slice(1));
+  if(back.get('error')&&!back.get('access_token')){history.replaceState(null,'',location.pathname);notice('login-status','El enlace venció o ya se usó. Pide uno nuevo con «Olvidé mi contraseña».',true);return}
+  if(back.get('type')!=='recovery'||!back.get('access_token'))return;
+  const token=back.get('access_token');history.replaceState(null,'',location.pathname);
+  try{if(!await window.secondStep({access_token:token},async t=>{setTimeout(()=>chooseNew(t))}))chooseNew(token)}
+  catch{notice('login-status','El enlace venció o ya se usó. Pide uno nuevo con «Olvidé mi contraseña».',true)}
+ })();
 
  let pending=null;
  const say=(m,bad=false)=>notice('access-status',m,bad);
