@@ -162,7 +162,7 @@
   "verifica":["Funtastic US$120, Explorer US$120 y Excellen US$200", "40 minutos", "50 minutos", "60 minutos", "solo lunes y jueves"],
   "caption":"¿Cuál programa con delfines elijo? 🐬 Funtastic (US$120), Explorer (US$120) o Excellen (US$200), en Dolphin Explorer. Precios saliendo de Punta Cana. Transporte incluido.",
   "escenas":[
-   {"escena": "inicio", "titulo": "¿Qué programa con delfines elijo?", "voz": "¡Hola! ¿Quieres nadar con delfines? Hay tres programas. Te ayudo a elegir."},
+   {"escena": "inicio", "titulo": "Elige tu nado con delfines", "voz": "¡Hola! ¿Quieres nadar con delfines? Hay tres programas. Te ayudo a elegir."},
    {"escena": "delfin", "titulo": "Funtastic", "texto": "40 minutos · US$120", "voz": "Funtastic: 40 minutos de interacción con un delfín. No necesitas saber nadar."},
    {"escena": "delfin", "titulo": "Explorer", "texto": "50 minutos · US$120", "voz": "Explorer: 50 minutos de nado con un delfín."},
    {"escena": "delfin", "titulo": "Excellen", "texto": "60 minutos · US$200", "voz": "Excellen: 60 minutos de nado con dos delfines."},
@@ -172,7 +172,7 @@
   "verifica":["Funtastic US$120"],
   "caption":"Which dolphin program should I choose? 🐬 Funtastic (US$120), Explorer (US$120) or Excellen (US$200), at Dolphin Explorer. Prices from Punta Cana. Transport included.",
   "escenas":[
-   {"escena": "inicio", "titulo": "Which dolphin program is for you?", "voz": "Hi! Want to swim with dolphins? There are three programs. Let me help you choose."},
+   {"escena": "inicio", "titulo": "Choose your dolphin swim", "voz": "Hi! Want to swim with dolphins? There are three programs. Let me help you choose."},
    {"escena": "delfin", "titulo": "Funtastic", "texto": "40 minutes · US$120", "voz": "Funtastic: 40 minutes of interaction with one dolphin. You don't need to know how to swim."},
    {"escena": "delfin", "titulo": "Explorer", "texto": "50 minutes · US$120", "voz": "Explorer: a 50 minute swim with one dolphin."},
    {"escena": "delfin", "titulo": "Excellen", "texto": "60 minutes · US$200", "voz": "Excellen: a 60 minute swim with two dolphins."},
