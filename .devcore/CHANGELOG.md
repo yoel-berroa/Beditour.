@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-22: OP-06: aprobar o rechazar privadas desde Telegram (botones en el aviso, /privadas y menú). Reutiliza las reglas del panel (manage_core); cada confirmación es de un solo uso, vence a los 10 minutos y queda en bt_notify.private_intents. El correo al cliente (booking-notices) sale en su idioma y con remitente por defecto. Prueba: tests/privadas-telegram.mjs.
 - 2026-12-22: Corregido: el panel cerraba la sesión porque faltaba permiso de lectura para policy_accepted_at, policy_version, dolphin y dolphin_fee. Regla: toda columna nueva que lea el panel necesita `grant select (columna) ... to authenticated` en la misma migración.
 - 2026-12-22: Panel: «Olvidé mi contraseña» (acceso.js), con enlace al correo, contraseña nueva de 12 caracteres o más y segundo paso si está activo. Requiere que Supabase Auth tenga https://beditours.com/admin-reservas en Redirect URLs.
 - 2026-12-22: Visitas anónimas en el panel (Visión general → Visitas a la web), sin permiso previo: solo sumas diarias en bt_growth.hits, sin sesión, identificador, IP ni almacenamiento; «Ahora no» y las señales de privacidad del navegador excluyen. La medición por sesión sigue exigiendo permiso. Prueba: tests/visitas.py.

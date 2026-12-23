@@ -8,7 +8,8 @@ for(const lang of Object.keys(dictionaries)){
   const x={lang,tour,reference:'BED-AAAAAAAAAAAA',customer:'Juan <script>',phone:'+18095550127',email:'test@example.com',date:'2026-12-28',method:'cash',status:'confirmed',total:175,received:0,paid:'pending',created:new Date(),people:3,origin:'Punta Cana',adults:2,children:1,infants:0,pickup:'Hotel & Spa',notes:'<img src=a>',deposit:0};
   if(tour==='Buggy')Object.assign(x,{shift:2,size:3,double:2,family:0,atv:1});
   if(tour.includes('privad'))Object.assign(x,{size:3,method:'online',status:'pending',availability:'requested'});
-  const url=new URL(whatsapp(x)),markup=buttons(x).inline_keyboard;
+  const url=new URL(whatsapp(x)),all=buttons(x).inline_keyboard,markup=x.availability?all.slice(1):all;
+  if(x.availability)assert.deepEqual(all[0].map(b=>b.callback_data),['pv:BED-AAAAAAAAAAAA:approve','pv:BED-AAAAAAAAAAAA:reject']);else assert(!JSON.stringify(all).includes('pv:'));
   assert.equal(url.hostname,'wa.me');assert.equal(url.pathname,'/18095550127');assert.match(url.searchParams.get('text'),/Juan <script>/);assert.match(url.searchParams.get('text'),/28\/12\/2026/);
   assert.equal(markup[0][0].url,url.href);assert.equal(new URL(markup[1][0].url).searchParams.get('reserva'),x.reference);
   const msg=envelope(x,false,x.email),admin=envelope(x,true,'admin@example.com');

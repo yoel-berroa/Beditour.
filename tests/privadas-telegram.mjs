@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+const R="BED-AAAAAAAAAAAA",I="11111111-1111-4111-8111-111111111111";let handler,log=[],id=0,prompt=null,mode="ok",vessels=[],mid=100;
+const env={TELEGRAM_BOT_TOKEN:"123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijk",TELEGRAM_CHAT_ID:"123456789",SUPABASE_URL:"https://project.invalid",SUPABASE_SERVICE_ROLE_KEY:"QA-only",RESEND_API_KEY:"qa"};
+globalThis.Deno={env:{get:k=>env[k]},serve:fn=>handler=fn};
+const base={ref:R,tour:"Lancha privada",date:"2027-01-12",customer:"Ana <b>",phone:"+18095550101",lang:"en",people:4,pickup:"Hotel",total:1050,deposit:420,state:"requested",policy:true};
+let notice=null;
+globalThis.fetch=async(u,o={})=>{
+ const url=String(u),b=JSON.parse(o.body||"{}");log.push([url,b]);
+ if(url.endsWith('bt_notify_bot')){const p=b.p;if(p.op==='prompt'){prompt=p;return Response.json(true)}if(p.op==='answer')return Response.json(prompt&&p.id===prompt.id?{ref:prompt.ref,op:prompt.key}:null);return Response.json(true)}
+ if(url.endsWith('beditour_social_telegram')||url.includes('social'))return Response.json({handled:false});
+ if(url.endsWith('bt_notify_private')){const p=b.p;
+  if(p.op==='list')return Response.json([{...base,customer:"Ana"}]);
+  if(p.op==='read')return Response.json({...base,vessels:vessels.length?vessels:undefined});
+  if(p.op==='prepare')return Response.json(p.action==='approve'&&!/^[A-Z0-9 ]+$/i.test(p.vessel)?{error:"BEDITOUR_VESSEL_REQUIRED",ref:R}:{...base,intent:I,vessel:p.vessel});
+  if(mode==='again')return Response.json({again:true,ref:R,state:"approved"});
+  if(mode==='occupied')return Response.json({error:"OCCUPIED",ref:R});
+  if(mode==='reject')return Response.json({...base,state:"rejected"});
+  return Response.json({...base,state:"approved",vessel:"LANCHA1",link:I});}
+ if(url.endsWith('beditour_notice_take'))return Response.json(notice);
+ if(url.endsWith('beditour_notice_finish'))return new Response(null,{status:204});
+ if(url.startsWith('https://api.resend.com'))return Response.json({id:"m"});
+ if(url.startsWith('https://api.telegram.org'))return Response.json({ok:true,result:{message_id:++mid}});
+ throw Error('unexpected '+url);
+};
+await import('../.github/beditours-notifications/operations.ts');
+const auth=createHash('sha256').update("beditours-webhook-v1:"+env.TELEGRAM_BOT_TOKEN+":"+env.SUPABASE_SERVICE_ROLE_KEY).digest('hex');
+const send=async(x,who=123456789)=>{log=[];const from={id:who,is_bot:false},chat={type:"private",id:who};
+ const u=x.data?{callback_query:{id:"q",data:x.data,from,message:{chat,from:{is_bot:true}}}}:{message:{chat,from,text:x.text,...(x.reply?{reply_to_message:{message_id:x.reply,from:{is_bot:true}}}:{})}};
+ assert.equal((await handler(new Request("https://project.invalid/functions/v1/beditours-operations",{method:"POST",headers:{"X-Telegram-Bot-Api-Secret-Token":auth},body:JSON.stringify({update_id:++id,...u})}))).status,204);
+ const m=log.filter(([u])=>u.endsWith('/sendMessage')).at(-1)?.[1];for(const b of m?.reply_markup?.inline_keyboard?.flat()||[])if(b.callback_data)assert(Buffer.byteLength(b.callback_data)<=64,b.callback_data);
+ return {m,text:m?.text||"",keys:JSON.stringify(m?.reply_markup||{}),ops:log.filter(([u])=>u.endsWith('bt_notify_private')).map(([,b])=>b.p.op)}};
+let r=await send({data:"pvgo:"+I},987654321);assert.equal(log.length,0);
+r=await send({text:"/menu"});assert.match(r.keys,/Privadas por responder/);
+r=await send({text:"/privadas"});assert.match(r.keys,new RegExp("pv:"+R+":open"));
+r=await send({data:"pv:"+R+":open"});assert.match(r.text,/US\$420/);assert.match(r.keys,/:approve/);
+r=await send({data:"pv:"+R+":approve"});assert(r.m.reply_markup.force_reply);assert.equal(prompt.key,"vessel");assert.deepEqual(r.ops,["read"]);
+r=await send({text:"lancha 1",reply:prompt.id});assert.match(r.text,/CONFIRMAR APROBACIÓN/);assert.deepEqual(r.ops,["prepare"]);assert.match(r.keys,new RegExp("pvgo:"+I));
+r=await send({text:"@@",reply:prompt.id});assert.match(r.text,/solo admite letras/);
+vessels=[{code:"A".repeat(40),busy:false},{code:"LANCHA2",busy:true}];
+r=await send({data:"pv:"+R+":approve"});assert.match(r.text,/Ocupadas ese día: LANCHA2/);assert(!r.keys.includes("pvu:"+R+":LANCHA2"));
+r=await send({data:"pvu:"+R+":LANCHA1"});assert.deepEqual(r.ops,["prepare"]);
+r=await send({data:"pvgo:"+I});assert.match(r.text,/✅ Aprobada/);const wa=new URL(r.m.reply_markup.inline_keyboard[0][0].url);assert.equal(wa.pathname,"/18095550101");assert.match(wa.searchParams.get("text"),/private speedboat.*US\$420[\s\S]*\/en\/pago#1111/);
+mode="again";r=await send({data:"pvgo:"+I});assert.match(r.text,/Ya estaba hecho/);
+mode="occupied";r=await send({data:"pvgo:"+I});assert.match(r.text,/ya está apartada/);
+r=await send({data:"pv:"+R+":reject"});assert.match(r.text,/CONFIRMAR RECHAZO/);assert.deepEqual(r.ops,["prepare"]);
+mode="reject";r=await send({data:"pvgo:"+I});assert.match(r.text,/Sin cobro/);
+for(const bad of ["pvgo:x","pv:BED-1:approve","pv:"+R+":borrar","pvu:"+R+":a b"]){r=await send({data:bad});assert.deepEqual(r.ops,[])}
+const {compose}=await import('../supabase/functions/booking-notices/index.ts');
+for(const lang of ["es","en","fr","pt","it","de"])for(const event of ["proposed","approved","rejected","secured"]){
+ notice={event,lang,customer:"Ana <b>",tour:"Barco privado",date:"2027-01-12",reference:R,deposit:1026,email:"qa@example.invalid",whatsapp:"+18095550101",link:event==="approved"?I:null};
+ const c=compose(notice);assert(!/undefined|\{a\}/.test(JSON.stringify(c)));
+ if(event==="approved"){assert.equal(c.link,"https://beditours.com"+(lang==="es"?"":"/"+lang)+"/pago#"+I);assert.match(c.message,/US\$1026/)}
+ log=[];assert.equal((await handler(new Request("https://x.invalid",{method:"POST",body:JSON.stringify({ticket:I})}))).status,204);
+ const mail=log.find(([u])=>u.includes('resend'))[1];assert(mail.html.includes("&lt;b&gt;")&&!mail.html.includes("<b>Ana"));assert.equal(mail.to[0],"qa@example.invalid");
+ assert.equal(log.at(-1)[1].p_email,"accepted");assert(!log.some(([u])=>u.includes('graph.facebook')));
+}
+console.log('Privadas por Telegram: autorización, unidad, confirmación única, rechazo y 24 correos en 6 idiomas OK');

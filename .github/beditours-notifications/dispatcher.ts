@@ -102,7 +102,7 @@ function buttons(x){
    ...(wa&&x.consent?[[{text:"Contactar por WhatsApp",url:wa}]]:[]),
    [{text:"Ver detalles",url:link(ref)}],[{text:"Marcar como contactado",callback_data:"contact:"+ref}]]};
  }
- return {inline_keyboard:[...(wa?[[{text:"💬 Contactar cliente por WhatsApp",url:wa}]]:[]),
+ return {inline_keyboard:[...(x.availability==="requested"?[[{text:"✅ Aprobar",callback_data:"pv:"+ref+":approve"},{text:"❌ Rechazar",callback_data:"pv:"+ref+":reject"}]]:[]),...(wa?[[{text:"💬 Contactar cliente por WhatsApp",url:wa}]]:[]),
  [{text:"📋 Ver reserva completa",url:link(ref)}],
  [{text:"✅ Marcar como contactado",callback_data:"contact:"+ref}],
  [{text:"🕐 Registrar hora de recogida",callback_data:"time:"+ref}],

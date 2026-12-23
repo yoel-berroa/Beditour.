@@ -9,13 +9,27 @@ async function rpc(name:string,body:object){
  if(!res.ok)throw Error("queue");
  return name==="take"?res.json():null;
 }
-const messages:Record<string,string>={
- requested:"Nueva solicitud de disponibilidad. Revisa los datos y asigna una embarcación en el panel.",
- proposed:"Te proponemos la fecha indicada. Responde a Beditour para acordar el cambio. No se ha realizado ningún cobro.",
- approved:"Disponibilidad aprobada. Paga el anticipo del 40 % para confirmar tu reserva.",
- rejected:"Tu solicitud se ha cerrado sin cobro. Puedes consultarnos por otra fecha.",
- secured:"Reserva confirmada. Hemos verificado el anticipo del 40 %. El saldo restante es del 60 %."
+// Texto para el cliente en su idioma: propuesta, aprobada, rechazada, anticipo verificado, botón y saludo.
+type Words={proposed:string,approved:string,rejected:string,secured:string,pay:string,write:string,hello:string,tours:Record<string,string>};
+const words:Record<string,Words>={
+ es:{proposed:"Te proponemos la fecha indicada. Escríbenos para aceptar o acordar otra. No se ha realizado ningún cobro.",approved:"Tu reserva está aprobada. Paga el anticipo del 40 % ({a}) para confirmarla. El 60 % restante se paga justo antes de embarcar.",rejected:"No pudimos aprobar tu solicitud y se ha cerrado sin cobro. Escríbenos si quieres consultar otra fecha.",secured:"Reserva confirmada. Recibimos tu anticipo del 40 % ({a}). El 60 % restante se paga justo antes de embarcar.",pay:"Pagar anticipo",write:"Escribir por WhatsApp",hello:"Hola",tours:{"Lancha privada":"Lancha privada","Barco privado":"Barco privado"}},
+ en:{proposed:"We suggest the date shown. Message us to accept it or agree on another one. Nothing has been charged.",approved:"Your booking is approved. Pay the 40% deposit ({a}) to confirm it. The remaining 60% is paid right before boarding.",rejected:"We could not approve your request and it has been closed without any charge. Message us to ask about another date.",secured:"Booking confirmed. We received your 40% deposit ({a}). The remaining 60% is paid right before boarding.",pay:"Pay deposit",write:"Message us on WhatsApp",hello:"Hello",tours:{"Lancha privada":"Private speedboat","Barco privado":"Private boat"}},
+ fr:{proposed:"Nous vous proposons la date indiquée. Écrivez-nous pour l’accepter ou en convenir d’une autre. Rien n’a été débité.",approved:"Votre réservation est approuvée. Réglez l’acompte de 40 % ({a}) pour la confirmer. Les 60 % restants se règlent juste avant l’embarquement.",rejected:"Nous n’avons pas pu approuver votre demande ; elle est close sans aucun frais. Écrivez-nous pour une autre date.",secured:"Réservation confirmée. Nous avons reçu votre acompte de 40 % ({a}). Les 60 % restants se règlent juste avant l’embarquement.",pay:"Régler l’acompte",write:"Écrire sur WhatsApp",hello:"Bonjour",tours:{"Lancha privada":"Bateau rapide privé","Barco privado":"Bateau privé"}},
+ pt:{proposed:"Propomos a data indicada. Escreva-nos para aceitar ou combinar outra. Nada foi cobrado.",approved:"Sua reserva foi aprovada. Pague o sinal de 40% ({a}) para confirmá-la. Os 60% restantes são pagos logo antes do embarque.",rejected:"Não conseguimos aprovar seu pedido, que foi encerrado sem cobrança. Escreva-nos para consultar outra data.",secured:"Reserva confirmada. Recebemos seu sinal de 40% ({a}). Os 60% restantes são pagos logo antes do embarque.",pay:"Pagar o sinal",write:"Escrever no WhatsApp",hello:"Olá",tours:{"Lancha privada":"Lancha privativa","Barco privado":"Barco privativo"}},
+ it:{proposed:"Ti proponiamo la data indicata. Scrivici per accettarla o concordarne un’altra. Non è stato addebitato nulla.",approved:"La tua prenotazione è approvata. Paga l’acconto del 40% ({a}) per confermarla. Il restante 60% si paga subito prima dell’imbarco.",rejected:"Non abbiamo potuto approvare la tua richiesta, chiusa senza alcun addebito. Scrivici per un’altra data.",secured:"Prenotazione confermata. Abbiamo ricevuto l’acconto del 40% ({a}). Il restante 60% si paga subito prima dell’imbarco.",pay:"Paga l’acconto",write:"Scrivi su WhatsApp",hello:"Ciao",tours:{"Lancha privada":"Motoscafo privato","Barco privado":"Barca privata"}},
+ de:{proposed:"Wir schlagen den angegebenen Termin vor. Schreiben Sie uns, um ihn anzunehmen oder einen anderen zu vereinbaren. Es wurde nichts berechnet.",approved:"Ihre Buchung ist genehmigt. Zahlen Sie die Anzahlung von 40 % ({a}), um sie zu bestätigen. Die restlichen 60 % zahlen Sie direkt vor dem Einsteigen.",rejected:"Wir konnten Ihre Anfrage nicht genehmigen; sie wurde ohne Kosten geschlossen. Schreiben Sie uns für einen anderen Termin.",secured:"Buchung bestätigt. Wir haben Ihre Anzahlung von 40 % ({a}) erhalten. Die restlichen 60 % zahlen Sie direkt vor dem Einsteigen.",pay:"Anzahlung zahlen",write:"Per WhatsApp schreiben",hello:"Hallo",tours:{"Lancha privada":"Privates Schnellboot","Barco privado":"Privates Boot"}}
 };
+const events=["requested","proposed","approved","rejected","secured"];
+const esc=(s:string)=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]!));
+export function compose(n:any){
+ const lang=Object.hasOwn(words,n.lang||"")?n.lang:"es",w=words[lang],day=String(n.date).split("-").reverse().join("/");
+ if(n.event==="requested")return {summary:[n.tour,day,n.reference].join(" · "),message:"Nueva solicitud de disponibilidad. Revisa los datos y asigna una embarcación en el panel.",link:"https://beditours.com/admin-reservas",button:"Abrir panel",hello:""};
+ const pay=n.event==="approved"&&n.link;
+ return {summary:[w.tours[n.tour]||n.tour,day,n.reference].join(" · "),message:(w as any)[n.event].replace("{a}",()=>"US$"+n.deposit),
+  link:pay?"https://beditours.com"+(lang==="es"?"":"/"+lang)+"/pago#"+n.link:"https://wa.me/18299772410",button:pay?w.pay:w.write,
+  hello:w.hello+(n.customer?", "+String(n.customer).replace(/[\u0000-\u001f\u007f]+/g," ").trim().slice(0,100):"")+"."};
+}
+const html=(c:ReturnType<typeof compose>)=>'<div style="font:16px/1.5 Arial,sans-serif;color:#143c42;max-width:560px;margin:auto"><h2>Beditours</h2>'+(c.hello?"<p>"+esc(c.hello)+"</p>":"")+"<p><b>"+esc(c.summary)+"</b></p><p>"+esc(c.message)+'</p><p><a href="'+esc(c.link)+'" style="display:inline-block;background:#087567;color:white;border-radius:10px;padding:14px 20px;text-decoration:none">'+esc(c.button)+"</a></p></div>";
 async function deliver(url:string,headers:Record<string,string>,body:object,channel:string){
  try{
   const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json",...headers},
@@ -32,16 +46,14 @@ Deno.serve(async(req:Request)=>{
   const {ticket}=await req.json();
   if(typeof ticket!=="string"||!/^[a-f0-9-]{36}$/.test(ticket))return end(400);
   const n=await rpc("take",{p_ticket:ticket});
-  if(!n||!Object.hasOwn(messages,n.event))return end(404);
+  if(!n||!events.includes(n.event))return end(404);
   const admin=n.event==="requested";
-  const link=admin?"https://beditours.com/admin-reservas":n.link?"https://beditours.com/pago#"+n.link:"https://beditours.com";
-  const day=n.date.split("-").reverse().join("/");
-  const summary=[n.tour,day,n.reference].join(" · ");
-  const message=messages[n.event]+(["approved","secured"].includes(n.event)?" Anticipo de US$"+n.deposit+".":"");
-  // No provider is enabled implicitly. Configure verified email and approved WhatsApp template before enabling.
-  const mail=env("RESEND_API_KEY")&&env("BEDITOUR_FROM")&&n.email?
+  const c=compose(n),{summary,message,link}=c;
+  // Mismo remitente verificado que el resto de avisos. WhatsApp sigue apagado hasta tener plantilla aprobada.
+  const from=env("BEDITOUR_FROM")||"Beditours <reservas@beditours.com>";
+  const mail=env("RESEND_API_KEY")&&n.email?
    deliver("https://api.resend.com/emails",{Authorization:"Bearer "+env("RESEND_API_KEY"),"Idempotency-Key":ticket},
-    {from:env("BEDITOUR_FROM"),to:[n.email],subject:"Beditour · "+summary,text:[summary,message,link].join("\n\n")},"email"):"unconfigured";
+    {from,to:[n.email],subject:"Beditours · "+summary,text:[c.hello,summary,message,c.button+": "+link].filter(Boolean).join("\n\n"),html:html(c)},"email"):"unconfigured";
   const to=admin?env("BEDITOUR_ADMIN_WHATSAPP"):n.whatsapp;
   const version=env("WHATSAPP_GRAPH_VERSION"),phone=env("WHATSAPP_PHONE_NUMBER_ID");
   const wa=!admin&&!to?"declined":to&&env("WHATSAPP_ACCESS_TOKEN")&&env("WHATSAPP_TEMPLATE")&&/^v\d+\.\d+$/.test(version)&&/^\d+$/.test(phone)?

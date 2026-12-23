@@ -1,5 +1,6 @@
 import {read,report,periods,MissingToken} from "./visitas.ts";
 import {email as reviewEmail,whatsappLink} from "./reviews.ts";
+import {privates} from "./privadas.ts";
 const env=k=>Deno.env.get(k)?.trim()||"";
 const rawToken=env("TELEGRAM_BOT_TOKEN"),rawChat=env("TELEGRAM_CHAT_ID");
 const token=rawToken.replace(/[\s\u200B-\u200F\uFEFF]/g,"").replace(/%3A/ig,":").replace(/：/g,":").match(/(?:^|\D)([0-9]{5,15}:[A-Za-z0-9_-]{30,60})(?![\w-])/)?.[1]||"";
@@ -33,6 +34,7 @@ const panel="https://beditours.com/admin-reservas";
 const urlButton={text:"Abrir panel privado",url:panel};
 const groups=[
  [["📊 Visitas de la web","traffic"]],
+ [["🛥 Privadas por responder","private"]],
  [["Nuevas de hoy","new"],["Hoy","today"],["Mañana","tomorrow"]],
  [["Próximas","next"],["Confirmadas","confirmed"],["Canceladas","cancelled"]],
  [["Sin contactar","uncontacted"],["Contactados","contacted"]],
@@ -48,6 +50,11 @@ const cb=(text,callback_data)=>({text,callback_data}),back=[cb("‹ Menú","menu
 const labels=Object.fromEntries(groups.flat().map(([label,k])=>[k,label]));
 const menu=groups.map(row=>row.map(([label,k])=>cb(label,k))).concat([[urlButton]]);
 const say=(text,keys=[back])=>tg("sendMessage",{chat_id:chat,text:text.slice(0,4000),link_preview_options:{is_disabled:true},protect_content:true,reply_markup:Array.isArray(keys)?{inline_keyboard:keys}:keys});
+// Privadas: la base valida y registra cada confirmación.
+const boats=privates({call:p=>db("private",{p}),say,cb,back,ask:async(text,key,ref)=>{
+ const r=await say(text,{force_reply:true});
+ if(r.data.result?.message_id)await bot({op:"prompt",id:r.data.result.message_id,key,ref});
+}});
 const money=n=>"US$"+Number(n).toLocaleString("en-US");
 const date=s=>s?.split("-").reverse().join("/");
 const time=s=>s?new Date(s).toLocaleString("es-DO",{timeZone:"America/Santo_Domingo"}):"Sin registro";
@@ -370,13 +377,14 @@ async function handle(u){
   }
   const target=await bot({op:"answer",id:m.reply_to_message.message_id});
   if(!target)return say("La solicitud de edición venció. Vuelve a pulsar el botón de la reserva.");
+  if(target.op==="vessel")return boats.answer(target.ref,m.text);
   try{
    await manage({...target,value:m.text});
    return say("Guardado · "+target.ref+" · "+m.text.trim().slice(0,200));
   }catch{return say("No se guardó. Pulsa otra vez el botón y verifica el formato de la hora o del punto de encuentro.")}
  }
  const command=(m.text||"").split(/[ @]/)[0].toLowerCase();
- const [k,arg,extra]=String(q?.data||({"/visitas":"traffic","/trafico":"traffic","/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore","/control":"control"})[command]||"menu").split(":");
+ const [k,arg,extra]=String(q?.data||({"/visitas":"traffic","/privadas":"private","/trafico":"traffic","/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore","/control":"control"})[command]||"menu").split(":");
  if(k==="df"&&/^BED-[A-F0-9]{12}$/.test(arg)&&/^(approve|reject|list|slot[1235]|yes[1235]|confirm|close)[.][0-9]{1,8}$/.test(extra||"")){
   const [action,revision]=extra.split("."),rev=Number(revision);
   const run=(op,slot=null)=>db("dolphin",{p:{op,slot,rev,ref:arg}});
@@ -398,6 +406,7 @@ async function handle(u){
    return say(prefix+" · "+({approve:"Turno confirmado",reject:x.paid?"Cerrada · Devuelve el dinero desde PayPal":"Cerrada sin cobro",propose:"Esperando aceptación del cliente"})[op]);
   }catch{return say("No se pudo verificar la acción. Revisa el estado de "+arg+" en el panel antes de reintentar.")}
  }
+ if(["private","pv","pvu","pvgo"].includes(k))return boats.handle(k,arg,extra);
  if(k==="rv"&&/^BED-[A-F0-9]{12}$/.test(arg)&&["mail","wa","no"].includes(extra)){
   try{
    const x=await db("review",{p:{op:"choose",ref:arg,choice:extra}});

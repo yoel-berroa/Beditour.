@@ -1,0 +1,79 @@
+// Aprobar o rechazar reservas privadas desde el chat del titular. Las reglas viven en la base (manage_core); aquí solo hay pantallas.
+export const reference=/^BED-[A-F0-9]{12}$/;
+const uuid=/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+const day=s=>String(s||"").split("-").reverse().join("/");
+const usd=n=>"US$"+Number(n).toLocaleString("en-US");
+const clean=s=>String(s??"").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g," ").trim().slice(0,200);
+const states={requested:"Pendiente de tu respuesta",proposed:"Otra fecha propuesta al cliente",approved:"Aprobada · falta el anticipo",secured:"Confirmada · anticipo pagado",rejected:"Rechazada"};
+const problems={EXPIRED:"La confirmación venció (dura 10 minutos). Empieza de nuevo.",OCCUPIED:"Esa embarcación ya está apartada ese día. Elige otra.",BEDITOUR_STALE:"La reserva cambió mientras tanto. Ábrela de nuevo para ver su estado actual.",
+ BEDITOUR_CLOSED:"No se puede aprobar: la fecha ya pasó o está bloqueada en el calendario.",BEDITOUR_VESSEL_REQUIRED:"El código de la embarcación solo admite letras y números (hasta 40).",BEDITOUR_VESSEL_TYPE:"Ese código ya pertenece al otro tipo de embarcación. Usa uno distinto.",
+ BEDITOUR_CHECK_PAYPAL_FIRST:"El cliente tiene un pago en curso o hecho. Revísalo primero en PayPal.",NOT_FOUND:"No encontré esa reserva privada."};
+const approvedText={
+ es:"Hola, {n}. ¡Buenas noticias! Tu reserva de {t} para el {d} está aprobada. Para apartar la fecha, paga el anticipo de {a} (40 %) aquí:",
+ en:"Hi {n}, good news! Your {t} booking for {d} is approved. To hold the date, please pay the {a} deposit (40%) here:",
+ fr:"Bonjour {n}, bonne nouvelle ! Votre réservation ({t}) du {d} est approuvée. Pour bloquer la date, réglez l’acompte de {a} (40 %) ici :",
+ pt:"Olá, {n}. Boas notícias! Sua reserva de {t} para {d} foi aprovada. Para garantir a data, pague o sinal de {a} (40%) aqui:",
+ it:"Ciao {n}, buone notizie! La tua prenotazione ({t}) del {d} è approvata. Per bloccare la data, paga l’acconto di {a} (40%) qui:",
+ de:"Hallo {n}, gute Nachrichten! Ihre Buchung ({t}) am {d} ist genehmigt. Um den Termin zu sichern, zahlen Sie bitte hier die Anzahlung von {a} (40 %):"};
+const boats={"Lancha privada":{es:"lancha privada",en:"private speedboat",fr:"bateau rapide privé",pt:"lancha privativa",it:"motoscafo privato",de:"privates Schnellboot"},"Barco privado":{es:"barco privado",en:"private boat",fr:"bateau privé",pt:"barco privativo",it:"barca privata",de:"privates Boot"}};
+export const payLink=x=>x.link?"https://beditours.com"+(["en","fr","pt","it","de"].includes(x.lang)?"/"+x.lang:"")+"/pago#"+x.link:null;
+export function clientWhatsapp(x){
+ const url=payLink(x);if(!url||!/^\+[1-9]\d{6,14}$/.test(x.phone||""))return null;
+ const lang=approvedText[x.lang]?x.lang:"es",values={n:clean(x.customer),t:boats[x.tour]?.[lang]||clean(x.tour),d:day(x.date),a:usd(x.deposit)};
+ return "https://wa.me/"+x.phone.slice(1)+"?text="+encodeURIComponent(approvedText[lang].replace(/\{([ntda])\}/g,(_,k)=>values[k])+"\n"+url);
+}
+const card=x=>["🛥 "+x.tour+" · "+x.ref,"Cliente: "+clean(x.customer)+" · "+x.people+" personas","Fecha: "+day(x.date),"Recogida: "+clean(x.pickup),"Total: "+usd(x.total)+" · Anticipo 40 %: "+usd(x.deposit),"Estado: "+(states[x.state]||x.state)+(x.vessel?" · "+x.vessel:"")].join("\n");
+export function privates({call,say,ask,cb,back}){
+ const again=ref=>[cb("Ver reserva","pv:"+ref+":open"),cb("Privadas","private")];
+ const fail=(x,ref)=>say("⚠️ "+(problems[x.error]||"No se pudo completar. Revisa la reserva en el panel antes de repetir."),[again(x.ref||ref),back]);
+ async function open(ref){
+  const x=await call({op:"read",ref});if(x.error)return fail(x,ref);
+  const keys=[];
+  if(["requested","proposed"].includes(x.state))keys.push([cb("✅ Aprobar","pv:"+ref+":approve"),cb("❌ Rechazar","pv:"+ref+":reject")]);
+  if(x.state==="approved")keys.push([cb("❌ Cancelar aprobación","pv:"+ref+":reject")]);
+  const wa=clientWhatsapp(x);if(wa)keys.push([{text:"💬 Enviar enlace de pago por WhatsApp",url:wa}]);
+  return say(card(x),[...keys,back]);
+ }
+ async function chooseVessel(ref){
+  const x=await call({op:"read",ref});if(x.error)return fail(x,ref);
+  if(!["requested","proposed"].includes(x.state))return say(card(x)+"\n\nYa no está pendiente de aprobación.",[back]);
+  if(x.closed&&x.closed!=="cutoff")return fail({error:"BEDITOUR_CLOSED"},ref);
+  const free=(x.vessels||[]).filter(v=>!v.busy).slice(0,20),busy=(x.vessels||[]).filter(v=>v.busy);
+  if(!x.vessels?.length)return newVessel(ref);
+  return say(card(x)+"\n\n¿Qué embarcación asignas?"+(busy.length?"\nOcupadas ese día: "+busy.map(v=>v.code).join(", "):""),[...free.map(v=>[cb("🛥 "+v.code,"pvu:"+ref+":"+v.code)]),[cb("➕ Otra embarcación","pv:"+ref+":new")],[cb("Cancelar","pv:"+ref+":open")]]);
+ }
+ const newVessel=ref=>ask(ref+" · Responde a este mensaje con el nombre o matrícula de la embarcación, solo letras y números. Ejemplo: LANCHA1. La próxima vez aparecerá como botón.","vessel",ref);
+ async function confirmApprove(ref,vessel){
+  const x=await call({op:"prepare",ref,action:"approve",vessel});if(x.error)return fail(x,ref);
+  return say("CONFIRMAR APROBACIÓN\n\n"+card(x)+(x.late?"\n\n⚠️ Ya pasó la hora de cierre: es una aprobación de última hora.":"")+(x.policy?"":"\n\nEl cliente no tiene registrada la aceptación de la política.")+"\n\nEl cliente recibirá el enlace para pagar el anticipo de "+usd(x.deposit)+". Aprobar no cobra nada.\nVálido 10 minutos.",
+   [[cb("✅ Sí, aprobar","pvgo:"+x.intent)],[cb("Cancelar","pv:"+ref+":open")]]);
+ }
+ async function confirmReject(ref){
+  const x=await call({op:"prepare",ref,action:"reject"});if(x.error)return fail(x,ref);
+  return say("CONFIRMAR RECHAZO\n\n"+card(x)+"\n\nLa solicitud se cierra sin cobro y se avisa al cliente por correo. No se puede deshacer.\nVálido 10 minutos.",[[cb("❌ Sí, rechazar","pvgo:"+x.intent)],[cb("Volver","pv:"+ref+":open")]]);
+ }
+ async function go(id){
+  const x=await call({op:"confirm",id});if(x.error)return fail(x,x.ref);
+  if(x.again)return say("Ya estaba hecho · "+x.ref+" · "+(states[x.state]||x.state)+".",[again(x.ref),back]);
+  if(x.state!=="approved")return say("❌ Rechazada · "+x.ref+"\nSin cobro. Se envía el aviso al cliente por correo.",[[cb("Privadas","private")],back]);
+  const wa=clientWhatsapp(x);
+  return say("✅ Aprobada · "+x.ref+" · "+x.vessel+"\nSe envía al cliente un correo con el enlace de pago. Mándaselo también por WhatsApp con el botón.\n\nQuedará confirmada cuando pague el anticipo de "+usd(x.deposit)+".",[...(wa?[[{text:"💬 Enviar enlace por WhatsApp",url:wa}]]:[]),again(x.ref),back]);
+ }
+ async function list(){
+  const rows=await call({op:"list"});
+  return say(rows.length?"🛥 PRIVADAS POR RESPONDER · "+rows.length:"🛥 No hay reservas privadas por responder.",[...rows.map(r=>[cb(day(r.date)+" · "+clean(r.customer).slice(0,24)+" · "+usd(r.total)+(r.state==="proposed"?" · otra fecha":""),"pv:"+r.ref+":open")]),back]);
+ }
+ const actions={open,approve:chooseVessel,reject:confirmReject,new:newVessel};
+ return {
+  answer:(ref,text)=>confirmApprove(ref,text.trim().slice(0,60)),
+  async handle(k,arg,extra){
+   try{
+    if(k==="private")return await list();
+    if(k==="pvgo"&&uuid.test(arg||""))return await go(arg);
+    if(!reference.test(arg||""))return;
+    if(k==="pvu"&&/^[A-Z0-9]{1,40}$/.test(extra||""))return await confirmApprove(arg,extra);
+    if(k==="pv"&&Object.hasOwn(actions,extra||""))return await actions[extra](arg);
+   }catch{return say("No se pudo verificar la acción. Abre «Privadas» y revisa el estado antes de repetir.",[[cb("Privadas","private")],back])}
+  }
+ };
+}

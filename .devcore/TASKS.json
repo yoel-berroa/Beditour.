@@ -326,13 +326,16 @@
     "modulo": "telegram",
     "descripcion": "Confirmación/rechazo de reservas privadas directamente desde el bot",
     "prioridad": "Alta",
-    "estado": "Pendiente",
+    "estado": "Verificada",
     "dependencias": [
       "CC-01"
     ],
     "archivos": [
       ".github/beditours-notifications/operations.ts",
-      "admin-reservas.html"
+      "admin-reservas.html",
+      ".github/beditours-notifications/privadas.ts",
+      "supabase/functions/booking-notices/index.ts",
+      "tests/privadas-telegram.mjs"
     ],
     "criterios_aceptacion": [
       "Acción explícita con propietario autenticado, versión de reserva, disponibilidad/unidad, confirmación única, auditoría y sin cobro"
@@ -341,8 +344,8 @@
       "Mock de autorización y doble envío; transacción aislada sin reserva real"
     ],
     "bloqueos": [],
-    "actualizada": "2026-12-20T04:47:33-04:00",
-    "siguiente_accion": "Reutilizar manage privado con una interfaz de servicio restringida; diseñar intentos de confirmación idempotentes y probar antes de permitir escrituras."
+    "actualizada": "2026-12-22T22:10:00-04:00",
+    "siguiente_accion": "Observar la primera reserva privada real de punta a punta (aviso, aprobación, correo y anticipo)."
   },
   {
     "id": "OP-07",
