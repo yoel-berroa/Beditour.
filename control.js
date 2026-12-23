@@ -38,11 +38,12 @@
   for(const [key,label,fmt] of choices){const b=node("button",label);b.type="button";b.dataset.key=key;b.addEventListener("click",()=>change(key,fmt));buttons.append(b)}change("reservations",num)
  }
  const pageName=p=>({"/":"Inicio","/guias":"Guías","/isla-saona":"Isla Saona","/saona-vip-4-playas":"Saona VIP 4 playas","/isla-catalina":"Isla Catalina","/santo-domingo":"Santo Domingo","/samana":"Samaná","/buggy":"Buggy","/delfines-punta-cana":"Delfines","/barco-privado":"Barco privado","/lancha-privada":"Lancha privada"})[p]||String(p).replace(/^\/guia-/,"Guía: ").replaceAll("-"," ");
- function visitsSection(root,v,sales){
+ function visitsSection(root,v,sales,from){
+  const covered=Boolean(from&&v.started&&from>=v.started);
   const n=section(root,"Visitas a la web"),t=v.total||{};
   if(!v.started){source(n,"El recuento anónimo acaba de activarse. Las primeras visitas aparecerán aquí.");return}
   source(n,"Todas las visitas, sin que tengan que pulsar nada. Recuento anónimo desde el "+v.started+". Una visita es una llegada a la web; la misma persona puede sumar varias. No incluye robots, tus dispositivos excluidos ni a quien pide no ser medido.");
-  tiles(n,[["Visitas hoy",v.today],["Visitas ayer",v.yesterday],["Visitas del periodo",t.visits,v.previous>0?"Periodo anterior: "+num(v.previous):null],["Páginas vistas",t.views],["Abrieron el formulario",t.starts,"Veces, por página"],["Enviaron el formulario",t.submits,"Intentos de reserva"],["Tocaron WhatsApp",t.contacts],["Reservas por cada 100 visitas",t.visits>0&&sales.reservations!=null?100*sales.reservations/t.visits:null,"Aproximado: incluye reservas anteriores al recuento"],["Desde el celular",t.visits>0?100*v.mobile/t.visits:null,null,x=>x==null?"No disponible":num(x)+" %"]]);
+  tiles(n,[["Visitas hoy",v.today],["Visitas ayer",v.yesterday],["Visitas del periodo",t.visits,v.previous>0?"Periodo anterior: "+num(v.previous):null],["Páginas vistas",t.views],["Abrieron el formulario",t.starts,"Veces, por página"],["Enviaron el formulario",t.submits,"Intentos de reserva"],["Tocaron WhatsApp",t.contacts],["Reservas por cada 100 visitas",covered&&t.visits>0&&sales.reservations!=null?100*sales.reservations/t.visits:null,covered?"Aproximado":"Elige un periodo que empiece el "+v.started+" o después"],["Desde el celular",t.visits>0?100*v.mobile/t.visits:null,null,x=>x==null?"No disponible":num(x)+" %"]]);
   table(n,["Día","Visitas","Páginas vistas"],arr(v.days).map(r=>[r.day,num(r.visits),num(r.views)]));
   table(n,["Página","Vistas","Llegan aquí primero","Abren formulario","Envían","WhatsApp"],arr(v.pages).map(r=>[pageName(r.page),num(r.views),num(r.visits),num(r.starts),num(r.submits),num(r.contacts)]));
   table(n,["De dónde llegan","Visitas"],arr(v.channels).map(r=>[human(r.channel,{direct:"Directo o enlace sin origen",google:"Google",bing:"Bing",search:"Otros buscadores",social:"Redes sociales",chatgpt:"ChatGPT",perplexity:"Perplexity",claude:"Claude",gemini:"Gemini",copilot:"Copilot",other:"Otras webs",paid:"Anuncios"}),num(r.visits)]));
@@ -58,7 +59,7 @@
   if(a.cancelled_received>0)alert(root,"Conciliación: hay cobros registrados en reservas canceladas. Verifica reembolsos antes de interpretar ingresos.");
   if(infra.cron?.some(j=>!j.active||j.last_status==="failed"))alert(root,"Alerta: hay automatizaciones inactivas o fallidas.");
   if(!period.own_full)alert(root,"La medición propia no cubre todo el periodo. Los ceros significan registros medidos, no ausencia de tráfico.");
-  visitsSection(root,v,a);
+  visitsSection(root,v,a,period.from);
   chart(root,arr(d.series));
   const sales=section(root,"Comercial y pagos");source(sales,"Fuente: registro de reservas, por fecha de creación. Incluye solicitudes y posibles pruebas históricas sin etiqueta. Valor reservado no equivale a ingresos percibidos. Cobros registrados no descuentan reembolsos o costes no registrados.");
   tiles(sales,[["Solicitudes pendientes",a.pending],["Canceladas",a.cancelled],["Clientes por correo distinto",a.clients,"Indicador aproximado; no personas únicas"],["Pasajeros no cancelados",a.passengers],["Valor de solicitudes",a.request_value,null,cash],["Capturas PayPal en el periodo",c.paypal_captured_period,"Por fecha real de captura guardada",cash],["Completamente pagadas",a.paid_full],["Con pago pendiente",a.payment_pending],["Comisiones PayPal",fees,"No se registran actualmente",cash],["Ingresos netos",c.net_income,"Necesita costes, comisiones y devoluciones",cash],["Países de clientes",c.customer_countries,"No se deducen del prefijo telefónico"]]);
