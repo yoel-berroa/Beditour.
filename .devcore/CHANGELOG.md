@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-22: El propietario acepta preguntas directas para completar artículos. Registro en .devcore/PREGUNTAS_GUIA.md; la tarea diaria pregunta ahí lo que falte y usa las respuestas.
 - 2026-12-22: El propietario pide un artículo diario: la tarea programada de Claude pasa de semanal a diaria (07:41 RD), máximo una guía nueva al día, sin publicar si no hay tema con datos verificables y con freno si las guías no obtienen impresiones.
 - 2026-12-22: Privadas: casilla obligatoria de la política de cancelación; el servidor la exige y guarda policy_accepted_at y policy_version (privadas-2026-12-22; el texto exacto está en este repositorio). Visible en el panel. Si cambia el texto de la política hay que cambiar la versión en create-reservation.
 - 2026-12-22: Privadas (elegido por el propietario): en las 24 horas previas no se admiten cancelaciones del cliente; si cancela antes, el 40 % no se devuelve porque aparta barco y transporte. Fichas privadas y preguntas frecuentes, 6 idiomas.
