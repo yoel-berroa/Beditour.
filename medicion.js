@@ -1,4 +1,5 @@
-// First-party, session-scoped, opt-in measurement. No requests until an explicit choice.
+// 1) Recuento anónimo: sumas por día, sin guardar nada en el dispositivo ni enviar identificadores.
+// 2) Medición por sesión: solo con permiso explícito.
 (()=>{
  'use strict';
  const page=location.pathname.replace(/\.html$/,'').replace(/^\/index$/,'/');
@@ -59,6 +60,26 @@
    return 'other';
  };
  const info={page,channel:channel(),lang:['es','en','fr','de','pt','it'].includes(lang)?lang:'other',mobile:matchMedia('(max-width:760px)').matches};
+ // Una visita es una llegada desde fuera de la web; recargar o volver atrás solo suma una página vista.
+ const arrival=()=>{
+   const nav=performance.getEntriesByType?.('navigation')[0]?.type;
+   if(nav==='reload'||nav==='back_forward')return false;
+   try{return !document.referrer||new URL(document.referrer).hostname!==location.hostname}catch{return true}
+ };
+ const counted=new Set();
+ function hit(event){
+   const kind=event==='visit'?'view':event;
+   if(choice==='no'||counted.has(kind))return;
+   counted.add(kind);
+   try{fetch(api.replace(/beditour_signal$/,'beditour_hit'),{method:'POST',body:JSON.stringify({ev:{...info,event}}),credentials:'omit',referrerPolicy:'no-referrer',
+     headers:{apikey:key,'Content-Type':'application/json'},keepalive:true}).catch(()=>{})}catch{/* Never interrupt a booking. */}
+ }
+ hit(arrival()?'visit':'view');
+ document.addEventListener('click',e=>{
+   if(e.target.closest?.('#bt-start,#reserve'))hit('start');
+   if(e.target.closest?.('a[href^="https://wa.me/"]'))hit('contact');
+ },true);
+ document.addEventListener('submit',e=>{if(e.target.matches('#bt-form,#booking-form'))hit('submit')},true);
  async function send(event,extra={}){
    try{
     if(choice!=='yes'||localStorage.getItem(storage)!=='yes'||!sid)return;
@@ -84,7 +105,7 @@
  function render(){
   options.replaceChildren();notice.style.margin='0 0 6px';
   if(!choice){
-   notice.textContent='¿Nos ayudas a mejorar la web? Con tu permiso medimos las páginas vistas, el origen (incluida la publicación social de origen), el idioma, el rendimiento y el avance de la reserva. Usamos un identificador de sesión y asociamos la reserva para medir resultados durante un máximo de 181 días. Puedes cambiar tu elección al pie de la página.';
+   notice.textContent='Contamos las visitas de forma anónima, sin cookies ni identificadores. ¿Nos ayudas a mejorar la web? Con tu permiso medimos las páginas vistas, el origen (incluida la publicación social de origen), el idioma, el rendimiento y el avance de la reserva. Usamos un identificador de sesión y asociamos la reserva para medir resultados durante un máximo de 181 días. Puedes cambiar tu elección al pie de la página. Si eliges «Ahora no», este dispositivo tampoco se incluye en el recuento anónimo.';
    button('Permitir medición',()=>choose('yes'));button('Ahora no',()=>choose('no'));
   }else{
    notice.textContent=choice==='yes'?'Medición opcional activada.':'Medición opcional desactivada.';
