@@ -81,7 +81,7 @@ override={state:'secured',vessel:'L1',paid:true,balance:{...bal,open:false}};r=a
 override={};
 const df=a=>send({data:"df:"+R+":"+a+".3"}),sent=()=>log.filter(([u])=>u.endsWith('bt_notify_dolphin')).map(([,b])=>b.p).filter(p=>p.op==='propose');
 r=await df("list");assert.match(r.text,/no tiene otro turno.*lunes y jueves/);assert.match(r.keys,/d20270121\.3/);
-r=await df("d20270121");assert.match(r.text,/jue 21\/01\/2027 · turno único · recogida 08:45/);assert.deepEqual(sent(),[]);assert.match(r.keys,/y20270121B\.3/);
+r=await df("d20270121");assert.match(r.text,/jue 21\/01\/2027 · turno único · recogida 8:45 AM/);assert.deepEqual(sent(),[]);assert.match(r.keys,/y20270121B\.3/);
 r=await df("y20270121B");assert.match(r.text,/Propuesta enviada/);assert.deepEqual(sent(),[{op:"propose",ref:R,rev:3,slot:"B",date:"2027-01-21"}]);
 r=await df("y20271225B");assert.match(r.text,/No se pudo proponer ese día/);
 r=await df("write");assert.equal(prompt.key,"dfdate");r=await send({text:"25/1/2027",reply:prompt.id});assert.match(r.text,/lun 25\/01\/2027/);

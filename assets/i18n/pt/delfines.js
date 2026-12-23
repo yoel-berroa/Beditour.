@@ -21,7 +21,8 @@
  const money=n=>'US$'+Number(n).toLocaleString('en-US');
  const methods=Object.fromEntries(Array.from($('method').options,o=>[o.value,o.text]));
  const qtyInputs=[0,1,2,3,4].map(i=>$('q'+i)),names=qtyInputs.map(i=>i.labels[0].firstChild.textContent);
- const pickupTime=([time])=>pick+' '+time;
+ const clock=t=>{const [h,m]=String(t).split(':');return (h%12||12)+':'+m+(h<12?' AM':' PM')};
+ const pickupTime=([time])=>pick+' '+clock(time);
  const slotName=n=>n==='B'?"Turno único":shift+' '+n;
  const routeOrigin=r=>r?.zone==='Bayahibe'?'Bayahibe':'Punta Cana';
  const tokenRE=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;

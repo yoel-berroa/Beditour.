@@ -363,6 +363,7 @@ function visitReport(data,days){
  return rows.join("\n");
 }
 // Delfines: primero otro turno de la hoja; si no hay, otro día. La base comprueba fecha, turno y versión.
+const clock=t=>{const [h,m]=String(t).split(":");return (h%12||12)+":"+m+(h<12?" AM":" PM")};
 const turnName=t=>t==="B"?"único":t;
 const dolphinPrefix=x=>x.ref+" · "+x.hotel+" · "+date(x.date);
 async function dolphinDay(ref,day,rev=null,slot=null){
@@ -370,9 +371,9 @@ async function dolphinDay(ref,day,rev=null,slot=null){
  if(rev!==null&&rev!==d.rev||!["requested","proposed"].includes(d.state))return say("Esta tarjeta ya cambió. Abre los detalles actualizados.");
  if(!day)return say("No entendí la fecha. Escríbela así: 15/01/2027.",[[cd("Volver a elegir día","days")],back]);
  const slots=Object.keys(d.route.slots),key=day.replaceAll("-","");
- if(!slot&&slots.length>1)return say(dolphinPrefix(x)+" · ¿Qué turno le propones el "+weekday(day)+" "+date(day)+"?",[...slots.map(t=>[cd("Turno "+t+" · Recogida "+d.route.slots[t][0],"d"+key+t)]),[cd("Elegir otro día","days")],back]);
+ if(!slot&&slots.length>1)return say(dolphinPrefix(x)+" · ¿Qué turno le propones el "+weekday(day)+" "+date(day)+"?",[...slots.map(t=>[cd("Turno "+t+" · Recogida "+clock(d.route.slots[t][0]),"d"+key+t)]),[cd("Elegir otro día","days")],back]);
  const t=slot||slots[0];
- return say(dolphinPrefix(x)+"\n\nProponer: "+weekday(day)+" "+date(day)+" · turno "+turnName(t)+" · recogida "+d.route.slots[t][0]+(d.route.schedule_review?"\nVerifica previamente la recogida con el operador.":"")+(x.paid?"\nYa pagó: si no acepta, tendrás que devolverle el dinero.":"")+"\n\nLa fecha solo cambia si el cliente acepta.",[[cd("📅 Sí, proponer","y"+key+t)],[cd("Elegir otro día","days")],back]);
+ return say(dolphinPrefix(x)+"\n\nProponer: "+weekday(day)+" "+date(day)+" · turno "+turnName(t)+" · recogida "+clock(d.route.slots[t][0])+(d.route.schedule_review?"\nVerifica previamente la recogida con el operador.":"")+(x.paid?"\nYa pagó: si no acepta, tendrás que devolverle el dinero.":"")+"\n\nLa fecha solo cambia si el cliente acepta.",[[cd("📅 Sí, proponer","y"+key+t)],[cd("Elegir otro día","days")],back]);
 }
 async function handle(u){
  const q=u.callback_query,m=q?.message||u.message;
@@ -423,13 +424,13 @@ async function handle(u){
     if(action[0]==="d")return await dolphinDay(arg,day,rev,slot||null);
     try{await db("dolphin",{p:{op:"propose",ref:arg,rev,slot,date:day}})}
     catch(e){if(!/_P0001$/.test(e.message))throw e;return say("⚠️ No se pudo proponer ese día: ya pasó, está cerrado o no hay salida. Elige otro.",[[button("Elegir otro día","days")],back])}
-    return say("📅 Propuesta enviada · "+arg+" · "+weekday(day)+" "+date(day)+" · turno "+turnName(slot)+" · recogida "+d.route.slots[slot][0]+"\nEl cliente recibe un correo para aceptar o rechazar.");
+    return say("📅 Propuesta enviada · "+arg+" · "+weekday(day)+" "+date(day)+" · turno "+turnName(slot)+" · recogida "+clock(d.route.slots[slot][0])+"\nEl cliente recibe un correo para aceptar o rechazar.");
    }
-   if(action==="list")return say(prefix+" · Elige otro turno. Si ninguno sirve, propón otro día.",[...choices.map(t=>[button("Turno "+t+" · Recogida "+d.route.slots[t][0],"slot"+t)]),[button("📅 No hay turno: otro día","days")],back]);
+   if(action==="list")return say(prefix+" · Elige otro turno. Si ninguno sirve, propón otro día.",[...choices.map(t=>[button("Turno "+t+" · Recogida "+clock(d.route.slots[t][0]),"slot"+t)]),[button("📅 No hay turno: otro día","days")],back]);
    if(action==="approve"||action==="reject"||action.startsWith("slot")){
     const t=action==="approve"?d.requested:action.slice(-1);
     if(action.startsWith("slot")&&!choices.includes(t))return say("Turno no válido.");
-    const label=action==="reject"?(x.paid?"Rechazar (ya pagó: devolver)":"Rechazar sin cobrar"):(action==="approve"?"Confirmar":"Proponer")+" turno "+t+" · "+d.route.slots[t][0];
+    const label=action==="reject"?(x.paid?"Rechazar (ya pagó: devolver)":"Rechazar sin cobrar"):(action==="approve"?"Confirmar":"Proponer")+" turno "+t+" · "+clock(d.route.slots[t][0]);
     return say(prefix+" · "+label+(d.route.schedule_review&&action!=="reject"?" · Verifica previamente la recogida con el operador.":""),[[button(label,action==="reject"?"close":action==="approve"?"confirm":"yes"+t)],back]);
    }
    const op=action==="confirm"?"approve":action==="close"?"reject":"propose";

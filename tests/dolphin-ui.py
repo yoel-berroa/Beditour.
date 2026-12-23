@@ -69,7 +69,7 @@ with sync_playwright() as pw:
   assert page.eval_on_selector('#day','e=>e.checkValidity()')
   for i,n in enumerate([1,1,1,1,2]):page.fill('#q'+str(i),str(n))
   assert page.inner_text('#sum')=='US$535'
-  assert page.locator('#slots input').count()==1 and '08:45' in page.inner_text('#slots')
+  assert page.locator('#slots input').count()==1 and '8:45 AM' in page.inner_text('#slots')
   for i,n in enumerate([1,0,0,0,3]):page.fill('#q'+str(i),str(n))
   assert page.inner_text('#sum')=='US$135'
   page.fill('#day','2090-04-10')
@@ -78,13 +78,13 @@ with sync_playwright() as pw:
    assert page.evaluate("""hotels=>Object.entries(hotels).every(([name,r])=>{
     const h=document.querySelector('#hotel');h.value=name;h.dispatchEvent(new Event('input'));
     const buttons=Array.from(document.querySelectorAll('#slots input'));
-    return buttons.length===Object.keys(r.slots).length&&buttons.every(x=>JSON.stringify(x.parentNode.textContent.match(/[0-9]{2}:[0-9]{2}/g))===JSON.stringify([r.slots[x.value][0]]))&&document.querySelector('#meeting').textContent.includes(r.meeting)
+    return buttons.length===Object.keys(r.slots).length&&buttons.every(x=>JSON.stringify(x.parentNode.textContent.match(/[0-9]{1,2}:[0-9]{2} [AP]M/g))===JSON.stringify([(([h,m])=>(h%12||12)+':'+m+(h<12?' AM':' PM'))(r.slots[x.value][0].split(':'))]))&&document.querySelector('#meeting').textContent.includes(r.meeting)
    })""",hotels)
   page.fill('#hotel','Majestic Mirage')
   assert page.input_value('#hotel')=='Majestic Mirage',page.input_value('#hotel')
   for i,n in enumerate(d['qty']):page.fill('#q'+str(i),str(n))
   assert page.locator('#slots').inner_text().count(':')==3
-  assert '09:50' in page.inner_text('#slots') and '12:20' in page.inner_text('#slots')
+  assert '9:50 AM' in page.inner_text('#slots') and '12:20 PM' in page.inner_text('#slots')
   page.check('#slots input[value="3"]')
   assert page.inner_text('#sum')=='US$475' and page.inner_text('#people')=='6'
   assert page.evaluate('document.documentElement.scrollWidth')<=width
@@ -105,7 +105,7 @@ with sync_playwright() as pw:
  page.click('#reload')
  page.wait_for_selector('#yes')
  info=page.inner_text('#df-details')
- assert '09:50' in info and '12:20' in info and '10:40' not in info and '13:10' not in info
+ assert '9:50 AM' in info and '12:20 PM' in info and '10:40' not in info and '13:10' not in info
  assert not page.is_visible('#pay')
  d['offer_date']='2090-04-13'
  page.click('#reload')
@@ -116,7 +116,7 @@ with sync_playwright() as pw:
  page.wait_for_function("document.getElementById('yes').textContent==='Aceptar el nuevo turno'")
  page.click('#yes')
  page.wait_for_selector('#pay')
- assert '12:20' in page.inner_text('#df-details') and '13:10' not in page.inner_text('#df-details')
+ assert '12:20 PM' in page.inner_text('#df-details') and '13:10' not in page.inner_text('#df-details')
  assert page.get_attribute('#pay','href')=='/pago?metodo=tarjeta#'+link
  assert not errors,errors
  print('Pago al reservar y turno alternativo OK')
@@ -130,7 +130,7 @@ with sync_playwright() as pw:
    row.dolphin.state='requested';delete row.dolphin.final;
    return [confirmed,card(row).textContent,e('df-data').textContent]
  }""",row)
- assert 'Recogida 12:20' in result[0] and 'Recogida 09:50' in result[1]
+ assert 'Recogida 12:20 PM' in result[0] and 'Recogida 9:50 AM' in result[1]
  assert all('10:40' not in s and '13:10' not in s and 'llegada' not in s.lower() for s in result[:2])
  assert 'US$100' in result[0] and 'Proponer turno 5' in result[1] and 'Proponer turno 1' in result[1] and 'US$375' in result[2],result
  assert not errors,errors

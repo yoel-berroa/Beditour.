@@ -60,13 +60,14 @@ const dolphinText={
  de:["Anfrage erhalten · Zahlung ausstehend","Ersatztermin annehmen oder ablehnen","Termin bestätigt · Gesamtzahlung möglich","Termin bestätigt · Barzahlung bei Abholung oder im Park","Zahlung bestätigt","Anfrage ohne Kosten geschlossen","Anfrage ansehen","Abholung","Begleitperson","Unter 1 m · Funtastic","Angefragter Termin","Alternative","Bestätigter Termin","Zahlung erhalten · Termin noch zu bestätigen","Anfrage geschlossen · Erstattung ausstehend","Buchung erhalten · Barzahlung bei Abholung oder im Park"]
 };
 const newDay={es:"Acepta o rechaza el nuevo día",en:"Accept or decline the new day",fr:"Acceptez ou refusez le nouveau jour",pt:"Aceite ou recuse o novo dia",it:"Accetta o rifiuta il nuovo giorno",de:"Neuen Tag annehmen oder ablehnen"};
+const clock=t=>{const [h,m]=String(t).split(":");return (h%12||12)+":"+m+(h<12?" AM":" PM")};
 function dolphinDetails(x,admin,l){
  const d=x.dolphin,w=dolphinText[admin?"es":x.lang]||dolphinText.es;
  const paid=x.paid==="paid",title=d.state==="proposed"&&d.offer_date?newDay[admin?"es":x.lang]||newDay.es:w[d.state==="rejected"?(paid?14:5):d.state==="requested"?(paid?13:d.method==="cash"?15:0):d.state==="proposed"?1:paid?4:d.method==="cash"?3:2];
  const current=d.final||d.offer||d.requested,slot=d.route.slots[current];
  const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email)],["Contacto",x.consent?"Por WhatsApp":"Solo por correo (no usa WhatsApp)"]]:[]),
  [l[2],"Dolphin Explorer · Punta Cana"],[l[3],day(x.date)],[l[4],x.pickup+" · "+d.route.meeting],[w[10],d.requested==="B"?w[7]:d.requested],
- ...(d.offer?[[w[11],[d.offer_date?day(d.offer_date):"",d.offer==="B"?slot[0]:d.offer].filter(Boolean).join(" · ")]]:d.final?[[w[12],d.final==='B'?w[7]:d.final]]:[]),[w[7],slot[0]],
+ ...(d.offer?[[w[11],[d.offer_date?day(d.offer_date):"",d.offer==="B"?clock(slot[0]):d.offer].filter(Boolean).join(" · ")]]:d.final?[[w[12],d.final==='B'?w[7]:d.final]]:[]),[w[7],clock(slot[0])],
  ...["Funtastic","Explorer","Excellen",w[8],w[9]].map((k,i)=>[k,d.qty[i]]),[l[5],x.people],
  [l[10],d.method==="cash"?l[12]:d.method==="card"?l[13]:"PayPal"],[l[7],money(x.total)],[l[11],title],
  ...(admin?[["Costo del proveedor",money(d.cost)],...(d.transport_supplement?[["Suplemento de transporte",money(d.transport_supplement)]]:[]),[d.transport_supplement?"Margen de programas (sin transporte)":"Beneficio bruto",money(x.total-d.cost-(d.transport_supplement||0))],...(d.route.schedule_review?[["Horario","Confirmar recogida con el operador antes de aprobar"]]:[])]:[])];

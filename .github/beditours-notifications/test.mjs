@@ -40,7 +40,7 @@ for(const lang of Object.keys(dictionaries)){
   const msg=envelope(x,false,x.email),admin=envelope(x,true,'admin@example.invalid');
   assert(!/undefined|<script>|Costo del proveedor|Beneficio bruto|123/.test(msg.html));
   assert(msg.text.includes('#solicitud=test-private')&&admin.text.includes('Costo del proveedor')&&admin.text.includes('Beneficio bruto')&&!admin.text.includes('test-private'));
-  const pickup=state==='proposed'?'12:00':'09:30';
+  const pickup=state==='proposed'?'12:00 PM':'9:30 AM';
   for(const body of [msg.text,msg.html,admin.text,admin.html,JSON.stringify(details(x,true).rows)]){
    assert(body.includes(pickup)&&!body.includes('10:40')&&!body.includes('13:10'));
   }
@@ -50,7 +50,7 @@ for(const lang of Object.keys(dictionaries)){
 }
 for(const lang of Object.keys(dictionaries)){
  const x={lang,reference:'BED-AAAAAAAAAAAA',tour:'Delfines en Punta Cana',pickup:'Viva',date:'2090-04-10',phone:'+18095550101',consent:true,email:'t@example.invalid',customer:'QA',people:2,total:270,track:'t',paid:'pending',dolphin:{state:'proposed',requested:'B',offer:'B',offer_date:'2090-04-13',rev:1,cost:1,qty:[0,2,0,0,0],route:{meeting:'Lobby',slots:{B:['08:45']}},method:'card'}};
- const msg=envelope(x,false,x.email).text;assert(msg.includes('13/04/2090')&&msg.includes('10/04/2090')&&msg.includes('08:45')&&!msg.includes('undefined'));assert(JSON.stringify(buttons(x)).includes('list.1'));
+ const msg=envelope(x,false,x.email).text;assert(msg.includes('13/04/2090')&&msg.includes('10/04/2090')&&msg.includes('8:45 AM')&&!msg.includes('undefined'));assert(JSON.stringify(buttons(x)).includes('list.1'));
 }
 console.log('Delfines · 30 pares de plantillas, separación de importes y botones OK');
 
