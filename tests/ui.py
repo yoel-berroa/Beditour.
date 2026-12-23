@@ -83,6 +83,7 @@ def run(browser):
     p.fill('#bt-phone','+18095550123');p.fill('#bt-email','qa@example.invalid');p.fill('#bt-name','Prueba Interna')
     if not boat:p.check('input[value=cash]')
     else:assert not p.locator('input[name=payment_method]').count()
+    if boat:p.check('#bt-policy')
     p.click('#bt-submit')
     p.wait_for_selector('#bt-receipt')
     if boat:assert p.is_visible('#bt-track') and not p.is_visible('#bt-pay-online')

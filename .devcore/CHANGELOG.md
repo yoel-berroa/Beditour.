@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-22: Verificación en dos pasos del panel (acceso.js, TOTP de Supabase Auth): si está activa, is_admin() exige sesión aal2 en todo el servidor. La activa el propietario desde el panel; si pierde el celular, se retira el factor desde Supabase. Medición: se aceptan todas las rutas /guia-... (también las futuras). tests/ui.py actualizado con la casilla de política.
 - 2026-12-22: OP-09 revisión de seguridad: 23 accesos probados sin permisos (visitante y cuenta normal), todos rechazados o vacíos; sin claves secretas en el historial de Git; migración beditours_permisos_por_defecto (lo nuevo en public nace cerrado: conceder permisos de forma explícita).
 - 2026-12-22: Datos del propietario sobre Bayahíbe, Catalina y Samaná añadidos a preguntas frecuentes (6 idiomas) y a PREGUNTAS_GUIA.md; horarios de los turnos de Buggy pendientes.
 - 2026-12-22: El propietario acepta preguntas directas para completar artículos. Registro en .devcore/PREGUNTAS_GUIA.md; la tarea diaria pregunta ahí lo que falte y usa las respuestas.
