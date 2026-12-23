@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-22: Corregido: el panel cerraba la sesión porque faltaba permiso de lectura para policy_accepted_at y policy_version. Regla: toda columna nueva que lea el panel necesita `grant select (columna) ... to authenticated` en la misma migración.
 - 2026-12-22: Panel: «Olvidé mi contraseña» (acceso.js), con enlace al correo, contraseña nueva de 12 caracteres o más y segundo paso si está activo. Requiere que Supabase Auth tenga https://beditours.com/admin-reservas en Redirect URLs.
 - 2026-12-22: Visitas anónimas en el panel (Visión general → Visitas a la web), sin permiso previo: solo sumas diarias en bt_growth.hits, sin sesión, identificador, IP ni almacenamiento; «Ahora no» y las señales de privacidad del navegador excluyen. La medición por sesión sigue exigiendo permiso. Prueba: tests/visitas.py.
 - 2026-12-22: Verificación en dos pasos del panel (acceso.js, TOTP de Supabase Auth): si está activa, is_admin() exige sesión aal2 en todo el servidor. La activa el propietario desde el panel; si pierde el celular, se retira el factor desde Supabase. Medición: se aceptan todas las rutas /guia-... (también las futuras). tests/ui.py actualizado con la casilla de política.
