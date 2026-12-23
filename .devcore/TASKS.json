@@ -398,7 +398,7 @@
     "modulo": "security",
     "descripcion": "Revisar advertencias del asesor y funciones públicas existentes",
     "prioridad": "Alta",
-    "estado": "Pendiente",
+    "estado": "Verificada",
     "dependencias": [
       "CC-01"
     ],
@@ -413,8 +413,8 @@
       "Asesores Supabase, consultas limitadas de grants/roles, pruebas de rechazo en transacción"
     ],
     "bloqueos": [],
-    "actualizada": "2026-12-20T04:50:42-04:00",
-    "siguiente_accion": "Revisar sólo RPC social y de subida marcados por asesor; control y DEV CORE ya comprobados; no suprimir atribución pública ni cambiar plan."
+    "actualizada": "2026-12-22T21:15:00-04:00",
+    "siguiente_accion": "Revisión hecha: guardas comprobadas con intentos rechazados en transacción; permisos por defecto cerrados. Repetir el asesor tras cambios de esquema."
   },
   {
     "id": "VIP-01",
