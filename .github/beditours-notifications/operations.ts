@@ -389,7 +389,7 @@ async function handle(u){
   }
   const target=await bot({op:"answer",id:m.reply_to_message.message_id});
   if(!target)return say("La solicitud de edición venció. Vuelve a pulsar el botón de la reserva.");
-  if(["vessel","newdate"].includes(target.op))return boats.answer(target.ref,m.text,target.op);
+  if(["vessel","vessela","newdate"].includes(target.op))return boats.answer(target.ref,m.text,target.op);
   if(target.op==="dfdate")return dolphinDay(target.ref,parseDate(m.text));
   try{
    await manage({...target,value:m.text});
@@ -437,7 +437,7 @@ async function handle(u){
    return say(prefix+" · "+({approve:"Turno confirmado",reject:x.paid?"Cerrada · Devuelve el dinero desde PayPal":"Cerrada sin cobro",propose:"Esperando aceptación del cliente"})[op]);
   }catch{return say("No se pudo verificar la acción. Revisa el estado de "+arg+" en el panel antes de reintentar.")}
  }
- if(["private","pv","pvu","pvd","pvgo"].includes(k))return boats.handle(k,arg,extra);
+ if(["private","pv","pvu","pva","pvd","pvgo"].includes(k))return boats.handle(k,arg,extra);
  if(k==="rv"&&/^BED-[A-F0-9]{12}$/.test(arg)&&["mail","wa","no"].includes(extra)){
   try{
    const x=await db("review",{p:{op:"choose",ref:arg,choice:extra}});

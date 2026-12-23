@@ -42,7 +42,7 @@ export function clientWhatsapp(x){
  const lang=approvedText[x.lang]?x.lang:"es",values={n:clean(x.customer),o:day(x.asked),t:boats[x.tour]?.[lang]||clean(x.tour),d:day(x.date),a:usd(x.deposit)};
  return "https://wa.me/"+x.phone.slice(1)+"?text="+encodeURIComponent((proposal?proposedText:approvedText)[lang].replace(/\{([ntdao])\}/g,(_,k)=>values[k])+(proposal?"":"\n"+url));
 }
-const card=x=>["🛥 "+x.tour+" · "+x.ref,"Cliente: "+clean(x.customer)+" · "+x.people+" personas","Fecha: "+day(x.date)+(x.state==="proposed"&&x.asked!==x.date?" (propuesta) · pidió "+day(x.asked):""),"Recogida: "+clean(x.pickup),...(x.consent===false?["Contacto: solo por correo · "+clean(x.email)]:[]),"Total: "+usd(x.total)+" · Anticipo 40 %: "+usd(x.deposit),"Estado: "+(states[x.state]||x.state)+(x.vessel?" · "+x.vessel:"")].join("\n");
+const card=x=>["🛥 "+x.tour+" · "+x.ref,"Cliente: "+clean(x.customer)+" · "+x.people+" personas","Fecha: "+day(x.date)+(x.state==="proposed"&&x.asked!==x.date?" (propuesta) · pidió "+day(x.asked):""),"Recogida: "+clean(x.pickup),...(x.consent===false?["Contacto: solo por correo · "+clean(x.email)]:[]),"Total: "+usd(x.total)+" · Anticipo 40 %: "+usd(x.deposit),"Estado: "+(x.instant&&x.state==="approved"?"Reserva directa · falta el anticipo":states[x.state]||x.state),...(["approved","secured"].includes(x.state)?["Embarcación: "+(x.vessel||"⚠️ sin asignar")]:[]),...(x.instant&&x.state==="approved"&&x.payable===false&&!x.vessel?["Ya es para mañana y no ha pagado: asígnale una lancha disponible para que pueda pagar."]:[])].join("\n");
 export function privates({call,say,ask,cb,back}){
  const again=ref=>[cb("Ver reserva","pv:"+ref+":open"),cb("Privadas","private")];
  const fail=(x,ref)=>say("⚠️ "+(problems[x.error]||"No se pudo completar. Revisa la reserva en el panel antes de repetir."),[again(x.ref||ref),back]);
@@ -50,19 +50,24 @@ export function privates({call,say,ask,cb,back}){
   const x=await call({op:"read",ref});if(x.error)return fail(x,ref);
   const keys=[];
   if(["requested","proposed"].includes(x.state))keys.push([cb(x.state==="proposed"?"✅ Aceptó: aprobar "+day(x.date):"✅ Aprobar","pv:"+ref+":approve")],[cb("📅 Proponer otra fecha","pv:"+ref+":date"),cb("❌ Rechazar","pv:"+ref+":reject")]);
-  if(x.state==="approved")keys.push([cb("❌ Cancelar aprobación","pv:"+ref+":reject")]);
+  if(["approved","secured"].includes(x.state)&&!x.vessel)keys.push([cb("🛥 Asignar embarcación","pv:"+ref+":assign")]);
+  if(x.state==="approved")keys.push([cb(x.instant?"❌ Cancelar reserva":"❌ Cancelar aprobación","pv:"+ref+":reject")]);
   const wa=clientWhatsapp(x);if(wa)keys.push([{text:x.state==="proposed"?"💬 Preguntar por WhatsApp":"💬 Enviar enlace de pago por WhatsApp",url:wa}]);
   return say(card(x),[...keys,back]);
  }
- async function chooseVessel(ref){
+ async function chooseVessel(ref,assign=false){
   const x=await call({op:"read",ref});if(x.error)return fail(x,ref);
-  if(!["requested","proposed"].includes(x.state))return say(card(x)+"\n\nYa no está pendiente de aprobación.",[back]);
-  if(x.closed&&x.closed!=="cutoff")return fail({error:"BEDITOUR_CLOSED"},ref);
+  if(assign?!["approved","secured"].includes(x.state)||x.vessel:!["requested","proposed"].includes(x.state))return say(card(x)+(assign?"\n\nNo hace falta asignar embarcación.":"\n\nYa no está pendiente de aprobación."),[back]);
+  if(!assign&&x.closed&&x.closed!=="cutoff")return fail({error:"BEDITOUR_CLOSED"},ref);
   const free=(x.vessels||[]).filter(v=>!v.busy).slice(0,20),busy=(x.vessels||[]).filter(v=>v.busy);
-  if(!x.vessels?.length)return newVessel(ref);
-  return say(card(x)+"\n\n¿Qué embarcación asignas?"+(busy.length?"\nOcupadas ese día: "+busy.map(v=>v.code).join(", "):""),[...free.map(v=>[cb("🛥 "+v.code,"pvu:"+ref+":"+v.code)]),[cb("➕ Otra embarcación","pv:"+ref+":new")],[cb("Cancelar","pv:"+ref+":open")]]);
+  if(!x.vessels?.length)return newVessel(ref,assign);
+  return say(card(x)+"\n\n¿Qué embarcación asignas?"+(busy.length?"\nOcupadas ese día: "+busy.map(v=>v.code).join(", "):""),[...free.map(v=>[cb("🛥 "+v.code,(assign?"pva:":"pvu:")+ref+":"+v.code)]),[cb("➕ Otra embarcación","pv:"+ref+(assign?":newa":":new"))],[cb("Cancelar","pv:"+ref+":open")]]);
  }
- const newVessel=ref=>ask(ref+" · Responde a este mensaje con el nombre o matrícula de la embarcación, solo letras y números. Ejemplo: LANCHA1. La próxima vez aparecerá como botón.","vessel",ref);
+ const newVessel=(ref,assign=false)=>ask(ref+" · Responde a este mensaje con el nombre o matrícula de la embarcación, solo letras y números. Ejemplo: LANCHA1. La próxima vez aparecerá como botón.",assign?"vessela":"vessel",ref);
+ async function confirmAssign(ref,vessel){
+  const x=await call({op:"prepare",ref,action:"assign",vessel});if(x.error)return fail(x,ref);
+  return say("CONFIRMAR EMBARCACIÓN\n\n"+card(x)+"\n\nQuedará apartada para el "+day(x.date)+". Si ya pagó, no se podrá cambiar desde aquí.\nVálido 10 minutos.",[[cb("🛥 Sí, asignar","pvgo:"+x.intent)],[cb("Cancelar","pv:"+ref+":open")]]);
+ }
  async function confirmApprove(ref,vessel){
   const x=await call({op:"prepare",ref,action:"approve",vessel});if(x.error)return fail(x,ref);
   return say("CONFIRMAR APROBACIÓN\n\n"+card(x)+(x.late?"\n\n⚠️ Ya pasó la hora de cierre: es una aprobación de última hora.":"")+(x.policy?"":"\n\nEl cliente no tiene registrada la aceptación de la política.")+"\n\nEl cliente recibirá el enlace para pagar el anticipo de "+usd(x.deposit)+". Aprobar no cobra nada.\nVálido 10 minutos.",
@@ -87,6 +92,7 @@ export function privates({call,say,ask,cb,back}){
  async function go(id){
   const x=await call({op:"confirm",id});if(x.error)return fail(x,x.ref);
   if(x.again)return say("Ya estaba hecho · "+x.ref+" · "+(states[x.state]||x.state)+".",[again(x.ref),back]);
+  if(x.action==="assign")return say("🛥 Asignada · "+x.ref+" · "+x.vessel+" · "+day(x.date),[again(x.ref),back]);
   if(x.state==="proposed"){
    const wa=clientWhatsapp(x);
    return say("📅 Propuesta enviada · "+x.ref+" · "+day(x.date)+"\n"+(x.consent===false?"Este cliente no usa WhatsApp: responderá al correo.":"Pregúntale también por WhatsApp.")+" Cuando acepte, abre la reserva y apruébala.",[...(wa?[[{text:"💬 Preguntar por WhatsApp",url:wa}]]:[]),again(x.ref),back]);
@@ -97,23 +103,24 @@ export function privates({call,say,ask,cb,back}){
  }
  async function list(){
   const rows=await call({op:"list"}),keys=[],lines=[];
-  const groups=[["⏳ Por responder",["requested","proposed"]],["💳 Aprobadas, falta el anticipo",["approved"]],["✅ Confirmadas, anticipo pagado",["secured"]]];
+  const groups=[["⏳ Por responder",["requested","proposed"]],["💳 Falta el anticipo",["approved"]],["✅ Confirmadas, anticipo pagado",["secured"]]];
   for(const [title,wanted] of groups){
    const found=rows.filter(r=>wanted.includes(r.state));
    lines.push(title+": "+(found.length||"ninguna"));
-   for(const r of found)keys.push([cb(title.split(" ")[0]+" "+day(r.date)+" · "+clean(r.customer).slice(0,20)+" · "+(r.vessel?r.vessel.slice(0,16):usd(r.total)),"pv:"+r.ref+":open")]);
+   for(const r of found)keys.push([cb(title.split(" ")[0]+" "+day(r.date)+" · "+clean(r.customer).slice(0,20)+" · "+(r.vessel?r.vessel.slice(0,16):["approved","secured"].includes(r.state)?"sin lancha":usd(r.total)),"pv:"+r.ref+":open")]);
   }
   return say("🛥 RESERVAS PRIVADAS\n\n"+lines.join("\n")+(rows.length?"\n\nToca una para verla.":""),[...keys,back]);
  }
- const actions={open,approve:chooseVessel,reject:confirmReject,new:newVessel,date:chooseDate,write:writeDate};
+ const actions={open,approve:ref=>chooseVessel(ref),assign:ref=>chooseVessel(ref,true),newa:ref=>newVessel(ref,true),reject:confirmReject,new:ref=>newVessel(ref),date:chooseDate,write:writeDate};
  return {
-  answer:(ref,text,key)=>key==="newdate"?confirmDate(ref,parseDate(text)):confirmApprove(ref,text.trim().slice(0,60)),
+  answer:(ref,text,key)=>key==="newdate"?confirmDate(ref,parseDate(text)):key==="vessela"?confirmAssign(ref,text.trim().slice(0,60)):confirmApprove(ref,text.trim().slice(0,60)),
   async handle(k,arg,extra){
    try{
     if(k==="private")return await list();
     if(k==="pvgo"&&uuid.test(arg||""))return await go(arg);
     if(!reference.test(arg||""))return;
     if(k==="pvu"&&/^[A-Z0-9]{1,40}$/.test(extra||""))return await confirmApprove(arg,extra);
+    if(k==="pva"&&/^[A-Z0-9]{1,40}$/.test(extra||""))return await confirmAssign(arg,extra);
     if(k==="pvd"&&/^\d{4}-\d{2}-\d{2}$/.test(extra||""))return await confirmDate(arg,extra);
     if(k==="pv"&&Object.hasOwn(actions,extra||""))return await actions[extra](arg);
    }catch{return say("No se pudo verificar la acción. Abre «Privadas» y revisa el estado antes de repetir.",[[cb("Privadas","private")],back])}

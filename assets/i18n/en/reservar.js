@@ -4,7 +4,18 @@
   const tour=panel.dataset.tour, title=document.querySelector('main h1').textContent.trim();
   const boat=tour==='lancha-privada'||tour==='barco-privado', buggy=tour==='buggy';
   const people=$('bt-count'), date=boat?$('date'):$('bt-date'), pickup=boat?$('hotel'):$('bt-pickup');
+  // Lancha: desde pasado mañana se paga el anticipo directamente. Para mañana se comprueba la disponibilidad.
+  const directDay=()=>{
+    if(tour!=='lancha-privada'||!date.value||window.bookingInvite?.())return false;
+    const day=new Date(today()+'T00:00:00Z');day.setUTCDate(day.getUTCDate()+2);
+    return date.value>=day.toISOString().slice(0,10);
+  };
+  function explain(){
+    const mode=$('bt-mode');if(!mode||!date.value)return;
+    mode.textContent=directDay()?"Pay the 40% deposit now and your booking is confirmed. The remaining 60% is paid right before boarding.":"For tomorrow we first check that a speedboat is available. Send your request without paying; once we approve it, you can pay the 40% deposit.";
+  }
   function buttonText(){
+    if(boat&&directDay())return "Book and pay 40%";
     if(boat)return "Request availability";
     const method=form.querySelector('input[name="payment_method"]:checked')?.value;
     return method==='card'?"Book and pay by card":method==='paypal'?"Book and continue to PayPal":"Confirm booking";
@@ -44,6 +55,7 @@
   };
   function update(){
     if(busy||done)return;
+    if(boat){explain();submit.textContent=buttonText()}
     const {valid}=quote();
     start.disabled=!valid;submit.disabled=!valid||date.validity.customError;
     $('bt-status').textContent=valid?'':(buggy?"Choose a time slot and at least one vehicle above.":"Check your passenger counts in the calculator.");
@@ -95,12 +107,14 @@
       const method=body.payment_method==='card'?"Card":body.payment_method==='paypal'?'PayPal':"Cash";
       $('bt-code').textContent=saved.reference;
       $('bt-detail').textContent=[tourName+' · '+body.excursion_date.split('-').reverse().join('/'), "People: "+saved.passenger_count+' · '+usd(saved.total_usd),"Booking: "+status,"Payment: "+method+' · '+(saved.payment_status==='paid'?"Paid":"Pending")].join('\n');
+      const direct=boat&&saved.availability==='approved'&&saved.paypal_link;
       if(boat){
         $('bt-detail').textContent=[tourName+' · '+body.excursion_date.split('-').reverse().join('/'),"People: "+saved.passenger_count+' · '+usd(saved.total_usd),
-          "Deposit after date approval (40%): "+usd(saved.total_usd*2/5),"Balance after deposit (60%): "+usd(saved.total_usd*3/5)].join('\n')+'\n'+data.get('destino');
+          (direct?"Deposit (40%): ":"Deposit after date approval (40%): ")+usd(saved.total_usd*2/5),"Balance after deposit (60%): "+usd(saved.total_usd*3/5)].join('\n')+'\n'+data.get('destino');
         if(saved.tracking){
           const track=$('bt-track'),copy=$('bt-copy-track');
           track.href='/en/pago#solicitud='+saved.tracking;track.hidden=false;
+          if(direct){track.href='/en/pago?paso=anticipo#'+saved.paypal_link;track.textContent="Pay the deposit";$('bt-receipt-title').textContent="Deposit still to be paid"}
           if(copy){
             copy.hidden=false;copy.onclick=async()=>{
               try{await navigator.clipboard.writeText(track.href);copy.textContent="Link copied"}
@@ -120,6 +134,7 @@
       $('bt-contact').href='https://wa.me/18299772410?text='+encodeURIComponent('Hola, Beditour. Quiero dar seguimiento a mi reserva '+saved.reference+' de '+tourName+'.');
       form.hidden=true;$('bt-receipt').hidden=false;start.textContent=boat?"View my request":"View my booking";
       show();
+      if(direct)location.assign('/en/pago?paso=anticipo#'+saved.paypal_link);
       if(!boat&&['card','paypal'].includes(body.payment_method))window.btStartOnline?.(saved,body.payment_method);
     }catch{note.textContent="We could not confirm whether the request was saved. Retry with the same details to avoid duplicates."}
     finally{busy=false;enabled.forEach(n=>n.disabled=false);submit.textContent=buttonText();if(done){controls.querySelectorAll('input,button,select').forEach(n=>n.disabled=n!==start)}else updateAfterFailure()}

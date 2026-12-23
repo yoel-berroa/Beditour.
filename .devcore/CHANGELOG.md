@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-22: Lancha privada con anticipo directo desde pasado mañana (instant); para mañana sigue la revisión. La embarcación se asigna después (Telegram o panel). Si no paga y ya es para mañana, el enlace espera a que se asigne lancha. Nuevo aviso en Telegram al recibir el anticipo de cualquier privada. Barco privado sin cambios.
 - 2026-12-22: /privadas muestra por responder, aprobadas sin anticipo y confirmadas. Primera privada probada de punta a punta por el propietario (propuesta, rechazo, aprobación, correo y enlace de pago; sin cobro).
 - 2026-12-22: Contacto obligatorio en todos los formularios: WhatsApp con permiso o, si no lo usa, correo (campo contact; whatsapp_opt_in_at nulo = correo). Avisos, bot y correos se adaptan. El dominio ya recibe correo: Cloudflare Email Routing reenvía el buzón de reservas al propietario.
 - 2026-12-22: Telegram: proponer otra fecha en privadas (un toque o escribiéndola) y, en delfines, otro turno de la hoja o, si no hay, otro día (dolphin.offer_date). La fecha de delfines solo cambia cuando el cliente acepta; Bayahíbe solo lunes y jueves. Sin horas libres de recogida, por decisión del propietario. Página del cliente, correos y panel muestran el día propuesto en 6 idiomas.

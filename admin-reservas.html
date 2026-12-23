@@ -84,7 +84,7 @@ const BASE="https://hgiiutdstgqdorvdoyww.supabase.co",KEY="sb_publishable_PeOTc5
 const e=id=>document.getElementById(id);
 let session=null, offset=0, loading=false, capacityState=null,capacityVersion=0,capacityBusy=false;
 const statuses={pending:"Pendiente de confirmación",confirmed:"Confirmada",completed:"Completada",cancelled:"Cancelada"},payments={pending:"Pendiente",paid:"Ejecutado"};
-const cols="policy_accepted_at,policy_version,dolphin,dolphin_fee,availability,vessel,proposed_date,late,owner_wa_notice,id,reference,paypal_link,paypal_state,paypal_order_id,paypal_capture_id,paypal_received_usd,paypal_received_at,excursion,passenger_count,group_size,hotel_zone,buggy_shift,buggy_double,buggy_family,buggy_kayo,buggy_kayo_family,buggy_atv,whatsapp_opt_in_at,email_notice,whatsapp_notice,excursion_date,origin,adults,children,infants,adult_rate_usd,child_rate_usd,total_usd,customer_name,whatsapp,email,pickup,notes,payment_method,reservation_status,payment_status,created_at,updated_at";
+const cols="instant,policy_accepted_at,policy_version,dolphin,dolphin_fee,availability,vessel,proposed_date,late,owner_wa_notice,id,reference,paypal_link,paypal_state,paypal_order_id,paypal_capture_id,paypal_received_usd,paypal_received_at,excursion,passenger_count,group_size,hotel_zone,buggy_shift,buggy_double,buggy_family,buggy_kayo,buggy_kayo_family,buggy_atv,whatsapp_opt_in_at,email_notice,whatsapp_notice,excursion_date,origin,adults,children,infants,adult_rate_usd,child_rate_usd,total_usd,customer_name,whatsapp,email,pickup,notes,payment_method,reservation_status,payment_status,created_at,updated_at";
 function notice(id,message,error=false){e(id).textContent=message;e(id).classList.toggle("error",error)}
 async function api(path,{method="GET",body=null,token=null,prefer=null}={}){
  const headers={apikey:KEY,"Content-Type":"application/json"};
@@ -227,8 +227,8 @@ e('rule-save').onclick=()=>saveRule('cutoff');
 for(const action of ['block','reopen','invite'])e('rule-'+action).onclick=()=>saveRule(action);
 e('invite-copy').onclick=async()=>{try{await navigator.clipboard.writeText(e('invite-link').value);notice('rule-status','Enlace copiado.')}catch{e('invite-link').select()}};
 function privateActions(article,r,reviewing){
- const approved=r.availability==='approved';
- if(!['requested','proposed','approved'].includes(r.availability)||reviewing)return;
+ const approved=r.availability==='approved',missing=['approved','secured'].includes(r.availability)&&!r.vessel;
+ if(!missing&&(!['requested','proposed','approved'].includes(r.availability)||reviewing))return;
  const wrap=mk('div','private-controls'),inputs=mk('div','capacity-grid'),buttons=mk('div','edit-actions'),note=mk('p','notice');
  note.setAttribute('role','status');
  const vessel=mk('input'),alternative=mk('input'),late=mk('input');
@@ -243,11 +243,22 @@ function privateActions(article,r,reviewing){
    const consent=mk('label','capacity-switch');late.type='checkbox';consent.append(late,'Autorizar como última hora si ya pasó el cierre');
    wrap.append(mk('p','small','Usa siempre el mismo código para la misma unidad. Al aprobar, el sistema registra el código y aparta la unidad hasta recibir el anticipo o rechazar la solicitud.'),inputs,consent);
  }
+ if(missing){
+   const label=mk('label','','Embarcación sin asignar'),list=mk('datalist');
+   list.id='units-'+r.id;vessel.setAttribute('list',list.id);vessel.maxLength=40;vessel.autocomplete='off';vessel.placeholder='Matrícula o código permanente';
+   for(const v of settings?.vessels||[])if(v.tour===r.excursion)list.append(new Option(v.code,v.code));
+   label.append(vessel,list);inputs.append(label);wrap.append(inputs);
+ }
  const add=(title,action,cls)=>{
   const button=mk('button',cls,title);button.type='button';buttons.append(button);
   button.onclick=async()=>{
    const cmd={action,id:r.id,version:r.updated_at};
-   if(action==='approve'){
+   if(action==='assign'){
+    const code=vessel.value.toUpperCase().replace(/[ ._-]/g,'');
+    if(!/^[A-Z0-9]{1,40}$/.test(code)){note.textContent='Introduce una matrícula o código con letras y números.';vessel.focus();return}
+    if(!confirm('¿Asignar '+code+' para el '+dateLabel(when)+'?'))return;
+    cmd.vessel=code;
+   }else if(action==='approve'){
     const code=vessel.value.toUpperCase().replace(/[ ._-]/g,'');
     if(!/^[A-Z0-9]{1,40}$/.test(code)){note.textContent='Introduce una matrícula o código con letras y números.';vessel.focus();return}
     if(!confirm('¿Confirmas la disponibilidad de '+code+' para el '+dateLabel(when)+(r.proposed_date?' y que el cliente aceptó la nueva fecha':'')+'? Se habilitará el anticipo de US$'+r.total_usd*2/5+'.'))return;
@@ -267,7 +278,8 @@ function privateActions(article,r,reviewing){
    add('Aprobar para el '+dateLabel(when),'approve','primary');
    add('Proponer fecha','propose','secondary');
  }
- add(approved?'Rechazar y liberar unidad':'Rechazar','reject','secondary');
+ if(missing)add('Asignar embarcación','assign','primary');
+ if(r.availability!=='secured'&&!reviewing)add(approved?'Rechazar y liberar unidad':'Rechazar','reject','secondary');
  wrap.append(buttons,note);article.append(wrap);
 }
 

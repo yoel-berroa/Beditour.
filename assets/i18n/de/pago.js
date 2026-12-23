@@ -202,7 +202,7 @@
     if(d.payment==="paid")return tell("Buchung bestätigt und bezahlt. Buchungscode aufbewahren.");
     if(d.received)return tell("Buchung bestätigt. Anzahlung erhalten. Restbetrag: "+money(d.total-d.received)+". Code aufbewahren.");
     if(unresolved)return tell("Zahlung wird geprüft. Nicht erneut zahlen. Status prüfen oder Beditour kontaktieren.");
-    if(d.availability==="approved")return tell(d.can_pay?"Verfügbarkeit bestätigt. Buchung nach Prüfung der 40 % Anzahlung bestätigt. Karte oder PayPal nach Verfügbarkeit.":"Zahlung nicht verfügbar. Frist per WhatsApp bei Beditour erfragen.");
+    if(d.availability==="approved")return tell(d.can_pay?"Zahlen Sie die Anzahlung von 40 %, um Ihre Buchung zu bestätigen. Wählen Sie Karte oder PayPal, je nach Verfügbarkeit.":"Zahlung nicht verfügbar. Frist per WhatsApp bei Beditour erfragen.");
     if(d.deposit&&d.reservation==="pending")return tell("Verfügbarkeitsbestätigung ausstehend. Link zur Zahlung nach Bestätigung aufbewahren.");
     if(!d.can_pay)return tell("Zahlung nicht verfügbar. Datum und Status vor erneutem Versuch prüfen.");
     if(d.excursion==="Delfines en Punta Cana")return tell(d.turn==="requested"?"Zahlen Sie den Gesamtbetrag, um die Anfrage abzuschließen. Wir bestätigen den Termin oder schlagen einen anderen vor. Ohne Verfügbarkeit oder bei Ablehnung erstatten wir den Betrag.":"Termin bestätigt. Gesamtbetrag per Karte oder PayPal zahlen.");

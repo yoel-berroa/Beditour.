@@ -39,6 +39,7 @@ def run(browser):
    return respond(dict(ok=True,date=data['excursion_date'],reference='BED-TEST',excursion='Barco privado',amount=1026,total=2565,deposit=True,availability='approved',reservation='pending',payment='pending',can_pay=True))
   if path.endswith('/create-reservation'):
    calls.append(body)
+   if slug=='lancha-privada':return respond(dict(ok=True,tracking=key,availability='approved',paypal_link=link,reference='BED-TEST',passenger_count=3,total_usd=price,reservation_status='pending',payment_status='pending'))
    return respond(dict(ok=True,tracking=key if boat else None,reference='BED-TEST',passenger_count=3,total_usd=price,reservation_status='pending' if boat else 'confirmed',payment_status='pending'))
   if path.endswith('/token'):return respond({'access_token':'simulated-test-only'})
   if path.endswith('/beditour_admin_access'):return respond(True)
@@ -57,6 +58,7 @@ def run(browser):
   if path.endswith('/beditour_reservations'):return respond([data])
   return respond({})
  p.route('**/*',mock)
+ p.clock.set_fixed_time('2026-12-21T22:30:00-04:00')
  try:
   for slug,price in zip(tours,prices):
    boat='privad' in slug;saona=slug=='isla-saona'
@@ -86,7 +88,14 @@ def run(browser):
     if boat:p.check('#bt-policy')
     sent=len(calls);p.click('#bt-submit');p.wait_for_timeout(150);assert len(calls)==sent,'sin contacto no se envía'
     p.check('input[value=correo]')
+    sent_label=p.inner_text('#bt-submit')
+    if slug=='barco-privado':assert sent_label=='Solicitar disponibilidad'
+    if slug=='lancha-privada':assert 'confirmada' in p.inner_text('#bt-mode')
     p.click('#bt-submit')
+    if slug=='lancha-privada':
+     p.wait_for_url('**/pago?paso=anticipo#'+link) if '#'+link not in p.url else None
+     assert '40 %' in sent_label,sent_label
+     print(slug,'pago directo ok',flush=True);p.goto('about:blank');continue
     p.wait_for_selector('#bt-receipt')
     if boat:assert p.is_visible('#bt-track') and not p.is_visible('#bt-pay-online')
    assert calls[-1]['excursion_date']=='2026-12-23'

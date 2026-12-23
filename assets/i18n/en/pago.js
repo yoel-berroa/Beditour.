@@ -202,7 +202,7 @@
     if(d.payment==="paid")return tell("Booking confirmed and paid. Keep your booking code.");
     if(d.received)return tell("Booking confirmed. Deposit received. Balance due: "+money(d.total-d.received)+". Keep your code.");
     if(unresolved)return tell("We are verifying payment. Do not pay again. Check status or contact Beditour.");
-    if(d.availability==="approved")return tell(d.can_pay?"Availability approved. Booking is confirmed after verifying the 40% deposit. Choose card or PayPal if available.":"Payment unavailable. Ask Beditour about the deadline on WhatsApp.");
+    if(d.availability==="approved")return tell(d.can_pay?"Pay the 40% deposit to confirm your booking. Choose card or PayPal, as available.":"Payment unavailable. Ask Beditour about the deadline on WhatsApp.");
     if(d.deposit&&d.reservation==="pending")return tell("Awaiting availability confirmation. Keep this link to pay once Beditour confirms.");
     if(!d.can_pay)return tell("Payment unavailable. Check the date and refresh status before retrying.");
     if(d.excursion==="Delfines en Punta Cana")return tell(d.turn==="requested"?"Pay the total to complete your request. We will confirm your slot or suggest another. If there is no availability or you decline the change, we will refund you.":"Time slot confirmed. Pay in full by card or PayPal.");

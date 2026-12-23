@@ -21,6 +21,12 @@ for(const lang of Object.keys(dictionaries)){
   const quiet={...x,consent:false},soft=envelope(quiet,false,x.email).text;assert(!JSON.stringify(buttons(quiet)).includes('wa.me/18095550127')&&envelope(quiet,true,'a@example.com').text.includes('no usa WhatsApp')&&!soft.includes(dictionaries[lang][19])&&!soft.includes('undefined'));
  }
 }
+for(const lang of Object.keys(dictionaries)){
+ const x={lang,tour:'Lancha privada',reference:'BED-AAAAAAAAAAAA',customer:'QA',consent:true,phone:'+18095550127',email:'t@example.com',date:'2027-02-01',method:'online',status:'pending',availability:'approved',instant:true,link:'11111111-1111-4111-8111-111111111111',total:1050,received:0,deposit:0,paid:'pending',created:new Date(),people:3,size:3,pickup:'Hotel',origin:'Bayahibe'};
+ const msg=envelope(x,false,x.email);assert(msg.text.includes('/pago#11111111')&&(lang==='es'||msg.text.includes('/'+lang+'/pago#'))&&!msg.text.includes('undefined')&&!msg.text.includes('Sin asignar'));
+ const own=envelope({...x,link:null,availability:'secured'},true,'a@example.com').text;assert(own.includes('Sin asignar')&&!own.includes('/pago#'));
+ assert(JSON.stringify(buttons({...x,availability:'secured'})).includes(':assign')&&!JSON.stringify(buttons({...x,vessel:'L1'})).includes(':assign'));
+}
 const source=fs.readFileSync('operations.ts','utf8');
 const allowed=new Function("chat",source.slice(source.indexOf('function allowed('),source.indexOf('// Social AI: shares the existing authenticated private-chat'))+';return allowed')('123');
 const message={chat:{id:123,type:'private'},from:{id:123,is_bot:false}};

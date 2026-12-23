@@ -88,7 +88,7 @@ function details(x,admin){
  [l[5],x.size||x.people],...(admin&&!x.size?[["Adultos y niños de 9+",x.adults],["Niños 4–8",x.children],["Niños 0–3",x.infants]]:[]),
  ...(x.shift?[...buggyUnits(x,admin),[l[6],x.shift]]:[]),
  [l[7],money(x.total)],[l[8],money(x.availability?x.deposit:0)],[l[9],money(Math.max(0,x.total-x.received))],
- [l[10],x.method==="online"?"PayPal":x.method==="card"?l[13]:l[12]],[l[23],x.paid==="paid"?l[24]:l[25]],[l[11],l[status]],
+ [l[10],x.method==="online"?"PayPal":x.method==="card"?l[13]:l[12]],...(admin&&["approved","secured"].includes(x.availability)?[["Embarcación",x.vessel||"⚠️ Sin asignar"]]:[]),[l[23],x.paid==="paid"?l[24]:l[25]],[l[11],l[status]],
  ...(admin?[["Observaciones",clean(x.notes,500)||"—"],["Registro (RD)",rd(x.created)]]:[])];
  return {rows,l};
 }
@@ -103,20 +103,21 @@ function buttons(x){
    ...(wa?[[{text:"Contactar por WhatsApp",url:wa}]]:[]),
    [{text:"Ver detalles",url:link(ref)}],[{text:"Marcar como contactado",callback_data:"contact:"+ref}]]};
  }
- return {inline_keyboard:[...(x.availability==="requested"?[[{text:"✅ Aprobar",callback_data:"pv:"+ref+":approve"},{text:"❌ Rechazar",callback_data:"pv:"+ref+":reject"}],[{text:"📅 Proponer otra fecha",callback_data:"pv:"+ref+":date"}]]:[]),...(wa?[[{text:"💬 Contactar cliente por WhatsApp",url:wa}]]:[]),
+ return {inline_keyboard:[...(["approved","secured"].includes(x.availability)&&!x.vessel?[[{text:"🛥 Asignar embarcación",callback_data:"pv:"+ref+":assign"}]]:[]),...(x.availability==="requested"?[[{text:"✅ Aprobar",callback_data:"pv:"+ref+":approve"},{text:"❌ Rechazar",callback_data:"pv:"+ref+":reject"}],[{text:"📅 Proponer otra fecha",callback_data:"pv:"+ref+":date"}]]:[]),...(wa?[[{text:"💬 Contactar cliente por WhatsApp",url:wa}]]:[]),
  [{text:"📋 Ver reserva completa",url:link(ref)}],
  [{text:"✅ Marcar como contactado",callback_data:"contact:"+ref}],
  [{text:"🕐 Registrar hora de recogida",callback_data:"time:"+ref}],
  [{text:"📍 Confirmar punto de encuentro",callback_data:"meeting:"+ref}],
  [{text:"Menú",callback_data:"menu"}]]};
 }
+const payDeposit={es:["Paga el anticipo para confirmar tu reserva","Pagar anticipo del 40 %"],en:["Pay the deposit to confirm your booking","Pay the 40% deposit"],fr:["Réglez l’acompte pour confirmer votre réservation","Régler l’acompte de 40 %"],pt:["Pague o sinal para confirmar sua reserva","Pagar o sinal de 40%"],it:["Paga l’acconto per confermare la prenotazione","Paga l’acconto del 40%"],de:["Anzahlung zahlen und Buchung bestätigen","40 % Anzahlung zahlen"]};
 const byEmail={es:"Nuestro equipo te escribirá a este correo para comunicarte la hora exacta de recogida.",en:"Our team will email you at this address with the exact pickup time.",fr:"Notre équipe vous écrira à cette adresse e-mail pour vous communiquer l’heure exacte de prise en charge.",pt:"Nossa equipe escreverá para este e-mail para informar o horário exato de saída.",it:"Il nostro team ti scriverà a questo indirizzo e-mail per comunicarti l’orario esatto del prelievo.",de:"Unser Team schreibt Ihnen an diese E-Mail-Adresse, um Ihnen die genaue Abholzeit mitzuteilen."};
 function envelope(x,admin,to){
- const report=details(x,admin),{rows,l}=report,title=report.title||(admin?"Nueva reserva":l[21]);
+ const report=details(x,admin),{rows,l}=report,direct=!admin&&x.link?payDeposit[x.lang]||payDeposit.es:null,title=report.title||(admin?"Nueva reserva":direct?direct[0]:l[21]);
  const intro=admin?"Beditours":l[0]+", "+clean(x.customer)+".";
  const note=admin?x.consent?"WhatsApp abre un borrador que envías tú.":"Este cliente no usa WhatsApp. Escríbele a su correo: "+clean(x.email,254):x.dolphin?"Dolphin Explorer · Punta Cana":x.consent?l[19]:byEmail[x.lang]||byEmail.es;
  const actions=admin?[["Contactar por WhatsApp",whatsapp(x)],["Ver reserva completa",link(x.reference)]]:[["WhatsApp · +1 829 977 2410","https://wa.me/18299772410"],["beditours.com",site]];
- const parts=actions.filter(a=>a[1]&&(!admin||x.consent||a[0]!=="Contactar por WhatsApp"));if(x.dolphin&&!admin)parts.unshift(report.action);
+ const parts=actions.filter(a=>a[1]&&(!admin||x.consent||a[0]!=="Contactar por WhatsApp"));if(x.dolphin&&!admin)parts.unshift(report.action);if(direct)parts.unshift([direct[1],site+(["en","fr","pt","it","de"].includes(x.lang)?"/"+x.lang:"")+"/pago#"+x.link]);
  const html='<div style="background:#eff8f6;padding:14px;font:16px/1.5 Arial,sans-serif;color:#143c42"><div style="max-width:560px;margin:auto;background:white;border-radius:16px;overflow:hidden"><div style="background:#064e52;color:white;padding:20px;font-weight:bold;font-size:25px"><span style="color:#f6ce76">☀</span> Beditours</div><div style="padding:20px"><h2>'+esc(title)+'</h2><p>'+esc(intro)+'</p><table style="border-collapse:collapse;width:100%;font-size:15px">'+rows.map(([k,v])=>'<tr><td style="padding:7px 4px;border-bottom:1px solid #deeeea">'+esc(k)+'</td><td style="padding:7px 4px;border-bottom:1px solid #deeeea;overflow-wrap:anywhere"><b>'+esc(v)+'</b></td></tr>').join("")+'</table><p>'+esc(note)+'</p>'+parts.map(([k,v])=>'<a style="text-decoration:none;display:inline-block;color:white;background:#087567;border-radius:10px;padding:12px;margin:4px" href="'+esc(v)+'">'+esc(k)+'</a>').join("")+'</div></div></div>';
  return {from:sender,to:[to],subject:(x.customer==="Prueba Controlada"?"[PRUEBA] ":"")+"Beditours · "+title+" · "+x.reference,html,text:[title,intro,plain(rows),note,...parts.map(a=>a.join(" "))].join("\n\n")};
 }
@@ -125,7 +126,7 @@ async function sendOne(lane,email){
  const x=j.data,t=j.channel==="telegram",admin=j.channel==="admin",to=admin?email:x.email;
  const valid=t?token&&chat:/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(to||"");
  const res=!valid?{status:422,data:{}}:t?
-  await tg("sendMessage",{chat_id:chat,text:(x.customer==="Prueba Controlada"?"🧪 PRUEBA SIN COBRO\n":"")+(x.dolphin?"🐬 "+details(x,true).title:"🔔 NUEVA RESERVA")+" — BEDITOURS\n\n"+plain(details(x,true).rows),reply_markup:buttons(x),link_preview_options:{is_disabled:true},protect_content:true}):
+  await tg("sendMessage",{chat_id:chat,text:(x.customer==="Prueba Controlada"?"🧪 PRUEBA SIN COBRO\n":"")+(x.dolphin?"🐬 "+details(x,true).title:x.availability==="secured"?"💰 ANTICIPO RECIBIDO · "+money(x.deposit):x.instant&&x.availability==="approved"?"🔔 NUEVA RESERVA · falta el anticipo":"🔔 NUEVA RESERVA")+" — BEDITOURS\n\n"+plain(details(x,true).rows),reply_markup:buttons(x),link_preview_options:{is_disabled:true},protect_content:true}):
   await mail("emails",envelope(x,admin,to),j.key);
  const provider=t?res.data.result?.message_id:res.data.id;
  const success=!!(res.ok&&provider),uncertain=!res.status||res.status>=500||res.ok&&!provider;

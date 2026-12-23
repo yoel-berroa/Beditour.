@@ -8371,6 +8371,27 @@
       "pt": "Não uso WhatsApp: escrevam-me por e-mail.",
       "it": "Non uso WhatsApp: scrivetemi via e-mail.",
       "de": "Ich nutze kein WhatsApp: bitte per E-Mail."
+    },
+    "Confirma tu fecha al momento con el anticipo del 40 %.": {
+      "en": "Confirm your date right away with the 40% deposit.",
+      "fr": "Confirmez votre date immédiatement avec l’acompte de 40 %.",
+      "pt": "Confirme sua data na hora com o sinal de 40%.",
+      "it": "Conferma subito la tua data con l’acconto del 40%.",
+      "de": "Sichern Sie Ihren Termin sofort mit der Anzahlung von 40 %."
+    },
+    "Elige tu fecha. Desde pasado mañana pagas el anticipo del 40 % y tu reserva queda confirmada al momento. Si es para mañana, primero comprobamos que haya una lancha disponible.": {
+      "en": "Choose your date. From the day after tomorrow, pay the 40% deposit and your booking is confirmed right away. For tomorrow, we first check that a speedboat is available.",
+      "fr": "Choisissez votre date. À partir d’après-demain, réglez l’acompte de 40 % et votre réservation est confirmée immédiatement. Pour demain, nous vérifions d’abord qu’un bateau est disponible.",
+      "pt": "Escolha sua data. A partir de depois de amanhã, pague o sinal de 40% e sua reserva é confirmada na hora. Para amanhã, primeiro verificamos se há uma lancha disponível.",
+      "it": "Scegli la data. Da dopodomani paghi l’acconto del 40% e la prenotazione è confermata subito. Per domani, prima verifichiamo che ci sia un motoscafo disponibile.",
+      "de": "Wählen Sie Ihr Datum. Ab übermorgen zahlen Sie die Anzahlung von 40 % und Ihre Buchung ist sofort bestätigt. Für morgen prüfen wir zuerst, ob ein Boot verfügbar ist."
+    },
+    "La fecha se aparta con un adelanto del 40%. La capacidad de la embarcación incluye a los bebés. Las reservas para mañana están sujetas a disponibilidad. El 60 % restante se paga justo antes de embarcar.": {
+      "en": "A 40% deposit holds the date. The boat’s capacity includes babies. Bookings for tomorrow are subject to availability. The remaining 60% is paid right before boarding.",
+      "fr": "Un acompte de 40 % réserve la date. La capacité du bateau inclut les bébés. Les réservations pour demain dépendent des disponibilités. Les 60 % restants se règlent juste avant l’embarquement.",
+      "pt": "Um sinal de 40% garante a data. A capacidade da embarcação inclui os bebês. Reservas para amanhã estão sujeitas à disponibilidade. Os 60% restantes são pagos logo antes do embarque.",
+      "it": "Un acconto del 40% blocca la data. La capienza dell’imbarcazione include i neonati. Le prenotazioni per domani sono soggette a disponibilità. Il restante 60% si paga subito prima dell’imbarco.",
+      "de": "Eine Anzahlung von 40 % sichert den Termin. Die Kapazität des Bootes schließt Babys ein. Buchungen für morgen sind von der Verfügbarkeit abhängig. Die restlichen 60 % zahlen Sie direkt vor dem Einsteigen."
     }
   },
   "dynamic": {
@@ -10501,6 +10522,55 @@
       "pt": "Aceitar o novo dia",
       "it": "Accetta il nuovo giorno",
       "de": "Neuen Tag annehmen"
+    },
+    "Paga ahora el anticipo del 40 % y tu reserva queda confirmada. El 60 % restante se paga justo antes de embarcar.": {
+      "en": "Pay the 40% deposit now and your booking is confirmed. The remaining 60% is paid right before boarding.",
+      "fr": "Réglez maintenant l’acompte de 40 % et votre réservation est confirmée. Les 60 % restants se règlent juste avant l’embarquement.",
+      "pt": "Pague agora o sinal de 40% e sua reserva fica confirmada. Os 60% restantes são pagos logo antes do embarque.",
+      "it": "Paga ora l’acconto del 40% e la prenotazione è confermata. Il restante 60% si paga subito prima dell’imbarco.",
+      "de": "Zahlen Sie jetzt die Anzahlung von 40 % und Ihre Buchung ist bestätigt. Die restlichen 60 % zahlen Sie direkt vor dem Einsteigen."
+    },
+    "Para mañana primero comprobamos que haya una lancha disponible. Envía tu solicitud sin pagar; cuando la aprobemos podrás pagar el anticipo del 40 %.": {
+      "en": "For tomorrow we first check that a speedboat is available. Send your request without paying; once we approve it, you can pay the 40% deposit.",
+      "fr": "Pour demain, nous vérifions d’abord qu’un bateau est disponible. Envoyez votre demande sans payer ; une fois approuvée, vous pourrez régler l’acompte de 40 %.",
+      "pt": "Para amanhã, primeiro verificamos se há uma lancha disponível. Envie seu pedido sem pagar; quando aprovarmos, você poderá pagar o sinal de 40%.",
+      "it": "Per domani, prima verifichiamo che ci sia un motoscafo disponibile. Invia la richiesta senza pagare; quando la approviamo potrai pagare l’acconto del 40%.",
+      "de": "Für morgen prüfen wir zuerst, ob ein Boot verfügbar ist. Senden Sie Ihre Anfrage ohne Zahlung; nach der Genehmigung können Sie die Anzahlung von 40 % leisten."
+    },
+    "Reservar y pagar el 40 %": {
+      "en": "Book and pay 40%",
+      "fr": "Réserver et payer 40 %",
+      "pt": "Reservar e pagar 40%",
+      "it": "Prenota e paga il 40%",
+      "de": "Buchen und 40 % zahlen"
+    },
+    "Anticipo (40 %): ": {
+      "en": "Deposit (40%): ",
+      "fr": "Acompte (40 %) : ",
+      "pt": "Sinal (40%): ",
+      "it": "Acconto (40%): ",
+      "de": "Anzahlung (40 %): "
+    },
+    "Pagar el anticipo": {
+      "en": "Pay the deposit",
+      "fr": "Régler l’acompte",
+      "pt": "Pagar o sinal",
+      "it": "Paga l’acconto",
+      "de": "Anzahlung zahlen"
+    },
+    "Falta pagar el anticipo": {
+      "en": "Deposit still to be paid",
+      "fr": "Acompte à régler",
+      "pt": "Falta pagar o sinal",
+      "it": "Acconto da pagare",
+      "de": "Anzahlung noch offen"
+    },
+    "Paga el anticipo del 40 % para confirmar tu reserva. Elige tarjeta o PayPal, según disponibilidad.": {
+      "en": "Pay the 40% deposit to confirm your booking. Choose card or PayPal, as available.",
+      "fr": "Réglez l’acompte de 40 % pour confirmer votre réservation. Choisissez carte ou PayPal, selon disponibilité.",
+      "pt": "Pague o sinal de 40% para confirmar sua reserva. Escolha cartão ou PayPal, conforme disponibilidade.",
+      "it": "Paga l’acconto del 40% per confermare la prenotazione. Scegli carta o PayPal, secondo disponibilità.",
+      "de": "Zahlen Sie die Anzahlung von 40 %, um Ihre Buchung zu bestätigen. Wählen Sie Karte oder PayPal, je nach Verfügbarkeit."
     }
   }
 }
