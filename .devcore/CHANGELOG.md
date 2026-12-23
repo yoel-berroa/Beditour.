@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-23 · Social: videos animados narrados por la cotorra, tres por semana, creados solos con las preguntas y excursiones publicadas; fotos reales martes, jueves y sábado. Copia por Telegram con botón para no publicar. Respuesta sobre pago de privadas corregida.
 - 2026-12-22: Delfines: las horas de recogida se muestran con AM/PM en la web, correos, Telegram y panel (los datos siguen en 24 horas).
 - 2026-12-22: «Olvidé mi contraseña» usa la función panel-recovery (correo propio, solo administrador, con límite). Ya no depende de Site URL ni Redirect URLs de Supabase Auth.
 - 2026-12-22: Registro de usuarios cerrado con un trigger en auth.users; retirado del panel el botón de activar acceso.

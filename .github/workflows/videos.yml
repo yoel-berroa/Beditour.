@@ -1,0 +1,56 @@
+name: Videos animados
+# Crea un video los lunes, miércoles y viernes y lo deja en la publicación «videos-animados».
+# social-cycle lo recoge, lo envía por Telegram y lo publica. Aquí no hay ni hacen falta credenciales.
+on:
+  schedule:
+    - cron: '23 9 * * 1,3,5'
+  workflow_dispatch:
+    inputs:
+      clave: {description: 'Clave del guion (vacío = el siguiente)', required: false}
+  push:
+    branches: [main]
+    paths: ['scripts/video/SOLICITUD']
+permissions:
+  contents: write
+concurrency:
+  group: videos-animados
+jobs:
+  crear:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      KOKORO: ${{ github.workspace }}/.kokoro
+      CLAVE: ${{ inputs.clave }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/cache@v4
+        with: {path: .kokoro, key: kokoro-v1.0}
+      - name: Voz
+        run: |
+          mkdir -p .kokoro && cd .kokoro
+          B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
+          [ -f m.onnx ] || curl -sfL -o m.onnx $B/kokoro-v1.0.onnx
+          [ -f v.bin ] || curl -sfL -o v.bin $B/voices-v1.0.bin
+          echo '7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5  m.onnx
+          bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  v.bin' | sha256sum -c -
+      - run: sudo apt-get update -qq && sudo apt-get install -yqq espeak-ng ffmpeg
+      - run: pip install -q numpy scipy onnxruntime playwright faster-whisper && playwright install --with-deps chromium
+      - name: Crear
+        run: |
+          gh release view videos-animados >/dev/null 2>&1 || gh release create videos-animados --prerelease --title 'Videos animados' --notes 'Videos creados automáticamente para las redes de Beditours.' --target main
+          gh release download videos-animados -p historial.json 2>/dev/null || echo '["saona-es"]' > historial.json
+          if [ "$GITHUB_EVENT_NAME" = push ]; then CLAVE=$(grep -v '^#' scripts/video/SOLICITUD 2>/dev/null | head -1 | grep -E '^[a-z0-9-]+$' || true); fi
+          PYTHONDONTWRITEBYTECODE=1 python scripts/video/crear.py salida --historial historial.json ${CLAVE:+--clave "$CLAVE"}
+      - name: Entregar
+        run: |
+          cd salida
+          gh release upload videos-animados *.mp4 --clobber
+          gh release upload videos-animados ultimo.json historial.json --clobber
+          gh release view videos-animados --json assets --jq '[.assets[]|select(.name|endswith(".mp4"))]|sort_by(.createdAt)|reverse|.[9:][].name' | while read -r f; do gh release delete-asset videos-animados "$f" -y; done
+      - name: Diagnóstico
+        if: failure()
+        run: '[ -f salida/ultimo.json ] && cp salida/ultimo.json diagnostico.json && gh release upload videos-animados diagnostico.json --clobber || true'

@@ -1,0 +1,231 @@
+{
+"_":"Videos que explican cada excursión. «verifica»: datos que deben seguir publicados en las preguntas frecuentes; si uno cambia, el video se omite hasta corregirlo.",
+"saona":{
+ "tour":"Isla Saona",
+ "ruta":"/isla-saona",
+ "tags":"#IslaSaona #PuntaCana #Bayahibe #RepublicaDominicana",
+ "es":{
+  "verifica":["US$65 por adulto", "4:30 y las 5:30", "Alrededor de 1 hora"],
+  "caption":"Así es un día en Isla Saona 🏝️ Te recogemos en tu hotel, navegas en catamarán o motomarán, paras en la piscina natural y almuerzas buffet en la playa. Desde US$65 por adulto.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "Así es un día en Isla Saona", "voz": "¡Hola! Soy tu guía de Beditours. Ven, que te cuento cómo es un día en Isla Saona."},
+   {"escena": "hotel", "titulo": "Te recogemos en tu hotel", "texto": "La hora depende de tu hotel", "voz": "Primero, te recogemos en tu hotel. La hora exacta depende de dónde te hospedes."},
+   {"escena": "camino", "destino": "Bayahíbe", "titulo": "1 hora hasta Bayahíbe", "texto": "Aprox., desde Punta Cana", "voz": "Luego vamos por carretera hasta Bayahíbe. Desde Punta Cana, es más o menos una hora."},
+   {"escena": "catamaran", "titulo": "¡A navegar!", "texto": "En catamarán o motomarán", "voz": "Allí te subes a un catamarán, o a un motomarán, ¡y a navegar!"},
+   {"escena": "piscina", "titulo": "Piscina natural", "texto": "Hay chalecos para todos", "voz": "Paramos en la piscina natural. ¿No sabes nadar? Tranquilo, hay chalecos para todos."},
+   {"escena": "playa", "titulo": "Playa y almuerzo buffet", "texto": "Bebidas incluidas", "voz": "Después, playa y almuerzo buffet, con bebidas incluidas."},
+   {"escena": "regreso", "titulo": "De vuelta a Bayahíbe", "texto": "Entre 4:30 y 5:30 PM", "voz": "Por la tarde volvemos a Bayahíbe, entre las 4:30 y las 5:30, y te llevamos a tu hotel."},
+   {"escena": "cierre", "titulo": "¿Te apuntas?", "precio": "Desde US$65", "voz": "¿Te animas? Desde US$65 por adulto. Reserva en Beditours.com."}]},
+ "en":{
+  "verifica":["US$65 per adult", "About 1 hour"],
+  "caption":"This is what a day on Saona Island looks like 🏝️ Hotel pickup, catamaran or motorized catamaran, natural pool and a buffet lunch on the beach. From US$65 per adult.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "A day on Saona Island", "voz": "Hi! I'm your Beditours guide. Come with me, and I'll show you a day on Saona Island."},
+   {"escena": "hotel", "titulo": "We pick you up", "texto": "Pickup time depends on your hotel", "voz": "First, we pick you up at your hotel. The exact time depends on where you are staying."},
+   {"escena": "camino", "destino": "Bayahíbe", "titulo": "1 hour to Bayahíbe", "texto": "Approx., from Punta Cana", "voz": "Then we drive to Bayahíbe. From Punta Cana, it takes about one hour."},
+   {"escena": "catamaran", "titulo": "Time to sail!", "texto": "Catamaran or motorized catamaran", "voz": "There, you board a catamaran, and off we go!"},
+   {"escena": "piscina", "titulo": "Natural pool", "texto": "Life jackets for everyone", "voz": "We stop at the natural pool. Can't swim? No problem. There are life jackets for everyone."},
+   {"escena": "playa", "titulo": "Beach and buffet lunch", "texto": "Drinks included", "voz": "Next, beach time and a buffet lunch, with drinks included."},
+   {"escena": "regreso", "titulo": "Back to Bayahíbe", "texto": "Between 4:30 and 5:30 PM", "voz": "In the afternoon we return to Bayahíbe, between 4:30 and 5:30, and take you back to your hotel."},
+   {"escena": "cierre", "titulo": "Ready to go?", "precio": "From US$65", "voz": "Ready? From US$65 per adult. Book at Beditours.com."}]}},
+"samana":{
+ "tour":"Samaná",
+ "ruta":"/samana",
+ "tags":"#Samana #CayoLevantado #ElLimon #RepublicaDominicana",
+ "es":{
+  "verifica":["US$105 por adulto", "Del 15 de enero al 30 de marzo", "6:30 y las 7:30", "lunes a sábado", "a caballo o a pie"],
+  "caption":"Un día en Samaná 💦 Salto El Limón, Cayo Levantado y el pueblo de Samaná, con almuerzo incluido. Del 15 de enero al 30 de marzo, con avistamiento de ballenas: US$125 por adulto (no se garantiza verlas). El resto del año, US$105.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "Así es un día en Samaná", "voz": "¡Hola! Hoy nos vamos a Samaná, un día entero de naturaleza."},
+   {"escena": "camino", "destino": "Samaná", "titulo": "Unas 2 horas de camino", "texto": "Desde Punta Cana", "voz": "Salimos temprano. Son unas dos horas por carretera desde Punta Cana."},
+   {"escena": "cascada", "titulo": "Salto El Limón", "texto": "A caballo o a pie", "voz": "Visitamos el Salto El Limón. Puedes llegar a caballo o a pie, como prefieras."},
+   {"escena": "playa", "mesa": false, "titulo": "Cayo Levantado", "texto": "Playa y almuerzo incluido", "voz": "También disfrutas de la playa en Cayo Levantado. Y el almuerzo está incluido."},
+   {"escena": "ballena", "titulo": "Ballenas en temporada", "texto": "15 de enero al 30 de marzo", "voz": "Del 15 de enero al 30 de marzo salimos a buscar ballenas. Verlas depende del mar y de los animales, así que no se garantiza."},
+   {"escena": "regreso", "horas": [18.5, 19.5], "titulo": "De regreso", "texto": "Entre 6:30 y 7:30 PM", "voz": "Regresamos entre las 6:30 y las 7:30 de la noche."},
+   {"escena": "cierre", "titulo": "De lunes a sábado", "precio": "Desde US$105", "voz": "Desde US$105 por adulto, y US$125 en temporada de ballenas. Reserva en Beditours.com."}]},
+ "en":{
+  "verifica":["US$105", "US$125"],
+  "caption":"A day in Samaná 💦 El Limón waterfall, Cayo Levantado and the town of Samaná, lunch included. From January 15 to March 30, with whale watching: US$125 per adult (sightings are not guaranteed). The rest of the year, US$105.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "A day in Samaná", "voz": "Hi! Today we are going to Samaná, for a full day in nature."},
+   {"escena": "camino", "destino": "Samaná", "titulo": "About 2 hours away", "texto": "From Punta Cana", "voz": "We leave early. It is about two hours by road from Punta Cana."},
+   {"escena": "cascada", "titulo": "El Limón waterfall", "texto": "On horseback or on foot", "voz": "We visit El Limón waterfall. You can get there on horseback or on foot."},
+   {"escena": "playa", "mesa": false, "titulo": "Cayo Levantado", "texto": "Beach time, lunch included", "voz": "You also enjoy the beach at Cayo Levantado. And lunch is included."},
+   {"escena": "ballena", "titulo": "Whales in season", "texto": "January 15 to March 30", "voz": "From January 15 to March 30, we go looking for whales. It depends on the sea and the animals, so sightings are not guaranteed."},
+   {"escena": "regreso", "horas": [18.5, 19.5], "titulo": "Heading back", "texto": "Between 6:30 and 7:30 PM", "voz": "We return between 6:30 and 7:30 in the evening."},
+   {"escena": "cierre", "titulo": "Monday to Saturday", "precio": "From US$105", "voz": "From US$105 per adult, and US$125 in whale season. Book at Beditours.com."}]}},
+"buggy":{
+ "tour":"Buggy",
+ "ruta":"/buggy",
+ "tags":"#Buggy #PuntaCana #Macao #RepublicaDominicana",
+ "es":{
+  "verifica":["ATV US$55", "Kayo familiar US$160", "Tres horas, con 3 turnos", "mayor de edad"],
+  "caption":"¿Listo para ensuciarte? 🚙💨 Tres horas de barro, Playa Macao y Cenote Taíno. El precio es por vehículo, desde US$55. Para conducir hay que ser mayor de edad.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "Aventura en buggy", "voz": "¡Hola! ¿Listo para ensuciarte? Hoy vamos en buggy."},
+   {"escena": "buggy", "titulo": "3 horas de aventura", "texto": "3 turnos cada día", "voz": "El recorrido dura tres horas, y hay tres turnos cada día."},
+   {"escena": "playa", "mesa": false, "titulo": "Playa Macao", "texto": "Parada incluida", "voz": "Paramos en Playa Macao."},
+   {"escena": "cueva", "titulo": "Cenote Taíno", "texto": "Lleva traje de baño", "voz": "Y también en el Cenote Taíno. Lleva el traje de baño debajo de la ropa."},
+   {"escena": "maleta", "titulo": "Ropa que se ensucie", "texto": "Calzado cerrado, gafas y pañuelo", "voz": "Ponte ropa que se pueda ensuciar, calzado cerrado, gafas y un pañuelo para el polvo."},
+   {"escena": "buggy", "titulo": "¿Quién conduce?", "texto": "Solo mayores de edad", "voz": "Para conducir hay que ser mayor de edad. De pasajero puede ir cualquiera, menos con un embarazo muy avanzado."},
+   {"escena": "cierre", "titulo": "Precio por vehículo", "precio": "Desde US$55", "voz": "El precio es por vehículo, desde US$55. Reserva en Beditours.com."}]},
+ "en":{
+  "verifica":["ATV US$55", "US$160"],
+  "caption":"Ready to get muddy? 🚙💨 Three hours of dirt roads, Macao Beach and the Taíno Cenote. The price is per vehicle, from US$55. Drivers must be adults.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "Buggy adventure", "voz": "Hi! Ready to get muddy? Today we are going on a buggy ride."},
+   {"escena": "buggy", "titulo": "3 hours of fun", "texto": "3 departures every day", "voz": "The ride lasts three hours, and there are three departures every day."},
+   {"escena": "playa", "mesa": false, "titulo": "Macao Beach", "texto": "Stop included", "voz": "We stop at Macao Beach."},
+   {"escena": "cueva", "titulo": "Taíno Cenote", "texto": "Bring your swimsuit", "voz": "And at the Taíno Cenote. Wear your swimsuit under your clothes."},
+   {"escena": "maleta", "titulo": "Dress for the mud", "texto": "Closed shoes, glasses, scarf", "voz": "Wear clothes that can get dirty, closed shoes, glasses, and a scarf for the dust."},
+   {"escena": "buggy", "titulo": "Who can drive?", "texto": "Adults only", "voz": "Drivers must be adults. Passengers can be any age, but it is not for women in late pregnancy."},
+   {"escena": "cierre", "titulo": "Price per vehicle", "precio": "From US$55", "voz": "The price is per vehicle, from US$55. Book at Beditours.com."}]}},
+"catalina":{
+ "tour":"Isla Catalina",
+ "ruta":"/isla-catalina",
+ "tags":"#IslaCatalina #Snorkeling #LaRomana #RepublicaDominicana",
+ "es":{
+  "verifica":["US$65 por adulto", "De lunes a viernes. Desde Bayahíbe se añade un taxi por grupo", "alrededor de 2 horas", "4:00 y las 4:30"],
+  "caption":"¿Te gusta el snorkel? 🐠 Un día en Isla Catalina: arrecifes, playa y almuerzo. Desde US$65 por adulto, de lunes a viernes. Desde Bayahíbe se añade un taxi por grupo.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "Un día en Isla Catalina", "voz": "¡Hola! Si te gusta el snorkel, hoy te llevo a Isla Catalina."},
+   {"escena": "hotel", "titulo": "Te recogemos en tu hotel", "texto": "Desde Bayahíbe se añade un taxi", "voz": "Te recogemos en tu hotel. Si sales desde Bayahíbe, se añade un taxi por grupo."},
+   {"escena": "catamaran", "titulo": "Salida desde La Romana", "voz": "El barco sale de La Romana."},
+   {"escena": "arrecife", "titulo": "Snorkel", "texto": "Parada en los arrecifes", "voz": "Hacemos una parada en los arrecifes, para ver los peces de cerca."},
+   {"escena": "playa", "titulo": "Playa y almuerzo", "texto": "Unas 2 horas en la isla", "voz": "Después, playa y almuerzo. En la isla se está alrededor de dos horas."},
+   {"escena": "regreso", "horas": [16, 16.5], "titulo": "De vuelta a tierra", "texto": "Entre 4:00 y 4:30 PM", "voz": "Normalmente volvemos a tierra entre las 4:00 y las 4:30 de la tarde."},
+   {"escena": "cierre", "titulo": "De lunes a viernes", "precio": "Desde US$65", "voz": "Desde US$65 por adulto. Reserva en Beditours.com."}]},
+ "en":{
+  "verifica":["US$65 per adult"],
+  "caption":"Love snorkeling? 🐠 A day on Catalina Island: reefs, beach and lunch. From US$65 per adult, Monday to Friday. From Bayahíbe, a taxi per group is added.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "A day on Catalina Island", "voz": "Hi! If you love snorkeling, today I'm taking you to Catalina Island."},
+   {"escena": "hotel", "titulo": "We pick you up", "texto": "From Bayahíbe, a taxi is added", "voz": "We pick you up at your hotel. From Bayahíbe, a taxi per group is added."},
+   {"escena": "catamaran", "titulo": "Sailing from La Romana", "voz": "The boat leaves from La Romana."},
+   {"escena": "arrecife", "titulo": "Snorkeling", "texto": "Stop at the reefs", "voz": "We stop at the reefs, so you can see the fish up close."},
+   {"escena": "playa", "titulo": "Beach and lunch", "texto": "About 2 hours on the island", "voz": "Then, beach time and lunch. You spend about two hours on the island."},
+   {"escena": "regreso", "horas": [16, 16.5], "titulo": "Back on land", "texto": "Between 4:00 and 4:30 PM", "voz": "We are usually back on land between 4:00 and 4:30 in the afternoon."},
+   {"escena": "cierre", "titulo": "Monday to Friday", "precio": "From US$65", "voz": "From US$65 per adult. Book at Beditours.com."}]}},
+"vip":{
+ "tour":"Saona Vip 4 playas",
+ "ruta":"/saona-vip-4-playas",
+ "tags":"#IslaSaona #SaonaVIP #ManoJuan #RepublicaDominicana",
+ "es":{
+  "verifica":["US$105 por adulto", "Lunes, miércoles y viernes", "snorkeling en Catuano"],
+  "caption":"Cuatro playas en un día 🏝️ Saona VIP: snorkel en Catuano, Mano Juan y su santuario de tortugas, manglares y piscina natural. Desde US$105 por adulto. Lunes, miércoles y viernes.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "¿Qué tiene Saona VIP?", "voz": "¡Hola! ¿Qué tiene de diferente Saona VIP? Te lo cuento."},
+   {"escena": "arrecife", "titulo": "Snorkel en Catuano", "voz": "Empezamos con snorkel en Catuano."},
+   {"escena": "playa", "mesa": false, "titulo": "4 playas en un día", "texto": "Playa El Toro, Abanico y más", "voz": "Conoces cuatro playas en un día, como Playa El Toro y Playa Abanico."},
+   {"escena": "piscina", "titulo": "Piscina natural", "texto": "Y paseo por los manglares", "voz": "También pasas por la piscina natural y por los manglares."},
+   {"escena": "playa", "titulo": "Mano Juan", "texto": "Y su santuario de tortugas", "voz": "Visitas Mano Juan, el pueblo de la isla, y su santuario de tortugas. Con almuerzo y bebidas ilimitadas."},
+   {"escena": "cierre", "titulo": "Lunes, miércoles y viernes", "precio": "Desde US$105", "voz": "Sale los lunes, miércoles y viernes, desde US$105 por adulto. Reserva en Beditours.com."}]},
+ "en":{
+  "verifica":["US$105 per adult"],
+  "caption":"Four beaches in one day 🏝️ Saona VIP: snorkeling at Catuano, Mano Juan and its turtle sanctuary, mangroves and the natural pool. From US$105 per adult. Mondays, Wednesdays and Fridays.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "What is Saona VIP?", "voz": "Hi! What makes Saona VIP different? Let me tell you."},
+   {"escena": "arrecife", "titulo": "Snorkeling at Catuano", "voz": "We start with snorkeling at Catuano."},
+   {"escena": "playa", "mesa": false, "titulo": "4 beaches in one day", "texto": "El Toro, Abanico and more", "voz": "You see four beaches in one day, like El Toro and Abanico."},
+   {"escena": "piscina", "titulo": "Natural pool", "texto": "And a ride by the mangroves", "voz": "You also visit the natural pool and the mangroves."},
+   {"escena": "playa", "titulo": "Mano Juan", "texto": "And its turtle sanctuary", "voz": "You visit Mano Juan, the island's village, and its turtle sanctuary. Lunch and unlimited drinks are included."},
+   {"escena": "cierre", "titulo": "Mon, Wed and Fri", "precio": "From US$105", "voz": "It runs on Mondays, Wednesdays and Fridays, from US$105 per adult. Book at Beditours.com."}]}},
+"ciudad":{
+ "tour":"Santo Domingo",
+ "ruta":"/santo-domingo",
+ "tags":"#SantoDomingo #ZonaColonial #LosTresOjos #RepublicaDominicana",
+ "es":{
+  "verifica":["Los Tres Ojos", "US$65 por adulto", "Unas dos horas", "las entradas a los lugares que se visitan están incluidas"],
+  "caption":"Un día en Santo Domingo 🏛️ Los Tres Ojos, el Malecón y la Zona Colonial, con entradas y almuerzo incluidos. Desde US$65 por adulto, todos los días.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "Un día en Santo Domingo", "voz": "¡Hola! Hoy te llevo a conocer Santo Domingo, la capital."},
+   {"escena": "camino", "destino": "Santo Domingo", "titulo": "Unas 2 horas de camino", "texto": "Desde Punta Cana", "voz": "Desde Punta Cana son unas dos horas de viaje."},
+   {"escena": "cueva", "titulo": "Los Tres Ojos", "texto": "Lagos dentro de una cueva", "voz": "Visitamos Los Tres Ojos, unos lagos dentro de una cueva."},
+   {"escena": "ciudad", "titulo": "Zona Colonial", "texto": "Catedral, Panteón y Alcázar", "voz": "Recorremos la Zona Colonial, con la Catedral, el Panteón Nacional y el Alcázar de Colón."},
+   {"escena": "ciudad", "titulo": "Todo incluido en el precio", "texto": "Entradas y almuerzo", "voz": "Las entradas y el almuerzo están incluidos."},
+   {"escena": "cierre", "titulo": "Todos los días", "precio": "Desde US$65", "voz": "Sale todos los días, desde US$65 por adulto. Reserva en Beditours.com."}]},
+ "en":{
+  "verifica":["US$65 per adult"],
+  "caption":"A day in Santo Domingo 🏛️ Los Tres Ojos, the Malecón and the Colonial Zone, with entrance fees and lunch included. From US$65 per adult, every day.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "A day in Santo Domingo", "voz": "Hi! Today I'm taking you to Santo Domingo, the capital."},
+   {"escena": "camino", "destino": "Santo Domingo", "titulo": "About 2 hours away", "texto": "From Punta Cana", "voz": "From Punta Cana, it is about a two hour drive."},
+   {"escena": "cueva", "titulo": "Los Tres Ojos", "texto": "Lakes inside a cave", "voz": "We visit Los Tres Ojos, a group of lakes inside a cave."},
+   {"escena": "ciudad", "titulo": "Colonial Zone", "texto": "Cathedral, Pantheon, Alcázar", "voz": "We walk through the Colonial Zone, with the Cathedral, the National Pantheon, and the Alcázar."},
+   {"escena": "ciudad", "titulo": "Included in the price", "texto": "Entrance fees and lunch", "voz": "Entrance fees and lunch are included."},
+   {"escena": "cierre", "titulo": "Every day", "precio": "From US$65", "voz": "It runs every day, from US$65 per adult. Book at Beditours.com."}]}},
+"delfines":{
+ "tour":"Delfines en Punta Cana",
+ "ruta":"/delfines-punta-cana",
+ "tags":"#NadoConDelfines #PuntaCana #DolphinExplorer #RepublicaDominicana",
+ "es":{
+  "verifica":["Funtastic US$120, Explorer US$120 y Excellen US$200", "40 minutos", "50 minutos", "60 minutos", "solo lunes y jueves"],
+  "caption":"¿Cuál programa con delfines elijo? 🐬 Funtastic (US$120), Explorer (US$120) o Excellen (US$200), en Dolphin Explorer. Precios saliendo de Punta Cana. Transporte incluido.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "¿Qué programa con delfines elijo?", "voz": "¡Hola! ¿Quieres nadar con delfines? Hay tres programas. Te ayudo a elegir."},
+   {"escena": "delfin", "titulo": "Funtastic", "texto": "40 minutos · US$120", "voz": "Funtastic: 40 minutos de interacción con un delfín. No necesitas saber nadar."},
+   {"escena": "delfin", "titulo": "Explorer", "texto": "50 minutos · US$120", "voz": "Explorer: 50 minutos de nado con un delfín."},
+   {"escena": "delfin", "titulo": "Excellen", "texto": "60 minutos · US$200", "voz": "Excellen: 60 minutos de nado con dos delfines."},
+   {"escena": "hotel", "titulo": "Transporte incluido", "texto": "Bayahíbe: lunes y jueves", "voz": "El transporte de ida y vuelta está incluido. Desde Bayahíbe, solo lunes y jueves, con otro precio."},
+   {"escena": "cierre", "titulo": "Elige tu programa", "precio": "Desde US$120", "voz": "Desde US$120 por persona, saliendo de Punta Cana. Reserva en Beditours.com."}]},
+ "en":{
+  "verifica":["Funtastic US$120"],
+  "caption":"Which dolphin program should I choose? 🐬 Funtastic (US$120), Explorer (US$120) or Excellen (US$200), at Dolphin Explorer. Prices from Punta Cana. Transport included.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "Which dolphin program is for you?", "voz": "Hi! Want to swim with dolphins? There are three programs. Let me help you choose."},
+   {"escena": "delfin", "titulo": "Funtastic", "texto": "40 minutes · US$120", "voz": "Funtastic: 40 minutes of interaction with one dolphin. You don't need to know how to swim."},
+   {"escena": "delfin", "titulo": "Explorer", "texto": "50 minutes · US$120", "voz": "Explorer: a 50 minute swim with one dolphin."},
+   {"escena": "delfin", "titulo": "Excellen", "texto": "60 minutes · US$200", "voz": "Excellen: a 60 minute swim with two dolphins."},
+   {"escena": "hotel", "titulo": "Transport included", "texto": "Bayahíbe: Mon and Thu", "voz": "Round trip transport is included. From Bayahíbe, only on Mondays and Thursdays, at a different price."},
+   {"escena": "cierre", "titulo": "Pick your program", "precio": "From US$120", "voz": "From US$120 per person, leaving from Punta Cana. Book at Beditours.com."}]}},
+"privada":{
+ "tour":"Lancha privada",
+ "ruta":"/lancha-privada",
+ "tags":"#LanchaPrivada #IslaSaona #ViajesEnGrupo #RepublicaDominicana",
+ "es":{
+  "verifica":["2 a 4 personas US$1,050", "el adelanto del 40 % no se devuelve", "justo antes de embarcar"],
+  "caption":"Tu grupo, tu lancha, tu ritmo 🚤 Elige Isla Saona o Isla Catalina, con transporte privado, guía, almuerzo y bebidas. Desde US$1,050 por grupo de 2 a 4 personas. El adelanto del 40 % no es reembolsable.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "Una lancha solo para ustedes", "voz": "¡Hola! ¿Te imaginas una lancha solo para tu grupo? Así funciona."},
+   {"escena": "hotel", "titulo": "Transporte privado", "texto": "Desde cualquier hotel", "voz": "Los recogemos en su hotel, con transporte privado."},
+   {"escena": "lancha", "titulo": "Tú eliges la isla", "texto": "Saona o Catalina", "voz": "Eliges Isla Saona o Isla Catalina, y cuánto tiempo pasar en cada lugar."},
+   {"escena": "playa", "titulo": "Almuerzo y bebidas", "texto": "Guía y fotógrafo", "voz": "Incluye almuerzo, bebidas y guía. También va un fotógrafo, y comprar las fotos es opcional."},
+   {"escena": "pago", "titulo": "Aparta con el 40 %", "texto": "El adelanto no se devuelve", "voz": "Apartas la fecha con un adelanto del 40 %, que no se devuelve. El 60 % restante lo pagas justo antes de embarcar."},
+   {"escena": "cierre", "titulo": "2 a 4 personas", "precio": "US$1,050 por grupo", "voz": "Desde US$1,050 por grupo, de dos a cuatro personas. Reserva en Beditours.com."}]},
+ "en":{
+  "verifica":["US$1,050"],
+  "caption":"Your group, your boat, your pace 🚤 Choose Saona or Catalina Island, with private transport, guide, lunch and drinks. From US$1,050 for a group of 2 to 4. The 40% deposit is non-refundable.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "A speedboat just for you", "voz": "Hi! Imagine a speedboat just for your group. Here is how it works."},
+   {"escena": "hotel", "titulo": "Private transport", "texto": "From any hotel", "voz": "We pick you up at your hotel, with private transport."},
+   {"escena": "lancha", "titulo": "You choose the island", "texto": "Saona or Catalina", "voz": "You choose Saona or Catalina Island, and how long to stay at each place."},
+   {"escena": "playa", "titulo": "Lunch and drinks", "texto": "Guide and photographer", "voz": "Lunch, drinks and a guide are included. A photographer comes too, and buying the photos is optional."},
+   {"escena": "pago", "titulo": "Book with 40%", "texto": "The deposit is non-refundable", "voz": "You book the date with a 40% deposit, which is non-refundable. You pay the remaining 60% just before boarding."},
+   {"escena": "cierre", "titulo": "2 to 4 people", "precio": "US$1,050 per group", "voz": "From US$1,050 per group, for two to four people. Book at Beditours.com."}]}},
+"reservar":{
+ "tour":"General",
+ "ruta":"/",
+ "tags":"#PuntaCana #ConsejosDeViaje #Excursiones #RepublicaDominicana",
+ "es":{
+  "verifica":["indica fecha, hotel y número de personas", "Pagas el día de la actividad, en la recogida", "avisas al menos 24 horas antes"],
+  "caption":"Reservar es fácil 📲 Eliges la excursión, pones la fecha y tu hotel, y decides cómo pagar: efectivo, tarjeta o PayPal. Si avisas al menos 24 horas antes, te devolvemos el dinero (no aplica al adelanto de las excursiones privadas).",
+  "escenas":[
+   {"escena": "inicio", "titulo": "¿Cómo reservo mi excursión?", "voz": "¡Hola! Te explico cómo reservar tu excursión, paso a paso."},
+   {"escena": "pago", "titulo": "Entra a beditours.com", "texto": "Elige tu excursión", "voz": "Entra a Beditours.com y elige tu excursión."},
+   {"escena": "calendario", "titulo": "Pon la fecha", "texto": "Tu hotel y cuántos son", "voz": "Pon la fecha, tu hotel y cuántas personas van."},
+   {"escena": "pago", "titulo": "Elige cómo pagar", "texto": "Efectivo, tarjeta o PayPal", "voz": "Elige cómo pagar: tarjeta, PayPal, o efectivo el día de la excursión."},
+   {"escena": "hotel", "titulo": "Te decimos la hora", "texto": "Y te recogemos", "voz": "Te decimos la hora exacta de recogida, y listo."},
+   {"escena": "calendario", "titulo": "¿Cambio de planes?", "texto": "Avisa 24 horas antes", "voz": "Si no puedes ir, avisa al menos 24 horas antes y te devolvemos el dinero. En las privadas, el adelanto no se devuelve."},
+   {"escena": "cierre", "titulo": "¿Empezamos?", "precio": "Reserva hoy", "voz": "Te esperamos. Reserva en Beditours.com."}]},
+ "en":{
+  "verifica":["enter the date, hotel and number of people"],
+  "caption":"Booking is easy 📲 Choose your excursion, enter the date and your hotel, and decide how to pay: cash, card or PayPal. Let us know at least 24 hours ahead and we refund your money (private excursion deposits are non-refundable).",
+  "escenas":[
+   {"escena": "inicio", "titulo": "How do I book?", "voz": "Hi! Let me show you how to book your excursion, step by step."},
+   {"escena": "pago", "titulo": "Go to beditours.com", "texto": "Choose your excursion", "voz": "Go to Beditours.com and choose your excursion."},
+   {"escena": "calendario", "titulo": "Pick a date", "texto": "Your hotel and group size", "voz": "Enter the date, your hotel, and how many people are coming."},
+   {"escena": "pago", "titulo": "Choose how to pay", "texto": "Cash, card or PayPal", "voz": "Choose how to pay: card, PayPal, or cash on the day of the excursion."},
+   {"escena": "hotel", "titulo": "Get your pickup time", "texto": "And we come for you", "voz": "We tell you the exact pickup time, and that's it."},
+   {"escena": "calendario", "titulo": "Change of plans?", "texto": "Tell us 24 hours ahead", "voz": "If you can't go, tell us at least 24 hours ahead and we refund your money. On private excursions, the deposit is not refunded."},
+   {"escena": "cierre", "titulo": "Shall we start?", "precio": "Book today", "voz": "See you soon. Book at Beditours.com."}]}}
+}

@@ -281,14 +281,50 @@ function telegramTarget(){
  return {token,chat};
 }
 // Entrega al propietario el archivo descargable para TikTok y los estados de WhatsApp.
-async function sendToOwner(bytes:Uint8Array,video:boolean,caption:string){
+async function sendToOwner(bytes:Uint8Array,video:boolean,caption:string,intro="📲 Para subir a TikTok y estados de WhatsApp. Mantén pulsado el texto para copiarlo.",keys?:object[][]){
  const {token,chat}=telegramTarget();if(!token||!chat)return false;
  const form=new FormData();
  form.set("chat_id",chat);
- form.set("caption",("📲 Para subir a TikTok y estados de WhatsApp. Mantén pulsado el texto para copiarlo.\n\n"+caption).slice(0,1020));
+ form.set("caption",(intro+"\n\n"+caption).slice(0,1020));
+ if(keys)form.set("reply_markup",JSON.stringify({inline_keyboard:keys}));
  // La foto va como documento: Telegram no la recomprime y se descarga con toda la calidad.
  form.set(video?"video":"document",new Blob([bytes as BlobPart],{type:video?"video/mp4":"image/jpeg"}),video?"beditours-video.mp4":"beditours-foto.jpg");
- try{const r=await fetch("https://api.telegram.org/bot"+token+(video?"/sendVideo":"/sendDocument"),{method:"POST",body:form,signal:AbortSignal.timeout(20000)});return r.ok}catch{return false}
+ try{const r=await fetch("https://api.telegram.org/bot"+token+(video?"/sendVideo":"/sendDocument"),{method:"POST",body:form,signal:AbortSignal.timeout(45000)});return r.ok}catch{return false}
+}
+// Video animado: lo crea .github/workflows/videos.yml y lo deja en una publicación fija del repositorio.
+const VIDEOS="https://github.com/yoel-berroa/Beditour./releases/download/videos-animados/";
+async function videoRPC(ticket:string,action:string,data:object={}){
+ const r=await fetch(env("SUPABASE_URL")+"/rest/v1/rpc/beditour_social_video",{method:"POST",headers:{...serviceHeaders(),"Content-Type":"application/json"},body:JSON.stringify({p_ticket:ticket,p_action:action,p_data:data}),signal:AbortSignal.timeout(10000)});
+ if(!r.ok)throw Error("video_db");return r.json();
+}
+async function animatedVideo(ticket:string){
+ let path="";
+ try{
+  const m=await fetch(VIDEOS+"ultimo.json",{signal:AbortSignal.timeout(10000)}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const valid=m&&/^[a-z0-9-]{3,90}$/.test(m.id)&&m.archivo===m.id+".mp4"&&/^[0-9a-f]{64}$/.test(m.sha256)&&typeof m.caption==="string"&&m.bytes>1e5&&m.bytes<=19e6;
+  const q=await videoRPC(ticket,"check",{id:valid?m.id:""});
+  if(q?.stale){await telegramNote("⚠️ Hace más de 6 días que no entra un video animado. Pídele a Claude que revise la tarea «Videos animados» de GitHub.");}
+  if(!valid||!q?.new)return {status:"idle"};
+  const r=await fetch(VIDEOS+m.archivo,{signal:AbortSignal.timeout(40000)});if(!r.ok)throw Error("video_download");
+  const bytes=new Uint8Array(await r.arrayBuffer());
+  const hash=[...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(b=>b.toString(16).padStart(2,"0")).join("");
+  if(bytes.length!==m.bytes||hash!==m.sha256)throw Error("video_digest");
+  const key=crypto.randomUUID();path=key+".mp4";
+  await storage("/object/"+bucket+"/"+path,"POST",bytes,"video/mp4");
+  const d=await videoRPC(ticket,"register",{id:m.id,media:key,bytes:bytes.length,digest:hash,language:m.idioma,tour:m.tour,route:m.ruta,title:m.titulo,caption:m.caption});
+  if(!d?.ok)throw Error("video_register");path="";
+  const sent=await sendToOwner(bytes,true,m.caption,"🎬 Video animado nuevo. Se publica solo en Instagram y Facebook "+d.cuando+".\n📲 Descárgalo para TikTok y tus estados de WhatsApp; mantén pulsado el texto para copiarlo.",[[{text:"🚫 No publicarlo",callback_data:"stexclude:"+key}]]);
+  if(sent)try{await cleanupRPC(ticket,{p_action:"sent",p_path:key+".mp4"})}catch{}
+  return {status:"ready",format:"animated",bytes:bytes.length,sent};
+ }catch{
+  if(path)try{await storage("/object/"+bucket,"DELETE",JSON.stringify({prefixes:[path]}))}catch{}
+  // Se reintenta en el ciclo siguiente; si dura días, avisa el control de arriba.
+  return {status:"idle",format:"animated",error:"video_not_ready"};
+ }
+}
+async function telegramNote(text:string){
+ const {token,chat}=telegramTarget();if(!token||!chat)return;
+ try{await fetch("https://api.telegram.org/bot"+token+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chat,text}),signal:AbortSignal.timeout(8000)})}catch{}
 }
 async function telegramDigest(planned:number,delivery:any[]){
  const {token,chat}=telegramTarget();
@@ -322,7 +358,7 @@ Deno.serve(async (req:Request)=>{
   const tests=input.qa===true?(input.creativeQa===true?await creativePrivateTests(connections,input.format,input.sample===true):await privateTests(connections)):qaCycle==="legacy"?await privateTests(connections):qaCycle?await creativePrivateTests(connections,qaCycle):[];
   // Antes de crear, para liberar espacio.
   const purged=input.qa===true?0:await cleanupPublished(ticket);
-  let creative:any={status:"idle"};if(input.qa!==true&&!qaCycle){try{await editorialRPC(ticket,"research");creative=await createNext(ticket);if(claim.probe)await collectPostInsights(ticket)}catch{creative={status:"review"}}}
+  let creative:any={status:"idle"};if(input.qa!==true&&!qaCycle){try{await editorialRPC(ticket,"research");creative=await animatedVideo(ticket);if(creative.status==="idle")creative=await createNext(ticket);if(claim.probe)await collectPostInsights(ticket)}catch{creative={status:"review"}}}
   const delivery=input.qa===true||input.renderOnly===true||qaCycle?[]:await publishDue(ticket);
   if(input.qa!==true&&(claim.planned>0||delivery.some((x:any)=>x.status==="review")||creative.status==="review"))await telegramDigest(claim.planned,delivery);
   const status=connections.some((x:any)=>!["connected","assisted"].includes(x.status))||tests.some((x:any)=>x.status!=="passed")||delivery.some((x:any)=>x.status==="review")||creative.status==="review"?"partial":"ok";
