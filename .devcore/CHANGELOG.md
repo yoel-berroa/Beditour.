@@ -131,3 +131,5 @@
 - 2026-12-23T13:30:00-04:00 — Precios de las nueve excursiones en datos estructurados (TouristTrip.offers y Product), seis idiomas, iguales a los visibles y comprobados en tests/catalog.py: al cambiar un precio hay que cambiarlo también ahí. Sin estrellas ni reseñas: las actuales vienen de Google y su política impide marcarlas en la web propia.
 
 - 2026-12-23T13:45:00-04:00 — Publicación semanal para la ficha de Google (orden del propietario): cada lunes a las 9:00 (RD) llegan por Telegram foto propia, texto en español e inglés sin precios y enlace; la sube él. 12 temas y 36 fotos en rotación (maps.ts).
+
+- 2026-12-23T19:20:00-04:00 — Samaná (dato del propietario): alrededor de 1 hora y 20 minutos de Punta Cana a Cañitas, en lugar de 2 horas. Preguntas frecuentes y dos guías en seis idiomas, y guion del video en español e inglés. Se vuelve a crear samana-es, que reemplaza al previsto para el 25-dic.

@@ -37,7 +37,7 @@
   "caption":"Así es un día en Samaná 💦 Desayuno en Cañitas, paseo en motomarán, camión safari por el pueblo y las casitas de colores, Salto El Limón a caballo o a pie, almuerzo en el rancho y el resto del día en Cayo Levantado 🏝️\nDel 15 de enero al 30 de marzo, con avistamiento de ballenas 🐋: US$125 por adulto (no se garantiza verlas). El resto del año, US$105.",
   "escenas":[
    {"escena": "inicio", "titulo": "Así es un día en Samaná", "voz": "¡Hola! Ven, que te cuento cómo es un día en Samaná."},
-   {"escena": "camino", "titulo": "Rumbo a Cañitas", "texto": "Unas 2 horas desde Punta Cana", "destino": "Cañitas", "voz": "Te recogemos en tu hotel de Punta Cana, y vamos hacia el muelle de Cañitas. Son unas dos horas."},
+   {"escena": "camino", "titulo": "Rumbo a Cañitas", "texto": "1 hora y 20 min desde Punta Cana", "destino": "Cañitas", "voz": "Te recogemos en tu hotel de Punta Cana, y vamos hacia el muelle de Cañitas. Es alrededor de una hora y veinte minutos."},
    {"escena": "muelle", "titulo": "Desayuno en Cañitas", "texto": "Incluido", "voz": "En Cañitas desayunamos. El desayuno está incluido."},
    {"escena": "motomaran", "titulo": "Embarcamos", "texto": "En motomarán", "voz": "Después embarcamos en un motomarán, ¡y empieza la aventura!"},
    {"escena": "ballena", "titulo": "Ballenas en temporada", "texto": "15 de enero al 30 de marzo", "voz": "Del 15 de enero al 30 de marzo, salimos a observar las ballenas. Depende del mar y de los animales, así que no se garantiza verlas."},
@@ -53,7 +53,7 @@
   "caption":"A day in Samaná 💦 Breakfast in Cañitas, a boat ride, a safari truck through town and its colorful houses, El Limón waterfall on horseback or on foot, lunch at the ranch and the rest of the day at Cayo Levantado 🏝️\nFrom January 15 to March 30, with whale watching 🐋: US$125 per adult (sightings are not guaranteed). The rest of the year, US$105.",
   "escenas":[
    {"escena": "inicio", "titulo": "A day in Samaná", "voz": "Hi! Come with me, and I will show you a day in Samaná."},
-   {"escena": "camino", "titulo": "On the way to Cañitas", "texto": "About 2 hours from Punta Cana", "destino": "Cañitas", "voz": "We pick you up at your hotel in Punta Cana, and drive to the Cañitas pier. It takes about two hours."},
+   {"escena": "camino", "titulo": "On the way to Cañitas", "texto": "1 hour 20 min from Punta Cana", "destino": "Cañitas", "voz": "We pick you up at your hotel in Punta Cana, and drive to the Cañitas pier. It takes about one hour and twenty minutes."},
    {"escena": "muelle", "titulo": "Breakfast in Cañitas", "texto": "Included", "voz": "In Cañitas we have breakfast. It is included."},
    {"escena": "motomaran", "titulo": "All aboard", "texto": "By motorized catamaran", "voz": "Then we get on a motorized catamaran, and the adventure begins!"},
    {"escena": "ballena", "titulo": "Whales in season", "texto": "January 15 to March 30", "voz": "From January 15 to March 30, we go out to watch the whales. It depends on the sea and the animals, so sightings are not guaranteed."},

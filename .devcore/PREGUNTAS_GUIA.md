@@ -13,7 +13,7 @@ Uso: la tarea diaria de artículos y cualquier sesión editorial. Solo informaci
 - 2026-12-22 · Catalina: alrededor de 2 horas en la isla; de regreso en tierra entre 4:00 y 4:30 p. m.
 - 2026-12-22 · Samaná: salida alrededor de 6:30 a 6:45 a. m. (hora exacta según hotel); regreso entre 6:30 y 7:30 p. m.
 - 2026-12-22 · Saona: de regreso en tierra (Bayahíbe) entre 4:30 y 5:30 p. m.
-- 2026-12-22 · Samaná: unas 2 horas de carretera de ida y 2 de regreso.
+- 2026-12-23 · Samaná: alrededor de 1 hora y 20 minutos por carretera de Punta Cana al muelle de Cañitas (corrige las 2 horas del 22-dic; no publicar un tiempo de regreso).
 - 2026-12-22 · Mal tiempo: se cambia la fecha; si no se puede, se devuelve el 100 % (las privadas tienen su propia regla, publicada en sus fichas).
 - 2026-12-22 · Saona: chalecos para todos, también para bebés; pueden ir personas que no saben nadar.
 - 2026-12-22 · Almuerzo con gran variedad, también para vegetarianos.
