@@ -57,6 +57,11 @@ routes_literal=re.search(r'const routes=(\[.*?\]);',Path('supabase/functions/gro
 if '...excursionPages' in routes_literal:
  excursion_literal=re.search(r'const excursionPages=(\[.*?\]);',Path('supabase/functions/growth-cycle/optimizer.ts').read_text())[1]
  routes_literal=routes_literal.replace('...excursionPages',excursion_literal[1:-1])
+for path,p in pages.items():
+ if '/guia-' not in path:continue
+ if not path.endswith('/guia-preguntas-frecuentes'):assert p.s.count('class="bt-resumen"')==1 and p.s.count('class="bt-faq"')==1,path
+ faq=[d for d in map(json.loads,re.findall(r'<script type="application/ld\+json">(.*?)</script>',p.s,re.S)) for d in d.get('@graph',[d]) if d.get('@type')=='FAQPage']
+ assert len(faq)==1 and len(faq[0]['mainEntity'])>=3 and all(q['name'] and q['acceptedAnswer']['text'] for q in faq[0]['mainEntity']),path
 inventory=set(json.loads(routes_literal))
 linked={a.get('href','') for a in pages['/guias'].get('a') if re.fullmatch('/guia-[a-z0-9-]{1,100}',a.get('href',''))}
 assert {p for p in pages if p.startswith('/guia-')}==linked

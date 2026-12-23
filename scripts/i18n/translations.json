@@ -1,5 +1,145 @@
 {
   "text": {
+    "En pocas palabras": {
+      "en": "In short",
+      "fr": "En bref",
+      "pt": "Em poucas palavras",
+      "it": "In breve",
+      "de": "Kurz gesagt"
+    },
+    "Preguntas frecuentes": {
+      "en": "Frequently asked questions",
+      "fr": "Questions fréquentes",
+      "pt": "Perguntas frequentes",
+      "it": "Domande frequenti",
+      "de": "Häufige Fragen"
+    },
+    "Elige Isla Saona si quieres playa y piscina natural; sale todos los días.": {
+      "en": "Choose Saona Island if you want beach time and a natural pool; it runs every day.",
+      "fr": "Choisissez l’île Saona si vous voulez de la plage et une piscine naturelle ; départs tous les jours.",
+      "pt": "Escolha a Ilha Saona se quiser praia e piscina natural; há saídas todos os dias.",
+      "it": "Scegli l’isola Saona se vuoi spiaggia e piscina naturale; parte tutti i giorni.",
+      "de": "Wähle die Insel Saona, wenn du Strand und Naturpool möchtest; Abfahrt täglich."
+    },
+    "Elige Isla Catalina si lo que más te interesa es el snorkeling; sale de lunes a viernes.": {
+      "en": "Choose Catalina Island if snorkeling matters most to you; it runs Monday to Friday.",
+      "fr": "Choisissez l’île Catalina si le snorkeling vous intéresse avant tout ; départs du lundi au vendredi.",
+      "pt": "Escolha a Ilha Catalina se o que mais lhe interessa é o snorkeling; há saídas de segunda a sexta.",
+      "it": "Scegli l’isola Catalina se ti interessa soprattutto lo snorkeling; parte dal lunedì al venerdì.",
+      "de": "Wähle die Insel Catalina, wenn dir Schnorcheln am wichtigsten ist; Abfahrt montags bis freitags."
+    },
+    "Las dos cuestan desde US$65 por adulto y US$45 por niño de 4 a 8 años; de 0 a 3 años no pagan.": {
+      "en": "Both cost from US$65 per adult and US$45 per child aged 4 to 8; ages 0 to 3 go free.",
+      "fr": "Les deux coûtent à partir de US$65 par adulte et US$45 par enfant de 4 à 8 ans ; gratuit de 0 à 3 ans.",
+      "pt": "As duas custam a partir de US$65 por adulto e US$45 por criança de 4 a 8 anos; de 0 a 3 anos não pagam.",
+      "it": "Entrambe costano da US$65 per adulto e US$45 per bambino da 4 a 8 anni; da 0 a 3 anni è gratis.",
+      "de": "Beide kosten ab US$65 pro Erwachsenem und US$45 pro Kind von 4 bis 8 Jahren; von 0 bis 3 Jahren kostenlos."
+    },
+    "Samaná es playa, cascada y pueblo: un día de unas 12 a 13 horas, de lunes a sábado.": {
+      "en": "Samaná means beach, waterfall and town: a day of about 12 to 13 hours, Monday to Saturday.",
+      "fr": "Samaná, c’est la plage, la cascade et la ville : une journée d’environ 12 à 13 heures, du lundi au samedi.",
+      "pt": "Samaná é praia, cachoeira e cidade: um dia de cerca de 12 a 13 horas, de segunda a sábado.",
+      "it": "Samaná è spiaggia, cascata e paese: una giornata di circa 12-13 ore, dal lunedì al sabato.",
+      "de": "Samaná heißt Strand, Wasserfall und Ort: ein Tag von etwa 12 bis 13 Stunden, montags bis samstags."
+    },
+    "Santo Domingo es historia y ciudad: está a unas dos horas de Punta Cana y sale todos los días.": {
+      "en": "Santo Domingo means history and city life: it is about two hours from Punta Cana and the tour runs every day.",
+      "fr": "Saint-Domingue, c’est l’histoire et la ville : à environ deux heures de Punta Cana, avec des départs tous les jours.",
+      "pt": "Santo Domingo é história e cidade: fica a cerca de duas horas de Punta Cana e há saídas todos os dias.",
+      "it": "Santo Domingo è storia e città: è a circa due ore da Punta Cana e l’escursione parte tutti i giorni.",
+      "de": "Santo Domingo heißt Geschichte und Stadt: etwa zwei Stunden von Punta Cana entfernt, Abfahrt täglich."
+    },
+    "Samaná cuesta US$125 por adulto del 15 de enero al 30 de marzo, con ballenas, y US$105 el resto del año; Santo Domingo, desde US$65.": {
+      "en": "Samaná costs US$125 per adult from January 15 to March 30, with whale watching, and US$105 the rest of the year; Santo Domingo, from US$65.",
+      "fr": "Samaná coûte US$125 par adulte du 15 janvier au 30 mars, avec observation des baleines, et US$105 le reste de l’année ; Saint-Domingue, à partir de US$65.",
+      "pt": "Samaná custa US$125 por adulto de 15 de janeiro a 30 de março, com observação de baleias, e US$105 no resto do ano; Santo Domingo, a partir de US$65.",
+      "it": "Samaná costa US$125 per adulto dal 15 gennaio al 30 marzo, con avvistamento delle balene, e US$105 nel resto dell’anno; Santo Domingo, da US$65.",
+      "de": "Samaná kostet vom 15. Januar bis 30. März mit Walbeobachtung US$125 pro Erwachsenem und im übrigen Jahr US$105; Santo Domingo ab US$65."
+    },
+    "En Saona, Catalina, Santo Domingo y Samaná los niños de 0 a 3 años no pagan y los de 4 a 8 tienen tarifa especial.": {
+      "en": "On the Saona, Catalina, Santo Domingo and Samaná tours, children aged 0 to 3 go free and ages 4 to 8 pay a reduced rate.",
+      "fr": "Pour Saona, Catalina, Saint-Domingue et Samaná, les enfants de 0 à 3 ans ne paient pas et ceux de 4 à 8 ans ont un tarif réduit.",
+      "pt": "Em Saona, Catalina, Santo Domingo e Samaná, crianças de 0 a 3 anos não pagam e as de 4 a 8 têm tarifa especial.",
+      "it": "Per Saona, Catalina, Santo Domingo e Samaná i bambini da 0 a 3 anni non pagano e quelli da 4 a 8 hanno una tariffa ridotta.",
+      "de": "Bei Saona, Catalina, Santo Domingo und Samaná zahlen Kinder von 0 bis 3 Jahren nichts, von 4 bis 8 Jahren gilt ein ermäßigter Preis."
+    },
+    "El buggy se paga por vehículo, desde US$55, y las excursiones privadas, por grupo.": {
+      "en": "The buggy tour is priced per vehicle, from US$55, and private tours are priced per group.",
+      "fr": "Le buggy se paie par véhicule, à partir de US$55, et les excursions privées par groupe.",
+      "pt": "O buggy é pago por veículo, a partir de US$55, e os passeios privados, por grupo.",
+      "it": "Il buggy si paga per veicolo, da US$55, e le escursioni private per gruppo.",
+      "de": "Der Buggy wird pro Fahrzeug bezahlt, ab US$55, private Ausflüge pro Gruppe."
+    },
+    "En Isla Saona hay chalecos salvavidas para todos, también para bebés.": {
+      "en": "On the Saona Island tour there are life jackets for everyone, including babies.",
+      "fr": "Pour l’île Saona, il y a des gilets de sauvetage pour tous, y compris les bébés.",
+      "pt": "Na Ilha Saona há coletes salva-vidas para todos, inclusive para bebês.",
+      "it": "Per l’isola Saona ci sono giubbotti di salvataggio per tutti, anche per i neonati.",
+      "de": "Beim Ausflug zur Insel Saona gibt es Schwimmwesten für alle, auch für Babys."
+    },
+    "En un solo día se visitan Los Tres Ojos, el Faro a Colón, el Palacio Nacional, el Malecón y la Zona Colonial.": {
+      "en": "In a single day you visit Los Tres Ojos, the Columbus Lighthouse, the National Palace, the Malecón and the Colonial Zone.",
+      "fr": "En une seule journée, on visite Los Tres Ojos, le Phare de Colomb, le Palais national, le Malecón et la Zone coloniale.",
+      "pt": "Em um só dia você visita Los Tres Ojos, o Farol de Colombo, o Palácio Nacional, o Malecón e a Zona Colonial.",
+      "it": "In un solo giorno si visitano Los Tres Ojos, il Faro di Colombo, il Palazzo Nazionale, il Malecón e la Zona Coloniale.",
+      "de": "An einem Tag besuchst du Los Tres Ojos, den Kolumbus-Leuchtturm, den Nationalpalast, den Malecón und die Kolonialzone."
+    },
+    "El viaje desde Punta Cana dura unas dos horas por carretera y hay salida todos los días.": {
+      "en": "The drive from Punta Cana takes about two hours and the tour runs every day.",
+      "fr": "Le trajet depuis Punta Cana dure environ deux heures par la route et il y a des départs tous les jours.",
+      "pt": "A viagem desde Punta Cana leva cerca de duas horas por estrada e há saídas todos os dias.",
+      "it": "Il viaggio da Punta Cana dura circa due ore su strada e si parte tutti i giorni.",
+      "de": "Die Fahrt ab Punta Cana dauert etwa zwei Stunden, Abfahrt ist täglich."
+    },
+    "Cuesta desde US$65 por adulto, con el almuerzo y las entradas incluidos.": {
+      "en": "It costs from US$65 per adult, with lunch and entrance fees included.",
+      "fr": "L’excursion coûte à partir de US$65 par adulte, déjeuner et entrées compris.",
+      "pt": "Custa a partir de US$65 por adulto, com almoço e ingressos incluídos.",
+      "it": "Costa da US$65 per adulto, con pranzo e ingressi inclusi.",
+      "de": "Der Ausflug kostet ab US$65 pro Erwachsenem, Mittagessen und Eintritte inklusive."
+    },
+    "Para Isla Saona se embarca en Bayahíbe; para Isla Catalina, en La Romana.": {
+      "en": "For Saona Island you board in Bayahíbe; for Catalina Island, in La Romana.",
+      "fr": "Pour l’île Saona, l’embarquement se fait à Bayahíbe ; pour l’île Catalina, à La Romana.",
+      "pt": "Para a Ilha Saona, o embarque é em Bayahíbe; para a Ilha Catalina, em La Romana.",
+      "it": "Per l’isola Saona ci si imbarca a Bayahíbe; per l’isola Catalina, a La Romana.",
+      "de": "Zur Insel Saona gehst du in Bayahíbe an Bord, zur Insel Catalina in La Romana."
+    },
+    "Te recogemos en tu hotel; de Punta Cana a Bayahíbe hay alrededor de 1 hora por carretera.": {
+      "en": "We pick you up at your hotel; the drive from Punta Cana to Bayahíbe takes about 1 hour.",
+      "fr": "Nous venons vous chercher à votre hôtel ; de Punta Cana à Bayahíbe, il faut environ 1 heure de route.",
+      "pt": "Buscamos você no hotel; de Punta Cana a Bayahíbe é cerca de 1 hora por estrada.",
+      "it": "Ti veniamo a prendere in hotel; da Punta Cana a Bayahíbe c’è circa 1 ora di strada.",
+      "de": "Wir holen dich im Hotel ab; von Punta Cana nach Bayahíbe fährt man etwa 1 Stunde."
+    },
+    "La hora exacta de recogida te la damos al reservar, cuando ya sabemos dónde te hospedas.": {
+      "en": "We give you the exact pickup time when you book, once we know where you are staying.",
+      "fr": "Nous vous donnons l’heure exacte de prise en charge lors de la réservation, une fois votre hébergement connu.",
+      "pt": "Informamos o horário exato de saída na reserva, quando já sabemos onde você está hospedado.",
+      "it": "Ti comunichiamo l’orario esatto del prelievo alla prenotazione, quando sappiamo dove alloggi.",
+      "de": "Die genaue Abholzeit nennen wir dir bei der Buchung, sobald wir deine Unterkunft kennen."
+    },
+    "Salimos a buscar ballenas del 15 de enero al 30 de marzo, de lunes a sábado; verlas no se puede garantizar.": {
+      "en": "We go looking for whales from January 15 to March 30, Monday to Saturday; sightings cannot be guaranteed.",
+      "fr": "Nous partons à la recherche des baleines du 15 janvier au 30 mars, du lundi au samedi ; leur observation ne peut pas être garantie.",
+      "pt": "Saímos em busca de baleias de 15 de janeiro a 30 de março, de segunda a sábado; não é possível garantir que sejam vistas.",
+      "it": "Usciamo a cercare le balene dal 15 gennaio al 30 marzo, dal lunedì al sabato; l’avvistamento non si può garantire.",
+      "de": "Wir fahren vom 15. Januar bis 30. März montags bis samstags zur Walsuche hinaus; Sichtungen können nicht garantiert werden."
+    },
+    "Cuesta US$125 por adulto y US$70 por niño de 4 a 8 años; el resto del año, sin ballenas, US$105 y US$65.": {
+      "en": "It costs US$125 per adult and US$70 per child aged 4 to 8; the rest of the year, without whales, US$105 and US$65.",
+      "fr": "L’excursion coûte US$125 par adulte et US$70 par enfant de 4 à 8 ans ; le reste de l’année, sans baleines, US$105 et US$65.",
+      "pt": "Custa US$125 por adulto e US$70 por criança de 4 a 8 anos; no resto do ano, sem baleias, US$105 e US$65.",
+      "it": "Costa US$125 per adulto e US$70 per bambino da 4 a 8 anni; nel resto dell’anno, senza balene, US$105 e US$65.",
+      "de": "Der Ausflug kostet US$125 pro Erwachsenem und US$70 pro Kind von 4 bis 8 Jahren; im übrigen Jahr, ohne Wale, US$105 und US$65."
+    },
+    "Es un día de unas 12 a 13 horas, con desayuno, almuerzo, Salto El Limón y Cayo Levantado incluidos.": {
+      "en": "It is a day of about 12 to 13 hours, with breakfast, lunch, El Limón Waterfall and Cayo Levantado included.",
+      "fr": "C’est une journée d’environ 12 à 13 heures, avec petit-déjeuner, déjeuner, cascade El Limón et Cayo Levantado inclus.",
+      "pt": "É um dia de cerca de 12 a 13 horas, com café da manhã, almoço, Salto El Limón e Cayo Levantado incluídos.",
+      "it": "È una giornata di circa 12-13 ore, con colazione, pranzo, cascata El Limón e Cayo Levantado inclusi.",
+      "de": "Der Tag dauert etwa 12 bis 13 Stunden, Frühstück, Mittagessen, der Wasserfall El Limón und Cayo Levantado sind inklusive."
+    },
     "Barco privado desde Bayahíbe para grupos | Beditour": {
       "en": "Private boat from Bayahíbe for groups | Beditour",
       "fr": "Bateau privé depuis Bayahíbe pour groupes | Beditour",
