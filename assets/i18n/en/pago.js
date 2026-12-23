@@ -172,7 +172,25 @@
     }catch{await finish("Card could not start. Check status before retrying.")}
   }
   cardButton.addEventListener("click",startCard);
+  // Después del anticipo de una privada, el cliente elige cómo pagará el 60 % restante.
+  const picker=byId("balance-choice"),pickerNote=byId("balance-message"),pickerSave=byId("balance-save");
+  const chosen={cash:"You chose cash. You pay it right before boarding.",card:"You chose card. We will send you the payment link to complete it before boarding.",paypal:"You chose PayPal. We will send you the payment link to complete it before boarding."};
+  function showChoice(b){
+    picker.hidden=!b?.open;if(!b)return;
+    byId("balance-amount").textContent="You still have "+money(b.amount)+" to pay on the day of the excursion, right before boarding.";
+    for(const r of picker.querySelectorAll("input"))r.checked=r.value===b.method;
+    pickerNote.textContent=b.method?chosen[b.method]+" You can change it here.":"";
+  }
+  pickerSave.onclick=async()=>{
+    const method=picker.querySelector("input:checked")?.value;
+    if(!method){pickerNote.textContent="Choose a payment method.";return}
+    pickerSave.disabled=true;pickerNote.textContent="Saving…";
+    try{showChoice((await api({action:"balance",link,method})).balance)}
+    catch(e){pickerNote.textContent=e.name==="TimeoutError"||e.name==="TypeError"?"Could not save. Please try again.":e.message}
+    finally{pickerSave.disabled=false}
+  };
   const view=d=>{
+    showChoice(d.payment==="paid"?null:d.balance);
     latest=d;
     approved=d.approved||"";
     byId("booking-info").hidden=false;
@@ -180,7 +198,7 @@
     byId("tour").textContent=d.excursion;
     byId("date").textContent=d.date.split("-").reverse().join("/");
     byId("total").textContent=money(d.total);
-    byId("payment-label").textContent=d.deposit?"40% deposit":"Excursion payment";
+    byId("payment-label").textContent=d.balance_payment?"Remaining 60%":d.deposit?"40% deposit":"Excursion payment";
     byId("amount").textContent=money(d.amount);
     byId("outstanding").hidden=!d.deposit;
     byId("balance").textContent=money(d.payment==="paid"?0:d.total-d.amount);
@@ -201,6 +219,7 @@
     if(d.payment==="paid"&&d.turn&&d.turn!=="confirmed")return tell("Payment received. Beditour will confirm your slot or suggest another. Go back to your request to check it.");
     if(d.payment==="paid")return tell("Booking confirmed and paid. Keep your booking code.");
     if(d.received)return tell("Booking confirmed. Deposit received. Balance due: "+money(d.total-d.received)+". Keep your code.");
+    if(d.balance_payment&&!unresolved)return tell(d.can_pay?"Pay the remaining 60% here before boarding. Choose card or PayPal, as available.":"This payment is no longer available. Message us on WhatsApp.");
     if(unresolved)return tell("We are verifying payment. Do not pay again. Check status or contact Beditour.");
     if(d.availability==="approved")return tell(d.can_pay?"Pay the 40% deposit to confirm your booking. Choose card or PayPal, as available.":"Payment unavailable. Ask Beditour about the deadline on WhatsApp.");
     if(d.deposit&&d.reservation==="pending")return tell("Awaiting availability confirmation. Keep this link to pay once Beditour confirms.");

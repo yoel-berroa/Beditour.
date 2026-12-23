@@ -172,7 +172,25 @@
     }catch{await finish("No se pudo iniciar la tarjeta. Comprueba el estado antes de reintentar.")}
   }
   cardButton.addEventListener("click",startCard);
+  // Después del anticipo de una privada, el cliente elige cómo pagará el 60 % restante.
+  const picker=byId("balance-choice"),pickerNote=byId("balance-message"),pickerSave=byId("balance-save");
+  const chosen={cash:"Elegiste efectivo. Lo pagas justo antes de embarcar.",card:"Elegiste tarjeta. Te enviaremos el enlace de pago para completarlo antes de embarcar.",paypal:"Elegiste PayPal. Te enviaremos el enlace de pago para completarlo antes de embarcar."};
+  function showChoice(b){
+    picker.hidden=!b?.open;if(!b)return;
+    byId("balance-amount").textContent="Te quedan por pagar "+money(b.amount)+" el día de la excursión, justo antes de embarcar.";
+    for(const r of picker.querySelectorAll("input"))r.checked=r.value===b.method;
+    pickerNote.textContent=b.method?chosen[b.method]+" Puedes cambiarlo aquí.":"";
+  }
+  pickerSave.onclick=async()=>{
+    const method=picker.querySelector("input:checked")?.value;
+    if(!method){pickerNote.textContent="Elige una forma de pago.";return}
+    pickerSave.disabled=true;pickerNote.textContent="Guardando…";
+    try{showChoice((await api({action:"balance",link,method})).balance)}
+    catch(e){pickerNote.textContent=e.name==="TimeoutError"||e.name==="TypeError"?"No se pudo guardar. Inténtalo de nuevo.":e.message}
+    finally{pickerSave.disabled=false}
+  };
   const view=d=>{
+    showChoice(d.payment==="paid"?null:d.balance);
     latest=d;
     approved=d.approved||"";
     byId("booking-info").hidden=false;
@@ -180,7 +198,7 @@
     byId("tour").textContent=d.excursion;
     byId("date").textContent=d.date.split("-").reverse().join("/");
     byId("total").textContent=money(d.total);
-    byId("payment-label").textContent=d.deposit?"Anticipo del 40 %":"Pago de la excursión";
+    byId("payment-label").textContent=d.balance_payment?"Saldo del 60 %":d.deposit?"Anticipo del 40 %":"Pago de la excursión";
     byId("amount").textContent=money(d.amount);
     byId("outstanding").hidden=!d.deposit;
     byId("balance").textContent=money(d.payment==="paid"?0:d.total-d.amount);
@@ -201,6 +219,7 @@
     if(d.payment==="paid"&&d.turn&&d.turn!=="confirmed")return tell("Pago recibido. Beditour confirmará tu turno o te propondrá otro. Vuelve a tu solicitud para consultarlo.");
     if(d.payment==="paid")return tell("Reserva confirmada y pagada. Conserva tu código de reserva.");
     if(d.received)return tell("Reserva confirmada. Anticipo recibido. Queda por pagar "+money(d.total-d.received)+". Conserva tu código.");
+    if(d.balance_payment&&!unresolved)return tell(d.can_pay?"Paga aquí el 60 % restante antes de embarcar. Elige tarjeta o PayPal, según disponibilidad.":"Este pago ya no está disponible. Escríbenos por WhatsApp.");
     if(unresolved)return tell("Estamos verificando el pago. No vuelvas a pagar. Consulta el estado o escribe a Beditour.");
     if(d.availability==="approved")return tell(d.can_pay?"Paga el anticipo del 40 % para confirmar tu reserva. Elige tarjeta o PayPal, según disponibilidad.":"El pago no está disponible. Consulta el plazo con Beditour por WhatsApp.");
     if(d.deposit&&d.reservation==="pending")return tell("Esperando confirmación de disponibilidad. Guarda este enlace para pagar cuando Beditour confirme tu reserva.");

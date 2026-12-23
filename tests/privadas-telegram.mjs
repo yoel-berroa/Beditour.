@@ -4,18 +4,21 @@ const R="BED-AAAAAAAAAAAA",I="11111111-1111-4111-8111-111111111111";let handler,
 const env={TELEGRAM_BOT_TOKEN:"123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijk",TELEGRAM_CHAT_ID:"123456789",SUPABASE_URL:"https://project.invalid",SUPABASE_SERVICE_ROLE_KEY:"QA-only",RESEND_API_KEY:"qa"};
 globalThis.Deno={env:{get:k=>env[k]},serve:fn=>handler=fn};
 const base={ref:R,tour:"Lancha privada",date:"2027-01-12",customer:"Ana <b>",phone:"+18095550101",lang:"en",people:4,pickup:"Hotel",total:1050,deposit:420,state:"requested",policy:true};
-let override={},notice=null,dolphin={ref:R,hotel:'Viva',date:'2027-01-18',paid:false,days:['2027-01-14','2027-01-21','2027-01-25'],details:{state:'requested',rev:3,requested:'B',route:{zone:'Bayahibe',slots:{B:['08:45']}}}};
+let bal={amount:630,method:null,open:true,link:'22222222-2222-4222-8222-222222222222'},override={},notice=null,dolphin={ref:R,hotel:'Viva',date:'2027-01-18',paid:false,days:['2027-01-14','2027-01-21','2027-01-25'],details:{state:'requested',rev:3,requested:'B',route:{zone:'Bayahibe',slots:{B:['08:45']}}}};
 globalThis.fetch=async(u,o={})=>{
  const url=String(u),b=JSON.parse(o.body||"{}");log.push([url,b]);
  if(url.endsWith('bt_notify_bot')){const p=b.p;if(p.op==='prompt'){prompt=p;return Response.json(true)}if(p.op==='answer')return Response.json(prompt&&p.id===prompt.id?{ref:prompt.ref,op:prompt.key}:null);return Response.json(true)}
  if(url.endsWith('beditour_social_telegram')||url.includes('social'))return Response.json({handled:false});
  if(url.endsWith('bt_notify_dolphin')){if(b.p.op==='propose'&&b.p.date==='2027-12-25')return Response.json({code:'P0001'},{status:400});return Response.json(dolphin)}
  if(url.endsWith('bt_notify_private')){const p=b.p;
-  if(p.op==='list')return Response.json([{...base,customer:"Ana"},{...base,ref:'BED-BBBBBBBBBBBB',state:'approved',vessel:'LANCHA1'}]);
+  if(p.op==='list')return Response.json([{...base,customer:"Ana"},{...base,ref:'BED-BBBBBBBBBBBB',state:'approved',vessel:'LANCHA1'},{...base,ref:'BED-CCCCCCCCCCCC',state:'secured',paid:true}]);
   if(p.op==='read')return Response.json({...base,...override,vessels:vessels.length?vessels:undefined,days:["2027-01-11","2027-01-13","2027-01-14"]});
   if(p.op==='prepare'&&p.action==='propose')return Response.json({...base,intent:I,offer:p.date,asked:base.date});
+  if(p.op==='balance_link')return Response.json(mode==='closed'?{error:'BALANCE_CLOSED',ref:R}:{...base,state:'secured',consent:true,balance:bal});
+  if(p.op==='prepare'&&p.action==='cash')return Response.json({...base,state:'secured',intent:I,action:'cash',balance:bal});
   if(p.op==='prepare'&&p.action==='assign')return Response.json({...base,state:'secured',intent:I,action:'assign',vessel:p.vessel});
   if(p.op==='prepare')return Response.json(p.action==='approve'&&!/^[A-Z0-9 ]+$/i.test(p.vessel)?{error:"BEDITOUR_VESSEL_REQUIRED",ref:R}:{...base,intent:I,vessel:p.vessel});
+  if(mode==='cash')return Response.json({...base,state:'secured',action:'cash',paid:true,balance:bal});
   if(mode==='assign')return Response.json({...base,state:'secured',action:'assign',vessel:'LANCHA1'});
   if(mode==='again')return Response.json({again:true,ref:R,state:"approved"});
   if(mode==='occupied')return Response.json({error:"OCCUPIED",ref:R});
@@ -37,7 +40,7 @@ const send=async(x,who=123456789)=>{log=[];const from={id:who,is_bot:false},chat
  return {m,text:m?.text||"",keys:JSON.stringify(m?.reply_markup||{}),ops:log.filter(([u])=>u.endsWith('bt_notify_private')).map(([,b])=>b.p.op)}};
 let r=await send({data:"pvgo:"+I},987654321);assert.equal(log.length,0);
 r=await send({text:"/menu"});assert.match(r.keys,/Reservas privadas/);
-r=await send({text:"/privadas"});assert.match(r.text,/Por responder: 1[\s\S]*Falta el anticipo: 1[\s\S]*Confirmadas, anticipo pagado: ninguna/);assert.match(r.keys,/LANCHA1.*pv:BED-BBBBBBBBBBBB:open/);assert.match(r.keys,new RegExp("pv:"+R+":open"));
+r=await send({text:"/privadas"});assert.match(r.text,/Por responder: 1[\s\S]*Falta el anticipo: 1[\s\S]*Confirmadas, falta el 60 %: ninguna[\s\S]*Pagadas por completo: 1/);assert.match(r.keys,/LANCHA1.*pv:BED-BBBBBBBBBBBB:open/);assert.match(r.keys,new RegExp("pv:"+R+":open"));
 r=await send({data:"pv:"+R+":open"});assert.match(r.text,/US\$420/);assert.match(r.keys,/:approve/);
 r=await send({data:"pv:"+R+":approve"});assert(r.m.reply_markup.force_reply);assert.equal(prompt.key,"vessel");assert.deepEqual(r.ops,["read"]);
 r=await send({text:"lancha 1",reply:prompt.id});assert.match(r.text,/CONFIRMAR APROBACIÓN/);assert.deepEqual(r.ops,["prepare"]);assert.match(r.keys,new RegExp("pvgo:"+I));
@@ -66,6 +69,15 @@ r=await send({data:"pva:"+R+":LANCHA1"});assert.match(r.text,/CONFIRMAR EMBARCAC
 mode="assign";r=await send({data:"pvgo:"+I});assert.match(r.text,/🛥 Asignada/);
 r=await send({data:"pv:"+R+":newa"});assert.equal(prompt.key,"vessela");r=await send({text:"lancha 9",reply:prompt.id});assert.match(r.text,/CONFIRMAR EMBARCACIÓN/);
 override={state:'approved',instant:true,payable:false};r=await send({data:"pv:"+R+":open"});assert.match(r.text,/Reserva directa[\s\S]*Ya es para mañana/);assert.match(r.keys,/Cancelar reserva/);
+for(const [m,yes,no] of [['cash',':cash',':link'],['card',':link',':cash'],['paypal',':link',':cash']]){
+ bal.method=m;override={state:'secured',vessel:'L1',balance:bal};r=await send({data:"pv:"+R+":open"});assert.match(r.text,/Por cobrar \(60 %\): US\$630/);assert(r.keys.includes(yes)&&!r.keys.includes(no),r.keys);
+}
+r=await send({data:"pv:"+R+":pay"});assert(r.keys.includes(':cash')&&r.keys.includes(':link'));
+r=await send({data:"pv:"+R+":cash"});assert.match(r.text,/¿Ya tienes en la mano US\$630/);assert.deepEqual(r.ops,["prepare"]);
+mode="cash";r=await send({data:"pvgo:"+I});assert.match(r.text,/PAGADA POR COMPLETO/);
+r=await send({data:"pv:"+R+":link"});assert.deepEqual(r.ops,["balance_link"]);assert.match(r.text,/\/en\/pago#22222222/);assert(r.keys.includes('wa.me/18095550101'));
+mode="closed";r=await send({data:"pv:"+R+":link"});assert.match(r.text,/ya está pagado/);
+override={state:'secured',vessel:'L1',paid:true,balance:{...bal,open:false}};r=await send({data:"pv:"+R+":open"});assert.match(r.text,/Pago: completo/);assert(!r.keys.includes(':cash'));
 override={};
 const df=a=>send({data:"df:"+R+":"+a+".3"}),sent=()=>log.filter(([u])=>u.endsWith('bt_notify_dolphin')).map(([,b])=>b.p).filter(p=>p.op==='propose');
 r=await df("list");assert.match(r.text,/no tiene otro turno.*lunes y jueves/);assert.match(r.keys,/d20270121\.3/);

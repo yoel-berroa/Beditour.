@@ -8392,6 +8392,27 @@
       "pt": "Um sinal de 40% garante a data. A capacidade da embarcação inclui os bebês. Reservas para amanhã estão sujeitas à disponibilidade. Os 60% restantes são pagos logo antes do embarque.",
       "it": "Un acconto del 40% blocca la data. La capienza dell’imbarcazione include i neonati. Le prenotazioni per domani sono soggette a disponibilità. Il restante 60% si paga subito prima dell’imbarco.",
       "de": "Eine Anzahlung von 40 % sichert den Termin. Die Kapazität des Bootes schließt Babys ein. Buchungen für morgen sind von der Verfügbarkeit abhängig. Die restlichen 60 % zahlen Sie direkt vor dem Einsteigen."
+    },
+    "¿Cómo pagarás el 60 % restante?": {
+      "en": "How will you pay the remaining 60%?",
+      "fr": "Comment réglerez-vous les 60 % restants ?",
+      "pt": "Como você vai pagar os 60% restantes?",
+      "it": "Come pagherai il restante 60%?",
+      "de": "Wie zahlen Sie die restlichen 60 %?"
+    },
+    "Guardar mi elección": {
+      "en": "Save my choice",
+      "fr": "Enregistrer mon choix",
+      "pt": "Salvar minha escolha",
+      "it": "Salva la mia scelta",
+      "de": "Auswahl speichern"
+    },
+    "PayPal": {
+      "en": "PayPal",
+      "fr": "PayPal",
+      "pt": "PayPal",
+      "it": "PayPal",
+      "de": "PayPal"
     }
   },
   "dynamic": {
@@ -10571,6 +10592,90 @@
       "pt": "Pague o sinal de 40% para confirmar sua reserva. Escolha cartão ou PayPal, conforme disponibilidade.",
       "it": "Paga l’acconto del 40% per confermare la prenotazione. Scegli carta o PayPal, secondo disponibilità.",
       "de": "Zahlen Sie die Anzahlung von 40 %, um Ihre Buchung zu bestätigen. Wählen Sie Karte oder PayPal, je nach Verfügbarkeit."
+    },
+    "Elegiste efectivo. Lo pagas justo antes de embarcar.": {
+      "en": "You chose cash. You pay it right before boarding.",
+      "fr": "Vous avez choisi les espèces. Vous réglez juste avant l’embarquement.",
+      "pt": "Você escolheu dinheiro. Paga logo antes do embarque.",
+      "it": "Hai scelto i contanti. Paghi subito prima dell’imbarco.",
+      "de": "Sie haben Barzahlung gewählt. Sie zahlen direkt vor dem Einsteigen."
+    },
+    "Elegiste tarjeta. Te enviaremos el enlace de pago para completarlo antes de embarcar.": {
+      "en": "You chose card. We will send you the payment link to complete it before boarding.",
+      "fr": "Vous avez choisi la carte. Nous vous enverrons le lien de paiement à régler avant l’embarquement.",
+      "pt": "Você escolheu cartão. Enviaremos o link de pagamento para concluir antes do embarque.",
+      "it": "Hai scelto la carta. Ti invieremo il link di pagamento da completare prima dell’imbarco.",
+      "de": "Sie haben Karte gewählt. Wir senden Ihnen den Zahlungslink, den Sie vor dem Einsteigen nutzen."
+    },
+    "Elegiste PayPal. Te enviaremos el enlace de pago para completarlo antes de embarcar.": {
+      "en": "You chose PayPal. We will send you the payment link to complete it before boarding.",
+      "fr": "Vous avez choisi PayPal. Nous vous enverrons le lien de paiement à régler avant l’embarquement.",
+      "pt": "Você escolheu PayPal. Enviaremos o link de pagamento para concluir antes do embarque.",
+      "it": "Hai scelto PayPal. Ti invieremo il link di pagamento da completare prima dell’imbarco.",
+      "de": "Sie haben PayPal gewählt. Wir senden Ihnen den Zahlungslink, den Sie vor dem Einsteigen nutzen."
+    },
+    "Te quedan por pagar ": {
+      "en": "You still have ",
+      "fr": "Il vous reste ",
+      "pt": "Faltam pagar ",
+      "it": "Restano da pagare ",
+      "de": "Offen sind noch "
+    },
+    " el día de la excursión, justo antes de embarcar.": {
+      "en": " to pay on the day of the excursion, right before boarding.",
+      "fr": " à régler le jour de l’excursion, juste avant l’embarquement.",
+      "pt": " no dia do passeio, logo antes do embarque.",
+      "it": " il giorno dell’escursione, subito prima dell’imbarco.",
+      "de": ", zahlbar am Ausflugstag direkt vor dem Einsteigen."
+    },
+    " Puedes cambiarlo aquí.": {
+      "en": " You can change it here.",
+      "fr": " Vous pouvez le modifier ici.",
+      "pt": " Você pode mudar aqui.",
+      "it": " Puoi cambiarlo qui.",
+      "de": " Sie können es hier ändern."
+    },
+    "Elige una forma de pago.": {
+      "en": "Choose a payment method.",
+      "fr": "Choisissez un mode de paiement.",
+      "pt": "Escolha uma forma de pagamento.",
+      "it": "Scegli un metodo di pagamento.",
+      "de": "Wählen Sie eine Zahlungsart."
+    },
+    "Guardando…": {
+      "en": "Saving…",
+      "fr": "Enregistrement…",
+      "pt": "Salvando…",
+      "it": "Salvataggio…",
+      "de": "Wird gespeichert…"
+    },
+    "No se pudo guardar. Inténtalo de nuevo.": {
+      "en": "Could not save. Please try again.",
+      "fr": "Enregistrement impossible. Réessayez.",
+      "pt": "Não foi possível salvar. Tente novamente.",
+      "it": "Impossibile salvare. Riprova.",
+      "de": "Speichern nicht möglich. Bitte erneut versuchen."
+    },
+    "Saldo del 60 %": {
+      "en": "Remaining 60%",
+      "fr": "Solde de 60 %",
+      "pt": "Saldo de 60%",
+      "it": "Saldo del 60%",
+      "de": "Restbetrag 60 %"
+    },
+    "Paga aquí el 60 % restante antes de embarcar. Elige tarjeta o PayPal, según disponibilidad.": {
+      "en": "Pay the remaining 60% here before boarding. Choose card or PayPal, as available.",
+      "fr": "Réglez ici les 60 % restants avant l’embarquement. Choisissez carte ou PayPal, selon disponibilité.",
+      "pt": "Pague aqui os 60% restantes antes do embarque. Escolha cartão ou PayPal, conforme disponibilidade.",
+      "it": "Paga qui il restante 60% prima dell’imbarco. Scegli carta o PayPal, secondo disponibilità.",
+      "de": "Zahlen Sie hier die restlichen 60 % vor dem Einsteigen. Wählen Sie Karte oder PayPal, je nach Verfügbarkeit."
+    },
+    "Este pago ya no está disponible. Escríbenos por WhatsApp.": {
+      "en": "This payment is no longer available. Message us on WhatsApp.",
+      "fr": "Ce paiement n’est plus disponible. Écrivez-nous sur WhatsApp.",
+      "pt": "Este pagamento não está mais disponível. Escreva-nos no WhatsApp.",
+      "it": "Questo pagamento non è più disponibile. Scrivici su WhatsApp.",
+      "de": "Diese Zahlung ist nicht mehr verfügbar. Schreiben Sie uns per WhatsApp."
     }
   }
 }

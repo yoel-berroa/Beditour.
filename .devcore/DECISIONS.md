@@ -74,3 +74,7 @@ Privadas incluyen (orden del propietario, 21/12/2026): transporte terrestre priv
 ## Lancha privada: pago directo (22-dic-2026, propietario)
 
 Siempre hay lanchas, así que desde pasado mañana el cliente paga el 40 % sin pedir disponibilidad. Para el día siguiente se mantiene la aprobación manual. El barco privado sigue siempre con aprobación.
+
+## Saldo del 60 % (22-dic-2026, propietario)
+
+Se paga el día de la excursión, antes de embarcar. El cliente elige la forma después del anticipo y puede cambiarla. Efectivo: lo confirma el titular en Telegram. Tarjeta o PayPal: el titular envía el enlace.
