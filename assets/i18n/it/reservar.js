@@ -123,6 +123,7 @@
           }
         }
       }else{
+        if(body.transport==='own')$('bt-detail').textContent+="\nHai scelto di raggiungere il molo per conto tuo. Punto d’incontro: il molo (ti confermeremo l’ora esatta).";
         const pp=$('bt-pay-online');
         pp.hidden=!saved.paypal_link;
         if(saved.paypal_link){

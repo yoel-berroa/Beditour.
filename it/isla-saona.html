@@ -256,6 +256,7 @@ form.addEventListener("submit",async event=>{
   const confirmed=saved.reservation_status==="confirmed"&&(!saved.paypal_link||saved.payment_status==="paid"), statusLabel=saved.paypal_link&&saved.payment_status!=="paid"?"Pagamento in attesa":({confirmed:"Confermata",pending:"In attesa di conferma",cancelled:"Annullata",completed:"Completata"})[saved.reservation_status]||"Stato da verificare";
   el("booking-success-title").textContent=confirmed?"Prenotazione confermata":"Prenotazione registrata";
   el("booking-success-message").textContent=confirmed?"I posti del gruppo sono prenotati. Conserva il codice.":"Controlla lo stato. Conserva il codice.";
+  if(payload.transport==="own")el("booking-success-message").textContent+="\nHai scelto di raggiungere il molo per conto tuo. Punto d’incontro: il molo (ti confermeremo l’ora esatta).";
   el("booking-saved-status").textContent=statusLabel;
   el("booking-saved-payment").textContent=(payload.payment_method==="card"?"Carta":payload.payment_method==="paypal"?"PayPal":"Contanti")+" · "+(saved.payment_status==="paid"?"Pagato":"In attesa");
   el("booking-reference").textContent=saved.reference;

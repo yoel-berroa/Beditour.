@@ -256,6 +256,7 @@ form.addEventListener("submit",async event=>{
   const confirmed=saved.reservation_status==="confirmed"&&(!saved.paypal_link||saved.payment_status==="paid"), statusLabel=saved.paypal_link&&saved.payment_status!=="paid"?"Pagamento pendente":({confirmed:"Confirmada",pending:"Aguardando confirmação",cancelled:"Cancelada",completed:"Concluída"})[saved.reservation_status]||"Status a verificar";
   el("booking-success-title").textContent=confirmed?"Reserva confirmada":"Reserva registrada";
   el("booking-success-message").textContent=confirmed?"As vagas do grupo estão reservadas. Guarde o código.":"Consulte o status da reserva. Guarde o código.";
+  if(payload.transport==="own")el("booking-success-message").textContent+="\nVocê escolheu ir ao cais por conta própria. Ponto de encontro: o cais (confirmaremos a hora exata).";
   el("booking-saved-status").textContent=statusLabel;
   el("booking-saved-payment").textContent=(payload.payment_method==="card"?"Cartão":payload.payment_method==="paypal"?"PayPal":"Dinheiro")+" · "+(saved.payment_status==="paid"?"Pago":"Pendente");
   el("booking-reference").textContent=saved.reference;

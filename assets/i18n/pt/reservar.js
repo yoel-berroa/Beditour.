@@ -123,6 +123,7 @@
           }
         }
       }else{
+        if(body.transport==='own')$('bt-detail').textContent+="\nVocê escolheu ir ao cais por conta própria. Ponto de encontro: o cais (confirmaremos a hora exata).";
         const pp=$('bt-pay-online');
         pp.hidden=!saved.paypal_link;
         if(saved.paypal_link){

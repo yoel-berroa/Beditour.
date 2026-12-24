@@ -123,6 +123,7 @@
           }
         }
       }else{
+        if(body.transport==='own')$('bt-detail').textContent+="\nYou chose to go to the dock on your own. Meeting point: the dock (we’ll confirm the exact time).";
         const pp=$('bt-pay-online');
         pp.hidden=!saved.paypal_link;
         if(saved.paypal_link){

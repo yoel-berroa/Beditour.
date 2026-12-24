@@ -256,6 +256,7 @@ form.addEventListener("submit",async event=>{
   const confirmed=saved.reservation_status==="confirmed"&&(!saved.paypal_link||saved.payment_status==="paid"), statusLabel=saved.paypal_link&&saved.payment_status!=="paid"?"Payment pending":({confirmed:"Confirmed",pending:"Awaiting confirmation",cancelled:"Canceled",completed:"Completed"})[saved.reservation_status]||"Status to verify";
   el("booking-success-title").textContent=confirmed?"Booking confirmed":"Booking registered";
   el("booking-success-message").textContent=confirmed?"Your group's places are booked. Keep your booking code.":"Check your booking status. Keep your code.";
+  if(payload.transport==="own")el("booking-success-message").textContent+="\nYou chose to go to the dock on your own. Meeting point: the dock (we’ll confirm the exact time).";
   el("booking-saved-status").textContent=statusLabel;
   el("booking-saved-payment").textContent=(payload.payment_method==="card"?"Card":payload.payment_method==="paypal"?"PayPal":"Cash")+" · "+(saved.payment_status==="paid"?"Paid":"Pending");
   el("booking-reference").textContent=saved.reference;

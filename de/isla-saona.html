@@ -256,6 +256,7 @@ form.addEventListener("submit",async event=>{
   const confirmed=saved.reservation_status==="confirmed"&&(!saved.paypal_link||saved.payment_status==="paid"), statusLabel=saved.paypal_link&&saved.payment_status!=="paid"?"Zahlung ausstehend":({confirmed:"Bestätigt",pending:"Bestätigung ausstehend",cancelled:"Storniert",completed:"Abgeschlossen"})[saved.reservation_status]||"Status zu prüfen";
   el("booking-success-title").textContent=confirmed?"Buchung bestätigt":"Buchung erfasst";
   el("booking-success-message").textContent=confirmed?"Die Plätze Ihrer Gruppe sind reserviert. Buchungscode aufbewahren.":"Buchungsstatus prüfen. Code aufbewahren.";
+  if(payload.transport==="own")el("booking-success-message").textContent+="\nDu hast gewählt, selbst zum Hafen zu kommen. Treffpunkt: der Hafen (wir bestätigen dir die genaue Uhrzeit).";
   el("booking-saved-status").textContent=statusLabel;
   el("booking-saved-payment").textContent=(payload.payment_method==="card"?"Karte":payload.payment_method==="paypal"?"PayPal":"Barzahlung")+" · "+(saved.payment_status==="paid"?"Bezahlt":"Ausstehend");
   el("booking-reference").textContent=saved.reference;

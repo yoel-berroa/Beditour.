@@ -123,6 +123,7 @@
           }
         }
       }else{
+        if(body.transport==='own')$('bt-detail').textContent+='\nElegiste ir por tu cuenta al muelle. Punto de encuentro: el muelle (te confirmamos la hora exacta).';
         const pp=$('bt-pay-online');
         pp.hidden=!saved.paypal_link;
         if(saved.paypal_link){

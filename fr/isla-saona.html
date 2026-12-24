@@ -256,6 +256,7 @@ form.addEventListener("submit",async event=>{
   const confirmed=saved.reservation_status==="confirmed"&&(!saved.paypal_link||saved.payment_status==="paid"), statusLabel=saved.paypal_link&&saved.payment_status!=="paid"?"Paiement en attente":({confirmed:"Confirmée",pending:"En attente de confirmation",cancelled:"Annulée",completed:"Terminée"})[saved.reservation_status]||"Statut à vérifier";
   el("booking-success-title").textContent=confirmed?"Réservation confirmée":"Réservation enregistrée";
   el("booking-success-message").textContent=confirmed?"Les places du groupe sont réservées. Conservez votre code.":"Vérifiez le statut de réservation. Gardez le code.";
+  if(payload.transport==="own")el("booking-success-message").textContent+="\nVous avez choisi de vous rendre au quai par vos propres moyens. Point de rencontre : le quai (nous vous confirmerons l’heure exacte).";
   el("booking-saved-status").textContent=statusLabel;
   el("booking-saved-payment").textContent=(payload.payment_method==="card"?"Carte":payload.payment_method==="paypal"?"PayPal":"Espèces")+" · "+(saved.payment_status==="paid"?"Payé":"En attente");
   el("booking-reference").textContent=saved.reference;

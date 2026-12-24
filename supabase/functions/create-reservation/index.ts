@@ -112,7 +112,10 @@ Deno.serve(async(req:Request)=>{
      if(!r.ok)throw {status:r.status,code:data?.code,issue:data?.message};
      return data;
    };
-   const info={...price,late_token,excursion_date,customer_name,email,whatsapp,pickup,notes,payment_method};
+   const ownPier=!boat&&b.transport==="own";
+   const pickupFinal=ownPier?"Muelle · punto de encuentro (hora exacta por confirmar)":pickup;
+   const notesFinal=ownPier?((notes?notes+" · ":"")+"Hotel indicado por el cliente: "+pickup):notes;
+   const info={...price,late_token,excursion_date,customer_name,email,whatsapp,pickup:pickupFinal,notes:notesFinal,payment_method};
    const replay=async()=>{
      const [saved]=await db({request_id:"eq."+request_id,select:"*",limit:"1"});
      if(!saved)return null;

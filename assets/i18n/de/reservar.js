@@ -123,6 +123,7 @@
           }
         }
       }else{
+        if(body.transport==='own')$('bt-detail').textContent+="\nDu hast gewählt, selbst zum Hafen zu kommen. Treffpunkt: der Hafen (wir bestätigen dir die genaue Uhrzeit).";
         const pp=$('bt-pay-online');
         pp.hidden=!saved.paypal_link;
         if(saved.paypal_link){
