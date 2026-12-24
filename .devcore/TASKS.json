@@ -896,5 +896,29 @@
     ],
     "actualizada": "2026-12-24T08:55:00-04:00",
     "siguiente_accion": "Observar el primer pago retenido legítimo de punta a punta."
+  },
+  {
+    "id": "SEC-AUDIT",
+    "modulo": "security",
+    "descripcion": "Auditoria de seguridad automatica de la web",
+    "prioridad": "Alta",
+    "estado": "Desplegada",
+    "dependencias": [],
+    "archivos": [
+      "supabase/functions/security-audit/index.ts",
+      "tests/seguridad-fuzz.mjs",
+      "tests/seguridad-audit.mjs",
+      ".github/beditours-notifications/dispatcher.ts",
+      "supabase/functions/create-reservation/index.ts"
+    ],
+    "criterios_aceptacion": [
+      "Fuzzer en CI sin brechas; auditoria suave pasa en vivo; aviso semanal; sin crear reservas ni afectar a clientes"
+    ],
+    "pruebas_requeridas": [
+      "tests/seguridad-fuzz.mjs y tests/seguridad-audit.mjs; ejecucion real de /seguridad"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-24T10:45:00-04:00",
+    "siguiente_accion": "Correr /seguridad en Telegram y revisar el primer reporte. Pendiente: activar en el panel de Supabase la proteccion de contrasenas filtradas (gratis)."
   }
 ]

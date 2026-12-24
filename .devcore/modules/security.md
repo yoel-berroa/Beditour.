@@ -6,6 +6,6 @@
 **Dependencias:** infrastructure; APIs: Supabase Auth.
 **Configuración/automatización:** Sin cron propio; rutas: Interno.
 **Tablas:** beditour_private.admin_emails, bt_devcore.snapshot.
-**Pruebas disponibles:** tests/social.mjs, tests/devcore-telegram.mjs, tests/devcore-ui.mjs (resultados en TEST_STATUS.json).
+**Pruebas disponibles:** tests/seguridad-fuzz.mjs, tests/seguridad-audit.mjs, tests/social.mjs, tests/devcore-telegram.mjs, tests/devcore-ui.mjs (resultados en TEST_STATUS.json).
 **Pendientes / problemas:** OP-09
 **Documentación existente:** supabase/README.md, supabase/SOCIAL.md; no duplicar procedimientos. Consultar DECISIONS.md solo si corresponde.

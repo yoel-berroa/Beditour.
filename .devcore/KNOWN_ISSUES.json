@@ -119,6 +119,16 @@
       "id": "AI4-CATALOGO-LIVE",
       "estado": "Resuelta",
       "descripcion": "Ciclos posteriores correctos y lectura diaria de Search Console con datos."
+    },
+    {
+      "id": "SEC-PWNED",
+      "descripcion": "Proteccion de contrasenas filtradas (HaveIBeenPwned) desactivada en Supabase Auth. Activarla en el panel: Authentication. Gratis. Solo afecta el acceso del propietario.",
+      "estado": "Abierta"
+    },
+    {
+      "id": "SEC-CLON",
+      "descripcion": "Pruebas agresivas sin limite requieren un clon en ambiente de prueba (rama de Supabase), que tiene costo por hora; presupuesto US$0. Pendiente decision del propietario. Mientras tanto: fuzzer aislado + auditoria suave en vivo.",
+      "estado": "Abierta"
     }
   ],
   "ultima_revision_samana": {

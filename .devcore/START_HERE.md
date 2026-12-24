@@ -2,7 +2,7 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-24T10:46:22-04:00
+- Memoria: 2026-12-24T10:47:40-04:00
 - Último avance: Chofer: el texto lleva todos los detalles del pago (total, método, pagado, pendiente y si debe cobrar) y de la excursión (vehículos, programas de delfines, embarcación). El bot y el panel enseñan primero qué hay y qué falta; el texto se genera cuando el propietario confirma. Si después cambia hora, lugar o habitación,…
 - Avances anteriores (detalle en CHANGELOG.md):
   - 2026-12-24 · Reservas: número de habitación opcional en las nueve fichas y seis idiomas (columna room). Sale en el aviso a…
@@ -11,7 +11,7 @@ Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español 
   - 2026-12-24 · Recogida: el propietario elige lobby o entrada principal (bot y panel); va en el mensaje al cliente en seis i…
   - 2026-12-24 · DEV CORE se actualiza sola: `refresh` saca el estado del historial y de Git, `inicio` avisa de cambios sin an…
   - 2026-12-24 · Bot: «De dónde vienen los clientes» (menú y /canales) con reservas, pagadas y dinero recibido por canal en 7…
-- Base Git comprobada: `4ebb70d8cac9334a7bedb1edcfada8daaaf1d1fa` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `0b2a4f26b7afd5a834cfecd5e98929da5a6841fa` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: RES-ORIGEN — Confirmar «¿Cómo nos encontraste?» con la primera reserva real
 - Acción exacta: Tras la primera reserva real, comprobar found_via, el aviso de Telegram y /canales. El primer resumen semanal sale el lunes 28-dic a las 8:00.
