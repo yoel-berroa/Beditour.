@@ -91,6 +91,7 @@
     const note=$('bt-status');
     if(!/^\+[1-9]\d{6,14}$/.test(body.whatsapp)){note.textContent="Ländervorwahl angeben. Beispiel: +1 809 000 0000.";$('bt-phone').focus();return}
     if(body.customer_name.split(/\s+/).length<2){note.textContent="Vor- und Nachnamen eingeben.";$('bt-name').focus();return}
+    if(window.btTransport&&!window.btTransport()){note.textContent="Wähle, wie du zum Hafen kommst, um fortzufahren.";const bt=document.querySelector('input[name="transport"]');if(bt)bt.focus();return}
     if(boat){body.notes+='\nDestino: '+data.get('destino');body.policy_accepted=$('bt-policy').checked}
     const signature=JSON.stringify(body);
     if(!last||signature!==last.signature)last={signature,id:crypto.randomUUID()};

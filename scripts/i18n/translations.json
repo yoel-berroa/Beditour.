@@ -12363,6 +12363,13 @@
       "pt": "\\nVocê escolheu ir ao cais por conta própria. Ponto de encontro: o cais (confirmaremos a hora exata).",
       "it": "\\nHai scelto di raggiungere il molo per conto tuo. Punto d’incontro: il molo (ti confermeremo l’ora esatta).",
       "de": "\\nDu hast gewählt, selbst zum Hafen zu kommen. Treffpunkt: der Hafen (wir bestätigen dir die genaue Uhrzeit)."
+    },
+    "Elige cómo llegas al muelle para continuar.": {
+      "en": "Choose how you’ll get to the dock to continue.",
+      "fr": "Choisissez comment vous rendre au quai pour continuer.",
+      "pt": "Escolha como vai chegar ao cais para continuar.",
+      "it": "Scegli come raggiungere il molo per continuare.",
+      "de": "Wähle, wie du zum Hafen kommst, um fortzufahren."
     }
   }
 }
