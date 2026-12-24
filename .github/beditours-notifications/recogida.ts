@@ -10,10 +10,11 @@ const T={
  pt:["Seu horário de saída do hotel","Olá, {n}. Aqui é a Beditours. Vamos buscar você para {t} no dia {d} às {h}.","Seu horário de saída mudou","Olá, {n}. Aqui é a Beditours. O horário em que vamos buscar você para {t} no dia {d} mudou: o novo horário é {h}, em vez de {o}.","Local: {p}. Por favor, esteja pronto alguns minutos antes."],
  it:["Il tuo orario di prelievo","Ciao {n}, siamo Beditours. Il prelievo per {t} del {d} è alle {h}.","Il tuo orario di prelievo è cambiato","Ciao {n}, siamo Beditours. L’orario del prelievo per {t} del {d} è cambiato: il nuovo orario è {h} invece di {o}.","Luogo: {p}. Ti chiediamo di essere pronto qualche minuto prima."],
  de:["Ihre Abholzeit","Hallo {n}, hier ist Beditours. Ihre Abholung für {t} am {d} ist um {h}.","Ihre Abholzeit hat sich geändert","Hallo {n}, hier ist Beditours. Die Abholzeit für {t} am {d} hat sich geändert: Die neue Zeit ist {h} statt {o}.","Ort: {p}. Bitte seien Sie ein paar Minuten früher bereit."]};
+const spots={lobby:{es:"en el lobby",en:"in the lobby",fr:"dans le lobby",pt:"no lobby",it:"nella lobby",de:"in der Lobby"},entrance:{es:"en la entrada principal",en:"at the main entrance",fr:"à l’entrée principale",pt:"na entrada principal",it:"all’ingresso principale",de:"am Haupteingang"}};
 const lang=x=>Object.hasOwn(T,x.lang||"")?x.lang:"es";
 export const clock=t=>{const [h,m]=String(t).split(":");return (h%12||12)+":"+m+(h<12?" AM":" PM")};
 const changed=x=>!!x.old&&x.old.slice(0,5)!==x.time.slice(0,5);
-export const pickupText=x=>{const w=T[lang(x)];return (w[changed(x)?3:1]+(x.place?" "+w[4]:"")).replace(/\{([ntdhop])\}/g,(_,k)=>({n:clean(x.customer,80),t:boats[x.tour]?.[lang(x)]||clean(x.tour),d:x.date.split("-").reverse().join("/"),h:clock(x.time),o:x.old?clock(x.old):"",p:clean(x.place,200)})[k])};
+export const pickupText=x=>{const w=T[lang(x)];return (w[changed(x)?3:1]+(x.place?" "+w[4]:"")).replace(/\{([ntdhop])\}/g,(_,k)=>({n:clean(x.customer,80),t:boats[x.tour]?.[lang(x)]||clean(x.tour),d:x.date.split("-").reverse().join("/"),h:clock(x.time),o:x.old?clock(x.old):"",p:clean(x.place,200)+(spots[x.spot]?", "+spots[x.spot][lang(x)]:"")})[k])};
 export function pickupWhatsapp(x){
  const d=String(x.phone||"").replace(/\D/g,"");
  return x.consent&&d.length>=8&&d.length<=15?"https://wa.me/"+d+"?text="+encodeURIComponent(pickupText(x)):null;

@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-24 · Recogida: el propietario elige lobby o entrada principal (bot y panel); va en el mensaje al cliente en seis idiomas. Botón «Copiar datos de la reserva» para el chofer cuando ya hay hora (bot, con envío por WhatsApp, y panel). Función bt_notify_driver: sin precio, correo ni notas internas. Delfines conserva el punto de su hoja. Prueba: tests/chofer.mjs. Falta que el propietario lo pruebe con una reserva real.
 - 2026-12-24 · DEV CORE se actualiza sola: `refresh` saca el estado del historial y de Git, `inicio` avisa de cambios sin anotar y cada cambio en main copia la memoria al panel y al bot (función devcore-sync, sin secretos en GitHub). Tareas y problemas revisados con datos reales.
 - 2026-12-24 · Bot: «De dónde vienen los clientes» (menú y /canales) con reservas, pagadas y dinero recibido por canal en 7 días, 30 días o todo; los lunes sale solo tras el informe de las 8:00. Función bt_notify_channels, solo sumas. Prueba: tests/canales.mjs.
 - 2026-12-24 · Reservas: pregunta opcional «¿Cómo nos encontraste?» en las nueve fichas y seis idiomas (Facebook, Instagram, TikTok, amigo, búsqueda en Google, Google Maps, ChatGPT, Claude u otra con texto). Columnas found_via y found_note; se ve en el panel y en los avisos al propietario. Un valor ajeno se ignora y nunca impide reservar. Prueba: tests/como-nos-encontro.mjs.

@@ -314,16 +314,31 @@ function ntRecord(r){
    const contact=input('Contactado · '+ntTime(c.contacted),'checkbox',c.contacted);
    const time=input('Recogida (hora RD)','time',c.pickup_time?.slice(0,5));
    const meeting=input('Punto confirmado','text',c.meeting,200);
-   if(r.dolphin)time.disabled=meeting.disabled=true;
+   const spotLabel=mk('label','','Lugar de recogida'),spot=mk('select');
+   for(const [v,t] of [['','Sin indicar'],['lobby','Lobby del hotel'],['entrance','Entrada principal del hotel']]){const o=mk('option','',t);o.value=v;spot.append(o)}
+   spot.value=c.pickup_spot||'';spotLabel.append(spot);group.append(spotLabel);
+   if(r.dolphin)time.disabled=meeting.disabled=spot.disabled=true;
    const memo=input('Observaciones internas','text',c.memo,800);
    const save=mk('button','primary','Guardar seguimiento'),status=mk('p','small');
    save.type='button';save.onclick=async()=>{
     save.disabled=true;try{
-     await ntCall({op:'edit',ref:r.reference,contact:contact.checked,time:time.value,meeting:meeting.value,memo:memo.value,rev:c.rev||0});
+     await ntCall({op:'edit',ref:r.reference,contact:contact.checked,time:time.value,meeting:meeting.value,spot:spot.value,memo:memo.value,rev:c.rev||0});
      await read();body.prepend(mk('p','small','Seguimiento guardado.'));
     }catch{status.textContent='No se guardó. Vuelve a abrir la ficha para comprobar si hubo cambios.';save.disabled=false}
    };
    body.append(group,save,status);
+   if(c.pickup_time){
+    const copy=mk('button','secondary','📋 Copiar datos de la reserva'),info=mk('p','small');copy.type='button';copy.style.marginTop='10px';
+    const load=()=>api('/rest/v1/rpc/bt_notify_driver',{method:'POST',body:{p:{ref:r.reference}},token:session});
+    // El iPhone solo deja copiar si el texto se entrega dentro del mismo toque; por eso se pide antes.
+    let ready=load().catch(()=>null);
+    copy.onclick=async()=>{
+     const x=await ready;if(!x){info.textContent='No se pudieron leer los datos. Vuelve a pulsar.';ready=load().catch(()=>null);return}
+     try{await navigator.clipboard.writeText(x.text);info.textContent=['Datos copiados. Pégalos en el WhatsApp del chofer.',...(x.warn||[]),x.due?'Falta cobrar US$'+x.due+' en efectivo (no va en el texto).':''].filter(Boolean).join(' ')}
+     catch{const box=mk('textarea');box.value=x.text;box.readOnly=true;box.rows=12;box.style.width='100%';info.replaceChildren('Mantén pulsado el texto para copiarlo.',box);box.select()}
+    };
+    body.append(copy,info);
+   }
    if(!d.jobs)body.append(mk('p','small','Sin envíos del nuevo sistema.'));
    for(const j of d.jobs||[]){
     const sub=mk('details',''),label=mk('summary','',ntLabels[j.channel]+(r.dolphin?' · Aviso '+(j.revision+1):'')+' · '+(ntLabels[j.event]||ntLabels[j.state])+' · '+j.attempts+' intento(s)');
