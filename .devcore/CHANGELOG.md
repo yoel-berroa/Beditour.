@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2026-12-24 · Guía diaria: el propietario puede fijar el tema del día en PREGUNTAS_GUIA.md; hoy, «Qué hacer en Punta Cana».
+- 2026-12-24 · Tarea del día 5: se añade la lectura de Google Trends a la de Google Ads.
 - 2026-12-24 · Bot: cada envío dice para qué es (TikTok y WhatsApp, o historia de Instagram); historia vertical lista y enlace para el sticker en mensaje aparte.
 - 2026-12-24 · Facebook: unas tres horas después de cada video sale la foto de la excursión con el botón de reservar.
 - 2026-12-24 · Pagos: recibo al cliente en seis idiomas (en las privadas, uno por el abono y otro por el pago completo), copia al correo del propietario, con número REC- igual al código de la reserva y aviso «Pago recibido» en Telegram al completarse un pago; el efectivo se confirma con un botón en el aviso del check-in o en la reserva.
