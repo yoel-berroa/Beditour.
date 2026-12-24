@@ -84,7 +84,7 @@ const BASE="https://hgiiutdstgqdorvdoyww.supabase.co",KEY="sb_publishable_PeOTc5
 const e=id=>document.getElementById(id);
 let session=null, offset=0, loading=false, capacityState=null,capacityVersion=0,capacityBusy=false;
 const statuses={pending:"Pendiente de confirmación",confirmed:"Confirmada",completed:"Completada",cancelled:"Cancelada"},payments={pending:"Pendiente",paid:"Ejecutado"};
-const cols="room,found_via,found_note,instant,policy_accepted_at,policy_version,dolphin,dolphin_fee,availability,vessel,proposed_date,late,owner_wa_notice,id,reference,paypal_link,paypal_state,paypal_order_id,paypal_capture_id,paypal_received_usd,paypal_received_at,excursion,passenger_count,group_size,hotel_zone,buggy_shift,buggy_double,buggy_family,buggy_kayo,buggy_kayo_family,buggy_atv,whatsapp_opt_in_at,email_notice,whatsapp_notice,excursion_date,origin,adults,children,infants,adult_rate_usd,child_rate_usd,total_usd,customer_name,whatsapp,email,pickup,notes,payment_method,reservation_status,payment_status,created_at,updated_at";
+const cols="room,found_via,found_note,instant,policy_accepted_at,policy_version,dolphin,dolphin_fee,availability,vessel,proposed_date,late,owner_wa_notice,id,reference,paypal_link,paypal_state,paypal_order_id,paypal_capture_id,paypal_received_usd,paypal_received_at,excursion,passenger_count,group_size,hotel_zone,buggy_shift,buggy_double,buggy_family,buggy_kayo,buggy_kayo_family,buggy_atv,jetski_shift,jetski_single,jetski_double,whatsapp_opt_in_at,email_notice,whatsapp_notice,excursion_date,origin,adults,children,infants,adult_rate_usd,child_rate_usd,total_usd,customer_name,whatsapp,email,pickup,notes,payment_method,reservation_status,payment_status,created_at,updated_at";
 function notice(id,message,error=false){e(id).textContent=message;e(id).classList.toggle("error",error)}
 async function api(path,{method="GET",body=null,token=null,prefer=null}={}){
  const headers={apikey:KEY,"Content-Type":"application/json"};
@@ -149,7 +149,7 @@ function mk(tag,cls,text){const node=document.createElement(tag);if(cls)node.cla
 function field(dl,title,value,wide=false){const wrap=mk("div",wide?"wide":"");wrap.append(mk("dt","",title),mk("dd","",value||"—"));dl.append(wrap)}
 function dateLabel(value){const parts=String(value).split("-");if(parts.length===3)return parts[2]+"/"+parts[1]+"/"+parts[0];return value||"—"}
 function selector(title,options,selected){const label=mk("label","",title),s=mk("select");for(const [key,value] of Object.entries(options)){const option=mk("option","",value);option.value=key;option.selected=key===selected;s.append(option)}label.append(s);return {label,s}}
-const tours={'Isla Saona':'isla-saona','Saona Vip 4 playas':'saona-vip-4-playas','Isla Catalina':'isla-catalina','Santo Domingo':'santo-domingo','Samaná':'samana','Buggy':'buggy','Lancha privada':'lancha-privada','Barco privado':'barco-privado'};
+const tours={'Isla Saona':'isla-saona','Saona Vip 4 playas':'saona-vip-4-playas','Isla Catalina':'isla-catalina','Santo Domingo':'santo-domingo','Samaná':'samana','Buggy':'buggy','Jet ski en Cañitas':'jet-ski-punta-cana','Lancha privada':'lancha-privada','Barco privado':'barco-privado'};
 const stages={requested:'Pendiente de disponibilidad',proposed:'Fecha propuesta',approved:'Aprobada · falta el anticipo',secured:'Anticipo verificado',rejected:'Rechazada'};
 const tourField=e('rule-tour'),dayField=e('rule-date'),timeField=e('rule-time');
 let settings=null;
@@ -396,7 +396,8 @@ function card(r){
  field(dl,"Excursión",r.excursion);field(dl,"Fecha",dateLabel(r.excursion_date));
  field(dl,"Salida",r.origin);field(dl,"Cantidad de personas",String(r.passenger_count));
  if(r.group_size==null){field(dl,"9 años en adelante",String(r.adults));field(dl,"4 a 8 / 0 a 3 años",r.children+" / "+r.infants)}
- if(r.policy_accepted_at)field(dl,"Política de cancelación","Aceptada el "+new Date(r.policy_accepted_at).toLocaleString("es-DO",{timeZone:"America/Santo_Domingo"})+" (RD) · versión "+r.policy_version);
+ if(r.policy_accepted_at)field(dl,r.jetski_shift?"Condiciones de edad, peso y seguridad":"Política de cancelación","Aceptada el "+new Date(r.policy_accepted_at).toLocaleString("es-DO",{timeZone:"America/Santo_Domingo"})+" (RD) · versión "+r.policy_version);
+ if(r.jetski_shift){field(dl,"Turno",({1:"8:00 AM",2:"12:00 PM"}[r.jetski_shift])+" en Cañitas · máximo 5 jet ski por turno");field(dl,"Jet ski",[["single",r.jetski_single],["doble",r.jetski_double]].filter(u=>u[1]).map(u=>u[1]+" × "+u[0]).join(" · "));if(r.reservation_status==="pending")field(dl,"Pendiente","Consulta la disponibilidad. Para aceptarla, cambia el estado a Confirmada; el cliente recibe un correo.")}
  if(r.buggy_shift){field(dl,"Turno",r.buggy_shift+" · Recogida "+({1:"7:10 – 8:10 AM",2:"10:10 – 11:10 AM",3:"1:10 – 2:10 PM"}[r.buggy_shift]||""));field(dl,"Vehículos",[["ATV / Four Wheel",r.buggy_atv],["Clásico de tubos",r.buggy_double],["Kayo",r.buggy_kayo],["Familiar de tubos",r.buggy_family],["Kayo familiar",r.buggy_kayo_family]].filter(u=>u[1]).map(u=>u[1]+" × "+u[0]).join(" · "))}
  field(dl,"Hotel o dirección",r.pickup,true);if(r.room)field(dl,"Habitación (la puso el cliente)",r.room);if(r.hotel_zone)field(dl,"Zona",r.hotel_zone,true);
  field(dl,"WhatsApp",r.whatsapp);field(dl,"Correo electrónico",r.email||"No indicado");

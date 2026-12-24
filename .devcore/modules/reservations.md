@@ -34,3 +34,7 @@ Delfines muestra solo la hora de recogida por turno en el selector, el seguimien
 ## SAM-01 · 21 de diciembre de 2026
 
 Samaná cierra las reservas a las 20:00 del día anterior, hora de República Dominicana. Se mantienen los horarios de las otras ocho excursiones. La fuente es beditour_private.cutoffs. El calendario usa la respuesta de saona-availability.
+
+## JET-01 · 24 de diciembre de 2026
+
+Jet ski en Cañitas. pending = por confirmar, confirmed = aceptada, cancelled = sin disponibilidad. El cupo (5 por día y turno) y el paso a pagable los decide beditour_private.jetski_guard; no duplicar la regla en el cliente. Bot: jetski.ts y bt_notify_jetski. Para probar en SQL, usar tests/jetski.sql dentro de una transacción con ROLLBACK.

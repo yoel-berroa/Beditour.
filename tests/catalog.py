@@ -58,7 +58,7 @@ if '...excursionPages' in routes_literal:
  excursion_literal=re.search(r'const excursionPages=(\[.*?\]);',Path('supabase/functions/growth-cycle/optimizer.ts').read_text())[1]
  routes_literal=routes_literal.replace('...excursionPages',excursion_literal[1:-1])
 # Los precios para buscadores deben coincidir con los que ve el cliente.
-for name in ['isla-saona','saona-vip-4-playas','isla-catalina','santo-domingo','samana','buggy','lancha-privada','barco-privado','delfines-punta-cana']:
+for name in ['isla-saona','saona-vip-4-playas','isla-catalina','santo-domingo','samana','buggy','jet-ski-punta-cana','lancha-privada','barco-privado','delfines-punta-cana']:
  for prefix in ['/',*('/'+l+'/' for l in langs[1:])]:
   p=pages[prefix+name];nodes=[n for d in map(json.loads,re.findall(r'<script type="application/ld\+json">(.*?)</script>',p.s,re.S)) for n in d.get('@graph',[d])]
   trip=next(n for n in nodes if n['@type']=='TouristTrip');product=next(n for n in nodes if n['@type']=='Product')

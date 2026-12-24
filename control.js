@@ -37,7 +37,7 @@
   };
   for(const [key,label,fmt] of choices){const b=node("button",label);b.type="button";b.dataset.key=key;b.addEventListener("click",()=>change(key,fmt));buttons.append(b)}change("reservations",num)
  }
- const pageName=p=>({"/":"Inicio","/guias":"Guías","/isla-saona":"Isla Saona","/saona-vip-4-playas":"Saona VIP 4 playas","/isla-catalina":"Isla Catalina","/santo-domingo":"Santo Domingo","/samana":"Samaná","/buggy":"Buggy","/delfines-punta-cana":"Delfines","/barco-privado":"Barco privado","/lancha-privada":"Lancha privada"})[p]||String(p).replace(/^\/guia-/,"Guía: ").replaceAll("-"," ");
+ const pageName=p=>({"/":"Inicio","/guias":"Guías","/isla-saona":"Isla Saona","/saona-vip-4-playas":"Saona VIP 4 playas","/isla-catalina":"Isla Catalina","/santo-domingo":"Santo Domingo","/samana":"Samaná","/buggy":"Buggy","/jet-ski-punta-cana":"Jet ski","/delfines-punta-cana":"Delfines","/barco-privado":"Barco privado","/lancha-privada":"Lancha privada"})[p]||String(p).replace(/^\/guia-/,"Guía: ").replaceAll("-"," ");
  function visitsSection(root,v,sales,from){
   const covered=Boolean(from&&v.started&&from>=v.started);
   const n=section(root,"Visitas a la web"),t=v.total||{};

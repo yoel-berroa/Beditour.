@@ -2,7 +2,7 @@
   const $ = id => document.getElementById(id);
   const panel=$('bt-panel'), form=$('bt-form'), start=$('bt-start'), submit=$('bt-submit');
   const tour=panel.dataset.tour, title=document.querySelector('main h1').textContent.trim();
-  const boat=tour==='lancha-privada'||tour==='barco-privado', buggy=tour==='buggy';
+  const boat=tour==='lancha-privada'||tour==='barco-privado', buggy=tour==='buggy', jet=tour==='jet-ski-punta-cana';
   const people=$('bt-count'), date=boat?$('date'):$('bt-date'), pickup=boat?$('hotel'):$('bt-pickup');
   // Lancha: desde pasado mañana se paga el anticipo directamente. Para mañana se comprueba la disponibilidad.
   const directDay=()=>{
@@ -16,7 +16,7 @@
   }
   function buttonText(){
     if(boat&&directDay())return "Reservar e pagar 40%";
-    if(boat)return "Solicitar disponibilidade";
+    if(boat||jet)return "Solicitar disponibilidade";
     const method=form.querySelector('input[name="payment_method"]:checked')?.value;
     return method==='card'?"Reservar e pagar com cartão":method==='paypal'?"Reservar e continuar para PayPal":"Confirmar reserva";
   }
@@ -29,7 +29,7 @@
   const controls=$('saona');
   const quote=()=>{
     const q=calc();
-    const info={tour,origin:boat?'Bayahibe':buggy?'Punta Cana':$('origin').value};
+    const info={tour,origin:boat?'Bayahibe':buggy||jet?'Punta Cana':$('origin').value};
     let detail, valid=true;
     if(boat){
       const index=Array.from(document.querySelectorAll('input[name="group-size"]')).findIndex(o=>o.checked);
@@ -45,6 +45,10 @@
       valid=q.ok;
       Object.assign(info,{group_size:people.valueAsNumber,buggy_shift:Number(q.turno),buggy_double:q.vehicles.double,buggy_family:q.vehicles.family,buggy_kayo:q.vehicles.kayo,buggy_kayo_family:q.vehicles.kayo_family,buggy_atv:q.vehicles.atv});
       detail="Turno "+(q.turno?q.turno+' · '+q.range:"a selecionar")+" · Veículos: "+(q.list||'0');
+    }else if(jet){
+      valid=q.ok;
+      Object.assign(info,{jetski_shift:Number(q.turno),jetski_single:q.units.single,jetski_double:q.units.double});
+      detail="Turno "+(q.range||"a selecionar")+' · '+(q.list||'0')+" · Pessoas: "+q.people;
     }else{
       valid=q.valid;
       Object.assign(info,{adults:counts.adult,children:counts.child,infants:counts.baby});
@@ -58,7 +62,7 @@
     if(boat){explain();submit.textContent=buttonText()}
     const {valid}=quote();
     start.disabled=!valid;submit.disabled=!valid||date.validity.customError;
-    $('bt-status').textContent=valid?'':(buggy?"Escolha um turno e pelo menos um veículo acima.":"Revise as quantidades de passageiros.");
+    $('bt-status').textContent=valid?'':(jet?"Escolha um turno e pelo menos um jet ski acima.":buggy?"Escolha um turno e pelo menos um veículo acima.":"Revise as quantidades de passageiros.");
   }
   function show(){
     panel.hidden=false;
@@ -93,6 +97,7 @@
     if(body.customer_name.split(/\s+/).length<2){note.textContent="Digite nome e sobrenome.";$('bt-name').focus();return}
     if(window.btTransport&&!window.btTransport()){note.textContent="Escolha como vai chegar ao cais para continuar.";const bt=document.querySelector('input[name="transport"]');if(bt)bt.focus();return}
     if(boat){body.notes+='\nDestino: '+data.get('destino');body.policy_accepted=$('bt-policy').checked}
+    if(jet)body.policy_accepted=$('bt-policy').checked;
     const signature=JSON.stringify(body);
     if(!last||signature!==last.signature)last={signature,id:crypto.randomUUID()};
     busy=true;note.textContent='';submit.textContent="Registrando…";
@@ -124,6 +129,7 @@
           }
         }
       }else{
+        if(jet)$('bt-detail').textContent+="\nVocê não pagou nada. Verificamos a disponibilidade e respondemos.";
         if(body.transport==='own')$('bt-detail').textContent+="\nVocê escolheu ir ao cais por conta própria. Ponto de encontro: o cais (confirmaremos a hora exata).";
         const pp=$('bt-pay-online');
         pp.hidden=!saved.paypal_link;
@@ -134,10 +140,10 @@
         }
       }
       $('bt-contact').href='https://wa.me/18299772410?text='+encodeURIComponent('Hola, Beditour. Quiero dar seguimiento a mi reserva '+saved.reference+' de '+tourName+'.');
-      form.hidden=true;$('bt-receipt').hidden=false;start.textContent=boat?"Ver minha solicitação":"Ver minha reserva";
+      form.hidden=true;$('bt-receipt').hidden=false;start.textContent=boat||jet?"Ver minha solicitação":"Ver minha reserva";
       show();
       if(direct)location.assign('/pt/pago?paso=anticipo#'+saved.paypal_link);
-      if(!boat&&['card','paypal'].includes(body.payment_method))window.btStartOnline?.(saved,body.payment_method);
+      if(!boat&&!jet&&['card','paypal'].includes(body.payment_method))window.btStartOnline?.(saved,body.payment_method);
     }catch{note.textContent="Não sabemos se salvou. Tente com os mesmos dados para evitar duplicatas."}
     finally{busy=false;enabled.forEach(n=>n.disabled=false);submit.textContent=buttonText();if(done){controls.querySelectorAll('input,button,select').forEach(n=>n.disabled=n!==start)}else updateAfterFailure()}
   });

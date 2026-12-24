@@ -129,6 +129,11 @@
       "id": "SEC-CLON",
       "descripcion": "Pruebas agresivas sin limite requieren un clon en ambiente de prueba (rama de Supabase), que tiene costo por hora; presupuesto US$0. Pendiente decision del propietario. Mientras tanto: fuzzer aislado + auditoria suave en vivo.",
       "estado": "Abierta"
+    },
+    {
+      "id": "PRECIOS-BAYAHIBE",
+      "descripcion": "La restriccion beditour_pricing no acepta los importes que calcula create-reservation en Bayahibe (Saona y VIP +30, Catalina +40 o sin suplemento al muelle) ni Saona desde Santo Domingo por cuenta propia: esas reservas fallan al guardar. Comprobado con inserciones revertidas. Falta autorizacion del propietario para corregirlo.",
+      "estado": "Abierta"
     }
   ],
   "ultima_revision_samana": {

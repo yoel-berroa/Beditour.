@@ -9869,6 +9869,531 @@
       "pt": "Se você já está hospedado",
       "it": "Se sei già in hotel",
       "de": "Falls Sie schon eingecheckt haben"
+    },
+    "/ jet ski": {
+      "en": "/ jet ski",
+      "fr": "/ jet ski",
+      "pt": "/ jet ski",
+      "it": "/ moto d’acqua",
+      "de": "/ Jetski"
+    },
+    "1 persona": {
+      "en": "1 person",
+      "fr": "1 personne",
+      "pt": "1 pessoa",
+      "it": "1 persona",
+      "de": "1 Person"
+    },
+    "12:00 PM en Cañitas": {
+      "en": "12:00 PM in Cañitas",
+      "fr": "12:00 PM à Cañitas",
+      "pt": "12:00 PM em Cañitas",
+      "it": "12:00 PM a Cañitas",
+      "de": "12:00 PM in Cañitas"
+    },
+    "2 horas en el agua": {
+      "en": "2 hours on the water",
+      "fr": "2 heures sur l’eau",
+      "pt": "2 horas na água",
+      "it": "2 ore in acqua",
+      "de": "2 Stunden auf dem Wasser"
+    },
+    "2 turnos diarios": {
+      "en": "2 daily time slots",
+      "fr": "2 créneaux par jour",
+      "pt": "2 turnos diários",
+      "it": "2 turni al giorno",
+      "de": "2 Termine täglich"
+    },
+    "8:00 AM en Cañitas": {
+      "en": "8:00 AM in Cañitas",
+      "fr": "8:00 AM à Cañitas",
+      "pt": "8:00 AM em Cañitas",
+      "it": "8:00 AM a Cañitas",
+      "de": "8:00 AM in Cañitas"
+    },
+    "A toda velocidad": {
+      "en": "At full speed",
+      "fr": "À pleine vitesse",
+      "pt": "A toda velocidade",
+      "it": "A tutta velocità",
+      "de": "Mit voller Fahrt"
+    },
+    "Actividad en Cañitas: 8:00 AM · 12:00 PM": {
+      "en": "Activity in Cañitas: 8:00 AM · 12:00 PM",
+      "fr": "Activité à Cañitas : 8:00 AM · 12:00 PM",
+      "pt": "Atividade em Cañitas: 8:00 AM · 12:00 PM",
+      "it": "Attività a Cañitas: 8:00 AM · 12:00 PM",
+      "de": "Aktivität in Cañitas: 8:00 AM · 12:00 PM"
+    },
+    "Agregar Jet ski doble": {
+      "en": "Add double jet ski",
+      "fr": "Ajouter un jet ski double",
+      "pt": "Adicionar jet ski duplo",
+      "it": "Aggiungi moto d’acqua doppia",
+      "de": "Doppel-Jetski hinzufügen"
+    },
+    "Agregar Jet ski single": {
+      "en": "Add single jet ski",
+      "fr": "Ajouter un jet ski solo",
+      "pt": "Adicionar jet ski individual",
+      "it": "Aggiungi moto d’acqua singola",
+      "de": "Einzel-Jetski hinzufügen"
+    },
+    "Quitar Jet ski doble": {
+      "en": "Remove double jet ski",
+      "fr": "Retirer un jet ski double",
+      "pt": "Remover jet ski duplo",
+      "it": "Rimuovi moto d’acqua doppia",
+      "de": "Doppel-Jetski entfernen"
+    },
+    "Quitar Jet ski single": {
+      "en": "Remove single jet ski",
+      "fr": "Retirer un jet ski solo",
+      "pt": "Remover jet ski individual",
+      "it": "Rimuovi moto d’acqua singola",
+      "de": "Einzel-Jetski entfernen"
+    },
+    "Ahora no pagas nada. Primero comprobamos que haya disponibilidad.": {
+      "en": "You pay nothing now. First we check that there is availability.",
+      "fr": "Vous ne payez rien maintenant. Nous vérifions d’abord la disponibilité.",
+      "pt": "Você não paga nada agora. Primeiro verificamos se há disponibilidade.",
+      "it": "Adesso non paghi nulla. Prima controlliamo che ci sia disponibilità.",
+      "de": "Sie zahlen jetzt nichts. Zuerst prüfen wir die Verfügbarkeit."
+    },
+    "Cayo de los Pájaros y La Bocaina": {
+      "en": "Cayo de los Pájaros and La Bocaina",
+      "fr": "Cayo de los Pájaros et La Bocaina",
+      "pt": "Cayo de los Pájaros e La Bocaina",
+      "it": "Cayo de los Pájaros e La Bocaina",
+      "de": "Cayo de los Pájaros und La Bocaina"
+    },
+    "Condiciones y restricciones": {
+      "en": "Conditions and restrictions",
+      "fr": "Conditions et restrictions",
+      "pt": "Condições e restrições",
+      "it": "Condizioni e restrizioni",
+      "de": "Bedingungen und Einschränkungen"
+    },
+    "Conduce un jet ski 2 horas por Cayo de los Pájaros y La Bocaina, con parada en una piscina natural. Transporte desde Punta Cana, snack y guías. Desde US$190.": {
+      "en": "Ride a jet ski for 2 hours past Cayo de los Pájaros and La Bocaina, with a natural pool stop. Transfer from Punta Cana, snack and guides. From US$190.",
+      "fr": "Pilotez un jet ski 2 heures par Cayo de los Pájaros et La Bocaina, avec arrêt dans une piscine naturelle. Transport depuis Punta Cana, snack et guides. Dès US$190.",
+      "pt": "Pilote um jet ski por 2 horas em Cayo de los Pájaros e La Bocaina, com parada em piscina natural. Transporte de Punta Cana, lanche e guias. A partir de US$190.",
+      "it": "Guida una moto d’acqua per 2 ore tra Cayo de los Pájaros e La Bocaina, con sosta in una piscina naturale. Trasporto da Punta Cana, snack e guide. Da US$190.",
+      "de": "2 Stunden Jetski fahren bei Cayo de los Pájaros und La Bocaina, mit Stopp am Naturpool. Transfer ab Punta Cana, Snack und Guides. Ab US$190."
+    },
+    "Conduces tú": {
+      "en": "You drive",
+      "fr": "C’est vous qui pilotez",
+      "pt": "Você pilota",
+      "it": "Guidi tu",
+      "de": "Sie fahren selbst"
+    },
+    "Confirmo que cumplimos la edad mínima y que ningún jet ski llevará más de 125 kg en total, y acepto seguir las instrucciones de los guías.": {
+      "en": "I confirm that we meet the minimum age and that no jet ski will carry more than 125 kg (275.6 lb) in total, and I agree to follow the guides’ instructions.",
+      "fr": "Je confirme que nous respectons l’âge minimum et qu’aucun jet ski ne portera plus de 125 kg au total, et j’accepte de suivre les instructions des guides.",
+      "pt": "Confirmo que cumprimos a idade mínima e que nenhum jet ski levará mais de 125 kg no total, e aceito seguir as instruções dos guias.",
+      "it": "Confermo che rispettiamo l’età minima e che nessuna moto d’acqua porterà più di 125 kg in totale, e accetto di seguire le istruzioni delle guide.",
+      "de": "Ich bestätige, dass wir das Mindestalter erfüllen und kein Jetski mit mehr als insgesamt 125 kg beladen wird, und ich befolge die Anweisungen der Guides."
+    },
+    "Cupo limitado: 5 jet skis por turno": {
+      "en": "Limited places: 5 jet skis per time slot",
+      "fr": "Places limitées : 5 jet skis par créneau",
+      "pt": "Vagas limitadas: 5 jet skis por turno",
+      "it": "Posti limitati: 5 moto d’acqua per turno",
+      "de": "Begrenzte Plätze: 5 Jetskis pro Termin"
+    },
+    "Desliza para ver más videos.": {
+      "en": "Swipe to see more videos.",
+      "fr": "Faites glisser pour voir plus de vidéos.",
+      "pt": "Deslize para ver mais vídeos.",
+      "it": "Scorri per vedere altri video.",
+      "de": "Wischen, um weitere Videos zu sehen."
+    },
+    "Dos horas en mar abierto con parada en una piscina natural. Cupo limitado.": {
+      "en": "Two hours on the open sea with a stop at a natural pool. Limited places.",
+      "fr": "Deux heures en pleine mer avec un arrêt dans une piscine naturelle. Places limitées.",
+      "pt": "Duas horas em mar aberto com parada em uma piscina natural. Vagas limitadas.",
+      "it": "Due ore in mare aperto con sosta in una piscina naturale. Posti limitati.",
+      "de": "Zwei Stunden auf offener See mit Stopp an einem Naturpool. Begrenzte Plätze."
+    },
+    "Dos horas en mar abierto: conduce tu jet ski por Cayo de los Pájaros y La Bocaina, y date un baño en la piscina natural.": {
+      "en": "Two hours on the open sea: ride your jet ski past Cayo de los Pájaros and La Bocaina, and take a dip in the natural pool.",
+      "fr": "Deux heures en pleine mer : pilotez votre jet ski par Cayo de los Pájaros et La Bocaina, et baignez-vous dans la piscine naturelle.",
+      "pt": "Duas horas em mar aberto: pilote seu jet ski por Cayo de los Pájaros e La Bocaina e tome um banho na piscina natural.",
+      "it": "Due ore in mare aperto: guida la tua moto d’acqua tra Cayo de los Pájaros e La Bocaina e fai un bagno nella piscina naturale.",
+      "de": "Zwei Stunden auf offener See: Fahren Sie mit dem Jetski an Cayo de los Pájaros und La Bocaina vorbei und baden Sie im Naturpool."
+    },
+    "Edad mínima para conducir: 16 años. Los menores de edad necesitan un descargo de responsabilidad firmado por su tutor legal.": {
+      "en": "Minimum age to drive: 16. Minors need a liability waiver signed by their legal guardian.",
+      "fr": "Âge minimum pour piloter : 16 ans. Les mineurs doivent présenter une décharge de responsabilité signée par leur tuteur légal.",
+      "pt": "Idade mínima para pilotar: 16 anos. Menores de idade precisam de um termo de responsabilidade assinado pelo responsável legal.",
+      "it": "Età minima per guidare: 16 anni. I minorenni devono avere una liberatoria firmata dal tutore legale.",
+      "de": "Mindestalter zum Fahren: 16 Jahre. Minderjährige benötigen eine vom Erziehungsberechtigten unterschriebene Haftungsfreistellung."
+    },
+    "Edad mínima para participar: 11 años, con un adulto responsable.": {
+      "en": "Minimum age to take part: 11, with a responsible adult.",
+      "fr": "Âge minimum pour participer : 11 ans, avec un adulte responsable.",
+      "pt": "Idade mínima para participar: 11 anos, com um adulto responsável.",
+      "it": "Età minima per partecipare: 11 anni, con un adulto responsabile.",
+      "de": "Mindestalter zur Teilnahme: 11 Jahre, mit einem verantwortlichen Erwachsenen."
+    },
+    "En pareja por mar abierto": {
+      "en": "As a couple on the open sea",
+      "fr": "En couple en pleine mer",
+      "pt": "A dois em mar aberto",
+      "it": "In coppia in mare aperto",
+      "de": "Zu zweit auf offener See"
+    },
+    "Entre las olas": {
+      "en": "Among the waves",
+      "fr": "Au milieu des vagues",
+      "pt": "Entre as ondas",
+      "it": "Tra le onde",
+      "de": "Zwischen den Wellen"
+    },
+    "Envía tu solicitud sin pagar. Comprobamos la disponibilidad y te respondemos. Si hay lugar, aceptamos tu reserva y ahí puedes pagar.": {
+      "en": "Send your request without paying. We check availability and get back to you. If there is room, we accept your booking and you can pay then.",
+      "fr": "Envoyez votre demande sans payer. Nous vérifions la disponibilité et vous répondons. S’il reste de la place, nous acceptons votre réservation et vous pouvez alors payer.",
+      "pt": "Envie seu pedido sem pagar. Verificamos a disponibilidade e respondemos. Se houver vaga, aceitamos sua reserva e então você pode pagar.",
+      "it": "Invia la richiesta senza pagare. Controlliamo la disponibilità e ti rispondiamo. Se c’è posto, accettiamo la prenotazione e a quel punto puoi pagare.",
+      "de": "Senden Sie Ihre Anfrage ohne Zahlung. Wir prüfen die Verfügbarkeit und melden uns. Ist etwas frei, nehmen wir die Buchung an und Sie können dann bezahlen."
+    },
+    "Es la hora de la actividad y dura 2 horas. La recogida es antes: te decimos la hora exacta en tu hotel cuando confirmemos la disponibilidad.": {
+      "en": "This is the activity start time and it lasts 2 hours. Pickup is earlier: we tell you the exact time at your hotel once we confirm availability.",
+      "fr": "C’est l’heure de l’activité, qui dure 2 heures. La prise en charge a lieu avant : nous vous indiquons l’heure exacte à votre hôtel une fois la disponibilité confirmée.",
+      "pt": "Este é o horário da atividade, que dura 2 horas. A saída do hotel é antes: informamos o horário exato quando confirmarmos a disponibilidade.",
+      "it": "È l’orario dell’attività, che dura 2 ore. Il prelievo è prima: ti diciamo l’orario esatto in hotel quando confermiamo la disponibilità.",
+      "de": "Das ist die Startzeit der Aktivität, sie dauert 2 Stunden. Die Abholung ist früher: Die genaue Zeit an Ihrem Hotel nennen wir, sobald die Verfügbarkeit bestätigt ist."
+    },
+    "Es obligatorio cumplir los protocolos de seguridad y las instrucciones de los guías.": {
+      "en": "Following the safety protocols and the guides’ instructions is mandatory.",
+      "fr": "Le respect des consignes de sécurité et des instructions des guides est obligatoire.",
+      "pt": "É obrigatório cumprir os protocolos de segurança e as instruções dos guias.",
+      "it": "È obbligatorio rispettare i protocolli di sicurezza e le istruzioni delle guide.",
+      "de": "Die Sicherheitsvorschriften und die Anweisungen der Guides müssen befolgt werden."
+    },
+    "Grupo de jet skis detenido frente a los manglares": {
+      "en": "Group of jet skis stopped in front of the mangroves",
+      "fr": "Groupe de jet skis à l’arrêt devant les mangroves",
+      "pt": "Grupo de jet skis parado em frente aos manguezais",
+      "it": "Gruppo di moto d’acqua ferme davanti alle mangrovie",
+      "de": "Jetski-Gruppe hält vor den Mangroven"
+    },
+    "Guarda este código. Te avisaremos cuando comprobemos la disponibilidad.": {
+      "en": "Keep this code. We will let you know once we have checked availability.",
+      "fr": "Conservez ce code. Nous vous préviendrons dès que nous aurons vérifié la disponibilité.",
+      "pt": "Guarde este código. Avisaremos quando verificarmos a disponibilidade.",
+      "it": "Conserva questo codice. Ti avviseremo quando avremo controllato la disponibilità.",
+      "de": "Bewahren Sie diesen Code auf. Wir melden uns, sobald wir die Verfügbarkeit geprüft haben."
+    },
+    "Guías especializados": {
+      "en": "Specialized guides",
+      "fr": "Guides spécialisés",
+      "pt": "Guias especializados",
+      "it": "Guide specializzate",
+      "de": "Spezialisierte Guides"
+    },
+    "Hombre conduciendo un jet ski que levanta espuma": {
+      "en": "Man riding a jet ski and kicking up spray",
+      "fr": "Homme pilotant un jet ski dans l’écume",
+      "pt": "Homem pilotando um jet ski que levanta espuma",
+      "it": "Uomo alla guida di una moto d’acqua che solleva schiuma",
+      "de": "Mann fährt einen Jetski mit aufspritzender Gischt"
+    },
+    "Hombre saluda desde su jet ski frente a los manglares": {
+      "en": "Man waving from his jet ski in front of the mangroves",
+      "fr": "Homme saluant depuis son jet ski devant les mangroves",
+      "pt": "Homem acena do seu jet ski em frente aos manguezais",
+      "it": "Uomo saluta dalla sua moto d’acqua davanti alle mangrovie",
+      "de": "Mann grüßt von seinem Jetski vor den Mangroven"
+    },
+    "Hombre sonriente en un jet ski junto a los manglares": {
+      "en": "Smiling man on a jet ski by the mangroves",
+      "fr": "Homme souriant sur un jet ski près des mangroves",
+      "pt": "Homem sorridente em um jet ski junto aos manguezais",
+      "it": "Uomo sorridente su una moto d’acqua vicino alle mangrovie",
+      "de": "Lächelnder Mann auf einem Jetski an den Mangroven"
+    },
+    "Itinerario en jet ski": {
+      "en": "Jet ski itinerary",
+      "fr": "Itinéraire en jet ski",
+      "pt": "Roteiro de jet ski",
+      "it": "Itinerario in moto d’acqua",
+      "de": "Ablauf der Jetski-Tour"
+    },
+    "Jet ski doble": {
+      "en": "Double jet ski",
+      "fr": "Jet ski double",
+      "pt": "Jet ski duplo",
+      "it": "Moto d’acqua doppia",
+      "de": "Doppel-Jetski"
+    },
+    "Jet ski en Cañitas": {
+      "en": "Jet ski in Cañitas",
+      "fr": "Jet ski à Cañitas",
+      "pt": "Jet ski em Cañitas",
+      "it": "Moto d’acqua a Cañitas",
+      "de": "Jetski in Cañitas"
+    },
+    "Jet ski en Cañitas desde Punta Cana, 2 horas en mar abierto | Beditour": {
+      "en": "Jet ski tour from Punta Cana, 2 hours on the open sea in Cañitas | Beditour",
+      "fr": "Jet ski à Cañitas depuis Punta Cana, 2 heures en pleine mer | Beditour",
+      "pt": "Jet ski em Cañitas saindo de Punta Cana, 2 horas em mar aberto | Beditour",
+      "it": "Moto d’acqua a Cañitas da Punta Cana, 2 ore in mare aperto | Beditour",
+      "de": "Jetski-Tour ab Punta Cana, 2 Stunden auf offener See in Cañitas | Beditour"
+    },
+    "Jet ski entre las olas en mar abierto": {
+      "en": "Jet ski among the waves on the open sea",
+      "fr": "Jet ski dans les vagues en pleine mer",
+      "pt": "Jet ski entre as ondas em mar aberto",
+      "it": "Moto d’acqua tra le onde in mare aperto",
+      "de": "Jetski zwischen den Wellen auf offener See"
+    },
+    "Jet ski single": {
+      "en": "Single jet ski",
+      "fr": "Jet ski solo",
+      "pt": "Jet ski individual",
+      "it": "Moto d’acqua singola",
+      "de": "Einzel-Jetski"
+    },
+    "Junto a los manglares": {
+      "en": "By the mangroves",
+      "fr": "Près des mangroves",
+      "pt": "Junto aos manguezais",
+      "it": "Vicino alle mangrovie",
+      "de": "An den Mangroven"
+    },
+    "La excursión incluye": {
+      "en": "The tour includes",
+      "fr": "L’excursion comprend",
+      "pt": "O passeio inclui",
+      "it": "L’escursione include",
+      "de": "Im Ausflug enthalten"
+    },
+    "Las Cañitas e instrucciones de seguridad": {
+      "en": "Las Cañitas and safety briefing",
+      "fr": "Las Cañitas et consignes de sécurité",
+      "pt": "Las Cañitas e instruções de segurança",
+      "it": "Las Cañitas e istruzioni di sicurezza",
+      "de": "Las Cañitas und Sicherheitseinweisung"
+    },
+    "Los guías te explican las normas de seguridad antes de salir al agua.": {
+      "en": "The guides explain the safety rules before you head out on the water.",
+      "fr": "Les guides vous expliquent les règles de sécurité avant le départ sur l’eau.",
+      "pt": "Os guias explicam as normas de segurança antes de entrar na água.",
+      "it": "Le guide ti spiegano le norme di sicurezza prima di partire in acqua.",
+      "de": "Die Guides erklären Ihnen vor der Fahrt die Sicherheitsregeln."
+    },
+    "Navegamos por las aguas del océano Atlántico entre paisajes naturales, siempre con la supervisión de los guías.": {
+      "en": "We ride the Atlantic Ocean through natural scenery, always supervised by the guides.",
+      "fr": "Nous naviguons sur l’océan Atlantique au milieu de paysages naturels, toujours sous la surveillance des guides.",
+      "pt": "Navegamos pelas águas do oceano Atlântico entre paisagens naturais, sempre com a supervisão dos guias.",
+      "it": "Navighiamo nelle acque dell’oceano Atlantico tra paesaggi naturali, sempre con la supervisione delle guide.",
+      "de": "Wir fahren über den Atlantik durch natürliche Landschaften, stets unter Aufsicht der Guides."
+    },
+    "Parada con el grupo": {
+      "en": "A stop with the group",
+      "fr": "Pause avec le groupe",
+      "pt": "Parada com o grupo",
+      "it": "Sosta con il gruppo",
+      "de": "Stopp mit der Gruppe"
+    },
+    "Dos personas en jet ski junto a la costa": {
+      "en": "Two people on a jet ski along the coast",
+      "fr": "Deux personnes en jet ski le long de la côte",
+      "pt": "Duas pessoas de jet ski junto à costa",
+      "it": "Due persone in moto d’acqua lungo la costa",
+      "de": "Zwei Personen auf einem Jetski an der Küste"
+    },
+    "Pareja en un jet ski azul sobre el mar en calma": {
+      "en": "Couple on a blue jet ski on a calm sea",
+      "fr": "Couple sur un jet ski bleu sur une mer calme",
+      "pt": "Casal em um jet ski azul no mar calmo",
+      "it": "Coppia su una moto d’acqua blu sul mare calmo",
+      "de": "Paar auf einem blauen Jetski bei ruhiger See"
+    },
+    "Pareja en un jet ski azul y verde": {
+      "en": "Couple on a blue and green jet ski",
+      "fr": "Couple sur un jet ski bleu et vert",
+      "pt": "Casal em um jet ski azul e verde",
+      "it": "Coppia su una moto d’acqua blu e verde",
+      "de": "Paar auf einem blau-grünen Jetski"
+    },
+    "Pareja en un jet ski blanco y azul": {
+      "en": "Couple on a white and blue jet ski",
+      "fr": "Couple sur un jet ski blanc et bleu",
+      "pt": "Casal em um jet ski branco e azul",
+      "it": "Coppia su una moto d’acqua bianca e blu",
+      "de": "Paar auf einem weiß-blauen Jetski"
+    },
+    "Pareja navegando a velocidad en un jet ski": {
+      "en": "Couple speeding along on a jet ski",
+      "fr": "Couple filant en jet ski",
+      "pt": "Casal em alta velocidade em um jet ski",
+      "it": "Coppia che sfreccia in moto d’acqua",
+      "de": "Paar in schneller Fahrt auf einem Jetski"
+    },
+    "Pareja navegando frente a los manglares": {
+      "en": "Couple riding past the mangroves",
+      "fr": "Couple naviguant devant les mangroves",
+      "pt": "Casal navegando em frente aos manguezais",
+      "it": "Coppia che naviga davanti alle mangrovie",
+      "de": "Paar fährt an den Mangroven vorbei"
+    },
+    "Pareja saludando desde el jet ski": {
+      "en": "Couple waving from the jet ski",
+      "fr": "Couple saluant depuis le jet ski",
+      "pt": "Casal acenando do jet ski",
+      "it": "Coppia che saluta dalla moto d’acqua",
+      "de": "Paar grüßt vom Jetski"
+    },
+    "Pasamos por tu hotel en Punta Cana y vamos a Las Cañitas, a alrededor de 1 hora y 20 minutos por carretera.": {
+      "en": "We pick you up at your hotel in Punta Cana and head to Las Cañitas, about 1 hour and 20 minutes by road.",
+      "fr": "Nous passons à votre hôtel à Punta Cana et partons pour Las Cañitas, à environ 1 h 20 de route.",
+      "pt": "Buscamos você no seu hotel em Punta Cana e vamos para Las Cañitas, a cerca de 1 hora e 20 minutos de estrada.",
+      "it": "Passiamo dal tuo hotel a Punta Cana e andiamo a Las Cañitas, a circa 1 ora e 20 minuti di strada.",
+      "de": "Wir holen Sie an Ihrem Hotel in Punta Cana ab und fahren nach Las Cañitas, etwa 1 Stunde und 20 Minuten."
+    },
+    "Peso máximo: 125 kg (275.6 lb) en total por jet ski, vaya una persona o una pareja.": {
+      "en": "Maximum weight: 125 kg (275.6 lb) in total per jet ski, whether it carries one person or a couple.",
+      "fr": "Poids maximum : 125 kg (275,6 lb) au total par jet ski, pour une personne comme pour un couple.",
+      "pt": "Peso máximo: 125 kg (275,6 lb) no total por jet ski, seja uma pessoa ou um casal.",
+      "it": "Peso massimo: 125 kg (275,6 lb) in totale per moto d’acqua, sia per una persona sia per una coppia.",
+      "de": "Höchstgewicht: insgesamt 125 kg (275,6 lb) pro Jetski, egal ob eine Person oder ein Paar."
+    },
+    "Precios por jet ski": {
+      "en": "Prices per jet ski",
+      "fr": "Prix par jet ski",
+      "pt": "Preços por jet ski",
+      "it": "Prezzi per moto d’acqua",
+      "de": "Preise pro Jetski"
+    },
+    "Recorrido en jet ski single": {
+      "en": "Ride on a single jet ski",
+      "fr": "Balade en jet ski solo",
+      "pt": "Passeio em jet ski individual",
+      "it": "Giro in moto d’acqua singola",
+      "de": "Fahrt auf einem Einzel-Jetski"
+    },
+    "Regreso por la costa": {
+      "en": "Back along the coast",
+      "fr": "Retour par la côte",
+      "pt": "Retorno pela costa",
+      "it": "Ritorno lungo la costa",
+      "de": "Rückfahrt entlang der Küste"
+    },
+    "Seguimos por la costa y pasamos por las afueras del río Catalina hasta volver a Las Cañitas.": {
+      "en": "We continue along the coast and pass by the outskirts of the Catalina River until we are back in Las Cañitas.",
+      "fr": "Nous longeons la côte et passons aux abords de la rivière Catalina jusqu’à Las Cañitas.",
+      "pt": "Seguimos pela costa e passamos pelos arredores do rio Catalina até voltar a Las Cañitas.",
+      "it": "Proseguiamo lungo la costa e passiamo nei pressi del fiume Catalina fino a tornare a Las Cañitas.",
+      "de": "Wir fahren weiter an der Küste entlang, in der Nähe des Flusses Catalina, zurück nach Las Cañitas."
+    },
+    "Selecciona los jet skis": {
+      "en": "Choose the jet skis",
+      "fr": "Choisissez les jet skis",
+      "pt": "Selecione os jet skis",
+      "it": "Seleziona le moto d’acqua",
+      "de": "Jetskis auswählen"
+    },
+    "Snack": {
+      "en": "Snack",
+      "fr": "Snack",
+      "pt": "Lanche",
+      "it": "Snack",
+      "de": "Snack"
+    },
+    "Solicita tu reserva": {
+      "en": "Request your booking",
+      "fr": "Demandez votre réservation",
+      "pt": "Solicite sua reserva",
+      "it": "Richiedi la tua prenotazione",
+      "de": "Buchung anfragen"
+    },
+    "Solicitud enviada": {
+      "en": "Request sent",
+      "fr": "Demande envoyée",
+      "pt": "Pedido enviado",
+      "it": "Richiesta inviata",
+      "de": "Anfrage gesendet"
+    },
+    "Te enviamos el enlace de pago cuando aceptemos tu reserva.": {
+      "en": "We send you the payment link once we accept your booking.",
+      "fr": "Nous vous envoyons le lien de paiement une fois votre réservation acceptée.",
+      "pt": "Enviamos o link de pagamento quando aceitarmos sua reserva.",
+      "it": "Ti inviamo il link di pagamento quando accettiamo la prenotazione.",
+      "de": "Wir senden Ihnen den Zahlungslink, sobald wir Ihre Buchung annehmen."
+    },
+    "Te llevamos de regreso a tu hotel en Punta Cana.": {
+      "en": "We take you back to your hotel in Punta Cana.",
+      "fr": "Nous vous ramenons à votre hôtel à Punta Cana.",
+      "pt": "Levamos você de volta ao seu hotel em Punta Cana.",
+      "it": "Ti riportiamo al tuo hotel a Punta Cana.",
+      "de": "Wir bringen Sie zurück zu Ihrem Hotel in Punta Cana."
+    },
+    "Transporte de ida y vuelta desde tu hotel en Punta Cana": {
+      "en": "Round-trip transfer from your hotel in Punta Cana",
+      "fr": "Transport aller-retour depuis votre hôtel à Punta Cana",
+      "pt": "Transporte de ida e volta do seu hotel em Punta Cana",
+      "it": "Trasporto di andata e ritorno dal tuo hotel a Punta Cana",
+      "de": "Hin- und Rücktransfer ab Ihrem Hotel in Punta Cana"
+    },
+    "US$190 por jet ski": {
+      "en": "US$190 per jet ski",
+      "fr": "US$190 par jet ski",
+      "pt": "US$190 por jet ski",
+      "it": "US$190 per moto d’acqua",
+      "de": "US$190 pro Jetski"
+    },
+    "US$220 por jet ski": {
+      "en": "US$220 per jet ski",
+      "fr": "US$220 par jet ski",
+      "pt": "US$220 por jet ski",
+      "it": "US$220 per moto d’acqua",
+      "de": "US$220 pro Jetski"
+    },
+    "Una pausa en el agua": {
+      "en": "A break on the water",
+      "fr": "Une pause sur l’eau",
+      "pt": "Uma pausa na água",
+      "it": "Una pausa in acqua",
+      "de": "Eine Pause auf dem Wasser"
+    },
+    "Una pausa para darte un baño refrescante y descansar.": {
+      "en": "A break to take a refreshing dip and rest.",
+      "fr": "Une pause pour vous baigner et vous reposer.",
+      "pt": "Uma pausa para um banho refrescante e descanso.",
+      "it": "Una pausa per un bagno rinfrescante e un po’ di riposo.",
+      "de": "Eine Pause für ein erfrischendes Bad und etwas Erholung."
+    },
+    "Videos de la excursión": {
+      "en": "Tour videos",
+      "fr": "Vidéos de l’excursion",
+      "pt": "Vídeos do passeio",
+      "it": "Video dell’escursione",
+      "de": "Videos des Ausflugs"
+    },
+    "Vuelta a tu hotel": {
+      "en": "Back to your hotel",
+      "fr": "Retour à votre hôtel",
+      "pt": "Volta ao seu hotel",
+      "it": "Ritorno al tuo hotel",
+      "de": "Zurück zu Ihrem Hotel"
+    },
+    "por jet ski": {
+      "en": "per jet ski",
+      "fr": "par jet ski",
+      "pt": "por jet ski",
+      "it": "per moto d’acqua",
+      "de": "pro Jetski"
+    },
+    "¿Cómo quieres pagar cuando aceptemos tu reserva?": {
+      "en": "How would you like to pay once we accept your booking?",
+      "fr": "Comment souhaitez-vous payer une fois la réservation acceptée ?",
+      "pt": "Como você quer pagar quando aceitarmos sua reserva?",
+      "it": "Come vuoi pagare quando accettiamo la prenotazione?",
+      "de": "Wie möchten Sie zahlen, sobald wir Ihre Buchung annehmen?"
     }
   },
   "dynamic": {
@@ -12370,6 +12895,41 @@
       "pt": "Escolha como vai chegar ao cais para continuar.",
       "it": "Scegli come raggiungere il molo per continuare.",
       "de": "Wähle, wie du zum Hafen kommst, um fortzufahren."
+    },
+    "Elige un turno y al menos un jet ski arriba.": {
+      "en": "Choose a time slot and at least one jet ski above.",
+      "fr": "Choisissez un créneau et au moins un jet ski ci-dessus.",
+      "pt": "Escolha um turno e pelo menos um jet ski acima.",
+      "it": "Scegli un turno e almeno una moto d’acqua qui sopra.",
+      "de": "Wählen Sie oben einen Termin und mindestens einen Jetski."
+    },
+    "\\nNo has pagado nada. Comprobamos la disponibilidad y te respondemos.": {
+      "en": "\\nYou have not paid anything. We check availability and get back to you.",
+      "fr": "\\nVous n’avez rien payé. Nous vérifions la disponibilité et vous répondons.",
+      "pt": "\\nVocê não pagou nada. Verificamos a disponibilidade e respondemos.",
+      "it": "\\nNon hai pagato nulla. Controlliamo la disponibilità e ti rispondiamo.",
+      "de": "\\nSie haben nichts bezahlt. Wir prüfen die Verfügbarkeit und melden uns."
+    },
+    " · Personas: ": {
+      "en": " · People: ",
+      "fr": " · Personnes : ",
+      "pt": " · Pessoas: ",
+      "it": " · Persone: ",
+      "de": " · Personen: "
+    },
+    "Jet skis: ": {
+      "en": "Jet skis: ",
+      "fr": "Jet skis : ",
+      "pt": "Jet skis: ",
+      "it": "Moto d’acqua: ",
+      "de": "Jetskis: "
+    },
+    " de 5 por turno": {
+      "en": " of 5 per time slot",
+      "fr": " sur 5 par créneau",
+      "pt": " de 5 por turno",
+      "it": " su 5 per turno",
+      "de": " von 5 pro Termin"
     }
   }
 }
