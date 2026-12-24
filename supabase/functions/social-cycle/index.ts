@@ -1,5 +1,5 @@
 import { qaPhoto, qaVideo } from "./fixtures.ts";
-import { makeGraphic,renderDesign } from "./creative.ts";
+import { makeGraphic,makeStory,renderDesign } from "./creative.ts";
 import { makeReel } from "./reel.ts";
 import { videoButtonTests } from "./boton.ts";
 // BEDITOURS SOCIAL AI 1.0: only database-minted tickets, no secrets in responses/logs.
@@ -183,6 +183,8 @@ async function createNext(ticket:string){
   const sent=await sendToOwner(bytes,j.format==="reel",typeof done.caption==="string"?done.caption:"");
   // Anota la entrega para poder borrar el archivo después.
   if(sent)try{await cleanupRPC(ticket,{p_action:"sent",p_path:j.path})}catch{}
+  // Una historia por día de fotos, con la misma imagen en vertical.
+  if(j.format==="graphic")await sendStory(j.design,first,String(done.route||""));
   return {status:"ready",format:j.format,origin:done.origin,bytes:done.bytes,sent};
  }catch{
   try{const r=await editorialRPC(ticket,"fail",{key:j.key,error:"render_or_storage_failed"});if(r?.ok&&uploaded)await storage("/object/"+bucket,"DELETE",JSON.stringify({prefixes:[j.path]}))}catch{}
@@ -225,6 +227,7 @@ async function creativePrivateTests(connections:any[],format:string,sample=false
    if(typeof sign.signedURL!=="string"||!sign.signedURL.startsWith("/object/sign/"+bucket+"/"))throw Error("sign_failure");
    url=env("SUPABASE_URL")+"/storage/v1"+sign.signedURL;
    if(sample)results.push({test:"creative_telegram_"+kind,status:await sendToOwner(bytes,kind==="reel","Ejemplo de prueba · Isla Saona\nReserva en Beditours.com o escríbenos por WhatsApp: +1 829 977 2410.\n#IslaSaona #PuntaCana #RepublicaDominicana #Beditours")?"passed":"failed"});
+   if(sample&&kind==="graphic")results.push({test:"creative_telegram_story",status:await sendStory({...design,title:"Isla Saona"},photo,"/isla-saona")?"passed":"failed"});
    results.push({test:"creative_storage_"+kind,status:"passed",bytes:bytes.length});
   }catch(e){results.push({test:"creative_storage_"+kind,status:"failed",failure:safeErr(e)});return}
   if(kind==="graphic"&&connections.some(c=>c.platform==="facebook"&&c.status==="connected")){
@@ -330,7 +333,7 @@ function telegramTarget(){
  return {token,chat};
 }
 // Descripción en un mensaje aparte: como texto de código y sin protección, Telegram la copia entera con un toque.
-async function sendCopyable(caption:string,title="📋 Descripción. Toca el texto y se copia completo:"){
+async function sendCopyable(caption:string,title="📋 DESCRIPCIÓN PARA TIKTOK Y WHATSAPP. Toca el texto y se copia completo:"){
  const {token,chat}=telegramTarget();if(!token||!chat||!caption.trim())return false;
  const esc=(t:string)=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
  for(let i=0;i<2;i++)try{
@@ -340,17 +343,27 @@ async function sendCopyable(caption:string,title="📋 Descripción. Toca el tex
  return false;
 }
 // Entrega al propietario el archivo descargable para TikTok y los estados de WhatsApp.
-async function sendToOwner(bytes:Uint8Array,video:boolean,caption:string,intro="📲 Para subir a TikTok y estados de WhatsApp. La descripción va abajo, lista para copiar.",keys?:object[][]){
+async function sendToOwner(bytes:Uint8Array,video:boolean,caption:string,intro="📲 PARA TIKTOK Y ESTADO DE WHATSAPP\n"+(video?"Video":"Imagen")+". La descripción va abajo, lista para copiar.",keys?:object[][],name=video?"beditours-video.mp4":"beditours-foto.jpg"){
  const {token,chat}=telegramTarget();if(!token||!chat)return false;
  const form=new FormData();
  form.set("chat_id",chat);
  form.set("caption",intro.slice(0,1020));
  if(keys)form.set("reply_markup",JSON.stringify({inline_keyboard:keys}));
  // La foto va como documento: Telegram no la recomprime y se descarga con toda la calidad.
- form.set(video?"video":"document",new Blob([bytes as BlobPart],{type:video?"video/mp4":"image/jpeg"}),video?"beditours-video.mp4":"beditours-foto.jpg");
+ form.set(video?"video":"document",new Blob([bytes as BlobPart],{type:video?"video/mp4":"image/jpeg"}),name);
  try{const r=await fetch("https://api.telegram.org/bot"+token+(video?"/sendVideo":"/sendDocument"),{method:"POST",body:form,signal:AbortSignal.timeout(45000)});if(!r.ok)return false}catch{return false}
  if(caption.trim()&&!await sendCopyable(caption))await telegramNote("No se pudo enviar la descripción del último archivo. Está en el menú de redes del bot.");
  return true;
+}
+// Historia de Instagram: Meta no deja poner el sticker de enlace por sistema; el propietario recibe la imagen y el enlace.
+const storyLink=(route:string)=>/^\/[a-z0-9-]+$/.test(route)?"https://beditours.com"+route+"?utm_source=instagram&utm_medium=organic_social&utm_campaign=beditours_social&utm_content=historia":"";
+const sendStoryLink=(route:string)=>sendCopyable(storyLink(route),"🔗 ENLACE PARA LA HISTORIA DE INSTAGRAM. Tócalo y se copia; pégalo en Stickers → Enlace:");
+async function sendStory(design:any,photo:Uint8Array|undefined,route:string){
+ if(!storyLink(route))return false;
+ try{
+  const sent=await sendToOwner(await makeStory(design,photo),false,"","📖 PARA HISTORIA DE INSTAGRAM\n"+String(design.title||"").slice(0,100)+"\n\n1. Guarda la imagen y súbela como historia.\n2. Toca Stickers → Enlace.\n3. Pega el enlace que va abajo y escribe «Reservar».\n4. Pon el sticker en el espacio libre de abajo y publica.",undefined,"historia-instagram.jpg");
+  return sent&&await sendStoryLink(route);
+ }catch{return false}
 }
 // Video animado: lo crea .github/workflows/videos.yml y lo deja en una publicación fija del repositorio.
 const VIDEOS="https://github.com/yoel-berroa/Beditour./releases/download/videos-animados/";
@@ -375,7 +388,8 @@ async function animatedVideo(ticket:string){
   await storage("/object/"+bucket+"/"+path,"POST",bytes,"video/mp4");
   const d=await videoRPC(ticket,"register",{id:m.id,media:key,bytes:bytes.length,digest:hash,language:m.idioma,tour:m.tour,route:m.ruta,title:m.titulo,caption:m.caption});
   if(!d?.ok)throw Error("video_register");path="";
-  const sent=await sendToOwner(bytes,true,m.caption,(d.reemplaza?"🎬 Video corregido: reemplaza al anterior.":"🎬 Video animado nuevo.")+" Se publica solo en Instagram y Facebook "+d.cuando+".\n📲 Descárgalo para TikTok y tus estados de WhatsApp. La descripción va abajo, lista para copiar.",[[{text:"🚫 No publicarlo",callback_data:"stexclude:"+key}]]);
+  const sent=await sendToOwner(bytes,true,m.caption,(d.reemplaza?"🎬 Video corregido: reemplaza al anterior.":"🎬 Video animado nuevo.")+" Se publica solo en Instagram y Facebook "+d.cuando+".\n\n📲 PARA TIKTOK, ESTADO DE WHATSAPP E HISTORIA DE INSTAGRAM\nSirve el mismo video. Abajo van la descripción (TikTok y WhatsApp) y el enlace (historia).",[[{text:"🚫 No publicarlo",callback_data:"stexclude:"+key}]]);
+  if(sent)await sendStoryLink(m.ruta);
   if(sent)try{await cleanupRPC(ticket,{p_action:"sent",p_path:key+".mp4"})}catch{}
   return {status:"ready",format:"animated",bytes:bytes.length,sent};
  }catch{

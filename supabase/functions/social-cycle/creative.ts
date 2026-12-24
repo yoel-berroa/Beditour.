@@ -57,7 +57,7 @@ function photoCrop(r:Raster,photo:Uint8Array,x:number,y:number,w:number,h:number
 // Degradado oscuro para que el texto se lea sobre la fotografía.
 function shade(r:Raster,from:number,to:number,a0:number,a1:number){for(let y=from;y<to;y++){const k=a0+(a1-a0)*(y-from)/(to-from);for(let x=0,i=y*r.width*4;x<r.width;x++,i+=4)for(let v=0;v<3;v++)r.data[i+v]=Math.round(r.data[i+v]*(1-k)+C.deep[v]*k)}}
 // Publicación con foto real a pantalla completa. Sin precios (decisión del propietario).
-function photoDesign(r:Raster,a:Uint8Array,design:Design,photo:Uint8Array,vertical:boolean,slide:number){
+function photoDesign(r:Raster,a:Uint8Array,design:Design,photo:Uint8Array,vertical:boolean,slide:number,story=false){
  const W=r.width,H=r.height,es=design.language==="es";
  // La composición se define a 720 px de ancho y se escala (publicación: 1080 px).
  const k=W/720,z=(v:number)=>Math.round(v*k);
@@ -65,13 +65,15 @@ function photoDesign(r:Raster,a:Uint8Array,design:Design,photo:Uint8Array,vertic
  // En video se deja libre la franja inferior que tapa la interfaz de Instagram y TikTok.
  const bottom=H-z(vertical?240:36),top=bottom-z(465);
  shade(r,0,z(170),0.6,0);shade(r,top-z(90),top+z(90),0,0.72);shade(r,top+z(90),H,0.72,0.92);
- rect(r,z(40),z(36),z(86),z(7),C.gold);write(r,a,"BEDITOURS",z(40),z(90),z(32),"bold",C.white);
+ // En la historia, la marca baja para no quedar tapada por el nombre de la cuenta.
+ const o=story?z(130):0;
+ rect(r,z(40),z(36)+o,z(86),z(7),C.gold);write(r,a,"BEDITOURS",z(40),z(90)+o,z(32),"bold",C.white);
  let y=fitText(r,a,design.title,z(40),top+z(30),W-z(80),2,z(vertical?70:64),"bold",C.white)+z(28);
  const line=vertical&&slide>0?design.tips[slide%design.tips.length]:design.tips.join(" · ");
  y=fitText(r,a,line,z(40),y,W-z(80),2,z(31),"regular",C.white)+z(30);
- const cta=es?"Reserva en beditours.com":"Book at beditours.com",cw=Math.round(measure(cta,z(30),"bold"))+z(52);
+ const cta=story?es?"Toca el enlace y reserva":"Tap the link to book":es?"Reserva en beditours.com":"Book at beditours.com",cw=Math.round(measure(cta,z(30),"bold"))+z(52);
  rounded(r,z(40),y,cw,z(70),z(18),C.gold);write(r,a,cta,z(66),y+z(46),z(30),"bold",C.ink);
- write(r,a,"WhatsApp +1 829 977 2410",z(42),y+z(122),z(26),"regular",C.mint);
+ if(!story)write(r,a,"WhatsApp +1 829 977 2410",z(42),y+z(122),z(26),"regular",C.mint);
 }
 export async function renderDesign(design:Design,vertical=false,photo?:Uint8Array,slide=0):Promise<Raster>{
  // El video queda en 720x1280 (H.264 sin compresión); la publicación con foto sale en 1080x1350.
@@ -95,3 +97,8 @@ export async function renderDesign(design:Design,vertical=false,photo?:Uint8Arra
  return r;
 }
 export async function makeGraphic(design:Design,photo?:Uint8Array){const r=await renderDesign(design,false,photo);return new Uint8Array(encode(r,photo?90:83).data)}
+// Historia de Instagram: 1080x1920 con la franja de abajo libre para el sticker de enlace.
+export async function makeStory(design:Design,photo?:Uint8Array){
+ if(!photo)return new Uint8Array(encode(await renderDesign(design,true),88).data);
+ const r=canvas(1080,1920);photoDesign(r,await getAtlas(),design,photo,true,0,true);return new Uint8Array(encode(r,88).data);
+}
