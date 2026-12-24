@@ -1,0 +1,23 @@
+// Verifica la lógica del reporte de la auditoría suave (sin red real).
+import assert from 'node:assert/strict';
+let handler;const calls=[];
+globalThis.Deno={env:{get:k=>({SUPABASE_URL:'https://p.invalid',SUPABASE_ANON_KEY:'anon',TELEGRAM_BOT_TOKEN:'123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijk',TELEGRAM_CHAT_ID:'123456789'})[k]},serve:f=>{handler=f}};
+let mode='safe';
+globalThis.fetch=async(u,o={})=>{u=String(u);calls.push([u,o]);
+ if(u.includes('/functions/v1/create-reservation'))return new Response(JSON.stringify({ok:false,message:'no'}),{status:400});
+ if(u.includes('/rest/v1/beditour_reservations'))return new Response(JSON.stringify(mode==='leak'?[{reference:'BED-X'}]:[]),{status:200});
+ if(u.includes('/rest/v1/beditour_balances'))return new Response(JSON.stringify([]),{status:200});
+ if(u.includes('/rest/v1/rpc/'))return new Response(JSON.stringify({code:'42501'}),{status:403});
+ if(u.endsWith('/admin-reservas'))return new Response('<html>ok</html>',{headers:{'x-frame-options':'DENY'}});
+ if(u.includes('api.telegram.org'))return new Response(JSON.stringify({ok:true}));
+ return new Response('{}',{status:200});
+};
+await import('../supabase/functions/security-audit/index.ts');
+const run=async body=>{const r=await handler(new Request('https://p.invalid/x',{method:'POST',body:JSON.stringify(body)}));return r.json();};
+let r=await run({});assert(r.ok&&r.failed===0&&r.total===10,JSON.stringify(r));
+assert.equal((await handler(new Request('https://p.invalid/x',{method:'GET'}))).status,405);
+mode='leak';calls.length=0;r=await run({notify:true});
+assert(!r.ok&&r.probes.find(p=>p.id==='Datos de reservas protegidos'&&!p.ok));
+assert(calls.some(([u,o])=>u.includes('api.telegram.org')&&o.body.includes('FALLARON')));
+mode='safe';calls.length=0;await run({notify:true});assert(!calls.some(([u])=>u.includes('api.telegram.org')));
+console.log('Auditoría suave: 10 pruebas, reporte y aviso solo al fallar OK');

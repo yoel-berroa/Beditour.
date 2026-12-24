@@ -45,6 +45,7 @@ const groups=[
  [["📣 De dónde vienen los clientes","found"]],
  [["✅ Verificación de hoy","checkin"]],
  [["🚐 Chofer: enviadas y pendientes","drivers"]],
+ [["🔒 Seguridad de la web","security"]],
  [["🛥 Reservas privadas","private"]],
  [["Nuevas de hoy","new"],["Hoy","today"],["Mañana","tomorrow"]],
  [["Próximas","next"],["Confirmadas","confirmed"],["Canceladas","cancelled"]],
@@ -473,7 +474,7 @@ async function handle(u){
   }catch{return say("No se guardó. Pulsa otra vez el botón y verifica el formato de la hora o del punto de encuentro.")}
  }
  const command=(m.text||"").split(/[ @]/)[0].toLowerCase();
- const [k,arg,extra]=String(q?.data||({"/verificados":"checkin","/hora":"missing","/visitas":"traffic","/chofer":"drivers","/canales":"found","/privadas":"private","/trafico":"traffic","/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore","/control":"control"})[command]||"menu").split(":");
+ const [k,arg,extra]=String(q?.data||({"/verificados":"checkin","/hora":"missing","/visitas":"traffic","/chofer":"drivers","/seguridad":"security","/canales":"found","/privadas":"private","/trafico":"traffic","/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore","/control":"control"})[command]||"menu").split(":");
  if(k==="df"&&/^BED-[A-F0-9]{12}$/.test(arg)&&/^(approve|reject|list|slot[1235]|yes[1235]|confirm|close|days|write|d20\d{6}[1235B]?|y20\d{6}[1235B])[.][0-9]{1,8}$/.test(extra||"")){
   const [action,revision]=extra.split("."),rev=Number(revision);
   const run=(op,slot=null)=>db("dolphin",{p:{op,slot,rev,ref:arg}});
@@ -529,6 +530,17 @@ async function handle(u){
    await db("review",{p:{op:"undo",ref:arg}});
    return say("No se pudo completar. Vuelve a pulsar el botón en la pregunta.");
   }catch{return say("No se pudo completar. Vuelve a intentarlo.")}
+ }
+
+ if(k==="security"){
+  const keys=[[cb("↻ Volver a probar","security")],[cb("‹ Menú","menu")]];
+  try{
+   const key=env("SUPABASE_SERVICE_ROLE_KEY");
+   const r=await fetch(root+"/functions/v1/security-audit",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:"{}",signal:AbortSignal.timeout(25000)});
+   const d=await r.json();if(!Array.isArray(d.probes))throw Error("audit");
+   const head=d.ok?"🔒 Seguridad · ✅ "+d.passed+"/"+d.total+" pruebas pasaron":"🔒 Seguridad · ⚠️ "+d.failed+" de "+d.total+" FALLARON";
+   return say(head+"\n\n"+d.probes.map(p=>(p.ok?"✅ ":"❌ ")+p.id+(p.ok?"":" — "+p.detail)).join("\n")+"\n\nPruebas suaves contra la web en vivo: solo lecturas y solicitudes que deben rechazarse. No crean reservas ni afectan a los clientes. Se repiten solas cada lunes.",keys);
+  }catch{return say("No se pudo ejecutar la auditoría ahora. Vuelve a intentarlo en un momento.",keys)}
  }
  if(k==="drivers"){
   try{const m=driverList(await db("driver_list"));return say(m.text,m.keys)}

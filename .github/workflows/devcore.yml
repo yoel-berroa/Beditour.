@@ -18,6 +18,8 @@ on:
       - 'tests/catalog.py'
       - '.github/beditours-notifications/test.mjs'
       - 'admin-reservas.html'
+      - 'supabase/functions/create-reservation/**'
+      - 'tests/seguridad-fuzz.mjs'
       - '.github/beditours-notifications/operations.ts'
   pull_request:
     paths:
@@ -34,6 +36,8 @@ on:
       - 'tests/catalog.py'
       - '.github/beditours-notifications/test.mjs'
       - 'admin-reservas.html'
+      - 'supabase/functions/create-reservation/**'
+      - 'tests/seguridad-fuzz.mjs'
       - '.github/beditours-notifications/operations.ts'
 permissions:
   contents: read
@@ -55,5 +59,6 @@ jobs:
       - run: node tests/devcore-ui.mjs && node tests/devcore-telegram.mjs && node tests/devcore-sync.mjs
       - run: node tests/social.mjs && node tests/social-telegram.mjs
       - run: node tests/control-ui.mjs && node tests/control-telegram.mjs
+      - run: node tests/seguridad-fuzz.mjs
       - run: python3 tests/catalog.py && node tests/payments.mjs
       - run: cd .github/beditours-notifications && node test.mjs

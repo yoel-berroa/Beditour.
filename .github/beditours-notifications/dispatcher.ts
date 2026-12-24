@@ -292,7 +292,14 @@ async function settleHeld(){
  for(const link of links)await fetch(root+"/functions/v1/paypal-live",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({action:"status",link}),signal:AbortSignal.timeout(38000)}).catch(()=>{});
  return {settled:links.length};
 }
+// Auditoría de seguridad suave; ella misma avisa al propietario si algo falla.
+async function sendSecurity(){
+ const key=env("SUPABASE_SERVICE_ROLE_KEY");
+ const r=await fetch(root+"/functions/v1/security-audit",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({notify:true}),signal:AbortSignal.timeout(30000)});
+ return {sent:r.ok,failed:r.ok?(await r.json().catch(()=>({}))).failed:undefined};
+}
 async function work(job){
+ if(job.kind==="security")return sendSecurity();
  if(job.kind==="idsettle")return settleHeld();
  if(job.kind==="disputes")return disputes();
  if(job.kind==="checkin")return checkins();

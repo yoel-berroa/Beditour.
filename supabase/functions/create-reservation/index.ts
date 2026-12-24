@@ -3,7 +3,7 @@ const table="/rest/v1/beditour_reservations";
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const dateReg=/^\d{4}-\d{2}-\d{2}$/;
 const dateRD=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santo_Domingo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
-const text=(x:unknown)=>typeof x==="string"?x.trim():"";
+const text=(x:unknown)=>typeof x==="string"?x.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u200b-\u200f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g,"").trim():"";
 function dateValid(s:string){if(!dateReg.test(s))return false;const d=new Date(s+"T00:00:00Z");return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===s&&s>=dateRD()}
 function validInt(v:unknown){return Number.isInteger(v)&&Number(v)>=0&&Number(v)<=1000}
 async function keyedHash(value:string,secret:string){const enc=new TextEncoder();const key=await crypto.subtle.importKey("raw",enc.encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);const result=await crypto.subtle.sign("HMAC",key,enc.encode(value));return Array.from(new Uint8Array(result),b=>b.toString(16).padStart(2,"0")).join("")}
