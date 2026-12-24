@@ -33,6 +33,16 @@
  document.head.appendChild(style);
 
  let routes = {};
+ // Zona de un hotel ya elegido (coincidencia exacta de nombre o alias); null si no se reconoce.
+ // La usa el cotizador de Catalina y Santo Domingo para el taxi de Bayahíbe.
+ window.beditoursHotelZone = value => {
+  const q = clean(value || '');
+  if (!q) return null;
+  for (const h in routes) {
+   if ([h, ...(routes[h].aliases || [])].some(a => clean(a) === q)) return routes[h].zone;
+  }
+  return null;
+ };
  fetch('/assets/hoteles.json?v=1', { cache: 'no-store' })
   .then(r => r.json())
   .then(data => { routes = data; fields.forEach(attach); })

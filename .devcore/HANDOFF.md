@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-24T11:47:49-04:00
+- Fecha: 2026-12-24T12:05:36-04:00
 - Rama: main
-- Último commit base verificado: `7ab7e476768d33a73c8b8c1df10e0b6fece21414` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: «¿Cómo nos encontraste?»: se añaden también Copilot, Grok y Meta AI (quedan ChatGPT, Claude, Perplexity, Gemini, Copilot, Grok, Meta AI). Mismos puntos: radios en 9 páginas y 6 idiomas, validación create-reservation, restricción found_via (migración), etiquetas en aviso/panel/informe. Redeploy de create-reservation, beditours-dispatch y beditours-operations.
+- Último commit base verificado: `ee14a16051973d4bf755d2b25cace3041f7aaa7b` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Catalina y Santo Domingo: el taxi de Bayahíbe pasa de US$30 a US$40 por grupo (plano, ida y vuelta) y ahora se calcula al ELEGIR EL HOTEL, no en el selector de salida. Automático solo para hoteles de Bayahíbe (zona del hotel vía window.beditoursHotelZone en hotel-autocomplete.js, v2). El selector «Lugar de salida» queda oculto: la salida se deriva del hotel. Backend create-reservation: extra_usd 30→40 (solo esas dos excursiones; saona/vip/samaná no lo usan). Probado en navegador: 1 y 11 pax = +40 plano. Redeploy de create-reservation.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/canales.ts, .github/beditours-notifications/dispatcher.ts, admin-reservas.html, barco-privado.html, buggy.html, de/barco-privado.html, de/buggy.html, de/delfines-punta-cana.html, de/isla-catalina.html, de/isla-saona.html, de/lancha-privada.html, de/samana.html, de/santo-domingo.html, de/saona-vip-4-playas.html, … y 45 más
-- Avances anteriores: «¿Cómo nos encontraste?»: se añaden Perplexity y Gemini a las opciones (ya estaban ChatGPT y Claude). Radios en las 9 páginas de reserva y 6 idiomas, validació… | Reservas: autocompletado de hotel en el formulario general. Al escribir, salen sugerencias con el nombre completo (nombre + zona) y el cliente lo selecciona; e… | Chofer: el texto lleva todos los detalles del pago (total, método, pagado, pendiente y si debe cobrar) y de la excursión (vehículos, programas de delfines, emb…
+- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, buggy.html, de/barco-privado.html, de/buggy.html, de/isla-catalina.html, de/isla-saona.html, de/lancha-privada.html, de/samana.html, de/santo-domingo.html, de/saona-vip-4-playas.html, en/barco-privado.html, en/buggy.html, en/isla-catalina.html, en/isla-saona.html, … y 36 más
+- Avances anteriores: «¿Cómo nos encontraste?»: se añaden también Copilot, Grok y Meta AI (quedan ChatGPT, Claude, Perplexity, Gemini, Copilot, Grok, Meta AI). Mismos puntos: radios… | «¿Cómo nos encontraste?»: se añaden Perplexity y Gemini a las opciones (ya estaban ChatGPT y Claude). Radios en las 9 páginas de reserva y 6 idiomas, validació… | Reservas: autocompletado de hotel en el formulario general. Al escribir, salen sugerencias con el nombre completo (nombre + zona) y el cliente lo selecciona; e…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
