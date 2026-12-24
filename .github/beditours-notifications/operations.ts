@@ -4,6 +4,7 @@ import {email as reviewEmail,whatsappLink} from "./reviews.ts";
 import {privates,parseDate,parseTime,weekday} from "./privadas.ts";
 import {sendPdf} from "./disputas.ts";
 import {payerWhatsapp} from "./titular.ts";
+import {pickupWhatsapp,pickupMail} from "./recogida.ts";
 import {status as checkinStatus,proof} from "./verificacion.ts";
 const env=k=>Deno.env.get(k)?.trim()||"";
 const rawToken=env("TELEGRAM_BOT_TOKEN"),rawChat=env("TELEGRAM_CHAT_ID");
@@ -379,6 +380,14 @@ function visitReport(data,days){
 const clock=t=>{const [h,m]=String(t).split(":");return (h%12||12)+":"+m+(h<12?" AM":" PM")};
 const turnName=t=>t==="B"?"único":t;
 const dolphinPrefix=x=>x.ref+" · "+x.hotel+" · "+date(x.date);
+async function pickupSaved(ref){
+ const x=await db("pickup",{p:{ref}}),was=x.old&&x.old.slice(0,5)!==x.time.slice(0,5),url=pickupWhatsapp(x);
+ return say((was?"🔄 Hora cambiada: "+clock(x.old)+" → "+clock(x.time):"✅ Recogida registrada: "+clock(x.time))+"\n"+x.customer+" · "+x.tour+" · "+date(x.date)+"\n"+ref
+  +(x.cancelled?"\n⚠️ Esta reserva está cancelada.":x.past?"\n⚠️ La fecha de esta excursión ya pasó.":"")
+  +(x.limit?"\nEl cliente tiene hasta el "+new Date(x.limit).toLocaleString("es-DO",{timeZone:"America/Santo_Domingo",day:"2-digit",month:"2-digit",hour:"numeric",minute:"2-digit"})+" para verificar su pago. Si no ha respondido, le mandamos el límite por correo.":"")
+  +"\n\nEl cliente todavía no lo sabe: envíaselo.",
+  [...(url?[[{text:"💬 Enviarle la hora por WhatsApp",url}]]:[]),...(!url&&x.email?[[cb("✉️ Enviarle la hora por correo","hm:"+ref)]]:[]),[cb("🕐 Cambiar la hora","time:"+ref)],back]);
+}
 async function dolphinDay(ref,day,rev=null,slot=null){
  const x=await db("dolphin",{p:{op:"details",ref}}),d=x.details,cd=(title,op)=>cb(title,"df:"+ref+":"+op+"."+d.rev);
  if(rev!==null&&rev!==d.rev||!["requested","proposed"].includes(d.state))return say("Esta tarjeta ya cambió. Abre los detalles actualizados.");
@@ -414,8 +423,7 @@ async function handle(u){
      return;
     }
     await manage({...target,value:at});
-    const limit=await db("payer",{p:{op:"limit",ref:target.ref}}).catch(()=>null);
-    return say("✅ Recogida registrada: "+clock(at)+" · "+target.ref+(limit?"\nEl cliente tiene hasta el "+new Date(limit).toLocaleString("es-DO",{timeZone:"America/Santo_Domingo",day:"2-digit",month:"2-digit",hour:"numeric",minute:"2-digit"})+" para verificar su pago. Si no ha respondido, le mandamos el nuevo límite por correo.":""));
+    return pickupSaved(target.ref);
    }
    await manage({...target,value:m.text});
    return say("Guardado · "+target.ref+" · "+m.text.trim().slice(0,200));
@@ -478,6 +486,14 @@ async function handle(u){
    await db("review",{p:{op:"undo",ref:arg}});
    return say("No se pudo completar. Vuelve a pulsar el botón en la pregunta.");
   }catch{return say("No se pudo completar. Vuelve a intentarlo.")}
+ }
+ if(k==="hm"&&/^BED-[A-F0-9]{12}$/.test(arg)){
+  try{
+   const x=await db("pickup",{p:{ref:arg}});
+   if(!x?.time||!x.email)return say("Falta la hora o el correo de "+arg+".");
+   const sent=await mail("emails",pickupMail(x,sender),"pickup-"+arg+"-"+x.date+"-"+(x.old||"")+"-"+x.time);
+   return say(sent.ok&&sent.data.id?"✉️ Hora enviada por correo a "+x.customer+" · "+arg:"No se pudo enviar el correo. Vuelve a pulsar el botón.");
+  }catch{return say("No se pudo enviar el correo. Vuelve a pulsar el botón.")}
  }
  if(k==="py"&&/^[0-9a-f-]{36}$/.test(arg)&&["ok","no"].includes(extra)){
   try{
@@ -564,13 +580,14 @@ async function handle(u){
   if(k==="contact"){await manage({op:"contact",ref:arg});return say("✅ Contacto registrado · "+arg)}
   if(k==="detail"){
    const data=await manage({op:"record",ref:arg}),c=data.contact;
-   return say([arg,"Contacto: "+time(c?.contacted),"Recogida: "+(c?.pickup_time?clock(c.pickup_time):"pendiente"),"Punto: "+(c?.meeting||"pendiente")].join("\n"),[[{text:"Ver reserva completa",url:panel+"?reserva="+arg}],[cb("Contactado","contact:"+arg),cb("Hora","time:"+arg),cb("Punto","meeting:"+arg)],[cb("🧾 Prueba de servicio","proof:"+arg)],back]);
+   return say([arg,"Contacto: "+time(c?.contacted),"Recogida: "+(c?.pickup_time?clock(c.pickup_time):"pendiente"),"Punto: "+(c?.meeting||"pendiente")].join("\n"),[[{text:"Ver reserva completa",url:panel+"?reserva="+arg}],[cb("Contactado","contact:"+arg),cb(c?.pickup_time?"Cambiar hora":"Poner hora","time:"+arg),cb("Punto","meeting:"+arg)],[cb("🧾 Prueba de servicio","proof:"+arg)],back]);
   }
   if(k==="time"){
    const x=await db("dolphin",{p:{op:"details",ref:arg}}).catch(()=>null),d=x?.details,slot=d&&(d.final||d.offer||d.requested);
    if(slot)return say("🐬 "+arg+" · La recogida de delfines ya es exacta: "+clock(d.route.slots[slot][0])+". Para cambiarla, propón otro turno.");
   }
-  const r=await say(arg+" · "+(k==="time"?"Responde a este mensaje con la hora exacta de recogida. Ejemplo: 6:45 AM":"Responde a este mensaje con el punto de encuentro definitivo (2–200 caracteres)."),{force_reply:true});
+  const now=k==="time"?(await db("pickup",{p:{ref:arg}}).catch(()=>null))?.time:null;
+  const r=await say(arg+" · "+(now?"Hora actual: "+clock(now)+". ":"")+(k==="time"?"Responde a este mensaje con la hora exacta de recogida. Ejemplo: 6:45 AM":"Responde a este mensaje con el punto de encuentro definitivo (2–200 caracteres)."),{force_reply:true});
   if(r.data.result?.message_id)await bot({op:"prompt",id:r.data.result.message_id,key:k,ref:arg});
   return;
  }

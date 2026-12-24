@@ -95,9 +95,6 @@ begin
   for c in update bt_notify.payer_checks set settled='failed' where held and decision is not null and settled is null and tries>=12 returning * loop perform bt_notify.payer_job(c.id,'id_failed','telegram');end loop;
   return out;
  end if;
- if p->>'op'='limit' then
-  return (select to_jsonb(x.deadline) from bt_notify.payer_checks x join public.beditour_reservations q on q.id=x.booking where q.reference=p->>'ref' and x.told in ('hold','remind') and x.decision is null and not x.paid order by x.created desc limit 1);
- end if;
  if p->>'choice' not in ('ok','no') then return null;end if;
  -- Una sola decisión: después se mueve dinero.
  update bt_notify.payer_checks set decision=p->>'choice',decided=now() where id=(p->>'id')::uuid and not paid and decision is null returning * into c;
@@ -148,6 +145,23 @@ exception when others then raise warning 'pickup: %',sqlerrm;return null;
 end $f$;
 revoke all on function bt_notify.pickup_changed() from public,anon,authenticated;
 create trigger bt_pickup_changed after update of pickup_time on bt_notify.contact for each row when (new.pickup_time is distinct from old.pickup_time) execute function bt_notify.pickup_changed();
+
+-- Datos para comunicar la recogida; la hora anterior se conserva para avisar del cambio.
+alter table bt_notify.contact add column previous_time time;
+create function bt_notify.keep_pickup() returns trigger language plpgsql set search_path to '' as $f$
+begin new.previous_time:=old.pickup_time;return new;end $f$;
+revoke all on function bt_notify.keep_pickup() from public,anon,authenticated;
+create trigger bt_keep_pickup before update of pickup_time on bt_notify.contact for each row when (new.pickup_time is distinct from old.pickup_time) execute function bt_notify.keep_pickup();
+create function public.bt_notify_pickup(p jsonb) returns jsonb language plpgsql stable security definer set search_path to '' as $f$
+begin
+ if auth.role() is distinct from 'service_role' then raise exception 'No autorizado' using errcode='42501';end if;
+ return (select jsonb_build_object('reference',r.reference,'customer',r.customer_name,'tour',r.excursion,'date',r.excursion_date,'phone',r.whatsapp,'email',r.email,'consent',r.whatsapp_opt_in_at is not null,'lang',r.notice_lang,
+   'time',c.pickup_time,'old',c.previous_time,'place',coalesce(c.meeting,r.pickup),'cancelled',r.reservation_status='cancelled','past',r.excursion_date<bt_notify.checkin_today(),
+   'limit',(select x.deadline from bt_notify.payer_checks x where x.booking=r.id and x.told in ('hold','remind') and x.decision is null and not x.paid order by x.created desc limit 1))
+  from public.beditour_reservations r left join bt_notify.contact c on c.booking=r.id where r.reference=p->>'ref');
+end $f$;
+revoke all on function public.bt_notify_pickup(jsonb) from public,anon,authenticated;
+grant execute on function public.bt_notify_pickup(jsonb) to service_role;
 
 create function bt_notify.identity_expire() returns void language plpgsql security definer set search_path to '' as $f$
 declare c bt_notify.payer_checks;

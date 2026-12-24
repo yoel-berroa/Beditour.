@@ -116,7 +116,7 @@ function buttons(x){
  return {inline_keyboard:[...(["approved","secured"].includes(x.availability)&&!x.vessel?[[{text:"🛥 Asignar embarcación",callback_data:"pv:"+ref+":assign"}]]:[]),...(x.availability==="requested"?[[{text:"✅ Aprobar",callback_data:"pv:"+ref+":approve"},{text:"❌ Rechazar",callback_data:"pv:"+ref+":reject"}],[{text:"📅 Proponer otra fecha",callback_data:"pv:"+ref+":date"}]]:[]),...(wa?[[{text:"💬 Contactar cliente por WhatsApp",url:wa}]]:[]),
  [{text:"📋 Ver reserva completa",url:link(ref)}],
  [{text:"✅ Marcar como contactado",callback_data:"contact:"+ref}],
- [{text:"🕐 Registrar hora de recogida",callback_data:"time:"+ref}],
+ [{text:"🕐 Poner o cambiar hora de recogida",callback_data:"time:"+ref}],
  [{text:"📍 Confirmar punto de encuentro",callback_data:"meeting:"+ref}],
  [{text:"Menú",callback_data:"menu"}]]};
 }

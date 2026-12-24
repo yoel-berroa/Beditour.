@@ -19,11 +19,12 @@ begin
  assert (a->>'until')::timestamptz =((now() at time zone 'America/Santo_Domingo')::date+1+time '05:30') at time zone 'America/Santo_Domingo','plazo antes de la excursión';
  a:=public.beditour_identity(jsonb_build_object('op','read','token',a->>'token'));assert not (a->>'photo')::boolean and (a->>'open')::boolean,'sin foto';
  assert (select bool_and((bt_notify.pickup_at(q) at time zone 'America/Santo_Domingo')::time=w) from (select (jsonb_populate_record(r,v)).*,w from public.beditour_reservations r,(values('{"buggy_shift":3}'::jsonb,time '13:10'),('{"dolphin":{"requested":"1","offer":"3","route":{"slots":{"1":["07:35"],"3":["09:35"]}}}}','09:35'),('{}','06:30')) z(v,w) where r.paypal_link=l) x, lateral (select x.id) y, lateral (select jsonb_populate_record(null::public.beditour_reservations,to_jsonb(x)) q) z),'recogidas';
- insert into bt_notify.contact values((select id from public.beditour_reservations where paypal_link=l),'08:20');assert (select (bt_notify.pickup_at(r) at time zone 'America/Santo_Domingo')::time='08:20' from public.beditour_reservations r where paypal_link=l),'registrada';
+ insert into bt_notify.contact(booking,pickup_time) values((select id from public.beditour_reservations where paypal_link=l),'08:20');assert (select (bt_notify.pickup_at(r) at time zone 'America/Santo_Domingo')::time='08:20' from public.beditour_reservations r where paypal_link=l),'registrada';
  -- Poner la hora mueve el límite y avisa una vez
  update bt_notify.contact set pickup_time='09:45' where booking=(select id from public.beditour_reservations where paypal_link=l);
  select reference into ref from public.beditour_reservations where paypal_link=l;
- assert (public.bt_notify_payer(jsonb_build_object('op','limit','ref',ref))#>>'{}')::timestamptz=((now() at time zone 'America/Santo_Domingo')::date+1+time '08:45') at time zone 'America/Santo_Domingo','límite nuevo';
+ a:=public.bt_notify_pickup(jsonb_build_object('ref',ref));assert a->>'time'='09:45:00' and a->>'old'='08:20:00','cambio de hora';
+ assert (a->>'limit')::timestamptz=((now() at time zone 'America/Santo_Domingo')::date+1+time '08:45') at time zone 'America/Santo_Domingo','límite nuevo';
  update bt_notify.contact set pickup_time='09:45' where booking=(select id from public.beditour_reservations where paypal_link=l);
  assert (select count(*) from bt_notify.jobs j join public.beditour_reservations q on q.id=j.booking where q.reference=ref and payload->>'kind'='id_request')=2,'un correo por cambio';
  -- Pareja, familiar...: siempre enlace, aunque el nombre coincida
@@ -65,6 +66,6 @@ begin
  a:=public.bt_notify_dispute(jsonb_build_object('op','save','id','PP-1','status','RESOLVED','stage','INQUIRY','updated','u3','captures','[]'::jsonb,'refs','[]'::jsonb));assert a->>'news'='change';
  perform public.bt_notify_dispute('{"op":"release","id":"PP-1"}');assert public.bt_notify_dispute('{"op":"known"}')->'known'='{}'::jsonb;
  perform bt_notify.recover();
- foreach f in array array['public.beditour_payer(jsonb)','public.bt_notify_payer(jsonb)','public.bt_notify_dispute(jsonb)','public.beditour_identity(jsonb)','bt_notify.payer_job(uuid,text,text)','bt_notify.identity_expire()'] loop assert not has_function_privilege('anon',f,'execute') and not has_function_privilege('authenticated',f,'execute'),f;end loop;
+ foreach f in array array['public.bt_notify_pickup(jsonb)','public.beditour_payer(jsonb)','public.bt_notify_payer(jsonb)','public.bt_notify_dispute(jsonb)','public.beditour_identity(jsonb)','bt_notify.payer_job(uuid,text,text)','bt_notify.identity_expire()'] loop assert not has_function_privilege('anon',f,'execute') and not has_function_privilege('authenticated',f,'execute'),f;end loop;
 end $t$;
 rollback;
