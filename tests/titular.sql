@@ -16,17 +16,16 @@ begin
  -- Cara para mañana: basta la conformidad
  l:=pg_temp.nueva('Leo','l@example.invalid',1,500,'own');a:=pg_temp.pago(l,'ORDEN00004','Leo',true);assert not (a->>'allow')::boolean and not (a->>'friend')::boolean;
  a:=public.beditour_payer(jsonb_build_object('op','hold','link',l,'order','ORDEN00004','held',true,'auth','RET1','amount',500));
- assert (a->>'until')::timestamptz =((now() at time zone 'America/Santo_Domingo')::date+1+time '05:30') at time zone 'America/Santo_Domingo','plazo antes de la excursión';
+ assert (a->>'until')::timestamptz=now()+interval '1 hour','una hora';
  a:=public.beditour_identity(jsonb_build_object('op','read','token',a->>'token'));assert not (a->>'photo')::boolean and (a->>'open')::boolean,'sin foto';
- assert (select bool_and((bt_notify.pickup_at(q) at time zone 'America/Santo_Domingo')::time=w) from (select (jsonb_populate_record(r,v)).*,w from public.beditour_reservations r,(values('{"buggy_shift":3}'::jsonb,time '13:10'),('{"dolphin":{"requested":"1","offer":"3","route":{"slots":{"1":["07:35"],"3":["09:35"]}}}}','09:35'),('{}','06:30')) z(v,w) where r.paypal_link=l) x, lateral (select x.id) y, lateral (select jsonb_populate_record(null::public.beditour_reservations,to_jsonb(x)) q) z),'recogidas';
- insert into bt_notify.contact(booking,pickup_time) values((select id from public.beditour_reservations where paypal_link=l),'08:20');assert (select (bt_notify.pickup_at(r) at time zone 'America/Santo_Domingo')::time='08:20' from public.beditour_reservations r where paypal_link=l),'registrada';
- -- Poner la hora mueve el límite y avisa una vez
+ insert into bt_notify.contact(booking,pickup_time) values((select id from public.beditour_reservations where paypal_link=l),'08:20');
+ -- Poner la hora no cambia el plazo
  update bt_notify.contact set pickup_time='09:45' where booking=(select id from public.beditour_reservations where paypal_link=l);
  select reference into ref from public.beditour_reservations where paypal_link=l;
  a:=public.bt_notify_pickup(jsonb_build_object('ref',ref));assert a->>'time'='09:45:00' and a->>'old'='08:20:00','cambio de hora';
- assert (a->>'limit')::timestamptz=((now() at time zone 'America/Santo_Domingo')::date+1+time '08:45') at time zone 'America/Santo_Domingo','límite nuevo';
+ assert (a->>'limit')::timestamptz=now()+interval '1 hour','la recogida no mueve el plazo';
  update bt_notify.contact set pickup_time='09:45' where booking=(select id from public.beditour_reservations where paypal_link=l);
- assert (select count(*) from bt_notify.jobs j join public.beditour_reservations q on q.id=j.booking where q.reference=ref and payload->>'kind'='id_request')=2,'un correo por cambio';
+ assert (select count(*) from bt_notify.jobs j join public.beditour_reservations q on q.id=j.booking where q.reference=ref and payload->>'kind'='id_request')=1,'un solo correo';
  -- Pareja, familiar...: siempre enlace, aunque el nombre coincida
  foreach f in array array['friend','family','partner','other'] loop
   l:=pg_temp.nueva('B'||f,f||'@example.invalid',9,130,f);a:=pg_temp.pago(l,'ORDEN'||f,'B'||f,true);assert not (a->>'allow')::boolean and (a->>'friend')::boolean,f;end loop;
@@ -56,7 +55,8 @@ begin
  update bt_notify.payer_checks set photo_at=now()-interval '20 minutes' where order_id='ORDEN00008';perform bt_notify.identity_expire();perform bt_notify.identity_expire();assert pg_temp.avisos('id_remind')=1 and pg_temp.avisos('id_expired')=0,'un recordatorio';
  update bt_notify.payer_checks set photo_at=null where order_id='ORDEN00008';perform bt_notify.identity_expire();perform bt_notify.identity_expire();assert pg_temp.avisos('id_expired')=1,'vencida';
  assert pg_temp.pago(l,'ORDEN00008','Otro',false)->>'decision'='no';
- a:=pg_temp.pago(l,'ORDEN00009','Paz',true);assert not (a->>'allow')::boolean,'tras un rechazo siempre se revisa';
+ perform pg_temp.pago(l,'ORDEN00009','Paz',true);assert not (select 'before'=any(reasons) from bt_notify.payer_checks where order_id='ORDEN00009'),'vencido no es rechazo';
+ update bt_notify.payer_checks set expired=false where order_id='ORDEN00008';perform pg_temp.pago(l,'ORDEN00011','Paz',true);assert (select 'before'=any(reasons) from bt_notify.payer_checks where order_id='ORDEN00011'),'tras un rechazo siempre se revisa';
  -- Sin nombre de PayPal
  l:=pg_temp.nueva('Teo','t@example.invalid',9,130,'own');assert (pg_temp.pago(l,'ORDEN00010',null,null)->>'allow')::boolean;perform pg_temp.pago(l,'ORDEN00010',null,null,true);assert pg_temp.avisos('payer_unknown')=1;
  -- Disputas

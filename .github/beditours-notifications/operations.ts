@@ -384,7 +384,6 @@ async function pickupSaved(ref){
  const x=await db("pickup",{p:{ref}}),was=x.old&&x.old.slice(0,5)!==x.time.slice(0,5),url=pickupWhatsapp(x);
  return say((was?"🔄 Hora cambiada: "+clock(x.old)+" → "+clock(x.time):"✅ Recogida registrada: "+clock(x.time))+"\n"+x.customer+" · "+x.tour+" · "+date(x.date)+"\n"+ref
   +(x.cancelled?"\n⚠️ Esta reserva está cancelada.":x.past?"\n⚠️ La fecha de esta excursión ya pasó.":"")
-  +(x.limit?"\nEl cliente tiene hasta el "+new Date(x.limit).toLocaleString("es-DO",{timeZone:"America/Santo_Domingo",day:"2-digit",month:"2-digit",hour:"numeric",minute:"2-digit"})+" para verificar su pago. Si no ha respondido, le mandamos el límite por correo.":"")
   +"\n\nEl cliente todavía no lo sabe: envíaselo.",
   [...(url?[[{text:"💬 Enviarle la hora por WhatsApp",url}]]:[]),...(!url&&x.email?[[cb("✉️ Enviarle la hora por correo","hm:"+ref)]]:[]),[cb("🕐 Cambiar la hora","time:"+ref)],back]);
 }
