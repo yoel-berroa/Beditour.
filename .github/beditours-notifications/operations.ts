@@ -578,6 +578,8 @@ async function handle(u){
   const navigation=[[cb("Tareas","dc_tasks"),cb("Pruebas","dc_tests")],[cb("Errores y bloqueos","dc_issues"),cb("Avances","dc_history")],[{text:"Abrir DEV CORE",url:panel+"#devcore"}],[cb("‹ DEV CORE","devcore"),cb("‹ Menú","menu")]];
   try{
    const key=env("SUPABASE_SERVICE_ROLE_KEY");
+   // Antes de responder se comprueba GitHub; si no contesta a tiempo, vale la última copia.
+   await fetch(root+"/functions/v1/devcore-sync",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key},signal:AbortSignal.timeout(9000)}).then(r=>r.body?.cancel()).catch(()=>{});
    const r=await fetch(root+"/rest/v1/rpc/beditour_devcore_bot",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:"{}",signal:AbortSignal.timeout(6500)});
    if(!r.ok)throw Error("devcore_rpc");
    const d=await r.json();if(!d.available)return say("DEV CORE · Aún no hay copia sincronizada.",navigation);

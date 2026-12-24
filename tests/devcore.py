@@ -21,6 +21,11 @@ class DevCore(unittest.TestCase):
         self.assertIn(task['id'],(ROOT/'.devcore/START_HERE.md').read_text())
         self.assertIn(task['siguiente_accion'],(ROOT/'.devcore/HANDOFF.md').read_text())
         self.assertTrue((ROOT/'.devcore/DECISIONS.md').is_file())
+    def test_historial(self):
+        e=devcore.entries()
+        self.assertGreater(len(e),20)
+        self.assertRegex(e[0][0],r'^\d{4}-\d\d-\d\d')
+        self.assertIn(devcore.short(devcore.load('PROJECT_STATE.json')['ultimo_avance'],320),(ROOT/'.devcore/START_HERE.md').read_text())
     def test_snapshot(self):
         with patch.object(devcore.subprocess,'check_output',side_effect=['a'*40+'\n','']):
             s=devcore.snapshot('a'*40)

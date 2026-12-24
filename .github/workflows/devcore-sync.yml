@@ -1,0 +1,26 @@
+name: DEV CORE · copia al panel
+# Tras cada cambio en main, el servidor lee GitHub y pone al día la copia del panel y del bot.
+# Sin secretos: se usa la llave pública de la web y la llamada no lleva datos.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: devcore-sync
+jobs:
+  copiar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          KEY=$(grep -o "eyJ[A-Za-z0-9_.-]*" reservar.js | head -1)
+          for wait in 5 20 60; do
+            sleep $wait
+            OUT=$(curl -sS -m 40 -X POST -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H 'Content-Type: application/json' -d '{}' https://hgiiutdstgqdorvdoyww.supabase.co/functions/v1/devcore-sync || true)
+            echo "$OUT"
+            case "$OUT" in *'"synced":true'*) exit 0;; esac
+          done
+          echo '::error::La copia de DEV CORE no se actualizó'; exit 1

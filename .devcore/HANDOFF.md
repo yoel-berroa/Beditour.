@@ -1,15 +1,15 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-21T19:55:00-04:00
+- Fecha: 2026-12-24T08:54:08-04:00
 - Rama: main
-- Último commit base verificado: `efcca9f07a23f8b893d60d33380e37d3c9fdf2d8` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Conexiones desde Claude: GitHub con escritura (simulación), Supabase, Cloudflare, PayPal y Resend (dominio verificado). Lectura real: 3 Cron con último run correcto; ciclo AI 4.0 de las 19:00 RD en estado ok con 54 checks; lectura GSC todavía sin datos. El propietario confirmó las recogidas en Bayahibe para Delfines (efcca9f). Solo memoria; sin cambios de código ni producción.
+- Último commit base verificado: `eac16eea025d25c2845f9f008613c981bb66e721` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: DEV CORE se actualiza sola: `refresh` saca el estado del historial y de Git, `inicio` avisa de cambios sin anotar y cada cambio en main copia la memoria al panel y al bot (función devcore-sync, sin secretos en GitHub). Tareas y problemas revisados con datos reales.
 - Tarea activa: Ninguna resoluble registrada
-- Objetivo: Verificar operación AI 4.0 para todas las excursiones
-- Archivos modificados: .devcore
-- Cambios: Actualización de memoria: conexiones, verificación de 54 checks y decisión Bayahibe.
+- Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/KNOWN_ISSUES.json, .devcore/METRICS.json, .devcore/PROJECT_MAP.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, .devcore/TASKS.json, .devcore/TEST_STATUS.json, .devcore/modules/devcore.md, .github/beditours-notifications/operations.ts, .github/workflows/devcore.yml, AGENTS.md, scripts/devcore.py, tests/devcore.py, … y 3 más
+- Avances anteriores: Bot: «De dónde vienen los clientes» (menú y /canales) con reservas, pagadas y dinero recibido por canal en 7 días, 30 días o todo; los lunes sale solo tras el… | Reservas: pregunta opcional «¿Cómo nos encontraste?» en las nueve fichas y seis idiomas (Facebook, Instagram, TikTok, amigo, búsqueda en Google, Google Maps, C… | Guía nueva `/guia-que-hacer-en-punta-cana` en seis idiomas, tema fijado por el propietario. Frase elegida: «things to do in punta cana» (Google 10.000–100.000…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
-- Despliegue: Worker beditour actualizado 2026-12-21 13:56 RD, tras efcca9f (inferido por hora). Sin despliegues en esta sesión.
-- Siguiente acción exacta: 54 checks y estado ok comprobados (21-dic 19:00 RD). Falta validar la lectura GSC diaria (22-dic 00:00) y la publicación del panel.
-- Archivos de continuación: supabase/functions/growth-cycle/controller.ts, supabase/functions/growth-cycle/optimizer.ts, supabase/functions/growth-cycle/studio.ts, crecimiento.js, supabase/GROWTH.md, supabase/STUDIO-3.md, tests/growth-controller.ts, tests/growth-optimizer.ts, tests/studio-panel.mjs
-- Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-04: Esperar ventana editorial autorizada y siguiente ciclo del 20-dic 16:17 RD; no forzar publicaciones; OP-05: Primera lectura GSC del servidor pendiente; otras API de analítica no conectadas; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal; AI3-01: Verificar el siguiente informe con acceso correcto al repositorio y el panel con sesión del propietario; SEO-SAONA-02: Google aún no confirma inclusión; esperar rastreo normal; GSC-BRAND: Sin revisión jurídica profesional; Google no ha emitido confirmación independiente de revisión de marca
+- Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
+- Siguiente acción exacta: Tras la primera reserva real, comprobar found_via, el aviso de Telegram y /canales. El primer resumen semanal sale el lunes 28-dic a las 8:00.
+- Archivos de continuación: telefono.js, supabase/functions/create-reservation/index.ts, .github/beditours-notifications/canales.ts, tests/como-nos-encontro.mjs, tests/canales.mjs
+- Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-05: Falta GA4 (no conectado). Search Console, Cloudflare y Bing ya dan datos reales; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal; GSC-BRAND: Sin revisión jurídica profesional; Google no ha emitido confirmación independiente de revisión de marca; PAGO-RETENIDO: Hace falta un pago real

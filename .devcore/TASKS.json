@@ -275,7 +275,7 @@
     "modulo": "social-ai",
     "descripcion": "Comprobar el primer lote editorial público autorizado",
     "prioridad": "Alta",
-    "estado": "Bloqueada",
+    "estado": "Verificada",
     "dependencias": [
       "OP-02"
     ],
@@ -289,11 +289,9 @@
     "pruebas_requeridas": [
       "Consulta limitada de drafts/runs y delivery_claims"
     ],
-    "bloqueos": [
-      "Esperar ventana editorial autorizada y siguiente ciclo del 20-dic 16:17 RD; no forzar publicaciones"
-    ],
-    "actualizada": "2026-12-20T04:50:42-04:00",
-    "siguiente_accion": "Después de las 16:17 hora RD del 20-dic, consultar solo ciclo social, borradores vencidos y entrega; verificar resultado real sin enviar publicaciones de prueba."
+    "bloqueos": [],
+    "actualizada": "2026-12-24T08:55:00-04:00",
+    "siguiente_accion": "Publicado de verdad: 3 en Instagram y 3 en Facebook hasta el 23-dic. Seguimiento normal del ciclo social."
   },
   {
     "id": "OP-05",
@@ -316,10 +314,10 @@
       "Consulta autenticada del proveedor"
     ],
     "bloqueos": [
-      "Primera lectura GSC del servidor pendiente; otras API de analítica no conectadas"
+      "Falta GA4 (no conectado). Search Console, Cloudflare y Bing ya dan datos reales"
     ],
-    "actualizada": "2026-12-21T10:41:07-04:00",
-    "siguiente_accion": "El titular confirmó los cuatro secretos y OAuth en producción. Verificar result.gsc.checked, result.gscError, inspectionComplete y agregados del ciclo ordinario del 22-dic desde informe de las 06:15. No forzar ciclos o consultar secretos. No confundir lectura ausente con cero."
+    "actualizada": "2026-12-24T08:55:00-04:00",
+    "siguiente_accion": "Decidir con el propietario si hace falta GA4; sin él, la medición propia y las tres fuentes conectadas cubren la operación."
   },
   {
     "id": "OP-06",
@@ -530,7 +528,7 @@
     "modulo": "ai-core",
     "descripcion": "Comprobar el primer ciclo 3.0 y el informe editorial diario",
     "prioridad": "Alta",
-    "estado": "Desplegada",
+    "estado": "Cancelada",
     "dependencias": [],
     "archivos": [
       "admin-reservas.html",
@@ -552,11 +550,9 @@
       "tests/studio-ui.py con Chromium y fixture",
       "Consulta agregada de runs"
     ],
-    "bloqueos": [
-      "Verificar el siguiente informe con acceso correcto al repositorio y el panel con sesión del propietario"
-    ],
-    "actualizada": "2026-12-21T08:51:04-04:00",
-    "siguiente_accion": "Ciclo 3.0 sano y studio presente; informe de 21/12 observado con 404. Revalidar el informe de 22/12 después de corregir el identificador de repositorio y comprobar el panel."
+    "bloqueos": [],
+    "actualizada": "2026-12-24T08:55:00-04:00",
+    "siguiente_accion": "Sustituida por AI4-CATALOGO: el motor en producción es el 4.0."
   },
   {
     "id": "AI3-02",
@@ -720,7 +716,7 @@
     "modulo": "seo",
     "descripcion": "Verificar inclusión de Isla Saona y priorizar su clúster temático",
     "prioridad": "Alta",
-    "estado": "Bloqueada",
+    "estado": "Verificada",
     "dependencias": [
       "SEO-SAONA-01"
     ],
@@ -737,11 +733,9 @@
     "pruebas_requeridas": [
       "Inspección individual autorizada de Search Console y siguiente informe editorial"
     ],
-    "bloqueos": [
-      "Google aún no confirma inclusión; esperar rastreo normal"
-    ],
-    "actualizada": "2026-12-21T08:51:04-04:00",
-    "siguiente_accion": "En la siguiente revisión diaria, leer el veredicto individual; si se confirma, monitorizar datos de rendimiento disponibles. Priorizar intenciones útiles sin duplicación."
+    "bloqueos": [],
+    "actualizada": "2026-12-24T08:55:00-04:00",
+    "siguiente_accion": "Google confirma /isla-saona y las otras ocho fichas indexadas (lectura del 24-dic). Seguir posiciones e impresiones."
   },
   {
     "id": "AI4-CODE",
@@ -831,7 +825,7 @@
     "modulo": "ai-core",
     "descripcion": "Verificar operación AI 4.0 para todas las excursiones",
     "prioridad": "Crítica",
-    "estado": "Desplegada",
+    "estado": "Verificada",
     "dependencias": [
       "AI4-EDGE"
     ],
@@ -853,7 +847,54 @@
       "15 pruebas simuladas y panel mock; cotejo 6 fuentes Edge; lectura agregada del próximo ciclo y de GSC"
     ],
     "bloqueos": [],
-    "actualizada": "2026-12-21T19:55:00-04:00",
-    "siguiente_accion": "54 checks y estado ok comprobados (21-dic 19:00 RD). Falta validar la lectura GSC diaria (22-dic 00:00) y la publicación del panel."
+    "actualizada": "2026-12-24T08:55:00-04:00",
+    "siguiente_accion": "Verificado el 24-dic: ciclos en estado ok, motor 4.0 y lectura diaria de Search Console con datos. Seguimiento normal."
+  },
+  {
+    "id": "RES-ORIGEN",
+    "modulo": "reservations",
+    "descripcion": "Confirmar «¿Cómo nos encontraste?» con la primera reserva real",
+    "prioridad": "Alta",
+    "estado": "Desplegada",
+    "dependencias": [],
+    "archivos": [
+      "telefono.js",
+      "supabase/functions/create-reservation/index.ts",
+      ".github/beditours-notifications/canales.ts",
+      "tests/como-nos-encontro.mjs",
+      "tests/canales.mjs"
+    ],
+    "criterios_aceptacion": [
+      "La respuesta de un cliente real se guarda, sale en el aviso y suma en /canales"
+    ],
+    "pruebas_requeridas": [
+      "Consulta agregada de found_via tras la primera reserva con respuesta"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-24T08:55:00-04:00",
+    "siguiente_accion": "Tras la primera reserva real, comprobar found_via, el aviso de Telegram y /canales. El primer resumen semanal sale el lunes 28-dic a las 8:00."
+  },
+  {
+    "id": "PAGO-RETENIDO",
+    "modulo": "payments",
+    "descripcion": "Comprobar la retención y verificación del titular con un pago real",
+    "prioridad": "Alta",
+    "estado": "Desplegada",
+    "dependencias": [],
+    "archivos": [
+      "supabase/functions/paypal-live/index.ts",
+      "supabase/functions/identidad/index.ts"
+    ],
+    "criterios_aceptacion": [
+      "Un pago retenido se verifica y se cobra o se suelta correctamente"
+    ],
+    "pruebas_requeridas": [
+      "Observar un caso legítimo; sin cobros de prueba"
+    ],
+    "bloqueos": [
+      "Hace falta un pago real"
+    ],
+    "actualizada": "2026-12-24T08:55:00-04:00",
+    "siguiente_accion": "Observar el primer pago retenido legítimo de punta a punta."
   }
 ]

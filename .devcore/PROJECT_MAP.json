@@ -67,11 +67,7 @@
       ],
       "ultima_modificacion": "2026-12-21T13:32:49-04:00",
       "ultima_verificacion": "2026-12-21T13:32:49-04:00",
-      "tareas_pendientes": [
-        "OP-05",
-        "AI3-01",
-        "AI4-CATALOGO"
-      ],
+      "tareas_pendientes": [],
       "documentacion": ".devcore/modules/ai-core.md",
       "documentacion_reutilizada": [
         "supabase/GROWTH.md",
@@ -187,10 +183,7 @@
       "ultima_modificacion": "2026-12-21T13:32:49-04:00",
       "ultima_verificacion": "2026-12-21T13:32:49-04:00",
       "tareas_pendientes": [
-        "OP-05",
-        "AI3-01",
-        "SEO-SAONA-02",
-        "AI4-CATALOGO"
+        "OP-05"
       ],
       "documentacion": ".devcore/modules/seo.md",
       "documentacion_reutilizada": [
@@ -268,9 +261,7 @@
       ],
       "ultima_modificacion": null,
       "ultima_verificacion": "2026-12-20T04:47:33-04:00",
-      "tareas_pendientes": [
-        "OP-04"
-      ],
+      "tareas_pendientes": [],
       "documentacion": ".devcore/modules/social-ai.md",
       "documentacion_reutilizada": [
         "supabase/SOCIAL.md"
@@ -390,7 +381,7 @@
       "ultima_modificacion": "2026-12-21T01:17:41-04:00",
       "ultima_verificacion": "2026-12-21T01:17:41-04:00",
       "tareas_pendientes": [
-        "OP-06"
+        "RES-ORIGEN"
       ],
       "documentacion": ".devcore/modules/reservations.md",
       "documentacion_reutilizada": [
@@ -450,7 +441,8 @@
       "ultima_modificacion": "2026-12-21T00:58:28-04:00",
       "ultima_verificacion": "2026-12-21T00:58:28-04:00",
       "tareas_pendientes": [
-        "OP-07"
+        "OP-07",
+        "PAGO-RETENIDO"
       ],
       "documentacion": ".devcore/modules/payments.md",
       "documentacion_reutilizada": [
@@ -510,9 +502,8 @@
       "ultima_modificacion": "2026-12-21T01:05:51-04:00",
       "ultima_verificacion": "2026-12-21T01:05:51-04:00",
       "tareas_pendientes": [
-        "CC-03",
         "DC-04",
-        "OP-06"
+        "CC-03"
       ],
       "documentacion": ".devcore/modules/telegram.md",
       "documentacion_reutilizada": [
@@ -649,8 +640,8 @@
       "ultima_modificacion": "2026-12-21T10:14:24-04:00",
       "ultima_verificacion": "2026-12-21T10:14:24-04:00",
       "tareas_pendientes": [
-        "CC-02",
-        "DC-05"
+        "DC-05",
+        "CC-02"
       ],
       "documentacion": ".devcore/modules/control-center.md",
       "documentacion_reutilizada": [
@@ -764,9 +755,7 @@
       ],
       "ultima_modificacion": "2026-12-20T04:47:33-04:00",
       "ultima_verificacion": "2026-12-20T04:50:42-04:00",
-      "tareas_pendientes": [
-        "OP-09"
-      ],
+      "tareas_pendientes": [],
       "documentacion": ".devcore/modules/security.md",
       "documentacion_reutilizada": [
         "supabase/README.md",
@@ -833,7 +822,9 @@
         "supabase/migrations/20261220081651_beditours_devcore_snapshot.sql",
         ".github/beditours-notifications/operations.ts",
         "admin-reservas.html",
-        ".github/workflows/devcore.yml"
+        ".github/workflows/devcore.yml",
+        "supabase/functions/devcore-sync/index.ts",
+        ".github/workflows/devcore-sync.yml"
       ],
       "componentes": [
         "AGENTS.md",
@@ -868,20 +859,17 @@
         "security"
       ],
       "automatizaciones": [
-        "Sin cron; al terminar tarea refresh/check y sincronizar con SHA",
-        "GitHub Actions: validación por cambio relevante (ejecución remota por confirmar)"
+        "GitHub Actions devcore-sync.yml en cada cambio de main"
       ],
       "pruebas": [
         "tests/devcore-ui.mjs",
         "tests/devcore-telegram.mjs",
-        "tests/devcore.py"
+        "tests/devcore.py",
+        "tests/devcore-sync.mjs"
       ],
-      "ultima_modificacion": "2026-12-20T04:23:38-04:00",
-      "ultima_verificacion": "2026-12-20T04:23:38-04:00",
-      "tareas_pendientes": [
-        "DC-04",
-        "DC-05"
-      ],
+      "ultima_modificacion": "2026-12-24T08:55:00-04:00",
+      "ultima_verificacion": "2026-12-24T08:55:00-04:00",
+      "tareas_pendientes": [],
       "documentacion": ".devcore/modules/devcore.md",
       "documentacion_reutilizada": [],
       "base_commit": "eb7b7ac608533d618d8e9e4dc892f7c12267bcdf"

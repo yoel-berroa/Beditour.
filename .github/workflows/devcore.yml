@@ -52,7 +52,7 @@ jobs:
       - run: python3 scripts/devcore.py check
       - run: python3 tests/devcore.py
       - run: git diff --exit-code -- .devcore
-      - run: node tests/devcore-ui.mjs && node tests/devcore-telegram.mjs
+      - run: node tests/devcore-ui.mjs && node tests/devcore-telegram.mjs && node tests/devcore-sync.mjs
       - run: node tests/social.mjs && node tests/social-telegram.mjs
       - run: node tests/control-ui.mjs && node tests/control-telegram.mjs
       - run: python3 tests/catalog.py && node tests/payments.mjs

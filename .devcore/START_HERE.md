@@ -1,13 +1,20 @@
 # DEV CORE · Inicio rápido
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
-- Estado: AI 4.0 · catálogo completo desplegado; lectura/ejecución real pendiente
-- Memoria: 2026-12-21T19:55:00-04:00
-- Último avance confirmado: Conexiones desde Claude: GitHub con escritura (simulación), Supabase, Cloudflare, PayPal y Resend (dominio verificado). Lectura real: 3 Cron con último run correcto; ciclo AI 4.0 de las 19:00 RD en estado ok con 54 checks; lectura GSC todavía sin datos. El propietario confirmó las recogidas en Bayahibe para Delfines (efcca9f). Solo memoria; sin cambios de código ni producción.
-- Base Git comprobada: `efcca9f07a23f8b893d60d33380e37d3c9fdf2d8` (el commit de memoria es posterior, comprobar diff).
+- Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
+- Memoria: 2026-12-24T08:54:08-04:00
+- Último avance: DEV CORE se actualiza sola: `refresh` saca el estado del historial y de Git, `inicio` avisa de cambios sin anotar y cada cambio en main copia la memoria al panel y al bot (función devcore-sync, sin secretos en GitHub). Tareas y problemas revisados con datos reales.
+- Avances anteriores (detalle en CHANGELOG.md):
+  - 2026-12-24 · Bot: «De dónde vienen los clientes» (menú y /canales) con reservas, pagadas y dinero recibido por canal en 7…
+  - 2026-12-24 · Reservas: pregunta opcional «¿Cómo nos encontraste?» en las nueve fichas y seis idiomas (Facebook, Instagram,…
+  - 2026-12-24 · Guía nueva `/guia-que-hacer-en-punta-cana` en seis idiomas, tema fijado por el propietario. Frase elegida: «t…
+  - 2026-12-24 · Guía diaria: el propietario puede fijar el tema del día en PREGUNTAS_GUIA.md; hoy, «Qué hacer en Punta Cana».
+  - 2026-12-24 · Tarea del día 5: se añade la lectura de Google Trends a la de Google Ads.
+  - 2026-12-24 · Bot: cada envío dice para qué es (TikTok y WhatsApp, o historia de Instagram); historia vertical lista y enla…
+- Base Git comprobada: `eac16eea025d25c2845f9f008613c981bb66e721` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
-- Siguiente tarea: AI4-CATALOGO — Verificar operación AI 4.0 para todas las excursiones
-- Acción exacta: 54 checks y estado ok comprobados (21-dic 19:00 RD). Falta validar la lectura GSC diaria (22-dic 00:00) y la publicación del panel.
-- Bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-04: Esperar ventana editorial autorizada y siguiente ciclo del 20-dic 16:17 RD; no forzar publicaciones; OP-05: Primera lectura GSC del servidor pendiente; otras API de analítica no conectadas; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal; AI3-01: Verificar el siguiente informe con acceso correcto al repositorio y el panel con sesión del propietario; SEO-SAONA-02: Google aún no confirma inclusión; esperar rastreo normal; GSC-BRAND: Sin revisión jurídica profesional; Google no ha emitido confirmación independiente de revisión de marca
+- Siguiente tarea: RES-ORIGEN — Confirmar «¿Cómo nos encontraste?» con la primera reserva real
+- Acción exacta: Tras la primera reserva real, comprobar found_via, el aviso de Telegram y /canales. El primer resumen semanal sale el lunes 28-dic a las 8:00.
+- Bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-05: Falta GA4 (no conectado). Search Console, Cloudflare y Bing ya…; OP-07: No se efectuó cobro real; disponibilidad de invitado depende d…; GSC-BRAND: Sin revisión jurídica profesional; Google no ha emitido co…; PAGO-RETENIDO: Hace falta un pago real
 - Mapa técnico: PROJECT_MAP.json; diagrama ARCHITECTURE.md; decisiones DECISIONS.md.
-- Continuación: leer HANDOFF.md, comprobar HEAD y cambios, abrir solo módulo y archivos de la tarea. No repetir auditoría ni pruebas ajenas. Si se pide «Continúa Beditours», aplicar AGENTS.md.
+- Continuación: ejecutar `python3 scripts/devcore.py inicio`, leer HANDOFF.md, abrir solo módulo y archivos de la tarea. No repetir auditoría ni pruebas ajenas. Si se pide «Continúa Beditours», aplicar AGENTS.md.

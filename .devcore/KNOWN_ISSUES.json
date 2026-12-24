@@ -22,13 +22,13 @@
     },
     {
       "id": "LIMIT-05",
-      "estado": "Abierta",
-      "descripcion": "La sincronización de snapshot se ejecuta al cerrar avances con script/conector autorizado; GitHub Actions valida memoria por eventos, no se han agregado secretos de servicio a GitHub ni cron de sincronización."
+      "estado": "Resuelta",
+      "descripcion": "La copia del panel y del bot se actualiza sola con cada cambio en main (devcore-sync). No hay secretos de servicio en GitHub."
     },
     {
       "id": "LIMIT-06",
-      "estado": "Abierta",
-      "descripcion": "OAuth GSC autorizado y secretos reportados guardados; lectura real pendiente. Cloudflare Analytics API, GA4 y Bing aún no conectados; N/D no es cero."
+      "estado": "Resuelta",
+      "descripcion": "Search Console, Cloudflare y Bing conectados con datos reales; GA4 no conectado."
     },
     {
       "id": "LIMIT-07",
@@ -37,8 +37,8 @@
     },
     {
       "id": "LIMIT-08",
-      "estado": "Abierta",
-      "descripcion": "Aprobación de disponibilidad privada desde Telegram aún requiere panel seguro. Implementar flujo explícito idempotente sin tocar mecanismo de cargo."
+      "estado": "Resuelta",
+      "descripcion": "Las privadas se aprueban o rechazan desde Telegram con confirmación única."
     },
     {
       "id": "LIMIT-09",
@@ -47,8 +47,8 @@
     },
     {
       "id": "LIMIT-10",
-      "estado": "Abierta",
-      "descripcion": "Publicación social pública pendiente de confirmar; siguiente lote autorizado se programó para 20-dic a las 16:00 RD; no forzar entrega."
+      "estado": "Resuelta",
+      "descripcion": "Publicación social real confirmada en Instagram y Facebook."
     },
     {
       "id": "LIMIT-11",
@@ -97,8 +97,8 @@
     },
     {
       "id": "SEO-SAONA-INDEX",
-      "estado": "Abierta",
-      "descripcion": "Search Console confirma solicitud, no inclusión. Mantener diagnóstico individual sin rellenar veredictos del inventario completo ni reenviar como rutina; confirmar en próxima revisión autorizada."
+      "estado": "Resuelta",
+      "descripcion": "Google confirma la inclusión de /isla-saona (lectura del 24-dic)."
     },
     {
       "id": "AI4-EDGE-AUTH",
@@ -117,8 +117,8 @@
     },
     {
       "id": "AI4-CATALOGO-LIVE",
-      "estado": "Pendiente",
-      "descripcion": "Esperar ciclo posterior a v19 y lectura GSC normal; panel publicado en Git, no comprobado en vivo."
+      "estado": "Resuelta",
+      "descripcion": "Ciclos posteriores correctos y lectura diaria de Search Console con datos."
     }
   ],
   "ultima_revision_samana": {

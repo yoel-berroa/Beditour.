@@ -503,6 +503,20 @@
       "resultado": "Correcta",
       "fecha": "2026-12-21T19:55:00-04:00",
       "detalle": "Consulta de solo lectura: ciclo 19:00 RD ok, 54 checks; GSC sin datos."
+    },
+    {
+      "id": "RES-ORIGEN",
+      "modulo": "reservations",
+      "resultado": "Correcta",
+      "fecha": "2026-12-24T08:55:00-04:00",
+      "detalle": "tests/como-nos-encontro.mjs y reserva simulada revertida: guardado y aviso correctos. Formulario comprobado en la web."
+    },
+    {
+      "id": "BOT-CANALES",
+      "modulo": "telegram",
+      "resultado": "Correcta",
+      "fecha": "2026-12-24T08:55:00-04:00",
+      "detalle": "tests/canales.mjs y cálculo en transacción revertida correctos. Botón real pendiente de confirmar por el propietario."
     }
   ],
   "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."
