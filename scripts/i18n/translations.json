@@ -9120,6 +9120,76 @@
       "pt": "Comparar com Santo Domingo",
       "it": "Confronta con Santo Domingo",
       "de": "Mit Santo Domingo vergleichen"
+    },
+    "Confirmar mi identidad": {
+      "en": "Confirm my identity",
+      "fr": "Confirmer mon identité",
+      "pt": "Confirmar minha identidade",
+      "it": "Conferma la mia identità",
+      "de": "Identität bestätigen"
+    },
+    "¿De quién es la tarjeta o cuenta?": {
+      "en": "Whose card or account is it?",
+      "fr": "À qui appartient la carte ou le compte ?",
+      "pt": "De quem é o cartão ou a conta?",
+      "it": "Di chi è la carta o il conto?",
+      "de": "Wem gehört die Karte oder das Konto?"
+    },
+    "Al pagar te daremos un enlace para que se lo envíes. Debe verificar su identidad y confirmar que está de acuerdo; hasta entonces no se cobra.": {
+      "en": "When you pay, we will give you a link to send them. They must verify their identity and confirm they agree; nothing is charged until then.",
+      "fr": "Après le paiement, nous vous donnerons un lien à lui envoyer. Cette personne devra vérifier son identité et confirmer son accord ; rien n’est débité avant.",
+      "pt": "Ao pagar, daremos um link para você enviar. A pessoa deve verificar a identidade e confirmar que concorda; nada é cobrado antes disso.",
+      "it": "Al pagamento ti daremo un link da inviargli. Dovrà verificare la sua identità e confermare di essere d’accordo; fino ad allora non si addebita nulla.",
+      "de": "Beim Bezahlen erhalten Sie einen Link zum Weiterleiten. Die Person muss ihre Identität bestätigen und zustimmen; bis dahin wird nichts abgebucht."
+    },
+    "Enviárselo por WhatsApp": {
+      "en": "Send it by WhatsApp",
+      "fr": "L’envoyer par WhatsApp",
+      "pt": "Enviar pelo WhatsApp",
+      "it": "Inviarlo su WhatsApp",
+      "de": "Per WhatsApp senden"
+    },
+    "Copiar el enlace": {
+      "en": "Copy the link",
+      "fr": "Copier le lien",
+      "pt": "Copiar o link",
+      "it": "Copia il link",
+      "de": "Link kopieren"
+    },
+    "Soy el dueño": {
+      "en": "I am the owner",
+      "fr": "J’en suis titulaire",
+      "pt": "Sou o dono",
+      "it": "Sono il titolare",
+      "de": "Ich bin der Inhaber"
+    },
+    "Es de mi pareja": {
+      "en": "It is my partner’s",
+      "fr": "À mon ou ma partenaire",
+      "pt": "É do meu parceiro ou parceira",
+      "it": "È del mio partner",
+      "de": "Meinem Partner oder meiner Partnerin"
+    },
+    "Es de un familiar": {
+      "en": "It is a relative’s",
+      "fr": "À un membre de ma famille",
+      "pt": "É de um familiar",
+      "it": "È di un familiare",
+      "de": "Einem Familienmitglied"
+    },
+    "Es de un amigo": {
+      "en": "It is a friend’s",
+      "fr": "À un ami",
+      "pt": "É de um amigo",
+      "it": "È di un amico",
+      "de": "Einem Freund"
+    },
+    "Es de otra persona": {
+      "en": "It is someone else’s",
+      "fr": "À une autre personne",
+      "pt": "É de outra pessoa",
+      "it": "È di un’altra persona",
+      "de": "Einer anderen Person"
     }
   },
   "dynamic": {
@@ -11412,27 +11482,6 @@
       "it": "Questo pagamento non è più disponibile. Scrivici su WhatsApp.",
       "de": "Diese Zahlung ist nicht mehr verfügbar. Schreiben Sie uns per WhatsApp."
     },
-    "Soy titular de la tarjeta o cuenta que voy a usar y su nombre coincide con el de la reserva. Autorizo este pago y acepto la política de cancelación: se devuelve el dinero si aviso al menos 24 horas antes de la excursión.": {
-      "en": "I am the holder of the card or account I am going to use, and its name matches the booking. I authorize this payment and accept the cancellation policy: the money is refunded if I give notice at least 24 hours before the excursion.",
-      "fr": "Je suis titulaire de la carte ou du compte utilisé et son nom correspond à celui de la réservation. J’autorise ce paiement et j’accepte la politique d’annulation : remboursement si je préviens au moins 24 heures avant l’excursion.",
-      "pt": "Sou titular do cartão ou da conta que vou usar e o nome coincide com o da reserva. Autorizo este pagamento e aceito a política de cancelamento: o dinheiro é devolvido se eu avisar pelo menos 24 horas antes do passeio.",
-      "it": "Sono titolare della carta o del conto che userò e il nome corrisponde a quello della prenotazione. Autorizzo questo pagamento e accetto la politica di cancellazione: rimborso se avviso almeno 24 ore prima dell’escursione.",
-      "de": "Ich bin Inhaber der verwendeten Karte oder des Kontos und der Name stimmt mit der Buchung überein. Ich autorisiere diese Zahlung und akzeptiere die Stornobedingungen: Erstattung, wenn ich mindestens 24 Stunden vor dem Ausflug absage."
-    },
-    "Soy titular de la tarjeta o cuenta que voy a usar y su nombre coincide con el de la reserva. Autorizo este pago y acepto la política de cancelación: si yo cancelo, el adelanto del 40 % no se devuelve; si cancela Beditours, sí se devuelve.": {
-      "en": "I am the holder of the card or account I am going to use, and its name matches the booking. I authorize this payment and accept the cancellation policy: if I cancel, the 40% deposit is not refunded; if Beditours cancels, it is refunded.",
-      "fr": "Je suis titulaire de la carte ou du compte utilisé et son nom correspond à celui de la réservation. J’autorise ce paiement et j’accepte la politique d’annulation : si j’annule, l’acompte de 40 % n’est pas remboursé ; si Beditours annule, il est remboursé.",
-      "pt": "Sou titular do cartão ou da conta que vou usar e o nome coincide com o da reserva. Autorizo este pagamento e aceito a política de cancelamento: se eu cancelar, o sinal de 40% não é devolvido; se a Beditours cancelar, é devolvido.",
-      "it": "Sono titolare della carta o del conto che userò e il nome corrisponde a quello della prenotazione. Autorizzo questo pagamento e accetto la politica di cancellazione: se annullo io, l’acconto del 40% non viene rimborsato; se annulla Beditours, viene rimborsato.",
-      "de": "Ich bin Inhaber der verwendeten Karte oder des Kontos und der Name stimmt mit der Buchung überein. Ich autorisiere diese Zahlung und akzeptiere die Stornobedingungen: Storniere ich, wird die Anzahlung von 40 % nicht erstattet; storniert Beditours, wird sie erstattet."
-    },
-    "Soy titular de la tarjeta o cuenta que voy a usar y su nombre coincide con el de la reserva. Autorizo el pago del 60 % restante de esta excursión.": {
-      "en": "I am the holder of the card or account I am going to use, and its name matches the booking. I authorize the payment of the remaining 60% of this excursion.",
-      "fr": "Je suis titulaire de la carte ou du compte utilisé et son nom correspond à celui de la réservation. J’autorise le paiement des 60 % restants de cette excursion.",
-      "pt": "Sou titular do cartão ou da conta que vou usar e o nome coincide com o da reserva. Autorizo o pagamento dos 60% restantes deste passeio.",
-      "it": "Sono titolare della carta o del conto che userò e il nome corrisponde a quello della prenotazione. Autorizzo il pagamento del restante 60% di questa escursione.",
-      "de": "Ich bin Inhaber der verwendeten Karte oder des Kontos und der Name stimmt mit der Buchung überein. Ich autorisiere die Zahlung der restlichen 60 % dieses Ausflugs."
-    },
     "Marca la casilla para pagar con tarjeta.": {
       "en": "Tick the box to pay by card.",
       "fr": "Cochez la case pour payer par carte.",
@@ -11447,12 +11496,110 @@
       "it": "Spunta la casella per continuare il pagamento.",
       "de": "Kreuzen Sie das Kästchen an, um fortzufahren."
     },
-    "No se cobró nada. El nombre de la tarjeta o cuenta no coincide con el de la reserva. Paga con una a tu nombre o escríbenos por WhatsApp. Si ya hablaste con nosotros, pulsa «Actualizar estado».": {
-      "en": "Nothing was charged. The name on the card or account does not match the booking. Pay with one in your name or message us on WhatsApp. If you have already spoken with us, tap “Refresh status”.",
-      "fr": "Rien n’a été débité. Le nom de la carte ou du compte ne correspond pas à la réservation. Payez avec une carte à votre nom ou écrivez-nous sur WhatsApp. Si vous nous avez déjà parlé, touchez « Actualiser le statut ».",
-      "pt": "Nada foi cobrado. O nome do cartão ou da conta não coincide com o da reserva. Pague com um em seu nome ou escreva no WhatsApp. Se já falou conosco, toque em “Atualizar status”.",
-      "it": "Non è stato addebitato nulla. Il nome della carta o del conto non corrisponde alla prenotazione. Paga con una a tuo nome o scrivici su WhatsApp. Se ci hai già parlato, tocca «Aggiorna stato».",
-      "de": "Es wurde nichts berechnet. Der Name der Karte oder des Kontos stimmt nicht mit der Buchung überein. Zahlen Sie auf Ihren Namen oder schreiben Sie uns per WhatsApp. Falls bereits geklärt, tippen Sie auf „Status aktualisieren“."
+    "Tu pago se autorizó, pero está retenido y todavía no se ha cobrado. Se completará cuando confirmes tu identidad y verifiquemos que eres el dueño de la tarjeta o cuenta con la que pagaste.": {
+      "en": "Your payment was authorized, but it is on hold and has not been charged yet. It will be completed once you confirm your identity and we verify that you own the card or account you paid with.",
+      "fr": "Votre paiement est autorisé mais bloqué ; il n’a pas encore été débité. Il sera finalisé quand vous aurez confirmé votre identité et que nous aurons vérifié que vous êtes titulaire de la carte ou du compte utilisé.",
+      "pt": "Seu pagamento foi autorizado, mas está retido e ainda não foi cobrado. Será concluído quando você confirmar sua identidade e verificarmos que é o dono do cartão ou da conta usada.",
+      "it": "Il pagamento è autorizzato ma bloccato e non è ancora stato addebitato. Sarà completato quando confermerai la tua identità e verificheremo che sei il titolare della carta o del conto usato.",
+      "de": "Ihre Zahlung wurde autorisiert, ist aber zurückgehalten und noch nicht abgebucht. Sie wird abgeschlossen, sobald Sie Ihre Identität bestätigen und wir geprüft haben, dass Sie Inhaber der verwendeten Karte oder des Kontos sind."
+    },
+    "No se ha cobrado nada. Para completar el pago, confirma tu identidad y que eres el dueño de la tarjeta o cuenta. También puedes pagar con una a tu nombre.": {
+      "en": "Nothing has been charged. To complete the payment, confirm your identity and that you own the card or account. You can also pay with one in your name.",
+      "fr": "Rien n’a été débité. Pour finaliser le paiement, confirmez votre identité et que vous êtes titulaire de la carte ou du compte. Vous pouvez aussi payer avec une carte à votre nom.",
+      "pt": "Nada foi cobrado. Para concluir o pagamento, confirme sua identidade e que você é o dono do cartão ou da conta. Também pode pagar com um em seu nome.",
+      "it": "Non è stato addebitato nulla. Per completare il pagamento, conferma la tua identità e di essere il titolare della carta o del conto. Puoi anche pagare con una a tuo nome.",
+      "de": "Es wurde nichts abgebucht. Bestätigen Sie zum Abschluss Ihre Identität und dass Sie Inhaber der Karte oder des Kontos sind. Sie können auch mit einer Karte auf Ihren Namen zahlen."
+    },
+    "Recibimos tu foto. Todavía no se ha cobrado. La revisaremos y te avisaremos por correo o WhatsApp.": {
+      "en": "We received your photo. Nothing has been charged yet. We will review it and let you know by email or WhatsApp.",
+      "fr": "Photo reçue. Rien n’a encore été débité. Nous allons la vérifier et vous répondre par e-mail ou WhatsApp.",
+      "pt": "Recebemos sua foto. Ainda não foi cobrado. Vamos analisá-la e avisar por e-mail ou WhatsApp.",
+      "it": "Abbiamo ricevuto la foto. Non è stato ancora addebitato nulla. La controlleremo e ti avviseremo via e-mail o WhatsApp.",
+      "de": "Foto erhalten. Es wurde noch nichts abgebucht. Wir prüfen es und melden uns per E-Mail oder WhatsApp."
+    },
+    "Identidad confirmada. PayPal está completando el cobro. Actualiza el estado en unos minutos.": {
+      "en": "Identity confirmed. PayPal is completing the charge. Refresh the status in a few minutes.",
+      "fr": "Identité confirmée. PayPal finalise le paiement. Actualisez le statut dans quelques minutes.",
+      "pt": "Identidade confirmada. O PayPal está concluindo a cobrança. Atualize o status em alguns minutos.",
+      "it": "Identità confermata. PayPal sta completando l’addebito. Aggiorna lo stato tra qualche minuto.",
+      "de": "Identität bestätigt. PayPal schließt die Zahlung ab. Aktualisieren Sie den Status in einigen Minuten."
+    },
+    "No pudimos confirmar tu identidad. No se te cobró. Escríbenos por WhatsApp si necesitas ayuda.": {
+      "en": "We could not confirm your identity. You were not charged. Message us on WhatsApp if you need help.",
+      "fr": "Nous n’avons pas pu confirmer votre identité. Rien n’a été débité. Écrivez-nous sur WhatsApp si besoin.",
+      "pt": "Não conseguimos confirmar sua identidade. Nada foi cobrado. Escreva no WhatsApp se precisar de ajuda.",
+      "it": "Non abbiamo potuto confermare la tua identità. Non ti è stato addebitato nulla. Scrivici su WhatsApp se hai bisogno.",
+      "de": "Wir konnten Ihre Identität nicht bestätigen. Es wurde nichts abgebucht. Schreiben Sie uns bei Bedarf per WhatsApp."
+    },
+    "El pago no se completó y se liberó el dinero retenido. Tu banco puede tardar unos días en mostrarlo. Escríbenos por WhatsApp si necesitas ayuda.": {
+      "en": "The payment was not completed and the money on hold was released. Your bank may take a few days to show it. Message us on WhatsApp if you need help.",
+      "fr": "Le paiement n’a pas abouti et la somme bloquée a été libérée. Votre banque peut mettre quelques jours à l’afficher. Écrivez-nous sur WhatsApp si besoin.",
+      "pt": "O pagamento não foi concluído e o dinheiro retido foi liberado. O banco pode levar alguns dias para mostrar. Escreva no WhatsApp se precisar de ajuda.",
+      "it": "Il pagamento non è stato completato e il denaro bloccato è stato sbloccato. La banca può impiegare qualche giorno a mostrarlo. Scrivici su WhatsApp se hai bisogno.",
+      "de": "Die Zahlung wurde nicht abgeschlossen und das zurückgehaltene Geld freigegeben. Die Anzeige bei Ihrer Bank kann einige Tage dauern. Schreiben Sie uns bei Bedarf per WhatsApp."
+    },
+    "Autorizo este pago y acepto la política de cancelación: se devuelve el dinero si aviso al menos 24 horas antes de la excursión.": {
+      "en": "I authorize this payment and accept the cancellation policy: the money is refunded if I give notice at least 24 hours before the excursion.",
+      "fr": "J’autorise ce paiement et j’accepte la politique d’annulation : remboursement si je préviens au moins 24 heures avant l’excursion.",
+      "pt": "Autorizo este pagamento e aceito a política de cancelamento: o dinheiro é devolvido se eu avisar pelo menos 24 horas antes do passeio.",
+      "it": "Autorizzo questo pagamento e accetto la politica di cancellazione: rimborso se avviso almeno 24 ore prima dell’escursione.",
+      "de": "Ich autorisiere diese Zahlung und akzeptiere die Stornobedingungen: Erstattung, wenn ich mindestens 24 Stunden vor dem Ausflug absage."
+    },
+    "Soy titular de la tarjeta o cuenta que voy a usar y su nombre coincide con el de la reserva.": {
+      "en": "I am the holder of the card or account I am going to use, and its name matches the booking.",
+      "fr": "Je suis titulaire de la carte ou du compte utilisé et son nom correspond à celui de la réservation.",
+      "pt": "Sou titular do cartão ou da conta que vou usar e o nome coincide com o da reserva.",
+      "it": "Sono titolare della carta o del conto che userò e il nome corrisponde a quello della prenotazione.",
+      "de": "Ich bin Inhaber der verwendeten Karte oder des Kontos und der Name stimmt mit der Buchung überein."
+    },
+    "Autorizo este pago y acepto la política de cancelación: si yo cancelo, el adelanto del 40 % no se devuelve; si cancela Beditours, sí se devuelve.": {
+      "en": "I authorize this payment and accept the cancellation policy: if I cancel, the 40% deposit is not refunded; if Beditours cancels, it is refunded.",
+      "fr": "J’autorise ce paiement et j’accepte la politique d’annulation : si j’annule, l’acompte de 40 % n’est pas remboursé ; si Beditours annule, il est remboursé.",
+      "pt": "Autorizo este pagamento e aceito a política de cancelamento: se eu cancelar, o sinal de 40% não é devolvido; se a Beditours cancelar, é devolvido.",
+      "it": "Autorizzo questo pagamento e accetto la politica di cancellazione: se annullo io, l’acconto del 40% non viene rimborsato; se annulla Beditours, viene rimborsato.",
+      "de": "Ich autorisiere diese Zahlung und akzeptiere die Stornobedingungen: Storniere ich, wird die Anzahlung von 40 % nicht erstattet; storniert Beditours, wird sie erstattet."
+    },
+    "Autorizo el pago del 60 % restante de esta excursión.": {
+      "en": "I authorize the payment of the remaining 60% of this excursion.",
+      "fr": "J’autorise le paiement des 60 % restants de cette excursion.",
+      "pt": "Autorizo o pagamento dos 60% restantes deste passeio.",
+      "it": "Autorizzo il pagamento del restante 60% di questa escursione.",
+      "de": "Ich autorisiere die Zahlung der restlichen 60 % dieses Ausflugs."
+    },
+    "Pago con la tarjeta o cuenta de otra persona, que está de acuerdo y lo confirmará desde un enlace.": {
+      "en": "I am paying with another person’s card or account; they agree and will confirm it from a link.",
+      "fr": "Je paie avec la carte ou le compte d’une autre personne, qui est d’accord et le confirmera depuis un lien.",
+      "pt": "Pago com o cartão ou a conta de outra pessoa, que concorda e vai confirmar por um link.",
+      "it": "Pago con la carta o il conto di un’altra persona, che è d’accordo e lo confermerà da un link.",
+      "de": "Ich zahle mit der Karte oder dem Konto einer anderen Person, die zustimmt und dies über einen Link bestätigt."
+    },
+    "Indica de quién es la tarjeta o cuenta.": {
+      "en": "Tell us whose card or account it is.",
+      "fr": "Indiquez à qui appartient la carte ou le compte.",
+      "pt": "Indique de quem é o cartão ou a conta.",
+      "it": "Indica di chi è la carta o il conto.",
+      "de": "Geben Sie an, wem die Karte oder das Konto gehört."
+    },
+    "Copia este enlace": {
+      "en": "Copy this link",
+      "fr": "Copiez ce lien",
+      "pt": "Copie este link",
+      "it": "Copia questo link",
+      "de": "Link kopieren"
+    },
+    "Hola. Estoy pagando una excursión de Beditours con tu tarjeta o cuenta. Abre este enlace para verificar tu identidad y confirmar que estás de acuerdo con el pago:": {
+      "en": "Hi! I am paying for a Beditours excursion with your card or account. Open this link to verify your identity and confirm you agree with the payment:",
+      "fr": "Bonjour ! Je règle une excursion Beditours avec ta carte ou ton compte. Ouvre ce lien pour vérifier ton identité et confirmer ton accord :",
+      "pt": "Oi! Estou pagando um passeio da Beditours com seu cartão ou conta. Abra este link para verificar sua identidade e confirmar que concorda com o pagamento:",
+      "it": "Ciao! Sto pagando un’escursione Beditours con la tua carta o il tuo conto. Apri questo link per verificare la tua identità e confermare che sei d’accordo:",
+      "de": "Hallo! Ich bezahle einen Beditours-Ausflug mit deiner Karte oder deinem Konto. Öffne diesen Link, um deine Identität zu bestätigen und der Zahlung zuzustimmen:"
+    },
+    "Envíale este enlace al dueño de la tarjeta para que verifique su identidad y confirme que está de acuerdo con el pago. Todavía no se ha cobrado.": {
+      "en": "Send this link to the card owner so they can verify their identity and confirm they agree with the payment. Nothing has been charged yet.",
+      "fr": "Envoyez ce lien au titulaire de la carte pour qu’il vérifie son identité et confirme son accord pour le paiement. Rien n’a encore été débité.",
+      "pt": "Envie este link ao dono do cartão para que ele verifique a identidade e confirme que concorda com o pagamento. Ainda não foi cobrado.",
+      "it": "Invia questo link al titolare della carta perché verifichi la sua identità e confermi di essere d’accordo con il pagamento. Non è stato ancora addebitato nulla.",
+      "de": "Senden Sie diesen Link an den Karteninhaber, damit er seine Identität bestätigt und der Zahlung zustimmt. Es wurde noch nichts abgebucht."
     }
   }
 }

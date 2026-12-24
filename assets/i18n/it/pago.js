@@ -107,10 +107,30 @@
   let cardSDK,cardSetup,cardReady=false,latest=null,cardAttempt=null;
   // El cliente acepta antes de cada pago; se guarda con la fecha como constancia.
   const accept=byId("accept"),acceptRow=byId("accept-row"),acceptText=byId("accept-text");
-  const terms={full:"Sono titolare della carta o del conto che userò e il nome corrisponde a quello della prenotazione. Autorizzo questo pagamento e accetto la politica di cancellazione: rimborso se avviso almeno 24 ore prima dell’escursione.",
-    deposit:"Sono titolare della carta o del conto che userò e il nome corrisponde a quello della prenotazione. Autorizzo questo pagamento e accetto la politica di cancellazione: se annullo io, l’acconto del 40% non viene rimborsato; se annulla Beditours, viene rimborsato.",
-    rest:"Sono titolare della carta o del conto che userò e il nome corrisponde a quello della prenotazione. Autorizzo il pagamento del restante 60% di questa escursione."};
-  const consent=()=>({accept:accept.checked,statement:acceptText.textContent});
+  const terms={own:"Sono titolare della carta o del conto che userò e il nome corrisponde a quello della prenotazione.",
+    friend:"Pago con la carta o il conto di un’altra persona, che è d’accordo e lo confermerà da un link.",
+    full:"Autorizzo questo pagamento e accetto la politica di cancellazione: rimborso se avviso almeno 24 ore prima dell’escursione.",
+    deposit:"Autorizzo questo pagamento e accetto la politica di cancellazione: se annullo io, l’acconto del 40% non viene rimborsato; se annulla Beditours, viene rimborsato.",
+    rest:"Autorizzo il pagamento del restante 60% di questa escursione."};
+  const holds={friend:"Invia questo link al titolare della carta perché verifichi la sua identità e confermi di essere d’accordo con il pagamento. Non è stato ancora addebitato nulla.",
+    held:"Il pagamento è autorizzato ma bloccato e non è ancora stato addebitato. Sarà completato quando confermerai la tua identità e verificheremo che sei il titolare della carta o del conto usato.",
+    open:"Non è stato addebitato nulla. Per completare il pagamento, conferma la tua identità e di essere il titolare della carta o del conto. Puoi anche pagare con una a tuo nome.",
+    sent:"Abbiamo ricevuto la foto. Non è stato ancora addebitato nulla. La controlleremo e ti avviseremo via e-mail o WhatsApp.",
+    approved:"Identità confermata. PayPal sta completando l’addebito. Aggiorna lo stato tra qualche minuto.",
+    rejected:"Non abbiamo potuto confermare la tua identità. Non ti è stato addebitato nulla. Scrivici su WhatsApp se hai bisogno.",
+    released:"Il pagamento non è stato completato e il denaro bloccato è stato sbloccato. La banca può impiegare qualche giorno a mostrarlo. Scrivici su WhatsApp se hai bisogno."};
+  const identity=byId("identity");
+  const owner=byId("owner"),ownerNote=byId("owner-note"),friendBox=byId("friend-link"),friendSend=byId("friend-send"),friendCopy=byId("friend-copy");
+  const whose=()=>owner.querySelector("input:checked")?.value||"";
+  let policy="",friendUrl="";
+  function writeTerms(){
+    const text=whose()?terms[whose()==="own"?"own":"friend"]+" "+terms[policy]:"";
+    if(acceptText.textContent!==text){acceptText.textContent=text;accept.checked=false}
+    acceptRow.hidden=owner.hidden||!whose();ownerNote.hidden=!whose()||whose()==="own";
+  }
+  owner.onchange=()=>{owner.classList.remove("missing");writeTerms();accept.onchange()};
+  friendCopy.onclick=async()=>{try{await navigator.clipboard.writeText(friendUrl);friendCopy.textContent="Link copiato"}catch{prompt("Copia questo link",friendUrl)}};
+  const consent=()=>({accept:accept.checked,owner:whose(),statement:acceptText.textContent});
   accept.onchange=()=>{acceptRow.classList.remove("missing");enableCard(cardReady&&!working&&!card.hidden&&!cardAttempt);if(cardReady)cardMessage.textContent=accept.checked?"Senza accedere a PayPal.":"Spunta la casella per pagare con carta."};
   function enableCard(enabled){
     enabled=enabled&&accept.checked;
@@ -221,9 +241,16 @@
     action.textContent="Paga "+money(d.amount)+" con PayPal";
     card.hidden=!payable||!!approved||d.checkout_method==="paypal"&&!d.name_hold;
     if(d.name_hold&&payable)action.hidden=false;
-    acceptRow.hidden=!payable||!!approved;
-    const text=d.balance_payment?terms.rest:d.deposit?terms.deposit:terms.full;
-    if(acceptText.textContent!==text){acceptText.textContent=text;accept.checked=false}
+    owner.hidden=!payable||!!approved;
+    identity.hidden=!(d.hold&&d.hold.link&&["waiting","sent"].includes(d.hold.state)&&!complete);
+    const friend=!identity.hidden&&d.hold.friend;
+    friendBox.hidden=!friend||d.hold.state!=="waiting";
+    if(friend){
+      identity.hidden=true;friendUrl="https://beditours.com/verificar?l="+document.documentElement.lang.slice(0,2)+"#"+d.hold.link;
+      friendSend.href="https://wa.me/?text="+encodeURIComponent("Ciao! Sto pagando un’escursione Beditours con la tua carta o il tuo conto. Apri questo link per verificare la tua identità e confermare che sei d’accordo:"+" "+friendUrl);
+    }
+    if(!identity.hidden)identity.href="/verificar?l="+document.documentElement.lang.slice(0,2)+"#"+d.hold.link;
+    policy=d.balance_payment?"rest":d.deposit?"deposit":"full";writeTerms();
     enableCard(!card.hidden&&cardReady&&!working);
     if(!card.hidden&&!cardReady)initializeCard();
     if(preferCard&&!card.hidden)card.dataset.preferred="true";
@@ -232,7 +259,7 @@
     if(d.payment==="paid")return tell("Prenotazione confermata e pagata. Conserva il codice.");
     if(d.received)return tell("Prenotazione confermata. Acconto ricevuto. Saldo: "+money(d.total-d.received)+". Conserva il codice.");
     if(d.balance_payment&&!unresolved)return tell(d.can_pay?"Paga qui il restante 60% prima dell’imbarco. Scegli carta o PayPal, secondo disponibilità.":"Questo pagamento non è più disponibile. Scrivici su WhatsApp.");
-    if(d.name_hold&&payable)return tell("Non è stato addebitato nulla. Il nome della carta o del conto non corrisponde alla prenotazione. Paga con una a tuo nome o scrivici su WhatsApp. Se ci hai già parlato, tocca «Aggiorna stato».");
+    if(d.hold)return tell(d.hold.state==="waiting"?d.hold.friend?holds.friend:(d.hold.held?holds.held:holds.open):holds[d.hold.state]||holds.held);
     if(unresolved)return tell("Verifichiamo il pagamento. Non pagare di nuovo. Controlla lo stato o contatta Beditour.");
     if(d.availability==="approved")return tell(d.can_pay?"Paga l’acconto del 40% per confermare la prenotazione. Scegli carta o PayPal, secondo disponibilità.":"Pagamento non disponibile. Chiedi la scadenza a Beditour su WhatsApp.");
     if(d.deposit&&d.reservation==="pending")return tell("In attesa di disponibilità. Conserva il link per pagare dopo conferma.");
@@ -250,7 +277,7 @@
     try{
       const d=await api({action:kind,link,order:token,...(kind==="create"?consent():{})});
       view(d);
-      if(['pending','capturing'].includes(d.state)&&!d.received&&checks++<8){
+      if(['pending','capturing'].includes(d.state)&&!d.received&&(!d.hold||d.hold.state==='approved')&&checks++<8){
         verificationTimer=setTimeout(()=>{if(!document.hidden)run('status')},15000);
       }
       if(d.url&&d.order){
@@ -263,7 +290,7 @@
         approved=d.approved;action.hidden=false;action.textContent="Completa pagamento approvato di "+money(d.amount);
         tell("PayPal indica che hai già autorizzato l'ordine. Completa con lo stesso ordine.");return;
       }
-      if(d.name_hold){retry="";return d}
+      if(d.hold){retry="";return d}
       if(kind==="capture"&&d.state==="capturing")retry=token;
       if(d.received||d.payment==="paid"){approved=retry="";if(token)try{sessionStorage.removeItem(storage+token)}catch{}}
       return d;
@@ -275,6 +302,7 @@
   }
   update.onclick=()=>run(retry?"capture":"status",retry);
   action.onclick=()=>{
+    if(!approved&&!whose()){owner.classList.add("missing");owner.querySelector("input").focus();return tell("Indica di chi è la carta o il conto.")}
     if(!approved&&!accept.checked){acceptRow.classList.add("missing");accept.focus();return tell("Spunta la casella per continuare il pagamento.")}
     run(approved?"capture":"create",approved);
   };

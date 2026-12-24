@@ -36,15 +36,15 @@ assert.equal((await read({action:'balance',link:dep,method:'card'})).balance.met
 assert.equal((await post({action:'balance',link,method:'cash'})).status,404);
 for(const act of ['create','create_card']){
  reset();r=await read({action:'status',link});assert.deepEqual([r.amount,r.deposit,r.can_pay,r.balance_payment,r.received],[630,false,true,true,0]);
- r=await read({action:act,link,accept:true,statement:'Acepto el pago y la política de cancelación (prueba).'});assert.equal(r.order,id);assert.deepEqual(order.purchase_units[0].amount,{currency_code:'USD',value:'630.00'});assert.match(order.purchase_units[0].description,/Saldo del 60%/);
+ r=await read({action:act,link,accept:true,owner:'own',statement:'Acepto el pago y la política de cancelación (prueba).'});assert.equal(r.order,id);assert.deepEqual(order.purchase_units[0].amount,{currency_code:'USD',value:'630.00'});assert.match(order.purchase_units[0].description,/Saldo del 60%/);
  assert.equal((await post({action:'capture',link,order:id})).status,409);assert.equal(captures,0);
  order.status='APPROVED';r=await read({action:'capture',link,order:id});assert.deepEqual([r.received,r.payment,r.can_pay],[630,'paid',false]);
  await read({action:'capture',link,order:id});assert.equal(captures,1);
 }
 // Si ya confirmaste el efectivo, una orden abierta no se puede cobrar.
-reset();await read({action:'create',link,accept:true,statement:'Acepto el pago y la política de cancelación (prueba).'});order.status='APPROVED';bal.cash_at='x';trip.payment_status='paid';r=await read({action:'capture',link,order:id});assert.equal(captures,0);assert.equal(r.can_pay,false);
-reset();await read({action:'create',link,accept:true,statement:'Acepto el pago y la política de cancelación (prueba).'});order.status='APPROVED';order.purchase_units[0].amount.value='1.00';assert.equal((await post({action:'capture',link,order:id})).status,409);assert.equal(captures,0);
-reset();trip.reservation_status='cancelled';assert.equal((await post({action:'create',link,accept:true,statement:'Acepto el pago y la política de cancelación (prueba).'})).status,409);
+reset();await read({action:'create',link,accept:true,owner:'own',statement:'Acepto el pago y la política de cancelación (prueba).'});order.status='APPROVED';bal.cash_at='x';trip.payment_status='paid';r=await read({action:'capture',link,order:id});assert.equal(captures,0);assert.equal(r.can_pay,false);
+reset();await read({action:'create',link,accept:true,owner:'own',statement:'Acepto el pago y la política de cancelación (prueba).'});order.status='APPROVED';order.purchase_units[0].amount.value='1.00';assert.equal((await post({action:'capture',link,order:id})).status,409);assert.equal(captures,0);
+reset();trip.reservation_status='cancelled';assert.equal((await post({action:'create',link,accept:true,owner:'own',statement:'Acepto el pago y la política de cancelación (prueba).'})).status,409);
 const {balanceMail,balanceTelegram,balanceWhatsapp}=await import('../.github/beditours-notifications/saldo.ts');
 for(const lang of ['es','en','fr','pt','it','de'])for(const kind of ['balance_link','balance_paid']){
  const x={kind,lang,reference:'BED-AAAAAAAAAAAA',customer:'Ana <b>',tour:'Lancha privada',date:'2027-01-22',amount:630,total:1050,email:'a@example.com',phone:'+18095550101',consent:true,link:kind==='balance_link'?link:null};

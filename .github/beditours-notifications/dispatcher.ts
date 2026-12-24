@@ -136,7 +136,7 @@ async function sendOne(lane,email){
  const x=j.data,t=j.channel==="telegram",admin=j.channel==="admin",to=admin?email:x.email;
  const valid=t?token&&chat:/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(to||"");
  const res=!valid?{status:422,data:{}}:x.kind?t?
-  await tg("sendMessage",{chat_id:chat,...(x.kind.startsWith("payer_")?payerTelegram(x):balanceTelegram(x)),link_preview_options:{is_disabled:true},protect_content:true}):await mail("emails",x.kind==="checkin"?checkinMail(x,sender):x.kind==="payer_ok"?payerMail(x,sender):balanceMail(x,sender),j.key):t?
+  await tg("sendMessage",{chat_id:chat,...(/^(payer|id)_/.test(x.kind)?payerTelegram(x):balanceTelegram(x)),link_preview_options:{is_disabled:true},protect_content:true}):await mail("emails",x.kind==="checkin"?checkinMail(x,sender):/^(payer|id)_/.test(x.kind)?payerMail(x,sender):balanceMail(x,sender),j.key):t?
   await tg("sendMessage",{chat_id:chat,text:(x.customer==="Prueba Controlada"?"🧪 PRUEBA SIN COBRO\n":"")+(x.dolphin?"🐬 "+details(x,true).title:x.availability==="secured"?"💰 ANTICIPO RECIBIDO · "+money(x.deposit):x.instant&&x.availability==="approved"?"🔔 NUEVA RESERVA · falta el anticipo":"🔔 NUEVA RESERVA")+" — BEDITOURS\n\n"+plain(details(x,true).rows),reply_markup:buttons(x),link_preview_options:{is_disabled:true},protect_content:true}):
   await mail("emails",envelope(x,admin,to),j.key);
  const provider=t?res.data.result?.message_id:res.data.id;
@@ -262,7 +262,14 @@ async function disputes(){
  }
  return {sent};
 }
+// Cobra o suelta los pagos retenidos ya decididos; la función de cobro lee la decisión en la base.
+async function settleHeld(){
+ const links=await db("payer",{p:{op:"unsettled"}}),key=env("SUPABASE_SERVICE_ROLE_KEY");
+ for(const link of links)await fetch(root+"/functions/v1/paypal-live",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({action:"status",link}),signal:AbortSignal.timeout(38000)}).catch(()=>{});
+ return {settled:links.length};
+}
 async function work(job){
+ if(job.kind==="idsettle")return settleHeld();
  if(job.kind==="disputes")return disputes();
  if(job.kind==="checkin")return checkins();
  if(job.kind==="checkin_close")return closeCheckins();

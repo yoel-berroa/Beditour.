@@ -93,7 +93,7 @@ for(const method of ['card','paypal']){
  assert.equal(res.status,201);assert.equal(res.body.total_usd,175);assert.equal(res.body.payment_status,'pending');
  const link=res.body.paypal_link;assert.match(link,/^[0-9a-f-]{36}$/);
  let p=await call(payment,{action:'status',link});assert.equal(p.body.amount,175);assert.equal(p.body.can_pay,true);assert.equal(p.body.deposit,false);
- const ca={action:method==='card'?'create_card':'create',link,accept:true,statement:'Acepto el pago y la política de cancelación (prueba).'};
+ const ca={action:method==='card'?'create_card':'create',link,accept:true,owner:'own',statement:'Acepto el pago y la política de cancelación (prueba).'};
  p=await call(payment,ca);assert.equal(p.status,200);assert.equal(p.body.checkout_method,method);
  assert.equal(p.body.amount,175);assert.equal(p.body.received,0);
  if(method==='card')assert.equal(p.body.url,undefined);else assert(p.body.url.startsWith('https://www.paypal.com/'));

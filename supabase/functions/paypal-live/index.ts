@@ -61,6 +61,15 @@ async function paypal(path:string,body?:unknown,requestId?:string){
  if(!r.ok||!d)throw Error("PayPal "+r.status);
  return d;
 }
+// Cambiar la intención (204 sin cuerpo), cobrar o soltar una retención.
+async function paypalWrite(method:string,path:string,body?:unknown,requestId?:string){
+ const token=await credential();if(!token)throw Error("Unavailable");
+ const headers:Record<string,string>={Authorization:"Bearer "+token,"Content-Type":"application/json"};
+ if(requestId)headers["PayPal-Request-Id"]=requestId;
+ const r=await fetch(base+path,{method,headers,body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(12000)});
+ if(!r.ok){console.warn("PayPal Live:",method,path.split("/")[2],r.status);throw Error("PayPal "+r.status)}
+}
+const intent=(id:string,value:string)=>paypalWrite("PATCH","/v2/checkout/orders/"+id,[{op:"replace",path:"/intent",value}]);
 function approval(order:any){
  const link=order.links?.find((l:any)=>["payer-action","approve"].includes(l.rel))?.href;
  if(!link)return null;
@@ -119,20 +128,64 @@ Deno.serve(async(req:Request)=>{
    row=updated;return true;
   };
   const matches=(money:any)=>money?.currency_code==="USD"&&typeof money.value==="string"&&/^\d+(\.\d{1,2})?$/.test(money.value)&&Number(money.value)===amount;
-  const verify=(o:any)=>o.id===row.paypal_order_id&&o.intent==="CAPTURE"&&o.purchase_units?.length===1&&o.purchase_units[0].reference_id===row.reference&&o.purchase_units[0].custom_id===row.reference&&matches(o.purchase_units[0].amount);
+  const verify=(o:any)=>o.id===row.paypal_order_id&&["CAPTURE","AUTHORIZE"].includes(o.intent)&&o.purchase_units?.length===1&&o.purchase_units[0].reference_id===row.reference&&o.purchase_units[0].custom_id===row.reference&&matches(o.purchase_units[0].amount);
   const payerRpc=async(p:object)=>{
    const r=await fetch(dbRoot.replace(/beditour_reservations$/,"rpc/beditour_payer"),{method:"POST",headers:{apikey:dbKey,Authorization:"Bearer "+dbKey,"Content-Type":"application/json"},body:JSON.stringify({p:{link:b.link,...p}}),signal:AbortSignal.timeout(6000)});
    if(!r.ok)throw Error("payer");
    return await r.json();
   };
-  const payerAllowed=async(o:any,paid=false)=>{const payer=payerName(o);return (await payerRpc({op:"check",order:o.id,payer,same:sameName(row.customer_name,payer),paid,auth:bankCheck(o)})).allow===true};
-  // Sin cobrar: el cliente puede pagar con otra tarjeta o esperar a que se acepte al pagador.
-  const held=()=>result({name_hold:true});
+  const payerCheck=async(o:any,paid=false)=>{const payer=payerName(o);return await payerRpc({op:"check",order:o.id,payer,same:sameName(row.customer_name,payer),paid,auth:bankCheck(o),country:o.payer?.address?.country_code||null})};
+  const holdView=(c:any,held:boolean)=>result({hold:{state:c.sent?"sent":"waiting",held,friend:c.friend===true,link:c.token,until:c.until},...(held?{}:{name_hold:true})});
+  const authorizations=(o:any)=>o.purchase_units[0].payments?.authorizations||[];
+  // Dinero retenido: se cobra o se suelta según la decisión guardada en la base. null: no hay retención.
+  async function settle(o:any){
+   if(!verify(o))throw Error("Order mismatch");
+   const list=authorizations(o);if(!list.length)return null;
+   const hold=list[0];
+   if(o.purchase_units[0].payments?.captures?.length){
+    await reconcile(o);
+    if(row.paypal_state==="paid"){await payerCheck(o,true).catch(()=>{});await payerRpc({op:"settled",order:o.id,outcome:"charged"}).catch(()=>console.warn("PayPal Live: settled"))}
+    return result();
+   }
+   if(list.length!==1||!idOK(hold.id)||!matches(hold.amount)){await change({paypal_state:"review"});return result()}
+   if(row.paypal_state==="created")await change({paypal_state:"pending"});
+   const c=await payerCheck(o),alive=["CREATED","PENDING"].includes(hold.status);
+   if(c.allow&&hold.status==="CREATED"){
+    try{await paypalWrite("POST","/v2/payments/authorizations/"+hold.id+"/capture",{amount:{currency_code:"USD",value:amount.toFixed(2)},final_capture:true},"p-"+row.paypal_attempt)}catch{ /* Se lee la orden antes de informar. */ }
+    const now=await paypal("/"+o.id);
+    if(now.purchase_units[0].payments?.captures?.length)return await settle(now);
+    return result({hold:{state:"approved",held:true}});
+   }
+   if(c.decision==="no"&&hold.status==="CREATED"){
+    try{await paypalWrite("POST","/v2/payments/authorizations/"+hold.id+"/void",{},"v-"+row.paypal_attempt)}catch{ /* Se comprueba abajo. */ }
+    const now=await paypal("/"+o.id),after=authorizations(now)[0]?.status;
+    if(now.purchase_units[0].payments?.captures?.length||["CREATED","PENDING"].includes(after))return result({hold:{state:"rejected",held:true}});
+   }else if(alive){
+    if(c.allow||c.decision)return result({hold:{state:c.allow?"approved":"rejected",held:true}});
+    return holdView(await payerRpc({op:"hold",order:o.id,held:true,auth:hold.id,amount}),true);
+   }
+   await change({paypal_state:null,paypal_order_id:null,paypal_attempt:null,paypal_checkout_method:null});
+   await payerRpc({op:"settled",order:o.id,outcome:c.decision==="no"?"released":"failed"});
+   return result({hold:{state:"released",held:false}});
+  }
+  // Pago sospechoso: retener el dinero en vez de cobrarlo. Si PayPal no lo permite, no se cobra y se pide la identidad igual.
+  async function stop(o:any,c:any){
+   if(c.decision==="no")return result({name_hold:true,hold:{state:"rejected",held:false}});
+   if(c.told&&!c.held)return holdView(c,false);
+   if(!await change({paypal_state:"pending"},true))return result();
+   try{if(o.intent!=="AUTHORIZE")await intent(o.id,"AUTHORIZE");await paypal("/"+o.id+"/authorize",{},"a-"+row.paypal_attempt)}catch{ /* Se lee la orden antes de informar. */ }
+   const now=await paypal("/"+o.id),done=await settle(now);
+   if(done)return done;
+   if(now.status==="COMPLETED"){await change({paypal_state:"review"});return result()}
+   if(now.intent==="AUTHORIZE")await intent(o.id,"CAPTURE").catch(()=>{});
+   await change({paypal_state:"created"});
+   return holdView(await payerRpc({op:"hold",order:o.id,held:false,amount}),false);
+  }
   async function reconcile(o:any){
    if(!verify(o))throw Error("Order mismatch");
    const captures=o.purchase_units[0].payments?.captures||[];
    if(!captures.length){
-    if(o.status==="COMPLETED")await change({paypal_state:"review"});
+    if(o.status==="COMPLETED"&&!authorizations(o).length)await change({paypal_state:"review"});
     return;
    }
    const cap=captures[0];
@@ -157,26 +210,30 @@ Deno.serve(async(req:Request)=>{
    if(["created","capturing","pending"].includes(row.paypal_state)&&idOK(row.paypal_order_id)){
     const current=await paypal("/"+row.paypal_order_id);
     if(!verify(current))throw Error("Mismatch");
+    const settled=await settle(current);if(settled)return settled;
     await reconcile(current);
-    if(current.status==="APPROVED"&&checkout())return await payerAllowed(current)?result({approved:current.id}):held();
+    // Se cortó al retener: la orden sigue aprobada y sin cobrar.
+    if(row.paypal_state==="pending"&&current.status==="APPROVED"&&!current.purchase_units[0].payments?.captures?.length)await change({paypal_state:"created"});
+    if(current.status==="APPROVED"&&checkout()){const c=await payerCheck(current);return c.allow?result({approved:current.id}):await stop(current,c)}
     if(current.status==="VOIDED"&&row.paypal_state==="created")return result({checkout_method:null});
    }
    return result();
   }
-  if(!ready()&&act==="capture"&&["capturing","pending"].includes(row.paypal_state)&&b.order===row.paypal_order_id&&idOK(b.order)){await reconcile(await paypal("/"+b.order));return result()}
+  if(!ready()&&act==="capture"&&["capturing","pending"].includes(row.paypal_state)&&b.order===row.paypal_order_id&&idOK(b.order)){const o=await paypal("/"+b.order),s=await settle(o);if(s)return s;await reconcile(o);return result()}
   if(!ready())return fail("No se puede pagar esta reserva. Verifica la disponibilidad y el horario con Beditour.",409);
   if(!await credential())return fail("PayPal aún no está disponible. Contacta con Beditour.",503);
   if(act==="create"||act==="create_card"){
    const method=act==="create_card"?"card":"paypal";
    if(!checkout())return result();
-   if(b.accept!==true||typeof b.statement!=="string"||b.statement.length<40)return fail("Actualiza la página y marca la casilla de aceptación para pagar.",409);
-   await payerRpc({op:"accept",version:"pago-2026-12-23",statement:b.statement.slice(0,500),method,ip:(req.headers.get("x-forwarded-for")||"").split(",")[0].trim()||null,agent:req.headers.get("user-agent")||null});
+   if(b.accept!==true||typeof b.statement!=="string"||b.statement.length<40||!["own","friend","family","partner","other"].includes(b.owner))return fail("Actualiza la página y marca la casilla de aceptación para pagar.",409);
+   await payerRpc({op:"accept",version:"pago-2026-12-23",statement:b.statement.slice(0,500),method,owner:b.owner,ip:(req.headers.get("x-forwarded-for")||"").split(",")[0].trim()||null,agent:req.headers.get("user-agent")||null});
    if(row.paypal_state==="created"){
     const existing=await paypal("/"+row.paypal_order_id);
     if(!verify(existing))throw Error("Mismatch");
+    const settled=await settle(existing);if(settled)return settled;
     if(existing.purchase_units[0].payments?.captures?.length){await reconcile(existing);return result()}
     // Una orden detenida nunca se cobró; al pagar otra vez se abandona y se abre una nueva.
-    const stopped=existing.status==="APPROVED"&&!await payerAllowed(existing);
+    const stopped=existing.status==="APPROVED"&&!(await payerCheck(existing)).allow;
     if(existing.status==="APPROVED"&&!stopped)return result({approved:existing.id});
     if(["CREATED","PAYER_ACTION_REQUIRED","SAVED"].includes(existing.status)){
      if((row.paypal_checkout_method||"paypal")!==method)return fail("Ya hay una orden en curso. Continúa con el método de pago anterior.",409);
@@ -202,12 +259,14 @@ Deno.serve(async(req:Request)=>{
   const path="/"+row.paypal_order_id;
   const approved=await paypal(path);
   if(!verify(approved))return fail("La orden no coincide con el importe de la reserva.",409);
+  const settled=await settle(approved);if(settled)return settled;
   if(approved.purchase_units[0].payments?.captures?.length||approved.status==="COMPLETED"){await reconcile(approved);return result()}
   if(row.paypal_state==="pending")return result();
   if(approved.status!=="APPROVED")return fail("PayPal todavía no ha aprobado la operación.",409);
   if(!await allowed())return fail("El plazo ha terminado. Consulta con Beditour.",409);
   if(row.paypal_state==="created"){
-   if(!await payerAllowed(approved))return held();
+   const c=await payerCheck(approved);if(!c.allow)return await stop(approved,c);
+   if(approved.intent==="AUTHORIZE")await intent(approved.id,"CAPTURE");
    if(!await change({paypal_state:"capturing"},true))return result();
   }else if(row.paypal_state!=="capturing")return result();
   // One provider request identifier per order, including recovery after a lost response.
@@ -215,7 +274,7 @@ Deno.serve(async(req:Request)=>{
   const checked=await paypal(path);
   await reconcile(checked);
   // El cobro ya terminó: un fallo aquí no debe ocultar el recibo.
-  if(row.paypal_state==="paid")await payerAllowed(checked,true).catch(()=>console.warn("PayPal Live: payer check"));
+  if(row.paypal_state==="paid")await payerCheck(checked,true).catch(()=>console.warn("PayPal Live: payer check"));
   return result();
  }catch{return fail("No pudimos verificar la operación. Actualiza el estado antes de volver a intentar el pago.",503)}
 });

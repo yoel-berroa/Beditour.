@@ -107,10 +107,30 @@
   let cardSDK,cardSetup,cardReady=false,latest=null,cardAttempt=null;
   // El cliente acepta antes de cada pago; se guarda con la fecha como constancia.
   const accept=byId("accept"),acceptRow=byId("accept-row"),acceptText=byId("accept-text");
-  const terms={full:"Soy titular de la tarjeta o cuenta que voy a usar y su nombre coincide con el de la reserva. Autorizo este pago y acepto la política de cancelación: se devuelve el dinero si aviso al menos 24 horas antes de la excursión.",
-    deposit:"Soy titular de la tarjeta o cuenta que voy a usar y su nombre coincide con el de la reserva. Autorizo este pago y acepto la política de cancelación: si yo cancelo, el adelanto del 40 % no se devuelve; si cancela Beditours, sí se devuelve.",
-    rest:"Soy titular de la tarjeta o cuenta que voy a usar y su nombre coincide con el de la reserva. Autorizo el pago del 60 % restante de esta excursión."};
-  const consent=()=>({accept:accept.checked,statement:acceptText.textContent});
+  const terms={own:"Soy titular de la tarjeta o cuenta que voy a usar y su nombre coincide con el de la reserva.",
+    friend:"Pago con la tarjeta o cuenta de otra persona, que está de acuerdo y lo confirmará desde un enlace.",
+    full:"Autorizo este pago y acepto la política de cancelación: se devuelve el dinero si aviso al menos 24 horas antes de la excursión.",
+    deposit:"Autorizo este pago y acepto la política de cancelación: si yo cancelo, el adelanto del 40 % no se devuelve; si cancela Beditours, sí se devuelve.",
+    rest:"Autorizo el pago del 60 % restante de esta excursión."};
+  const holds={friend:"Envíale este enlace al dueño de la tarjeta para que verifique su identidad y confirme que está de acuerdo con el pago. Todavía no se ha cobrado.",
+    held:"Tu pago se autorizó, pero está retenido y todavía no se ha cobrado. Se completará cuando confirmes tu identidad y verifiquemos que eres el dueño de la tarjeta o cuenta con la que pagaste.",
+    open:"No se ha cobrado nada. Para completar el pago, confirma tu identidad y que eres el dueño de la tarjeta o cuenta. También puedes pagar con una a tu nombre.",
+    sent:"Recibimos tu foto. Todavía no se ha cobrado. La revisaremos y te avisaremos por correo o WhatsApp.",
+    approved:"Identidad confirmada. PayPal está completando el cobro. Actualiza el estado en unos minutos.",
+    rejected:"No pudimos confirmar tu identidad. No se te cobró. Escríbenos por WhatsApp si necesitas ayuda.",
+    released:"El pago no se completó y se liberó el dinero retenido. Tu banco puede tardar unos días en mostrarlo. Escríbenos por WhatsApp si necesitas ayuda."};
+  const identity=byId("identity");
+  const owner=byId("owner"),ownerNote=byId("owner-note"),friendBox=byId("friend-link"),friendSend=byId("friend-send"),friendCopy=byId("friend-copy");
+  const whose=()=>owner.querySelector("input:checked")?.value||"";
+  let policy="",friendUrl="";
+  function writeTerms(){
+    const text=whose()?terms[whose()==="own"?"own":"friend"]+" "+terms[policy]:"";
+    if(acceptText.textContent!==text){acceptText.textContent=text;accept.checked=false}
+    acceptRow.hidden=owner.hidden||!whose();ownerNote.hidden=!whose()||whose()==="own";
+  }
+  owner.onchange=()=>{owner.classList.remove("missing");writeTerms();accept.onchange()};
+  friendCopy.onclick=async()=>{try{await navigator.clipboard.writeText(friendUrl);friendCopy.textContent="Enlace copiado"}catch{prompt("Copia este enlace",friendUrl)}};
+  const consent=()=>({accept:accept.checked,owner:whose(),statement:acceptText.textContent});
   accept.onchange=()=>{acceptRow.classList.remove("missing");enableCard(cardReady&&!working&&!card.hidden&&!cardAttempt);if(cardReady)cardMessage.textContent=accept.checked?"Sin iniciar sesión en PayPal.":"Marca la casilla para pagar con tarjeta."};
   function enableCard(enabled){
     enabled=enabled&&accept.checked;
@@ -221,9 +241,16 @@
     action.textContent="Pagar "+money(d.amount)+" con PayPal";
     card.hidden=!payable||!!approved||d.checkout_method==="paypal"&&!d.name_hold;
     if(d.name_hold&&payable)action.hidden=false;
-    acceptRow.hidden=!payable||!!approved;
-    const text=d.balance_payment?terms.rest:d.deposit?terms.deposit:terms.full;
-    if(acceptText.textContent!==text){acceptText.textContent=text;accept.checked=false}
+    owner.hidden=!payable||!!approved;
+    identity.hidden=!(d.hold&&d.hold.link&&["waiting","sent"].includes(d.hold.state)&&!complete);
+    const friend=!identity.hidden&&d.hold.friend;
+    friendBox.hidden=!friend||d.hold.state!=="waiting";
+    if(friend){
+      identity.hidden=true;friendUrl="https://beditours.com/verificar?l="+document.documentElement.lang.slice(0,2)+"#"+d.hold.link;
+      friendSend.href="https://wa.me/?text="+encodeURIComponent("Hola. Estoy pagando una excursión de Beditours con tu tarjeta o cuenta. Abre este enlace para verificar tu identidad y confirmar que estás de acuerdo con el pago:"+" "+friendUrl);
+    }
+    if(!identity.hidden)identity.href="/verificar?l="+document.documentElement.lang.slice(0,2)+"#"+d.hold.link;
+    policy=d.balance_payment?"rest":d.deposit?"deposit":"full";writeTerms();
     enableCard(!card.hidden&&cardReady&&!working);
     if(!card.hidden&&!cardReady)initializeCard();
     if(preferCard&&!card.hidden)card.dataset.preferred="true";
@@ -232,7 +259,7 @@
     if(d.payment==="paid")return tell("Reserva confirmada y pagada. Conserva tu código de reserva.");
     if(d.received)return tell("Reserva confirmada. Anticipo recibido. Queda por pagar "+money(d.total-d.received)+". Conserva tu código.");
     if(d.balance_payment&&!unresolved)return tell(d.can_pay?"Paga aquí el 60 % restante antes de embarcar. Elige tarjeta o PayPal, según disponibilidad.":"Este pago ya no está disponible. Escríbenos por WhatsApp.");
-    if(d.name_hold&&payable)return tell("No se cobró nada. El nombre de la tarjeta o cuenta no coincide con el de la reserva. Paga con una a tu nombre o escríbenos por WhatsApp. Si ya hablaste con nosotros, pulsa «Actualizar estado».");
+    if(d.hold)return tell(d.hold.state==="waiting"?d.hold.friend?holds.friend:(d.hold.held?holds.held:holds.open):holds[d.hold.state]||holds.held);
     if(unresolved)return tell("Estamos verificando el pago. No vuelvas a pagar. Consulta el estado o escribe a Beditour.");
     if(d.availability==="approved")return tell(d.can_pay?"Paga el anticipo del 40 % para confirmar tu reserva. Elige tarjeta o PayPal, según disponibilidad.":"El pago no está disponible. Consulta el plazo con Beditour por WhatsApp.");
     if(d.deposit&&d.reservation==="pending")return tell("Esperando confirmación de disponibilidad. Guarda este enlace para pagar cuando Beditour confirme tu reserva.");
@@ -250,7 +277,7 @@
     try{
       const d=await api({action:kind,link,order:token,...(kind==="create"?consent():{})});
       view(d);
-      if(['pending','capturing'].includes(d.state)&&!d.received&&checks++<8){
+      if(['pending','capturing'].includes(d.state)&&!d.received&&(!d.hold||d.hold.state==='approved')&&checks++<8){
         verificationTimer=setTimeout(()=>{if(!document.hidden)run('status')},15000);
       }
       if(d.url&&d.order){
@@ -263,7 +290,7 @@
         approved=d.approved;action.hidden=false;action.textContent="Completar pago aprobado de "+money(d.amount);
         tell("PayPal indica que ya autorizaste esta orden. Completa el pago con la misma orden.");return;
       }
-      if(d.name_hold){retry="";return d}
+      if(d.hold){retry="";return d}
       if(kind==="capture"&&d.state==="capturing")retry=token;
       if(d.received||d.payment==="paid"){approved=retry="";if(token)try{sessionStorage.removeItem(storage+token)}catch{}}
       return d;
@@ -275,6 +302,7 @@
   }
   update.onclick=()=>run(retry?"capture":"status",retry);
   action.onclick=()=>{
+    if(!approved&&!whose()){owner.classList.add("missing");owner.querySelector("input").focus();return tell("Indica de quién es la tarjeta o cuenta.")}
     if(!approved&&!accept.checked){acceptRow.classList.add("missing");accept.focus();return tell("Marca la casilla para continuar con el pago.")}
     run(approved?"capture":"create",approved);
   };

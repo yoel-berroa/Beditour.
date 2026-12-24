@@ -14,7 +14,7 @@ LANG_LABEL={'es':'Idioma','en':'Language','fr':'Langue','pt':'Idioma','it':'Ling
 SCRIPTS=['delfines.js','reservar.js','salidas.js','telefono.js','pago.js','medicion.js']
 TR=json.loads((D/'translations.json').read_text())
 TEXT=TR['text']; DYN=TR['dynamic']
-PAGES=sorted(p for p in ROOT.glob('*.html') if p.stem not in ('admin-reservas','404','confirmar'))
+PAGES=sorted(p for p in ROOT.glob('*.html') if p.stem not in ('admin-reservas','404','confirmar','verificar'))
 PATHS={'/' if p.stem=='index' else '/'+p.stem:p for p in PAGES}
 PUBLIC=[p for p in PATHS if p!='/pago']
 # Locale-independent proper nouns, brand/product names and currency.

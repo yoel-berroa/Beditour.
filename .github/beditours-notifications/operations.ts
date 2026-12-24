@@ -472,10 +472,19 @@ async function handle(u){
   try{
    const x=await db("payer",{p:{id:arg,choice:extra}});
    if(!x)return say("Ese pago ya no existe.");
+   // La foto del documento se borra en cuanto hay una decisión.
+   if(x.photo_msg)await tg("deleteMessage",{chat_id:chat,message_id:x.photo_msg});
    if(x.paid)return say("Ese pago ya se cobró · "+x.reference);
-   if(x.decision==="no")return say("❌ Pagador no aceptado · "+x.reference+"\nNo se cobró nada. El cliente puede pagar con una tarjeta o cuenta a su nombre.");
-   const url=payerWhatsapp(x);
-   return say("✅ Pagador aceptado: "+x.payer+" · "+x.reference+"\nTodavía no se ha cobrado: el cliente tiene que completar el pago en su enlace."+(x.email?"\nSe lo avisamos por correo.":""),[...(url?[[{text:"💬 Avisarle por WhatsApp",url}]]:[]),back]);
+   if(!x.fresh)return say((x.expired?"El plazo ya había vencido y el pago no se cobró":x.decision==="ok"?"Ya lo habías aprobado":"Ya lo habías rechazado")+" · "+x.reference);
+   if(x.held){
+    const key=env("SUPABASE_SERVICE_ROLE_KEY");
+    const now=await fetch(root+"/functions/v1/paypal-live",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({action:"status",link:x.link}),signal:AbortSignal.timeout(38000)}).then(r=>r.json()).catch(()=>null);
+    if(x.decision==="ok")return say(now?.received?"✅ Aprobado y cobrado: "+money(now.received)+" · "+x.reference:"✅ Aprobado · "+x.reference+"\nPayPal todavía está procesando el cobro. Te aviso cuando termine.");
+    return say("❌ Rechazado · "+x.reference+"\n"+(now?.hold?.state==="released"?"Se soltó el dinero; no se cobró nada.":"No se cobrará. Estoy soltando el dinero en PayPal.")+" La reserva sigue sin pagar: cancélala en el panel si hace falta.");
+   }
+   if(x.decision==="no")return say("❌ Rechazado · "+x.reference+"\nNo se cobró nada.");
+   const url=payerWhatsapp({...x,kind:"payer_ok"});
+   return say("✅ Aprobado: "+x.payer+" · "+x.reference+"\nTodavía no se ha cobrado: el cliente tiene que completar el pago en su enlace."+(x.email?"\nSe lo avisamos por correo.":""),[...(url?[[{text:"💬 Avisarle por WhatsApp",url}]]:[]),back]);
   }catch{return say("No se pudo guardar tu respuesta. Vuelve a pulsar el botón.")}
  }
  if(k==="checkin"){

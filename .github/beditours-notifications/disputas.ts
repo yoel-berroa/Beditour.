@@ -41,7 +41,7 @@ export function evidence(x){
   ["h","Pago / Payment"],["","Total: US$"+x.total]];
  if(x.capture)L.push(["","PayPal: US$"+x.received+" · "+full(x.received_at)+" · "+x.capture]);
  if(x.balance_capture)L.push(["","PayPal (60 %): US$"+x.balance_received+" · "+full(x.balance_at)+" · "+x.balance_capture]);
- for(const p of x.payers||[]){L.push(["","Pagador / Payer: "+(clean(p.payer)||"—")+(p.same?" · mismo nombre que la reserva / same name as booking":"")]);if(p.auth)L.push(["","3D Secure: "+clean(p.auth.status||"—",20)+" · liability shift: "+clean(p.auth.shift||"—",20)])}
+ for(const p of x.payers||[]){L.push(["","Pagador / Payer: "+(clean(p.payer)||"—")+(p.same?" · mismo nombre que la reserva / same name as booking":"")]);if(p.agreed)L.push(["","Autorización del pago / Payment authorization: "+full(p.agreed.at)+" · IP "+(p.agreed.ip||"—")],["","“"+clean(p.agreed.statement,500)+"”"],["","Dispositivo / Device: "+(clean(p.agreed.agent,300)||"—")]);if(p.identity)L.push(["","Identidad comprobada con foto y documento / Identity checked with photo and ID: "+full(p.identity)]);if(p.auth)L.push(["","3D Secure: "+clean(p.auth.status||"—",20)+" · liability shift: "+clean(p.auth.shift||"—",20)])}
  if((x.consents||[]).length)L.push(["h","Aceptación al pagar / Consent at payment"]);
  for(const c of x.consents||[])L.push(["",full(c.at)+" · IP "+(c.ip||"—")],["","“"+clean(c.statement,500)+"”"],["","Dispositivo / Device: "+(clean(c.agent,300)||"—")]);
  if(x.policy)L.push(["","Política de cancelación aceptada / Cancellation policy accepted: "+full(x.policy)]);
