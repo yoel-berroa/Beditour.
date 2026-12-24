@@ -91,20 +91,18 @@ Deno.serve(async(req:Request)=>{
    // Privadas: sin aceptar la política de cancelación no se registra la solicitud.
    if(boat&&b.policy_accepted!==true)return json({ok:false,message:"Acepta la política de cancelación para continuar. Si no ves la casilla, recarga la página."},400);
    const isPayPal=!boat&&["paypal","card"].includes(b.payment_method);
-   // Quien va por su cuenta al muelle aparta con un adelanto del 10% en línea; el resto en efectivo el día.
-   const ownDeposit=!boat&&!dolphin&&b.transport==="own";
    if(["availability","vessel","late","paypal_state","paypal_link","paypal_received_usd","total_usd","extra_usd","tracking_key","policy_accepted_at","policy_version"].some(k=>Object.hasOwn(b,k)))
      return json({ok:false,message:"No se pueden indicar tarifas, unidades ni estados."},400);
    const late_token=b.invite||null;
    if(late_token&&!uuid.test(late_token))return json({ok:false,message:"Invitación inválida."},400);
-   const payment_method=boat?"online":(isPayPal||ownDeposit)?"online":b.payment_method==="pickup"?"cash":text(b.payment_method);
-   if((!boat&&!isPayPal&&!ownDeposit&&payment_method!=="cash")||Object.hasOwn(b,"payment_status")||Object.hasOwn(b,"reservation_status"))return json({ok:false,message:"Elige un método de pago disponible. El estado del pago lo registra Beditour."},400);
+   const payment_method=boat?"online":isPayPal?"online":b.payment_method==="pickup"?"cash":text(b.payment_method);
+   if((!boat&&!isPayPal&&payment_method!=="cash")||Object.hasOwn(b,"payment_status")||Object.hasOwn(b,"reservation_status"))return json({ok:false,message:"Elige un método de pago disponible. El estado del pago lo registra Beditour."},400);
    if(customer_name.length>100||customer_name.split(" ").filter(x=>/\p{L}/u.test(x)).length<2)return json({ok:false,message:"Escribe tu nombre completo con apellido."},400);
    if(!/^\+[1-9][0-9]{6,14}$/.test(whatsapp)||email.length>254||!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)||pickup.length<2||pickup.length>200|| (notes&&notes.length>500))return json({ok:false,message:"Revisa el correo, el WhatsApp con código de país y el hotel o dirección."},400);
    const consent=b.whatsapp_opt_in===true;
    // Siempre queda claro por dónde contactar: WhatsApp con permiso o, si no lo usa, correo.
    if(!consent&&b.contact!=="email")return json({ok:false,message:"Elige cómo te contactamos: por WhatsApp o por correo."},400);
-   if((isPayPal||ownDeposit)&&(!Deno.env.get("PAYPAL_LIVE_CLIENT_ID")?.trim()||!Deno.env.get("PAYPAL_LIVE_CLIENT_SECRET")?.trim()))return json({ok:false,message:"PayPal no está disponible en este momento. Elige otro método de pago."},503);
+   if(isPayPal&&(!Deno.env.get("PAYPAL_LIVE_CLIENT_ID")?.trim()||!Deno.env.get("PAYPAL_LIVE_CLIENT_SECRET")?.trim()))return json({ok:false,message:"PayPal no está disponible en este momento. Elige otro método de pago."},503);
    const key=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"),root=Deno.env.get("SUPABASE_URL");
    if(!key||!root)throw new Error("Config");
    const headers={apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"};
@@ -135,7 +133,7 @@ Deno.serve(async(req:Request)=>{
    const limits:[string,string,number][]=[["whatsapp",whatsapp,5],["email",email,5],["rate_key",rate_key,20]];
    const exceeded=await Promise.all(limits.map(async([k,v,limit])=>(await db({select:"id",[k]:"eq."+v,created_at:"gte."+since,limit:String(limit)})).length>=limit));
    if(exceeded.some(Boolean))return json({ok:false,message:"Hay varias solicitudes recientes. Espera unos minutos o contacta con Beditour."},429);
-   const row={...info,...found(b),room:roomOf(b),transport:["own","pickup"].includes(b.transport)?b.transport:null,...(boat?{policy_accepted_at:new Date().toISOString(),policy_version:"privadas-2026-12-22"}:{}),request_id,rate_key,...((isPayPal||ownDeposit)&&!dolphin?{paypal_link:crypto.randomUUID()}:{}),reservation_status:boat||dolphin?"pending":"confirmed",payment_status:"pending",
+   const row={...info,...found(b),room:roomOf(b),transport:["own","pickup"].includes(b.transport)?b.transport:null,...(boat?{policy_accepted_at:new Date().toISOString(),policy_version:"privadas-2026-12-22"}:{}),request_id,rate_key,...(isPayPal&&!dolphin?{paypal_link:crypto.randomUUID()}:{}),reservation_status:boat||dolphin?"pending":"confirmed",payment_status:"pending",
     whatsapp_opt_in_at:consent?new Date().toISOString():null,email_notice:"unconfigured",whatsapp_notice:consent?"unconfigured":"declined"};
    let saved;
    try{[saved]=await db({select:"tracking_key,availability,paypal_link,reference,total_usd,passenger_count,reservation_status,payment_status,email_notice,whatsapp_notice"},"POST",row)}

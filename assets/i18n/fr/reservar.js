@@ -105,7 +105,6 @@
       window.dispatchEvent(new CustomEvent("bt-registered",{detail:{proof:last.id,ref:saved.reference}}));
       const status=saved.paypal_link&&saved.payment_status!=='paid'?"Paiement en attente":({pending:"En attente de confirmation",confirmed:"Confirmée",cancelled:"Annulée",completed:"Terminée"})[saved.reservation_status];
       const method=body.payment_method==='card'?"Carte":body.payment_method==='paypal'?'PayPal':"Espèces";
-      const own=body.transport==='own';const deposit=own?Math.round(saved.total_usd*0.1):0;
       $('bt-code').textContent=saved.reference;
       $('bt-detail').textContent=[tourName+' · '+body.excursion_date.split('-').reverse().join('/'), "Personnes : "+saved.passenger_count+' · '+usd(saved.total_usd),"Réservation : "+status,"Paiement : "+method+' · '+(saved.payment_status==='paid'?"Payé":"En attente")].join('\n');
       const direct=boat&&saved.availability==='approved'&&saved.paypal_link;
@@ -127,16 +126,16 @@
         const pp=$('bt-pay-online');
         pp.hidden=!saved.paypal_link;
         if(saved.paypal_link){
-          pp.href='/fr/pago'+(!own&&body.payment_method==='card'?'?metodo=tarjeta':'')+'#'+saved.paypal_link;
-          pp.textContent=saved.payment_status==='paid'?(own?"Voir l’acompte":"Voir le paiement"):own?"Payer l’acompte de 10 % · "+usd(deposit):"Payer le total · "+usd(saved.total_usd);
-          if(saved.payment_status!=='paid')$('bt-detail').textContent+=own?"\nL’acompte de 10 % réserve vos places ; le reste en espèces le jour de l’excursion. Remboursable si vous annulez plus de 24 h à l’avance ; non remboursable le jour même. Acompte : "+usd(deposit)+" · Reste : "+usd(saved.total_usd-deposit):"\nVous pouvez payer maintenant. En cas d'interruption, revenez à ce lien.";
+          pp.href='/fr/pago'+(body.payment_method==='card'?'?metodo=tarjeta':'')+'#'+saved.paypal_link;
+          pp.textContent=saved.payment_status==='paid'?"Voir le paiement":"Payer le total · "+usd(saved.total_usd);
+          if(saved.payment_status!=='paid')$('bt-detail').textContent+="\nVous pouvez payer maintenant. En cas d'interruption, revenez à ce lien.";
         }
       }
       $('bt-contact').href='https://wa.me/18299772410?text='+encodeURIComponent('Hola, Beditour. Quiero dar seguimiento a mi reserva '+saved.reference+' de '+tourName+'.');
       form.hidden=true;$('bt-receipt').hidden=false;start.textContent=boat?"Voir ma demande":"Voir ma réservation";
       show();
       if(direct)location.assign('/fr/pago?paso=anticipo#'+saved.paypal_link);
-      if(!boat&&!own&&['card','paypal'].includes(body.payment_method))window.btStartOnline?.(saved,body.payment_method);
+      if(!boat&&['card','paypal'].includes(body.payment_method))window.btStartOnline?.(saved,body.payment_method);
     }catch{note.textContent="Enregistrement non vérifié. Réessayez avec les mêmes données pour éviter les doublons."}
     finally{busy=false;enabled.forEach(n=>n.disabled=false);submit.textContent=buttonText();if(done){controls.querySelectorAll('input,button,select').forEach(n=>n.disabled=n!==start)}else updateAfterFailure()}
   });

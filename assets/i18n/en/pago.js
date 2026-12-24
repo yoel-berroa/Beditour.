@@ -111,7 +111,6 @@
     friend:"I am paying with another person’s card or account; they agree and will confirm it from a link.",
     full:"I authorize this payment and accept the cancellation policy: the money is refunded if I give notice at least 24 hours before the excursion.",
     deposit:"I authorize this payment and accept the cancellation policy: if I cancel, the 40% deposit is not refunded; if Beditours cancels, it is refunded.",
-    pierDeposit:"I authorize this 10% deposit to hold my spots. It is refundable if I cancel more than 24 hours in advance; on the day of the excursion it is not refundable. I pay the rest in cash on the day of the excursion.",
     rest:"I authorize the payment of the remaining 60% of this excursion."};
   const holds={friend:"Send this link to the card owner so they can verify their identity and confirm they agree with the payment. Nothing has been charged yet.",
     held:"Your payment was authorized, but it is on hold and has not been charged yet. It will be completed once you confirm your identity and we verify that you own the card or account you paid with.",
@@ -227,7 +226,7 @@
     byId("tour").textContent=d.excursion;
     byId("date").textContent=d.date.split("-").reverse().join("/");
     byId("total").textContent=money(d.total);
-    byId("payment-label").textContent=d.balance_payment?"Remaining 60%":d.own?"10% deposit":d.deposit?"40% deposit":"Excursion payment";
+    byId("payment-label").textContent=d.balance_payment?"Remaining 60%":d.deposit?"40% deposit":"Excursion payment";
     byId("amount").textContent=money(d.amount);
     byId("outstanding").hidden=!d.deposit;
     byId("balance").textContent=money(d.payment==="paid"?0:d.total-d.amount);
@@ -256,14 +255,14 @@
       friendSend.href="https://wa.me/?text="+encodeURIComponent("Hi! I am paying for a Beditours excursion with your card or account. Open this link to verify your identity and confirm you agree with the payment:"+" "+friendUrl);
     }
     if(!identity.hidden)identity.href="/verificar?l="+document.documentElement.lang.slice(0,2)+"#"+d.hold.link;
-    policy=d.balance_payment?"rest":d.own?"pierDeposit":d.deposit?"deposit":"full";writeTerms();
+    policy=d.balance_payment?"rest":d.deposit?"deposit":"full";writeTerms();
     enableCard(!card.hidden&&cardReady&&!working);
     if(!card.hidden&&!cardReady)initializeCard();
     if(preferCard&&!card.hidden)card.dataset.preferred="true";
     if(d.reservation==="cancelled")return tell("Booking canceled. If you made a payment, contact Beditour with your reference.");
     if(d.payment==="paid"&&d.turn&&d.turn!=="confirmed")return tell("Payment received. Beditour will confirm your slot or suggest another. Go back to your request to check it.");
     if(d.payment==="paid")return tell("Booking confirmed and paid. Keep your booking code.");
-    if(d.received)return tell(d.own?"Reservation confirmed. 10% deposit received. The rest is paid in cash on the day of the excursion; remaining "+money(d.total-d.received)+". Keep your code.":"Booking confirmed. Deposit received. Balance due: "+money(d.total-d.received)+". Keep your code.");
+    if(d.received)return tell("Booking confirmed. Deposit received. Balance due: "+money(d.total-d.received)+". Keep your code.");
     if(d.balance_payment&&!unresolved)return tell(d.can_pay?"Pay the remaining 60% here before boarding. Choose card or PayPal, as available.":"This payment is no longer available. Message us on WhatsApp.");
     const limit=d.hold?.state==="waiting"&&d.hold.until?" "+(d.hold.held?"If it is not verified in time, the money is returned and the excursion cannot take place.":"If it is not verified in time, nothing is charged and the excursion cannot take place."):"";
     if(d.hold)return tell((d.hold.state==="waiting"?d.hold.friend?holds.friend:(d.hold.held?holds.held:holds.open):holds[d.hold.state]||holds.held)+limit);
@@ -272,7 +271,6 @@
     if(d.deposit&&d.reservation==="pending")return tell("Awaiting availability confirmation. Keep this link to pay once Beditour confirms.");
     if(!d.can_pay)return tell("Payment unavailable. Check the date and refresh status before retrying.");
     if(d.excursion==="Delfines en Punta Cana")return tell(d.turn==="requested"?"Pay the total to complete your request. We will confirm your slot or suggest another. If there is no availability or you decline the change, we will refund you.":"Time slot confirmed. Pay in full by card or PayPal.");
-    if(d.own)return tell((returning==="cancelado"?"You left PayPal. Your booking remains registered. ":"")+"Pay the 10% deposit to hold your spots; the rest in cash on the day of the excursion. Refundable if you cancel more than 24 h in advance; not on the same day. Deposit: "+money(d.amount)+" · Rest: "+money(d.total-d.amount));
     tell((returning==="cancelado"?"You left PayPal. Your booking remains registered. ":"")+"You can pay the full amount now without Beditours approval. Choose card or PayPal.");
   };
   // Retry verification only. A status query never sends a capture request.

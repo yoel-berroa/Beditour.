@@ -262,15 +262,14 @@ form.addEventListener("submit",async event=>{
   el("booking-saved-total").textContent="US"+String.fromCharCode(36)+saved.total_usd;
   const msg="Hola, Beditour. Quiero dar seguimiento a mi reserva "+saved.reference+" de Isla Saona.";
   const pp=el("bt-pay-online");pp.hidden=!saved.paypal_link;
-  const ownBk=payload.transport==="own";const depBk=ownBk?Math.round(saved.total_usd*0.1):0;
   if(saved.paypal_link){
-    pp.href="https://beditours.com/pt/pago"+(!ownBk&&payload.payment_method==="card"?"?metodo=tarjeta":"")+"#"+saved.paypal_link;
-    pp.textContent=saved.payment_status==="paid"?(ownBk?"Ver sinal":"Ver pagamento"):ownBk?"Pagar sinal de 10% · US$"+depBk:"Pagar total · US$"+saved.total_usd;
+    pp.href="https://beditours.com/pt/pago"+(payload.payment_method==="card"?"?metodo=tarjeta":"")+"#"+saved.paypal_link;
+    pp.textContent=saved.payment_status==="paid"?"Ver pagamento":"Pagar total · US$"+saved.total_usd;
     el("booking-success-message").textContent=saved.payment_status==="paid"?"Seu pagamento já está registrado.":"Pague o total agora. Se interromper, use o botão para retomar o pagamento.";
   }else pp.removeAttribute("href");
   el("booking-whatsapp").href="https://wa.me/"+BEDITOUR_WHATSAPP+"?text="+encodeURIComponent(msg);
   completedBooking=true;form.hidden=true;success.hidden=false;el("reserve").textContent="Ver minha reserva";setBookingStatus("");success.scrollIntoView({behavior:"smooth",block:"start"});
-  if(payload.transport!=="own"&&["card","paypal"].includes(payload.payment_method))window.btStartOnline?.(saved,payload.payment_method);
+  if(["card","paypal"].includes(payload.payment_method))window.btStartOnline?.(saved,payload.payment_method);
  }catch(error){setBookingStatus(error?.name==="TimeoutError"?"Conexão demorou. Tente novamente sem duplicar reserva.":(error.message||"Reserva não concluída."),true)}
  finally{setBusy(false)}
 });

@@ -103,9 +103,7 @@ Deno.serve(async(req:Request)=>{
   if(!row)return fail("Enlace no válido. Solicita el enlace de tu reserva a Beditour.",404);
   const privateTour=!balance&&["Barco privado","Lancha privada"].includes(row.excursion);
   const dolphin=row.excursion==="Delfines en Punta Cana";
-  // Quien va por su cuenta al muelle aparta con el 10%; el resto lo paga en efectivo el día.
-  const ownDeposit=!balance&&!privateTour&&!dolphin&&row.transport==="own";
-  const amount=balance?row.amount:privateTour?row.total_usd*2/5:ownDeposit?Math.round(row.total_usd*0.1):row.total_usd;
+  const amount=balance?row.amount:privateTour?row.total_usd*2/5:row.total_usd;
   if(!Number.isSafeInteger(amount)||amount<=0)return fail("Consulta el importe con Beditour.",409);
   const allowed=async()=>{
    const r=await fetch(dbRoot.replace(/beditour_reservations$/,"rpc/beditour_payable"),{method:"POST",headers:{apikey:dbKey,Authorization:"Bearer "+dbKey,"Content-Type":"application/json"},body:JSON.stringify({p_link:b.link}),signal:AbortSignal.timeout(6000)});
@@ -122,7 +120,7 @@ Deno.serve(async(req:Request)=>{
   };
   // La elección del 60 % nunca impide mostrar el recibo del anticipo.
   const rest=async()=>privateTour&&row.availability==="secured"?await choice().catch(()=>null):null;
-  const result=async(extra:object={})=>reply({ok:true,balance_payment:balance,balance:await rest(),reference:row.reference,excursion:row.excursion,date:row.excursion_date,total:row.total_usd,deposit:privateTour||ownDeposit,own:ownDeposit,availability:row.availability,turn:row.dolphin?.state||null,amount,received:row.paypal_received_usd||0,reservation:row.reservation_status,payment:row.payment_status,state:row.paypal_state,checkout_method:row.paypal_state?(row.paypal_checkout_method||"paypal"):null,can_pay:checkout()&&!!app&&!!secret,...extra});
+  const result=async(extra:object={})=>reply({ok:true,balance_payment:balance,balance:await rest(),reference:row.reference,excursion:row.excursion,date:row.excursion_date,total:row.total_usd,deposit:privateTour,availability:row.availability,turn:row.dolphin?.state||null,amount,received:row.paypal_received_usd||0,reservation:row.reservation_status,payment:row.payment_status,state:row.paypal_state,checkout_method:row.paypal_state?(row.paypal_checkout_method||"paypal"):null,can_pay:checkout()&&!!app&&!!secret,...extra});
   const change=async(patch:object,charge=false)=>{
    const filters:Record<string,string>={paypal_state:row.paypal_state?"eq."+row.paypal_state:"is.null",paypal_attempt:row.paypal_attempt?"eq."+row.paypal_attempt:"is.null"};
    if(charge)Object.assign(filters,balance?{cash_at:"is.null",amount:"eq."+amount}:{...(privateTour?{availability:"eq.approved"}:{}),reservation_status:privateTour?"eq.pending":dolphin?"in.(pending,confirmed)":"eq.confirmed",payment_status:"eq.pending",excursion_date:"gte."+today(),total_usd:"eq."+row.total_usd});
@@ -195,7 +193,7 @@ Deno.serve(async(req:Request)=>{
    if(cap.status==="COMPLETED"&&o.status==="COMPLETED"){
     const fee=cap.seller_receivable_breakdown?.paypal_fee;
     const withFee=dolphin&&fee?.currency_code==="USD"&&/^[0-9]{1,8}([.][0-9]{1,2})?$/.test(fee.value);
-    await change({...(withFee?{dolphin_fee:Number(fee.value)}:{}),...(privateTour?{availability:"secured",reservation_status:"confirmed"}:{}),paypal_state:"paid",paypal_capture_id:cap.id,paypal_received_usd:amount,paypal_received_at:new Date().toISOString(),...(balance?{}:{payment_status:(privateTour||ownDeposit)?"pending":"paid"})});
+    await change({...(withFee?{dolphin_fee:Number(fee.value)}:{}),...(privateTour?{availability:"secured",reservation_status:"confirmed"}:{}),paypal_state:"paid",paypal_capture_id:cap.id,paypal_received_usd:amount,paypal_received_at:new Date().toISOString(),...(balance?{}:{payment_status:privateTour?"pending":"paid"})});
     if(balance)row=await db();
    }else if(cap.status==="PENDING"||cap.status==="COMPLETED"){
     if(row.paypal_state!=="pending")await change({paypal_state:"pending"});
@@ -249,7 +247,7 @@ Deno.serve(async(req:Request)=>{
    if(row.paypal_state!=="creating")return result();
    if((row.paypal_checkout_method||"paypal")!==method)return fail("Ya hay una orden en curso. Continúa con el método de pago anterior.",409);
    const order=await paypal("",{intent:"CAPTURE",purchase_units:[{reference_id:row.reference,custom_id:row.reference,invoice_id:row.reference+"-"+row.paypal_attempt,
-     description:(balance?"Saldo del 60% · ":privateTour?"Anticipo del 40% · ":ownDeposit?"Adelanto del 10% · ":"")+row.excursion+" · "+row.excursion_date,
+     description:(balance?"Saldo del 60% · ":privateTour?"Anticipo del 40% · ":"")+row.excursion+" · "+row.excursion_date,
      amount:{currency_code:"USD",value:amount.toFixed(2)}}],
      ...(method==="card"?{application_context:{brand_name:"Beditour",shipping_preference:"NO_SHIPPING",user_action:"PAY_NOW"}}:{payment_source:{paypal:{experience_context:{brand_name:"Beditour",shipping_preference:"NO_SHIPPING",user_action:"PAY_NOW",return_url:site+"/pago?paypal=regreso",cancel_url:site+"/pago?paypal=cancelado"}}}})},"o-"+row.paypal_attempt);
    const url=approval(order);
