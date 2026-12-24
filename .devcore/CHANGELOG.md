@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-23 · /verificar: el cliente elige pasaporte, cédula o licencia; el tipo sale en Telegram y en la prueba. No se guarda el número ni la foto.
 - 2026-12-23 · Check-in: la lista de quienes faltan muestra nombre, hotel y número de personas, con el total de personas (avisos, /verificados y resumen).
 - 2026-12-23 · Pagos en línea: el cliente declara de quién es la tarjeta y acepta las condiciones; se compara el nombre de PayPal con la reserva. Pago sospechoso o con tarjeta ajena: se retiene (AUTHORIZE), el dueño verifica en /verificar (función identidad; la foto solo pasa a Telegram y se borra al decidir) y se cobra o suelta desde el bot. Plazo: 1 hora antes de la recogida, máximo 48 h. Pendiente: probar la retención con un pago real.
 - 2026-12-23 · Reclamaciones y contracargos: lectura de PayPal Disputes cada 30 min con el Cron existente; aviso por Telegram con datos y PDF de pruebas. /prueba CÓDIGO.

@@ -86,7 +86,7 @@ const jpg=new Uint8Array(9000).fill(1);jpg.set([255,216,255]);
 const send=(body,h={})=>handler(new Request('https://f.invalid',{method:'POST',headers:{'x-token':link,...h},body}));
 start();let r=await(await send('{}')).json();assert(r.ok&&!('id' in r));assert(!calls.includes('claim'));
 assert.equal((await send('{}',{'x-statement':say})).status,400);assert.equal((await send(jpg,{'content-type':'image/jpeg'})).status,400);assert.equal((await send(new Uint8Array(9000),{'content-type':'image/jpeg','x-statement':say})).status,400);assert(!calls.includes('sendPhoto'));
-r=await(await send(jpg,{'content-type':'image/jpeg','x-statement':say})).json();assert(r.sent&&calls.includes('sendPhoto')&&calls.includes('deleteMessage')&&calls.find(c=>c.op==='sent').photo===true&&calls.find(c=>c.op==='sent').statement.startsWith('Soy el dueño'));
+r=await(await send(jpg,{'content-type':'image/jpeg','x-statement':say,'x-document':'license'})).json();assert(calls.some(c=>typeof c==='string'&&c.includes('Documento: Licencia de conducir'))&&calls.find(c=>c.op==='sent').document==='license');assert(r.sent&&calls.includes('sendPhoto')&&calls.includes('deleteMessage')&&calls.find(c=>c.op==='sent').photo===true&&calls.find(c=>c.op==='sent').statement.startsWith('Soy el dueño'));
 start({photo:false});r=await(await send('{}',{'x-statement':say})).json();assert(r.sent&&calls.includes('sendMessage')&&calls.find(c=>c.op==='sent').photo===false);
 start();tgFail=true;assert.equal((await send(jpg,{'content-type':'image/jpeg','x-statement':say})).status,503);assert(!calls.includes('sent'));
 start({open:false});await send(jpg,{'content-type':'image/jpeg','x-statement':say});assert(!calls.includes('sendPhoto'));

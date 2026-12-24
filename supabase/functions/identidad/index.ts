@@ -11,7 +11,7 @@ async function rpc(p:object){
  return r.json();
 }
 Deno.serve(async(req:Request)=>{
- const headers={"Access-Control-Allow-Origin":site,"Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info, x-token, x-statement","Access-Control-Allow-Methods":"POST, OPTIONS","Cache-Control":"no-store","Vary":"Origin","Content-Type":"application/json; charset=utf-8"};
+ const headers={"Access-Control-Allow-Origin":site,"Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info, x-token, x-statement, x-document","Access-Control-Allow-Methods":"POST, OPTIONS","Cache-Control":"no-store","Vary":"Origin","Content-Type":"application/json; charset=utf-8"};
  const json=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers});
  const origin=req.headers.get("origin");
  if(origin&&origin!==site)return json({ok:false},403);
@@ -23,6 +23,7 @@ Deno.serve(async(req:Request)=>{
   const view=async()=>{const {id:_,...d}=await rpc({op:"read",token:id});return json({ok:true,...d})};
   const picture=req.headers.get("content-type")==="image/jpeg",first=await rpc({op:"read",token:id});
   if(!first)return json({ok:false},404);
+  const kinds:Record<string,string>={passport:"Pasaporte",id:"Cédula o documento de identidad",license:"Licencia de conducir"},sent_as=req.headers.get("x-document")||"",kind=Object.hasOwn(kinds,sent_as)?sent_as:"";
   let statement="";try{statement=decodeURIComponent(req.headers.get("x-statement")||"").replace(/[\u0000-\u001f\u007f]+/g," ").trim().slice(0,500)}catch{}
   // Sin declaración es solo una consulta. Con foto obligatoria, la declaración sola no basta.
   if(!statement&&!picture)return await view();
@@ -37,12 +38,12 @@ Deno.serve(async(req:Request)=>{
   if(x.error)return await view();
   const f=new FormData();
   f.set("chat_id",chat);if(photo)f.set("photo",new Blob([photo],{type:"image/jpeg"}),"documento.jpg");f.set("protect_content","true");
-  f.set(photo?"caption":"text",((photo?x.friend?"🪪 EL DUEÑO DE LA TARJETA MANDÓ SU FOTO Y AUTORIZÓ EL PAGO":"🪪 FOTO DE IDENTIDAD":"✍️ CONFIRMÓ QUE EL DUEÑO DE LA TARJETA ESTÁ DE ACUERDO")+"\n\n"+payerInfo(x)+"\n\n"+reasons(x)+"\n\n"+(photo?"Comprueba que la cara y el nombre del documento coinciden con quien paga. La foto se borra al decidir.":"Es solo su palabra, sin foto. Si dudas, escríbele antes de aprobar.")).slice(0,1000));
+  f.set(photo?"caption":"text",((photo?x.friend?"🪪 EL DUEÑO DE LA TARJETA MANDÓ SU FOTO Y AUTORIZÓ EL PAGO":"🪪 FOTO DE IDENTIDAD":"✍️ CONFIRMÓ QUE EL DUEÑO DE LA TARJETA ESTÁ DE ACUERDO")+(photo?"\nDocumento: "+(kinds[kind]||"no lo indicó"):"")+"\n\n"+payerInfo(x)+"\n\n"+reasons(x)+"\n\n"+(photo?"Comprueba que la cara y el nombre del documento coinciden con quien paga. La foto se borra al decidir.":"Es solo su palabra, sin foto. Si dudas, escríbele antes de aprobar.")).slice(0,1000));
   f.set("reply_markup",JSON.stringify({inline_keyboard:[decide(x.id)]}));
   const r=await fetch("https://api.telegram.org/bot"+token+"/"+(photo?"sendPhoto":"sendMessage"),{method:"POST",body:f,signal:AbortSignal.timeout(20000)});
   const sent=await r.json().catch(()=>null),message=sent?.result?.message_id;
   if(!r.ok||!message)throw Error("telegram");
-  const {old}=await rpc({op:"sent",token:id,message,photo:!!photo,statement,ip:(req.headers.get("x-forwarded-for")||"").split(",")[0].trim()||null,agent:req.headers.get("user-agent")||null});
+  const {old}=await rpc({op:"sent",token:id,message,photo:!!photo,document:photo?kind:null,statement,ip:(req.headers.get("x-forwarded-for")||"").split(",")[0].trim()||null,agent:req.headers.get("user-agent")||null});
   if(old)await fetch("https://api.telegram.org/bot"+token+"/deleteMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chat,message_id:old}),signal:AbortSignal.timeout(6000)}).catch(()=>{});
   return await view();
  }catch{return json({ok:false},503)}

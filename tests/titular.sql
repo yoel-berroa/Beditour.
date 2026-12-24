@@ -39,7 +39,7 @@ begin
  t:=(a->>'token')::uuid;select id into k from bt_notify.payer_checks where token=t;select reference into ref from public.beditour_reservations where paypal_link=l;
  assert (select count(*) from bt_notify.jobs where payload->>'id'=k::text)=2,'un aviso y un correo';
  a:=public.beditour_identity(jsonb_build_object('op','claim','token',t));assert a->>'payer'='Pedro' and (a->>'photo')::boolean;
- a:=public.beditour_identity(jsonb_build_object('op','sent','token',t,'message',9,'photo',true,'statement','Autorizo','ip','203.0.113.7','agent','QA'));
+ a:=public.beditour_identity(jsonb_build_object('op','sent','token',t,'message',9,'photo',true,'document','id','statement','Autorizo','ip','203.0.113.7','agent','QA'));
  a:=public.beditour_identity(jsonb_build_object('op','read','token',t));assert (a->>'sent')::boolean and a->>'payer' is null,'no muestra al pagador';
  a:=public.bt_notify_payer(jsonb_build_object('id',k,'choice','ok'));assert (a->>'fresh')::boolean and (a->>'photo_msg')::int=9 and a->>'link'=l::text;
  a:=public.bt_notify_payer(jsonb_build_object('id',k,'choice','no'));assert not (a->>'fresh')::boolean and a->>'decision'='ok','una sola decisión';
@@ -48,7 +48,7 @@ begin
  assert public.bt_notify_payer('{"op":"unsettled"}')=jsonb_build_array(l),'por cobrar';
  perform pg_temp.pago(l,'ORDEN00007','Pedro',false,true);for i in 1..2 loop perform public.beditour_payer(jsonb_build_object('op','settled','link',l,'order','ORDEN00007','outcome','charged'));end loop;
  assert public.bt_notify_payer('{"op":"unsettled"}')='[]'::jsonb and pg_temp.avisos('id_ok')=1 and pg_temp.avisos('id_charged')=1 and pg_temp.avisos('payer_late')=0,'cobrado';
- a:=public.bt_notify_checkin(jsonb_build_object('op','proof','ref',ref));assert a->'payers'->0->>'identity' is not null and a->'payers'->0->'agreed'->>'statement'='Autorizo' and jsonb_array_length(a->'consents')=1,'prueba';
+ a:=public.bt_notify_checkin(jsonb_build_object('op','proof','ref',ref));assert a->'payers'->0->>'identity' is not null and a->'payers'->0->'agreed'->>'statement'='Autorizo' and a->'payers'->0->'agreed'->>'document'='id' and jsonb_array_length(a->'consents')=1,'prueba';
  -- Vence sin respuesta; con foto espera más
  l:=pg_temp.nueva('Paz','p@example.invalid',9,130,'own');perform pg_temp.pago(l,'ORDEN00008','Otro',false);perform public.beditour_payer(jsonb_build_object('op','hold','link',l,'order','ORDEN00008','held',true,'auth','RET3','amount',130));
  perform bt_notify.identity_expire();assert pg_temp.avisos('id_expired')=0;
