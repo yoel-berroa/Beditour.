@@ -118,6 +118,26 @@ async function privateTests(connections:any[]){
  catch(e){results.push({test:"private_storage_cleanup",status:"failed",failure:safeErr(e)});}
  return results;
 }
+// Botón de reserva de Facebook. Prueba privada: publicaciones sin publicar que se leen y se borran.
+const reserveButton=(link:string)=>JSON.stringify({type:"BOOK_TRAVEL",value:{link}});
+async function buttonTests(connections:any[]){
+ const token=env("META_PAGE_ACCESS_TOKEN"),fb=env("META_PAGE_ID"),results:any[]=[],link="https://beditours.com/buggy";
+ if(!connections.some(c=>c.platform==="facebook"&&c.status==="connected"))return [{test:"facebook_button",status:"failed"}];
+ const run=async(test:string,path:string,params:Record<string,string>,fields:string)=>{
+  let pid:string|null=null,clean=false,seen:any=null,failure:any=null;
+  try{const p=await graphWrite("/"+fb+path,params,token);pid=providerID(p.id);if(!pid)throw Error("invalid_response");
+   try{seen=await graph("/"+pid,{fields},token)}catch(e){failure=safeErr(e)}
+  }catch(e){failure=safeErr(e)}
+  finally{if(pid)try{clean=(await graphWrite("/"+pid,{},token,"DELETE")).success===true}catch{}}
+  results.push({test,status:seen&&clean?"passed":"failed",cleaned:clean,public:false,seen:seen?JSON.stringify(seen).slice(0,1500):null,failure});
+ };
+ await run("facebook_button_link","/feed",{message:"BEDITOURS QA - NO PUBLICAR",link,published:"false",call_to_action:reserveButton(link)},"id,is_published,call_to_action,attachments{media_type,title,url,media}");
+ const path="qa-"+crypto.randomUUID()+".mp4";
+ try{const url=await uploadFixture(path,qaVideo,"video/mp4");
+  await run("facebook_button_video","/videos",{file_url:url,published:"false",description:"BEDITOURS QA - NO PUBLICAR",call_to_action:reserveButton(link)},"id,published,description,call_to_actions");
+ }finally{try{await storage("/object/"+bucket,"DELETE",JSON.stringify({prefixes:[path]}))}catch{}}
+ return results;
+}
 // Creative rendering and insights share the existing hourly job ticket.
 async function editorialRPC(ticket:string,action:string,result:object={}){
  const r=await fetch(env("SUPABASE_URL")+"/rest/v1/rpc/beditour_social_editorial",{method:"POST",headers:{...serviceHeaders(),"Content-Type":"application/json"},body:JSON.stringify({p_ticket:ticket,p_action:action,p_result:result}),signal:AbortSignal.timeout(10000)});
@@ -356,7 +376,7 @@ Deno.serve(async (req:Request)=>{
   const claim=await rpc(ticket,"claim");if(!claim)return new Response(null,{status:403});
   const qaCycle=input.qa!==true&&input.renderOnly!==true?await dueQA(ticket):null;
   const connections=(claim.probe||input.qa===true||qaCycle)?await readProbe():[];
-  const tests=input.qa===true?(input.creativeQa===true?await creativePrivateTests(connections,input.format,input.sample===true):await privateTests(connections)):qaCycle==="legacy"?await privateTests(connections):qaCycle?await creativePrivateTests(connections,qaCycle):[];
+  const tests=input.qa===true?(input.button===true?await buttonTests(connections):input.creativeQa===true?await creativePrivateTests(connections,input.format,input.sample===true):await privateTests(connections)):qaCycle==="legacy"?await privateTests(connections):qaCycle?await creativePrivateTests(connections,qaCycle):[];
   // Antes de crear, para liberar espacio.
   const purged=input.qa===true?0:await cleanupPublished(ticket);
   let creative:any={status:"idle"};if(input.qa!==true&&!qaCycle){try{await editorialRPC(ticket,"research");creative=await animatedVideo(ticket);if(creative.status==="idle")creative=await createNext(ticket);if(claim.probe)await collectPostInsights(ticket)}catch{creative={status:"review"}}}
