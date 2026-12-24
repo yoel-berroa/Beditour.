@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-24 · Temas de guías: se añade la demanda de Google (Planificador de palabras clave, tramos mensuales) a bt_growth.topic_demand, con preferencia por las preguntas de turistas. Lectura mensual por tarea programada.
 - 2026-12-24 · Bot: la descripción de cada video o imagen llega en un mensaje aparte que se copia con un toque.
 - 2026-12-23 · Redes: Facebook publica con botón de reserva a la página de la excursión (tarjeta; en videos y reels Facebook descarta el botón, queda el enlace en el texto); la descripción de Instagram manda al enlace del perfil (Meta no admite botones ni sticker de enlace por API).
 - 2026-12-23 · Reservas a medias: separa quién solo abrió el formulario de quién empezó a llenarlo y hasta qué parte llegó (bt_growth.form_steps, sumas anónimas).
