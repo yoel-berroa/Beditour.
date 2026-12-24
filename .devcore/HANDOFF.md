@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-24T19:11:10-04:00
+- Fecha: 2026-12-24T19:11:25-04:00
 - Rama: main
-- Último commit base verificado: `abd557ebb7ca0e679bca92bb0e974f3109becfc2` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Corregidas las reservas que fallaban al guardar por el precio del transporte: Saona, Saona VIP, Catalina y Santo Domingo con recogida en Bayahibe, y Catalina, Saona y Saona VIP yendo por su cuenta al muelle (Saona también desde Santo Domingo). beditour_pricing acepta ahora los importes que muestra la web y calcula create-reservation; rechaza cualquier otro. Migración 20261224233000. Pruebas: 50 formularios ES/EN en navegador con el total igual al del servidor, 19 inserciones revertidas y suite del proyecto. Actualizadas tres pruebas desfasadas (VIP y «¿Cómo nos encontraste?»). Sin reservas ni cobros reales.
+- Último commit base verificado: `f81064c8caebbc2a056a4c901153d3bac5e04b83` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Añadido al repositorio el registro de los canales de IA de «¿Cómo nos encontraste?», ya aplicado en la base. tests/como-nos-encontro.mjs vuelve a pasar. Primera solicitud de jet ski recibida por la web, con sus tres avisos aceptados; falta la respuesta del propietario.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/KNOWN_ISSUES.json, .devcore/TEST_STATUS.json, tests/como-nos-encontro.mjs, tests/saona-vip-payment-e2e.mjs, tests/saona-vip-quote.mjs, supabase/migrations/20261224233000_beditours_precios_bayahibe.sql
-- Avances anteriores: Nueva excursión Jet ski en Cañitas (/jet-ski-punta-cana, seis idiomas, 7 fotos y 6 videos). Single US$190 y doble US$220 por jet ski; turnos 8:00 AM y 12:00 PM… | Transporte obligatorio y sin opción por defecto en Catalina, Saona y Saona VIP, para que el cliente no pase por alto la elección recogida/muelle. Markup: quita… | Punto de encuentro claro para quien va por su cuenta al muelle (transport=own). Antes la reserva guardaba y mostraba el hotel como recogida (p. ej. "Meliá"), l…
+- Archivos modificados: .devcore/CHANGELOG.md, supabase/migrations/20261224154805_beditours_canales_ia.sql
+- Avances anteriores: Corregidas las reservas que fallaban al guardar por el precio del transporte: Saona, Saona VIP, Catalina y Santo Domingo con recogida en Bayahibe, y Catalina,… | Nueva excursión Jet ski en Cañitas (/jet-ski-punta-cana, seis idiomas, 7 fotos y 6 videos). Single US$190 y doble US$220 por jet ski; turnos 8:00 AM y 12:00 PM… | Transporte obligatorio y sin opción por defecto en Catalina, Saona y Saona VIP, para que el cliente no pase por alto la elección recogida/muelle. Markup: quita…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
