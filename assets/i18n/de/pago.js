@@ -111,6 +111,7 @@
     friend:"Ich zahle mit der Karte oder dem Konto einer anderen Person, die zustimmt und dies über einen Link bestätigt.",
     full:"Ich autorisiere diese Zahlung und akzeptiere die Stornobedingungen: Erstattung, wenn ich mindestens 24 Stunden vor dem Ausflug absage.",
     deposit:"Ich autorisiere diese Zahlung und akzeptiere die Stornobedingungen: Storniere ich, wird die Anzahlung von 40 % nicht erstattet; storniert Beditours, wird sie erstattet.",
+    pierDeposit:"Ich autorisiere diese 10 %-Anzahlung, um meine Plätze zu reservieren. Sie ist erstattungsfähig, wenn ich mehr als 24 Stunden vorher storniere; am Tag der Tour selbst ist sie nicht erstattungsfähig. Den Rest zahle ich am Tag der Tour in bar.",
     rest:"Ich autorisiere die Zahlung der restlichen 60 % dieses Ausflugs."};
   const holds={friend:"Senden Sie diesen Link an den Karteninhaber, damit er seine Identität bestätigt und der Zahlung zustimmt. Es wurde noch nichts abgebucht.",
     held:"Ihre Zahlung wurde autorisiert, ist aber zurückgehalten und noch nicht abgebucht. Sie wird abgeschlossen, sobald Sie Ihre Identität bestätigen und wir geprüft haben, dass Sie Inhaber der verwendeten Karte oder des Kontos sind.",
@@ -226,7 +227,7 @@
     byId("tour").textContent=d.excursion;
     byId("date").textContent=d.date.split("-").reverse().join("/");
     byId("total").textContent=money(d.total);
-    byId("payment-label").textContent=d.balance_payment?"Restbetrag 60 %":d.deposit?"40 % Anzahlung":"Ausflugszahlung";
+    byId("payment-label").textContent=d.balance_payment?"Restbetrag 60 %":d.own?"10 % Anzahlung":d.deposit?"40 % Anzahlung":"Ausflugszahlung";
     byId("amount").textContent=money(d.amount);
     byId("outstanding").hidden=!d.deposit;
     byId("balance").textContent=money(d.payment==="paid"?0:d.total-d.amount);
@@ -255,14 +256,14 @@
       friendSend.href="https://wa.me/?text="+encodeURIComponent("Hallo! Ich bezahle einen Beditours-Ausflug mit deiner Karte oder deinem Konto. Öffne diesen Link, um deine Identität zu bestätigen und der Zahlung zuzustimmen:"+" "+friendUrl);
     }
     if(!identity.hidden)identity.href="/verificar?l="+document.documentElement.lang.slice(0,2)+"#"+d.hold.link;
-    policy=d.balance_payment?"rest":d.deposit?"deposit":"full";writeTerms();
+    policy=d.balance_payment?"rest":d.own?"pierDeposit":d.deposit?"deposit":"full";writeTerms();
     enableCard(!card.hidden&&cardReady&&!working);
     if(!card.hidden&&!cardReady)initializeCard();
     if(preferCard&&!card.hidden)card.dataset.preferred="true";
     if(d.reservation==="cancelled")return tell("Buchung storniert. Bei erfolgter Zahlung Beditour mit Referenz kontaktieren.");
     if(d.payment==="paid"&&d.turn&&d.turn!=="confirmed")return tell("Zahlung erhalten. Beditour bestätigt Ihren Termin oder schlägt einen anderen vor. Sehen Sie in Ihrer Anfrage nach.");
     if(d.payment==="paid")return tell("Buchung bestätigt und bezahlt. Buchungscode aufbewahren.");
-    if(d.received)return tell("Buchung bestätigt. Anzahlung erhalten. Restbetrag: "+money(d.total-d.received)+". Code aufbewahren.");
+    if(d.received)return tell(d.own?"Reservierung bestätigt. 10 %-Anzahlung erhalten. Der Rest wird am Tag der Tour in bar gezahlt; es verbleiben "+money(d.total-d.received)+". Code aufbewahren.":"Buchung bestätigt. Anzahlung erhalten. Restbetrag: "+money(d.total-d.received)+". Code aufbewahren.");
     if(d.balance_payment&&!unresolved)return tell(d.can_pay?"Zahlen Sie hier die restlichen 60 % vor dem Einsteigen. Wählen Sie Karte oder PayPal, je nach Verfügbarkeit.":"Diese Zahlung ist nicht mehr verfügbar. Schreiben Sie uns per WhatsApp.");
     const limit=d.hold?.state==="waiting"&&d.hold.until?" "+(d.hold.held?"Ohne rechtzeitige Bestätigung wird das Geld zurückgegeben und der Ausflug kann nicht stattfinden.":"Ohne rechtzeitige Bestätigung wird nichts abgebucht und der Ausflug kann nicht stattfinden."):"";
     if(d.hold)return tell((d.hold.state==="waiting"?d.hold.friend?holds.friend:(d.hold.held?holds.held:holds.open):holds[d.hold.state]||holds.held)+limit);
@@ -271,6 +272,7 @@
     if(d.deposit&&d.reservation==="pending")return tell("Verfügbarkeitsbestätigung ausstehend. Link zur Zahlung nach Bestätigung aufbewahren.");
     if(!d.can_pay)return tell("Zahlung nicht verfügbar. Datum und Status vor erneutem Versuch prüfen.");
     if(d.excursion==="Delfines en Punta Cana")return tell(d.turn==="requested"?"Zahlen Sie den Gesamtbetrag, um die Anfrage abzuschließen. Wir bestätigen den Termin oder schlagen einen anderen vor. Ohne Verfügbarkeit oder bei Ablehnung erstatten wir den Betrag.":"Termin bestätigt. Gesamtbetrag per Karte oder PayPal zahlen.");
+    if(d.own)return tell((returning==="cancelado"?"Sie haben PayPal verlassen. Buchung bleibt erfasst. ":"")+"Zahle die 10 %-Anzahlung, um deine Plätze zu reservieren; den Rest in bar am Tag der Tour. Erstattungsfähig, wenn du mehr als 24 Std. vorher stornierst; nicht am selben Tag. Anzahlung: "+money(d.amount)+" · Rest: "+money(d.total-d.amount));
     tell((returning==="cancelado"?"Sie haben PayPal verlassen. Buchung bleibt erfasst. ":"")+"Sie können sofort ohne Beditours-Freigabe zahlen. Karte oder PayPal wählen.");
   };
   // Retry verification only. A status query never sends a capture request.

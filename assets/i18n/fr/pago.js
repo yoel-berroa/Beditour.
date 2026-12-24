@@ -111,6 +111,7 @@
     friend:"Je paie avec la carte ou le compte d’une autre personne, qui est d’accord et le confirmera depuis un lien.",
     full:"J’autorise ce paiement et j’accepte la politique d’annulation : remboursement si je préviens au moins 24 heures avant l’excursion.",
     deposit:"J’autorise ce paiement et j’accepte la politique d’annulation : si j’annule, l’acompte de 40 % n’est pas remboursé ; si Beditours annule, il est remboursé.",
+    pierDeposit:"J’autorise cet acompte de 10 % pour réserver mes places. Il est remboursable si j’annule plus de 24 heures à l’avance ; le jour même de l’excursion, il n’est pas remboursable. Je paie le reste en espèces le jour de l’excursion.",
     rest:"J’autorise le paiement des 60 % restants de cette excursion."};
   const holds={friend:"Envoyez ce lien au titulaire de la carte pour qu’il vérifie son identité et confirme son accord pour le paiement. Rien n’a encore été débité.",
     held:"Votre paiement est autorisé mais bloqué ; il n’a pas encore été débité. Il sera finalisé quand vous aurez confirmé votre identité et que nous aurons vérifié que vous êtes titulaire de la carte ou du compte utilisé.",
@@ -226,7 +227,7 @@
     byId("tour").textContent=d.excursion;
     byId("date").textContent=d.date.split("-").reverse().join("/");
     byId("total").textContent=money(d.total);
-    byId("payment-label").textContent=d.balance_payment?"Solde de 60 %":d.deposit?"Acompte de 40 %":"Paiement de l'excursion";
+    byId("payment-label").textContent=d.balance_payment?"Solde de 60 %":d.own?"Acompte de 10 %":d.deposit?"Acompte de 40 %":"Paiement de l'excursion";
     byId("amount").textContent=money(d.amount);
     byId("outstanding").hidden=!d.deposit;
     byId("balance").textContent=money(d.payment==="paid"?0:d.total-d.amount);
@@ -255,14 +256,14 @@
       friendSend.href="https://wa.me/?text="+encodeURIComponent("Bonjour ! Je règle une excursion Beditours avec ta carte ou ton compte. Ouvre ce lien pour vérifier ton identité et confirmer ton accord :"+" "+friendUrl);
     }
     if(!identity.hidden)identity.href="/verificar?l="+document.documentElement.lang.slice(0,2)+"#"+d.hold.link;
-    policy=d.balance_payment?"rest":d.deposit?"deposit":"full";writeTerms();
+    policy=d.balance_payment?"rest":d.own?"pierDeposit":d.deposit?"deposit":"full";writeTerms();
     enableCard(!card.hidden&&cardReady&&!working);
     if(!card.hidden&&!cardReady)initializeCard();
     if(preferCard&&!card.hidden)card.dataset.preferred="true";
     if(d.reservation==="cancelled")return tell("Réservation annulée. Si vous avez payé, contactez Beditour avec la référence.");
     if(d.payment==="paid"&&d.turn&&d.turn!=="confirmed")return tell("Paiement reçu. Beditour confirmera votre créneau ou vous en proposera un autre. Revenez à votre demande pour le consulter.");
     if(d.payment==="paid")return tell("Réservation confirmée et payée. Gardez votre code.");
-    if(d.received)return tell("Réservation confirmée. Acompte reçu. Solde : "+money(d.total-d.received)+". Conservez votre code.");
+    if(d.received)return tell(d.own?"Réservation confirmée. Acompte de 10 % reçu. Le reste se paie en espèces le jour de l’excursion ; il reste "+money(d.total-d.received)+". Conservez votre code.":"Réservation confirmée. Acompte reçu. Solde : "+money(d.total-d.received)+". Conservez votre code.");
     if(d.balance_payment&&!unresolved)return tell(d.can_pay?"Réglez ici les 60 % restants avant l’embarquement. Choisissez carte ou PayPal, selon disponibilité.":"Ce paiement n’est plus disponible. Écrivez-nous sur WhatsApp.");
     const limit=d.hold?.state==="waiting"&&d.hold.until?" "+(d.hold.held?"Sans vérification à temps, l’argent est restitué et l’excursion ne pourra pas avoir lieu.":"Sans vérification à temps, rien ne sera débité et l’excursion ne pourra pas avoir lieu."):"";
     if(d.hold)return tell((d.hold.state==="waiting"?d.hold.friend?holds.friend:(d.hold.held?holds.held:holds.open):holds[d.hold.state]||holds.held)+limit);
@@ -271,6 +272,7 @@
     if(d.deposit&&d.reservation==="pending")return tell("Disponibilité en attente. Gardez le lien pour payer après confirmation.");
     if(!d.can_pay)return tell("Paiement indisponible. Vérifiez la date et actualisez le statut avant de réessayer.");
     if(d.excursion==="Delfines en Punta Cana")return tell(d.turn==="requested"?"Payez le total pour compléter votre demande. Nous confirmerons votre créneau ou vous en proposerons un autre. Sans disponibilité ou si vous refusez le changement, nous vous rembourserons.":"Créneau confirmé. Réglez le total par carte ou PayPal.");
+    if(d.own)return tell((returning==="cancelado"?"Vous avez quitté PayPal. Votre réservation reste enregistrée. ":"")+"Payez l’acompte de 10 % pour réserver vos places ; le reste en espèces le jour de l’excursion. Remboursable si vous annulez plus de 24 h à l’avance ; pas le jour même. Acompte : "+money(d.amount)+" · Reste : "+money(d.total-d.amount));
     tell((returning==="cancelado"?"Vous avez quitté PayPal. Votre réservation reste enregistrée. ":"")+"Vous pouvez payer le total maintenant sans approbation Beditours. Carte ou PayPal.");
   };
   // Retry verification only. A status query never sends a capture request.

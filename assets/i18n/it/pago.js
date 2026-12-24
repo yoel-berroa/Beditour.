@@ -111,6 +111,7 @@
     friend:"Pago con la carta o il conto di un’altra persona, che è d’accordo e lo confermerà da un link.",
     full:"Autorizzo questo pagamento e accetto la politica di cancellazione: rimborso se avviso almeno 24 ore prima dell’escursione.",
     deposit:"Autorizzo questo pagamento e accetto la politica di cancellazione: se annullo io, l’acconto del 40% non viene rimborsato; se annulla Beditours, viene rimborsato.",
+    pierDeposit:"Autorizzo questo acconto del 10% per riservare i miei posti. È rimborsabile se annullo con più di 24 ore di anticipo; il giorno stesso dell’escursione non è rimborsabile. Il resto lo pago in contanti il giorno dell’escursione.",
     rest:"Autorizzo il pagamento del restante 60% di questa escursione."};
   const holds={friend:"Invia questo link al titolare della carta perché verifichi la sua identità e confermi di essere d’accordo con il pagamento. Non è stato ancora addebitato nulla.",
     held:"Il pagamento è autorizzato ma bloccato e non è ancora stato addebitato. Sarà completato quando confermerai la tua identità e verificheremo che sei il titolare della carta o del conto usato.",
@@ -226,7 +227,7 @@
     byId("tour").textContent=d.excursion;
     byId("date").textContent=d.date.split("-").reverse().join("/");
     byId("total").textContent=money(d.total);
-    byId("payment-label").textContent=d.balance_payment?"Saldo del 60%":d.deposit?"Acconto del 40%":"Pagamento dell'escursione";
+    byId("payment-label").textContent=d.balance_payment?"Saldo del 60%":d.own?"Acconto del 10%":d.deposit?"Acconto del 40%":"Pagamento dell'escursione";
     byId("amount").textContent=money(d.amount);
     byId("outstanding").hidden=!d.deposit;
     byId("balance").textContent=money(d.payment==="paid"?0:d.total-d.amount);
@@ -255,14 +256,14 @@
       friendSend.href="https://wa.me/?text="+encodeURIComponent("Ciao! Sto pagando un’escursione Beditours con la tua carta o il tuo conto. Apri questo link per verificare la tua identità e confermare che sei d’accordo:"+" "+friendUrl);
     }
     if(!identity.hidden)identity.href="/verificar?l="+document.documentElement.lang.slice(0,2)+"#"+d.hold.link;
-    policy=d.balance_payment?"rest":d.deposit?"deposit":"full";writeTerms();
+    policy=d.balance_payment?"rest":d.own?"pierDeposit":d.deposit?"deposit":"full";writeTerms();
     enableCard(!card.hidden&&cardReady&&!working);
     if(!card.hidden&&!cardReady)initializeCard();
     if(preferCard&&!card.hidden)card.dataset.preferred="true";
     if(d.reservation==="cancelled")return tell("Prenotazione annullata. Se hai pagato, contatta Beditour con riferimento.");
     if(d.payment==="paid"&&d.turn&&d.turn!=="confirmed")return tell("Pagamento ricevuto. Beditour confermerà il turno o ne proporrà un altro. Torna alla richiesta per controllare.");
     if(d.payment==="paid")return tell("Prenotazione confermata e pagata. Conserva il codice.");
-    if(d.received)return tell("Prenotazione confermata. Acconto ricevuto. Saldo: "+money(d.total-d.received)+". Conserva il codice.");
+    if(d.received)return tell(d.own?"Prenotazione confermata. Acconto del 10% ricevuto. Il resto si paga in contanti il giorno dell’escursione; restano "+money(d.total-d.received)+". Conserva il codice.":"Prenotazione confermata. Acconto ricevuto. Saldo: "+money(d.total-d.received)+". Conserva il codice.");
     if(d.balance_payment&&!unresolved)return tell(d.can_pay?"Paga qui il restante 60% prima dell’imbarco. Scegli carta o PayPal, secondo disponibilità.":"Questo pagamento non è più disponibile. Scrivici su WhatsApp.");
     const limit=d.hold?.state==="waiting"&&d.hold.until?" "+(d.hold.held?"Senza verifica entro il termine, il denaro viene restituito e l’escursione non si potrà fare.":"Senza verifica entro il termine, non verrà addebitato nulla e l’escursione non si potrà fare."):"";
     if(d.hold)return tell((d.hold.state==="waiting"?d.hold.friend?holds.friend:(d.hold.held?holds.held:holds.open):holds[d.hold.state]||holds.held)+limit);
@@ -271,6 +272,7 @@
     if(d.deposit&&d.reservation==="pending")return tell("In attesa di disponibilità. Conserva il link per pagare dopo conferma.");
     if(!d.can_pay)return tell("Pagamento non disponibile. Controlla data e stato prima di riprovare.");
     if(d.excursion==="Delfines en Punta Cana")return tell(d.turn==="requested"?"Paga il totale per completare la richiesta. Confermeremo il turno o ne proporremo un altro. Se non c’è disponibilità o non accetti il cambio, ti rimborseremo.":"Turno confermato. Paga il totale con carta o PayPal.");
+    if(d.own)return tell((returning==="cancelado"?"Hai lasciato PayPal. Prenotazione registrata. ":"")+"Paga l’acconto del 10% per riservare i tuoi posti; il resto in contanti il giorno dell’escursione. Rimborsabile se annulli con più di 24 h di anticipo; non il giorno stesso. Acconto: "+money(d.amount)+" · Resto: "+money(d.total-d.amount));
     tell((returning==="cancelado"?"Hai lasciato PayPal. Prenotazione registrata. ":"")+"Puoi pagare ora senza approvazione Beditours. Scegli carta o PayPal.");
   };
   // Retry verification only. A status query never sends a capture request.

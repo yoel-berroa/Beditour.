@@ -9872,6 +9872,62 @@
     }
   },
   "dynamic": {
+    "Adelanto del 10 %": {
+      "en": "10% deposit",
+      "fr": "Acompte de 10 %",
+      "pt": "Sinal de 10%",
+      "it": "Acconto del 10%",
+      "de": "10 % Anzahlung"
+    },
+    "Autorizo este adelanto del 10 % para apartar mis lugares. Es reembolsable si cancelo con más de 24 horas de antelación; el mismo día de la excursión no es reembolsable. El resto lo pago en efectivo el día de la excursión.": {
+      "en": "I authorize this 10% deposit to hold my spots. It is refundable if I cancel more than 24 hours in advance; on the day of the excursion it is not refundable. I pay the rest in cash on the day of the excursion.",
+      "fr": "J’autorise cet acompte de 10 % pour réserver mes places. Il est remboursable si j’annule plus de 24 heures à l’avance ; le jour même de l’excursion, il n’est pas remboursable. Je paie le reste en espèces le jour de l’excursion.",
+      "pt": "Autorizo este sinal de 10% para reservar os meus lugares. É reembolsável se eu cancelar com mais de 24 horas de antecedência; no próprio dia da excursão não é reembolsável. Pago o restante em dinheiro no dia da excursão.",
+      "it": "Autorizzo questo acconto del 10% per riservare i miei posti. È rimborsabile se annullo con più di 24 ore di anticipo; il giorno stesso dell’escursione non è rimborsabile. Il resto lo pago in contanti il giorno dell’escursione.",
+      "de": "Ich autorisiere diese 10 %-Anzahlung, um meine Plätze zu reservieren. Sie ist erstattungsfähig, wenn ich mehr als 24 Stunden vorher storniere; am Tag der Tour selbst ist sie nicht erstattungsfähig. Den Rest zahle ich am Tag der Tour in bar."
+    },
+    "Reserva confirmada. Adelanto del 10 % recibido. El resto se paga en efectivo el día de la excursión; quedan ": {
+      "en": "Reservation confirmed. 10% deposit received. The rest is paid in cash on the day of the excursion; remaining ",
+      "fr": "Réservation confirmée. Acompte de 10 % reçu. Le reste se paie en espèces le jour de l’excursion ; il reste ",
+      "pt": "Reserva confirmada. Sinal de 10% recebido. O restante é pago em dinheiro no dia da excursão; faltam ",
+      "it": "Prenotazione confermata. Acconto del 10% ricevuto. Il resto si paga in contanti il giorno dell’escursione; restano ",
+      "de": "Reservierung bestätigt. 10 %-Anzahlung erhalten. Der Rest wird am Tag der Tour in bar gezahlt; es verbleiben "
+    },
+    "Paga el adelanto del 10 % para apartar tus lugares; el resto en efectivo el día de la excursión. Reembolsable si cancelas con más de 24 h de antelación; el mismo día no. Adelanto: ": {
+      "en": "Pay the 10% deposit to hold your spots; the rest in cash on the day of the excursion. Refundable if you cancel more than 24 h in advance; not on the same day. Deposit: ",
+      "fr": "Payez l’acompte de 10 % pour réserver vos places ; le reste en espèces le jour de l’excursion. Remboursable si vous annulez plus de 24 h à l’avance ; pas le jour même. Acompte : ",
+      "pt": "Pague o sinal de 10% para reservar os seus lugares; o restante em dinheiro no dia da excursão. Reembolsável se cancelar com mais de 24 h de antecedência; não no próprio dia. Sinal: ",
+      "it": "Paga l’acconto del 10% per riservare i tuoi posti; il resto in contanti il giorno dell’escursione. Rimborsabile se annulli con più di 24 h di anticipo; non il giorno stesso. Acconto: ",
+      "de": "Zahle die 10 %-Anzahlung, um deine Plätze zu reservieren; den Rest in bar am Tag der Tour. Erstattungsfähig, wenn du mehr als 24 Std. vorher stornierst; nicht am selben Tag. Anzahlung: "
+    },
+    " · Resto: ": {
+      "en": " · Rest: ",
+      "fr": " · Reste : ",
+      "pt": " · Restante: ",
+      "it": " · Resto: ",
+      "de": " · Rest: "
+    },
+    "Pagar el adelanto del 10% · ": {
+      "en": "Pay 10% deposit · ",
+      "fr": "Payer l’acompte de 10 % · ",
+      "pt": "Pagar sinal de 10% · ",
+      "it": "Paga acconto del 10% · ",
+      "de": "10 % Anzahlung zahlen · "
+    },
+    "Ver el adelanto": {
+      "en": "View deposit",
+      "fr": "Voir l’acompte",
+      "pt": "Ver sinal",
+      "it": "Vedi acconto",
+      "de": "Anzahlung ansehen"
+    },
+    "Pagar el adelanto del 10% · US$": {
+      "en": "Pay 10% deposit · US$",
+      "fr": "Payer l’acompte de 10 % · US$",
+      "pt": "Pagar sinal de 10% · US$",
+      "it": "Paga acconto del 10% · US$",
+      "de": "10 % Anzahlung zahlen · US$"
+    },
     "¿Podemos guardar una marca anónima de un día en este dispositivo para no contarte dos veces? Nos ayuda a mejorar la web. No guarda tu nombre ni tus datos.": {
       "en": "May we store an anonymous one-day marker on this device so we don’t count you twice? It helps us improve the website. It does not store your name or your details.",
       "fr": "Pouvons-nous enregistrer sur cet appareil un marqueur anonyme d’un jour pour ne pas vous compter deux fois ? Cela nous aide à améliorer le site. Il n’enregistre ni votre nom ni vos données.",
@@ -12293,6 +12349,13 @@
       "pt": "Contamos as visitas de forma anônima. Para não contar a mesma pessoa duas vezes, guardamos neste dispositivo uma marca válida por apenas um dia, que indica quais formulários de reserva foram abertos ou enviados e até que parte foram preenchidos, nunca o que você escreve. Ela não contém seu nome, seus dados nem um identificador e, na Europa, só é guardada se você aceitar. Podemos melhorar o site? Com sua permissão, medimos visualizações, origem (incluindo publicação social), idioma, desempenho e avanço da reserva. Usamos identificador de sessão e associação da reserva por até 181 dias. Altere a escolha no rodapé. Se escolher “Agora não”, este dispositivo também fica fora da contagem anônima.",
       "it": "Contiamo le visite in forma anonima. Per non contare due volte la stessa persona, salviamo su questo dispositivo un contrassegno valido un solo giorno, che indica quali moduli di prenotazione sono stati aperti o inviati e fino a che punto sono stati compilati, mai ciò che scrivi. Non contiene il tuo nome, i tuoi dati né un identificatore e, in Europa, viene salvato solo se lo accetti. Possiamo migliorare il sito? Con il tuo consenso misuriamo visualizzazioni, origine (anche post social), lingua, prestazioni e prenotazione. Identificatore di sessione e associazione della prenotazione fino a 181 giorni. Modifica la scelta in fondo alla pagina. Se scegli “Non ora”, anche il conteggio anonimo esclude questo dispositivo.",
       "de": "Wir zählen Besuche anonym. Um dieselbe Person nicht doppelt zu zählen, speichern wir auf diesem Gerät eine nur einen Tag gültige Markierung, die angibt, welche Buchungsformulare geöffnet oder gesendet und wie weit sie ausgefüllt wurden, nie deine Eingaben. Sie enthält weder deinen Namen noch deine Daten oder eine Kennung und wird in Europa nur mit deiner Zustimmung gespeichert. Dürfen wir die Website verbessern? Mit Zustimmung messen wir Seitenaufrufe, Herkunft (einschließlich Social-Beitrag), Sprache, Leistung und Buchungsfortschritt. Sitzungskennung und Zuordnung der Buchung bis zu 181 Tage. Auswahl unten ändern. Bei „Jetzt nicht“ wird dieses Gerät auch nicht anonym gezählt."
+    },
+    "\\nAdelanto del 10% para apartar tus lugares; el resto en efectivo el día de la excursión. Reembolsable si cancelas con más de 24 h de antelación; el mismo día no es reembolsable. Adelanto: ": {
+      "en": "\\nThe 10% deposit holds your spots; the rest in cash on the day of the excursion. Refundable if you cancel more than 24 h in advance; not refundable on the same day. Deposit: ",
+      "fr": "\\nL’acompte de 10 % réserve vos places ; le reste en espèces le jour de l’excursion. Remboursable si vous annulez plus de 24 h à l’avance ; non remboursable le jour même. Acompte : ",
+      "pt": "\\nO sinal de 10% reserva os seus lugares; o restante em dinheiro no dia da excursão. Reembolsável se cancelar com mais de 24 h de antecedência; não reembolsável no próprio dia. Sinal: ",
+      "it": "\\nL’acconto del 10% riserva i tuoi posti; il resto in contanti il giorno dell’escursione. Rimborsabile se annulli con più di 24 h di anticipo; non rimborsabile il giorno stesso. Acconto: ",
+      "de": "\\n10 %-Anzahlung reserviert deine Plätze; den Rest in bar am Tag der Tour. Erstattungsfähig, wenn du mehr als 24 Std. vorher stornierst; am selben Tag nicht erstattungsfähig. Anzahlung: "
     }
   }
 }
