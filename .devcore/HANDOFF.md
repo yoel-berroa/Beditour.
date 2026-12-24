@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-24T12:30:46-04:00
+- Fecha: 2026-12-24T12:35:19-04:00
 - Rama: main
-- Último commit base verificado: `51ce2c831fccc2009d3c12269222507e68c049c6` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Saona VIP 4 playas: mismo esquema que Catalina/Saona. Taxi de Bayahíbe US$30 por cada 10 personas (antes 0) y opción «Que me recojan en mi hotel» / «Voy por mi cuenta al muelle» desde cualquier zona. Base 105/70 intacta. Backend: extra_usd ahora (saona||vip)?30:40 y opt-out para (saona||vip||catalina). Probado en navegador (Bayahíbe+recoger $135, por su cuenta $105, otras zonas sin taxi). Redeploy create-reservation.
+- Último commit base verificado: `b4c06c66c9c608ff1ccef5e3aea14b821793023e` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Saona (isla-saona) desde Santo Domingo + opción de muelle: si elige que lo recojan → sigue US$95 y mínimo 6 personas. Si elige ir por su cuenta al muelle → precio normal (US$65 adulto, US$45 niño 4-8, bebés gratis) y mínimo baja a 1. Frontend: sdPickup=sd&&!own en tarifas, validez y mensaje de mínimo. Backend: sdPickup=sd&&transport!=='own' en adult_rate/child_rate y en el chequeo del mínimo 6. Probado en navegador (SD+recoger 95×n min6; SD+propio 65 min1). Redeploy create-reservation.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, de/saona-vip-4-playas.html, en/saona-vip-4-playas.html, fr/saona-vip-4-playas.html, it/saona-vip-4-playas.html, pt/saona-vip-4-playas.html, saona-vip-4-playas.html, supabase/functions/create-reservation/index.ts
-- Avances anteriores: Transporte al muelle en Catalina y Saona: el cliente elige «Que me recojan en mi hotel» o «Voy por mi cuenta al muelle» (radio name=transport, 6 idiomas). Por… | Taxi de Bayahíbe (Catalina y Santo Domingo): regla final = 1 taxi por cada 10 personas (adultos + niños de 4+), US$40 cada taxi, ida y vuelta. La cantidad se a… | Catalina y Santo Domingo: el taxi de Bayahíbe pasa de US$30 a US$40 por grupo (plano, ida y vuelta) y ahora se calcula al ELEGIR EL HOTEL, no en el selector de…
+- Archivos modificados: .devcore/CHANGELOG.md, de/isla-saona.html, en/isla-saona.html, fr/isla-saona.html, isla-saona.html, it/isla-saona.html, pt/isla-saona.html, supabase/functions/create-reservation/index.ts
+- Avances anteriores: Saona VIP 4 playas: mismo esquema que Catalina/Saona. Taxi de Bayahíbe US$30 por cada 10 personas (antes 0) y opción «Que me recojan en mi hotel» / «Voy por mi… | Transporte al muelle en Catalina y Saona: el cliente elige «Que me recojan en mi hotel» o «Voy por mi cuenta al muelle» (radio name=transport, 6 idiomas). Por… | Taxi de Bayahíbe (Catalina y Santo Domingo): regla final = 1 taxi por cada 10 personas (adultos + niños de 4+), US$40 cada taxi, ida y vuelta. La cantidad se a…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

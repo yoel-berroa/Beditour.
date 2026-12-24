@@ -27,20 +27,21 @@ function calc(){
  {const h=el('customer-pickup'),z=h&&window.beditoursHotelZone?window.beditoursHotelZone(h.value):null,o=el('origin');if(o&&z==='Bayahibe')o.value='Bayahibe';else if(o&&z&&o.value==='Bayahibe')o.value='Punta Cana';}
  const sd=el('origin').value==='Santo Domingo';
  const bay=el('origin').value==='Bayahibe';
+ const sdPickup=sd&&!own;
  const {adult:a,child:c,baby:b}=counts;
- const rates={adult:sd?95:65,child:sd?65:45,baby:0};
+ const rates={adult:sdPickup?95:65,child:sdPickup?65:45,baby:0};
  const usd='US'+String.fromCharCode(36);
  const taxiN=(bay&&!own)?Math.ceil((a+c)/10):0;
  const taxi=taxiN*30;
  const total=a*rates.adult+c*rates.child+taxi;
  const paying=a+c;
- const valid=paying>0&&(!sd||paying>=6);
+ const valid=paying>0&&(!sdPickup||paying>=6);
  Object.keys(rates).forEach(id=>{el(id+'-price').textContent=rates[id]===0?"Kostenlos":usd+rates[id];if(el(id).textContent!==String(counts[id]))el(id).textContent=counts[id]});
  quantityButtons.forEach(button=>{if(Number(button.dataset.delta)===-1)button.disabled=counts[button.dataset.group]===0});
  el('total').textContent="Gesamt: "+usd+total;
  el('taxi').textContent=own?'Vas por tu cuenta al muelle: te daremos el punto y la hora de encuentro.':taxi?'Servicio de taxi: '+taxiN+' '+(taxiN===1?'taxi':'taxis')+' · '+usd+taxi+' ('+'ida y vuelta, incluido en el total'+').':'';
  const missing=6-paying;
- el('minimum').textContent=sd?"Mindestens 6 zahlende Fahrgäste. "+(paying>=6?"Mindestzahl erreicht.":missing===1?"Ein zahlender Fahrgast fehlt.":"Es fehlen "+missing+" zahlende Fahrgäste."):'';
+ el('minimum').textContent=sdPickup?"Mindestens 6 zahlende Fahrgäste. "+(paying>=6?"Mindestzahl erreicht.":missing===1?"Ein zahlender Fahrgast fehlt.":"Es fehlen "+missing+" zahlende Fahrgäste."):'';
  el('quote').disabled=!valid;el('reserve').disabled=!valid; if(typeof syncBooking==='function')syncBooking({a,c,b,total,valid,usd});
  return {a,c,b,total,valid,usd};
 }
