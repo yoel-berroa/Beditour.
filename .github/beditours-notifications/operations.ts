@@ -111,9 +111,11 @@ async function creativeExport(id){
  const key=env("SUPABASE_SERVICE_ROLE_KEY"),r=await fetch(root+"/storage/v1/object/sign/beditours-originals/"+encodeURIComponent(m.path),{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({expiresIn:300}),signal:AbortSignal.timeout(10000)});
  const z=await r.json();if(!r.ok||typeof z.signedURL!=="string"||!z.signedURL.startsWith("/object/sign/beditours-originals/"))return say("No se pudo preparar el archivo.",[stBack]);
  const video=m.mime.startsWith("video/"),field=video?"video":"photo";
- const out=await tg(video?"sendVideo":"sendPhoto",{chat_id:chat,[field]:root+"/storage/v1"+z.signedURL,caption:d.caption.slice(0,1000),protect_content:false,reply_markup:{inline_keyboard:[[cb("Registrar publicación manual","stmanual:"+id)],stBack]}});
+ const out=await tg(video?"sendVideo":"sendPhoto",{chat_id:chat,[field]:root+"/storage/v1"+z.signedURL,caption:"La descripción va abajo, lista para copiar.",protect_content:false,reply_markup:{inline_keyboard:[[cb("Registrar publicación manual","stmanual:"+id)],stBack]}});
  if(!out.ok)return say("Telegram no pudo exportar este archivo. Puedes descargarlo desde el panel privado.",[stBack]);
- return say("Archivo exportado para que lo revises y publiques personalmente en TikTok. Texto completo:\n"+d.caption,[[cb("Registrar publicación manual","stmanual:"+id)],stBack]);
+ const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+ // Sin protección y como código: se copia entera con un toque.
+ return tg("sendMessage",{chat_id:chat,parse_mode:"HTML",text:"📋 Descripción para TikTok. Toca el texto y se copia completo:\n\n<code>"+esc(d.caption.trim().slice(0,3000))+"</code>",link_preview_options:{is_disabled:true},protect_content:false,reply_markup:{inline_keyboard:[[cb("Registrar publicación manual","stmanual:"+id)],stBack]}});
 }
 async function socialMenu(){
  const s=await social({action:"status"}),c=s.config;

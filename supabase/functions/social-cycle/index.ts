@@ -329,16 +329,28 @@ function telegramTarget(){
  const chat=env("TELEGRAM_CHAT_ID").match(/^(?:(?:TELEGRAM_CHAT_ID|Id)\s*[:=]\s*)?["']?([1-9]\d{4,15})["']?$/i)?.[1]||"";
  return {token,chat};
 }
+// Descripción en un mensaje aparte: como texto de código y sin protección, Telegram la copia entera con un toque.
+async function sendCopyable(caption:string,title="📋 Descripción. Toca el texto y se copia completo:"){
+ const {token,chat}=telegramTarget();if(!token||!chat||!caption.trim())return false;
+ const esc=(t:string)=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+ for(let i=0;i<2;i++)try{
+  const r=await fetch("https://api.telegram.org/bot"+token+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chat,parse_mode:"HTML",text:esc(title)+"\n\n<code>"+esc(caption.trim().slice(0,3000))+"</code>",link_preview_options:{is_disabled:true},disable_notification:true,protect_content:false}),signal:AbortSignal.timeout(10000)});
+  if(r.ok)return true;if(r.status<500&&r.status!==429)return false;
+ }catch{return false}
+ return false;
+}
 // Entrega al propietario el archivo descargable para TikTok y los estados de WhatsApp.
-async function sendToOwner(bytes:Uint8Array,video:boolean,caption:string,intro="📲 Para subir a TikTok y estados de WhatsApp. Mantén pulsado el texto para copiarlo.",keys?:object[][]){
+async function sendToOwner(bytes:Uint8Array,video:boolean,caption:string,intro="📲 Para subir a TikTok y estados de WhatsApp. La descripción va abajo, lista para copiar.",keys?:object[][]){
  const {token,chat}=telegramTarget();if(!token||!chat)return false;
  const form=new FormData();
  form.set("chat_id",chat);
- form.set("caption",(intro+"\n\n"+caption).slice(0,1020));
+ form.set("caption",intro.slice(0,1020));
  if(keys)form.set("reply_markup",JSON.stringify({inline_keyboard:keys}));
  // La foto va como documento: Telegram no la recomprime y se descarga con toda la calidad.
  form.set(video?"video":"document",new Blob([bytes as BlobPart],{type:video?"video/mp4":"image/jpeg"}),video?"beditours-video.mp4":"beditours-foto.jpg");
- try{const r=await fetch("https://api.telegram.org/bot"+token+(video?"/sendVideo":"/sendDocument"),{method:"POST",body:form,signal:AbortSignal.timeout(45000)});return r.ok}catch{return false}
+ try{const r=await fetch("https://api.telegram.org/bot"+token+(video?"/sendVideo":"/sendDocument"),{method:"POST",body:form,signal:AbortSignal.timeout(45000)});if(!r.ok)return false}catch{return false}
+ if(caption.trim()&&!await sendCopyable(caption))await telegramNote("No se pudo enviar la descripción del último archivo. Está en el menú de redes del bot.");
+ return true;
 }
 // Video animado: lo crea .github/workflows/videos.yml y lo deja en una publicación fija del repositorio.
 const VIDEOS="https://github.com/yoel-berroa/Beditour./releases/download/videos-animados/";
@@ -363,7 +375,7 @@ async function animatedVideo(ticket:string){
   await storage("/object/"+bucket+"/"+path,"POST",bytes,"video/mp4");
   const d=await videoRPC(ticket,"register",{id:m.id,media:key,bytes:bytes.length,digest:hash,language:m.idioma,tour:m.tour,route:m.ruta,title:m.titulo,caption:m.caption});
   if(!d?.ok)throw Error("video_register");path="";
-  const sent=await sendToOwner(bytes,true,m.caption,(d.reemplaza?"🎬 Video corregido: reemplaza al anterior.":"🎬 Video animado nuevo.")+" Se publica solo en Instagram y Facebook "+d.cuando+".\n📲 Descárgalo para TikTok y tus estados de WhatsApp; mantén pulsado el texto para copiarlo.",[[{text:"🚫 No publicarlo",callback_data:"stexclude:"+key}]]);
+  const sent=await sendToOwner(bytes,true,m.caption,(d.reemplaza?"🎬 Video corregido: reemplaza al anterior.":"🎬 Video animado nuevo.")+" Se publica solo en Instagram y Facebook "+d.cuando+".\n📲 Descárgalo para TikTok y tus estados de WhatsApp. La descripción va abajo, lista para copiar.",[[{text:"🚫 No publicarlo",callback_data:"stexclude:"+key}]]);
   if(sent)try{await cleanupRPC(ticket,{p_action:"sent",p_path:key+".mp4"})}catch{}
   return {status:"ready",format:"animated",bytes:bytes.length,sent};
  }catch{
@@ -405,7 +417,7 @@ Deno.serve(async (req:Request)=>{
   const claim=await rpc(ticket,"claim");if(!claim)return new Response(null,{status:403});
   const qaCycle=input.qa!==true&&input.renderOnly!==true?await dueQA(ticket):null;
   const connections=(claim.probe||input.qa===true||qaCycle)?await readProbe():[];
-  const tests=input.qa===true?(input.button===true?await buttonTests(connections):input.creativeQa===true?await creativePrivateTests(connections,input.format,input.sample===true):await privateTests(connections)):qaCycle==="legacy"?await privateTests(connections):qaCycle?await creativePrivateTests(connections,qaCycle):[];
+  const tests=input.qa===true?(Array.isArray(input.copy)?await Promise.all(input.copy.slice(0,6).map(async(x:any)=>({test:"copyable_text",status:await sendCopyable(String(x.caption||""),String(x.title||"").slice(0,200)||undefined)?"passed":"failed"}))):input.button===true?await buttonTests(connections):input.creativeQa===true?await creativePrivateTests(connections,input.format,input.sample===true):await privateTests(connections)):qaCycle==="legacy"?await privateTests(connections):qaCycle?await creativePrivateTests(connections,qaCycle):[];
   // Antes de crear, para liberar espacio.
   const purged=input.qa===true?0:await cleanupPublished(ticket);
   let creative:any={status:"idle"};if(input.qa!==true&&!qaCycle){try{await editorialRPC(ticket,"research");creative=await animatedVideo(ticket);if(creative.status==="idle")creative=await createNext(ticket);if(claim.probe)await collectPostInsights(ticket)}catch{creative={status:"review"}}}
