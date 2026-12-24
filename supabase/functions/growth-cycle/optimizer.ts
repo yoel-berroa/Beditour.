@@ -3,7 +3,7 @@
 type Row=Record<string,any>;
 const root="https://beditours.com";
 const langs=["en","fr","pt","it","de"];
-export const excursionPages=["/isla-saona","/saona-vip-4-playas","/isla-catalina","/santo-domingo","/samana","/buggy","/delfines-punta-cana","/lancha-privada","/barco-privado"];
+export const excursionPages=["/isla-saona","/saona-vip-4-playas","/isla-catalina","/santo-domingo","/samana","/buggy","/jet-ski-punta-cana","/delfines-punta-cana","/lancha-privada","/barco-privado"];
 export const priorityPages=excursionPages.flatMap(p=>[p,...langs.map(l=>"/"+l+p)]);
 export const excursionRegex="^https://beditours[.]com/(en/|fr/|pt/|it/|de/)?("+excursionPages.map(p=>p.slice(1)).join("|")+")$";
 export const base=(p:string)=>p.replace(/^\/(en|fr|pt|it|de)(?=\/)/,"");

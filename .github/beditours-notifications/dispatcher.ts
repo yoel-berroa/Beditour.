@@ -7,6 +7,7 @@ import {collect} from "./busquedas.ts";
 import {pick,messages} from "./maps.ts";
 import {balanceTelegram,balanceMail} from "./saldo.ts";
 import {readDisputes,disputeMessage,sendPdf} from "./disputas.ts";
+import {jetMail,jetName,jetShift,jetUnits,jetNote,jetButtons} from "./jetski.ts";
 import {payerMail,payerTelegram} from "./titular.ts";
 import {checkinMail,morning,confirmed,status} from "./verificacion.ts";
 const env=k=>Deno.env.get(k)?.trim()||"";
@@ -53,7 +54,7 @@ pt:["Olá","Código","Passeio","Data","Hotel ou ponto de encontro","Passageiros"
 it:["Ciao","Codice","Escursione","Data","Hotel o punto di incontro","Passeggeri","Turno","Totale","Acconto ricevuto","Saldo dovuto","Metodo di pagamento","Stato della prenotazione","Contanti","Carta","Disponibilità da verificare","In attesa di pagamento","Confermata","Annullata","Conclusa","Il nostro team ti contatterà personalmente su WhatsApp per comunicarti l’orario esatto del prelievo in hotel o al punto di incontro.","Ciao, {n}. Ti scriviamo da Beditours per la tua prenotazione per {t} del {d}. Vorremmo concordare l’orario esatto del prelievo in hotel o al punto di incontro.","Abbiamo ricevuto la tua richiesta","Partenza","Pagamento","Pagato","In sospeso","Doppi","Familiari","In attesa di conferma","Motoscafo privato","Barca privata"],
 de:["Hallo","Code","Ausflug","Datum","Hotel oder Treffpunkt","Gäste","Zeitfenster","Gesamt","Anzahlung erhalten","Restbetrag","Zahlungsart","Buchungsstatus","Bar","Karte","Verfügbarkeit wird geprüft","Zahlung ausstehend","Bestätigt","Storniert","Abgeschlossen","Unser Team wird dich persönlich per WhatsApp kontaktieren, um dir die genaue Abholzeit am Hotel oder Treffpunkt mitzuteilen.","Hallo, {n}. Hier ist Beditours. Zu deiner Buchung für {t} am {d} möchten wir die genaue Abholzeit am Hotel oder Treffpunkt vereinbaren.","Wir haben deine Anfrage erhalten","Abfahrt","Zahlung","Bezahlt","Ausstehend","Doppelsitzer","Familienfahrzeuge","Bestätigung ausstehend","Privates Schnellboot","Privates Boot"]
 };
-const tour=(x,l)=>x.tour==="Lancha privada"?l[29]:x.tour==="Barco privado"?l[30]:x.tour;
+const tour=(x,l)=>x.jet?(l===dictionaries.es?jetName.es:jetName[x.lang]||jetName.es):x.tour==="Lancha privada"?l[29]:x.tour==="Barco privado"?l[30]:x.tour;
 function whatsapp(x){
  const l=dictionaries[x.lang]||dictionaries.es;
  if(!/^\+[1-9]\d{6,14}$/.test(x.phone))return null;
@@ -97,11 +98,12 @@ function buggyUnits(x,admin){
 function details(x,admin){
  const l=admin?dictionaries.es:dictionaries[x.lang]||dictionaries.es;
  if(x.dolphin)return dolphinDetails(x,admin,l);
- const status=x.status==="cancelled"||x.availability==="rejected"?17:x.status==="completed"?18:
+ const status=x.jet&&x.status==="pending"?14:x.status==="cancelled"||x.availability==="rejected"?17:x.status==="completed"?18:
  x.availability&&["requested","proposed"].includes(x.availability)?14:x.method==="online"&&x.paid!=="paid"&&!x.received?15:x.status==="confirmed"?16:28;
  const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email,254)],["Idioma",x.lang],["Contacto",x.consent?"Por WhatsApp":"Solo por correo (no usa WhatsApp)"]]:[]),
  [l[2],tour(x,l)],[l[22],x.origin],[l[3],day(x.date)],[l[4],clean(x.pickup)],...roomRow(x,admin),...(admin&&x.zone?[["Zona",clean(x.zone)]]:[]),
  [l[5],x.size||x.people],...(admin&&!x.size?[["Adultos y niños de 9+",x.adults],["Niños 4–8",x.children],["Niños 0–3",x.infants]]:[]),
+ ...(x.jet?[...jetUnits(x.jet,admin?"es":x.lang),[l[6],jetShift[x.jet.shift]+" · Las Cañitas"]]:[]),
  ...(x.shift?[...buggyUnits(x,admin),[l[6],x.shift+" · "+(buggyPickup[x.shift]||"")]]:[]),
  [l[7],money(x.total)],[l[8],money(x.availability?x.deposit:0)],[l[9],money(Math.max(0,x.total-x.received))],
  [l[10],x.method==="online"?"PayPal":x.method==="card"?l[13]:l[12]],...(admin&&["approved","secured"].includes(x.availability)?[["Embarcación",x.vessel||"⚠️ Sin asignar"]]:[]),[l[23],x.paid==="paid"?l[24]:l[25]],[l[11],l[status]],
@@ -119,7 +121,7 @@ function buttons(x){
    ...(wa?[[{text:"Contactar por WhatsApp",url:wa}]]:[]),
    [{text:"Ver detalles",url:link(ref)}],[{text:"Marcar como contactado",callback_data:"contact:"+ref}]]};
  }
- return {inline_keyboard:[...(["approved","secured"].includes(x.availability)&&!x.vessel?[[{text:"🛥 Asignar embarcación",callback_data:"pv:"+ref+":assign"}]]:[]),...(x.availability==="requested"?[[{text:"✅ Aprobar",callback_data:"pv:"+ref+":approve"},{text:"❌ Rechazar",callback_data:"pv:"+ref+":reject"}],[{text:"📅 Proponer otra fecha",callback_data:"pv:"+ref+":date"}]]:[]),...(wa?[[{text:"💬 Contactar cliente por WhatsApp",url:wa}]]:[]),
+ return {inline_keyboard:[...(x.jet&&x.status==="pending"?jetButtons(ref):[]),...(["approved","secured"].includes(x.availability)&&!x.vessel?[[{text:"🛥 Asignar embarcación",callback_data:"pv:"+ref+":assign"}]]:[]),...(x.availability==="requested"?[[{text:"✅ Aprobar",callback_data:"pv:"+ref+":approve"},{text:"❌ Rechazar",callback_data:"pv:"+ref+":reject"}],[{text:"📅 Proponer otra fecha",callback_data:"pv:"+ref+":date"}]]:[]),...(wa?[[{text:"💬 Contactar cliente por WhatsApp",url:wa}]]:[]),
  [{text:"📋 Ver reserva completa",url:link(ref)}],
  [{text:"✅ Marcar como contactado",callback_data:"contact:"+ref}],
  [{text:"🕐 Poner o cambiar hora de recogida",callback_data:"time:"+ref}],
@@ -131,7 +133,7 @@ const byEmail={es:"Nuestro equipo te escribirá a este correo para comunicarte l
 function envelope(x,admin,to){
  const report=details(x,admin),{rows,l}=report,direct=!admin&&x.link?payDeposit[x.lang]||payDeposit.es:null,title=report.title||(admin?"Nueva reserva":direct?direct[0]:l[21]);
  const intro=admin?"Beditours":l[0]+", "+clean(x.customer)+".";
- const note=admin?x.consent?"WhatsApp abre un borrador que envías tú.":"Este cliente no usa WhatsApp. Escríbele a su correo: "+clean(x.email,254):x.dolphin?"Dolphin Explorer · Punta Cana":x.consent?l[19]:byEmail[x.lang]||byEmail.es;
+ const note=admin?x.consent?"WhatsApp abre un borrador que envías tú.":"Este cliente no usa WhatsApp. Escríbele a su correo: "+clean(x.email,254):x.dolphin?"Dolphin Explorer · Punta Cana":x.jet&&x.status==="pending"?jetNote[x.lang]||jetNote.es:x.consent?l[19]:byEmail[x.lang]||byEmail.es;
  const actions=admin?[["Contactar por WhatsApp",whatsapp(x)],["Ver reserva completa",link(x.reference)]]:[["WhatsApp · +1 829 977 2410","https://wa.me/18299772410"],["beditours.com",site]];
  const parts=actions.filter(a=>a[1]&&(!admin||x.consent||a[0]!=="Contactar por WhatsApp"));if(x.dolphin&&!admin)parts.unshift(report.action);if(direct)parts.unshift([direct[1],site+(["en","fr","pt","it","de"].includes(x.lang)?"/"+x.lang:"")+"/pago#"+x.link]);
  const html='<div style="background:#eff8f6;padding:14px;font:16px/1.5 Arial,sans-serif;color:#143c42"><div style="max-width:560px;margin:auto;background:white;border-radius:16px;overflow:hidden"><div style="background:#064e52;color:white;padding:20px;font-weight:bold;font-size:25px"><span style="color:#f6ce76">☀</span> Beditours</div><div style="padding:20px"><h2>'+esc(title)+'</h2><p>'+esc(intro)+'</p><table style="border-collapse:collapse;width:100%;font-size:15px">'+rows.map(([k,v])=>'<tr><td style="padding:7px 4px;border-bottom:1px solid #deeeea">'+esc(k)+'</td><td style="padding:7px 4px;border-bottom:1px solid #deeeea;overflow-wrap:anywhere"><b>'+esc(v)+'</b></td></tr>').join("")+'</table><p>'+esc(note)+'</p>'+parts.map(([k,v])=>'<a style="text-decoration:none;display:inline-block;color:white;background:#087567;border-radius:10px;padding:12px;margin:4px" href="'+esc(v)+'">'+esc(k)+'</a>').join("")+'</div></div></div>';
@@ -142,8 +144,8 @@ async function sendOne(lane,email){
  const x=j.data,t=j.channel==="telegram",admin=j.channel==="admin",to=admin?email:x.email;
  const valid=t?token&&chat:/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(to||"");
  const res=!valid?{status:422,data:{}}:x.kind?t?
-  await tg("sendMessage",{chat_id:chat,...(x.kind==="receipt"?receiptTelegram(x):/^(payer|id)_/.test(x.kind)?payerTelegram(x):balanceTelegram(x)),link_preview_options:{is_disabled:true},protect_content:true}):await mail("emails",x.kind==="receipt"?admin?receiptCopy(x,sender,to):receiptMail(x,sender):x.kind==="checkin"?checkinMail(x,sender):/^(payer|id)_/.test(x.kind)?payerMail(x,sender):balanceMail(x,sender),j.key):t?
-  await tg("sendMessage",{chat_id:chat,text:(x.customer==="Prueba Controlada"?"🧪 PRUEBA SIN COBRO\n":"")+(x.dolphin?"🐬 "+details(x,true).title:x.availability==="secured"?"💰 ANTICIPO RECIBIDO · "+money(x.deposit):x.instant&&x.availability==="approved"?"🔔 NUEVA RESERVA · falta el anticipo":"🔔 NUEVA RESERVA")+" — BEDITOURS\n\n"+plain(details(x,true).rows),reply_markup:buttons(x),link_preview_options:{is_disabled:true},protect_content:true}):
+  await tg("sendMessage",{chat_id:chat,...(x.kind==="receipt"?receiptTelegram(x):/^(payer|id)_/.test(x.kind)?payerTelegram(x):balanceTelegram(x)),link_preview_options:{is_disabled:true},protect_content:true}):await mail("emails",x.kind==="receipt"?admin?receiptCopy(x,sender,to):receiptMail(x,sender):x.kind==="checkin"?checkinMail(x,sender):/^jet_/.test(x.kind)?jetMail(x,sender):/^(payer|id)_/.test(x.kind)?payerMail(x,sender):balanceMail(x,sender),j.key):t?
+  await tg("sendMessage",{chat_id:chat,text:(x.customer==="Prueba Controlada"?"🧪 PRUEBA SIN COBRO\n":"")+(x.dolphin?"🐬 "+details(x,true).title:x.availability==="secured"?"💰 ANTICIPO RECIBIDO · "+money(x.deposit):x.instant&&x.availability==="approved"?"🔔 NUEVA RESERVA · falta el anticipo":x.jet&&x.status==="pending"?"🌊 SOLICITUD DE JET SKI · consulta la disponibilidad":"🔔 NUEVA RESERVA")+" — BEDITOURS\n\n"+plain(details(x,true).rows),reply_markup:buttons(x),link_preview_options:{is_disabled:true},protect_content:true}):
   await mail("emails",envelope(x,admin,to),j.key);
  const provider=t?res.data.result?.message_id:res.data.id;
  const success=!!(res.ok&&provider),uncertain=!res.status||res.status>=500||res.ok&&!provider;

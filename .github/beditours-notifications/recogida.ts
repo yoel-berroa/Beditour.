@@ -1,7 +1,7 @@
 // Mensaje al cliente con la hora exacta de recogida, nueva o cambiada, en su idioma.
 const clean=(s,n=120)=>String(s??"").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g," ").trim().slice(0,n);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const boats={"Lancha privada":{en:"Private speedboat",fr:"Bateau rapide privé",pt:"Lancha privativa",it:"Motoscafo privato",de:"Privates Schnellboot"},"Barco privado":{en:"Private boat",fr:"Bateau privé",pt:"Barco privativo",it:"Barca privata",de:"Privates Boot"}};
+const boats={"Jet ski en Cañitas":{es:"Jet ski en Cañitas",en:"Jet ski in Cañitas",fr:"Jet ski à Cañitas",pt:"Jet ski em Cañitas",it:"Moto d’acqua a Cañitas",de:"Jetski in Cañitas"},"Lancha privada":{en:"Private speedboat",fr:"Bateau rapide privé",pt:"Lancha privativa",it:"Motoscafo privato",de:"Privates Schnellboot"},"Barco privado":{en:"Private boat",fr:"Bateau privé",pt:"Barco privativo",it:"Barca privata",de:"Privates Boot"}};
 // [asunto, hora nueva, asunto del cambio, hora cambiada, lugar]
 const T={
  es:["Tu hora de recogida","Hola, {n}. Te escribimos de Beditours. Tu recogida para {t} del {d} es a las {h}.","Cambió tu hora de recogida","Hola, {n}. Te escribimos de Beditours. Cambió la hora de tu recogida para {t} del {d}: la nueva hora es a las {h}, en lugar de las {o}.","Lugar: {p}. Por favor, espéranos unos minutos antes."],

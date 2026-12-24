@@ -10,7 +10,7 @@ async function keyedHash(value:string,secret:string){const enc=new TextEncoder()
 const catalog = {
  "delfines-punta-cana":"Delfines en Punta Cana",
  "isla-saona": "Isla Saona", "saona-vip-4-playas": "Saona Vip 4 playas", "isla-catalina": "Isla Catalina", "santo-domingo": "Santo Domingo",
- "samana": "Samaná", "buggy": "Buggy", "barco-privado": "Barco privado", "lancha-privada": "Lancha privada"
+ "samana": "Samaná", "buggy": "Buggy", "jet-ski-punta-cana": "Jet ski en Cañitas", "barco-privado": "Barco privado", "lancha-privada": "Lancha privada"
 };
 // Respuesta opcional a «¿Cómo nos encontraste?»: un valor desconocido se ignora y nunca impide reservar.
 const foundVia=["facebook","instagram","tiktok","friend","google","maps","chatgpt","claude","perplexity","gemini","copilot","grok","metaai","other"];
@@ -43,6 +43,12 @@ function quote(b:any){
    const counts=Object.values(n);
    if(origin!=="Punta Cana"||![...counts,g].every(validInt)||counts.some(v=>v>100)||!counts.some(Boolean)||![1,2,3].includes(s)||g<1)return null;
    return {...fields,...n,buggy_shift:s,group_size:g,extra_usd:Object.entries(units).reduce((t,[k,rate])=>t+rate*n[k],0)};
+ }
+ // Jet ski: hasta 5 unidades por turno. Single lleva 1 persona y doble 2. La base comprueba el cupo.
+ if(slug==="jet-ski-punta-cana"){
+   const {jetski_shift:s,jetski_single:one,jetski_double:two}=b;
+   if(origin!=="Punta Cana"||![1,2].includes(s)||!validInt(one)||!validInt(two)||one+two<1||one+two>5)return null;
+   return {...fields,jetski_shift:s,jetski_single:one,jetski_double:two,group_size:one+2*two,extra_usd:one*190+two*220};
  }
  if(slug==="lancha-privada"||slug==="barco-privado"){
    const g=b.group_size, launch=slug==="lancha-privada", zone=text(b.hotel_zone);
@@ -90,6 +96,8 @@ Deno.serve(async(req:Request)=>{
    const boat=["Lancha privada","Barco privado"].includes(price.excursion);
    // Privadas: sin aceptar la política de cancelación no se registra la solicitud.
    if(boat&&b.policy_accepted!==true)return json({ok:false,message:"Acepta la política de cancelación para continuar. Si no ves la casilla, recarga la página."},400);
+   const jet=price.excursion==="Jet ski en Cañitas";
+   if(jet&&b.policy_accepted!==true)return json({ok:false,message:"Acepta las condiciones de edad, peso y seguridad para continuar."},400);
    const isPayPal=!boat&&["paypal","card"].includes(b.payment_method);
    if(["availability","vessel","late","paypal_state","paypal_link","paypal_received_usd","total_usd","extra_usd","tracking_key","policy_accepted_at","policy_version"].some(k=>Object.hasOwn(b,k)))
      return json({ok:false,message:"No se pueden indicar tarifas, unidades ni estados."},400);
@@ -136,7 +144,7 @@ Deno.serve(async(req:Request)=>{
    const limits:[string,string,number][]=[["whatsapp",whatsapp,5],["email",email,5],["rate_key",rate_key,20]];
    const exceeded=await Promise.all(limits.map(async([k,v,limit])=>(await db({select:"id",[k]:"eq."+v,created_at:"gte."+since,limit:String(limit)})).length>=limit));
    if(exceeded.some(Boolean))return json({ok:false,message:"Hay varias solicitudes recientes. Espera unos minutos o contacta con Beditour."},429);
-   const row={...info,...found(b),room:roomOf(b),transport:["own","pickup"].includes(b.transport)?b.transport:null,...(boat?{policy_accepted_at:new Date().toISOString(),policy_version:"privadas-2026-12-22"}:{}),request_id,rate_key,...(isPayPal&&!dolphin?{paypal_link:crypto.randomUUID()}:{}),reservation_status:boat||dolphin?"pending":"confirmed",payment_status:"pending",
+   const row={...info,...found(b),room:roomOf(b),transport:["own","pickup"].includes(b.transport)?b.transport:null,...(boat?{policy_accepted_at:new Date().toISOString(),policy_version:"privadas-2026-12-22"}:jet?{policy_accepted_at:new Date().toISOString(),policy_version:"jetski-2026-12-24"}:{}),request_id,rate_key,...(isPayPal&&!dolphin&&!jet?{paypal_link:crypto.randomUUID()}:{}),reservation_status:boat||dolphin||jet?"pending":"confirmed",payment_status:"pending",
     whatsapp_opt_in_at:consent?new Date().toISOString():null,email_notice:"unconfigured",whatsapp_notice:consent?"unconfigured":"declined"};
    let saved;
    try{[saved]=await db({select:"tracking_key,availability,paypal_link,reference,total_usd,passenger_count,reservation_status,payment_status,email_notice,whatsapp_notice"},"POST",row)}

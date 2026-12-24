@@ -41,7 +41,7 @@ function source(host){
  return "Otras webs";
 }
 
-const names={"":"Inicio",samana:"Samaná","isla-saona":"Isla Saona","isla-catalina":"Isla Catalina","santo-domingo":"Santo Domingo","saona-vip-4-playas":"Saona Vip 4 playas","delfines-punta-cana":"Delfines",buggy:"Buggy","barco-privado":"Barco privado","lancha-privada":"Lancha privada",guias:"Guías",pago:"Pago","guia-preguntas-frecuentes":"Preguntas frecuentes"};
+const names={"":"Inicio",samana:"Samaná","isla-saona":"Isla Saona","isla-catalina":"Isla Catalina","santo-domingo":"Santo Domingo","saona-vip-4-playas":"Saona Vip 4 playas","delfines-punta-cana":"Delfines",buggy:"Buggy","jet-ski-punta-cana":"Jet ski","barco-privado":"Barco privado","lancha-privada":"Lancha privada",guias:"Guías",pago:"Pago","guia-preguntas-frecuentes":"Preguntas frecuentes"};
 function page(path){
  const m=String(path||"/").split(/[?#]/)[0].match(/^\/(?:(en|fr|pt|it|de)(?:\/|$))?(.*?)(?:\.html)?\/?$/);
  const slug=m?.[2]==="index"?"":m?.[2]||"";

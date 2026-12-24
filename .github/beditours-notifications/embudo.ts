@@ -1,6 +1,6 @@
 // Reservas empezadas y no enviadas, por excursión. Solo sumas anónimas de bt_growth.hits:
 // no hay nombre, teléfono, hora ni recorrido de una persona concreta.
-const names={"/isla-saona":"Isla Saona","/saona-vip-4-playas":"Saona Vip 4 playas","/isla-catalina":"Isla Catalina","/santo-domingo":"Santo Domingo","/samana":"Samaná","/buggy":"Buggy","/delfines-punta-cana":"Delfines","/barco-privado":"Barco privado","/lancha-privada":"Lancha privada"};
+const names={"/isla-saona":"Isla Saona","/saona-vip-4-playas":"Saona Vip 4 playas","/isla-catalina":"Isla Catalina","/santo-domingo":"Santo Domingo","/samana":"Samaná","/buggy":"Buggy","/jet-ski-punta-cana":"Jet ski","/delfines-punta-cana":"Delfines","/barco-privado":"Barco privado","/lancha-privada":"Lancha privada"};
 const channels={direct:"directo",google:"Google",bing:"Bing",search:"otro buscador",social:"redes sociales",paid:"publicidad",chatgpt:"ChatGPT",perplexity:"Perplexity",claude:"Claude",gemini:"Gemini",copilot:"Copilot",other:"otra web"};
 const langs={es:"español",en:"inglés",fr:"francés",pt:"portugués",it:"italiano",de:"alemán",other:"otro idioma"};
 const list=a=>Array.isArray(a)?a:[];

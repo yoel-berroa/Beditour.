@@ -1,3 +1,4 @@
+import {jetAction,jetButtons} from "./jetski.ts";
 import {read,report,periods,MissingToken} from "./visitas.ts";
 import {bookingLines,bookingReport} from "./embudo.ts";
 import {driverList,driverCheck,roomButton,driverButton,driverMessage,spotButtons,spotName} from "./chofer.ts";
@@ -372,7 +373,7 @@ function visitReport(data,days){
  if(!period.own_full)rows.push("Cobertura parcial del periodo."+(period.own_started?" Medición desde "+time(period.own_started)+" (RD).":""));
  if(current.sessions>0){
   const source={direct:"Directo o sin referencia",google:"Google",bing:"Bing",search:"Otros buscadores",social:"Redes sociales",paid:"Publicidad",chatgpt:"ChatGPT",perplexity:"Perplexity",claude:"Claude",copilot:"Copilot",gemini:"Gemini",other:"Otros"};
-  const paths={"/":"Inicio","/samana":"Samaná","/isla-saona":"Isla Saona","/saona-vip-4-playas":"Saona Vip 4 playas","/delfines-punta-cana":"Delfines en Punta Cana","/buggy":"Buggies","/guias":"Guías","/isla-catalina":"Isla Catalina","/santo-domingo":"Santo Domingo","/barco-privado":"Barco privado","/lancha-privada":"Lancha privada"};
+  const paths={"/":"Inicio","/samana":"Samaná","/isla-saona":"Isla Saona","/saona-vip-4-playas":"Saona Vip 4 playas","/delfines-punta-cana":"Delfines en Punta Cana","/buggy":"Buggies","/jet-ski-punta-cana":"Jet ski","/guias":"Guías","/isla-catalina":"Isla Catalina","/santo-domingo":"Santo Domingo","/barco-privado":"Barco privado","/lancha-privada":"Lancha privada"};
   const top=(label,list,name,limit)=>{
    const ranked=entries(list).filter(r=>r&&Number.isSafeInteger(r.sessions)&&r.sessions>0).slice().sort((a,b)=>b.sessions-a.sessions).slice(0,limit);
    if(ranked.length)rows.push("",label,...ranked.map(x=>name(x)+" · "+count(x.sessions)));
@@ -664,6 +665,10 @@ async function handle(u){
   }catch{return say("No se pudo consultar DEV CORE. Revisa la sincronización en el panel.",navigation)}
  }
  if(k==="menu")return say("BEDITOURS · Operaciones\nRepública Dominicana · elige una consulta",menu);
+ if(k==="jk"&&/^BED-[A-F0-9]{12}$/.test(arg)&&["ask","askno","yes","no"].includes(extra)){
+  try{const m=await jetAction(arg,extra,p=>db("jetski",{p}));return say(m.text,m.keys)}
+  catch{return say("No se pudo guardar. Vuelve a pulsar el botón.",[[cb("Ver reserva","detail:"+arg)],back])}
+ }
  if(["cash","cashok"].includes(k)&&/^BED-[A-F0-9]{12}$/.test(arg)){
   const see=[cb("Ver reserva","detail:"+arg),cb("‹ Menú","menu")];
   try{
@@ -678,7 +683,7 @@ async function handle(u){
   if(k==="contact"){await manage({op:"contact",ref:arg});return say("✅ Contacto registrado · "+arg)}
   if(k==="detail"){
    const [data,due,p]=await Promise.all([manage({op:"record",ref:arg}),db("cash",{p:{op:"read",ref:arg}}).catch(()=>null),db("pickup",{p:{ref:arg}}).catch(()=>null)]),c=data.contact;
-   return say([arg,"Contacto: "+time(c?.contacted),"Recogida: "+(c?.pickup_time?clock(c.pickup_time):"pendiente"),"Lugar: "+([spotName[c?.pickup_spot],c?.meeting].filter(Boolean).join(" · ")||"sin indicar"),"Habitación: "+(p?.room||"sin indicar"),...(due?.state==="due"?["💵 Falta cobrar: "+money(due.total)]:due?.state==="paid"?["✅ Pagada"]:[])].join("\n"),[...(due?.state==="due"?[[cashButton(due)]]:[]),...(c?.pickup_time?[[driverButton(arg)]]:[]),...spotButtons(arg,c?.pickup_spot,c?.meeting),[roomButton(arg,p?.room)],[{text:"Ver reserva completa",url:panel+"?reserva="+arg}],[cb("Contactado","contact:"+arg),cb(c?.pickup_time?"Cambiar hora":"Poner hora","time:"+arg)],[cb("🧾 Prueba de servicio","proof:"+arg)],back]);
+   return say([arg,"Contacto: "+time(c?.contacted),"Recogida: "+(c?.pickup_time?clock(c.pickup_time):"pendiente"),"Lugar: "+([spotName[c?.pickup_spot],c?.meeting].filter(Boolean).join(" · ")||"sin indicar"),"Habitación: "+(p?.room||"sin indicar"),...(due?.state==="jetski"?["🌊 Falta confirmar la disponibilidad"]:[]),...(due?.state==="due"?["💵 Falta cobrar: "+money(due.total)]:due?.state==="paid"?["✅ Pagada"]:[])].join("\n"),[...(due?.state==="jetski"?jetButtons(arg):[]),...(due?.state==="due"?[[cashButton(due)]]:[]),...(c?.pickup_time?[[driverButton(arg)]]:[]),...spotButtons(arg,c?.pickup_spot,c?.meeting),[roomButton(arg,p?.room)],[{text:"Ver reserva completa",url:panel+"?reserva="+arg}],[cb("Contactado","contact:"+arg),cb(c?.pickup_time?"Cambiar hora":"Poner hora","time:"+arg)],[cb("🧾 Prueba de servicio","proof:"+arg)],back]);
   }
   if(k==="time"){
    const x=await db("dolphin",{p:{op:"details",ref:arg}}).catch(()=>null),d=x?.details,slot=d&&(d.final||d.offer||d.requested);

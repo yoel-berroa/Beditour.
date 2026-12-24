@@ -1,0 +1,55 @@
+// Jet ski: el cliente solicita sin pagar; el propietario consulta el cupo y acepta o responde que no hay.
+const clean=(s,n=120)=>String(s??"").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g," ").trim().slice(0,n);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const usd=n=>"US$"+Number(n).toLocaleString("en-US"),day=s=>String(s||"").split("-").reverse().join("/");
+export const jetName={es:"Jet ski en Cañitas",en:"Jet ski in Cañitas",fr:"Jet ski à Cañitas",pt:"Jet ski em Cañitas",it:"Moto d’acqua a Cañitas",de:"Jetski in Cañitas"};
+// Hora de la actividad en Cañitas. La recogida se comunica después, según el hotel.
+export const jetShift={1:"8:00 AM",2:"12:00 PM"};
+const units={es:["Jet ski single","Jet ski doble"],en:["Single jet ski","Double jet ski"],fr:["Jet ski solo","Jet ski double"],pt:["Jet ski individual","Jet ski duplo"],it:["Moto d’acqua singola","Moto d’acqua doppia"],de:["Einzel-Jetski","Doppel-Jetski"]};
+export const jetUnits=(j,lang)=>[j.single,j.double].map((n,i)=>[(units[lang]||units.es)[i],n]).filter(r=>r[1]>0);
+export const jetNote={
+ es:"Tu solicitud está en revisión y no has pagado nada. Los cupos son limitados: comprobamos la disponibilidad del turno y te respondemos. Si hay lugar, la aceptamos y ahí podrás pagar.",
+ en:"Your request is under review and you have not paid anything. Places are limited: we check availability for that time slot and get back to you. If there is room, we accept it and you can pay then.",
+ fr:"Votre demande est en cours de vérification et vous n’avez rien payé. Les places sont limitées : nous vérifions la disponibilité du créneau et nous vous répondons. S’il reste de la place, nous l’acceptons et vous pourrez alors payer.",
+ pt:"Seu pedido está em análise e você não pagou nada. As vagas são limitadas: verificamos a disponibilidade do turno e respondemos. Se houver vaga, aceitamos e então você poderá pagar.",
+ it:"La tua richiesta è in verifica e non hai pagato nulla. I posti sono limitati: controlliamo la disponibilità del turno e ti rispondiamo. Se c’è posto, la accettiamo e a quel punto potrai pagare.",
+ de:"Ihre Anfrage wird geprüft und Sie haben noch nichts bezahlt. Die Plätze sind begrenzt: Wir prüfen die Verfügbarkeit des Termins und melden uns. Ist etwas frei, nehmen wir sie an und Sie können dann bezahlen."};
+// [asunto, aceptada, pagar en línea, efectivo, recogida, botón, asunto sin cupo, sin cupo]
+const T={
+ es:["Tu reserva está aceptada","Hola, {n}. ¡Hay disponibilidad! Aceptamos tu reserva de jet ski para el {d}, turno de las {h}.","Paga el total ({a}) aquí:","Pagas {a} en efectivo el día de la excursión, al momento de la recogida.","Te diremos la hora exacta de recogida en tu hotel.","Pagar {a}","No hay disponibilidad","Hola, {n}. No queda disponibilidad de jet ski para el {d}, turno de las {h}. No se te ha cobrado nada. Escríbenos y buscamos otro turno u otra fecha."],
+ en:["Your booking is accepted","Hi {n}, good news: there is availability! We have accepted your jet ski booking for {d}, {h} time slot.","Pay the full amount ({a}) here:","You pay {a} in cash on the day of the tour, at pickup.","We will tell you the exact pickup time at your hotel.","Pay {a}","No availability","Hi {n}, there is no jet ski availability left for {d}, {h} time slot. You have not been charged. Message us and we will look for another time slot or date."],
+ fr:["Votre réservation est acceptée","Bonjour {n}, il y a de la disponibilité ! Nous avons accepté votre réservation de jet ski pour le {d}, créneau de {h}.","Réglez le total ({a}) ici :","Vous réglez {a} en espèces le jour de l’excursion, lors de la prise en charge.","Nous vous communiquerons l’heure exacte de prise en charge à votre hôtel.","Payer {a}","Aucune disponibilité","Bonjour {n}, il n’y a plus de disponibilité pour le jet ski le {d}, créneau de {h}. Rien ne vous a été débité. Écrivez-nous et nous chercherons un autre créneau ou une autre date."],
+ pt:["Sua reserva foi aceita","Olá, {n}. Há disponibilidade! Aceitamos sua reserva de jet ski para {d}, turno das {h}.","Pague o total ({a}) aqui:","Você paga {a} em dinheiro no dia do passeio, quando buscarmos você.","Vamos informar o horário exato de saída do seu hotel.","Pagar {a}","Sem disponibilidade","Olá, {n}. Não há mais disponibilidade de jet ski para {d}, turno das {h}. Nada foi cobrado. Escreva para nós e procuramos outro turno ou outra data."],
+ it:["La tua prenotazione è accettata","Ciao {n}, c’è disponibilità! Abbiamo accettato la tua prenotazione di moto d’acqua per il {d}, turno delle {h}.","Paga il totale ({a}) qui:","Paghi {a} in contanti il giorno dell’escursione, al momento del prelievo.","Ti comunicheremo l’orario esatto del prelievo in hotel.","Paga {a}","Nessuna disponibilità","Ciao {n}, non c’è più disponibilità di moto d’acqua per il {d}, turno delle {h}. Non ti è stato addebitato nulla. Scrivici e cerchiamo un altro turno o un’altra data."],
+ de:["Ihre Buchung ist angenommen","Hallo {n}, es ist noch etwas frei! Wir haben Ihre Jetski-Buchung für den {d}, Termin um {h}, angenommen.","Zahlen Sie den Gesamtbetrag ({a}) hier:","Sie zahlen {a} bar am Tag des Ausflugs bei der Abholung.","Wir teilen Ihnen die genaue Abholzeit an Ihrem Hotel mit.","{a} zahlen","Keine Verfügbarkeit","Hallo {n}, für den {d}, Termin um {h}, ist kein Jetski mehr frei. Es wurde nichts berechnet. Schreiben Sie uns, dann suchen wir einen anderen Termin oder Tag."]};
+const lang=x=>Object.hasOwn(T,x.lang||"")?x.lang:"es";
+const fill=(s,x)=>s.replace(/\{([ndha])\}/g,(_,k)=>({n:clean(x.customer,80),d:day(x.date),h:jetShift[x.shift],a:usd(x.total)})[k]);
+const link=x=>x.method==="online"&&x.link?"https://beditours.com"+(lang(x)==="es"?"":"/"+lang(x))+"/pago#"+x.link:"";
+const parts=(x,ok)=>{const w=T[lang(x)],url=ok?link(x):"";return ok?[fill(w[1],x),url?fill(w[2],x):fill(w[3],x),url,w[4]].filter(Boolean):[fill(w[7],x)]};
+export function jetWhatsapp(x,ok){
+ const d=String(x.phone||"").replace(/\D/g,"");
+ return x.consent&&d.length>=8&&d.length<=15?"https://wa.me/"+d+"?text="+encodeURIComponent(parts(x,ok).join("\n")):null;
+}
+export function jetMail(x,from){
+ const ok=x.kind==="jet_ok",w=T[lang(x)],title=w[ok?0:6],lines=parts(x,ok),url=ok?link(x):"",contact="https://wa.me/18299772410";
+ const summary=[jetName[lang(x)],day(x.date)+" · "+jetShift[x.shift],jetUnits(x,lang(x)).map(([k,n])=>n+" × "+k).join(", "),x.reference].join(" · ");
+ return {from,to:[x.email],subject:"Beditours · "+title+" · "+x.reference,text:[title,summary,...lines,contact].join("\n\n"),
+  html:'<div style="font:16px/1.5 Arial,sans-serif;color:#143c42;max-width:560px;margin:auto"><h2>Beditours</h2><h3>'+esc(title)+"</h3><p><b>"+esc(summary)+"</b></p>"+
+   lines.map(s=>s===url&&url?'<p><a href="'+esc(url)+'" style="display:inline-block;background:#087567;color:white;border-radius:10px;padding:14px 20px;text-decoration:none">'+esc(fill(w[5],x))+"</a></p>":"<p>"+esc(s)+"</p>").join("")+'<p><a href="'+contact+'">WhatsApp · +1 829 977 2410</a></p></div>'};
+}
+const cb=(text,callback_data)=>({text,callback_data});
+export const jetButtons=ref=>[[cb("✅ Hay disponibilidad: aceptar","jk:"+ref+":ask")],[cb("❌ No hay disponibilidad","jk:"+ref+":askno")]];
+const card=x=>["🌊 "+x.reference+" · "+clean(x.customer),day(x.date)+" · turno de las "+jetShift[x.shift],jetUnits(x,"es").map(([k,n])=>n+" × "+k).join(", ")+" · "+x.people+(x.people===1?" persona":" personas"),"Total: "+usd(x.total)+" · "+(x.method==="online"?"pagará en línea":"pagará en efectivo")].join("\n");
+// Devuelve el texto y los botones. Aceptar y rechazar siempre piden una segunda pulsación.
+export async function jetAction(ref,op,call){
+ const x=await call({op:["yes","no"].includes(op)?op:"read",ref}),see=[cb("Ver reserva","detail:"+ref),cb("‹ Menú","menu")];
+ if(!x)return {text:"No encontré esa reserva de jet ski.",keys:[see]};
+ const need=x.single+x.double,wa=ok=>{const url=jetWhatsapp(x,ok);return url?[[{text:"💬 Avisarle por WhatsApp",url}]]:[]},mail=x.email?"\nLe avisamos por correo.":"";
+ if(x.done&&x.state==="confirmed")return {text:"✅ Aceptada\n"+card(x)+"\nQuedan "+(x.free-need)+" de 5 jet ski en ese turno."+mail+(x.method==="online"?" El correo lleva el enlace para pagar.":"")+"\n\nAhora ponle la hora de recogida.",keys:[...wa(true),[cb("🕐 Poner hora de recogida","time:"+ref)],see]};
+ if(x.done)return {text:"❌ Sin disponibilidad\n"+card(x)+"\nLa solicitud quedó cancelada y no se cobró nada."+mail,keys:[...wa(false),see]};
+ if(x.state==="full")return {text:"⚠️ No se aceptó: ese turno ya tiene ocupados "+(5-x.free)+" de 5 jet ski.\n"+card(x),keys:[[cb("❌ Responder que no hay","jk:"+ref+":askno")],see]};
+ if(x.state==="closed")return {text:"⚠️ No se pudo guardar. Revisa la fecha en el panel.\n"+card(x),keys:[see]};
+ if(x.state!=="pending")return {text:({confirmed:"Ya estaba aceptada.",completed:"Ya está completada.",cancelled:"Ya está cancelada."})[x.state]+"\n"+card(x),keys:[...(x.state==="confirmed"?wa(true):[]),see]};
+ if(op==="ask")return {text:"¿La empresa te confirmó que hay disponibilidad?\n"+card(x)+"\nLibres en ese turno: "+x.free+" de 5.",keys:[[cb("✅ Sí, aceptar","jk:"+ref+":yes")],[cb("Todavía no","detail:"+ref)]]};
+ return {text:"¿Seguro que no hay disponibilidad? La solicitud se cancela y el cliente recibe un correo.\n"+card(x),keys:[[cb("❌ Sí, no hay","jk:"+ref+":no")],[cb("Volver","jk:"+ref+":ask")]]};
+}
