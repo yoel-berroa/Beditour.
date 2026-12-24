@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-23 · Reservas a medias: separa quién solo abrió el formulario de quién empezó a llenarlo y hasta qué parte llegó (bt_growth.form_steps, sumas anónimas).
 - 2026-12-23 · Pago rechazado o vencido: botón con el mensaje de WhatsApp listo para el cliente, en 6 idiomas.
 - 2026-12-23 · Cuenta regresiva (reloj.js) en /verificar y /pago con fecha y hora límite exactas, según la hora del servidor.
 - 2026-12-23 · Plazo para verificar según la fecha: 2 horas si la excursión es hoy o mañana; después, hasta las 8:00 PM del día anterior, con máximo 48 horas.

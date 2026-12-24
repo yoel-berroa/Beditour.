@@ -69,7 +69,7 @@
    if(nav==='reload'||nav==='back_forward')return false;
    try{return !document.referrer||new URL(document.referrer).hostname!==location.hostname}catch{return true}
  };
- // Marca diaria: páginas cuyo formulario se abrió (s) o envió (e) hoy en este dispositivo. No sale de él.
+ // Marca diaria: páginas cuyo formulario se abrió (s) o envió (e) hoy en este dispositivo y la última parte llenada (l). No sale de él.
  const mark='beditours.hoy',accepted='beditours.marca';
  const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santo_Domingo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  const europe=(()=>{
@@ -103,7 +103,38 @@
    if(e.target.closest?.('#bt-start,#reserve'))hit('start');
    if(e.target.closest?.('a[href^="https://wa.me/"]'))hit('contact');
  },true);
- document.addEventListener('submit',e=>{if(e.target.matches('#bt-form,#booking-form'))hit('submit')},true);
+ // Hasta qué parte se llena el formulario: 1 fecha, 2 hotel y personas, 3 nombre y contacto, 4 pago y envío.
+ // En Isla Saona el nombre va antes que el hotel. Solo se envía el número de la parte, nunca el contenido.
+ const saona=page==='/isla-saona';
+ const partOf=el=>{
+   const k=el.id||'',n=el.name||'';
+   if(/^(booking-date|bt-date|day)$/.test(k))return 1;
+   if(/^(customer-pickup|customer-notes|bt-pickup|bt-count|hotel|q[0-4])$/.test(k))return saona?3:2;
+   if(/^(customer-name|customer-whatsapp|customer-email|bt-name|bt-email|bt-phone|name|email)$/.test(k))return saona?2:3;
+   if(/^(payment_method|contacto|notice_lang)$/.test(n)||/^(bt-policy|method)$/.test(k))return 4;
+   return 0;
+ };
+ let reached=0;
+ function part(to){
+   if(!to||to<=reached||choice==='no')return;
+   hit('start');
+   let from=reached,person=false;reached=to;
+   try{
+    const m=mayMark()?JSON.parse(localStorage.getItem(mark)):null;
+    if(m?.d===today()&&m.s.includes(page)){
+     person=true;m.l=m.l||{};from=m.l[page]||0;
+     if(to<=from)return;
+     m.l[page]=to;localStorage.setItem(mark,JSON.stringify(m));
+    }
+   }catch{}
+   try{fetch(api.replace(/beditour_signal$/,'beditour_form_step'),{method:'POST',body:JSON.stringify({ev:{page,from,to,person}}),credentials:'omit',referrerPolicy:'no-referrer',
+     headers:{apikey:key,'Content-Type':'application/json'},keepalive:true}).catch(()=>{})}catch{/* Never interrupt a booking. */}
+ }
+ const inForm=e=>e.isTrusted&&e.target.closest?.('#bt-form,#booking-form');
+ for(const type of ['input','change'])document.addEventListener(type,e=>{if(inForm(e))part(partOf(e.target))},true);
+ // Botones + y − de cantidad.
+ document.addEventListener('click',e=>{const b=inForm(e)&&e.target.closest('button[type=button]'),f=b&&b.parentElement.querySelector('input[type=number]');if(f)part(partOf(f))},true);
+ document.addEventListener('submit',e=>{if(e.target.matches('#bt-form,#booking-form')){part(4);hit('submit')}},true);
  async function send(event,extra={}){
    try{
     if(choice!=='yes'||localStorage.getItem(storage)!=='yes'||!sid)return;
@@ -129,7 +160,7 @@
  function render(){
   options.replaceChildren();notice.style.margin='0 0 6px';
   if(!choice){
-   notice.textContent="We count visits anonymously. To avoid counting the same person twice, we store a marker on this device that is valid for one day only and records which booking forms were opened or sent. It does not contain your name, your details or an identifier, and in Europe it is only stored if you accept it. May we improve the website? With your permission we measure page views, source (including originating social post), language, performance and booking progress. We use a session identifier and associate bookings to measure results for up to 181 days. Change your choice at the bottom of the page. If you choose “Not now”, this device is also left out of the anonymous count.";
+   notice.textContent="We count visits anonymously. To avoid counting the same person twice, we store a marker on this device that is valid for one day only and records which booking forms were opened or sent and how far they were filled in, never what you type. It does not contain your name, your details or an identifier, and in Europe it is only stored if you accept it. May we improve the website? With your permission we measure page views, source (including originating social post), language, performance and booking progress. We use a session identifier and associate bookings to measure results for up to 181 days. Change your choice at the bottom of the page. If you choose “Not now”, this device is also left out of the anonymous count.";
    button("Allow measurement",()=>choose('yes'));button("Not now",()=>choose('no'));
   }else{
    notice.textContent=choice==='yes'?"Optional measurement enabled.":"Optional measurement disabled.";
