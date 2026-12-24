@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-24T10:47:40-04:00
+- Fecha: 2026-12-24T11:25:33-04:00
 - Rama: main
-- Último commit base verificado: `0b2a4f26b7afd5a834cfecd5e98929da5a6841fa` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Chofer: el texto lleva todos los detalles del pago (total, método, pagado, pendiente y si debe cobrar) y de la excursión (vehículos, programas de delfines, embarcación). El bot y el panel enseñan primero qué hay y qué falta; el texto se genera cuando el propietario confirma. Si después cambia hora, lugar o habitación, sale solo un texto nuevo marcado como cambio. «¿Ya se lo enviaste?» guarda si el chofer lo tiene; lista en el menú y /chofer (falta enviar, cambió, ya lo tiene). Función bt_notify_driver_list.
+- Último commit base verificado: `9328e02405244cf14454e74d2b4f780af5b9e6ed` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Reservas: autocompletado de hotel en el formulario general. Al escribir, salen sugerencias con el nombre completo (nombre + zona) y el cliente lo selecciona; el texto libre sigue valiendo para direcciones u hoteles fuera de lista. Lista compartida assets/hoteles.json (107 hoteles) derivada de la de delfines SIN horas de recogida (esas las fija el propietario al contactar), con hoteles nuevos en Cap Cana, Bayahíbe, Uvero Alto y Cabeza de Toro. Módulo hotel-autocomplete.js en las 8 páginas de reserva (bt-pickup, customer-pickup y hotel de lanchas); delfines conserva el suyo con horas. Prueba: tests/hotel-autocomplete.mjs. Falta: el propietario revisa qué hoteles añadir o corregir.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/KNOWN_ISSUES.json, .devcore/TASKS.json, .devcore/modules/security.md
-- Avances anteriores: Reservas: número de habitación opcional en las nueve fichas y seis idiomas (columna room). Sale en el aviso al propietario, el panel y el texto del chofer; no… | Recogida: tercera opción, punto de encuentro exacto (dirección, enlace de mapa o ubicación compartida en Telegram) para clientes fuera de un hotel. Va al clien… | Chofer: el texto lleva el monto a cobrar en efectivo en la recogida; si ya está pagado o es privada, indica que no cobre. Decisión del propietario.
+- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, buggy.html, de/barco-privado.html, de/buggy.html, de/isla-catalina.html, de/isla-saona.html, de/lancha-privada.html, de/samana.html, de/santo-domingo.html, de/saona-vip-4-playas.html, en/barco-privado.html, en/buggy.html, en/isla-catalina.html, en/isla-saona.html, … y 37 más
+- Avances anteriores: Chofer: el texto lleva todos los detalles del pago (total, método, pagado, pendiente y si debe cobrar) y de la excursión (vehículos, programas de delfines, emb… | Reservas: número de habitación opcional en las nueve fichas y seis idiomas (columna room). Sale en el aviso al propietario, el panel y el texto del chofer; no… | Recogida: tercera opción, punto de encuentro exacto (dirección, enlace de mapa o ubicación compartida en Telegram) para clientes fuera de un hotel. Va al clien…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

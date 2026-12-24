@@ -1,0 +1,529 @@
+{
+"Aqua":{
+"zone":"Uvero Alto",
+"aliases":[
+"Now Onyx Aqua"
+]
+},
+"Secrets Excellence":{
+"zone":"Uvero Alto",
+"aliases":[
+"Excellence Punta Cana"
+]
+},
+"Sirenis":{
+"zone":"Uvero Alto",
+"aliases":[
+"Grand Sirenis Punta Cana"
+]
+},
+"Excellence del Carmen":{
+"zone":"Uvero Alto",
+"aliases":[
+"Excellence El Carmen"
+]
+},
+"The Finest":{
+"zone":"Uvero Alto",
+"aliases":[
+"Finest Punta Cana"
+]
+},
+"Breathless":{
+"zone":"Uvero Alto"
+},
+"Dreams Onyx":{
+"zone":"Uvero Alto"
+},
+"Live Aqua":{
+"zone":"Uvero Alto"
+},
+"Sensatori":{
+"zone":"Uvero Alto",
+"aliases":[
+"Secrets Tides",
+"Sensatori Punta Cana"
+]
+},
+"Nickelodeon":{
+"zone":"Uvero Alto"
+},
+"Chic":{
+"zone":"Uvero Alto",
+"aliases":[
+"Chic Punta Cana"
+]
+},
+"Ocean El Faro":{
+"zone":"Uvero Alto"
+},
+"Dreams Macao":{
+"zone":"Macao / Bávaro"
+},
+"Majestic Mirage":{
+"zone":"Macao / Bávaro"
+},
+"Majestic Elegance":{
+"zone":"Macao / Bávaro"
+},
+"Majestic Colonial":{
+"zone":"Macao / Bávaro"
+},
+"Bahía Príncipe Punta Cana":{
+"zone":"Macao / Bávaro"
+},
+"Bahía Príncipe Fantasía":{
+"zone":"Macao / Bávaro"
+},
+"Bahía Príncipe Bávaro":{
+"zone":"Macao / Bávaro"
+},
+"Bahía Príncipe Aquamarina":{
+"zone":"Macao / Bávaro"
+},
+"Hard Rock":{
+"zone":"Bávaro",
+"aliases":[
+"Hard Rock Hotel Casino Punta Cana",
+"Hard Rock Punta Cana"
+]
+},
+"Riu República":{
+"zone":"Bávaro",
+"aliases":[
+"Riu Republica"
+]
+},
+"Occidental Caribe Grand":{
+"zone":"Bávaro",
+"aliases":[
+"Occidental Caribe"
+]
+},
+"Royalton":{
+"zone":"Bávaro",
+"aliases":[
+"Royalton Punta Cana"
+]
+},
+"Memories":{
+"zone":"Bávaro",
+"aliases":[
+"Memories Splash"
+]
+},
+"Royalton Bávaro":{
+"zone":"Bávaro",
+"aliases":[
+"Royalton Bavaro"
+]
+},
+"Riu Bambu":{
+"zone":"Bávaro"
+},
+"RIU Palace Punta Cana":{
+"zone":"Bávaro"
+},
+"Meeting Point Riu":{
+"zone":"Bávaro",
+"aliases":[
+"Riu Meeting Point"
+]
+},
+"Riu Naiboa":{
+"zone":"Bávaro"
+},
+"Riu Palace Bávaro":{
+"zone":"Bávaro"
+},
+"Iberostar Punta Cana":{
+"zone":"Bávaro",
+"aliases":[
+"Iberostar Selection Bavaro"
+]
+},
+"Iberostar Dominicana":{
+"zone":"Bávaro"
+},
+"Iberostar Bávaro":{
+"zone":"Bávaro"
+},
+"Iberostar Grand":{
+"zone":"Bávaro",
+"aliases":[
+"Iberostar Grand Bavaro"
+]
+},
+"Urban Whalas":{
+"zone":"Bávaro"
+},
+"Punta Cana Princess":{
+"zone":"Bávaro"
+},
+"VICK":{
+"zone":"Bávaro",
+"aliases":[
+"Vik Arena Blanca",
+"VIK Arena Blanca"
+]
+},
+"Ocean Blue":{
+"zone":"Bávaro"
+},
+"Caribe Club Princess":{
+"zone":"Bávaro"
+},
+"Paradisus":{
+"zone":"Bávaro",
+"aliases":[
+"Paradisus Palma Real",
+"Paradisus Punta Cana"
+]
+},
+"Princess Bávaro":{
+"zone":"Bávaro"
+},
+"Occidental Punta Cana":{
+"zone":"Bávaro"
+},
+"Palladium Royal":{
+"zone":"Bávaro",
+"aliases":[
+"Grand Palladium Royal Suites Turquesa"
+]
+},
+"Palladium TRS Turquesa":{
+"zone":"Bávaro",
+"aliases":[
+"TRS Turquesa"
+]
+},
+"Palladium Punta Cana":{
+"zone":"Bávaro",
+"aliases":[
+"Grand Palladium Punta Cana"
+]
+},
+"Palladium Palace":{
+"zone":"Bávaro",
+"aliases":[
+"Grand Palladium Palace"
+]
+},
+"Palladium Bávaro":{
+"zone":"Bávaro",
+"aliases":[
+"Grand Palladium Bavaro",
+"Grand Palladium Select Bavaro"
+]
+},
+"Vista Sol":{
+"zone":"Bávaro"
+},
+"Presidential Suites":{
+"zone":"Bávaro"
+},
+"Impressive Bávaro":{
+"zone":"Bávaro",
+"aliases":[
+"Impressive Punta Cana"
+]
+},
+"Impressive Premium":{
+"zone":"Bávaro",
+"aliases":[
+"Impressive Premium Punta Cana"
+]
+},
+"Whalas Bávaro":{
+"zone":"Bávaro"
+},
+"Secrets Royal":{
+"zone":"Bávaro",
+"aliases":[
+"Secrets Royal Beach"
+]
+},
+"Dreams Royal":{
+"zone":"Bávaro",
+"aliases":[
+"Dreams Royal Beach"
+]
+},
+"Lopesan":{
+"zone":"Bávaro",
+"aliases":[
+"Lopesan Costa Bavaro",
+"Lopesan Costa Bávaro"
+]
+},
+"Meliá Punta Cana":{
+"zone":"Bávaro",
+"aliases":[
+"Melia Punta Cana Beach",
+"Melia Punta Cana"
+]
+},
+"Meliá Caribe":{
+"zone":"Bávaro",
+"aliases":[
+"Melia Caribe Beach"
+]
+},
+"Palma Real":{
+"zone":"Bávaro",
+"aliases":[
+"Paradisus Palma Real"
+]
+},
+"Barceló Bávaro Beach":{
+"zone":"Bávaro",
+"aliases":[
+"Barcelo Bavaro Beach"
+]
+},
+"Barceló Palace":{
+"zone":"Bávaro",
+"aliases":[
+"Barcelo Bavaro Palace",
+"Barceló Bávaro Palace"
+]
+},
+"Catalonia Bávaro/Royal":{
+"zone":"Cabeza de Toro",
+"aliases":[
+"Catalonia Bavaro",
+"Catalonia Royal Bavaro"
+]
+},
+"Serenade":{
+"zone":"Cabeza de Toro"
+},
+"Radisson Blue":{
+"zone":"Cabeza de Toro",
+"aliases":[
+"Radisson Blu Punta Cana"
+]
+},
+"Jewel Palm Beach":{
+"zone":"Cabeza de Toro",
+"aliases":[
+"Jewel Punta Cana"
+]
+},
+"Dreams Flora":{
+"zone":"Cabeza de Toro"
+},
+"Sanctuary Cap Cana":{
+"zone":"Cap Cana"
+},
+"Secrets Cap Cana":{
+"zone":"Cap Cana"
+},
+"Hyatt Ziva Zilara":{
+"zone":"Cap Cana",
+"aliases":[
+"Hyatt Ziva Cap Cana",
+"Hyatt Zilara Cap Cana"
+]
+},
+"Sport Illustrated (ex Ancora)":{
+"zone":"Cap Cana",
+"aliases":[
+"Sports Illustrated Cap Cana",
+"Ancora Cap Cana",
+"TAN Resorts Marina Cap Cana"
+]
+},
+"TRS Cap Cana":{
+"zone":"Cap Cana"
+},
+"Club Med":{
+"zone":"Punta Cana"
+},
+"Tortuga Bay":{
+"zone":"Punta Cana",
+"aliases":[
+"Puntacana Resort Club"
+]
+},
+"Westin":{
+"zone":"Punta Cana",
+"aliases":[
+"The Westin Puntacana",
+"Puntacana Resort Club"
+]
+},
+"Sunscape Dominicus":{
+"zone":"Bayahibe"
+},
+"Dreams Dominicus":{
+"zone":"Bayahibe"
+},
+"Catalonia Gran Dominicus":{
+"zone":"Bayahibe",
+"aliases":[
+"Catalonia Bayahibe"
+]
+},
+"Iberostar Hacienda":{
+"zone":"Bayahibe",
+"aliases":[
+"Iberostar Selection Hacienda Dominicus"
+]
+},
+"Viva Palace":{
+"zone":"Bayahibe",
+"aliases":[
+"Viva Dominicus Palace",
+"Viva Wyndham Dominicus Palace"
+]
+},
+"Viva Beach":{
+"zone":"Bayahibe",
+"aliases":[
+"Viva Dominicus Beach",
+"Viva Wyndham Dominicus Beach"
+]
+},
+"Alma Bayahibe":{
+"zone":"Bayahibe"
+},
+"Secrets La Romana":{
+"zone":"Bayahibe"
+},
+"Dreams La Romana":{
+"zone":"Bayahibe"
+},
+"JW Marriott":{
+"zone":"Uvero Alto",
+"aliases":[
+"JW Marriott Cap Cana",
+"Zoetry Agua"
+]
+},
+"Secrets Tides":{
+"zone":"Uvero Alto"
+},
+"Wyndham Alltra":{
+"zone":"Uvero Alto"
+},
+"Meliá Zel":{
+"zone":"Bávaro",
+"aliases":[
+"Zel Punta Cana"
+]
+},
+"Meliá Grand Cana":{
+"zone":"Bávaro",
+"aliases":[
+"Paradisus Grand Cana",
+"Grand Reserve Paradisus"
+]
+},
+"Sunscape Coco":{
+"zone":"Cabeza de Toro"
+},
+"Dreams Cap Cana":{
+"zone":"Cap Cana"
+},
+"St. Regis Cap Cana":{
+"zone":"Cap Cana",
+"aliases":[
+"The St Regis Cap Cana"
+]
+},
+"Eden Roc Cap Cana":{
+"zone":"Cap Cana"
+},
+"Margaritaville Cap Cana":{
+"zone":"Cap Cana",
+"aliases":[
+"Margaritaville Island Reserve Cap Cana"
+]
+},
+"Fishing Lodge Cap Cana":{
+"zone":"Cap Cana",
+"aliases":[
+"AlSol Fishing Lodge",
+"Al Sol Fishing Lodge"
+]
+},
+"Casa Don Luis Cap Cana":{
+"zone":"Cap Cana",
+"aliases":[
+"Faranda Casa Don Luis"
+]
+},
+"Hilton La Romana":{
+"zone":"Bayahibe",
+"aliases":[
+"Hilton La Romana Family",
+"Hilton La Romana Adult"
+]
+},
+"Catalonia Royal La Romana":{
+"zone":"Bayahibe"
+},
+"Palmera Bayahibe":{
+"zone":"Bayahibe",
+"aliases":[
+"Hotel Palmera Bayahibe"
+]
+},
+"Be Live Canoa":{
+"zone":"Bayahibe",
+"aliases":[
+"Be Live Collection Canoa"
+]
+},
+"Zoëtry Agua":{
+"zone":"Uvero Alto",
+"aliases":[
+"Zoetry Agua Punta Cana"
+]
+},
+"Selectum Hacienda":{
+"zone":"Uvero Alto",
+"aliases":[
+"Selectum Hacienda Punta Cana"
+]
+},
+"Fiesta Americana Funeeq":{
+"zone":"Uvero Alto",
+"aliases":[
+"Fiesta Americana Punta Cana"
+]
+},
+"Bahía Príncipe Ámbar":{
+"zone":"Bávaro",
+"aliases":[
+"Bahia Principe Luxury Ambar",
+"Bahia Principe Ambar"
+]
+},
+"JOIA Bávaro":{
+"zone":"Bávaro",
+"aliases":[
+"Joia Bavaro by Iberostar"
+]
+},
+"Four Points Puntacana Village":{
+"zone":"Punta Cana",
+"aliases":[
+"Four Points by Sheraton Puntacana Village"
+]
+},
+"Natura Park":{
+"zone":"Cabeza de Toro",
+"aliases":[
+"Natura Park Beach Eco Resort"
+]
+},
+"Be Live Punta Cana":{
+"zone":"Cabeza de Toro",
+"aliases":[
+"Be Live Collection Punta Cana"
+]
+}
+}
