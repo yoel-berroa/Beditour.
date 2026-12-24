@@ -11,5 +11,5 @@ export function driverMessage(x){
  // Sin protección: el propietario necesita copiar y reenviar el texto.
  return {parse_mode:"HTML",protect_content:false,link_preview_options:{is_disabled:true},reply_markup:{inline_keyboard:keys},
   text:"📋 Toca el texto y se copia completo:\n\n<code>"+esc(x.text)+"</code>"+(x.warn||[]).map(w=>"\n\n⚠️ "+esc(w)).join("")
-   +(x.due?"\n\n💵 Falta cobrar US$"+Number(x.due).toLocaleString("en-US")+" en efectivo. No va en el texto del chofer.":"")};
+   +(x.due?"\n\n💵 El chofer cobra US$"+Number(x.due).toLocaleString("en-US")+" en efectivo. Cuando te entregue el dinero, pulsa «Ya cobré» en la reserva para enviar el recibo.":"")};
 }

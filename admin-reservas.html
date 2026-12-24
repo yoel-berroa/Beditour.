@@ -334,7 +334,7 @@ function ntRecord(r){
     let ready=load().catch(()=>null);
     copy.onclick=async()=>{
      const x=await ready;if(!x){info.textContent='No se pudieron leer los datos. Vuelve a pulsar.';ready=load().catch(()=>null);return}
-     try{await navigator.clipboard.writeText(x.text);info.textContent=['Datos copiados. Pégalos en el WhatsApp del chofer.',...(x.warn||[]),x.due?'Falta cobrar US$'+x.due+' en efectivo (no va en el texto).':''].filter(Boolean).join(' ')}
+     try{await navigator.clipboard.writeText(x.text);info.textContent=['Datos copiados. Pégalos en el WhatsApp del chofer.',...(x.warn||[]),x.due?'El chofer cobra US$'+x.due+' en efectivo.':''].filter(Boolean).join(' ')}
      catch{const box=mk('textarea');box.value=x.text;box.readOnly=true;box.rows=12;box.style.width='100%';info.replaceChildren('Mantén pulsado el texto para copiarlo.',box);box.select()}
     };
     body.append(copy,info);

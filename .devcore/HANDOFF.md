@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-24T09:12:32-04:00
+- Fecha: 2026-12-24T09:15:13-04:00
 - Rama: main
-- Último commit base verificado: `5044d10677f11e5c4ba00c917a9e0762c05b6e6d` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Recogida: el propietario elige lobby o entrada principal (bot y panel); va en el mensaje al cliente en seis idiomas. Botón «Copiar datos de la reserva» para el chofer cuando ya hay hora (bot, con envío por WhatsApp, y panel). Función bt_notify_driver: sin precio, correo ni notas internas. Delfines conserva el punto de su hoja. Prueba: tests/chofer.mjs. Falta que el propietario lo pruebe con una reserva real.
+- Último commit base verificado: `5b8ed576725d87e96aa01d58a33bd743551a9920` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Chofer: el texto lleva el monto a cobrar en efectivo en la recogida; si ya está pagado o es privada, indica que no cobre. Decisión del propietario.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/operations.ts, .github/beditours-notifications/recogida.ts, admin-reservas.html, tests/titular-bot.mjs, .github/beditours-notifications/chofer.ts, supabase/migrations/20261224140000_beditours_datos_chofer.sql, tests/chofer.mjs
-- Avances anteriores: DEV CORE se actualiza sola: `refresh` saca el estado del historial y de Git, `inicio` avisa de cambios sin anotar y cada cambio en main copia la memoria al pan… | Bot: «De dónde vienen los clientes» (menú y /canales) con reservas, pagadas y dinero recibido por canal en 7 días, 30 días o todo; los lunes sale solo tras el… | Reservas: pregunta opcional «¿Cómo nos encontraste?» en las nueve fichas y seis idiomas (Facebook, Instagram, TikTok, amigo, búsqueda en Google, Google Maps, C…
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/chofer.ts, admin-reservas.html, tests/chofer.mjs, supabase/migrations/20261224143000_beditours_chofer_cobro.sql
+- Avances anteriores: Recogida: el propietario elige lobby o entrada principal (bot y panel); va en el mensaje al cliente en seis idiomas. Botón «Copiar datos de la reserva» para el… | DEV CORE se actualiza sola: `refresh` saca el estado del historial y de Git, `inicio` avisa de cambios sin anotar y cada cambio en main copia la memoria al pan… | Bot: «De dónde vienen los clientes» (menú y /canales) con reservas, pagadas y dinero recibido por canal en 7 días, 30 días o todo; los lunes sale solo tras el…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

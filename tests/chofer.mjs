@@ -5,8 +5,8 @@ import {driverMessage} from '../.github/beditours-notifications/chofer.ts';
 import {pickupText} from '../.github/beditours-notifications/recogida.ts';
 const ref='BED-AAAAAAAAAAAA',x={reference:ref,ready:true,dolphin:false,spot:'lobby',warn:[],due:130,text:'RECOGIDA · BEDITOURS\n\nHora de recogida: 7:15 AM\nCliente: Ana <b> & Luis'};
 let m=driverMessage(x);
-assert(m.protect_content===false&&m.text.includes('<code>RECOGIDA')&&m.text.includes('Ana &lt;b&gt; &amp; Luis')&&m.text.includes('Falta cobrar US$130'));
-const url=new URL(m.reply_markup.inline_keyboard[0][0].url);assert(url.origin+url.pathname==='https://wa.me/'&&url.searchParams.get('text')===x.text&&!url.searchParams.get('text').includes('130'));
+assert(m.protect_content===false&&m.text.includes('<code>RECOGIDA')&&m.text.includes('Ana &lt;b&gt; &amp; Luis')&&m.text.includes('El chofer cobra US$130'));
+const url=new URL(m.reply_markup.inline_keyboard[0][0].url);assert(url.origin+url.pathname==='https://wa.me/'&&url.searchParams.get('text')===x.text);
 assert(JSON.stringify(driverMessage({...x,spot:null}).reply_markup).includes('spot:'+ref+':entrance')&&!JSON.stringify(driverMessage({...x,spot:null,dolphin:true}).reply_markup).includes('spot:'));
 assert(!JSON.stringify(driverMessage({...x,text:'ñ'.repeat(900)}).reply_markup).includes('wa.me'));
 for(const lang of ['es','en','fr','pt','it','de'])for(const spot of ['lobby','entrance',null]){const t=pickupText({lang,spot,customer:'Ana',tour:'Isla Saona',date:'2027-02-01',time:'07:15:00',place:'Hotel Riu'});assert(!/undefined|null|\{/.test(t)&&t.includes('Hotel Riu'+(spot?', ':'.')))}
