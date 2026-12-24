@@ -13,7 +13,7 @@ const catalog = {
  "samana": "Samaná", "buggy": "Buggy", "barco-privado": "Barco privado", "lancha-privada": "Lancha privada"
 };
 // Respuesta opcional a «¿Cómo nos encontraste?»: un valor desconocido se ignora y nunca impide reservar.
-const foundVia=["facebook","instagram","tiktok","friend","google","maps","chatgpt","claude","perplexity","gemini","other"];
+const foundVia=["facebook","instagram","tiktok","friend","google","maps","chatgpt","claude","perplexity","gemini","copilot","grok","metaai","other"];
 function found(b:any){
  const via=text(b.found_via);
  if(!foundVia.includes(via))return {};

@@ -9772,6 +9772,27 @@
       "it": "Consigliato da Gemini",
       "de": "Empfehlung von Gemini"
     },
+    "Recomendación de Copilot": {
+      "en": "Copilot recommendation",
+      "fr": "Recommandation de Copilot",
+      "pt": "Recomendação do Copilot",
+      "it": "Consigliato da Copilot",
+      "de": "Empfehlung von Copilot"
+    },
+    "Recomendación de Grok": {
+      "en": "Grok recommendation",
+      "fr": "Recommandation de Grok",
+      "pt": "Recomendação do Grok",
+      "it": "Consigliato da Grok",
+      "de": "Empfehlung von Grok"
+    },
+    "Recomendación de Meta AI": {
+      "en": "Meta AI recommendation",
+      "fr": "Recommandation de Meta AI",
+      "pt": "Recomendação do Meta AI",
+      "it": "Consigliato da Meta AI",
+      "de": "Empfehlung von Meta AI"
+    },
     "Otra opción": {
       "en": "Other",
       "fr": "Autre",

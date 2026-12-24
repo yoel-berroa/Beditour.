@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-24T11:43:12-04:00
+- Fecha: 2026-12-24T11:47:49-04:00
 - Rama: main
-- Último commit base verificado: `1910ccdd0da45a712a38bffcc297a08292c1c294` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: «¿Cómo nos encontraste?»: se añaden Perplexity y Gemini a las opciones (ya estaban ChatGPT y Claude). Radios en las 9 páginas de reserva y 6 idiomas, validación en create-reservation, restricción found_via en la base de datos (migración) y etiquetas en el aviso al propietario, el panel admin y el informe por canal (/canales). Hay que redeployar create-reservation, beditours-dispatch y beditours-operations.
+- Último commit base verificado: `7ab7e476768d33a73c8b8c1df10e0b6fece21414` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: «¿Cómo nos encontraste?»: se añaden también Copilot, Grok y Meta AI (quedan ChatGPT, Claude, Perplexity, Gemini, Copilot, Grok, Meta AI). Mismos puntos: radios en 9 páginas y 6 idiomas, validación create-reservation, restricción found_via (migración), etiquetas en aviso/panel/informe. Redeploy de create-reservation, beditours-dispatch y beditours-operations.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
 - Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/canales.ts, .github/beditours-notifications/dispatcher.ts, admin-reservas.html, barco-privado.html, buggy.html, de/barco-privado.html, de/buggy.html, de/delfines-punta-cana.html, de/isla-catalina.html, de/isla-saona.html, de/lancha-privada.html, de/samana.html, de/santo-domingo.html, de/saona-vip-4-playas.html, … y 45 más
-- Avances anteriores: Reservas: autocompletado de hotel en el formulario general. Al escribir, salen sugerencias con el nombre completo (nombre + zona) y el cliente lo selecciona; e… | Chofer: el texto lleva todos los detalles del pago (total, método, pagado, pendiente y si debe cobrar) y de la excursión (vehículos, programas de delfines, emb… | Reservas: número de habitación opcional en las nueve fichas y seis idiomas (columna room). Sale en el aviso al propietario, el panel y el texto del chofer; no…
+- Avances anteriores: «¿Cómo nos encontraste?»: se añaden Perplexity y Gemini a las opciones (ya estaban ChatGPT y Claude). Radios en las 9 páginas de reserva y 6 idiomas, validació… | Reservas: autocompletado de hotel en el formulario general. Al escribir, salen sugerencias con el nombre completo (nombre + zona) y el cliente lo selecciona; e… | Chofer: el texto lleva todos los detalles del pago (total, método, pagado, pendiente y si debe cobrar) y de la excursión (vehículos, programas de delfines, emb…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

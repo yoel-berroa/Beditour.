@@ -72,7 +72,7 @@ const dolphinText={
 const buggyPickup={1:"7:10 – 8:10 AM",2:"10:10 – 11:10 AM",3:"1:10 – 2:10 PM"};
 const newDay={es:"Acepta o rechaza el nuevo día",en:"Accept or decline the new day",fr:"Acceptez ou refusez le nouveau jour",pt:"Aceite ou recuse o novo dia",it:"Accetta o rifiuta il nuovo giorno",de:"Neuen Tag annehmen oder ablehnen"};
 const clock=t=>{const [h,m]=String(t).split(":");return (h%12||12)+":"+m+(h<12?" AM":" PM")};
-const foundNames={facebook:"Facebook",instagram:"Instagram",tiktok:"TikTok",friend:"Recomendación de un amigo",google:"Búsqueda en Google",maps:"Google Maps",chatgpt:"Recomendación de ChatGPT",claude:"Recomendación de Claude",perplexity:"Recomendación de Perplexity",gemini:"Recomendación de Gemini",other:"Otra opción"};
+const foundNames={facebook:"Facebook",instagram:"Instagram",tiktok:"TikTok",friend:"Recomendación de un amigo",google:"Búsqueda en Google",maps:"Google Maps",chatgpt:"Recomendación de ChatGPT",claude:"Recomendación de Claude",perplexity:"Recomendación de Perplexity",gemini:"Recomendación de Gemini",copilot:"Recomendación de Copilot",grok:"Recomendación de Grok",metaai:"Recomendación de Meta AI",other:"Otra opción"};
 const roomRow=(x,admin)=>admin&&x.room?[["Habitación",clean(x.room,20)]]:[];
 const foundRow=(x,admin)=>admin&&foundNames[x.found]?[["Cómo nos encontró",foundNames[x.found]+(x.foundNote?": "+clean(x.foundNote,120):"")]]:[];
 function dolphinDetails(x,admin,l){

@@ -1,9 +1,9 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-24T11:43:12-04:00",
+  "updated_at": "2026-12-24T11:47:49-04:00",
   "rama": "main",
-  "baseline_commit": "1910ccdd0da45a712a38bffcc297a08292c1c294",
-  "ultimo_avance": "«¿Cómo nos encontraste?»: se añaden Perplexity y Gemini a las opciones (ya estaban ChatGPT y Claude). Radios en las 9 páginas de reserva y 6 idiomas, validación en create-reservation, restricción found_via en la base de datos (migración) y etiquetas en el aviso al propietario, el panel admin y el informe por canal (/canales). Hay que redeployar create-reservation, beditours-dispatch y beditours-operations.",
+  "baseline_commit": "7ab7e476768d33a73c8b8c1df10e0b6fece21414",
+  "ultimo_avance": "«¿Cómo nos encontraste?»: se añaden también Copilot, Grok y Meta AI (quedan ChatGPT, Claude, Perplexity, Gemini, Copilot, Grok, Meta AI). Mismos puntos: radios en 9 páginas y 6 idiomas, validación create-reservation, restricción found_via (migración), etiquetas en aviso/panel/informe. Redeploy de create-reservation, beditours-dispatch y beditours-operations.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
     ".github/beditours-notifications/canales.ts",
@@ -22,7 +22,7 @@
     "de/saona-vip-4-playas.html",
     "… y 45 más"
   ],
-  "cambios": "Reservas: autocompletado de hotel en el formulario general. Al escribir, salen sugerencias con el nombre completo (nombre + zona) y el cliente lo selecciona; e… | Chofer: el texto lleva todos los detalles del pago (total, método, pagado, pendiente y si debe cobrar) y de la excursión (vehículos, programas de delfines, emb… | Reservas: número de habitación opcional en las nueve fichas y seis idiomas (columna room). Sale en el aviso al propietario, el panel y el texto del chofer; no…",
+  "cambios": "«¿Cómo nos encontraste?»: se añaden Perplexity y Gemini a las opciones (ya estaban ChatGPT y Claude). Radios en las 9 páginas de reserva y 6 idiomas, validació… | Reservas: autocompletado de hotel en el formulario general. Al escribir, salen sugerencias con el nombre completo (nombre + zona) y el cliente lo selecciona; e… | Chofer: el texto lleva todos los detalles del pago (total, método, pagado, pendiente y si debe cobrar) y de la excursión (vehículos, programas de delfines, emb…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "RES-ORIGEN"
