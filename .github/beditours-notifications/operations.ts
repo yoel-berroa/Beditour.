@@ -392,12 +392,16 @@ function visitReport(data,days){
 const clock=t=>{const [h,m]=String(t).split(":");return (h%12||12)+":"+m+(h<12?" AM":" PM")};
 const turnName=t=>t==="B"?"único":t;
 const dolphinPrefix=x=>x.ref+" · "+x.hotel+" · "+date(x.date);
+async function meetingSaved(ref){
+ const x=await db("pickup",{p:{ref}});
+ return x.time?pickupSaved(ref):say("📌 Punto de encuentro guardado · "+ref+"\n"+x.place+"\n\nFalta la hora de recogida.",[[cb("🕐 Poner hora","time:"+ref)],back]);
+}
 async function pickupSaved(ref){
  const x=await db("pickup",{p:{ref}}),was=x.old&&x.old.slice(0,5)!==x.time.slice(0,5),url=pickupWhatsapp(x);
- return say((was?"🔄 Hora cambiada: "+clock(x.old)+" → "+clock(x.time):"✅ Recogida registrada: "+clock(x.time))+"\n"+x.customer+" · "+x.tour+" · "+date(x.date)+"\n"+ref+(spotName[x.spot]?"\n📍 "+spotName[x.spot]:"")
+ return say((was?"🔄 Hora cambiada: "+clock(x.old)+" → "+clock(x.time):"✅ Recogida registrada: "+clock(x.time))+"\n"+x.customer+" · "+x.tour+" · "+date(x.date)+"\n"+ref+(spotName[x.spot]?"\n📍 "+spotName[x.spot]:x.exact&&!x.dolphin?"\n📌 "+x.exact:"")
   +(x.cancelled?"\n⚠️ Esta reserva está cancelada.":x.past?"\n⚠️ La fecha de esta excursión ya pasó.":"")
-  +(x.dolphin||x.spot?"":"\n\n¿Dónde lo recogen: en el lobby o en la entrada principal?")+"\n\nEl cliente todavía no lo sabe: envíaselo.",
-  [...(x.dolphin||x.spot?[]:[spotButtons(ref,null)]),...(url?[[{text:"💬 Enviarle la hora por WhatsApp",url}]]:[]),...(!url&&x.email?[[cb("✉️ Enviarle la hora por correo","hm:"+ref)]]:[]),[driverButton(ref)],...(x.dolphin||!x.spot?[]:[spotButtons(ref,x.spot)]),[cb("🕐 Cambiar la hora","time:"+ref)],back]);
+  +(x.dolphin||x.spot||x.exact?"":"\n\n¿Dónde lo recogen? Si no está en un hotel, pon el punto exacto.")+"\n\nEl cliente todavía no lo sabe: envíaselo.",
+  [...(x.dolphin||x.spot||x.exact?[]:spotButtons(ref)),...(url?[[{text:"💬 Enviarle la hora por WhatsApp",url}]]:[]),...(!url&&x.email?[[cb("✉️ Enviarle la hora por correo","hm:"+ref)]]:[]),[driverButton(ref)],...(!x.dolphin&&(x.spot||x.exact)?spotButtons(ref,x.spot,x.exact):[]),[cb("🕐 Cambiar la hora","time:"+ref)],back]);
 }
 async function dolphinDay(ref,day,rev=null,slot=null){
  const x=await db("dolphin",{p:{op:"details",ref}}),d=x.details,cd=(title,op)=>cb(title,"df:"+ref+":"+op+"."+d.rev);
@@ -413,6 +417,14 @@ async function handle(u){
  if(q)await tg("answerCallbackQuery",{callback_query_id:q.id});
  if(!await bot({op:"update",id:u.update_id}))return;
  if(!q&&(m.photo||m.video||m.document))return socialFile(m);
+ const at=m.location,place=at&&Number.isFinite(at.latitude)&&Number.isFinite(at.longitude)?"https://maps.google.com/?q="+at.latitude.toFixed(6)+","+at.longitude.toFixed(6):null;
+ if(!q&&m.reply_to_message?.from?.is_bot&&place){
+  // Ubicación compartida desde Telegram: solo sirve como punto de encuentro.
+  const target=await bot({op:"answer",id:m.reply_to_message.message_id});
+  if(target?.op!=="meeting")return say("Aquí no hace falta una ubicación. Vuelve a pulsar el botón de la reserva.");
+  try{await manage({...target,value:place});return await meetingSaved(target.ref)}
+  catch{return say("No se guardó el punto. Vuelve a pulsar el botón.")}
+ }
  if(!q&&m.reply_to_message?.from?.is_bot&&m.text&&!m.text.startsWith("/")){
   let result=null;
   try{result=await socialTelegram({action:"consume_prompt",message_id:m.reply_to_message.message_id,value:m.text})}catch{}
@@ -437,7 +449,7 @@ async function handle(u){
     return pickupSaved(target.ref);
    }
    await manage({...target,value:m.text});
-   return say("Guardado · "+target.ref+" · "+m.text.trim().slice(0,200));
+   return await meetingSaved(target.ref);
   }catch{return say("No se guardó. Pulsa otra vez el botón y verifica el formato de la hora o del punto de encuentro.")}
  }
  const command=(m.text||"").split(/[ @]/)[0].toLowerCase();
@@ -516,7 +528,7 @@ async function handle(u){
   try{
    const x=await db("pickup",{p:{ref:arg}});
    if(!x?.time||!x.email)return say("Falta la hora o el correo de "+arg+".");
-   const sent=await mail("emails",pickupMail(x,sender),"pickup-"+arg+"-"+x.date+"-"+(x.old||"")+"-"+x.time+(x.spot?"-"+x.spot:""));
+   const sent=await mail("emails",pickupMail(x,sender),"pickup-"+arg+"-"+x.date+"-"+(x.old||"")+"-"+x.time+"-"+[...((x.spot||"")+(x.place||""))].reduce((h,s)=>(h*31+s.codePointAt(0))>>>0,7));
    return say(sent.ok&&sent.data.id?"✉️ Hora enviada por correo a "+x.customer+" · "+arg:"No se pudo enviar el correo. Vuelve a pulsar el botón.");
   }catch{return say("No se pudo enviar el correo. Vuelve a pulsar el botón.")}
  }
@@ -619,14 +631,15 @@ async function handle(u){
   if(k==="contact"){await manage({op:"contact",ref:arg});return say("✅ Contacto registrado · "+arg)}
   if(k==="detail"){
    const [data,due]=await Promise.all([manage({op:"record",ref:arg}),db("cash",{p:{op:"read",ref:arg}}).catch(()=>null)]),c=data.contact;
-   return say([arg,"Contacto: "+time(c?.contacted),"Recogida: "+(c?.pickup_time?clock(c.pickup_time):"pendiente"),"Lugar: "+(spotName[c?.pickup_spot]||"sin indicar lobby o entrada"),...(c?.meeting?["Punto: "+c.meeting]:[]),...(due?.state==="due"?["💵 Falta cobrar: "+money(due.total)]:due?.state==="paid"?["✅ Pagada"]:[])].join("\n"),[...(due?.state==="due"?[[cashButton(due)]]:[]),...(c?.pickup_time?[[driverButton(arg)]]:[]),spotButtons(arg,c?.pickup_spot),[{text:"Ver reserva completa",url:panel+"?reserva="+arg}],[cb("Contactado","contact:"+arg),cb(c?.pickup_time?"Cambiar hora":"Poner hora","time:"+arg),cb("Punto","meeting:"+arg)],[cb("🧾 Prueba de servicio","proof:"+arg)],back]);
+   return say([arg,"Contacto: "+time(c?.contacted),"Recogida: "+(c?.pickup_time?clock(c.pickup_time):"pendiente"),"Lugar: "+([spotName[c?.pickup_spot],c?.meeting].filter(Boolean).join(" · ")||"sin indicar"),...(due?.state==="due"?["💵 Falta cobrar: "+money(due.total)]:due?.state==="paid"?["✅ Pagada"]:[])].join("\n"),[...(due?.state==="due"?[[cashButton(due)]]:[]),...(c?.pickup_time?[[driverButton(arg)]]:[]),...spotButtons(arg,c?.pickup_spot,c?.meeting),[{text:"Ver reserva completa",url:panel+"?reserva="+arg}],[cb("Contactado","contact:"+arg),cb(c?.pickup_time?"Cambiar hora":"Poner hora","time:"+arg)],[cb("🧾 Prueba de servicio","proof:"+arg)],back]);
   }
   if(k==="time"){
    const x=await db("dolphin",{p:{op:"details",ref:arg}}).catch(()=>null),d=x?.details,slot=d&&(d.final||d.offer||d.requested);
    if(slot)return say("🐬 "+arg+" · La recogida de delfines ya es exacta: "+clock(d.route.slots[slot][0])+". Para cambiarla, propón otro turno.");
   }
+  if(k==="meeting"&&(await db("pickup",{p:{ref:arg}}).catch(()=>null))?.dolphin)return say("🐬 "+arg+" · En delfines el punto de encuentro lo fija la hoja de Dolphin Explorer.");
   const now=k==="time"?(await db("pickup",{p:{ref:arg}}).catch(()=>null))?.time:null;
-  const r=await say(arg+" · "+(now?"Hora actual: "+clock(now)+". ":"")+(k==="time"?"Responde a este mensaje con la hora exacta de recogida. Ejemplo: 6:45 AM":"Responde a este mensaje con el punto de encuentro definitivo (2–200 caracteres)."),{force_reply:true});
+  const r=await say(arg+" · "+(now?"Hora actual: "+clock(now)+". ":"")+(k==="time"?"Responde a este mensaje con la hora exacta de recogida. Ejemplo: 6:45 AM":"Responde a este mensaje con el punto de encuentro exacto: escribe la dirección y una referencia, pega un enlace de Google Maps o comparte la ubicación desde Telegram. Máximo 200 caracteres."),{force_reply:true});
   if(r.data.result?.message_id)await bot({op:"prompt",id:r.data.result.message_id,key:k,ref:arg});
   return;
  }

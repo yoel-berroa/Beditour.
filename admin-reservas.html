@@ -313,7 +313,7 @@ function ntRecord(r){
    }
    const contact=input('Contactado · '+ntTime(c.contacted),'checkbox',c.contacted);
    const time=input('Recogida (hora RD)','time',c.pickup_time?.slice(0,5));
-   const meeting=input('Punto confirmado','text',c.meeting,200);
+   const meeting=input('Punto de encuentro exacto (si no es hotel)','text',c.meeting,200);
    const spotLabel=mk('label','','Lugar de recogida'),spot=mk('select');
    for(const [v,t] of [['','Sin indicar'],['lobby','Lobby del hotel'],['entrance','Entrada principal del hotel']]){const o=mk('option','',t);o.value=v;spot.append(o)}
    spot.value=c.pickup_spot||'';spotLabel.append(spot);group.append(spotLabel);

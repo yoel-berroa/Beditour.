@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-24T09:15:13-04:00
+- Fecha: 2026-12-24T09:16:11-04:00
 - Rama: main
-- Último commit base verificado: `5b8ed576725d87e96aa01d58a33bd743551a9920` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Chofer: el texto lleva el monto a cobrar en efectivo en la recogida; si ya está pagado o es privada, indica que no cobre. Decisión del propietario.
+- Último commit base verificado: `3533010f816a2b0b1e3ba1fd35be96fabbf9ea58` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Recogida: tercera opción, punto de encuentro exacto (dirección, enlace de mapa o ubicación compartida en Telegram) para clientes fuera de un hotel. Va al cliente y al chofer.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/chofer.ts, admin-reservas.html, tests/chofer.mjs, supabase/migrations/20261224143000_beditours_chofer_cobro.sql
-- Avances anteriores: Recogida: el propietario elige lobby o entrada principal (bot y panel); va en el mensaje al cliente en seis idiomas. Botón «Copiar datos de la reserva» para el… | DEV CORE se actualiza sola: `refresh` saca el estado del historial y de Git, `inicio` avisa de cambios sin anotar y cada cambio en main copia la memoria al pan… | Bot: «De dónde vienen los clientes» (menú y /canales) con reservas, pagadas y dinero recibido por canal en 7 días, 30 días o todo; los lunes sale solo tras el…
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/chofer.ts, .github/beditours-notifications/operations.ts, admin-reservas.html, tests/chofer.mjs, supabase/migrations/20261224150000_beditours_punto_exacto.sql
+- Avances anteriores: Chofer: el texto lleva el monto a cobrar en efectivo en la recogida; si ya está pagado o es privada, indica que no cobre. Decisión del propietario. | Recogida: el propietario elige lobby o entrada principal (bot y panel); va en el mensaje al cliente en seis idiomas. Botón «Copiar datos de la reserva» para el… | DEV CORE se actualiza sola: `refresh` saca el estado del historial y de Git, `inicio` avisa de cambios sin anotar y cada cambio en main copia la memoria al pan…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

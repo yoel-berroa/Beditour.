@@ -1,17 +1,18 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-24T09:15:13-04:00",
+  "updated_at": "2026-12-24T09:16:11-04:00",
   "rama": "main",
-  "baseline_commit": "5b8ed576725d87e96aa01d58a33bd743551a9920",
-  "ultimo_avance": "Chofer: el texto lleva el monto a cobrar en efectivo en la recogida; si ya está pagado o es privada, indica que no cobre. Decisión del propietario.",
+  "baseline_commit": "3533010f816a2b0b1e3ba1fd35be96fabbf9ea58",
+  "ultimo_avance": "Recogida: tercera opción, punto de encuentro exacto (dirección, enlace de mapa o ubicación compartida en Telegram) para clientes fuera de un hotel. Va al cliente y al chofer.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
     ".github/beditours-notifications/chofer.ts",
+    ".github/beditours-notifications/operations.ts",
     "admin-reservas.html",
     "tests/chofer.mjs",
-    "supabase/migrations/20261224143000_beditours_chofer_cobro.sql"
+    "supabase/migrations/20261224150000_beditours_punto_exacto.sql"
   ],
-  "cambios": "Recogida: el propietario elige lobby o entrada principal (bot y panel); va en el mensaje al cliente en seis idiomas. Botón «Copiar datos de la reserva» para el… | DEV CORE se actualiza sola: `refresh` saca el estado del historial y de Git, `inicio` avisa de cambios sin anotar y cada cambio en main copia la memoria al pan… | Bot: «De dónde vienen los clientes» (menú y /canales) con reservas, pagadas y dinero recibido por canal en 7 días, 30 días o todo; los lunes sale solo tras el…",
+  "cambios": "Chofer: el texto lleva el monto a cobrar en efectivo en la recogida; si ya está pagado o es privada, indica que no cobre. Decisión del propietario. | Recogida: el propietario elige lobby o entrada principal (bot y panel); va en el mensaje al cliente en seis idiomas. Botón «Copiar datos de la reserva» para el… | DEV CORE se actualiza sola: `refresh` saca el estado del historial y de Git, `inicio` avisa de cambios sin anotar y cada cambio en main copia la memoria al pan…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "RES-ORIGEN"

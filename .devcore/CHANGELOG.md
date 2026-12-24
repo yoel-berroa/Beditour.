@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-24 · Recogida: tercera opción, punto de encuentro exacto (dirección, enlace de mapa o ubicación compartida en Telegram) para clientes fuera de un hotel. Va al cliente y al chofer.
 - 2026-12-24 · Chofer: el texto lleva el monto a cobrar en efectivo en la recogida; si ya está pagado o es privada, indica que no cobre. Decisión del propietario.
 - 2026-12-24 · Recogida: el propietario elige lobby o entrada principal (bot y panel); va en el mensaje al cliente en seis idiomas. Botón «Copiar datos de la reserva» para el chofer cuando ya hay hora (bot, con envío por WhatsApp, y panel). Función bt_notify_driver: sin precio, correo ni notas internas. Delfines conserva el punto de su hoja. Prueba: tests/chofer.mjs. Falta que el propietario lo pruebe con una reserva real.
 - 2026-12-24 · DEV CORE se actualiza sola: `refresh` saca el estado del historial y de Git, `inicio` avisa de cambios sin anotar y cada cambio en main copia la memoria al panel y al bot (función devcore-sync, sin secretos en GitHub). Tareas y problemas revisados con datos reales.
