@@ -9,12 +9,14 @@ globalThis.fetch=async(url,o)=>{const op=url.split('/').pop(),b=JSON.parse(o.bod
  if(op==='sendMessage'){said.push(b.text);buttons=b.reply_markup?.inline_keyboard?.flat()||[]}return Response.json({ok:true,result:{message_id:1}})};
 await import('../.github/beditours-notifications/operations.ts');
 const secret=createHash('sha256').update('beditours-webhook-v1:'+env.TELEGRAM_BOT_TOKEN+':k').digest('hex'),id='11111111-1111-4111-8111-111111111111';
-async function press(choice,d,from=12345678){said=[];calls=[];data={fresh:true,held:true,paid:false,decision:choice,photo_msg:9,reference:'BED-AAAAAAAAAAAA',customer:'Ana',payer:'Pedro',link:'L',lang:'es',phone:'+18095550101',consent:true,...d};
+async function press(choice,d,from=12345678){said=[];calls=[];data={fresh:true,held:true,paid:false,decision:choice,photo_msg:9,reference:'BED-AAAAAAAAAAAA',customer:'Ana',payer:'Pedro',link:'L',lang:'es',tour:'Isla Saona',date:'2026-12-24',email:'a@example.invalid',phone:'+18095550101',consent:true,...d};
  const r=await handler(new Request('https://t.invalid/f',{method:'POST',headers:{'X-Telegram-Bot-Api-Secret-Token':secret},body:JSON.stringify({update_id:u++,callback_query:{id:'1',data:'py:'+id+':'+choice,from:{id:from},message:{message_id:5,chat:{id:12345678,type:'private'},from:{is_bot:true}}}})}));assert.equal(r.status,204);return said.join('\n')}
 live=Response.json({ok:true,received:130});assert.match(await press('ok'),/Aprobado y cobrado: US\$130/);assert(calls.includes('deleteMessage'));
 live=Response.json({ok:true,received:0,hold:{state:'approved'}});assert.match(await press('ok'),/todavía está procesando/);
 live=Response.json({ok:true,received:0,hold:{state:'released'}});assert.match(await press('no'),/Se soltó el dinero/);
+{const u=decodeURIComponent(buttons.find(b=>b.url?.includes('wa.me')).url);assert.match(u,/18095550101.*No pudimos verificar el pago de la reserva BED-AAAAAAAAAAAA \(Isla Saona, 24\/12\/2026\)/)}
 live=new Response('x',{status:500});assert.match(await press('no'),/Estoy soltando/);
+await press('no',{consent:false});assert(!buttons.some(b=>b.url?.includes('wa.me'))&&/Le avisamos por correo\.$/.test(said[0]));assert.match(await press('no',{held:false,email:null}),/No dejó correo/);assert(buttons.some(b=>b.url?.includes('wa.me')));
 assert.match(await press('no',{fresh:false,decision:'ok'}),/Ya lo habías aprobado/);assert(!calls.includes('paypal-live'));
 assert.match(await press('ok',{held:false}),/Todavía no se ha cobrado/);assert(!calls.includes('paypal-live'));
 await press('ok',{},999);assert(!calls.includes('bt_notify_payer'));

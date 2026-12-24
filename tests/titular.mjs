@@ -73,6 +73,7 @@ for(const lang of ['es','en','fr','pt','it','de']){
  for(const [i,m] of all.entries()){assert(!/undefined|\{[nru]\}|<b>Ana/.test(m.html+m.text),lang+i);assert(m.text.includes(i<4?identityLink({...base,lang}):(lang==='es'?'':'/'+lang)+'/pago#'+link))}
 }
 const hold=payerTelegram({...base,kind:'id_hold',reasons:['partner','soon']});assert(hold.reply_markup.inline_keyboard.flat().every(b=>b.url||b.callback_data.length<=64)&&hold.text.includes('de su pareja')&&hold.text.includes('dueño de la tarjeta')&&decodeURIComponent(hold.reply_markup.inline_keyboard[0][0].url).includes('/verificar?l=es#'+link));
+const {refusedWhatsapp}=await import('../.github/beditours-notifications/titular.ts');for(const lang of ['es','en','fr','pt','it','de'])for(const tour of ['Isla Saona','Barco privado']){const u=decodeURIComponent(refusedWhatsapp({...base,lang,tour}));assert(u.includes('BED-AAAAAAAAAAAA')&&!/[{}]|undefined/.test(u))}assert(payerTelegram({...base,kind:'id_expired'}).reply_markup.inline_keyboard[0][0].url.includes('text='));
 for(const kind of ['payer_late','payer_unknown','id_expired','id_remind','id_charged','id_failed'])assert(!/undefined|null/.test(payerTelegram({...base,kind}).text));
 // Subida de la foto o la conformidad
 let first,calls,tgFail;Object.assign(env,{TELEGRAM_BOT_TOKEN:'123456789:'+'a'.repeat(35),TELEGRAM_CHAT_ID:'12345678'});

@@ -3,7 +3,7 @@ import {bookingLines,bookingReport} from "./embudo.ts";
 import {email as reviewEmail,whatsappLink} from "./reviews.ts";
 import {privates,parseDate,parseTime,weekday} from "./privadas.ts";
 import {sendPdf} from "./disputas.ts";
-import {payerWhatsapp} from "./titular.ts";
+import {payerWhatsapp,refusedWhatsapp} from "./titular.ts";
 import {pickupWhatsapp,pickupMail} from "./recogida.ts";
 import {status as checkinStatus,proof} from "./verificacion.ts";
 const env=k=>Deno.env.get(k)?.trim()||"";
@@ -502,13 +502,14 @@ async function handle(u){
    if(x.photo_msg)await tg("deleteMessage",{chat_id:chat,message_id:x.photo_msg});
    if(x.paid)return say("Ese pago ya se cobró · "+x.reference);
    if(!x.fresh)return say((x.expired?"El plazo ya había vencido y el pago no se cobró":x.decision==="ok"?"Ya lo habías aprobado":"Ya lo habías rechazado")+" · "+x.reference);
+   const no=x.decision==="no"?refusedWhatsapp(x):null,told=(x.email?"\nLe avisamos por correo.":"\nNo dejó correo.")+(no?" También puedes avisarle por WhatsApp:":""),tell=[...(no?[[{text:"💬 Avisarle por WhatsApp",url:no}]]:[]),back];
    if(x.held){
     const key=env("SUPABASE_SERVICE_ROLE_KEY");
     const now=await fetch(root+"/functions/v1/paypal-live",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({action:"status",link:x.link}),signal:AbortSignal.timeout(38000)}).then(r=>r.json()).catch(()=>null);
     if(x.decision==="ok")return say(now?.received?"✅ Aprobado y cobrado: "+money(now.received)+" · "+x.reference:"✅ Aprobado · "+x.reference+"\nPayPal todavía está procesando el cobro. Te aviso cuando termine.");
-    return say("❌ Rechazado · "+x.reference+"\n"+(now?.hold?.state==="released"?"Se soltó el dinero; no se cobró nada.":"No se cobrará. Estoy soltando el dinero en PayPal.")+" La reserva sigue sin pagar: cancélala en el panel si hace falta.");
+    return say("❌ Rechazado · "+x.reference+"\n"+(now?.hold?.state==="released"?"Se soltó el dinero; no se cobró nada.":"No se cobrará. Estoy soltando el dinero en PayPal.")+" No lo lleves a la excursión: la reserva sigue sin pagar. Cancélala en el panel."+told,tell);
    }
-   if(x.decision==="no")return say("❌ Rechazado · "+x.reference+"\nNo se cobró nada.");
+   if(x.decision==="no")return say("❌ Rechazado · "+x.reference+"\nNo se cobró nada. No lo lleves a la excursión sin un pago aprobado."+told,tell);
    const url=payerWhatsapp({...x,kind:"payer_ok"});
    return say("✅ Aprobado: "+x.payer+" · "+x.reference+"\nTodavía no se ha cobrado: el cliente tiene que completar el pago en su enlace."+(x.email?"\nSe lo avisamos por correo.":""),[...(url?[[{text:"💬 Avisarle por WhatsApp",url}]]:[]),back]);
   }catch{return say("No se pudo guardar tu respuesta. Vuelve a pulsar el botón.")}
