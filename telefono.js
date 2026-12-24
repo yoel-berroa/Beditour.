@@ -193,12 +193,13 @@
   input.addEventListener('invalid',()=>check(true));
   form.addEventListener('reset',()=>queueMicrotask(()=>{selected=initial;paint();check()}));
   window.beditoursPhone = () => check(true,true);
-  // «¿Cómo nos encontraste?» es opcional y va aparte de los datos que identifican la solicitud.
+  // «¿Cómo nos encontraste?» y la habitación son opcionales y van aparte de los datos que identifican la solicitud.
   window.beditoursFound = () => {
+    const room=form.querySelector('input[name="room"]')?.value.trim(),extra=room?{room}:{};
     const via=form.querySelector('input[name="found_via"]:checked')?.value;
-    if(!via)return {};
+    if(!via)return extra;
     const note=via==='other'?form.querySelector('input[name="found_note"]').value.trim():'';
-    return {found_via:via,...(note?{found_note:note}:{})};
+    return {...extra,found_via:via,...(note?{found_note:note}:{})};
   };
   paint();
   check(false,true);

@@ -1,6 +1,6 @@
 import {read,report,periods,MissingToken} from "./visitas.ts";
 import {bookingLines,bookingReport} from "./embudo.ts";
-import {driverButton,driverMessage,spotButtons,spotName} from "./chofer.ts";
+import {roomButton,driverButton,driverMessage,spotButtons,spotName} from "./chofer.ts";
 import {channelReport,spans} from "./canales.ts";
 import {email as reviewEmail,whatsappLink} from "./reviews.ts";
 import {privates,parseDate,parseTime,weekday} from "./privadas.ts";
@@ -392,16 +392,21 @@ function visitReport(data,days){
 const clock=t=>{const [h,m]=String(t).split(":");return (h%12||12)+":"+m+(h<12?" AM":" PM")};
 const turnName=t=>t==="B"?"único":t;
 const dolphinPrefix=x=>x.ref+" · "+x.hotel+" · "+date(x.date);
+async function roomSaved(ref){
+ const x=await db("pickup",{p:{ref}});
+ return say("🛏 Habitación guardada: "+x.room+"\n"+x.customer+" · "+x.place+"\n"+ref+(x.time?"\n\nYa sale en los datos para el chofer.":"\n\nFalta la hora de recogida."),
+  [[x.time?driverButton(ref):cb("🕐 Poner hora","time:"+ref)],[roomButton(ref,x.room)],[cb("‹ Ver reserva","detail:"+ref)],back]);
+}
 async function meetingSaved(ref){
  const x=await db("pickup",{p:{ref}});
  return x.time?pickupSaved(ref):say("📌 Punto de encuentro guardado · "+ref+"\n"+x.place+"\n\nFalta la hora de recogida.",[[cb("🕐 Poner hora","time:"+ref)],back]);
 }
 async function pickupSaved(ref){
  const x=await db("pickup",{p:{ref}}),was=x.old&&x.old.slice(0,5)!==x.time.slice(0,5),url=pickupWhatsapp(x);
- return say((was?"🔄 Hora cambiada: "+clock(x.old)+" → "+clock(x.time):"✅ Recogida registrada: "+clock(x.time))+"\n"+x.customer+" · "+x.tour+" · "+date(x.date)+"\n"+ref+(spotName[x.spot]?"\n📍 "+spotName[x.spot]:x.exact&&!x.dolphin?"\n📌 "+x.exact:"")
+ return say((was?"🔄 Hora cambiada: "+clock(x.old)+" → "+clock(x.time):"✅ Recogida registrada: "+clock(x.time))+"\n"+x.customer+" · "+x.tour+" · "+date(x.date)+"\n"+ref+(spotName[x.spot]?"\n📍 "+spotName[x.spot]:x.exact&&!x.dolphin?"\n📌 "+x.exact:"")+(x.room?"\n🛏 Habitación "+x.room:"")
   +(x.cancelled?"\n⚠️ Esta reserva está cancelada.":x.past?"\n⚠️ La fecha de esta excursión ya pasó.":"")
   +(x.dolphin||x.spot||x.exact?"":"\n\n¿Dónde lo recogen? Si no está en un hotel, pon el punto exacto.")+"\n\nEl cliente todavía no lo sabe: envíaselo.",
-  [...(x.dolphin||x.spot||x.exact?[]:spotButtons(ref)),...(url?[[{text:"💬 Enviarle la hora por WhatsApp",url}]]:[]),...(!url&&x.email?[[cb("✉️ Enviarle la hora por correo","hm:"+ref)]]:[]),[driverButton(ref)],...(!x.dolphin&&(x.spot||x.exact)?spotButtons(ref,x.spot,x.exact):[]),[cb("🕐 Cambiar la hora","time:"+ref)],back]);
+  [...(x.dolphin||x.spot||x.exact?[]:spotButtons(ref)),...(url?[[{text:"💬 Enviarle la hora por WhatsApp",url}]]:[]),...(!url&&x.email?[[cb("✉️ Enviarle la hora por correo","hm:"+ref)]]:[]),[driverButton(ref)],...(!x.dolphin&&(x.spot||x.exact)?spotButtons(ref,x.spot,x.exact):[]),[roomButton(ref,x.room)],[cb("🕐 Cambiar la hora","time:"+ref)],back]);
 }
 async function dolphinDay(ref,day,rev=null,slot=null){
  const x=await db("dolphin",{p:{op:"details",ref}}),d=x.details,cd=(title,op)=>cb(title,"df:"+ref+":"+op+"."+d.rev);
@@ -447,6 +452,11 @@ async function handle(u){
     }
     await manage({...target,value:at});
     return pickupSaved(target.ref);
+   }
+   if(target.op==="room"){
+    const room=m.text.replace(/[^\p{L}\p{N} .\-\/#]+/gu," ").replace(/\s+/g," ").trim();
+    if(!room||room.length>20)return say("Escribe solo el número de habitación (máximo 20 caracteres).",[[roomButton(target.ref)],back]);
+    await manage({...target,value:room});return await roomSaved(target.ref);
    }
    await manage({...target,value:m.text});
    return await meetingSaved(target.ref);
@@ -627,11 +637,11 @@ async function handle(u){
    return say(cashQuestion(x),[[cb("✅ Sí, recibí "+money(x.total),"cashok:"+arg+":"+x.total)],[cb("Todavía no","detail:"+arg)]]);
   }catch{return say("No se pudo registrar el cobro. Abre la reserva y vuelve a intentarlo.",[see])}
  }
- if(["contact","time","meeting","detail"].includes(k)&&/^BED-[A-F0-9]{12}$/.test(arg)){
+ if(["contact","time","meeting","room","detail"].includes(k)&&/^BED-[A-F0-9]{12}$/.test(arg)){
   if(k==="contact"){await manage({op:"contact",ref:arg});return say("✅ Contacto registrado · "+arg)}
   if(k==="detail"){
-   const [data,due]=await Promise.all([manage({op:"record",ref:arg}),db("cash",{p:{op:"read",ref:arg}}).catch(()=>null)]),c=data.contact;
-   return say([arg,"Contacto: "+time(c?.contacted),"Recogida: "+(c?.pickup_time?clock(c.pickup_time):"pendiente"),"Lugar: "+([spotName[c?.pickup_spot],c?.meeting].filter(Boolean).join(" · ")||"sin indicar"),...(due?.state==="due"?["💵 Falta cobrar: "+money(due.total)]:due?.state==="paid"?["✅ Pagada"]:[])].join("\n"),[...(due?.state==="due"?[[cashButton(due)]]:[]),...(c?.pickup_time?[[driverButton(arg)]]:[]),...spotButtons(arg,c?.pickup_spot,c?.meeting),[{text:"Ver reserva completa",url:panel+"?reserva="+arg}],[cb("Contactado","contact:"+arg),cb(c?.pickup_time?"Cambiar hora":"Poner hora","time:"+arg)],[cb("🧾 Prueba de servicio","proof:"+arg)],back]);
+   const [data,due,p]=await Promise.all([manage({op:"record",ref:arg}),db("cash",{p:{op:"read",ref:arg}}).catch(()=>null),db("pickup",{p:{ref:arg}}).catch(()=>null)]),c=data.contact;
+   return say([arg,"Contacto: "+time(c?.contacted),"Recogida: "+(c?.pickup_time?clock(c.pickup_time):"pendiente"),"Lugar: "+([spotName[c?.pickup_spot],c?.meeting].filter(Boolean).join(" · ")||"sin indicar"),"Habitación: "+(p?.room||"sin indicar"),...(due?.state==="due"?["💵 Falta cobrar: "+money(due.total)]:due?.state==="paid"?["✅ Pagada"]:[])].join("\n"),[...(due?.state==="due"?[[cashButton(due)]]:[]),...(c?.pickup_time?[[driverButton(arg)]]:[]),...spotButtons(arg,c?.pickup_spot,c?.meeting),[roomButton(arg,p?.room)],[{text:"Ver reserva completa",url:panel+"?reserva="+arg}],[cb("Contactado","contact:"+arg),cb(c?.pickup_time?"Cambiar hora":"Poner hora","time:"+arg)],[cb("🧾 Prueba de servicio","proof:"+arg)],back]);
   }
   if(k==="time"){
    const x=await db("dolphin",{p:{op:"details",ref:arg}}).catch(()=>null),d=x?.details,slot=d&&(d.final||d.offer||d.requested);
@@ -639,7 +649,7 @@ async function handle(u){
   }
   if(k==="meeting"&&(await db("pickup",{p:{ref:arg}}).catch(()=>null))?.dolphin)return say("🐬 "+arg+" · En delfines el punto de encuentro lo fija la hoja de Dolphin Explorer.");
   const now=k==="time"?(await db("pickup",{p:{ref:arg}}).catch(()=>null))?.time:null;
-  const r=await say(arg+" · "+(now?"Hora actual: "+clock(now)+". ":"")+(k==="time"?"Responde a este mensaje con la hora exacta de recogida. Ejemplo: 6:45 AM":"Responde a este mensaje con el punto de encuentro exacto: escribe la dirección y una referencia, pega un enlace de Google Maps o comparte la ubicación desde Telegram. Máximo 200 caracteres."),{force_reply:true});
+  const r=await say(arg+" · "+(now?"Hora actual: "+clock(now)+". ":"")+(k==="room"?"Responde a este mensaje con el número de habitación. Ejemplo: 1204":k==="time"?"Responde a este mensaje con la hora exacta de recogida. Ejemplo: 6:45 AM":"Responde a este mensaje con el punto de encuentro exacto: escribe la dirección y una referencia, pega un enlace de Google Maps o comparte la ubicación desde Telegram. Máximo 200 caracteres."),{force_reply:true});
   if(r.data.result?.message_id)await bot({op:"prompt",id:r.data.result.message_id,key:k,ref:arg});
   return;
  }

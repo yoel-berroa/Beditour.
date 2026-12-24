@@ -10,12 +10,12 @@ const url=new URL(m.reply_markup.inline_keyboard[0][0].url);assert(url.origin+ur
 assert(JSON.stringify(driverMessage({...x,spot:null}).reply_markup).includes('spot:'+ref+':entrance')&&!JSON.stringify(driverMessage({...x,spot:null,dolphin:true}).reply_markup).includes('spot:'));
 assert(!JSON.stringify(driverMessage({...x,text:'ñ'.repeat(900)}).reply_markup).includes('wa.me'));
 for(const lang of ['es','en','fr','pt','it','de'])for(const spot of ['lobby','entrance',null]){const t=pickupText({lang,spot,customer:'Ana',tour:'Isla Saona',date:'2027-02-01',time:'07:15:00',place:'Hotel Riu'});assert(!/undefined|null|\{/.test(t)&&t.includes('Hotel Riu'+(spot?', ':'.')))}
-let handler,time='07:15:00',spot=null,exact=null,prompt='meeting',ready=true;const log=[],env={TELEGRAM_BOT_TOKEN:'123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijk',TELEGRAM_CHAT_ID:'123456789',SUPABASE_URL:'https://project.invalid',SUPABASE_SERVICE_ROLE_KEY:'QA-only'};
+let handler,time='07:15:00',spot=null,exact=null,room=null,prompt='meeting',ready=true;const log=[],env={TELEGRAM_BOT_TOKEN:'123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijk',TELEGRAM_CHAT_ID:'123456789',SUPABASE_URL:'https://project.invalid',SUPABASE_SERVICE_ROLE_KEY:'QA-only'};
 globalThis.Deno={env:{get:k=>env[k]},serve:f=>handler=f};
 globalThis.fetch=async(u,o={})=>{u=String(u);const b=JSON.parse(o.body||'{}');log.push([u,b]);
  if(u.endsWith('notify_driver'))return Response.json({...x,ready});
- if(u.endsWith('notify_pickup'))return Response.json({reference:ref,customer:'Ana',tour:'Isla Saona',date:'2027-02-01',phone:'+18095550101',consent:true,lang:'en',time,spot,exact,place:exact||'Hotel Riu',dolphin:false});
- if(u.endsWith('notify_manage')){if(b.p.op==='spot'){spot=b.p.value;exact=null}if(b.p.op==='meeting'){exact=b.p.value;spot=null}return Response.json(b.p.op==='record'?{contact:{pickup_time:time,pickup_spot:spot}}:true)}
+ if(u.endsWith('notify_pickup'))return Response.json({reference:ref,customer:'Ana',tour:'Isla Saona',date:'2027-02-01',phone:'+18095550101',consent:true,lang:'en',time,spot,exact,room,place:exact||'Hotel Riu',dolphin:false});
+ if(u.endsWith('notify_manage')){if(b.p.op==='spot'){spot=b.p.value;exact=null}if(b.p.op==='room')room=b.p.value;if(b.p.op==='meeting'){exact=b.p.value;spot=null}return Response.json(b.p.op==='record'?{contact:{pickup_time:time,pickup_spot:spot}}:true)}
  if(u.endsWith('notify_bot')&&b.p.op==='answer')return Response.json({ref,op:prompt});
  if(u.endsWith('social_telegram')||u.includes('social'))return Response.json({handled:false});
  if(u.endsWith('notify_cash'))return Response.json(null);
@@ -36,6 +36,9 @@ const answer=async extra=>{log.length=0;const from={id:123456789,is_bot:false};a
 m=await press('meeting:'+ref);assert(m.reply_markup.force_reply&&m.text.includes('punto de encuentro exacto'));
 m=await answer({text:'Calle 5, frente al colmado'});assert.equal(spot,null);assert(m.text.includes('📌 Calle 5')&&!m.text.includes('¿Dónde lo recogen')&&decodeURIComponent(JSON.stringify(m.reply_markup)).includes('Place: Calle 5, frente al colmado.')&&JSON.stringify(m.reply_markup).includes('✅ Punto de encuentro exacto'));
 m=await answer({location:{latitude:18.5,longitude:-68.37}});assert.equal(exact,'https://maps.google.com/?q=18.500000,-68.370000');assert(m.text.includes(exact));
+m=await press('room:'+ref);assert(m.reply_markup.force_reply&&m.text.includes('número de habitación'));
+prompt='room';m=await answer({text:' 12-04\nB '});assert.equal(room,'12-04 B');assert(m.text.includes('Habitación guardada: 12-04 B')&&JSON.stringify(m.reply_markup).includes('drv:'+ref));
+m=await answer({text:'9'.repeat(40)});assert.equal(room,'12-04 B');assert(m.text.includes('máximo 20'));m=await press('detail:'+ref);assert(m.text.includes('Habitación: 12-04 B'));
 prompt='vessel';exact=null;await answer({location:{latitude:18.5,longitude:-68.37}});assert.equal(exact,null);assert(!log.some(([u])=>u.endsWith('notify_manage')));
 time=null;m=await press('detail:'+ref);assert(!JSON.stringify(m.reply_markup).includes('drv:'));m=await press('spot:'+ref+':entrance');assert(m.text.includes('Falta la hora'));
 assert.equal(await press('drv:'+ref,5),undefined);

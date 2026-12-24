@@ -9771,6 +9771,20 @@
       "pt": "Conte como foi",
       "it": "Raccontaci come",
       "de": "Erzählen Sie uns, wie"
+    },
+    "Número de habitación (opcional)": {
+      "en": "Room number (optional)",
+      "fr": "Numéro de chambre (facultatif)",
+      "pt": "Número do quarto (opcional)",
+      "it": "Numero di camera (facoltativo)",
+      "de": "Zimmernummer (optional)"
+    },
+    "Si ya estás hospedado": {
+      "en": "If you have already checked in",
+      "fr": "Si vous êtes déjà à l’hôtel",
+      "pt": "Se você já está hospedado",
+      "it": "Se sei già in hotel",
+      "de": "Falls Sie schon eingecheckt haben"
     }
   },
   "dynamic": {

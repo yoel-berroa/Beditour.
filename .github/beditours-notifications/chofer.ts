@@ -4,6 +4,7 @@ export const driverButton=ref=>({text:"📋 Copiar datos de la reserva",callback
 // Tres opciones: lobby, entrada principal o un punto exacto (cliente fuera de un hotel). Devuelve dos filas.
 export const spotButtons=(ref,now,exact)=>[[["lobby","Lobby"],["entrance","Entrada principal"]].map(([k,t])=>({text:(now===k?"✅ ":"📍 ")+t,callback_data:"spot:"+ref+":"+k})),
  [{text:(exact?"✅ ":"📌 ")+"Punto de encuentro exacto",callback_data:"meeting:"+ref}]];
+export const roomButton=(ref,room)=>({text:room?"🛏 Cambiar habitación ("+String(room).slice(0,20)+")":"🛏 Agregar habitación",callback_data:"room:"+ref});
 export const spotName={lobby:"Lobby del hotel",entrance:"Entrada principal del hotel"};
 export function driverMessage(x){
  const url="https://wa.me/?text="+encodeURIComponent(x.text),keys=[];

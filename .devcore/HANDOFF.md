@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-24T09:16:11-04:00
+- Fecha: 2026-12-24T09:35:08-04:00
 - Rama: main
-- Último commit base verificado: `3533010f816a2b0b1e3ba1fd35be96fabbf9ea58` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Recogida: tercera opción, punto de encuentro exacto (dirección, enlace de mapa o ubicación compartida en Telegram) para clientes fuera de un hotel. Va al cliente y al chofer.
+- Último commit base verificado: `55213599277f38d848a2826f0854363b34801851` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Reservas: número de habitación opcional en las nueve fichas y seis idiomas (columna room). Sale en el aviso al propietario, el panel y el texto del chofer; no va en los correos al cliente. El propietario puede agregarla o cambiarla después desde el bot o el panel (contact.room, con prioridad).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/chofer.ts, .github/beditours-notifications/operations.ts, admin-reservas.html, tests/chofer.mjs, supabase/migrations/20261224150000_beditours_punto_exacto.sql
-- Avances anteriores: Chofer: el texto lleva el monto a cobrar en efectivo en la recogida; si ya está pagado o es privada, indica que no cobre. Decisión del propietario. | Recogida: el propietario elige lobby o entrada principal (bot y panel); va en el mensaje al cliente en seis idiomas. Botón «Copiar datos de la reserva» para el… | DEV CORE se actualiza sola: `refresh` saca el estado del historial y de Git, `inicio` avisa de cambios sin anotar y cada cambio en main copia la memoria al pan…
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/chofer.ts, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/operations.ts, admin-reservas.html, assets/i18n/de/telefono.js, assets/i18n/en/telefono.js, assets/i18n/fr/telefono.js, assets/i18n/it/telefono.js, assets/i18n/pt/telefono.js, barco-privado.html, buggy.html, de/barco-privado.html, de/buggy.html, de/delfines-punta-cana.html, … y 55 más
+- Avances anteriores: Recogida: tercera opción, punto de encuentro exacto (dirección, enlace de mapa o ubicación compartida en Telegram) para clientes fuera de un hotel. Va al clien… | Chofer: el texto lleva el monto a cobrar en efectivo en la recogida; si ya está pagado o es privada, indica que no cobre. Decisión del propietario. | Recogida: el propietario elige lobby o entrada principal (bot y panel); va en el mensaje al cliente en seis idiomas. Botón «Copiar datos de la reserva» para el…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

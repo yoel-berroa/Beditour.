@@ -73,13 +73,14 @@ const buggyPickup={1:"7:10 – 8:10 AM",2:"10:10 – 11:10 AM",3:"1:10 – 2:10 
 const newDay={es:"Acepta o rechaza el nuevo día",en:"Accept or decline the new day",fr:"Acceptez ou refusez le nouveau jour",pt:"Aceite ou recuse o novo dia",it:"Accetta o rifiuta il nuovo giorno",de:"Neuen Tag annehmen oder ablehnen"};
 const clock=t=>{const [h,m]=String(t).split(":");return (h%12||12)+":"+m+(h<12?" AM":" PM")};
 const foundNames={facebook:"Facebook",instagram:"Instagram",tiktok:"TikTok",friend:"Recomendación de un amigo",google:"Búsqueda en Google",maps:"Google Maps",chatgpt:"Recomendación de ChatGPT",claude:"Recomendación de Claude",other:"Otra opción"};
+const roomRow=(x,admin)=>admin&&x.room?[["Habitación",clean(x.room,20)]]:[];
 const foundRow=(x,admin)=>admin&&foundNames[x.found]?[["Cómo nos encontró",foundNames[x.found]+(x.foundNote?": "+clean(x.foundNote,120):"")]]:[];
 function dolphinDetails(x,admin,l){
  const d=x.dolphin,w=dolphinText[admin?"es":x.lang]||dolphinText.es;
  const paid=x.paid==="paid",title=d.state==="proposed"&&d.offer_date?newDay[admin?"es":x.lang]||newDay.es:w[d.state==="rejected"?(paid?14:5):d.state==="requested"?(paid?13:d.method==="cash"?15:0):d.state==="proposed"?1:paid?4:d.method==="cash"?3:2];
  const current=d.final||d.offer||d.requested,slot=d.route.slots[current];
  const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email)],["Contacto",x.consent?"Por WhatsApp":"Solo por correo (no usa WhatsApp)"]]:[]),...foundRow(x,admin),
- [l[2],"Dolphin Explorer · Punta Cana"],[l[3],day(x.date)],[l[4],x.pickup+" · "+d.route.meeting],[w[10],d.requested==="B"?w[7]:d.requested],
+ [l[2],"Dolphin Explorer · Punta Cana"],[l[3],day(x.date)],[l[4],x.pickup+" · "+d.route.meeting],...roomRow(x,admin),[w[10],d.requested==="B"?w[7]:d.requested],
  ...(d.offer?[[w[11],[d.offer_date?day(d.offer_date):"",d.offer==="B"?clock(slot[0]):d.offer].filter(Boolean).join(" · ")]]:d.final?[[w[12],d.final==='B'?w[7]:d.final]]:[]),[w[7],clock(slot[0])],
  ...["Funtastic","Explorer","Excellen",w[8],w[9]].map((k,i)=>[k,d.qty[i]]),[l[5],x.people],
  [l[10],d.method==="cash"?l[12]:d.method==="card"?l[13]:"PayPal"],[l[7],money(x.total)],[l[11],title],
@@ -99,7 +100,7 @@ function details(x,admin){
  const status=x.status==="cancelled"||x.availability==="rejected"?17:x.status==="completed"?18:
  x.availability&&["requested","proposed"].includes(x.availability)?14:x.method==="online"&&x.paid!=="paid"&&!x.received?15:x.status==="confirmed"?16:28;
  const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email,254)],["Idioma",x.lang],["Contacto",x.consent?"Por WhatsApp":"Solo por correo (no usa WhatsApp)"]]:[]),
- [l[2],tour(x,l)],[l[22],x.origin],[l[3],day(x.date)],[l[4],clean(x.pickup)],...(admin&&x.zone?[["Zona",clean(x.zone)]]:[]),
+ [l[2],tour(x,l)],[l[22],x.origin],[l[3],day(x.date)],[l[4],clean(x.pickup)],...roomRow(x,admin),...(admin&&x.zone?[["Zona",clean(x.zone)]]:[]),
  [l[5],x.size||x.people],...(admin&&!x.size?[["Adultos y niños de 9+",x.adults],["Niños 4–8",x.children],["Niños 0–3",x.infants]]:[]),
  ...(x.shift?[...buggyUnits(x,admin),[l[6],x.shift+" · "+(buggyPickup[x.shift]||"")]]:[]),
  [l[7],money(x.total)],[l[8],money(x.availability?x.deposit:0)],[l[9],money(Math.max(0,x.total-x.received))],

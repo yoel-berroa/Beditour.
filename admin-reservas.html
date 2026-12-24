@@ -84,7 +84,7 @@ const BASE="https://hgiiutdstgqdorvdoyww.supabase.co",KEY="sb_publishable_PeOTc5
 const e=id=>document.getElementById(id);
 let session=null, offset=0, loading=false, capacityState=null,capacityVersion=0,capacityBusy=false;
 const statuses={pending:"Pendiente de confirmación",confirmed:"Confirmada",completed:"Completada",cancelled:"Cancelada"},payments={pending:"Pendiente",paid:"Ejecutado"};
-const cols="found_via,found_note,instant,policy_accepted_at,policy_version,dolphin,dolphin_fee,availability,vessel,proposed_date,late,owner_wa_notice,id,reference,paypal_link,paypal_state,paypal_order_id,paypal_capture_id,paypal_received_usd,paypal_received_at,excursion,passenger_count,group_size,hotel_zone,buggy_shift,buggy_double,buggy_family,buggy_kayo,buggy_kayo_family,buggy_atv,whatsapp_opt_in_at,email_notice,whatsapp_notice,excursion_date,origin,adults,children,infants,adult_rate_usd,child_rate_usd,total_usd,customer_name,whatsapp,email,pickup,notes,payment_method,reservation_status,payment_status,created_at,updated_at";
+const cols="room,found_via,found_note,instant,policy_accepted_at,policy_version,dolphin,dolphin_fee,availability,vessel,proposed_date,late,owner_wa_notice,id,reference,paypal_link,paypal_state,paypal_order_id,paypal_capture_id,paypal_received_usd,paypal_received_at,excursion,passenger_count,group_size,hotel_zone,buggy_shift,buggy_double,buggy_family,buggy_kayo,buggy_kayo_family,buggy_atv,whatsapp_opt_in_at,email_notice,whatsapp_notice,excursion_date,origin,adults,children,infants,adult_rate_usd,child_rate_usd,total_usd,customer_name,whatsapp,email,pickup,notes,payment_method,reservation_status,payment_status,created_at,updated_at";
 function notice(id,message,error=false){e(id).textContent=message;e(id).classList.toggle("error",error)}
 async function api(path,{method="GET",body=null,token=null,prefer=null}={}){
  const headers={apikey:KEY,"Content-Type":"application/json"};
@@ -317,12 +317,13 @@ function ntRecord(r){
    const spotLabel=mk('label','','Lugar de recogida'),spot=mk('select');
    for(const [v,t] of [['','Sin indicar'],['lobby','Lobby del hotel'],['entrance','Entrada principal del hotel']]){const o=mk('option','',t);o.value=v;spot.append(o)}
    spot.value=c.pickup_spot||'';spotLabel.append(spot);group.append(spotLabel);
+   const room=input('Habitación','text',c.room||r.room,20);
    if(r.dolphin)time.disabled=meeting.disabled=spot.disabled=true;
    const memo=input('Observaciones internas','text',c.memo,800);
    const save=mk('button','primary','Guardar seguimiento'),status=mk('p','small');
    save.type='button';save.onclick=async()=>{
     save.disabled=true;try{
-     await ntCall({op:'edit',ref:r.reference,contact:contact.checked,time:time.value,meeting:meeting.value,spot:spot.value,memo:memo.value,rev:c.rev||0});
+     await ntCall({op:'edit',ref:r.reference,contact:contact.checked,time:time.value,meeting:meeting.value,spot:spot.value,room:room.value,memo:memo.value,rev:c.rev||0});
      await read();body.prepend(mk('p','small','Seguimiento guardado.'));
     }catch{status.textContent='No se guardó. Vuelve a abrir la ficha para comprobar si hubo cambios.';save.disabled=false}
    };
@@ -382,7 +383,7 @@ function card(r){
  if(r.group_size==null){field(dl,"9 años en adelante",String(r.adults));field(dl,"4 a 8 / 0 a 3 años",r.children+" / "+r.infants)}
  if(r.policy_accepted_at)field(dl,"Política de cancelación","Aceptada el "+new Date(r.policy_accepted_at).toLocaleString("es-DO",{timeZone:"America/Santo_Domingo"})+" (RD) · versión "+r.policy_version);
  if(r.buggy_shift){field(dl,"Turno",r.buggy_shift+" · Recogida "+({1:"7:10 – 8:10 AM",2:"10:10 – 11:10 AM",3:"1:10 – 2:10 PM"}[r.buggy_shift]||""));field(dl,"Vehículos",[["ATV / Four Wheel",r.buggy_atv],["Clásico de tubos",r.buggy_double],["Kayo",r.buggy_kayo],["Familiar de tubos",r.buggy_family],["Kayo familiar",r.buggy_kayo_family]].filter(u=>u[1]).map(u=>u[1]+" × "+u[0]).join(" · "))}
- field(dl,"Hotel o dirección",r.pickup,true);if(r.hotel_zone)field(dl,"Zona",r.hotel_zone,true);
+ field(dl,"Hotel o dirección",r.pickup,true);if(r.room)field(dl,"Habitación (la puso el cliente)",r.room);if(r.hotel_zone)field(dl,"Zona",r.hotel_zone,true);
  field(dl,"WhatsApp",r.whatsapp);field(dl,"Correo electrónico",r.email||"No indicado");
  field(dl,"Método de pago",method);field(dl,"Estado del pago",payments[r.payment_status]);
  const privateLink=r.paypal_link?"https://beditours.com/pago#"+r.paypal_link:"";
