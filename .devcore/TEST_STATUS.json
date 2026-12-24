@@ -524,6 +524,13 @@
       "resultado": "Correcta",
       "fecha": "2026-12-24T19:20:00-04:00",
       "detalle": "tests/jetski.sql revertida (cupo, transiciones, pago tras aceptar), tests/jetski.mjs y formulario en navegador ES/EN con red simulada. Sin reservas ni cobros reales."
+    },
+    {
+      "id": "PRECIOS-BAYAHIBE",
+      "modulo": "reservations",
+      "resultado": "Correcta",
+      "fecha": "2026-12-24T19:25:00-04:00",
+      "detalle": "50 formularios en navegador con total igual al servidor; 19 inserciones revertidas: guardado, total y enlace pagable."
     }
   ],
   "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."

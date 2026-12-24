@@ -16,9 +16,9 @@ const x={lang:'en',tour:'Isla Saona',reference:'BED-AAAAAAAAAAAA',customer:'QA',
 const own=envelope(x,true,'a@example.com'),client=envelope(x,false,x.email);
 assert(own.text.includes('Cómo nos encontró: Otra opción: Folleto')&&!own.html.includes('Folleto <b>')&&!client.text.includes('Folleto')&&own.text.includes('Habitación: 1204')&&!client.text.includes('1204'));
 assert(!envelope({...x,found:undefined,foundNote:undefined},true,'a@example.com').text.includes('Cómo nos encontró'));
-const sql=fs.readFileSync(new URL('../supabase/migrations/20261224130000_beditours_como_nos_encontro.sql',import.meta.url),'utf8');
+const migrations=new URL('../supabase/migrations/',import.meta.url),sql=fs.readdirSync(migrations).map(f=>fs.readFileSync(new URL(f,migrations),'utf8')).join('\n');
 const page=fs.readFileSync(new URL('../isla-saona.html',import.meta.url),'utf8');
 const values=[...page.matchAll(/name="found_via" value="(\w+)"/g)].map(m=>m[1]);
-assert.equal(values.length,9);
+assert.equal(values.length,14);
 for(const v of values)assert(sql.includes("'"+v+"'")&&found({found_via:v}).found_via===v&&envelope({...x,found:v},true,'a@example.com').text.includes('Cómo nos encontró'));
-console.log('Cómo nos encontraste: 9 opciones, nota limitada, valores ajenos ignorados y aviso solo al propietario OK');
+console.log('Cómo nos encontraste: 14 opciones, nota limitada, valores ajenos ignorados y aviso solo al propietario OK');

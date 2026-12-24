@@ -46,7 +46,7 @@ globalThis.fetch=async(url,opts={})=>{
   if(method==='POST'){
    if(forceFull)return response({message:'BEDITOUR_NO_AVAILABILITY',code:'P0001'},400);
    assert.equal(obj.excursion,'Saona Vip 4 playas');
-   assert.equal(obj.adult_rate_usd,105); assert.equal(obj.child_rate_usd,70); assert.equal(obj.extra_usd,0);
+   assert.equal(obj.adult_rate_usd,105); assert.equal(obj.child_rate_usd,70); assert.equal(obj.extra_usd,30);
    const r={...obj,id:randomUUID(),reference:'BED-QA-'+(rows.length+1),availability:null,tracking_key:null,paypal_state:null,paypal_attempt:null,
     total_usd:obj.adults*obj.adult_rate_usd+obj.children*obj.child_rate_usd+obj.extra_usd,
     passenger_count:obj.adults+obj.children+obj.infants};
@@ -77,7 +77,7 @@ const base={tour:'saona-vip-4-playas',origin:'Bayahibe',excursion_date:date,adul
 const make=(method,extra={})=>({...base,payment_method:method,request_id:randomUUID(),...extra});
 let req=make('cash');
 let res=await call(booking,req);
-assert.equal(res.status,201);assert.equal(res.body.total_usd,175);assert.equal(res.body.passenger_count,3);
+assert.equal(res.status,201);assert.equal(res.body.total_usd,205);assert.equal(res.body.passenger_count,3);
 assert.equal(res.body.reservation_status,'confirmed');assert.equal(res.body.payment_status,'pending');assert.equal(res.body.paypal_link,null);
 assert.equal((await call(booking,req)).body.reference,res.body.reference);assert.equal(rows.length,1);
 assert.equal((await call(booking,{...req,adults:2})).status,409);
@@ -86,32 +86,32 @@ assert.equal((await call(booking,make('card',{origin:'Santo Domingo'}))).status,
 assert.equal((await call(booking,make('card',{excursion_date:'2099-02-03'}))).status,409);
 assert.equal((await call(booking,make('cash',{adults:1000}))).status,400);
 forceFull=true;assert.equal((await call(booking,make('cash'))).status,409);forceFull=false;
-console.log('1. Reserva efectivo, total US$175, 3 pasajeros, reenvío sin duplicar, tarifa/origen/fecha/cupos inválidos rechazados.');
+console.log('1. Reserva efectivo, total US$205, 3 pasajeros, reenvío sin duplicar, tarifa/origen/fecha/cupos inválidos rechazados.');
 
 for(const method of ['card','paypal']){
  req=make(method);res=await call(booking,req);
- assert.equal(res.status,201);assert.equal(res.body.total_usd,175);assert.equal(res.body.payment_status,'pending');
+ assert.equal(res.status,201);assert.equal(res.body.total_usd,205);assert.equal(res.body.payment_status,'pending');
  const link=res.body.paypal_link;assert.match(link,/^[0-9a-f-]{36}$/);
- let p=await call(payment,{action:'status',link});assert.equal(p.body.amount,175);assert.equal(p.body.can_pay,true);assert.equal(p.body.deposit,false);
+ let p=await call(payment,{action:'status',link});assert.equal(p.body.amount,205);assert.equal(p.body.can_pay,true);assert.equal(p.body.deposit,false);
  const ca={action:method==='card'?'create_card':'create',link,accept:true,owner:'own',statement:'Acepto el pago y la política de cancelación (prueba).'};
  p=await call(payment,ca);assert.equal(p.status,200);assert.equal(p.body.checkout_method,method);
- assert.equal(p.body.amount,175);assert.equal(p.body.received,0);
+ assert.equal(p.body.amount,205);assert.equal(p.body.received,0);
  if(method==='card')assert.equal(p.body.url,undefined);else assert(p.body.url.startsWith('https://www.paypal.com/'));
  const id=p.body.order, order=orders.get(id), capturesBefore=counts.captures;
- assert.deepEqual(order.purchase_units[0].amount,{currency_code:'USD',value:'175.00'});
+ assert.deepEqual(order.purchase_units[0].amount,{currency_code:'USD',value:'205.00'});
  assert.equal((await call(payment,ca)).body.order,id);
  assert.equal((await call(payment,{action:'capture',link,order:id})).status,409);
  assert.equal(counts.captures,capturesBefore);
  order.status='APPROVED';
  order.purchase_units[0].amount.value='1.00';
  assert.equal((await call(payment,{action:'capture',link,order:id})).status,409);
- order.purchase_units[0].amount.value='175.00';
+ order.purchase_units[0].amount.value='205.00';
  const c=await call(payment,{action:'capture',link,order:id});
- assert.equal(c.status,200);assert.equal(c.body.received,175);assert.equal(c.body.payment,'paid');
+ assert.equal(c.status,200);assert.equal(c.body.received,205);assert.equal(c.body.payment,'paid');
  assert.equal(c.body.reservation,'confirmed');assert.equal(c.body.can_pay,false);
  const again=await call(payment,{action:'capture',link,order:id});
- assert.equal(again.body.received,175);assert.equal(counts.captures,capturesBefore+1);
- console.log('2. '+method+': orden íntegra US$175, autorización previa obligatoria, importe manipulado rechazado, captura única, pago ejecutado y reserva confirmada (simulado).');
+ assert.equal(again.body.received,205);assert.equal(counts.captures,capturesBefore+1);
+ console.log('2. '+method+': orden íntegra US$205, autorización previa obligatoria, importe manipulado rechazado, captura única, pago ejecutado y reserva confirmada (simulado).');
 }
 assert.equal(counts.orders,2);assert.equal(counts.captures,2);assert.equal(rows.length,3);
 assert(rows.every(r=>r.whatsapp_notice==='declined'));

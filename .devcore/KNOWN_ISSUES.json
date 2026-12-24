@@ -132,8 +132,8 @@
     },
     {
       "id": "PRECIOS-BAYAHIBE",
-      "descripcion": "La restriccion beditour_pricing no acepta los importes que calcula create-reservation en Bayahibe (Saona y VIP +30, Catalina +40 o sin suplemento al muelle) ni Saona desde Santo Domingo por cuenta propia: esas reservas fallan al guardar. Comprobado con inserciones revertidas. Falta autorizacion del propietario para corregirlo.",
-      "estado": "Abierta"
+      "descripcion": "La restriccion beditour_pricing no acepta los importes que calcula create-reservation en Bayahibe (Saona y VIP +30, Catalina +40 o sin suplemento al muelle) ni Saona desde Santo Domingo por cuenta propia: esas reservas fallan al guardar. Comprobado con inserciones revertidas. Falta autorizacion del propietario para corregirlo. Corregido con la migracion 20261224233000 el 24-dic-2026.",
+      "estado": "Resuelta"
     }
   ],
   "ultima_revision_samana": {
