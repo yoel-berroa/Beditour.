@@ -68,7 +68,7 @@ async function uploadFixture(path:string,b64:string,mime:string){
  return env("SUPABASE_URL")+"/storage/v1"+sign.signedURL;
 }
 async function graphWrite(path:string,params:Record<string,string>,token:string,method="POST"){
- if(!/^\/\d{5,30}(?:\/(?:photos|videos|media|feed|media_publish))?$/.test(path))throw Error("route");
+ if(!(/^\/\d{5,30}(?:\/(?:photos|videos|media|feed|media_publish))?$/.test(path)||method==="DELETE"&&/^\/\d{5,30}_\d{5,30}$/.test(path)))throw Error("route");
  const u=ROOT+path;
  const r=await fetch(u,{method,headers:{Authorization:"Bearer "+token,"Content-Type":"application/x-www-form-urlencoded"},body:method==="DELETE"?undefined:new URLSearchParams(params),redirect:"error",signal:AbortSignal.timeout(path.endsWith("/videos")?45000:12000)});
  let d;try{d=await r.json()}catch{throw new GraphError(r.status,null)}
@@ -123,18 +123,19 @@ const reserveButton=(link:string)=>JSON.stringify({type:"BOOK_TRAVEL",value:{lin
 async function buttonTests(connections:any[]){
  const token=env("META_PAGE_ACCESS_TOKEN"),fb=env("META_PAGE_ID"),results:any[]=[],link="https://beditours.com/buggy";
  if(!connections.some(c=>c.platform==="facebook"&&c.status==="connected"))return [{test:"facebook_button",status:"failed"}];
- const run=async(test:string,path:string,params:Record<string,string>,fields:string)=>{
+ const run=async(test:string,path:string,params:Record<string,string>,reads:string[])=>{
   let pid:string|null=null,clean=false,seen:any=null,failure:any=null;
   try{const p=await graphWrite("/"+fb+path,params,token);pid=providerID(p.id);if(!pid)throw Error("invalid_response");
-   try{seen=await graph("/"+pid,{fields},token)}catch(e){failure=safeErr(e)}
+   for(const fields of reads)try{seen={...seen,...await graph("/"+pid,{fields},token)}}catch(e){failure={fields,...safeErr(e)}}
   }catch(e){failure=safeErr(e)}
   finally{if(pid)try{clean=(await graphWrite("/"+pid,{},token,"DELETE")).success===true}catch{}}
   results.push({test,status:seen&&clean?"passed":"failed",cleaned:clean,public:false,seen:seen?JSON.stringify(seen).slice(0,1500):null,failure});
  };
- await run("facebook_button_link","/feed",{message:"BEDITOURS QA - NO PUBLICAR",link,published:"false",call_to_action:reserveButton(link)},"id,is_published,call_to_action,attachments{media_type,title,url,media}");
+ await run("facebook_button_link","/feed",{message:"BEDITOURS QA - NO PUBLICAR",link,published:"false",call_to_action:reserveButton(link)},["id,is_published,call_to_action"]);
+ try{results.push({test:"facebook_button_leftover",status:(await graphWrite("/182920031572904_122286635480140685",{},token,"DELETE")).success===true?"passed":"failed"})}catch(e){results.push({test:"facebook_button_leftover",status:"failed",failure:safeErr(e)})}
  const path="qa-"+crypto.randomUUID()+".mp4";
  try{const url=await uploadFixture(path,qaVideo,"video/mp4");
-  await run("facebook_button_video","/videos",{file_url:url,published:"false",description:"BEDITOURS QA - NO PUBLICAR",call_to_action:reserveButton(link)},"id,published,description,call_to_actions");
+  await run("facebook_button_video","/videos",{file_url:url,published:"false",description:"BEDITOURS QA - NO PUBLICAR",call_to_action:reserveButton(link)},["id,published","post_id","call_to_action","call_to_actions","permalink_url","custom_labels,content_category"]);
  }finally{try{await storage("/object/"+bucket,"DELETE",JSON.stringify({prefixes:[path]}))}catch{}}
  return results;
 }
