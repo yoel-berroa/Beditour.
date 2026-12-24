@@ -1,4 +1,4 @@
--- La entrega indica la página de la excursión y el origen del archivo, para el botón de Facebook y la historia.
+-- La entrega indica la página de la excursión y el origen del archivo, para el botón de Facebook.
 do $m$
 declare f text:=pg_get_functiondef('public.beditour_social_delivery(uuid,text,jsonb)'::regprocedure); old text:=$a$'mime',m.mime,'attempts'$a$;
 begin

@@ -1,4 +1,4 @@
-// Botón de Facebook, texto de Instagram e historia lista. Todo simulado: no llama a Meta ni a Telegram.
+// Botón de Facebook y texto de Instagram. Todo simulado: no llama a Meta ni a Telegram.
 import assert from "node:assert/strict";
 const env={SUPABASE_URL:"https://project.invalid",SUPABASE_SERVICE_ROLE_KEY:"qa",META_PAGE_ACCESS_TOKEN:"qa",META_PAGE_ID:"182920031572904",META_INSTAGRAM_ID:"17841463630698587",TELEGRAM_BOT_TOKEN:"12345678:"+"a".repeat(35),TELEGRAM_CHAT_ID:"123456"};
 let handler,queue=[],writes=[],saves=[],tg=[],reject=null,storage=true;
@@ -25,8 +25,8 @@ await run({...fb,path:null,mime:null,origin:null,caption:"Aviso sin enlace"});as
 reject=[400,100];await run(fb);assert.deepEqual(writes.map(w=>w[0]),["feed","photos"]);assert.equal(saves.at(-1).state,"published");
 reject=[500,1];await run(fb);assert.deepEqual(writes.map(w=>w[0]),["feed"],"un fallo dudoso no se repite");assert.equal(saves.at(-1).state,"review");reject=null;
 const ig={...fb,platform:"instagram",caption:"Hola\nReserva en Beditours.com o escríbenos",container_id:null};
-await run(ig);assert.match(writes[0][1].caption,/Beditours\.com \(enlace en el perfil\) o/);assert.equal(tg.length,0);
-await run({...ig,caption:"Book at Beditours.com (link in bio) or"});assert.equal(writes[0][1].caption,"Book at Beditours.com (link in bio) or");
-await run({...ig,container_id:"1234567"});assert.equal(saves.at(-1).state,"published");assert.equal(tg.length,1);const key=JSON.parse(tg[0][1].get("reply_markup")).inline_keyboard[0][0];assert.equal(key.copy_text.text,url.replace("facebook","instagram"));assert.ok(key.copy_text.text.length<=256&&tg[0][1].get("caption").includes(key.copy_text.text));
-storage=false;await run({...ig,container_id:"1234567"});assert.equal(saves.at(-1).state,"published","si Telegram o el archivo fallan, la publicación sigue contada");assert.equal(tg.length,0);
-console.log("Botón de Facebook, perfil de Instagram e historia lista correctos");
+await run({...ig,caption:"Hola\n\nReserva en Beditours.com\n#Samana #Beditours"});assert.equal(writes[0][1].caption,"Hola\n\nReserva en Beditours.com\n\n👉 Para reservar, entra a nuestro perfil y toca el enlace de nuestra página.\n#Samana #Beditours");
+await run({...ig,language:"en",caption:"Hi"});assert.equal(writes[0][1].caption,"Hi\n\n👉 To book, visit our profile and tap the link to our website.");
+await run({...ig,caption:"a".repeat(2190)});assert.equal(writes[0][1].caption.length,2190);
+await run({...ig,container_id:"1234567"});assert.equal(saves.at(-1).state,"published");assert.equal(tg.length,0);
+console.log("Botón de Facebook y perfil de Instagram correctos");

@@ -276,15 +276,12 @@ async function publishFacebook(d:any,url:string,fb:string,token:string){
  if(url){const photo=()=>graphWrite("/"+fb+"/photos",{url,published:"true",caption:d.caption},token);return ["generated_graphic","edited_photo"].includes(d.origin)?orPlain(card,photo):photo()}
  return inCaption.test(d.caption)?orPlain(card,()=>graphWrite("/"+fb+"/feed",{message:d.caption},token)):graphWrite("/"+fb+"/feed",{message:d.caption},token);
 }
-// En Instagram los enlaces del texto no se pueden tocar: se indica el del perfil.
-const profileCaption=(c:string)=>c.replace(/(Reserva en Beditours\.com)(?! \()/i,"$1 (enlace en el perfil)").replace(/(Book at Beditours\.com)(?! \()/i,"$1 (link in bio)");
-// Meta no permite poner el botón de enlace en historias automáticas: el propietario recibe el archivo y el enlace listos.
-async function storyToOwner(d:any){
- const link=postLink({...d,caption:""});if(!link||!d.path)return false;
- try{
-  const r=await fetch(await originalURL(d.path),{signal:AbortSignal.timeout(20000),redirect:"error"});if(!r.ok)return false;
-  return await sendToOwner(new Uint8Array(await r.arrayBuffer()),d.mime==="video/mp4",link,"📖 Historia lista para Instagram y Facebook\n\n1. Guarda este archivo.\n2. Toca «Copiar enlace».\n3. En Instagram, crea la historia y toca Stickers → Enlace.\n4. Pega el enlace, escribe «Reservar» como texto y publica.",[[{text:"📋 Copiar enlace",copy_text:{text:link}}]]);
- }catch{return false}
+// En Instagram los enlaces del texto no se pueden tocar: la descripción manda al enlace del perfil, antes de las etiquetas.
+function profileCaption(d:any){
+ const line=d.language==="en"?"👉 To book, visit our profile and tap the link to our website.":"👉 Para reservar, entra a nuestro perfil y toca el enlace de nuestra página.";
+ const c=String(d.caption||"").replace(inCaption,"");if(c.includes(line))return c;
+ const at=c.search(/\n+#[^\n]*\s*$/),full=at<0?c+"\n\n"+line:c.slice(0,at)+"\n\n"+line+c.slice(at);
+ return full.length<=2200?full:c;
 }
 async function publishDue(ticket:string){
  const result:any[]=[],token=env("META_PAGE_ACCESS_TOKEN"),fb=env("META_PAGE_ID"),ig=env("META_INSTAGRAM_ID");
@@ -306,7 +303,7 @@ async function publishDue(ticket:string){
     if(!d.container_id){
      const url=await originalURL(d.path);
      if(!await permit()){await save("approved");continue;}
-     const a=await graphWrite("/"+ig+"/media",d.mime==="video/mp4"?{video_url:url,media_type:"REELS",caption:profileCaption(d.caption)}:{image_url:url,caption:profileCaption(d.caption)},token);
+     const a=await graphWrite("/"+ig+"/media",d.mime==="video/mp4"?{video_url:url,media_type:"REELS",caption:profileCaption(d)}:{image_url:url,caption:profileCaption(d)},token);
      const cid=id(a.id);if(!cid)throw Error("container_id");
      await save("processing",{container_id:cid});result.push({platform:d.platform,status:"processing"});continue;
     }
@@ -319,8 +316,7 @@ async function publishDue(ticket:string){
    if(!knownId)throw Error("provider_id");
    const v=await graph("/"+knownId,{fields:"id"},token);
    if(providerID(v.id)!==knownId)throw Error("verify");
-   await save("published",{provider_id:knownId});const row:any={platform:d.platform,status:"published"};result.push(row);
-   if(d.platform==="instagram")row.story_sent=await storyToOwner(d);
+   await save("published",{provider_id:knownId});result.push({platform:d.platform,status:"published"});
   }catch(e){
    try{await save("review",{provider_id:knownId,error:"Resultado no confirmado; revisar antes de reintentar"})}catch{}
    result.push({platform:d.platform,status:"review",failure:safeErr(e)});
