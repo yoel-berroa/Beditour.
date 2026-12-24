@@ -9793,6 +9793,27 @@
       "it": "Consigliato da Meta AI",
       "de": "Empfehlung von Meta AI"
     },
+    "taxi": {
+      "en": "taxi",
+      "fr": "taxi",
+      "pt": "táxi",
+      "it": "taxi",
+      "de": "Taxi"
+    },
+    "taxis": {
+      "en": "taxis",
+      "fr": "taxis",
+      "pt": "táxis",
+      "it": "taxi",
+      "de": "Taxis"
+    },
+    "ida y vuelta, incluido en el total": {
+      "en": "round trip, included in the total",
+      "fr": "aller-retour, inclus dans le total",
+      "pt": "ida e volta, incluído no total",
+      "it": "andata e ritorno, incluso nel totale",
+      "de": "Hin- und Rückfahrt, im Gesamtpreis enthalten"
+    },
     "Otra opción": {
       "en": "Other",
       "fr": "Autre",
