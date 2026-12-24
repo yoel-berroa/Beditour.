@@ -1,5 +1,9 @@
 # Historial DEV CORE
 
+- 2026-12-23 · Pagos en línea: el cliente declara de quién es la tarjeta y acepta las condiciones; se compara el nombre de PayPal con la reserva. Pago sospechoso o con tarjeta ajena: se retiene (AUTHORIZE), el dueño verifica en /verificar (función identidad; la foto solo pasa a Telegram y se borra al decidir) y se cobra o suelta desde el bot. Plazo: 1 hora antes de la recogida, máximo 48 h. Pendiente: probar la retención con un pago real.
+- 2026-12-23 · Reclamaciones y contracargos: lectura de PayPal Disputes cada 30 min con el Cron existente; aviso por Telegram con datos y PDF de pruebas. /prueba CÓDIGO.
+- 2026-12-23 · Confirmación del cliente el día de la excursión (/confirmar, función excursion-checkin): correo automático, enlace de WhatsApp preparado, conteo y resumen a las 18:00. /verificados.
+- 2026-12-23 · Recogida: hora exacta desde Telegram (/hora), se puede cambiar, mensaje para el cliente en 6 idiomas. Pruebas: tests/titular*.mjs, tests/verificacion.*, tests/titular.sql.
 - 2026-12-23 · Guía nueva: /guia-ballenas-samana-desde-punta-cana (fechas, precios con y sin ballenas, plan del día y normas), en 6 idiomas, con tarjeta, registro y sitemap.
 - 2026-12-23 · Buggy: los tres turnos se muestran abiertos, cada uno con su rango de recogida, en lugar del menú desplegable (6 idiomas).
 - 2026-12-23 · Videos: Samaná con el recorrido completo (Cañitas, motomarán, ballenas, safari, rancho, cascada, Cayo Levantado); Saona VIP en el orden de la ficha. Una versión corregida reemplaza a la pendiente y conserva su fecha; cola para no perder videos.

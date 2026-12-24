@@ -40,6 +40,7 @@ globalThis.fetch=async(url,opts={})=>{
    const dow=new Date(obj.p_date+'T00:00:00Z').getUTCDay();
    return response({reason:available?null:'schedule'});
   }
+  if(u.pathname.endsWith('/rpc/beditour_payer'))return Response.json({allow:true});
   if(u.pathname.endsWith('/rpc/beditour_payable')){
    return response(available&&rows.some(r=>r.paypal_link===obj.p_link&&r.payment_status==='pending'));
   }
@@ -101,9 +102,9 @@ for(const method of ['cash','card','paypal']){
  // PayPal: se paga al reservar, con el turno sin confirmar. Tarjeta: se paga después de confirmarlo.
  if(method==='paypal')r.dolphin.state='requested';
  else{r.reservation_status='confirmed';r.dolphin.state='confirmed';r.dolphin.final='5';}
- const first=await call(payment,{action,link}),order=first.body.order;
+ const first=await call(payment,{action,link,accept:true,owner:'own',statement:'Acepto el pago y la política de cancelación (prueba).'}),order=first.body.order;
  assert.equal(first.status,200);assert.equal(first.body.deposit,false);assert.equal(first.body.amount,475);
- assert.equal((await call(payment,{action,link})).body.order,order);
+ assert.equal((await call(payment,{action,link,accept:true,owner:'own',statement:'Acepto el pago y la política de cancelación (prueba).'})).body.order,order);
  const paypal=orders.get(order);
  assert.deepEqual(paypal.purchase_units[0].amount,{currency_code:'USD',value:'475.00'});
  paypal.status='APPROVED';
