@@ -16,14 +16,14 @@ begin
  -- Cara para mañana: basta la conformidad
  l:=pg_temp.nueva('Leo','l@example.invalid',1,500,'own');a:=pg_temp.pago(l,'ORDEN00004','Leo',true);assert not (a->>'allow')::boolean and not (a->>'friend')::boolean;
  a:=public.beditour_payer(jsonb_build_object('op','hold','link',l,'order','ORDEN00004','held',true,'auth','RET1','amount',500));
- assert (a->>'until')::timestamptz=now()+interval '1 hour','una hora';
+ assert (a->>'until')::timestamptz=now()+interval '2 hours','dos horas';
  a:=public.beditour_identity(jsonb_build_object('op','read','token',a->>'token'));assert not (a->>'photo')::boolean and (a->>'open')::boolean,'sin foto';
  insert into bt_notify.contact(booking,pickup_time) values((select id from public.beditour_reservations where paypal_link=l),'08:20');
  -- Poner la hora no cambia el plazo
  update bt_notify.contact set pickup_time='09:45' where booking=(select id from public.beditour_reservations where paypal_link=l);
  select reference into ref from public.beditour_reservations where paypal_link=l;
  a:=public.bt_notify_pickup(jsonb_build_object('ref',ref));assert a->>'time'='09:45:00' and a->>'old'='08:20:00','cambio de hora';
- assert (a->>'limit')::timestamptz=now()+interval '1 hour','la recogida no mueve el plazo';
+ assert (a->>'limit')::timestamptz=now()+interval '2 hours','la recogida no mueve el plazo';
  update bt_notify.contact set pickup_time='09:45' where booking=(select id from public.beditour_reservations where paypal_link=l);
  assert (select count(*) from bt_notify.jobs j join public.beditour_reservations q on q.id=j.booking where q.reference=ref and payload->>'kind'='id_request')=1,'un solo correo';
  -- Pareja, familiar...: siempre enlace, aunque el nombre coincida
@@ -32,6 +32,10 @@ begin
  -- Nombres distintos en pocos días
  l:=pg_temp.nueva('Sol','s@example.invalid',9,130,'own');perform pg_temp.pago(l,'ORDEN00005','Uno',false);l:=pg_temp.nueva('Sol','S@example.invalid',9,130,'own');
  a:=pg_temp.pago(l,'ORDEN00006','Sol',true);assert not (a->>'allow')::boolean and (select reasons='{several}' from bt_notify.payer_checks where order_id='ORDEN00006'),'varios';
+ -- Plazos, con la hora de pago en RD
+ assert (select bool_and(bt_notify.verify_until(z.e::date,z.pay::timestamptz)=z.want::timestamptz) from (values
+  ('2027-01-11','2027-01-10 20:40-04','2027-01-10 22:40-04'),('2027-01-11','2027-01-10 23:50-04','2027-01-11 01:50-04'),('2027-01-10','2027-01-10 07:00-04','2027-01-10 09:00-04'),
+  ('2027-01-12','2027-01-10 20:40-04','2027-01-11 20:00-04'),('2027-01-13','2027-01-10 09:00-04','2027-01-12 09:00-04'),('2027-01-13','2027-01-10 20:40-04','2027-01-12 20:00-04'),('2027-03-01','2027-01-10 20:40-04','2027-01-12 20:40-04')) z(e,pay,want)),'plazos';
  -- Recorrido completo
  l:=pg_temp.nueva('Mar','m@example.invalid',9,130,'own');perform pg_temp.pago(l,'ORDEN00007','Pedro',false);
  for i in 1..2 loop a:=public.beditour_payer(jsonb_build_object('op','hold','link',l,'order','ORDEN00007','held',true,'auth','RET2','amount',130));end loop;

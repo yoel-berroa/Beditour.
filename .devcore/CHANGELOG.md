@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-23 · Plazo para verificar según la fecha: 2 horas si la excursión es hoy o mañana; después, hasta las 8:00 PM del día anterior, con máximo 48 horas.
 - 2026-12-23 · Verificación del pago: plazo de 1 hora desde que se retiene, para decidir antes de contratar el transporte; ya no depende de la recogida. Recordatorio al titular a los 15 minutos de la respuesta.
 - 2026-12-23 · /verificar: el cliente elige pasaporte, cédula o licencia; el tipo sale en Telegram y en la prueba. No se guarda el número ni la foto.
 - 2026-12-23 · Check-in: la lista de quienes faltan muestra nombre, hotel y número de personas, con el total de personas (avisos, /verificados y resumen).
