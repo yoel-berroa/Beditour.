@@ -14,6 +14,15 @@ export function parseDate(text,now=new Date()){
  const year=Number(today.slice(0,4)),first=make(year);
  return first&&first>=today?first:make(year+1);
 }
+// Hora de recogida: 6:45, 6:45 AM, 7 am, 645, 13:10. De 1 a 4 sin AM ni PM es dudosa y se vuelve a preguntar.
+export function parseTime(text){
+ const m=String(text||"").trim().toLowerCase().replace(/\s+/g," ").match(/^(\d{1,2})(?:[:. h]?(\d{2}))?(?: ?h)?(?: ?(a|p)\.? ?m\.?)?$/);
+ if(!m||!m[2]&&!m[3])return null;
+ let h=Number(m[1]);const min=Number(m[2]||0);
+ if(min>59||h>23||m[3]&&(h<1||h>12)||!m[3]&&h>0&&h<5)return null;
+ if(m[3])h=h%12+(m[3]==="p"?12:0);
+ return String(h).padStart(2,"0")+":"+String(min).padStart(2,"0");
+}
 export const weekday=s=>new Date(s+"T00:00:00Z").toLocaleDateString("es-DO",{weekday:"short",timeZone:"UTC"}).replace(".","");
 const day=s=>String(s||"").split("-").reverse().join("/");
 const usd=n=>"US$"+Number(n).toLocaleString("en-US");

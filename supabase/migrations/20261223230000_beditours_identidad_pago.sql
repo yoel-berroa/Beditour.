@@ -95,6 +95,9 @@ begin
   for c in update bt_notify.payer_checks set settled='failed' where held and decision is not null and settled is null and tries>=12 returning * loop perform bt_notify.payer_job(c.id,'id_failed','telegram');end loop;
   return out;
  end if;
+ if p->>'op'='limit' then
+  return (select to_jsonb(x.deadline) from bt_notify.payer_checks x join public.beditour_reservations q on q.id=x.booking where q.reference=p->>'ref' and x.told in ('hold','remind') and x.decision is null and not x.paid order by x.created desc limit 1);
+ end if;
  if p->>'choice' not in ('ok','no') then return null;end if;
  -- Una sola decisión: después se mueve dinero.
  update bt_notify.payer_checks set decision=p->>'choice',decided=now() where id=(p->>'id')::uuid and not paid and decision is null returning * into c;
@@ -127,6 +130,24 @@ begin
   'state',case when c.paid or c.settled='charged' then 'charged' when c.decision='ok' then 'approved' when c.expired then 'expired' when c.decision='no' then 'rejected' end)
   ||case when p->>'op'='claim' then jsonb_build_object('payer',c.payer,'total',r.total_usd,'reasons',c.reasons,'country',c.country) else '{}' end;
 end $f$;
+
+-- Al registrar la hora de recogida (Telegram o panel) se ajusta el plazo pendiente y se avisa al cliente si aún no respondió.
+create function bt_notify.pickup_changed() returns trigger language plpgsql security definer set search_path to '' as $f$
+declare c bt_notify.payer_checks; r public.beditour_reservations; d timestamptz;
+begin
+ select * into r from public.beditour_reservations where id=new.booking;
+ for c in select * from bt_notify.payer_checks where booking=new.booking and told in ('hold','remind') and decision is null and not paid for update loop
+  d:=least(c.created+interval '48 hours',greatest(now()+interval '30 minutes',bt_notify.pickup_at(r)-interval '1 hour'));
+  if d is distinct from c.deadline then
+   update bt_notify.payer_checks set deadline=d,told='hold' where id=c.id;
+   if c.photo_at is null then perform bt_notify.payer_job(c.id,'id_request','client');end if;
+  end if;
+ end loop;
+ return null;
+exception when others then raise warning 'pickup: %',sqlerrm;return null;
+end $f$;
+revoke all on function bt_notify.pickup_changed() from public,anon,authenticated;
+create trigger bt_pickup_changed after update of pickup_time on bt_notify.contact for each row when (new.pickup_time is distinct from old.pickup_time) execute function bt_notify.pickup_changed();
 
 create function bt_notify.identity_expire() returns void language plpgsql security definer set search_path to '' as $f$
 declare c bt_notify.payer_checks;

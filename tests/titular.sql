@@ -20,6 +20,12 @@ begin
  a:=public.beditour_identity(jsonb_build_object('op','read','token',a->>'token'));assert not (a->>'photo')::boolean and (a->>'open')::boolean,'sin foto';
  assert (select bool_and((bt_notify.pickup_at(q) at time zone 'America/Santo_Domingo')::time=w) from (select (jsonb_populate_record(r,v)).*,w from public.beditour_reservations r,(values('{"buggy_shift":3}'::jsonb,time '13:10'),('{"dolphin":{"requested":"1","offer":"3","route":{"slots":{"1":["07:35"],"3":["09:35"]}}}}','09:35'),('{}','06:30')) z(v,w) where r.paypal_link=l) x, lateral (select x.id) y, lateral (select jsonb_populate_record(null::public.beditour_reservations,to_jsonb(x)) q) z),'recogidas';
  insert into bt_notify.contact values((select id from public.beditour_reservations where paypal_link=l),'08:20');assert (select (bt_notify.pickup_at(r) at time zone 'America/Santo_Domingo')::time='08:20' from public.beditour_reservations r where paypal_link=l),'registrada';
+ -- Poner la hora mueve el límite y avisa una vez
+ update bt_notify.contact set pickup_time='09:45' where booking=(select id from public.beditour_reservations where paypal_link=l);
+ select reference into ref from public.beditour_reservations where paypal_link=l;
+ assert (public.bt_notify_payer(jsonb_build_object('op','limit','ref',ref))#>>'{}')::timestamptz=((now() at time zone 'America/Santo_Domingo')::date+1+time '08:45') at time zone 'America/Santo_Domingo','límite nuevo';
+ update bt_notify.contact set pickup_time='09:45' where booking=(select id from public.beditour_reservations where paypal_link=l);
+ assert (select count(*) from bt_notify.jobs j join public.beditour_reservations q on q.id=j.booking where q.reference=ref and payload->>'kind'='id_request')=2,'un correo por cambio';
  -- Pareja, familiar...: siempre enlace, aunque el nombre coincida
  foreach f in array array['friend','family','partner','other'] loop
   l:=pg_temp.nueva('B'||f,f||'@example.invalid',9,130,f);a:=pg_temp.pago(l,'ORDEN'||f,'B'||f,true);assert not (a->>'allow')::boolean and (a->>'friend')::boolean,f;end loop;

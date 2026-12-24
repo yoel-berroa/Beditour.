@@ -1,7 +1,7 @@
 import {read,report,periods,MissingToken} from "./visitas.ts";
 import {bookingLines,bookingReport} from "./embudo.ts";
 import {email as reviewEmail,whatsappLink} from "./reviews.ts";
-import {privates,parseDate,weekday} from "./privadas.ts";
+import {privates,parseDate,parseTime,weekday} from "./privadas.ts";
 import {sendPdf} from "./disputas.ts";
 import {payerWhatsapp} from "./titular.ts";
 import {status as checkinStatus,proof} from "./verificacion.ts";
@@ -406,12 +406,23 @@ async function handle(u){
   if(["vessel","vessela","newdate"].includes(target.op))return boats.answer(target.ref,m.text,target.op);
   if(target.op==="dfdate")return dolphinDay(target.ref,parseDate(m.text));
   try{
+   if(target.op==="time"){
+    const at=parseTime(m.text);
+    if(!at){
+     const r=await say(target.ref+" · No entendí la hora. Responde a este mensaje con AM o PM. Ejemplo: 6:45 AM",{force_reply:true});
+     if(r.data.result?.message_id)await bot({op:"prompt",id:r.data.result.message_id,key:"time",ref:target.ref});
+     return;
+    }
+    await manage({...target,value:at});
+    const limit=await db("payer",{p:{op:"limit",ref:target.ref}}).catch(()=>null);
+    return say("✅ Recogida registrada: "+clock(at)+" · "+target.ref+(limit?"\nEl cliente tiene hasta el "+new Date(limit).toLocaleString("es-DO",{timeZone:"America/Santo_Domingo",day:"2-digit",month:"2-digit",hour:"numeric",minute:"2-digit"})+" para verificar su pago. Si no ha respondido, le mandamos el nuevo límite por correo.":""));
+   }
    await manage({...target,value:m.text});
    return say("Guardado · "+target.ref+" · "+m.text.trim().slice(0,200));
   }catch{return say("No se guardó. Pulsa otra vez el botón y verifica el formato de la hora o del punto de encuentro.")}
  }
  const command=(m.text||"").split(/[ @]/)[0].toLowerCase();
- const [k,arg,extra]=String(q?.data||({"/verificados":"checkin","/visitas":"traffic","/privadas":"private","/trafico":"traffic","/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore","/control":"control"})[command]||"menu").split(":");
+ const [k,arg,extra]=String(q?.data||({"/verificados":"checkin","/hora":"missing","/visitas":"traffic","/privadas":"private","/trafico":"traffic","/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore","/control":"control"})[command]||"menu").split(":");
  if(k==="df"&&/^BED-[A-F0-9]{12}$/.test(arg)&&/^(approve|reject|list|slot[1235]|yes[1235]|confirm|close|days|write|d20\d{6}[1235B]?|y20\d{6}[1235B])[.][0-9]{1,8}$/.test(extra||"")){
   const [action,revision]=extra.split("."),rev=Number(revision);
   const run=(op,slot=null)=>db("dolphin",{p:{op,slot,rev,ref:arg}});
@@ -553,9 +564,13 @@ async function handle(u){
   if(k==="contact"){await manage({op:"contact",ref:arg});return say("✅ Contacto registrado · "+arg)}
   if(k==="detail"){
    const data=await manage({op:"record",ref:arg}),c=data.contact;
-   return say([arg,"Contacto: "+time(c?.contacted),"Recogida: "+(c?.pickup_time?.slice(0,5)||"pendiente"),"Punto: "+(c?.meeting||"pendiente")].join("\n"),[[{text:"Ver reserva completa",url:panel+"?reserva="+arg}],[cb("Contactado","contact:"+arg),cb("Hora","time:"+arg),cb("Punto","meeting:"+arg)],[cb("🧾 Prueba de servicio","proof:"+arg)],back]);
+   return say([arg,"Contacto: "+time(c?.contacted),"Recogida: "+(c?.pickup_time?clock(c.pickup_time):"pendiente"),"Punto: "+(c?.meeting||"pendiente")].join("\n"),[[{text:"Ver reserva completa",url:panel+"?reserva="+arg}],[cb("Contactado","contact:"+arg),cb("Hora","time:"+arg),cb("Punto","meeting:"+arg)],[cb("🧾 Prueba de servicio","proof:"+arg)],back]);
   }
-  const r=await say(arg+" · "+(k==="time"?"Responde a este mensaje con la hora local en formato HH:MM de 24 horas.":"Responde a este mensaje con el punto de encuentro definitivo (2–200 caracteres)."),{force_reply:true});
+  if(k==="time"){
+   const x=await db("dolphin",{p:{op:"details",ref:arg}}).catch(()=>null),d=x?.details,slot=d&&(d.final||d.offer||d.requested);
+   if(slot)return say("🐬 "+arg+" · La recogida de delfines ya es exacta: "+clock(d.route.slots[slot][0])+". Para cambiarla, propón otro turno.");
+  }
+  const r=await say(arg+" · "+(k==="time"?"Responde a este mensaje con la hora exacta de recogida. Ejemplo: 6:45 AM":"Responde a este mensaje con el punto de encuentro definitivo (2–200 caracteres)."),{force_reply:true});
   if(r.data.result?.message_id)await bot({op:"prompt",id:r.data.result.message_id,key:k,ref:arg});
   return;
  }

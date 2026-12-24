@@ -4,7 +4,8 @@ const env={SUPABASE_URL:'https://t.invalid',SUPABASE_SERVICE_ROLE_KEY:'k',TELEGR
 globalThis.Deno={env:{get:k=>env[k]},serve:f=>{handler=f}};
 globalThis.fetch=async(url,o)=>{const op=url.split('/').pop(),b=JSON.parse(o.body);calls.push(op);
  if(op==='paypal-live'){assert.deepEqual(b,{action:'status',link:'L'});return live}
- if(op==='bt_notify_payer')return Response.json(data);if(op==='bt_notify_bot')return Response.json(true);
+ if(op==='bt_notify_payer')return Response.json(data);if(op==='bt_notify_bot')return Response.json(b.p.op==='answer'?{ref:'BED-AAAAAAAAAAAA',op:'time'}:true);
+ if(op==='bt_notify_manage'){calls.push(b.p.value);return Response.json(true)}
  if(op==='sendMessage')said.push(b.text);return Response.json({ok:true,result:{message_id:1}})};
 await import('../.github/beditours-notifications/operations.ts');
 const secret=createHash('sha256').update('beditours-webhook-v1:'+env.TELEGRAM_BOT_TOKEN+':k').digest('hex'),id='11111111-1111-4111-8111-111111111111';
@@ -17,4 +18,10 @@ live=new Response('x',{status:500});assert.match(await press('no'),/Estoy soltan
 assert.match(await press('no',{fresh:false,decision:'ok'}),/Ya lo habías aprobado/);assert(!calls.includes('paypal-live'));
 assert.match(await press('ok',{held:false}),/Todavía no se ha cobrado/);assert(!calls.includes('paypal-live'));
 await press('ok',{},999);assert(!calls.includes('bt_notify_payer'));
+// Hora de recogida
+const {parseTime}=await import('../.github/beditours-notifications/privadas.ts');
+for(const [t,v] of [['6:45','06:45'],['6:45 AM','06:45'],['7 am','07:00'],['645','06:45'],['1:10 p. m.','13:10'],['13:10','13:10'],['12:05 pm','12:05'],['12:05 am','00:05'],['06:45','06:45'],['1:10',null],['25:00',null],['7',null],['6:75',null],['mañana',null],['14 pm',null]])assert.equal(parseTime(t),v,t);
+async function reply(text,limit){said=[];calls=[];data=limit;await handler(new Request('https://t.invalid/f',{method:'POST',headers:{'X-Telegram-Bot-Api-Secret-Token':secret},body:JSON.stringify({update_id:u++,message:{message_id:6,text,chat:{id:12345678,type:'private'},from:{id:12345678},reply_to_message:{message_id:5,from:{is_bot:true}}}})}));return said.join('\n')}
+assert.match(await reply('6:45 am','2026-12-24T09:45:00Z'),/registrada: 6:45 AM[\s\S]*5:45/);assert(calls.includes('06:45'));
+assert(!/verificar/.test(await reply('6:45 am',null)));assert.match(await reply('1:10',null),/AM o PM/);assert(!calls.includes('bt_notify_manage'));
 console.log('Decisión del pago retenido desde Telegram OK');
