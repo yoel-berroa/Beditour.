@@ -21,6 +21,7 @@ const fb={id,platform:"facebook",route:"/samana",path:path+".jpg",mime:"image/jp
 await run(fb);assert.equal(writes[0][0],"feed");assert.equal(writes[0][1].link,url);assert.deepEqual(JSON.parse(writes[0][1].call_to_action),{type:"BOOK_TRAVEL",value:{link:url}});assert.equal(writes[0][1].message,"Samaná\n#Beditours");assert.equal(saves.at(-1).state,"published");assert.equal(tg.length,0);
 await run({...fb,mime:"video/mp4",path:path+".mp4",origin:"generated_reel"});assert.equal(writes[0][0],"videos");assert.ok(!writes[0][1].call_to_action);assert.ok(writes[0][1].description.includes(url));
 await run({...fb,origin:"owner"});assert.equal(writes[0][0],"photos");assert.equal(writes.length,1);
+await run({...fb,path:null,mime:null,origin:null});assert.equal(writes[0][0],"feed");assert.equal(writes[0][1].link,url);assert.ok(writes[0][1].call_to_action);assert.ok(!writes[0][1].message.includes("https://"));
 await run({...fb,path:null,mime:null,origin:null,caption:"Aviso sin enlace"});assert.equal(writes[0][0],"feed");assert.ok(!writes[0][1].call_to_action);
 reject=[400,100];await run(fb);assert.deepEqual(writes.map(w=>w[0]),["feed","photos"]);assert.equal(saves.at(-1).state,"published");
 reject=[500,1];await run(fb);assert.deepEqual(writes.map(w=>w[0]),["feed"],"un fallo dudoso no se repite");assert.equal(saves.at(-1).state,"review");reject=null;
