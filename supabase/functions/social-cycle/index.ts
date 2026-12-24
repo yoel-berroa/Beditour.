@@ -1,6 +1,7 @@
 import { qaPhoto, qaVideo } from "./fixtures.ts";
 import { makeGraphic,renderDesign } from "./creative.ts";
 import { makeReel } from "./reel.ts";
+import { videoButtonTests } from "./boton.ts";
 // BEDITOURS SOCIAL AI 1.0: only database-minted tickets, no secrets in responses/logs.
 const env=(k:string)=>Deno.env.get(k)?.trim()||"";
 const ROOT="https://graph.facebook.com/v26.0";
@@ -123,12 +124,10 @@ const reserveButton=(link:string)=>JSON.stringify({type:"BOOK_TRAVEL",value:{lin
 async function buttonTests(connections:any[]){
  const token=env("META_PAGE_ACCESS_TOKEN"),fb=env("META_PAGE_ID"),results:any[]=[],link="https://beditours.com/buggy";
  if(!connections.some(c=>c.platform==="facebook"&&c.status==="connected"))return [{test:"facebook_button",status:"failed"}];
- const run=async(test:string,path:string,params:Record<string,string>,reads:string[],video=false)=>{
+ const run=async(test:string,path:string,params:Record<string,string>,reads:string[])=>{
   let pid:string|null=null,clean=false,seen:any=null,failure:any=null;
   try{const p=await graphWrite("/"+fb+path,params,token);pid=providerID(p.id);if(!pid)throw Error("invalid_response");
    for(const fields of reads)try{seen={...seen,...await graph("/"+pid,{fields},token)}}catch(e){failure={fields,...safeErr(e)}}
-   // En un video, el botón se lee en la publicación que lo contiene.
-   if(video&&id(seen?.post_id))try{seen.call_to_action=(await graph("/"+fb+"_"+seen.post_id,{fields:"id,call_to_action"},token)).call_to_action}catch(e){failure=safeErr(e)}
   }catch(e){failure=safeErr(e)}
   finally{if(pid)try{clean=(await graphWrite("/"+pid,{},token,"DELETE")).success===true}catch{}}
   results.push({test,status:seen?.call_to_action&&clean?"passed":"failed",cleaned:clean,public:false,seen:seen?JSON.stringify(seen).slice(0,1500):null,failure});
@@ -136,7 +135,7 @@ async function buttonTests(connections:any[]){
  await run("facebook_button_link","/feed",{message:"BEDITOURS QA - NO PUBLICAR",link,published:"false",call_to_action:reserveButton(link)},["id,is_published,call_to_action"]);
  const path="qa-"+crypto.randomUUID()+".mp4";
  try{const url=await uploadFixture(path,qaVideo,"video/mp4");
-  await run("facebook_button_video","/videos",{file_url:url,published:"false",description:"BEDITOURS QA - NO PUBLICAR",call_to_action:reserveButton(link)},["id,published,post_id"],true);
+  results.push(...await videoButtonTests(token,fb,"https://beditours.com/assets/saona/originales/piscina-natural.mp4",url,reserveButton(link)));
  }finally{try{await storage("/object/"+bucket,"DELETE",JSON.stringify({prefixes:[path]}))}catch{}}
  return results;
 }
