@@ -419,7 +419,7 @@ function card(r){
  if(r.vessel)field(dl,"Embarcación",r.vessel);
  if(r.availability)field(dl,"Anticipo del 40 %","US$"+r.total_usd*2/5);
  if(r.dolphin)dfCard(r,article,dl);
- if(r.found_via)field(dl,"Cómo nos encontró",({facebook:"Facebook",instagram:"Instagram",tiktok:"TikTok",friend:"Recomendación de un amigo",google:"Búsqueda en Google",maps:"Google Maps",chatgpt:"Recomendación de ChatGPT",claude:"Recomendación de Claude",other:"Otra opción"}[r.found_via]||r.found_via)+(r.found_note?": "+r.found_note:""));
+ if(r.found_via)field(dl,"Cómo nos encontró",({facebook:"Facebook",instagram:"Instagram",tiktok:"TikTok",friend:"Recomendación de un amigo",google:"Búsqueda en Google",maps:"Google Maps",chatgpt:"Recomendación de ChatGPT",claude:"Recomendación de Claude",perplexity:"Recomendación de Perplexity",gemini:"Recomendación de Gemini",other:"Otra opción"}[r.found_via]||r.found_via)+(r.found_note?": "+r.found_note:""));
  if(r.notes)field(dl,"Observaciones",r.notes,true);article.append(dl);
  const controls=mk("div","edit-controls"),res=selector("Estado de reserva",statuses,r.reservation_status),pay=selector("Estado del pago",payments,r.payment_status);if(reviewing)res.s.disabled=pay.s.disabled=true;else if(r.paypal_state==="paid"&&r.paypal_received_usd===r.total_usd)pay.s.disabled=true;const locked=r.dolphin?r.dolphin.state!=="confirmed":!!r.availability&&r.availability!=="secured";
  if(!locked){

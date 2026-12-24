@@ -9758,6 +9758,20 @@
       "it": "Consigliato da Claude",
       "de": "Empfehlung von Claude"
     },
+    "Recomendación de Perplexity": {
+      "en": "Perplexity recommendation",
+      "fr": "Recommandation de Perplexity",
+      "pt": "Recomendação do Perplexity",
+      "it": "Consigliato da Perplexity",
+      "de": "Empfehlung von Perplexity"
+    },
+    "Recomendación de Gemini": {
+      "en": "Gemini recommendation",
+      "fr": "Recommandation de Gemini",
+      "pt": "Recomendação do Gemini",
+      "it": "Consigliato da Gemini",
+      "de": "Empfehlung von Gemini"
+    },
     "Otra opción": {
       "en": "Other",
       "fr": "Autre",

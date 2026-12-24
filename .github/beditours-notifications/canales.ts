@@ -1,5 +1,5 @@
 // Resumen de «¿Cómo nos encontraste?»: reservas, pagos y dinero recibido por canal. Solo sumas, sin datos de clientes.
-export const channels={facebook:"Facebook",instagram:"Instagram",tiktok:"TikTok",friend:"Recomendación de un amigo",google:"Búsqueda en Google",maps:"Google Maps",chatgpt:"ChatGPT",claude:"Claude",other:"Otra opción",none:"Sin respuesta"};
+export const channels={facebook:"Facebook",instagram:"Instagram",tiktok:"TikTok",friend:"Recomendación de un amigo",google:"Búsqueda en Google",maps:"Google Maps",chatgpt:"ChatGPT",claude:"Claude",perplexity:"Perplexity",gemini:"Gemini",other:"Otra opción",none:"Sin respuesta"};
 export const spans={7:"Últimos 7 días",30:"Últimos 30 días",0:"Desde el inicio"};
 const money=n=>"US$"+Number(n||0).toLocaleString("en-US");
 const plural=(n,one,many)=>n+" "+(n===1?one:many);
