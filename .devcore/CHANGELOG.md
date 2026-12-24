@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-24 · Palabras más buscadas: Bing cada lunes a las 4:00 y Google el día 5 de cada mes a las 16:12 (tarea programada con el Chrome del propietario).
 - 2026-12-24 · Temas de guías: se añade la demanda de Google (Planificador de palabras clave, tramos mensuales) a bt_growth.topic_demand, con preferencia por las preguntas de turistas. Lectura mensual por tarea programada.
 - 2026-12-24 · Bot: la descripción de cada video o imagen llega en un mensaje aparte que se copia con un toque.
 - 2026-12-23 · Redes: Facebook publica con botón de reserva a la página de la excursión (tarjeta; en videos y reels Facebook descarta el botón, queda el enlace en el texto); la descripción de Instagram manda al enlace del perfil (Meta no admite botones ni sticker de enlace por API).
