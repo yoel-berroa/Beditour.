@@ -84,7 +84,7 @@ const BASE="https://hgiiutdstgqdorvdoyww.supabase.co",KEY="sb_publishable_PeOTc5
 const e=id=>document.getElementById(id);
 let session=null, offset=0, loading=false, capacityState=null,capacityVersion=0,capacityBusy=false;
 const statuses={pending:"Pendiente de confirmación",confirmed:"Confirmada",completed:"Completada",cancelled:"Cancelada"},payments={pending:"Pendiente",paid:"Ejecutado"};
-const cols="instant,policy_accepted_at,policy_version,dolphin,dolphin_fee,availability,vessel,proposed_date,late,owner_wa_notice,id,reference,paypal_link,paypal_state,paypal_order_id,paypal_capture_id,paypal_received_usd,paypal_received_at,excursion,passenger_count,group_size,hotel_zone,buggy_shift,buggy_double,buggy_family,buggy_kayo,buggy_kayo_family,buggy_atv,whatsapp_opt_in_at,email_notice,whatsapp_notice,excursion_date,origin,adults,children,infants,adult_rate_usd,child_rate_usd,total_usd,customer_name,whatsapp,email,pickup,notes,payment_method,reservation_status,payment_status,created_at,updated_at";
+const cols="found_via,found_note,instant,policy_accepted_at,policy_version,dolphin,dolphin_fee,availability,vessel,proposed_date,late,owner_wa_notice,id,reference,paypal_link,paypal_state,paypal_order_id,paypal_capture_id,paypal_received_usd,paypal_received_at,excursion,passenger_count,group_size,hotel_zone,buggy_shift,buggy_double,buggy_family,buggy_kayo,buggy_kayo_family,buggy_atv,whatsapp_opt_in_at,email_notice,whatsapp_notice,excursion_date,origin,adults,children,infants,adult_rate_usd,child_rate_usd,total_usd,customer_name,whatsapp,email,pickup,notes,payment_method,reservation_status,payment_status,created_at,updated_at";
 function notice(id,message,error=false){e(id).textContent=message;e(id).classList.toggle("error",error)}
 async function api(path,{method="GET",body=null,token=null,prefer=null}={}){
  const headers={apikey:KEY,"Content-Type":"application/json"};
@@ -388,6 +388,7 @@ function card(r){
  if(r.vessel)field(dl,"Embarcación",r.vessel);
  if(r.availability)field(dl,"Anticipo del 40 %","US$"+r.total_usd*2/5);
  if(r.dolphin)dfCard(r,article,dl);
+ if(r.found_via)field(dl,"Cómo nos encontró",({facebook:"Facebook",instagram:"Instagram",tiktok:"TikTok",friend:"Recomendación de un amigo",google:"Búsqueda en Google",maps:"Google Maps",chatgpt:"Recomendación de ChatGPT",claude:"Recomendación de Claude",other:"Otra opción"}[r.found_via]||r.found_via)+(r.found_note?": "+r.found_note:""));
  if(r.notes)field(dl,"Observaciones",r.notes,true);article.append(dl);
  const controls=mk("div","edit-controls"),res=selector("Estado de reserva",statuses,r.reservation_status),pay=selector("Estado del pago",payments,r.payment_status);if(reviewing)res.s.disabled=pay.s.disabled=true;else if(r.paypal_state==="paid"&&r.paypal_received_usd===r.total_usd)pay.s.disabled=true;const locked=r.dolphin?r.dolphin.state!=="confirmed":!!r.availability&&r.availability!=="secured";
  if(!locked){

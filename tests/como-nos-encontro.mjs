@@ -1,0 +1,22 @@
+// Pregunta «¿Cómo nos encontraste?»: servidor y avisos del propietario, sin red ni reservas reales.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const src=fs.readFileSync(new URL('../supabase/functions/create-reservation/index.ts',import.meta.url),'utf8');
+const text=x=>typeof x==='string'?x.trim():'';
+const found=new Function('text',src.slice(src.indexOf('const foundVia='),src.indexOf('function quote(')).replace('b:any','b')+';return found')(text);
+assert.deepEqual(found({found_via:'maps',found_note:'x'}),{found_via:'maps',found_note:null});
+assert.deepEqual(found({found_via:'other',found_note:' Un\nfolleto '}),{found_via:'other',found_note:'Un folleto'});
+assert.equal(found({found_via:'other',found_note:'a'.repeat(500)}).found_note.length,120);
+for(const b of [{},{found_via:'x'},{found_via:3},{found_note:'x'}])assert.deepEqual(found(b),{});
+const live=fs.readFileSync(new URL('../.github/beditours-notifications/dispatcher.ts',import.meta.url),'utf8');
+const {envelope}=new Function('const sender="t@example.com";'+live.slice(live.indexOf('const site='),live.indexOf('async function sendOne'))+';return {envelope}')();
+const x={lang:'en',tour:'Isla Saona',reference:'BED-AAAAAAAAAAAA',customer:'QA',consent:true,phone:'+18095550127',email:'t@example.com',date:'2027-02-01',method:'cash',status:'confirmed',total:65,received:0,paid:'pending',created:new Date(),people:1,adults:1,children:0,infants:0,pickup:'H',origin:'Punta Cana',found:'other',foundNote:'Folleto <b>'};
+const own=envelope(x,true,'a@example.com'),client=envelope(x,false,x.email);
+assert(own.text.includes('Cómo nos encontró: Otra opción: Folleto')&&!own.html.includes('Folleto <b>')&&!client.text.includes('Folleto'));
+assert(!envelope({...x,found:undefined,foundNote:undefined},true,'a@example.com').text.includes('Cómo nos encontró'));
+const sql=fs.readFileSync(new URL('../supabase/migrations/20261224130000_beditours_como_nos_encontro.sql',import.meta.url),'utf8');
+const page=fs.readFileSync(new URL('../isla-saona.html',import.meta.url),'utf8');
+const values=[...page.matchAll(/name="found_via" value="(\w+)"/g)].map(m=>m[1]);
+assert.equal(values.length,9);
+for(const v of values)assert(sql.includes("'"+v+"'")&&found({found_via:v}).found_via===v&&envelope({...x,found:v},true,'a@example.com').text.includes('Cómo nos encontró'));
+console.log('Cómo nos encontraste: 9 opciones, nota limitada, valores ajenos ignorados y aviso solo al propietario OK');

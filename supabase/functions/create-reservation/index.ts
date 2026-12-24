@@ -12,6 +12,14 @@ const catalog = {
  "isla-saona": "Isla Saona", "saona-vip-4-playas": "Saona Vip 4 playas", "isla-catalina": "Isla Catalina", "santo-domingo": "Santo Domingo",
  "samana": "Samaná", "buggy": "Buggy", "barco-privado": "Barco privado", "lancha-privada": "Lancha privada"
 };
+// Respuesta opcional a «¿Cómo nos encontraste?»: un valor desconocido se ignora y nunca impide reservar.
+const foundVia=["facebook","instagram","tiktok","friend","google","maps","chatgpt","claude","other"];
+function found(b:any){
+ const via=text(b.found_via);
+ if(!foundVia.includes(via))return {};
+ const note=via==="other"?text(b.found_note).replace(/[\u0000-\u001f\u007f]+/g," ").trim().slice(0,120):"";
+ return {found_via:via,found_note:note||null};
+}
 function quote(b:any){
  const slug = b.tour === undefined ? "isla-saona" : text(b.tour);
  if(!Object.hasOwn(catalog,slug))return null;
@@ -123,7 +131,7 @@ Deno.serve(async(req:Request)=>{
    const limits:[string,string,number][]=[["whatsapp",whatsapp,5],["email",email,5],["rate_key",rate_key,20]];
    const exceeded=await Promise.all(limits.map(async([k,v,limit])=>(await db({select:"id",[k]:"eq."+v,created_at:"gte."+since,limit:String(limit)})).length>=limit));
    if(exceeded.some(Boolean))return json({ok:false,message:"Hay varias solicitudes recientes. Espera unos minutos o contacta con Beditour."},429);
-   const row={...info,...(boat?{policy_accepted_at:new Date().toISOString(),policy_version:"privadas-2026-12-22"}:{}),request_id,rate_key,...(isPayPal&&!dolphin?{paypal_link:crypto.randomUUID()}:{}),reservation_status:boat||dolphin?"pending":"confirmed",payment_status:"pending",
+   const row={...info,...found(b),...(boat?{policy_accepted_at:new Date().toISOString(),policy_version:"privadas-2026-12-22"}:{}),request_id,rate_key,...(isPayPal&&!dolphin?{paypal_link:crypto.randomUUID()}:{}),reservation_status:boat||dolphin?"pending":"confirmed",payment_status:"pending",
     whatsapp_opt_in_at:consent?new Date().toISOString():null,email_notice:"unconfigured",whatsapp_notice:consent?"unconfigured":"declined"};
    let saved;
    try{[saved]=await db({select:"tracking_key,availability,paypal_link,reference,total_usd,passenger_count,reservation_status,payment_status,email_notice,whatsapp_notice"},"POST",row)}

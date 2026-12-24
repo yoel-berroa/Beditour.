@@ -9694,6 +9694,83 @@
       "pt": "Não. Buscamos você no seu hotel em Punta Cana. Informamos o horário exato depois da reserva, quando já sabemos onde você está hospedado.",
       "it": "No. Ti veniamo a prendere al tuo hotel di Punta Cana. Ti comunichiamo l’ora esatta dopo la prenotazione, quando sappiamo dove alloggi.",
       "de": "Nein. Wir holen Sie in Ihrem Hotel in Punta Cana ab. Die genaue Uhrzeit nennen wir Ihnen nach der Buchung, sobald wir Ihre Unterkunft kennen."
+    },
+    "¿Cómo nos encontraste? (opcional)": {
+      "en": "How did you find us? (optional)",
+      "fr": "Comment nous avez-vous trouvés ? (facultatif)",
+      "pt": "Como você nos encontrou? (opcional)",
+      "it": "Come ci hai trovato? (facoltativo)",
+      "de": "Wie haben Sie uns gefunden? (optional)"
+    },
+    "Facebook": {
+      "en": "Facebook",
+      "fr": "Facebook",
+      "pt": "Facebook",
+      "it": "Facebook",
+      "de": "Facebook"
+    },
+    "Instagram": {
+      "en": "Instagram",
+      "fr": "Instagram",
+      "pt": "Instagram",
+      "it": "Instagram",
+      "de": "Instagram"
+    },
+    "TikTok": {
+      "en": "TikTok",
+      "fr": "TikTok",
+      "pt": "TikTok",
+      "it": "TikTok",
+      "de": "TikTok"
+    },
+    "Google Maps": {
+      "en": "Google Maps",
+      "fr": "Google Maps",
+      "pt": "Google Maps",
+      "it": "Google Maps",
+      "de": "Google Maps"
+    },
+    "Un amigo me lo recomendó": {
+      "en": "A friend recommended you",
+      "fr": "Un ami m’en a parlé",
+      "pt": "Um amigo me recomendou",
+      "it": "Me l’ha consigliato un amico",
+      "de": "Empfehlung von Freunden"
+    },
+    "Búsqueda en Google": {
+      "en": "Google search",
+      "fr": "Recherche Google",
+      "pt": "Pesquisa no Google",
+      "it": "Ricerca su Google",
+      "de": "Google-Suche"
+    },
+    "Recomendación de ChatGPT": {
+      "en": "ChatGPT recommendation",
+      "fr": "Recommandation de ChatGPT",
+      "pt": "Recomendação do ChatGPT",
+      "it": "Consigliato da ChatGPT",
+      "de": "Empfehlung von ChatGPT"
+    },
+    "Recomendación de Claude": {
+      "en": "Claude recommendation",
+      "fr": "Recommandation de Claude",
+      "pt": "Recomendação do Claude",
+      "it": "Consigliato da Claude",
+      "de": "Empfehlung von Claude"
+    },
+    "Otra opción": {
+      "en": "Other",
+      "fr": "Autre",
+      "pt": "Outra opção",
+      "it": "Altro",
+      "de": "Andere"
+    },
+    "Cuéntanos cómo fue": {
+      "en": "Tell us how",
+      "fr": "Dites-nous comment",
+      "pt": "Conte como foi",
+      "it": "Raccontaci come",
+      "de": "Erzählen Sie uns, wie"
     }
   },
   "dynamic": {

@@ -71,11 +71,13 @@ const dolphinText={
 const buggyPickup={1:"7:10 – 8:10 AM",2:"10:10 – 11:10 AM",3:"1:10 – 2:10 PM"};
 const newDay={es:"Acepta o rechaza el nuevo día",en:"Accept or decline the new day",fr:"Acceptez ou refusez le nouveau jour",pt:"Aceite ou recuse o novo dia",it:"Accetta o rifiuta il nuovo giorno",de:"Neuen Tag annehmen oder ablehnen"};
 const clock=t=>{const [h,m]=String(t).split(":");return (h%12||12)+":"+m+(h<12?" AM":" PM")};
+const foundNames={facebook:"Facebook",instagram:"Instagram",tiktok:"TikTok",friend:"Recomendación de un amigo",google:"Búsqueda en Google",maps:"Google Maps",chatgpt:"Recomendación de ChatGPT",claude:"Recomendación de Claude",other:"Otra opción"};
+const foundRow=(x,admin)=>admin&&foundNames[x.found]?[["Cómo nos encontró",foundNames[x.found]+(x.foundNote?": "+clean(x.foundNote,120):"")]]:[];
 function dolphinDetails(x,admin,l){
  const d=x.dolphin,w=dolphinText[admin?"es":x.lang]||dolphinText.es;
  const paid=x.paid==="paid",title=d.state==="proposed"&&d.offer_date?newDay[admin?"es":x.lang]||newDay.es:w[d.state==="rejected"?(paid?14:5):d.state==="requested"?(paid?13:d.method==="cash"?15:0):d.state==="proposed"?1:paid?4:d.method==="cash"?3:2];
  const current=d.final||d.offer||d.requested,slot=d.route.slots[current];
- const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email)],["Contacto",x.consent?"Por WhatsApp":"Solo por correo (no usa WhatsApp)"]]:[]),
+ const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email)],["Contacto",x.consent?"Por WhatsApp":"Solo por correo (no usa WhatsApp)"]]:[]),...foundRow(x,admin),
  [l[2],"Dolphin Explorer · Punta Cana"],[l[3],day(x.date)],[l[4],x.pickup+" · "+d.route.meeting],[w[10],d.requested==="B"?w[7]:d.requested],
  ...(d.offer?[[w[11],[d.offer_date?day(d.offer_date):"",d.offer==="B"?clock(slot[0]):d.offer].filter(Boolean).join(" · ")]]:d.final?[[w[12],d.final==='B'?w[7]:d.final]]:[]),[w[7],clock(slot[0])],
  ...["Funtastic","Explorer","Excellen",w[8],w[9]].map((k,i)=>[k,d.qty[i]]),[l[5],x.people],
@@ -101,7 +103,7 @@ function details(x,admin){
  ...(x.shift?[...buggyUnits(x,admin),[l[6],x.shift+" · "+(buggyPickup[x.shift]||"")]]:[]),
  [l[7],money(x.total)],[l[8],money(x.availability?x.deposit:0)],[l[9],money(Math.max(0,x.total-x.received))],
  [l[10],x.method==="online"?"PayPal":x.method==="card"?l[13]:l[12]],...(admin&&["approved","secured"].includes(x.availability)?[["Embarcación",x.vessel||"⚠️ Sin asignar"]]:[]),[l[23],x.paid==="paid"?l[24]:l[25]],[l[11],l[status]],
- ...(admin?[["Observaciones",clean(x.notes,500)||"—"],["Registro (RD)",rd(x.created)]]:[])];
+ ...foundRow(x,admin),...(admin?[["Observaciones",clean(x.notes,500)||"—"],["Registro (RD)",rd(x.created)]]:[])];
  return {rows,l};
 }
 const plain=rows=>rows.map(([k,v])=>k+": "+v).join("\n");

@@ -133,7 +133,7 @@
   if(last?.signature!==signature)last={signature,id:crypto.randomUUID()};
   sending=true;$('fields').disabled=true;$('error').textContent='…';
   try{
-   const result=await api({...body,request_id:last.id});
+   const result=await api({...body,...window.beditoursFound?.(),request_id:last.id});
    if(!tokenRE.test(result.tracking)||!result.reference)throw Error();
    track=result.tracking;
    window.dispatchEvent(new CustomEvent('bt-registered',{detail:{proof:last.id,ref:result.reference}}));
