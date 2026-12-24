@@ -1,6 +1,6 @@
 import {read,report,periods,MissingToken} from "./visitas.ts";
 import {bookingLines,bookingReport} from "./embudo.ts";
-import {roomButton,driverButton,driverMessage,spotButtons,spotName} from "./chofer.ts";
+import {driverList,driverCheck,roomButton,driverButton,driverMessage,spotButtons,spotName} from "./chofer.ts";
 import {channelReport,spans} from "./canales.ts";
 import {email as reviewEmail,whatsappLink} from "./reviews.ts";
 import {privates,parseDate,parseTime,weekday} from "./privadas.ts";
@@ -44,6 +44,7 @@ const groups=[
  [["📊 Visitas de la web","traffic"]],
  [["📣 De dónde vienen los clientes","found"]],
  [["✅ Verificación de hoy","checkin"]],
+ [["🚐 Chofer: enviadas y pendientes","drivers"]],
  [["🛥 Reservas privadas","private"]],
  [["Nuevas de hoy","new"],["Hoy","today"],["Mañana","tomorrow"]],
  [["Próximas","next"],["Confirmadas","confirmed"],["Canceladas","cancelled"]],
@@ -392,10 +393,18 @@ function visitReport(data,days){
 const clock=t=>{const [h,m]=String(t).split(":");return (h%12||12)+":"+m+(h<12?" AM":" PM")};
 const turnName=t=>t==="B"?"único":t;
 const dolphinPrefix=x=>x.ref+" · "+x.hotel+" · "+date(x.date);
+// Si el texto del chofer ya se confirmó, cualquier cambio de la recogida genera uno nuevo.
+async function driverUpdate(ref){
+ const x=await db("driver",{p:{ref}}).catch(()=>null);
+ if(!x?.made||!x.changed||!x.fresh||!x.ready||x.cancelled)return;
+ const sent=await tg("sendMessage",{chat_id:chat,...driverMessage(x)});
+ if(sent.ok)await manage({op:"driver",ref,auto:"yes"});
+}
 async function roomSaved(ref){
  const x=await db("pickup",{p:{ref}});
- return say("🛏 Habitación guardada: "+x.room+"\n"+x.customer+" · "+x.place+"\n"+ref+(x.time?"\n\nYa sale en los datos para el chofer.":"\n\nFalta la hora de recogida."),
+ await say("🛏 Habitación guardada: "+x.room+"\n"+x.customer+" · "+x.place+"\n"+ref+(x.time?"\n\nYa está en los datos para el chofer.":"\n\nFalta la hora de recogida."),
   [[x.time?driverButton(ref):cb("🕐 Poner hora","time:"+ref)],[roomButton(ref,x.room)],[cb("‹ Ver reserva","detail:"+ref)],back]);
+ return driverUpdate(ref);
 }
 async function meetingSaved(ref){
  const x=await db("pickup",{p:{ref}});
@@ -403,10 +412,11 @@ async function meetingSaved(ref){
 }
 async function pickupSaved(ref){
  const x=await db("pickup",{p:{ref}}),was=x.old&&x.old.slice(0,5)!==x.time.slice(0,5),url=pickupWhatsapp(x);
- return say((was?"🔄 Hora cambiada: "+clock(x.old)+" → "+clock(x.time):"✅ Recogida registrada: "+clock(x.time))+"\n"+x.customer+" · "+x.tour+" · "+date(x.date)+"\n"+ref+(spotName[x.spot]?"\n📍 "+spotName[x.spot]:x.exact&&!x.dolphin?"\n📌 "+x.exact:"")+(x.room?"\n🛏 Habitación "+x.room:"")
+ await say((was?"🔄 Hora cambiada: "+clock(x.old)+" → "+clock(x.time):"✅ Recogida registrada: "+clock(x.time))+"\n"+x.customer+" · "+x.tour+" · "+date(x.date)+"\n"+ref+(spotName[x.spot]?"\n📍 "+spotName[x.spot]:x.exact&&!x.dolphin?"\n📌 "+x.exact:"")+(x.room?"\n🛏 Habitación "+x.room:"")
   +(x.cancelled?"\n⚠️ Esta reserva está cancelada.":x.past?"\n⚠️ La fecha de esta excursión ya pasó.":"")
   +(x.dolphin||x.spot||x.exact?"":"\n\n¿Dónde lo recogen? Si no está en un hotel, pon el punto exacto.")+"\n\nEl cliente todavía no lo sabe: envíaselo.",
   [...(x.dolphin||x.spot||x.exact?[]:spotButtons(ref)),...(url?[[{text:"💬 Enviarle la hora por WhatsApp",url}]]:[]),...(!url&&x.email?[[cb("✉️ Enviarle la hora por correo","hm:"+ref)]]:[]),[driverButton(ref)],...(!x.dolphin&&(x.spot||x.exact)?spotButtons(ref,x.spot,x.exact):[]),[roomButton(ref,x.room)],[cb("🕐 Cambiar la hora","time:"+ref)],back]);
+ return driverUpdate(ref);
 }
 async function dolphinDay(ref,day,rev=null,slot=null){
  const x=await db("dolphin",{p:{op:"details",ref}}),d=x.details,cd=(title,op)=>cb(title,"df:"+ref+":"+op+"."+d.rev);
@@ -463,7 +473,7 @@ async function handle(u){
   }catch{return say("No se guardó. Pulsa otra vez el botón y verifica el formato de la hora o del punto de encuentro.")}
  }
  const command=(m.text||"").split(/[ @]/)[0].toLowerCase();
- const [k,arg,extra]=String(q?.data||({"/verificados":"checkin","/hora":"missing","/visitas":"traffic","/canales":"found","/privadas":"private","/trafico":"traffic","/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore","/control":"control"})[command]||"menu").split(":");
+ const [k,arg,extra]=String(q?.data||({"/verificados":"checkin","/hora":"missing","/visitas":"traffic","/chofer":"drivers","/canales":"found","/privadas":"private","/trafico":"traffic","/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore","/control":"control"})[command]||"menu").split(":");
  if(k==="df"&&/^BED-[A-F0-9]{12}$/.test(arg)&&/^(approve|reject|list|slot[1235]|yes[1235]|confirm|close|days|write|d20\d{6}[1235B]?|y20\d{6}[1235B])[.][0-9]{1,8}$/.test(extra||"")){
   const [action,revision]=extra.split("."),rev=Number(revision);
   const run=(op,slot=null)=>db("dolphin",{p:{op,slot,rev,ref:arg}});
@@ -520,6 +530,18 @@ async function handle(u){
    return say("No se pudo completar. Vuelve a pulsar el botón en la pregunta.");
   }catch{return say("No se pudo completar. Vuelve a intentarlo.")}
  }
+ if(k==="drivers"){
+  try{const m=driverList(await db("driver_list"));return say(m.text,m.keys)}
+  catch{return say("No se pudo leer la lista. Vuelve a intentarlo.",[[cb("↻ Actualizar","drivers")],back])}
+ }
+ if(["dsent","dwait"].includes(k)&&/^BED-[A-F0-9]{12}$/.test(arg)){
+  const more=[[cb("🚐 Ver la lista del chofer","drivers")],[cb("‹ Ver reserva","detail:"+arg)],back];
+  try{
+   if(k==="dwait"){await manage({op:"driver_unsent",ref:arg});return say("⏳ Queda pendiente de enviar al chofer · "+arg,more)}
+   if(!/^[0-9a-f]{8}$/.test(extra||"")||!await manage({op:"driver_sent",ref:arg,value:extra}))return say("Ese texto ya no es el último. Genera el actual y envíaselo al chofer.",[[driverButton(arg)],back]);
+   return say("✅ Marcado como enviado al chofer · "+arg,more);
+  }catch{return say("No se pudo guardar. Vuelve a pulsar el botón.",more)}
+ }
  if(["drv","spot"].includes(k)&&/^BED-[A-F0-9]{12}$/.test(arg)){
   try{
    if(k==="spot"){
@@ -530,8 +552,11 @@ async function handle(u){
    }
    const x=await db("driver",{p:{ref:arg}});
    if(!x)return say("No encontré la reserva "+arg+".");
-   if(!x.ready)return say("Primero pon la hora exacta de recogida de "+arg+".",[[cb("🕐 Poner hora","time:"+arg)],back]);
-   return tg("sendMessage",{chat_id:chat,...driverMessage(x)});
+   // Sin la confirmación del propietario solo se enseña qué hay y qué falta.
+   if(extra!=="ok"||!x.ready){const m=driverCheck(x);return say(m.text,m.keys)}
+   const sent=await tg("sendMessage",{chat_id:chat,...driverMessage(x)});
+   if(sent.ok)await manage({op:"driver",ref:arg});
+   return sent;
   }catch{return say("No se pudo completar. Vuelve a pulsar el botón.",[[cb("Ver reserva","detail:"+arg)],back])}
  }
  if(k==="hm"&&/^BED-[A-F0-9]{12}$/.test(arg)){

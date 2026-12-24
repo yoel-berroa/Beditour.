@@ -1,21 +1,25 @@
 // Datos para el chofer y lugar de recogida: bot y mensaje al cliente. Sin red ni reservas reales.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {driverMessage} from '../.github/beditours-notifications/chofer.ts';
+import {driverMessage,driverList} from '../.github/beditours-notifications/chofer.ts';
 import {pickupText} from '../.github/beditours-notifications/recogida.ts';
-const ref='BED-AAAAAAAAAAAA',x={reference:ref,ready:true,dolphin:false,spot:'lobby',warn:[],due:130,text:'RECOGIDA · BEDITOURS\n\nHora de recogida: 7:15 AM\nCliente: Ana <b> & Luis'};
+const ref='BED-AAAAAAAAAAAA',x={check:{customer:'Ana',phone:'+1809',tour:'Isla Saona',date:'2027-02-01',people:2,hotel:'Hotel Riu',time:'7:15 AM',place:'Lobby del hotel',room:null,total:130,paid:0,method:'efectivo'},reference:ref,ready:true,dolphin:false,spot:'lobby',warn:[],due:130,text:'RECOGIDA · BEDITOURS\n\nHora de recogida: 7:15 AM\nCliente: Ana <b> & Luis'};
 let m=driverMessage(x);
 assert(m.protect_content===false&&m.text.includes('<code>RECOGIDA')&&m.text.includes('Ana &lt;b&gt; &amp; Luis')&&m.text.includes('El chofer cobra US$130'));
 const url=new URL(m.reply_markup.inline_keyboard[0][0].url);assert(url.origin+url.pathname==='https://wa.me/'&&url.searchParams.get('text')===x.text);
 assert(JSON.stringify(driverMessage({...x,spot:null}).reply_markup).includes('spot:'+ref+':entrance')&&!JSON.stringify(driverMessage({...x,spot:null,dolphin:true}).reply_markup).includes('spot:'));
-assert(!JSON.stringify(driverMessage({...x,text:'ñ'.repeat(900)}).reply_markup).includes('wa.me'));
+assert(!JSON.stringify(driverMessage({...x,text:'ñ'.repeat(1200)}).reply_markup).includes('wa.me'));
 for(const lang of ['es','en','fr','pt','it','de'])for(const spot of ['lobby','entrance',null]){const t=pickupText({lang,spot,customer:'Ana',tour:'Isla Saona',date:'2027-02-01',time:'07:15:00',place:'Hotel Riu'});assert(!/undefined|null|\{/.test(t)&&t.includes('Hotel Riu'+(spot?', ':'.')))}
-let handler,time='07:15:00',spot=null,exact=null,room=null,prompt='meeting',ready=true;const log=[],env={TELEGRAM_BOT_TOKEN:'123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijk',TELEGRAM_CHAT_ID:'123456789',SUPABASE_URL:'https://project.invalid',SUPABASE_SERVICE_ROLE_KEY:'QA-only'};
+const one=(status,customer,time='7:15 AM')=>({ref,status,check:{...x.check,customer,time}}),list={rows:[one('yes','Ana'),one('no','Luis',null),one('changed','Eva')],total:3,waiting:1};
+m=driverList(list);assert(/FALTA ENVIAR \(1\)\n• 01\/02 · sin hora · Luis[^]*ENVIAR DE NUEVO \(1\)\n[^\n]*Eva[^]*YA LO TIENE EL CHOFER \(1\)\n[^\n]*Ana/.test(m.text)&&m.text.includes('1 reserva sin confirmar')&&m.keys.length===3);
+assert(driverList({rows:Array(40).fill(one('no','N'.repeat(60))),total:50,waiting:0}).text.length<4000);
+let handler,time='07:15:00',spot=null,exact=null,room=null,prompt='meeting',ready=true,sentText=false,saved=0;const log=[],env={TELEGRAM_BOT_TOKEN:'123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijk',TELEGRAM_CHAT_ID:'123456789',SUPABASE_URL:'https://project.invalid',SUPABASE_SERVICE_ROLE_KEY:'QA-only'};
 globalThis.Deno={env:{get:k=>env[k]},serve:f=>handler=f};
 globalThis.fetch=async(u,o={})=>{u=String(u);const b=JSON.parse(o.body||'{}');log.push([u,b]);
- if(u.endsWith('notify_driver'))return Response.json({...x,ready});
+ if(u.endsWith('notify_driver'))return Response.json({...x,ready,made:sentText,fresh:true,changed:sentText,hash:'0a1b2c3d',status:'no',check:{...x.check,time:ready?'7:15 AM':null}});
+ if(u.endsWith('notify_driver_list'))return Response.json(list);
  if(u.endsWith('notify_pickup'))return Response.json({reference:ref,customer:'Ana',tour:'Isla Saona',date:'2027-02-01',phone:'+18095550101',consent:true,lang:'en',time,spot,exact,room,place:exact||'Hotel Riu',dolphin:false});
- if(u.endsWith('notify_manage')){if(b.p.op==='spot'){spot=b.p.value;exact=null}if(b.p.op==='room')room=b.p.value;if(b.p.op==='meeting'){exact=b.p.value;spot=null}return Response.json(b.p.op==='record'?{contact:{pickup_time:time,pickup_spot:spot}}:true)}
+ if(u.endsWith('notify_manage')){if(b.p.op==='driver')saved++;if(b.p.op==='driver_sent')return Response.json(b.p.value==='0a1b2c3d');if(b.p.op==='spot'){spot=b.p.value;exact=null}if(b.p.op==='room')room=b.p.value;if(b.p.op==='meeting'){exact=b.p.value;spot=null}return Response.json(b.p.op==='record'?{contact:{pickup_time:time,pickup_spot:spot}}:true)}
  if(u.endsWith('notify_bot')&&b.p.op==='answer')return Response.json({ref,op:prompt});
  if(u.endsWith('social_telegram')||u.includes('social'))return Response.json({handled:false});
  if(u.endsWith('notify_cash'))return Response.json(null);
@@ -27,8 +31,13 @@ let i=0;const press=async(data,id=123456789)=>{log.length=0;const from={id,is_bo
  return log.find(([u])=>u.endsWith('/sendMessage'))?.[1]};
 m=await press('spot:'+ref+':lobby');assert.equal(spot,'lobby');let k=JSON.stringify(m.reply_markup);
 assert(m.text.includes('Lobby del hotel')&&k.includes('✅ Lobby')&&k.includes('drv:'+ref)&&decodeURIComponent(k).includes('Hotel Riu, in the lobby'));
-m=await press('drv:'+ref);assert(m.parse_mode==='HTML'&&m.protect_content===false&&m.text.includes('7:15 AM'));
-ready=false;m=await press('drv:'+ref);assert(m.text.includes('Primero pon la hora')&&JSON.stringify(m.reply_markup).includes('time:'+ref));
+m=await press('drv:'+ref);assert(!m.parse_mode&&m.text.includes('¿Falta alguna información?')&&m.text.includes('✅ Hora de recogida: 7:15 AM')&&m.text.includes('▫️ Habitación: sin indicar')&&m.text.includes('pendiente US$130')&&!m.text.includes('RECOGIDA · BEDITOURS')&&JSON.stringify(m.reply_markup).includes('drv:'+ref+':ok'));
+assert.equal(saved,0);m=await press('drv:'+ref+':ok');assert.equal(saved,1);assert(m.parse_mode==='HTML'&&m.protect_content===false&&m.text.includes('7:15 AM'));
+const texts=()=>log.filter(([u])=>u.endsWith('/sendMessage')).map(([,b])=>b.text);
+await press('spot:'+ref+':entrance');assert(!texts().some(t=>t.includes('NUEVO TEXTO')));sentText=true;await press('spot:'+ref+':lobby');assert.equal(texts().length,2);assert(texts()[1].includes('NUEVO TEXTO PARA EL CHOFER')&&saved===2);sentText=false;
+m=await press('dsent:'+ref+':0a1b2c3d');assert(m.text.includes('Marcado como enviado'));m=await press('dsent:'+ref+':ffffffff');assert(m.text.includes('ya no es el último'));m=await press('dwait:'+ref);assert(m.text.includes('pendiente de enviar'));
+m=await press('drivers');assert(m.text.includes('EXCURSIONES Y CHOFER'));assert.equal(await press('drivers',5),undefined);
+ready=false;m=await press('drv:'+ref+':ok');assert(m.text.includes('❌ Hora de recogida: falta')&&!JSON.stringify(m.reply_markup).includes(':ok')&&JSON.stringify(m.reply_markup).includes('time:'+ref));
 spot='lobby';await press('spot:'+ref+':otro');assert.equal(spot,'lobby');assert(!log.some(([u])=>u.endsWith('notify_manage')));
 m=await press('detail:'+ref);assert(JSON.stringify(m.reply_markup).includes('drv:'+ref));
 // Punto exacto: texto o ubicación compartida; quita lobby o entrada y va al cliente.

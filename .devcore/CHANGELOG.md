@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-24 · Chofer: el texto lleva todos los detalles del pago (total, método, pagado, pendiente y si debe cobrar) y de la excursión (vehículos, programas de delfines, embarcación). El bot y el panel enseñan primero qué hay y qué falta; el texto se genera cuando el propietario confirma. Si después cambia hora, lugar o habitación, sale solo un texto nuevo marcado como cambio. «¿Ya se lo enviaste?» guarda si el chofer lo tiene; lista en el menú y /chofer (falta enviar, cambió, ya lo tiene). Función bt_notify_driver_list.
 - 2026-12-24 · Reservas: número de habitación opcional en las nueve fichas y seis idiomas (columna room). Sale en el aviso al propietario, el panel y el texto del chofer; no va en los correos al cliente. El propietario puede agregarla o cambiarla después desde el bot o el panel (contact.room, con prioridad).
 - 2026-12-24 · Recogida: tercera opción, punto de encuentro exacto (dirección, enlace de mapa o ubicación compartida en Telegram) para clientes fuera de un hotel. Va al cliente y al chofer.
 - 2026-12-24 · Chofer: el texto lleva el monto a cobrar en efectivo en la recogida; si ya está pagado o es privada, indica que no cobre. Decisión del propietario.

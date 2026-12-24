@@ -329,14 +329,29 @@ function ntRecord(r){
    };
    body.append(group,save,status);
    if(c.pickup_time){
-    const copy=mk('button','secondary','📋 Copiar datos de la reserva'),info=mk('p','small');copy.type='button';copy.style.marginTop='10px';
-    const load=()=>api('/rest/v1/rpc/bt_notify_driver',{method:'POST',body:{p:{ref:r.reference}},token:session});
-    // El iPhone solo deja copiar si el texto se entrega dentro del mismo toque; por eso se pide antes.
-    let ready=load().catch(()=>null);
+    const copy=mk('button','secondary','📋 Datos para el chofer'),info=mk('div');copy.type='button';copy.style.marginTop='10px';
+    const text=x=>{
+     const box=mk('textarea');box.value=x.text;box.readOnly=true;box.rows=16;box.style.width='100%';
+     const again=mk('button','primary','Copiar texto'),done=mk('p','small');again.type='button';
+     again.onclick=async()=>{try{await navigator.clipboard.writeText(x.text);done.textContent='Copiado. Pégalo en el WhatsApp del chofer.'}catch{box.select();done.textContent='Mantén pulsado el texto para copiarlo.'}};
+     const yes=mk('button','secondary','Ya se lo envié'),wait=mk('button','secondary','Todavía no'),state=mk('p','small');yes.type=wait.type='button';
+     const save=async(op,ok)=>{try{const r1=await ntCall({op,ref:r.reference,value:x.hash});state.textContent=r1?ok:'Ese texto ya no es el último. Genera el actual.'}catch{state.textContent='No se pudo guardar. Vuelve a pulsar.'}};
+     yes.onclick=()=>save('driver_sent','✅ Marcado como enviado al chofer.');wait.onclick=()=>save('driver_unsent','⏳ Queda pendiente de enviar.');
+     info.replaceChildren(...(x.changed?[mk('p','','🔄 Nuevo texto para el chofer: reemplaza el anterior.')]:[]),box,again,done,mk('p','','¿Ya se lo enviaste al chofer?'),yes,wait,state);return again;
+    };
+    // Ya confirmado y con cambios: el nuevo texto aparece solo.
+    if(c.driver_text)api('/rest/v1/rpc/bt_notify_driver',{method:'POST',body:{p:{ref:r.reference}},token:session}).then(async x=>{if(x?.changed&&!x.cancelled){if(x.fresh)await ntCall({op:'driver',ref:r.reference,auto:'yes'});text(x)}else if(x)info.replaceChildren(mk('p','small',x.status==='yes'?'✅ El chofer ya lo tiene.':'❌ Todavía no se le ha enviado al chofer.'))}).catch(()=>{});
+    // Primero se revisa qué hay y qué falta; el texto se genera cuando el propietario confirma.
     copy.onclick=async()=>{
-     const x=await ready;if(!x){info.textContent='No se pudieron leer los datos. Vuelve a pulsar.';ready=load().catch(()=>null);return}
-     try{await navigator.clipboard.writeText(x.text);info.textContent=['Datos copiados. Pégalos en el WhatsApp del chofer.',...(x.warn||[]),x.due?'El chofer cobra US$'+x.due+' en efectivo.':''].filter(Boolean).join(' ')}
-     catch{const box=mk('textarea');box.value=x.text;box.readOnly=true;box.rows=12;box.style.width='100%';info.replaceChildren('Mantén pulsado el texto para copiarlo.',box);box.select()}
+     copy.disabled=true;
+     try{
+      const x=await api('/rest/v1/rpc/bt_notify_driver',{method:'POST',body:{p:{ref:r.reference}},token:session}),k=x.check;
+      const ok=mk('button','primary','No falta nada, generar texto');ok.type='button';
+      const rows=[['Hora de recogida',k.time],['Lugar de recogida',k.place],['Hotel o dirección',k.hotel],['Habitación (opcional)',k.room],['Personas',k.people],['Pago',k.method+' · total US$'+k.total+' · pagado US$'+k.paid+' · pendiente US$'+(k.total-k.paid)]];
+      info.replaceChildren(mk('p','','¿Falta alguna información?'),...rows.map(([t,v])=>mk('p','small',(v?'✅ ':'❌ ')+t+': '+(v||'falta'))),...(x.warn||[]).map(w=>mk('p','small','⚠️ '+w)),ok);
+      ok.onclick=async()=>{const again=text(x);await again.onclick();await ntCall({op:'driver',ref:r.reference}).catch(()=>{})};
+     }catch{info.replaceChildren(mk('p','small','No se pudieron leer los datos. Vuelve a pulsar.'))}
+     copy.disabled=false;
     };
     body.append(copy,info);
    }
