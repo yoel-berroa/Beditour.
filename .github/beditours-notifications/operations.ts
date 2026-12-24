@@ -5,6 +5,7 @@ import {privates,parseDate,parseTime,weekday} from "./privadas.ts";
 import {sendPdf} from "./disputas.ts";
 import {payerWhatsapp,refusedWhatsapp} from "./titular.ts";
 import {pickupWhatsapp,pickupMail} from "./recogida.ts";
+import {cashButton,cashQuestion,cashBlocked} from "./recibo.ts";
 import {status as checkinStatus,proof} from "./verificacion.ts";
 const env=k=>Deno.env.get(k)?.trim()||"";
 const rawToken=env("TELEGRAM_BOT_TOKEN"),rawChat=env("TELEGRAM_CHAT_ID");
@@ -578,11 +579,21 @@ async function handle(u){
   }catch{return say("No se pudo consultar DEV CORE. Revisa la sincronización en el panel.",navigation)}
  }
  if(k==="menu")return say("BEDITOURS · Operaciones\nRepública Dominicana · elige una consulta",menu);
+ if(["cash","cashok"].includes(k)&&/^BED-[A-F0-9]{12}$/.test(arg)){
+  const see=[cb("Ver reserva","detail:"+arg),cb("‹ Menú","menu")];
+  try{
+   const go=k==="cashok"&&/^\d{1,7}$/.test(extra||""),x=await db("cash",{p:go?{op:"confirm",ref:arg,amount:Number(extra)}:{op:"read",ref:arg}});
+   if(!x)return say("No encontré esa reserva.");
+   if(x.done)return say("✅ Cobro registrado: "+money(x.total)+" · "+x.customer+"\n"+arg+(x.email?"\nEl recibo va en camino a su correo.":""),[see]);
+   if(x.state!=="due")return say(cashBlocked(x.state)+"\n"+arg,[see]);
+   return say(cashQuestion(x),[[cb("✅ Sí, recibí "+money(x.total),"cashok:"+arg+":"+x.total)],[cb("Todavía no","detail:"+arg)]]);
+  }catch{return say("No se pudo registrar el cobro. Abre la reserva y vuelve a intentarlo.",[see])}
+ }
  if(["contact","time","meeting","detail"].includes(k)&&/^BED-[A-F0-9]{12}$/.test(arg)){
   if(k==="contact"){await manage({op:"contact",ref:arg});return say("✅ Contacto registrado · "+arg)}
   if(k==="detail"){
-   const data=await manage({op:"record",ref:arg}),c=data.contact;
-   return say([arg,"Contacto: "+time(c?.contacted),"Recogida: "+(c?.pickup_time?clock(c.pickup_time):"pendiente"),"Punto: "+(c?.meeting||"pendiente")].join("\n"),[[{text:"Ver reserva completa",url:panel+"?reserva="+arg}],[cb("Contactado","contact:"+arg),cb(c?.pickup_time?"Cambiar hora":"Poner hora","time:"+arg),cb("Punto","meeting:"+arg)],[cb("🧾 Prueba de servicio","proof:"+arg)],back]);
+   const [data,due]=await Promise.all([manage({op:"record",ref:arg}),db("cash",{p:{op:"read",ref:arg}}).catch(()=>null)]),c=data.contact;
+   return say([arg,"Contacto: "+time(c?.contacted),"Recogida: "+(c?.pickup_time?clock(c.pickup_time):"pendiente"),"Punto: "+(c?.meeting||"pendiente"),...(due?.state==="due"?["💵 Falta cobrar: "+money(due.total)]:due?.state==="paid"?["✅ Pagada"]:[])].join("\n"),[...(due?.state==="due"?[[cashButton(due)]]:[]),[{text:"Ver reserva completa",url:panel+"?reserva="+arg}],[cb("Contactado","contact:"+arg),cb(c?.pickup_time?"Cambiar hora":"Poner hora","time:"+arg),cb("Punto","meeting:"+arg)],[cb("🧾 Prueba de servicio","proof:"+arg)],back]);
   }
   if(k==="time"){
    const x=await db("dolphin",{p:{op:"details",ref:arg}}).catch(()=>null),d=x?.details,slot=d&&(d.final||d.offer||d.requested);

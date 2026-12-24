@@ -1,6 +1,7 @@
 import {question} from "./reviews.ts";
 import {bookingReport} from "./embudo.ts";
 import {guideNotice} from "./guia.ts";
+import {receiptMail,receiptTelegram,cashButton} from "./recibo.ts";
 import {collect} from "./busquedas.ts";
 import {pick,messages} from "./maps.ts";
 import {balanceTelegram,balanceMail} from "./saldo.ts";
@@ -137,7 +138,7 @@ async function sendOne(lane,email){
  const x=j.data,t=j.channel==="telegram",admin=j.channel==="admin",to=admin?email:x.email;
  const valid=t?token&&chat:/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(to||"");
  const res=!valid?{status:422,data:{}}:x.kind?t?
-  await tg("sendMessage",{chat_id:chat,...(/^(payer|id)_/.test(x.kind)?payerTelegram(x):balanceTelegram(x)),link_preview_options:{is_disabled:true},protect_content:true}):await mail("emails",x.kind==="checkin"?checkinMail(x,sender):/^(payer|id)_/.test(x.kind)?payerMail(x,sender):balanceMail(x,sender),j.key):t?
+  await tg("sendMessage",{chat_id:chat,...(x.kind==="receipt"?receiptTelegram(x):/^(payer|id)_/.test(x.kind)?payerTelegram(x):balanceTelegram(x)),link_preview_options:{is_disabled:true},protect_content:true}):await mail("emails",x.kind==="receipt"?receiptMail(x,sender):x.kind==="checkin"?checkinMail(x,sender):/^(payer|id)_/.test(x.kind)?payerMail(x,sender):balanceMail(x,sender),j.key):t?
   await tg("sendMessage",{chat_id:chat,text:(x.customer==="Prueba Controlada"?"🧪 PRUEBA SIN COBRO\n":"")+(x.dolphin?"🐬 "+details(x,true).title:x.availability==="secured"?"💰 ANTICIPO RECIBIDO · "+money(x.deposit):x.instant&&x.availability==="approved"?"🔔 NUEVA RESERVA · falta el anticipo":"🔔 NUEVA RESERVA")+" — BEDITOURS\n\n"+plain(details(x,true).rows),reply_markup:buttons(x),link_preview_options:{is_disabled:true},protect_content:true}):
   await mail("emails",envelope(x,admin,to),j.key);
  const provider=t?res.data.result?.message_id:res.data.id;
@@ -242,7 +243,12 @@ async function checkins(){
  const fresh=x.fresh.map(by).filter(r=>r&&!r.confirmed),done=x.done.map(by).filter(Boolean);
  const lost={fresh:[],done:[]};
  if(fresh.length&&!await tellOwner(morning(x.day,fresh,x.rows)))lost.fresh=x.fresh;
- for(const r of done)if(!await tellOwner([confirmed(r,x.rows)]))lost.done.push(r.reference);
+ for(const r of done){
+  const m=confirmed(r,x.rows),due=await db("cash",{p:{op:"read",ref:r.reference}}).catch(()=>null);
+  // Si falta cobrarle, el recibo sale de este mismo aviso.
+  if(due?.state==="due"){m.text+="\n\n💵 Falta cobrarle US$"+due.total+". Cuando te pague, toca el botón y le llega su recibo.";m.reply_markup.inline_keyboard.unshift([cashButton(due)])}
+  if(!await tellOwner([m]))lost.done.push(r.reference);
+ }
  if(lost.fresh.length||lost.done.length)await db("checkin",{p:{op:"release",...lost}});
  return {fresh:fresh.length,done:done.length,released:lost.fresh.length+lost.done.length};
 }

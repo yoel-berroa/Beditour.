@@ -33,3 +33,9 @@ async function tap(d){said=[];calls=[];data=z;await handler(new Request('https:/
 assert.match(await tap('hm:BED-AAAAAAAAAAAA'),/enviada por correo/);assert(mailed.text.includes('6:45 AM'));assert.match(await tap('time:BED-AAAAAAAAAAAA'),/Hora actual: 6:45 AM/);
 const {pickupText}=await import('../.github/beditours-notifications/recogida.ts');for(const lang of ['es','en','fr','pt','it','de'])for(const old of [null,'08:00:00'])assert(!/[{}]|undefined|null/.test(pickupText({...z,lang,old})));
 console.log('Decisión del pago retenido desde Telegram OK');
+// Cobro en efectivo: pregunta antes de registrar y no cobra dos veces.
+{const old=globalThis.fetch,seen=[];let cash;globalThis.fetch=async(url,o)=>{if(url.endsWith('/bt_notify_cash')){const p=JSON.parse(o.body).p;seen.push(p);return Response.json(cash(p))}return old(url,o)};
+const c={reference:'BED-AAAAAAAAAAAA',customer:'Ana',tour:'Isla Saona',date:'2026-12-24',people:2,total:130,email:true,state:'due',done:false};
+cash=()=>c;assert.match(await tap('cash:BED-AAAAAAAAAAAA'),/en la mano US\$130/);assert(buttons.some(b=>b.callback_data==='cashok:BED-AAAAAAAAAAAA:130'));assert.equal(seen[0].op,'read');
+cash=()=>({...c,state:'paid',done:true});assert.match(await tap('cashok:BED-AAAAAAAAAAAA:130'),/Cobro registrado: US\$130/);assert.deepEqual(seen[1],{op:'confirm',ref:'BED-AAAAAAAAAAAA',amount:130});
+cash=()=>({...c,state:'paid'});assert.match(await tap('cashok:BED-AAAAAAAAAAAA:130'),/ya está pagada/);globalThis.fetch=old;}
