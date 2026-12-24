@@ -73,7 +73,7 @@ for(const lang of ['es','en','fr','pt','it','de']){
  for(const [i,m] of all.entries()){assert(!/undefined|\{[nru]\}|<b>Ana/.test(m.html+m.text),lang+i);assert(m.text.includes(i<4?identityLink({...base,lang}):(lang==='es'?'':'/'+lang)+'/pago#'+link))}
 }
 const hold=payerTelegram({...base,kind:'id_hold',reasons:['partner','soon']});assert(hold.reply_markup.inline_keyboard.flat().every(b=>b.url||b.callback_data.length<=64)&&hold.text.includes('de su pareja')&&hold.text.includes('dueño de la tarjeta')&&decodeURIComponent(hold.reply_markup.inline_keyboard[0][0].url).includes('/verificar?l=es#'+link));
-for(const kind of ['payer_late','payer_unknown','id_expired','id_charged','id_failed'])assert(!/undefined|null/.test(payerTelegram({...base,kind}).text));
+for(const kind of ['payer_late','payer_unknown','id_expired','id_remind','id_charged','id_failed'])assert(!/undefined|null/.test(payerTelegram({...base,kind}).text));
 // Subida de la foto o la conformidad
 let first,calls,tgFail;Object.assign(env,{TELEGRAM_BOT_TOKEN:'123456789:'+'a'.repeat(35),TELEGRAM_CHAT_ID:'12345678'});
 globalThis.fetch=async(url,o)=>{

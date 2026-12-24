@@ -259,7 +259,8 @@
     if(d.payment==="paid")return tell("Prenotazione confermata e pagata. Conserva il codice.");
     if(d.received)return tell("Prenotazione confermata. Acconto ricevuto. Saldo: "+money(d.total-d.received)+". Conserva il codice.");
     if(d.balance_payment&&!unresolved)return tell(d.can_pay?"Paga qui il restante 60% prima dell’imbarco. Scegli carta o PayPal, secondo disponibilità.":"Questo pagamento non è più disponibile. Scrivici su WhatsApp.");
-    if(d.hold)return tell(d.hold.state==="waiting"?d.hold.friend?holds.friend:(d.hold.held?holds.held:holds.open):holds[d.hold.state]||holds.held);
+    const limit=d.hold?.state==="waiting"&&d.hold.until?" "+"Termine per la verifica:"+" "+new Date(d.hold.until).toLocaleString(document.documentElement.lang,{timeZone:"America/Santo_Domingo",day:"numeric",month:"long",hour:"numeric",minute:"2-digit"})+". "+(d.hold.held?"Senza verifica entro il termine, il denaro viene restituito e l’escursione non si potrà fare.":"Senza verifica entro il termine, non verrà addebitato nulla e l’escursione non si potrà fare."):"";
+    if(d.hold)return tell((d.hold.state==="waiting"?d.hold.friend?holds.friend:(d.hold.held?holds.held:holds.open):holds[d.hold.state]||holds.held)+limit);
     if(unresolved)return tell("Verifichiamo il pagamento. Non pagare di nuovo. Controlla lo stato o contatta Beditour.");
     if(d.availability==="approved")return tell(d.can_pay?"Paga l’acconto del 40% per confermare la prenotazione. Scegli carta o PayPal, secondo disponibilità.":"Pagamento non disponibile. Chiedi la scadenza a Beditour su WhatsApp.");
     if(d.deposit&&d.reservation==="pending")return tell("In attesa di disponibilità. Conserva il link per pagare dopo conferma.");

@@ -9135,13 +9135,6 @@
       "it": "Di chi è la carta o il conto?",
       "de": "Wem gehört die Karte oder das Konto?"
     },
-    "Al pagar te daremos un enlace para que se lo envíes. Debe verificar su identidad y confirmar que está de acuerdo; hasta entonces no se cobra.": {
-      "en": "When you pay, we will give you a link to send them. They must verify their identity and confirm they agree; nothing is charged until then.",
-      "fr": "Après le paiement, nous vous donnerons un lien à lui envoyer. Cette personne devra vérifier son identité et confirmer son accord ; rien n’est débité avant.",
-      "pt": "Ao pagar, daremos um link para você enviar. A pessoa deve verificar a identidade e confirmar que concorda; nada é cobrado antes disso.",
-      "it": "Al pagamento ti daremo un link da inviargli. Dovrà verificare la sua identità e confermare di essere d’accordo; fino ad allora non si addebita nulla.",
-      "de": "Beim Bezahlen erhalten Sie einen Link zum Weiterleiten. Die Person muss ihre Identität bestätigen und zustimmen; bis dahin wird nichts abgebucht."
-    },
     "Enviárselo por WhatsApp": {
       "en": "Send it by WhatsApp",
       "fr": "L’envoyer par WhatsApp",
@@ -9190,6 +9183,13 @@
       "pt": "É de outra pessoa",
       "it": "È di un’altra persona",
       "de": "Einer anderen Person"
+    },
+    "Al pagar te daremos un enlace para que se lo envíes. Debe verificar su identidad y confirmar que está de acuerdo; hasta entonces no se cobra. Si no se verifica a tiempo, el dinero se devuelve y no se podrá hacer la excursión.": {
+      "en": "When you pay, we will give you a link to send them. They must verify their identity and confirm they agree; nothing is charged until then. If it is not verified in time, the money is returned and the excursion cannot take place.",
+      "fr": "Après le paiement, nous vous donnerons un lien à lui envoyer. Cette personne devra vérifier son identité et confirmer son accord ; rien n’est débité avant. Sans vérification à temps, l’argent est restitué et l’excursion ne pourra pas avoir lieu.",
+      "pt": "Ao pagar, daremos um link para você enviar. A pessoa deve verificar a identidade e confirmar que concorda; nada é cobrado antes disso. Se não for verificado a tempo, o dinheiro é devolvido e o passeio não poderá ser feito.",
+      "it": "Al pagamento ti daremo un link da inviargli. Dovrà verificare la sua identità e confermare di essere d’accordo; fino ad allora non si addebita nulla. Senza verifica entro il termine, il denaro viene restituito e l’escursione non si potrà fare.",
+      "de": "Beim Bezahlen erhalten Sie einen Link zum Weiterleiten. Die Person muss ihre Identität bestätigen und zustimmen; bis dahin wird nichts abgebucht. Ohne rechtzeitige Bestätigung wird das Geld zurückgegeben und der Ausflug kann nicht stattfinden."
     }
   },
   "dynamic": {
@@ -11600,6 +11600,27 @@
       "pt": "Envie este link ao dono do cartão para que ele verifique a identidade e confirme que concorda com o pagamento. Ainda não foi cobrado.",
       "it": "Invia questo link al titolare della carta perché verifichi la sua identità e confermi di essere d’accordo con il pagamento. Non è stato ancora addebitato nulla.",
       "de": "Senden Sie diesen Link an den Karteninhaber, damit er seine Identität bestätigt und der Zahlung zustimmt. Es wurde noch nichts abgebucht."
+    },
+    "Si no se verifica a tiempo, el dinero se devuelve y no se podrá hacer la excursión.": {
+      "en": "If it is not verified in time, the money is returned and the excursion cannot take place.",
+      "fr": "Sans vérification à temps, l’argent est restitué et l’excursion ne pourra pas avoir lieu.",
+      "pt": "Se não for verificado a tempo, o dinheiro é devolvido e o passeio não poderá ser feito.",
+      "it": "Senza verifica entro il termine, il denaro viene restituito e l’escursione non si potrà fare.",
+      "de": "Ohne rechtzeitige Bestätigung wird das Geld zurückgegeben und der Ausflug kann nicht stattfinden."
+    },
+    "Si no se verifica a tiempo, no se cobrará y no se podrá hacer la excursión.": {
+      "en": "If it is not verified in time, nothing is charged and the excursion cannot take place.",
+      "fr": "Sans vérification à temps, rien ne sera débité et l’excursion ne pourra pas avoir lieu.",
+      "pt": "Se não for verificado a tempo, nada será cobrado e o passeio não poderá ser feito.",
+      "it": "Senza verifica entro il termine, non verrà addebitato nulla e l’escursione non si potrà fare.",
+      "de": "Ohne rechtzeitige Bestätigung wird nichts abgebucht und der Ausflug kann nicht stattfinden."
+    },
+    "Fecha límite para verificar:": {
+      "en": "Deadline to verify:",
+      "fr": "Date limite de vérification :",
+      "pt": "Prazo para verificar:",
+      "it": "Termine per la verifica:",
+      "de": "Frist zur Bestätigung:"
     }
   }
 }

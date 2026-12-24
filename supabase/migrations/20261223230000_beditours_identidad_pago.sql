@@ -10,6 +10,14 @@ alter table bt_notify.consents add column owner text not null default 'own' chec
 create function bt_notify.needs_photo(r text[]) returns boolean language sql immutable set search_path to '' as $f$ select r && array['friend','family','partner','other','name','before'] $f$;
 revoke all on function bt_notify.needs_photo(text[]) from public,anon,authenticated;
 
+-- Hora de recogida: la que registró el titular; si no, la del hotel (delfines) o el inicio del turno (buggy). Las demás dependen del hotel: se toma 6:30 AM, la más temprana.
+create function bt_notify.pickup_at(r public.beditour_reservations) returns timestamptz language sql stable set search_path to '' as $f$
+ select (r.excursion_date+coalesce((select c.pickup_time from bt_notify.contact c where c.booking=r.id),
+  (r.dolphin#>>array['route','slots',coalesce(r.dolphin->>'final',r.dolphin->>'offer',r.dolphin->>'requested'),'0'])::time,
+  case r.buggy_shift when 1 then time '07:10' when 2 then time '10:10' when 3 then time '13:10' end,time '06:30')) at time zone 'America/Santo_Domingo'
+$f$;
+revoke all on function bt_notify.pickup_at(public.beditour_reservations) from public,anon,authenticated;
+
 create or replace function bt_notify.payer_job(p_check uuid,p_kind text,p_channel text) returns void language plpgsql security definer set search_path to '' as $f$
 begin
  insert into bt_notify.jobs(booking,channel,revision,payload)
@@ -41,9 +49,9 @@ begin
   end if;
   return '{"ok":true}'::jsonb;
  elsif p->>'op'='hold' then
-  -- Plazo: 48 horas o la medianoche anterior a la excursión, con un mínimo de 2 horas. PayPal garantiza la retención 3 días.
+  -- Plazo: 1 hora antes de la recogida y como máximo 48 horas, porque PayPal garantiza la retención 3 días.
   update bt_notify.payer_checks set held=coalesce(held,false) or (p->>'held')::boolean,auth_id=coalesce(p->>'auth',auth_id),amount=(p->>'amount')::int,
-   deadline=coalesce(deadline,least(now()+interval '48 hours',greatest(now()+interval '2 hours',r.excursion_date::timestamp at time zone 'America/Santo_Domingo')))
+   deadline=coalesce(deadline,least(now()+interval '48 hours',greatest(now()+interval '30 minutes',bt_notify.pickup_at(r)-interval '1 hour')))
    where booking=b and order_id=p->>'order' returning * into c;
   if not found then raise exception 'orden';end if;
   if c.told is null and c.decision is null then
@@ -123,7 +131,11 @@ end $f$;
 create function bt_notify.identity_expire() returns void language plpgsql security definer set search_path to '' as $f$
 declare c bt_notify.payer_checks;
 begin
- for c in update bt_notify.payer_checks set decision='no',decided=now(),expired=true where told='hold' and decision is null and not paid
+ -- Respondió a tiempo y falta decidir: un recordatorio.
+ for c in update bt_notify.payer_checks set told='remind' where told='hold' and decision is null and not paid and photo_at is not null and deadline<now()+interval '30 minutes' and photo_at<now()-interval '15 minutes' returning * loop
+  perform bt_notify.payer_job(c.id,'id_remind','telegram');
+ end loop;
+ for c in update bt_notify.payer_checks set decision='no',decided=now(),expired=true where told in ('hold','remind') and decision is null and not paid
    and (case when photo_at is null then deadline else created+interval '70 hours' end)<now() returning * loop
   perform bt_notify.payer_job(c.id,'id_expired','telegram');
   if c.held is not true then perform bt_notify.payer_job(c.id,'id_no','client');end if;
