@@ -30,6 +30,11 @@ export function receiptMail(x,from){
    +r.map(([k,v])=>'<tr><td style="padding:8px 4px;border-bottom:1px solid #dcebe8;color:#4d6b6f">'+esc(k)+'</td><td style="padding:8px 4px;border-bottom:1px solid #dcebe8;text-align:right;font-weight:bold">'+esc(v)+"</td></tr>").join("")
    +"</table><p>"+esc(w[13])+'</p><p><a href="https://wa.me/18299772410">WhatsApp +1 829 977 2410</a> · <a href="https://beditours.com">beditours.com</a></p></div></div></div>'};
 }
+// Copia idéntica para el propietario, para guardarla como prueba.
+export function receiptCopy(x,from,owner){
+ const m=receiptMail(x,from),who="Copia del recibo de "+clean(x.customer)+" · "+(x.email?"enviado a "+clean(x.email,254):"el cliente no dejó correo")+(x.phone?" · WhatsApp "+clean(x.phone,20):"");
+ return {...m,to:[owner],subject:"Copia · "+m.subject,text:who+"\n\n"+m.text,html:'<p style="font:14px Arial,sans-serif;color:#4d6b6f">'+esc(who)+"</p>"+m.html};
+}
 export function receiptWhatsapp(x){
  const d=String(x.phone||"").replace(/\D/g,"");
  return x.consent&&d.length>=8&&d.length<=15?"https://wa.me/"+d+"?text="+encodeURIComponent("🧾 "+title(x)+" · Beditours\n"+hello(x)+"\n\n"+rows(x).map(([k,v])=>k+": "+v).join("\n")):null;
@@ -38,7 +43,7 @@ const how={cash:"💵 Efectivo",card:"💳 Tarjeta",paypal:"🅿️ PayPal"};
 export function receiptTelegram(x){
  const url=receiptWhatsapp(x);
  return {text:"💰 PAGO RECIBIDO · "+usd(x.amount)+"\n\n"+clean(x.customer)+" · "+clean(x.tour)+" · "+day(x.date)+"\n"+x.reference+(x.people?"\nPersonas: "+x.people:"")+"\nPagó con: "+(how[x.method]||x.method)+"\nPendiente: "+usd(left(x))+"\n\n"
-  +(x.email?"🧾 El recibo sale a su correo: "+clean(x.email,254):"⚠️ No dejó correo."+(url?" Envíale el recibo por WhatsApp.":"")),
+  +(x.email?"🧾 El recibo sale a su correo: "+clean(x.email,254)+"\nTe llega una copia a tu correo para guardarla.":"⚠️ No dejó correo."+(url?" Envíale el recibo por WhatsApp.":"")),
   reply_markup:{inline_keyboard:[...(url?[[{text:"🧾 Enviar recibo por WhatsApp",url}]]:[]),[{text:"Ver reserva",callback_data:"detail:"+x.reference},{text:"‹ Menú",callback_data:"menu"}]]}};
 }
 // Efectivo: el sistema no puede saber si el dinero se entregó; lo confirma el propietario.

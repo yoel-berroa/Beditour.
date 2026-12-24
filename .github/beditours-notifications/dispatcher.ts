@@ -1,7 +1,7 @@
 import {question} from "./reviews.ts";
 import {bookingReport} from "./embudo.ts";
 import {guideNotice} from "./guia.ts";
-import {receiptMail,receiptTelegram,cashButton} from "./recibo.ts";
+import {receiptMail,receiptCopy,receiptTelegram,cashButton} from "./recibo.ts";
 import {collect} from "./busquedas.ts";
 import {pick,messages} from "./maps.ts";
 import {balanceTelegram,balanceMail} from "./saldo.ts";
@@ -138,7 +138,7 @@ async function sendOne(lane,email){
  const x=j.data,t=j.channel==="telegram",admin=j.channel==="admin",to=admin?email:x.email;
  const valid=t?token&&chat:/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(to||"");
  const res=!valid?{status:422,data:{}}:x.kind?t?
-  await tg("sendMessage",{chat_id:chat,...(x.kind==="receipt"?receiptTelegram(x):/^(payer|id)_/.test(x.kind)?payerTelegram(x):balanceTelegram(x)),link_preview_options:{is_disabled:true},protect_content:true}):await mail("emails",x.kind==="receipt"?receiptMail(x,sender):x.kind==="checkin"?checkinMail(x,sender):/^(payer|id)_/.test(x.kind)?payerMail(x,sender):balanceMail(x,sender),j.key):t?
+  await tg("sendMessage",{chat_id:chat,...(x.kind==="receipt"?receiptTelegram(x):/^(payer|id)_/.test(x.kind)?payerTelegram(x):balanceTelegram(x)),link_preview_options:{is_disabled:true},protect_content:true}):await mail("emails",x.kind==="receipt"?admin?receiptCopy(x,sender,to):receiptMail(x,sender):x.kind==="checkin"?checkinMail(x,sender):/^(payer|id)_/.test(x.kind)?payerMail(x,sender):balanceMail(x,sender),j.key):t?
   await tg("sendMessage",{chat_id:chat,text:(x.customer==="Prueba Controlada"?"🧪 PRUEBA SIN COBRO\n":"")+(x.dolphin?"🐬 "+details(x,true).title:x.availability==="secured"?"💰 ANTICIPO RECIBIDO · "+money(x.deposit):x.instant&&x.availability==="approved"?"🔔 NUEVA RESERVA · falta el anticipo":"🔔 NUEVA RESERVA")+" — BEDITOURS\n\n"+plain(details(x,true).rows),reply_markup:buttons(x),link_preview_options:{is_disabled:true},protect_content:true}):
   await mail("emails",envelope(x,admin,to),j.key);
  const provider=t?res.data.result?.message_id:res.data.id;

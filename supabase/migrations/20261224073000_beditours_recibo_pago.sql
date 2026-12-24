@@ -1,4 +1,4 @@
--- Recibo al cliente y aviso al propietario al completarse un pago. Efectivo: lo confirma el propietario en Telegram.
+-- Recibo al cliente, copia por correo para el propietario (prueba) y aviso en Telegram al completarse un pago. Efectivo: lo confirma el propietario en Telegram.
 create function bt_notify.receipt_job(b uuid,channels text[]) returns void language plpgsql security definer set search_path to '' as $f$
 begin
  insert into bt_notify.jobs(booking,channel,revision,payload)
@@ -14,7 +14,7 @@ revoke all on function bt_notify.receipt_job(uuid,text[]) from public,anon,authe
 -- Un fallo del recibo nunca impide registrar el pago. Delfines y privadas ya tienen sus propios avisos de pago.
 create function bt_notify.paid_receipt() returns trigger language plpgsql security definer set search_path to '' as $f$
 begin
- begin perform bt_notify.receipt_job(new.id,array['client','telegram']);exception when others then raise warning 'receipt: %',sqlerrm;end;
+ begin perform bt_notify.receipt_job(new.id,array['client','admin','telegram']);exception when others then raise warning 'receipt: %',sqlerrm;end;
  return new;
 end $f$;
 revoke all on function bt_notify.paid_receipt() from public,anon,authenticated;
@@ -26,17 +26,17 @@ do $m$
 declare f text:=pg_get_functiondef('bt_notify.private_paid()'::regprocedure); a text:='values(new.id,''telegram'',1) on conflict do nothing;';
 begin
  if (length(f)-length(replace(f,a,'')))/length(a)<>1 then raise exception 'private_paid cambió';end if;
- execute replace(f,a,a||E'\n  perform bt_notify.receipt_job(new.id,array[''client'']);');
+ execute replace(f,a,a||E'\n  perform bt_notify.receipt_job(new.id,array[''client'',''admin'']);');
 end $m$;
 
 -- Pago del 60 % restante: recibo completo en lugar del correo corto. El aviso al propietario no cambia.
 create function bt_notify.receipt_balance(b uuid) returns void language plpgsql security definer set search_path to '' as $f$
 begin
  insert into bt_notify.jobs(booking,channel,revision,payload)
- select r.id,'client',401,jsonb_build_object('kind','receipt','part','full','reference',r.reference,'customer',r.customer_name,'tour',r.excursion,'date',r.excursion_date,'pickup',r.pickup,'people',coalesce(r.group_size,r.passenger_count),'phone',r.whatsapp,'email',r.email,
+ select r.id,c,401,jsonb_build_object('kind','receipt','part','full','reference',r.reference,'customer',r.customer_name,'tour',r.excursion,'date',r.excursion_date,'pickup',r.pickup,'people',coalesce(r.group_size,r.passenger_count),'phone',r.whatsapp,'email',r.email,
   'lang',r.notice_lang,'consent',r.whatsapp_opt_in_at is not null,'total',r.total_usd,'amount',s.amount,'prior',r.total_usd-s.amount,
   'method',case when s.cash_at is not null then 'cash' when s.paypal_checkout_method='card' then 'card' else 'paypal' end,'capture',case when s.cash_at is null then s.paypal_capture_id end,'at',coalesce(s.cash_at,s.paypal_received_at,now()))
- from public.beditour_reservations r join public.beditour_balances s on s.booking=r.id where r.id=b and r.email like '%_@_%' on conflict do nothing;
+ from public.beditour_reservations r join public.beditour_balances s on s.booking=r.id,unnest(array['client','admin']) c where r.id=b and (c='admin' or r.email like '%_@_%') on conflict do nothing;
  begin perform bt_notify.wake('drain');exception when others then null;end;
 end $f$;
 revoke all on function bt_notify.receipt_balance(uuid) from public,anon,authenticated;
