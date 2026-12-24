@@ -25,9 +25,12 @@ export function checkinMail(x,from){
   html:'<div style="font:16px/1.5 Arial,sans-serif;color:#143c42;max-width:560px;margin:auto"><h2>Beditours</h2><h3>'+esc(w[0])+"</h3><p><b>"+esc(summary)+"</b></p><p>"+esc(body(x))+'</p><p><a href="'+esc(link)+'" style="display:inline-block;background:#087567;color:white;border-radius:10px;padding:14px 20px;text-decoration:none">'+esc(w[2])+"</a></p></div>"};
 }
 const line=x=>clean(x.customer,40)+" · "+clean(x.tour,40)+" · "+x.reference;
+const total=rows=>rows.reduce((n,x)=>n+(Number(x.people)||0),0),persons=n=>n===1?"1 persona":n+" personas";
+// Lo que necesita el guía para ubicar a quien falta: nombre, hotel y cuántos son.
+const pending=x=>"⏳ "+clean(x.customer,60)+(x.people?" · "+persons(Number(x.people)):"")+"\n🏨 "+(clean(x.hotel,120)||"Sin hotel registrado")+"\n"+clean(x.tour,40)+" · "+x.reference+(checkinWhatsapp(x)?"":x.mail?" · solo correo":"");
 export function counts(rows){
  const n=rows.filter(x=>x.confirmed).length,left=rows.length-n;
- return "Verificados: "+n+" de "+rows.length+" · "+(left?"Faltan: "+left:"No falta ninguno");
+ return "Verificados: "+n+" de "+rows.length+" · "+(left?"Faltan: "+left+(total(rows.filter(x=>!x.confirmed))?" ("+persons(total(rows.filter(x=>!x.confirmed)))+")":""):"No falta ninguno");
 }
 const again=[{text:"↻ Actualizar",callback_data:"checkin"},{text:"‹ Menú",callback_data:"menu"}];
 // Telegram limita el tamaño de los botones: ocho clientes por mensaje.
@@ -35,7 +38,7 @@ function parts(head,rows,foot){
  const out=[];
  for(let i=0;i===0||i<rows.length;i+=8){
   const some=rows.slice(i,i+8);
-  out.push({text:[i?"(continuación)":head,some.map(x=>"⏳ "+line(x)+(checkinWhatsapp(x)?"":x.mail?" · solo correo":"")).join("\n"),i+8>=rows.length?foot:""].filter(Boolean).join("\n\n"),
+  out.push({text:[i?"(continuación)":head,some.map(pending).join("\n\n"),i+8>=rows.length?foot:""].filter(Boolean).join("\n\n"),
    reply_markup:{inline_keyboard:[...some.filter(checkinWhatsapp).map(x=>[{text:"💬 "+clean(x.customer,30)+" · "+clean(x.tour,20),url:checkinWhatsapp(x)}]),...(i+8>=rows.length?[again]:[])]}});
  }
  return out;
@@ -50,7 +53,7 @@ export function status(d,rows,closing=false){
 }
 export function confirmed(x,rows){
  const left=rows.filter(r=>!r.confirmed);
- return {text:"✅ "+clean(x.customer)+" confirmó que está en la excursión\n"+clean(x.tour)+" · "+x.reference+"\nHora: "+when(x.confirmed)+"\nUbicación: "+(x.lat==null?"no la compartió":"https://maps.google.com/?q="+x.lat+","+x.lng)+"\n\n"+counts(rows)+(left.length?"\n"+left.slice(0,15).map(r=>"⏳ "+clean(r.customer,40)).join("\n"):""),
+ return {text:"✅ "+clean(x.customer)+" confirmó que está en la excursión\n"+clean(x.tour)+" · "+x.reference+"\nHora: "+when(x.confirmed)+"\nUbicación: "+(x.lat==null?"no la compartió":"https://maps.google.com/?q="+x.lat+","+x.lng)+"\n\n"+counts(rows)+(left.length?"\n"+"\n"+left.slice(0,12).map(pending).join("\n\n")+(left.length>12?"\n\n… y "+(left.length-12)+" más en /verificados":""):""),
   reply_markup:{inline_keyboard:[[{text:"🧾 Ver prueba",callback_data:"proof:"+x.reference}],again]}};
 }
 export function proof(x){
