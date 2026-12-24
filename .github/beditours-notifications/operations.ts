@@ -522,8 +522,8 @@ async function handle(u){
   catch{return say("No se pudo consultar la verificación. Pulsa Actualizar en unos minutos.",[[cb("↻ Actualizar","checkin")],back])}
  }
  if(command==="/prueba"||k==="proof"){
-  const ref=(k==="proof"?arg:(m.text||"").trim().split(/\s+/)[1]||"").toUpperCase();
-  if(!/^BED-[A-F0-9]{12}$/.test(ref))return say("Escribe /prueba y el código de la reserva. Ejemplo: /prueba BED-0123456789AB");
+  const ref=(k==="proof"?arg:(m.text||"").trim().split(/\s+/)[1]||"").toUpperCase().replace(/^REC-([A-F0-9]{12})(-[12])?$/,"BED-$1");
+  if(!/^BED-[A-F0-9]{12}$/.test(ref))return say("Escribe /prueba y el código de la reserva o el número del recibo. Ejemplo: /prueba BED-0123456789AB");
   try{
    const x=await db("checkin",{p:{op:"proof",ref}});
    // Sin protección: el propietario necesita copiar la prueba para PayPal.

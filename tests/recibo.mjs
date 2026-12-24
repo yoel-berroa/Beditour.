@@ -5,6 +5,7 @@ for(const lang of ["es","en","fr","pt","it","de","xx"])for(const v of [{},{metho
  const m=receiptMail({...x,...v,lang},"b");assert(!/undefined|null|NaN|[{}]/.test(m.text+m.subject)&&!m.html.includes("<b>"));assert(m.text.includes("24/12/2026")&&m.text.includes("US$"+(v.amount||130)));}
 assert.match(receiptMail({...x,tour:"Lancha privada",amount:52,lang:"en"},"b").text,/Balance due: US\$78/);
 assert.match(receiptMail({...x,amount:78,prior:52,part:"full"},"b").text,/completo[\s\S]*Pagado: US\$78[\s\S]*Abono pagado antes: US\$52[\s\S]*Pendiente de pago: US\$0/);
+assert.match(receiptMail(x,"b").text,/Número de recibo: REC-AAAAAAAAAAAA\nCódigo: BED-AAAAAAAAAAAA/);assert.match(receiptMail({...x,part:"full",prior:52,amount:78},"b").text,/REC-AAAAAAAAAAAA-2/);
 const t=receiptTelegram(x);assert.match(t.text,/PAGO RECIBIDO · US\$130[\s\S]*Efectivo[\s\S]*Pendiente: US\$0/);assert(t.reply_markup.inline_keyboard[0][0].url.length<2000);
 assert.match(receiptTelegram({...x,email:null}).text,/No dejó correo/);assert.equal(receiptWhatsapp({...x,consent:false}),null);
 {const c=receiptCopy(x,"b","o@example.invalid");assert.deepEqual(c.to,["o@example.invalid"]);assert(c.text.includes("a@example.invalid")&&c.html.includes("Recibo de pago")&&!c.html.includes("<b>"))}

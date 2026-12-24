@@ -13,13 +13,16 @@ const T={
  de:["Zahlungsbeleg","Hallo {n}, wir haben Ihre Zahlung erhalten. Vielen Dank für Ihre Buchung bei Beditours!","Code","Ausflug","Datum des Ausflugs","Personen","Hotel oder Treffpunkt","Bezahlt","Zahlungsart","Zahlungsdatum","Gesamtpreis","Restbetrag","Transaktion","Bewahren Sie diese E-Mail als Zahlungsnachweis auf. Sie ist keine Steuerrechnung.","Bar","Karte"]};
 // [título del abono, título del pago completo, abono anterior]
 const P={es:["Recibo del abono del 40 %","Recibo de pago completo","Abono pagado antes"],en:["40% deposit receipt","Full payment receipt","Deposit paid earlier"],fr:["Reçu de l’acompte de 40 %","Reçu de paiement complet","Acompte déjà payé"],pt:["Recibo do sinal de 40%","Recibo de pagamento completo","Sinal pago antes"],it:["Ricevuta dell’acconto del 40%","Ricevuta del pagamento completo","Acconto già pagato"],de:["Beleg für die Anzahlung von 40 %","Beleg für die vollständige Zahlung","Bereits gezahlte Anzahlung"]};
+const N={es:"Número de recibo",en:"Receipt number",fr:"Numéro du reçu",pt:"Número do recibo",it:"Numero della ricevuta",de:"Belegnummer"};
+// Mismo código que la reserva (y que la factura de PayPal): con él se encuentran todas las pruebas. Privadas: -1 abono, -2 pago completo.
+export const receiptNumber=x=>x.reference.replace(/^BED-/,"REC-")+(x.part==="deposit"?"-1":x.part==="full"?"-2":"");
 const lang=x=>Object.hasOwn(T,x.lang||"")?x.lang:"es";
 const paidDay=at=>new Intl.DateTimeFormat("en-GB",{timeZone:"America/Santo_Domingo",day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date(at));
 const left=x=>Math.max(0,Number(x.total)-Number(x.amount)-Number(x.prior||0));
 const title=x=>x.part==="deposit"?P[lang(x)][0]:x.part==="full"?P[lang(x)][1]:T[lang(x)][0];
 function rows(x){
  const w=T[lang(x)];
- return [[w[2],x.reference],[w[3],boats[x.tour]?.[lang(x)]||clean(x.tour)],[w[4],day(x.date)],...(x.people?[[w[5],x.people]]:[]),...(x.pickup?[[w[6],clean(x.pickup,200)]]:[]),
+ return [[N[lang(x)],receiptNumber(x)],[w[2],x.reference],[w[3],boats[x.tour]?.[lang(x)]||clean(x.tour)],[w[4],day(x.date)],...(x.people?[[w[5],x.people]]:[]),...(x.pickup?[[w[6],clean(x.pickup,200)]]:[]),
   [w[7],usd(x.amount)],[w[8],x.method==="cash"?w[14]:x.method==="card"?w[15]:"PayPal"],[w[9],paidDay(x.at)],...(x.prior?[[P[lang(x)][2],usd(x.prior)]]:[]),[w[10],usd(x.total)],[w[11],usd(left(x))],...(x.capture?[[w[12],clean(x.capture,40)]]:[])];
 }
 const hello=x=>T[lang(x)][1].replace("{n}",()=>clean(x.customer,80));
@@ -42,7 +45,7 @@ export function receiptWhatsapp(x){
 const how={cash:"💵 Efectivo",card:"💳 Tarjeta",paypal:"🅿️ PayPal"};
 export function receiptTelegram(x){
  const url=receiptWhatsapp(x);
- return {text:"💰 PAGO RECIBIDO · "+usd(x.amount)+"\n\n"+clean(x.customer)+" · "+clean(x.tour)+" · "+day(x.date)+"\n"+x.reference+(x.people?"\nPersonas: "+x.people:"")+"\nPagó con: "+(how[x.method]||x.method)+"\nPendiente: "+usd(left(x))+"\n\n"
+ return {text:"💰 PAGO RECIBIDO · "+usd(x.amount)+"\n\n"+clean(x.customer)+" · "+clean(x.tour)+" · "+day(x.date)+"\nReserva: "+x.reference+"\nRecibo: "+receiptNumber(x)+(x.people?"\nPersonas: "+x.people:"")+"\nPagó con: "+(how[x.method]||x.method)+"\nPendiente: "+usd(left(x))+"\n\n"
   +(x.email?"🧾 El recibo sale a su correo: "+clean(x.email,254)+"\nTe llega una copia a tu correo para guardarla.":"⚠️ No dejó correo."+(url?" Envíale el recibo por WhatsApp.":"")),
   reply_markup:{inline_keyboard:[...(url?[[{text:"🧾 Enviar recibo por WhatsApp",url}]]:[]),[{text:"Ver reserva",callback_data:"detail:"+x.reference},{text:"‹ Menú",callback_data:"menu"}]]}};
 }
