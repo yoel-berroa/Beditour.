@@ -20,7 +20,7 @@ Deno.serve(async(req:Request)=>{
  const id=req.headers.get("x-token")||"";
  if(!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id))return json({ok:false},400);
  try{
-  const view=async()=>{const {id:_,...d}=await rpc({op:"read",token:id});return json({ok:true,...d})};
+  const view=async()=>{const {id:_,...d}=await rpc({op:"read",token:id});return json({ok:true,now:Date.now(),...d})};
   const picture=req.headers.get("content-type")==="image/jpeg",first=await rpc({op:"read",token:id});
   if(!first)return json({ok:false},404);
   const kinds:Record<string,string>={passport:"Pasaporte",id:"Cédula o documento de identidad",license:"Licencia de conducir"},sent_as=req.headers.get("x-document")||"",kind=Object.hasOwn(kinds,sent_as)?sent_as:"";

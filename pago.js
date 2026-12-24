@@ -242,6 +242,8 @@
     card.hidden=!payable||!!approved||d.checkout_method==="paypal"&&!d.name_hold;
     if(d.name_hold&&payable)action.hidden=false;
     owner.hidden=!payable||!!approved;
+    const clock=byId("clock");
+    if(d.hold?.state==="waiting"&&d.hold.until&&!complete)btClock(clock,d.hold.until,d.hold.now,()=>run("status"));else btClockStop(clock);
     // Para hoy o mañana hay 2 horas; el plazo exacto lo fija el servidor.
     const soon=d.date<=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santo_Domingo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(Date.now()+864e5));
     byId("owner-soon").hidden=!soon;byId("owner-later").hidden=soon;
@@ -262,7 +264,7 @@
     if(d.payment==="paid")return tell("Reserva confirmada y pagada. Conserva tu código de reserva.");
     if(d.received)return tell("Reserva confirmada. Anticipo recibido. Queda por pagar "+money(d.total-d.received)+". Conserva tu código.");
     if(d.balance_payment&&!unresolved)return tell(d.can_pay?"Paga aquí el 60 % restante antes de embarcar. Elige tarjeta o PayPal, según disponibilidad.":"Este pago ya no está disponible. Escríbenos por WhatsApp.");
-    const limit=d.hold?.state==="waiting"&&d.hold.until?" "+"Fecha límite para verificar:"+" "+new Date(d.hold.until).toLocaleString(document.documentElement.lang,{timeZone:"America/Santo_Domingo",day:"numeric",month:"long",hour:"numeric",minute:"2-digit"})+". "+(d.hold.held?"Si no se verifica a tiempo, el dinero se devuelve y no se podrá hacer la excursión.":"Si no se verifica a tiempo, no se cobrará y no se podrá hacer la excursión."):"";
+    const limit=d.hold?.state==="waiting"&&d.hold.until?" "+(d.hold.held?"Si no se verifica a tiempo, el dinero se devuelve y no se podrá hacer la excursión.":"Si no se verifica a tiempo, no se cobrará y no se podrá hacer la excursión."):"";
     if(d.hold)return tell((d.hold.state==="waiting"?d.hold.friend?holds.friend:(d.hold.held?holds.held:holds.open):holds[d.hold.state]||holds.held)+limit);
     if(unresolved)return tell("Estamos verificando el pago. No vuelvas a pagar. Consulta el estado o escribe a Beditour.");
     if(d.availability==="approved")return tell(d.can_pay?"Paga el anticipo del 40 % para confirmar tu reserva. Elige tarjeta o PayPal, según disponibilidad.":"El pago no está disponible. Consulta el plazo con Beditour por WhatsApp.");

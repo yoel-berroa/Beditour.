@@ -135,7 +135,7 @@ Deno.serve(async(req:Request)=>{
    return await r.json();
   };
   const payerCheck=async(o:any,paid=false)=>{const payer=payerName(o);return await payerRpc({op:"check",order:o.id,payer,same:sameName(row.customer_name,payer),paid,auth:bankCheck(o),country:o.payer?.address?.country_code||null})};
-  const holdView=(c:any,held:boolean)=>result({hold:{state:c.sent?"sent":"waiting",held,friend:c.friend===true,link:c.token,until:c.until},...(held?{}:{name_hold:true})});
+  const holdView=(c:any,held:boolean)=>result({hold:{state:c.sent?"sent":"waiting",held,friend:c.friend===true,link:c.token,until:c.until,now:Date.now()},...(held?{}:{name_hold:true})});
   const authorizations=(o:any)=>o.purchase_units[0].payments?.authorizations||[];
   // Dinero retenido: se cobra o se suelta según la decisión guardada en la base. null: no hay retención.
   async function settle(o:any){

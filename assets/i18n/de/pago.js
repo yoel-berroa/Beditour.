@@ -242,6 +242,8 @@
     card.hidden=!payable||!!approved||d.checkout_method==="paypal"&&!d.name_hold;
     if(d.name_hold&&payable)action.hidden=false;
     owner.hidden=!payable||!!approved;
+    const clock=byId("clock");
+    if(d.hold?.state==="waiting"&&d.hold.until&&!complete)btClock(clock,d.hold.until,d.hold.now,()=>run("status"));else btClockStop(clock);
     // Para hoy o mañana hay 2 horas; el plazo exacto lo fija el servidor.
     const soon=d.date<=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santo_Domingo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(Date.now()+864e5));
     byId("owner-soon").hidden=!soon;byId("owner-later").hidden=soon;
@@ -262,7 +264,7 @@
     if(d.payment==="paid")return tell("Buchung bestätigt und bezahlt. Buchungscode aufbewahren.");
     if(d.received)return tell("Buchung bestätigt. Anzahlung erhalten. Restbetrag: "+money(d.total-d.received)+". Code aufbewahren.");
     if(d.balance_payment&&!unresolved)return tell(d.can_pay?"Zahlen Sie hier die restlichen 60 % vor dem Einsteigen. Wählen Sie Karte oder PayPal, je nach Verfügbarkeit.":"Diese Zahlung ist nicht mehr verfügbar. Schreiben Sie uns per WhatsApp.");
-    const limit=d.hold?.state==="waiting"&&d.hold.until?" "+"Frist zur Bestätigung:"+" "+new Date(d.hold.until).toLocaleString(document.documentElement.lang,{timeZone:"America/Santo_Domingo",day:"numeric",month:"long",hour:"numeric",minute:"2-digit"})+". "+(d.hold.held?"Ohne rechtzeitige Bestätigung wird das Geld zurückgegeben und der Ausflug kann nicht stattfinden.":"Ohne rechtzeitige Bestätigung wird nichts abgebucht und der Ausflug kann nicht stattfinden."):"";
+    const limit=d.hold?.state==="waiting"&&d.hold.until?" "+(d.hold.held?"Ohne rechtzeitige Bestätigung wird das Geld zurückgegeben und der Ausflug kann nicht stattfinden.":"Ohne rechtzeitige Bestätigung wird nichts abgebucht und der Ausflug kann nicht stattfinden."):"";
     if(d.hold)return tell((d.hold.state==="waiting"?d.hold.friend?holds.friend:(d.hold.held?holds.held:holds.open):holds[d.hold.state]||holds.held)+limit);
     if(unresolved)return tell("Zahlung wird geprüft. Nicht erneut zahlen. Status prüfen oder Beditour kontaktieren.");
     if(d.availability==="approved")return tell(d.can_pay?"Zahlen Sie die Anzahlung von 40 %, um Ihre Buchung zu bestätigen. Wählen Sie Karte oder PayPal, je nach Verfügbarkeit.":"Zahlung nicht verfügbar. Frist per WhatsApp bei Beditour erfragen.");

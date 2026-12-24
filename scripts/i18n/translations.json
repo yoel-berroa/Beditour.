@@ -11621,13 +11621,6 @@
       "pt": "Se não for verificado a tempo, nada será cobrado e o passeio não poderá ser feito.",
       "it": "Senza verifica entro il termine, non verrà addebitato nulla e l’escursione non si potrà fare.",
       "de": "Ohne rechtzeitige Bestätigung wird nichts abgebucht und der Ausflug kann nicht stattfinden."
-    },
-    "Fecha límite para verificar:": {
-      "en": "Deadline to verify:",
-      "fr": "Date limite de vérification :",
-      "pt": "Prazo para verificar:",
-      "it": "Termine per la verifica:",
-      "de": "Frist zur Bestätigung:"
     }
   }
 }
