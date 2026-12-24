@@ -9814,6 +9814,34 @@
       "it": "andata e ritorno, incluso nel totale",
       "de": "Hin- und Rückfahrt, im Gesamtpreis enthalten"
     },
+    "¿Cómo llegas al muelle?": {
+      "en": "How will you get to the pier?",
+      "fr": "Comment rejoignez-vous l'embarcadère ?",
+      "pt": "Como você chega ao cais?",
+      "it": "Come arrivi al molo?",
+      "de": "Wie kommst du zum Pier?"
+    },
+    "Que me recojan en mi hotel": {
+      "en": "Pick me up at my hotel",
+      "fr": "Venez me chercher à mon hôtel",
+      "pt": "Buscar-me no meu hotel",
+      "it": "Venitemi a prendere in hotel",
+      "de": "Abholung an meinem Hotel"
+    },
+    "Voy por mi cuenta al muelle": {
+      "en": "I'll get to the pier on my own",
+      "fr": "Je me rends à l'embarcadère par mes propres moyens",
+      "pt": "Vou ao cais por conta própria",
+      "it": "Vado al molo con i miei mezzi",
+      "de": "Ich komme selbst zum Pier"
+    },
+    "Vas por tu cuenta al muelle: te daremos el punto y la hora de encuentro.": {
+      "en": "You'll get to the pier on your own: we'll send you the meeting point and time.",
+      "fr": "Vous vous rendez à l'embarcadère par vos propres moyens : nous vous indiquerons le point et l'heure de rendez-vous.",
+      "pt": "Você vai ao cais por conta própria: enviaremos o ponto e a hora de encontro.",
+      "it": "Vai al molo con i tuoi mezzi: ti invieremo il punto e l'orario d'incontro.",
+      "de": "Du kommst selbst zum Pier: Wir senden dir Treffpunkt und Uhrzeit."
+    },
     "Otra opción": {
       "en": "Other",
       "fr": "Autre",
