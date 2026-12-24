@@ -413,7 +413,7 @@ async function cleanupPublished(ticket:string){
 Deno.serve(async (req:Request)=>{
  if(req.method!=="POST")return new Response(null,{status:405});
  let ticket:string="";
- try{const raw=await req.text();if(raw.length>500)return new Response(null,{status:413});const input=JSON.parse(raw);ticket=input.ticket;if(!UUID.test(ticket))return new Response(null,{status:403});
+ try{const raw=await req.text();if(raw.length>6000)return new Response(null,{status:413});const input=JSON.parse(raw);ticket=input.ticket;if(!UUID.test(ticket))return new Response(null,{status:403});
   const claim=await rpc(ticket,"claim");if(!claim)return new Response(null,{status:403});
   const qaCycle=input.qa!==true&&input.renderOnly!==true?await dueQA(ticket):null;
   const connections=(claim.probe||input.qa===true||qaCycle)?await readProbe():[];
