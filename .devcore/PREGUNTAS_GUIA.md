@@ -6,7 +6,7 @@ Uso: la tarea diaria de artículos y cualquier sesión editorial. Solo informaci
 
 Si hay un tema con la fecha de hoy, es el artículo de hoy: va antes que el orden por demanda y que la rotación de destinos. Se mantienen la verificación, la calidad y el máximo de uno al día. Borrar la línea al publicarlo; si ese día no salió, sigue valiendo para el siguiente.
 
-- 2026-12-24 · «Qué hacer en Punta Cana» (inglés: «things to do in Punta Cana»). Guía principal del destino: contesta la pregunta general y lleva a cada excursión y a las guías ya publicadas. No repetir la guía de excursiones en familia. Con datos ya publicados basta; las playas y lugares públicos, con fuente oficial.
+(Ninguno.)
 
 ## Pendientes
 

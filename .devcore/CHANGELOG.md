@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-24 · Guía nueva `/guia-que-hacer-en-punta-cana` en seis idiomas, tema fijado por el propietario. Frase elegida: «things to do in punta cana» (Google 10.000–100.000 al mes; Bing 847 en 3 meses en EE. UU.) y «que hacer en punta cana» (Google 1.000–10.000; Bing 69). Playas y parques contrastados con el portal oficial de Turismo.
 - 2026-12-24 · Guía diaria: el propietario puede fijar el tema del día en PREGUNTAS_GUIA.md; hoy, «Qué hacer en Punta Cana».
 - 2026-12-24 · Tarea del día 5: se añade la lectura de Google Trends a la de Google Ads.
 - 2026-12-24 · Bot: cada envío dice para qué es (TikTok y WhatsApp, o historia de Instagram); historia vertical lista y enlace para el sticker en mensaje aparte.

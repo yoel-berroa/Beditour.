@@ -9197,6 +9197,503 @@
       "pt": "Ao pagar, daremos um link para você enviar. A pessoa deve verificar a identidade e confirmar que concorda antes do prazo mostrado ao pagar. Nada é cobrado antes disso. Se não for verificado a tempo, o dinheiro é devolvido e o passeio não poderá ser feito.",
       "it": "Al pagamento ti daremo un link da inviargli. Dovrà verificare la sua identità e confermare di essere d’accordo entro il termine indicato al pagamento. Fino ad allora non si addebita nulla. Senza verifica entro il termine, il denaro viene restituito e l’escursione non si potrà fare.",
       "de": "Beim Bezahlen erhalten Sie einen Link zum Weiterleiten. Die Person muss vor der angezeigten Frist ihre Identität bestätigen und zustimmen. Bis dahin wird nichts abgebucht. Ohne rechtzeitige Bestätigung wird das Geld zurückgegeben und der Ausflug kann nicht stattfinden."
+    },
+    "Qué hacer en Punta Cana: playas, excursiones y plan | Beditour": {
+      "en": "Things to do in Punta Cana: beaches, excursions and plan | Beditour",
+      "fr": "Que faire à Punta Cana : plages, excursions et programme | Beditour",
+      "pt": "O que fazer em Punta Cana: praias, passeios e roteiro | Beditour",
+      "it": "Cosa fare a Punta Cana: spiagge, escursioni e programma | Beditour",
+      "de": "Punta Cana: Aktivitäten, Strände, Ausflüge und Reiseplan | Beditour"
+    },
+    "Qué hacer en Punta Cana: playas, excursiones y un plan por días": {
+      "en": "Things to do in Punta Cana: beaches, excursions and a day-by-day plan",
+      "fr": "Que faire à Punta Cana : plages, excursions et programme jour par jour",
+      "pt": "O que fazer em Punta Cana: praias, passeios e um roteiro por dias",
+      "it": "Cosa fare a Punta Cana: spiagge, escursioni e un programma giorno per giorno",
+      "de": "Was kann man in Punta Cana unternehmen? Strände, Ausflüge und ein Plan nach Tagen"
+    },
+    "Qué playas ver por tu cuenta, qué excursiones caben en medio día o en un día completo, qué días salen y cómo repartirlas en 3, 5 o 7 días.": {
+      "en": "Which beaches to visit on your own, which excursions fit in half a day or a full day, when they run and how to spread them over 3, 5 or 7 days.",
+      "fr": "Les plages à voir par vous-même, les excursions d’une demi-journée ou d’une journée, leurs jours de départ et comment les répartir sur 3, 5 ou 7 jours.",
+      "pt": "Quais praias visitar por conta própria, quais passeios cabem em meio dia ou em um dia inteiro, em que dias saem e como distribuí-los em 3, 5 ou 7 dias.",
+      "it": "Quali spiagge vedere per conto tuo, quali escursioni occupano mezza giornata o un giorno intero, quando partono e come distribuirle in 3, 5 o 7 giorni.",
+      "de": "Welche Strände Sie auf eigene Faust besuchen, welche Ausflüge einen halben oder ganzen Tag dauern, wann sie stattfinden und wie Sie sie auf 3, 5 oder 7 Tage verteilen."
+    },
+    "En medio día caben el buggy, con Playa Macao y un cenote, o el nado con delfines.": {
+      "en": "Half a day is enough for a buggy tour, with Macao Beach and a cenote, or for swimming with dolphins.",
+      "fr": "Une demi-journée suffit pour le buggy, avec la plage de Macao et un cénote, ou pour la nage avec les dauphins.",
+      "pt": "Em meio dia cabem o buggy, com a Praia de Macao e um cenote, ou o nado com golfinhos.",
+      "it": "In mezza giornata ci stanno il buggy, con la spiaggia di Macao e un cenote, oppure il nuoto con i delfini.",
+      "de": "Ein halber Tag reicht für die Buggytour mit Macao-Strand und Cenote oder für das Schwimmen mit Delfinen."
+    },
+    "Para un día completo tienes Isla Saona, Isla Catalina, Santo Domingo y Samaná; desde US$65 por adulto.": {
+      "en": "For a full day there are Saona Island, Catalina Island, Santo Domingo and Samaná, from US$65 per adult.",
+      "fr": "Pour une journée entière : l’île de Saona, l’île de Catalina, Saint-Domingue et Samaná, dès 65 US$ par adulte.",
+      "pt": "Para um dia inteiro há a Ilha Saona, a Ilha Catalina, Santo Domingo e Samaná, a partir de US$65 por adulto.",
+      "it": "Per un giorno intero ci sono Isola Saona, Isola Catalina, Santo Domingo e Samaná, da US$65 per adulto.",
+      "de": "Für einen ganzen Tag gibt es die Insel Saona, die Insel Catalina, Santo Domingo und Samaná, ab 65 US$ pro Erwachsenem."
+    },
+    "Los domingos no salimos a Samaná ni a Catalina; Saona, Santo Domingo, el buggy y los delfines sí tienen salida.": {
+      "en": "On Sundays we do not run Samaná or Catalina; Saona, Santo Domingo, the buggy and the dolphins do run.",
+      "fr": "Le dimanche, pas de départ pour Samaná ni Catalina ; Saona, Saint-Domingue, le buggy et les dauphins sont assurés.",
+      "pt": "Aos domingos não saímos para Samaná nem Catalina; Saona, Santo Domingo, o buggy e os golfinhos têm saída.",
+      "it": "La domenica non partiamo per Samaná né per Catalina; Saona, Santo Domingo, il buggy e i delfini sì.",
+      "de": "Sonntags fahren wir nicht nach Samaná und Catalina; Saona, Santo Domingo, Buggy und Delfine finden statt."
+    },
+    "Si buscas qué hacer en Punta Cana, combina tres cosas: días de playa por tu cuenta, una actividad de medio día cerca del hotel y una o dos excursiones de día completo. Aquí tienes cada opción con su duración, los días en que sale y su precio, y después un plan para 3, 5 o 7 días.": {
+      "en": "Looking for things to do in Punta Cana? Combine three: beach days on your own, a half-day activity close to your hotel and one or two full-day excursions. Below you will find how long each option takes, the days it runs and its price, followed by a plan for 3, 5 or 7 days.",
+      "fr": "Vous cherchez que faire à Punta Cana ? Combinez trois choses : des journées de plage en liberté, une activité d’une demi-journée près de l’hôtel et une ou deux excursions d’une journée. Voici la durée, les jours de départ et le prix de chaque option, puis un programme pour 3, 5 ou 7 jours.",
+      "pt": "Se você quer saber o que fazer em Punta Cana, combine três coisas: dias de praia por conta própria, uma atividade de meio dia perto do hotel e um ou dois passeios de dia inteiro. Aqui estão a duração, os dias de saída e o preço de cada opção e, depois, um roteiro para 3, 5 ou 7 dias.",
+      "it": "Se ti chiedi cosa fare a Punta Cana, combina tre cose: giornate di spiaggia per conto tuo, un’attività di mezza giornata vicino all’hotel e una o due escursioni di un giorno intero. Qui trovi durata, giorni di partenza e prezzo di ogni opzione e poi un programma per 3, 5 o 7 giorni.",
+      "de": "Für Ihre Zeit in Punta Cana lohnt sich eine Mischung aus drei Dingen: Strandtage auf eigene Faust, eine halbtägige Aktivität in Hotelnähe und ein oder zwei Tagesausflüge. Hier finden Sie Dauer, Termine und Preis jeder Option und danach einen Plan für 3, 5 oder 7 Tage."
+    },
+    "¿Qué playas puedes visitar por tu cuenta?": {
+      "en": "Which beaches can you visit on your own?",
+      "fr": "Quelles plages visiter par vous-même ?",
+      "pt": "Quais praias você pode visitar por conta própria?",
+      "it": "Quali spiagge puoi visitare per conto tuo?",
+      "de": "Welche Strände können Sie auf eigene Faust besuchen?"
+    },
+    "No todas las playas de la zona son iguales. Así las describe el": {
+      "en": "The beaches in the area are not all alike. This is how they are described by the",
+      "fr": "Les plages de la région ne se ressemblent pas toutes. Voici comment les décrit le",
+      "pt": "As praias da região não são todas iguais. É assim que as descreve o",
+      "it": "Le spiagge della zona non sono tutte uguali. Ecco come le descrive il",
+      "de": "Die Strände der Gegend sind unterschiedlich. So beschreibt sie das"
+    },
+    "portal oficial de Turismo": {
+      "en": "official tourism website",
+      "fr": "site officiel du tourisme",
+      "pt": "portal oficial de Turismo",
+      "it": "portale ufficiale del turismo",
+      "de": "offizielle Tourismusportal"
+    },
+    "Bávaro: la zona principal de hoteles, con playas amplias.": {
+      "en": "Bávaro: the main resort area, with expansive beaches.",
+      "fr": "Bávaro : la principale zone hôtelière, avec de vastes plages.",
+      "pt": "Bávaro: a principal região de hotéis, com praias amplas.",
+      "it": "Bávaro: la principale zona di hotel, con spiagge ampie.",
+      "de": "Bávaro: das wichtigste Hotelgebiet mit weitläufigen Stränden."
+    },
+    "Macao: un entorno más natural y playa de surf. Es también la parada de mar de nuestro buggy.": {
+      "en": "Macao: a more natural setting and a surfing beach. It is also the sea stop on our buggy tour.",
+      "fr": "Macao : un cadre plus naturel et une plage de surf. C’est aussi l’arrêt baignade de notre excursion en buggy.",
+      "pt": "Macao: um ambiente mais natural e praia de surfe. É também a parada de mar do nosso buggy.",
+      "it": "Macao: un ambiente più naturale e una spiaggia da surf. È anche la sosta al mare del nostro buggy.",
+      "de": "Macao: natürlichere Umgebung und Surfstrand. Hier legt auch unsere Buggytour ihren Badestopp ein."
+    },
+    "Cabeza de Toro: recomendada para familias.": {
+      "en": "Cabeza de Toro: a family-friendly beach.",
+      "fr": "Cabeza de Toro : une plage adaptée aux familles.",
+      "pt": "Cabeza de Toro: indicada para famílias.",
+      "it": "Cabeza de Toro: adatta alle famiglie.",
+      "de": "Cabeza de Toro: familienfreundlich."
+    },
+    "Juanillo: aguas tranquilas de color turquesa.": {
+      "en": "Juanillo: calm turquoise water.",
+      "fr": "Juanillo : des eaux turquoise et calmes.",
+      "pt": "Juanillo: águas calmas de cor turquesa.",
+      "it": "Juanillo: acque calme e turchesi.",
+      "de": "Juanillo: ruhiges, türkisfarbenes Wasser."
+    },
+    "Antes de moverte, pregunta en tu hotel cómo llegar y cómo está el mar ese día.": {
+      "en": "Before you set off, ask at your hotel how to get there and what the sea is like that day.",
+      "fr": "Avant de partir, demandez à votre hôtel comment vous y rendre et quel est l’état de la mer ce jour-là.",
+      "pt": "Antes de sair, pergunte no hotel como chegar e como está o mar naquele dia.",
+      "it": "Prima di muoverti, chiedi in hotel come arrivarci e com’è il mare quel giorno.",
+      "de": "Fragen Sie vorher im Hotel nach dem Weg und nach dem Seegang am jeweiligen Tag."
+    },
+    "¿Qué se puede hacer en medio día?": {
+      "en": "What can you do in half a day?",
+      "fr": "Que faire en une demi-journée ?",
+      "pt": "O que dá para fazer em meio dia?",
+      "it": "Cosa si può fare in mezza giornata?",
+      "de": "Was lässt sich an einem halben Tag unternehmen?"
+    },
+    "Buggy o ATV.": {
+      "en": "Buggy or ATV.",
+      "fr": "Buggy ou quad.",
+      "pt": "Buggy ou quadriciclo.",
+      "it": "Buggy o quad.",
+      "de": "Buggy oder Quad."
+    },
+    "Son 3 horas por caminos de tierra y barro, con baño en Playa Macao y en el Cenote Taíno. Hay tres turnos al día y se paga por vehículo, no por persona.": {
+      "en": "Three hours along dirt and mud tracks, with a swim at Macao Beach and in the Taíno Cenote. There are three time slots a day and you pay per vehicle, not per person.",
+      "fr": "Trois heures sur des pistes de terre et de boue, avec baignade à la plage de Macao et dans le cénote Taíno. Il y a trois départs par jour et le prix est par véhicule, pas par personne.",
+      "pt": "São 3 horas por caminhos de terra e lama, com banho na Praia de Macao e no Cenote Taíno. Há três turnos por dia e o preço é por veículo, não por pessoa.",
+      "it": "Sono 3 ore su strade di terra e fango, con bagno alla spiaggia di Macao e nel Cenote Taíno. Ci sono tre turni al giorno e si paga per veicolo, non per persona.",
+      "de": "Drei Stunden über Erd- und Schlammpisten, mit Bad am Macao-Strand und in der Taíno-Cenote. Es gibt täglich drei Termine; bezahlt wird pro Fahrzeug, nicht pro Person."
+    },
+    "Ver vehículos y turnos": {
+      "en": "See vehicles and time slots",
+      "fr": "Voir les véhicules et les horaires",
+      "pt": "Ver veículos e turnos",
+      "it": "Vedi veicoli e turni",
+      "de": "Fahrzeuge und Termine ansehen"
+    },
+    "Delfines.": {
+      "en": "Dolphins.",
+      "fr": "Dauphins.",
+      "pt": "Golfinhos.",
+      "it": "Delfini.",
+      "de": "Delfine."
+    },
+    "Los programas de Dolphin Explorer duran 40, 50 o 60 minutos, más el traslado. En el de 40 minutos no hace falta saber nadar.": {
+      "en": "The Dolphin Explorer programmes last 40, 50 or 60 minutes, plus the transfer. You do not need to know how to swim for the 40-minute one.",
+      "fr": "Les programmes de Dolphin Explorer durent 40, 50 ou 60 minutes, plus le transfert. Pour celui de 40 minutes, il n’est pas nécessaire de savoir nager.",
+      "pt": "Os programas do Dolphin Explorer duram 40, 50 ou 60 minutos, mais o traslado. No de 40 minutos não é preciso saber nadar.",
+      "it": "I programmi di Dolphin Explorer durano 40, 50 o 60 minuti, più il trasferimento. Per quello da 40 minuti non serve saper nuotare.",
+      "de": "Die Programme bei Dolphin Explorer dauern 40, 50 oder 60 Minuten, zuzüglich Transfer. Für das 40-Minuten-Programm müssen Sie nicht schwimmen können."
+    },
+    "Comparar los tres programas": {
+      "en": "Compare the three programmes",
+      "fr": "Comparer les trois programmes",
+      "pt": "Comparar os três programas",
+      "it": "Confronta i tre programmi",
+      "de": "Die drei Programme vergleichen"
+    },
+    "Lagunas y cenotes.": {
+      "en": "Lagoons and cenotes.",
+      "fr": "Lagunes et cénotes.",
+      "pt": "Lagoas e cenotes.",
+      "it": "Lagune e cenote.",
+      "de": "Lagunen und Cenoten."
+    },
+    "Por tu cuenta puedes caminar entre las lagunas de agua dulce de la reserva Ojos Indígenas o bañarte en Hoyo Azul, el cenote turquesa que está dentro de Scape Park. Nosotros no organizamos estas dos visitas: consulta horarios y entradas con cada parque.": {
+      "en": "On your own, you can walk among the freshwater lagoons of the Ojos Indígenas reserve or swim in Hoyo Azul, the turquoise cenote inside Scape Park. We do not run these two visits, so check opening hours and tickets with each park.",
+      "fr": "Par vous-même, vous pouvez marcher entre les lagunes d’eau douce de la réserve Ojos Indígenas ou vous baigner à Hoyo Azul, le cénote turquoise situé dans Scape Park. Nous n’organisons pas ces deux visites : vérifiez horaires et billets auprès de chaque parc.",
+      "pt": "Por conta própria, você pode caminhar entre as lagoas de água doce da reserva Ojos Indígenas ou nadar no Hoyo Azul, o cenote turquesa que fica dentro do Scape Park. Nós não organizamos essas duas visitas: consulte horários e ingressos com cada parque.",
+      "it": "Per conto tuo puoi camminare tra le lagune d’acqua dolce della riserva Ojos Indígenas o fare il bagno a Hoyo Azul, il cenote turchese dentro Scape Park. Noi non organizziamo queste due visite: verifica orari e biglietti con ciascun parco.",
+      "de": "Auf eigene Faust können Sie zwischen den Süßwasserlagunen des Reservats Ojos Indígenas spazieren oder im Hoyo Azul baden, der türkisfarbenen Cenote im Scape Park. Diese beiden Besuche bieten wir nicht an; Öffnungszeiten und Eintritt erfragen Sie bitte beim jeweiligen Park."
+    },
+    "Fuente:": {
+      "en": "Source:",
+      "fr": "Source :",
+      "pt": "Fonte:",
+      "it": "Fonte:",
+      "de": "Quelle:"
+    },
+    "¿Qué excursiones hay desde Punta Cana?": {
+      "en": "What excursions are there from Punta Cana?",
+      "fr": "Quelles excursions faire depuis Punta Cana ?",
+      "pt": "Quais passeios há saindo de Punta Cana?",
+      "it": "Quali escursioni ci sono da Punta Cana?",
+      "de": "Welche Ausflüge gibt es ab Punta Cana?"
+    },
+    "Estas son las nuestras, con recogida en Punta Cana. El precio es el de salida: por adulto (desde 9 años), por persona, por vehículo o por grupo, según el caso.": {
+      "en": "These are ours, with pickup in Punta Cana. The price shown is the starting price: per adult (age 9 and over), per person, per vehicle or per group, as indicated.",
+      "fr": "Voici les nôtres, avec prise en charge à Punta Cana. Le prix indiqué est le prix de départ : par adulte (dès 9 ans), par personne, par véhicule ou par groupe, selon le cas.",
+      "pt": "Estes são os nossos, com embarque em Punta Cana. O preço é o inicial: por adulto (a partir de 9 anos), por pessoa, por veículo ou por grupo, conforme o caso.",
+      "it": "Queste sono le nostre, con partenza da Punta Cana. Il prezzo è quello di partenza: per adulto (dai 9 anni), per persona, per veicolo o per gruppo, a seconda dei casi.",
+      "de": "Das sind unsere Ausflüge mit Abholung in Punta Cana. Angegeben ist jeweils der Ab-Preis: pro Erwachsenem (ab 9 Jahren), pro Person, pro Fahrzeug oder pro Gruppe."
+    },
+    "Excursiones desde Punta Cana: qué harás, cuándo salen y desde cuánto": {
+      "en": "Excursions from Punta Cana: what you do, when they run and starting price",
+      "fr": "Excursions depuis Punta Cana : activités, jours de départ et prix",
+      "pt": "Passeios saindo de Punta Cana: o que fazer, quando saem e preço inicial",
+      "it": "Escursioni da Punta Cana: cosa farai, quando partono e prezzo di partenza",
+      "de": "Ausflüge ab Punta Cana: Programm, Termine und Ab-Preis"
+    },
+    "Excursión": {
+      "en": "Excursion",
+      "fr": "Excursion",
+      "pt": "Passeio",
+      "it": "Escursione",
+      "de": "Ausflug"
+    },
+    "Qué harás": {
+      "en": "What you do",
+      "fr": "Au programme",
+      "pt": "O que você faz",
+      "it": "Cosa farai",
+      "de": "Programm"
+    },
+    "Qué días sale": {
+      "en": "Days it runs",
+      "fr": "Jours de départ",
+      "pt": "Dias de saída",
+      "it": "Giorni di partenza",
+      "de": "Termine"
+    },
+    "Navegación, piscina natural, playa y almuerzo": {
+      "en": "Sailing, natural pool, beach and lunch",
+      "fr": "Navigation, piscine naturelle, plage et déjeuner",
+      "pt": "Navegação, piscina natural, praia e almoço",
+      "it": "Navigazione, piscina naturale, spiaggia e pranzo",
+      "de": "Bootsfahrt, Naturpool, Strand und Mittagessen"
+    },
+    "Cuatro playas, snorkeling, el pueblo de Mano Juan y manglares": {
+      "en": "Four beaches, snorkelling, the village of Mano Juan and mangroves",
+      "fr": "Quatre plages, snorkeling, le village de Mano Juan et mangroves",
+      "pt": "Quatro praias, snorkeling, o povoado de Mano Juan e manguezais",
+      "it": "Quattro spiagge, snorkeling, il villaggio di Mano Juan e mangrovie",
+      "de": "Vier Strände, Schnorcheln, das Dorf Mano Juan und Mangroven"
+    },
+    "Snorkeling en arrecifes y unas 2 horas en la isla": {
+      "en": "Reef snorkelling and about 2 hours on the island",
+      "fr": "Snorkeling sur les récifs et environ 2 heures sur l’île",
+      "pt": "Snorkeling nos recifes e cerca de 2 horas na ilha",
+      "it": "Snorkeling sulla barriera e circa 2 ore sull’isola",
+      "de": "Schnorcheln am Riff und rund 2 Stunden auf der Insel"
+    },
+    "Los Tres Ojos, Zona Colonial y almuerzo": {
+      "en": "Los Tres Ojos, the Colonial Zone and lunch",
+      "fr": "Los Tres Ojos, zone coloniale et déjeuner",
+      "pt": "Los Tres Ojos, Zona Colonial e almoço",
+      "it": "Los Tres Ojos, Zona Coloniale e pranzo",
+      "de": "Los Tres Ojos, Kolonialzone und Mittagessen"
+    },
+    "Salto El Limón, Cayo Levantado y, en temporada, búsqueda de ballenas": {
+      "en": "El Limón waterfall, Cayo Levantado and, in season, whale watching",
+      "fr": "Cascade El Limón, Cayo Levantado et, en saison, sortie baleines",
+      "pt": "Cachoeira El Limón, Cayo Levantado e, na temporada, busca de baleias",
+      "it": "Cascata El Limón, Cayo Levantado e, in stagione, ricerca delle balene",
+      "de": "Wasserfall El Limón, Cayo Levantado und in der Saison Walbeobachtung"
+    },
+    "Caminos de barro, Playa Macao y cenote": {
+      "en": "Mud tracks, Macao Beach and a cenote",
+      "fr": "Pistes de boue, plage de Macao et cénote",
+      "pt": "Caminhos de lama, Praia de Macao e cenote",
+      "it": "Strade di fango, spiaggia di Macao e cenote",
+      "de": "Schlammpisten, Macao-Strand und Cenote"
+    },
+    "Interacción o nado, aviario y foca": {
+      "en": "Interaction or swim, aviary and seal",
+      "fr": "Interaction ou nage, volière et phoque",
+      "pt": "Interação ou nado, aviário e foca",
+      "it": "Interazione o nuoto, voliera e foca",
+      "de": "Begegnung oder Schwimmen, Vogelhaus und Robbe"
+    },
+    "Saona o Catalina con tu grupo y a tu ritmo": {
+      "en": "Saona or Catalina with your own group, at your own pace",
+      "fr": "Saona ou Catalina avec votre groupe, à votre rythme",
+      "pt": "Saona ou Catalina com o seu grupo e no seu ritmo",
+      "it": "Saona o Catalina con il tuo gruppo e al tuo ritmo",
+      "de": "Saona oder Catalina mit Ihrer Gruppe, in Ihrem Tempo"
+    },
+    "Delfines": {
+      "en": "Dolphins",
+      "fr": "Dauphins",
+      "pt": "Golfinhos",
+      "it": "Delfini",
+      "de": "Delfine"
+    },
+    "Fecha a elegir": {
+      "en": "You choose the date",
+      "fr": "Date au choix",
+      "pt": "Data à escolha",
+      "it": "Data a scelta",
+      "de": "Datum nach Wahl"
+    },
+    "US$120 por persona": {
+      "en": "US$120 per person",
+      "fr": "120 US$ par personne",
+      "pt": "US$120 por pessoa",
+      "it": "US$120 per persona",
+      "de": "120 US$ pro Person"
+    },
+    "US$55 por vehículo": {
+      "en": "US$55 per vehicle",
+      "fr": "55 US$ par véhicule",
+      "pt": "US$55 por veículo",
+      "it": "US$55 per veicolo",
+      "de": "55 US$ pro Fahrzeug"
+    },
+    "US$1,050 por grupo": {
+      "en": "US$1,050 per group",
+      "fr": "1 050 US$ par groupe",
+      "pt": "US$1.050 por grupo",
+      "it": "US$1.050 per gruppo",
+      "de": "1.050 US$ pro Gruppe"
+    },
+    "Samaná cuesta US$125 por adulto del 15 de enero al 30 de marzo, cuando se añade la salida para buscar ballenas; verlas no se puede garantizar. Los detalles están en la": {
+      "en": "Samaná costs US$125 per adult from 15 January to 30 March, when whale watching is added; sightings cannot be guaranteed. You will find the details in the",
+      "fr": "Samaná coûte 125 US$ par adulte du 15 janvier au 30 mars, quand s’ajoute la sortie baleines ; leur observation ne peut pas être garantie. Tous les détails sont dans le",
+      "pt": "Samaná custa US$125 por adulto de 15 de janeiro a 30 de março, quando se acrescenta a saída em busca de baleias; não é possível garantir que sejam vistas. Os detalhes estão no",
+      "it": "Samaná costa US$125 per adulto dal 15 gennaio al 30 marzo, quando si aggiunge l’uscita per cercare le balene; l’avvistamento non si può garantire. I dettagli sono nella",
+      "de": "Samaná kostet vom 15. Januar bis 30. März 125 US$ pro Erwachsenem, weil dann die Walbeobachtung dazukommt; Sichtungen können nicht garantiert werden. Einzelheiten stehen im"
+    },
+    "guía de ballenas en Samaná": {
+      "en": "Samaná whale guide",
+      "fr": "guide des baleines à Samaná",
+      "pt": "guia de baleias em Samaná",
+      "it": "guida alle balene di Samaná",
+      "de": "Reiseführer zu den Walen in Samaná"
+    },
+    "Si dudas entre las dos islas, lee": {
+      "en": "If you cannot decide between the two islands, read",
+      "fr": "Si vous hésitez entre les deux îles, lisez",
+      "pt": "Se estiver em dúvida entre as duas ilhas, leia",
+      "it": "Se sei indeciso tra le due isole, leggi",
+      "de": "Wenn Sie zwischen den beiden Inseln schwanken, lesen Sie"
+    },
+    "Saona o Catalina": {
+      "en": "Saona or Catalina",
+      "fr": "Saona ou Catalina",
+      "pt": "Saona ou Catalina",
+      "it": "Saona o Catalina",
+      "de": "Saona oder Catalina"
+    },
+    "Un plan para 3, 5 o 7 días": {
+      "en": "A plan for 3, 5 or 7 days",
+      "fr": "Un programme pour 3, 5 ou 7 jours",
+      "pt": "Um roteiro para 3, 5 ou 7 dias",
+      "it": "Un programma per 3, 5 o 7 giorni",
+      "de": "Ein Plan für 3, 5 oder 7 Tage"
+    },
+    "Cuenta solo los días enteros, sin el de llegada ni el de salida.": {
+      "en": "Count full days only, leaving out your arrival and departure days.",
+      "fr": "Comptez seulement les jours complets, sans l’arrivée ni le départ.",
+      "pt": "Conte só os dias inteiros, sem o de chegada nem o de partida.",
+      "it": "Conta solo i giorni interi, senza quello di arrivo e quello di partenza.",
+      "de": "Zählen Sie nur volle Tage, ohne An- und Abreisetag."
+    },
+    "3 días:": {
+      "en": "3 days:",
+      "fr": "3 jours :",
+      "pt": "3 dias:",
+      "it": "3 giorni:",
+      "de": "3 Tage:"
+    },
+    "playa cerca del hotel, Isla Saona y un turno de buggy.": {
+      "en": "the beach near your hotel, Saona Island and a buggy slot.",
+      "fr": "plage près de l’hôtel, île de Saona et une sortie en buggy.",
+      "pt": "praia perto do hotel, Ilha Saona e um turno de buggy.",
+      "it": "spiaggia vicino all’hotel, Isola Saona e un turno in buggy.",
+      "de": "Strand beim Hotel, Insel Saona und eine Buggytour."
+    },
+    "5 días:": {
+      "en": "5 days:",
+      "fr": "5 jours :",
+      "pt": "5 dias:",
+      "it": "5 giorni:",
+      "de": "5 Tage:"
+    },
+    "lo anterior, más Santo Domingo y un día libre para Macao, Juanillo o las lagunas de Ojos Indígenas.": {
+      "en": "all of the above, plus Santo Domingo and a free day for Macao, Juanillo or the Ojos Indígenas lagoons.",
+      "fr": "tout ce qui précède, plus Saint-Domingue et une journée libre pour Macao, Juanillo ou les lagunes d’Ojos Indígenas.",
+      "pt": "tudo isso, mais Santo Domingo e um dia livre para Macao, Juanillo ou as lagoas de Ojos Indígenas.",
+      "it": "quanto sopra, più Santo Domingo e un giorno libero per Macao, Juanillo o le lagune di Ojos Indígenas.",
+      "de": "alles oben Genannte, dazu Santo Domingo und ein freier Tag für Macao, Juanillo oder die Lagunen von Ojos Indígenas."
+    },
+    "7 días:": {
+      "en": "7 days:",
+      "fr": "7 jours :",
+      "pt": "7 dias:",
+      "it": "7 giorni:",
+      "de": "7 Tage:"
+    },
+    "añade Samaná y otro día de descanso, que puedes cambiar por Catalina o por los delfines.": {
+      "en": "add Samaná and another rest day, which you can swap for Catalina or the dolphins.",
+      "fr": "ajoutez Samaná et une autre journée de repos, que vous pouvez remplacer par Catalina ou les dauphins.",
+      "pt": "acrescente Samaná e mais um dia de descanso, que você pode trocar por Catalina ou pelos golfinhos.",
+      "it": "aggiungi Samaná e un altro giorno di riposo, che puoi sostituire con Catalina o con i delfini.",
+      "de": "zusätzlich Samaná und ein weiterer Ruhetag, den Sie gegen Catalina oder die Delfine tauschen können."
+    },
+    "No pongas dos días largos seguidos. Samaná ocupa unas 12 a 13 horas y Santo Domingo está a unas dos horas de carretera por trayecto. De Isla Saona se vuelve a tierra, en Bayahíbe, entre las 4:30 y las 5:30 p. m., y falta alrededor de 1 hora hasta Punta Cana.": {
+      "en": "Avoid two long days in a row. Samaná takes about 12 to 13 hours, and Santo Domingo is about two hours away by road each way. From Saona Island you are back on land, in Bayahíbe, between 4:30 and 5:30 p.m., with about 1 hour still to go to Punta Cana.",
+      "fr": "Évitez deux longues journées de suite. Samaná prend environ 12 à 13 heures et Saint-Domingue est à environ deux heures de route par trajet. De l’île de Saona, on revient à terre, à Bayahíbe, entre 16 h 30 et 17 h 30, et il reste environ 1 heure jusqu’à Punta Cana.",
+      "pt": "Evite dois dias longos seguidos. Samaná ocupa cerca de 12 a 13 horas e Santo Domingo fica a cerca de duas horas de estrada por trecho. Da Ilha Saona se volta à terra, em Bayahíbe, entre 16h30 e 17h30, e ainda falta cerca de 1 hora até Punta Cana.",
+      "it": "Evita due giornate lunghe di fila. Samaná richiede circa 12-13 ore e Santo Domingo è a circa due ore di strada per tratta. Da Isola Saona si torna a terra, a Bayahíbe, tra le 16:30 e le 17:30, e manca ancora circa 1 ora fino a Punta Cana.",
+      "de": "Legen Sie keine zwei langen Tage hintereinander. Samaná dauert etwa 12 bis 13 Stunden, und nach Santo Domingo sind es rund zwei Stunden Fahrt pro Strecke. Von der Insel Saona sind Sie zwischen 16:30 und 17:30 Uhr wieder an Land in Bayahíbe; bis Punta Cana ist es dann noch etwa 1 Stunde."
+    },
+    "¿Cuánto cuesta el plan de 5 días para dos?": {
+      "en": "How much does the 5-day plan cost for two?",
+      "fr": "Combien coûte le programme de 5 jours pour deux ?",
+      "pt": "Quanto custa o roteiro de 5 dias para dois?",
+      "it": "Quanto costa il programma di 5 giorni per due?",
+      "de": "Was kostet der 5-Tage-Plan für zwei?"
+    },
+    "Dos adultos pagan US$130 por Isla Saona, US$130 por Santo Domingo y US$75 por un buggy clásico de dos plazas: US$335 en total por las tres excursiones. El almuerzo está incluido en Saona y en Santo Domingo. Las playas por tu cuenta, los traslados a ellas y las entradas a otros parques van aparte.": {
+      "en": "Two adults pay US$130 for Saona Island, US$130 for Santo Domingo and US$75 for a classic two-seater buggy: US$335 in total for the three excursions. Lunch is included on Saona and Santo Domingo. Beaches on your own, getting to them and tickets for other parks are extra.",
+      "fr": "Deux adultes paient 130 US$ pour l’île de Saona, 130 US$ pour Saint-Domingue et 75 US$ pour un buggy classique à deux places, soit 335 US$ au total pour les trois excursions. Le déjeuner est inclus à Saona et à Saint-Domingue. Les plages en liberté, le trajet pour y aller et l’entrée d’autres parcs sont en plus.",
+      "pt": "Dois adultos pagam US$130 pela Ilha Saona, US$130 por Santo Domingo e US$75 por um buggy clássico de dois lugares: US$335 no total pelos três passeios. O almoço está incluído em Saona e em Santo Domingo. As praias por conta própria, o transporte até elas e os ingressos de outros parques são à parte.",
+      "it": "Due adulti pagano US$130 per Isola Saona, US$130 per Santo Domingo e US$75 per un buggy classico a due posti: US$335 in totale per le tre escursioni. Il pranzo è incluso a Saona e a Santo Domingo. Le spiagge per conto tuo, gli spostamenti per raggiungerle e gli ingressi ad altri parchi sono a parte.",
+      "de": "Zwei Erwachsene zahlen 130 US$ für die Insel Saona, 130 US$ für Santo Domingo und 75 US$ für einen klassischen Zweisitzer-Buggy, zusammen 335 US$ für die drei Ausflüge. Das Mittagessen ist bei Saona und Santo Domingo inklusive. Strände auf eigene Faust, die Fahrt dorthin und Eintritte für andere Parks kommen hinzu."
+    },
+    "Si viajas con niños, el cálculo cambia con la edad: mira cómo": {
+      "en": "If you are travelling with children, the total depends on their ages: see how to",
+      "fr": "Si vous voyagez avec des enfants, le calcul change selon l’âge : voyez comment",
+      "pt": "Se você viaja com crianças, a conta muda com a idade: veja como",
+      "it": "Se viaggi con bambini, il calcolo cambia con l’età: guarda come",
+      "de": "Mit Kindern hängt der Preis vom Alter ab: So können Sie"
+    },
+    "elegir excursiones en familia": {
+      "en": "choose excursions as a family",
+      "fr": "choisir vos excursions en famille",
+      "pt": "escolher passeios em família",
+      "it": "scegliere le escursioni in famiglia",
+      "de": "Ausflüge für die Familie auswählen"
+    },
+    "Ver todas las excursiones y precios": {
+      "en": "See all excursions and prices",
+      "fr": "Voir toutes les excursions et les prix",
+      "pt": "Ver todos os passeios e preços",
+      "it": "Vedi tutte le escursioni e i prezzi",
+      "de": "Alle Ausflüge und Preise ansehen"
+    },
+    "Ver Isla Saona": {
+      "en": "See Saona Island",
+      "fr": "Voir l’île de Saona",
+      "pt": "Ver a Ilha Saona",
+      "it": "Vedi Isola Saona",
+      "de": "Insel Saona ansehen"
+    },
+    "¿Cuántos días hacen falta en Punta Cana?": {
+      "en": "How many days do you need in Punta Cana?",
+      "fr": "Combien de jours faut-il à Punta Cana ?",
+      "pt": "Quantos dias são necessários em Punta Cana?",
+      "it": "Quanti giorni servono a Punta Cana?",
+      "de": "Wie viele Tage braucht man in Punta Cana?"
+    },
+    "El portal oficial de Turismo recomienda de 4 a 7 días. Con cinco días enteros caben Isla Saona, Santo Domingo, el buggy y dos días de playa.": {
+      "en": "The official tourism website recommends 4 to 7 days. Five full days leave room for Saona Island, Santo Domingo, the buggy and two beach days.",
+      "fr": "Le site officiel du tourisme recommande de 4 à 7 jours. En cinq jours complets, vous pouvez faire l’île de Saona, Saint-Domingue, le buggy et deux jours de plage.",
+      "pt": "O portal oficial de Turismo recomenda de 4 a 7 dias. Em cinco dias inteiros cabem a Ilha Saona, Santo Domingo, o buggy e dois dias de praia.",
+      "it": "Il portale ufficiale del turismo consiglia da 4 a 7 giorni. In cinque giorni interi ci stanno Isola Saona, Santo Domingo, il buggy e due giorni di spiaggia.",
+      "de": "Das offizielle Tourismusportal empfiehlt 4 bis 7 Tage. In fünf vollen Tagen schaffen Sie die Insel Saona, Santo Domingo, die Buggytour und zwei Strandtage."
+    },
+    "¿Qué hacer en Punta Cana un domingo?": {
+      "en": "What is there to do in Punta Cana on a Sunday?",
+      "fr": "Que faire à Punta Cana un dimanche ?",
+      "pt": "O que fazer em Punta Cana em um domingo?",
+      "it": "Cosa fare a Punta Cana di domenica?",
+      "de": "Was kann man sonntags in Punta Cana machen?"
+    },
+    "Los domingos puedes ir a Isla Saona, a Santo Domingo, al buggy o a los delfines. Samaná sale de lunes a sábado; Catalina, de lunes a viernes; y Saona Vip 4 playas, los lunes, miércoles y viernes.": {
+      "en": "On Sundays you can go to Saona Island, Santo Domingo, the buggy tour or the dolphins. Samaná runs Monday to Saturday; Catalina, Monday to Friday; and Saona Vip 4 playas, on Mondays, Wednesdays and Fridays.",
+      "fr": "Le dimanche, vous pouvez aller à l’île de Saona, à Saint-Domingue, faire du buggy ou voir les dauphins. Samaná part du lundi au samedi ; Catalina, du lundi au vendredi ; et Saona Vip 4 playas, les lundis, mercredis et vendredis.",
+      "pt": "Aos domingos você pode ir à Ilha Saona, a Santo Domingo, ao buggy ou aos golfinhos. Samaná sai de segunda a sábado; Catalina, de segunda a sexta; e Saona Vip 4 playas, às segundas, quartas e sextas.",
+      "it": "La domenica puoi andare a Isola Saona, a Santo Domingo, in buggy o dai delfini. Samaná parte dal lunedì al sabato; Catalina, dal lunedì al venerdì; e Saona Vip 4 playas, il lunedì, mercoledì e venerdì.",
+      "de": "Sonntags können Sie zur Insel Saona, nach Santo Domingo, auf Buggytour oder zu den Delfinen. Samaná findet montags bis samstags statt, Catalina montags bis freitags und Saona Vip 4 playas montags, mittwochs und freitags."
+    },
+    "¿Hay excursiones el 25 de diciembre y el 1 de enero?": {
+      "en": "Are there excursions on 25 December and 1 January?",
+      "fr": "Y a-t-il des excursions le 25 décembre et le 1er janvier ?",
+      "pt": "Há passeios em 25 de dezembro e 1º de janeiro?",
+      "it": "Ci sono escursioni il 25 dicembre e il 1º gennaio?",
+      "de": "Gibt es am 25. Dezember und 1. Januar Ausflüge?"
+    },
+    "No, esos dos días no salimos. Resérvalos para la playa y pon la excursión otro día.": {
+      "en": "No, we do not run on those two days. Keep them for the beach and book your excursion for another day.",
+      "fr": "Non, nous n’avons pas de départ ces deux jours-là. Gardez-les pour la plage et réservez l’excursion un autre jour.",
+      "pt": "Não, nesses dois dias não saímos. Deixe-os para a praia e marque o passeio para outro dia.",
+      "it": "No, in quei due giorni non partiamo. Tienili per la spiaggia e prenota l’escursione per un altro giorno.",
+      "de": "Nein, an diesen beiden Tagen fahren wir nicht. Planen Sie dann einen Strandtag ein und buchen Sie den Ausflug an einem anderen Tag."
+    },
+    "¿Hace falta coche para hacer estas excursiones?": {
+      "en": "Do you need a car for these excursions?",
+      "fr": "Faut-il une voiture pour ces excursions ?",
+      "pt": "É preciso carro para fazer esses passeios?",
+      "it": "Serve l’auto per queste escursioni?",
+      "de": "Braucht man für diese Ausflüge ein Auto?"
+    },
+    "No. Te recogemos en tu hotel de Punta Cana. La hora exacta te la damos después de reservar, cuando ya sabemos dónde te hospedas.": {
+      "en": "No. We pick you up at your hotel in Punta Cana. We give you the exact time after you book, once we know where you are staying.",
+      "fr": "Non. Nous venons vous chercher à votre hôtel de Punta Cana. Nous vous donnons l’heure exacte après la réservation, une fois que nous savons où vous logez.",
+      "pt": "Não. Buscamos você no seu hotel em Punta Cana. Informamos o horário exato depois da reserva, quando já sabemos onde você está hospedado.",
+      "it": "No. Ti veniamo a prendere al tuo hotel di Punta Cana. Ti comunichiamo l’ora esatta dopo la prenotazione, quando sappiamo dove alloggi.",
+      "de": "Nein. Wir holen Sie in Ihrem Hotel in Punta Cana ab. Die genaue Uhrzeit nennen wir Ihnen nach der Buchung, sobald wir Ihre Unterkunft kennen."
     }
   },
   "dynamic": {
