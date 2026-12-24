@@ -21,7 +21,7 @@ export async function videoButtonTests(token:string,page:string,normal:string,ve
    if(/^\d+$/.test(post||"")){read.post=await tryGet("/"+page+"_"+post,"id,is_published,call_to_action");read.attach=await tryGet("/"+page+"_"+post,"attachments{media_type,type,url,target}")}
   }catch(e){failure=e&&typeof e==="object"&&"http" in e?e:{error:"network_or_timeout"}}
   finally{if(vid)for(let i=0;i<3&&!clean;i++){try{clean=(await call("/"+vid,undefined,"DELETE")).success===true}catch{await wait(1500)}}}
-  return {test,status:read.post?.call_to_action&&clean?"passed":"failed",public:false,video_id:vid,cleaned:clean,ready,read:JSON.stringify(read).slice(0,1800),failure};
+  return {test,status:!clean?"failed":read.post?.call_to_action?.type==="BOOK_TRAVEL"?"passed":"unsupported",public:false,video_id:vid,cleaned:clean,ready,read:JSON.stringify(read).slice(0,1800),failure};
  };
  const upload=(url:string,extra:Record<string,string>)=>async()=>{const r=await call("/"+page+"/videos",{file_url:url,published:"false",description:"BEDITOURS QA - NO PUBLICAR",...extra});if(!/^\d+$/.test(r.id))throw {http:0};return r.id};
  const reel=(extra:Record<string,string>)=>async()=>{

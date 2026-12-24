@@ -130,7 +130,7 @@ async function buttonTests(connections:any[]){
    for(const fields of reads)try{seen={...seen,...await graph("/"+pid,{fields},token)}}catch(e){failure={fields,...safeErr(e)}}
   }catch(e){failure=safeErr(e)}
   finally{if(pid)try{clean=(await graphWrite("/"+pid,{},token,"DELETE")).success===true}catch{}}
-  results.push({test,status:seen?.call_to_action&&clean?"passed":"failed",cleaned:clean,public:false,seen:seen?JSON.stringify(seen).slice(0,1500):null,failure});
+  results.push({test,status:seen?.call_to_action?.type==="BOOK_TRAVEL"&&clean?"passed":"failed",cleaned:clean,public:false,seen:seen?JSON.stringify(seen).slice(0,1500):null,failure});
  };
  await run("facebook_button_link","/feed",{message:"BEDITOURS QA - NO PUBLICAR",link,published:"false",call_to_action:reserveButton(link)},["id,is_published,call_to_action"]);
  const path="qa-"+crypto.randomUUID()+".mp4";
@@ -270,7 +270,8 @@ async function publishFacebook(d:any,url:string,fb:string,token:string){
   if(!link)return plain();
   try{return await first()}catch(e){if(e instanceof GraphError&&e.http===400&&e.code===100)return plain();throw e}
  };
- if(url&&d.mime==="video/mp4"){const v={file_url:url,published:"true",description:d.caption};return orPlain(()=>graphWrite("/"+fb+"/videos",{...v,...cta},token),()=>graphWrite("/"+fb+"/videos",v,token))}
+ // Videos: Facebook los convierte en reels y descarta el botón (NO_BUTTON, comprobado 23/12); el enlace va en el texto.
+ if(url&&d.mime==="video/mp4")return graphWrite("/"+fb+"/videos",{file_url:url,published:"true",description:d.caption},token);
  const card=()=>graphWrite("/"+fb+"/feed",{message:d.caption.replace(inCaption,""),link,...cta},token);
  if(url){const photo=()=>graphWrite("/"+fb+"/photos",{url,published:"true",caption:d.caption},token);return ["generated_graphic","edited_photo"].includes(d.origin)?orPlain(card,photo):photo()}
  return inCaption.test(d.caption)?orPlain(card,()=>graphWrite("/"+fb+"/feed",{message:d.caption},token)):graphWrite("/"+fb+"/feed",{message:d.caption},token);

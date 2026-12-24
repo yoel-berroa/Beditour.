@@ -19,7 +19,7 @@ const run=async d=>{writes=[];saves=[];tg=[];queue=[d];assert.equal((await handl
 const id="1173e9e7-a9c7-4251-97b2-284dbe0f4e53",path="1173e9e7-a9c7-4251-97b2-284dbe0f4e53",url="https://beditours.com/samana?utm_source=facebook&utm_medium=organic_social&utm_campaign=beditours_social&bt_post="+id;
 const fb={id,platform:"facebook",route:"/samana",path:path+".jpg",mime:"image/jpeg",origin:"edited_photo",caption:"Samaná\n#Beditours\n"+url};
 await run(fb);assert.equal(writes[0][0],"feed");assert.equal(writes[0][1].link,url);assert.deepEqual(JSON.parse(writes[0][1].call_to_action),{type:"BOOK_TRAVEL",value:{link:url}});assert.equal(writes[0][1].message,"Samaná\n#Beditours");assert.equal(saves.at(-1).state,"published");assert.equal(tg.length,0);
-await run({...fb,mime:"video/mp4",path:path+".mp4",origin:"generated_reel"});assert.equal(writes[0][0],"videos");assert.ok(writes[0][1].call_to_action.includes("/samana"));assert.ok(writes[0][1].description.includes(url));
+await run({...fb,mime:"video/mp4",path:path+".mp4",origin:"generated_reel"});assert.equal(writes[0][0],"videos");assert.ok(!writes[0][1].call_to_action);assert.ok(writes[0][1].description.includes(url));
 await run({...fb,origin:"owner"});assert.equal(writes[0][0],"photos");assert.equal(writes.length,1);
 await run({...fb,path:null,mime:null,origin:null,caption:"Aviso sin enlace"});assert.equal(writes[0][0],"feed");assert.ok(!writes[0][1].call_to_action);
 reject=[400,100];await run(fb);assert.deepEqual(writes.map(w=>w[0]),["feed","photos"]);assert.equal(saves.at(-1).state,"published");
