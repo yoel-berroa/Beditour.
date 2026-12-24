@@ -1,5 +1,6 @@
 import {question} from "./reviews.ts";
 import {bookingReport} from "./embudo.ts";
+import {guideNotice} from "./guia.ts";
 import {collect} from "./busquedas.ts";
 import {pick,messages} from "./maps.ts";
 import {balanceTelegram,balanceMail} from "./saldo.ts";
@@ -212,6 +213,13 @@ async function sendFunnel(){
  // Un resultado incierto cuenta como enviado para no duplicar el informe.
  return {sent:r.ok||!r.status||r.status>=500};
 }
+async function sendGuide(){
+ const g=await db("guide",{p_cmd:{action:"due"}});if(!g)return {sent:false,step:"none"};
+ const r=await tg("sendMessage",{chat_id:chat,text:guideNotice(g).slice(0,4000)});
+ // Un resultado incierto cuenta como enviado para no duplicar.
+ const sent=r.ok||!r.status||r.status>=500;if(sent)await db("guide",{p_cmd:{action:"sent",day:g.day}});
+ return {sent};
+}
 async function sendMaps(){
  const p=pick(),m=messages(p);
  // Sin protección: el propietario necesita guardar la foto y copiar el texto.
@@ -275,6 +283,7 @@ async function work(job){
  if(job.kind==="checkin_close")return closeCheckins();
  if(job.kind==="funnel")return sendFunnel();
  if(job.kind==="maps")return sendMaps();
+ if(job.kind==="guide")return sendGuide();
  if(job.kind==="keywords"){
   const {rows,...state}=await collect(env("BING_WEBMASTER_KEY"));
   return {...state,saved:rows.length?await db("keywords",{p_rows:rows}):0};
