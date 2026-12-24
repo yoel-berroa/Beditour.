@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-24 · Bot: «De dónde vienen los clientes» (menú y /canales) con reservas, pagadas y dinero recibido por canal en 7 días, 30 días o todo; los lunes sale solo tras el informe de las 8:00. Función bt_notify_channels, solo sumas. Prueba: tests/canales.mjs.
 - 2026-12-24 · Reservas: pregunta opcional «¿Cómo nos encontraste?» en las nueve fichas y seis idiomas (Facebook, Instagram, TikTok, amigo, búsqueda en Google, Google Maps, ChatGPT, Claude u otra con texto). Columnas found_via y found_note; se ve en el panel y en los avisos al propietario. Un valor ajeno se ignora y nunca impide reservar. Prueba: tests/como-nos-encontro.mjs.
 - 2026-12-24 · Guía nueva `/guia-que-hacer-en-punta-cana` en seis idiomas, tema fijado por el propietario. Frase elegida: «things to do in punta cana» (Google 10.000–100.000 al mes; Bing 847 en 3 meses en EE. UU.) y «que hacer en punta cana» (Google 1.000–10.000; Bing 69). Playas y parques contrastados con el portal oficial de Turismo.
 - 2026-12-24 · Guía diaria: el propietario puede fijar el tema del día en PREGUNTAS_GUIA.md; hoy, «Qué hacer en Punta Cana».

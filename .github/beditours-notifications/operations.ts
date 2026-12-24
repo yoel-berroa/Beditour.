@@ -1,5 +1,6 @@
 import {read,report,periods,MissingToken} from "./visitas.ts";
 import {bookingLines,bookingReport} from "./embudo.ts";
+import {channelReport,spans} from "./canales.ts";
 import {email as reviewEmail,whatsappLink} from "./reviews.ts";
 import {privates,parseDate,parseTime,weekday} from "./privadas.ts";
 import {sendPdf} from "./disputas.ts";
@@ -40,6 +41,7 @@ const panel="https://beditours.com/admin-reservas";
 const urlButton={text:"Abrir panel privado",url:panel};
 const groups=[
  [["📊 Visitas de la web","traffic"]],
+ [["📣 De dónde vienen los clientes","found"]],
  [["✅ Verificación de hoy","checkin"]],
  [["🛥 Reservas privadas","private"]],
  [["Nuevas de hoy","new"],["Hoy","today"],["Mañana","tomorrow"]],
@@ -335,6 +337,12 @@ async function liveVisits(period){
   ?"📊 Falta un paso para ver las visitas en vivo: guardar la llave de lectura de Cloudflare (CF_ANALYTICS_TOKEN) en los secretos de Supabase."
   :"No se pudo consultar Cloudflare. Pulsa Actualizar en unos minutos; si sigue fallando, revisa la llave de lectura.",keys)}
 }
+async function foundReport(arg){
+ const days=Object.hasOwn(spans,arg)?Number(arg):30;
+ const keys=[[cb("7 días","found:7"),cb("30 días","found:30"),cb("Todo","found:0")],[cb("Visitas de la web","v:1"),cb("‹ Menú","menu")]];
+ try{return say(channelReport(await db("channels",{p_days:days}),days),keys)}
+ catch{return say("No se pudo leer el resumen por canal. Inténtalo de nuevo en unos minutos.",keys)}
+}
 async function unfinished(){
  const keys=[[cb("↻ Actualizar","funnel")],[cb("Visitas de la web","v:1"),cb("‹ Menú","menu")]];
  try{return say(bookingReport(await db("funnel",{p_days:1,p_back:1}),await db("funnel",{p_days:7})),keys)}
@@ -432,7 +440,7 @@ async function handle(u){
   }catch{return say("No se guardó. Pulsa otra vez el botón y verifica el formato de la hora o del punto de encuentro.")}
  }
  const command=(m.text||"").split(/[ @]/)[0].toLowerCase();
- const [k,arg,extra]=String(q?.data||({"/verificados":"checkin","/hora":"missing","/visitas":"traffic","/privadas":"private","/trafico":"traffic","/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore","/control":"control"})[command]||"menu").split(":");
+ const [k,arg,extra]=String(q?.data||({"/verificados":"checkin","/hora":"missing","/visitas":"traffic","/canales":"found","/privadas":"private","/trafico":"traffic","/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore","/control":"control"})[command]||"menu").split(":");
  if(k==="df"&&/^BED-[A-F0-9]{12}$/.test(arg)&&/^(approve|reject|list|slot[1235]|yes[1235]|confirm|close|days|write|d20\d{6}[1235B]?|y20\d{6}[1235B])[.][0-9]{1,8}$/.test(extra||"")){
   const [action,revision]=extra.split("."),rev=Number(revision);
   const run=(op,slot=null)=>db("dolphin",{p:{op,slot,rev,ref:arg}});
@@ -531,6 +539,7 @@ async function handle(u){
    return x?tg("sendMessage",{chat_id:chat,text:proof(x).slice(0,4000),link_preview_options:{is_disabled:true},reply_markup:{inline_keyboard:[back]}}):say("No existe la reserva "+ref+".");
   }catch{return say("No se pudo leer la prueba de "+ref+". Vuelve a intentarlo.")}
  }
+ if(k==="found")return foundReport(arg);
  if(k==="funnel")return unfinished();
  if(k==="traffic"||k==="v"||k==="cc_cf")return liveVisits(k==="v"&&Object.hasOwn(periods,arg)?arg:"1");
  if(k.startsWith("social")||stActions.has(k))return socialAction(k,arg,extra);

@@ -1,5 +1,6 @@
 import {question} from "./reviews.ts";
 import {bookingReport} from "./embudo.ts";
+import {channelReport} from "./canales.ts";
 import {guideNotice} from "./guia.ts";
 import {receiptMail,receiptCopy,receiptTelegram,cashButton} from "./recibo.ts";
 import {collect} from "./busquedas.ts";
@@ -213,6 +214,12 @@ async function sendFunnel(){
  const text=bookingReport(await db("funnel",{p_days:1,p_back:1}),await db("funnel",{p_days:7}));
  const r=await tg("sendMessage",{chat_id:chat,text:text.slice(0,4000),link_preview_options:{is_disabled:true},protect_content:true,
   reply_markup:{inline_keyboard:[[{text:"Visitas de la web",callback_data:"v:1"},{text:"Menú",callback_data:"menu"}]]}});
+ // Los lunes sale también el resumen por canal, una sola vez y sin afectar al informe diario.
+ if(r.ok&&new Date(Date.now()-14400000).getUTCDay()===1)try{
+  await new Promise(done=>setTimeout(done,1100));
+  await tg("sendMessage",{chat_id:chat,text:channelReport(await db("channels",{p_days:7}),7).slice(0,4000),protect_content:true,
+   reply_markup:{inline_keyboard:[[{text:"30 días",callback_data:"found:30"},{text:"Todo",callback_data:"found:0"}],[{text:"Menú",callback_data:"menu"}]]}});
+ }catch{}
  // Un resultado incierto cuenta como enviado para no duplicar el informe.
  return {sent:r.ok||!r.status||r.status>=500};
 }
