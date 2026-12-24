@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-23 · Redes: Facebook publica con botón de reserva a la página de la excursión (tarjeta o video); Instagram indica el enlace del perfil; al publicar en Instagram, el bot envía la historia lista con su enlace (Meta no admite el sticker de enlace por API).
 - 2026-12-23 · Reservas a medias: separa quién solo abrió el formulario de quién empezó a llenarlo y hasta qué parte llegó (bt_growth.form_steps, sumas anónimas).
 - 2026-12-23 · Pago rechazado o vencido: botón con el mensaje de WhatsApp listo para el cliente, en 6 idiomas.
 - 2026-12-23 · Cuenta regresiva (reloj.js) en /verificar y /pago con fecha y hora límite exactas, según la hora del servidor.

@@ -123,19 +123,20 @@ const reserveButton=(link:string)=>JSON.stringify({type:"BOOK_TRAVEL",value:{lin
 async function buttonTests(connections:any[]){
  const token=env("META_PAGE_ACCESS_TOKEN"),fb=env("META_PAGE_ID"),results:any[]=[],link="https://beditours.com/buggy";
  if(!connections.some(c=>c.platform==="facebook"&&c.status==="connected"))return [{test:"facebook_button",status:"failed"}];
- const run=async(test:string,path:string,params:Record<string,string>,reads:string[])=>{
+ const run=async(test:string,path:string,params:Record<string,string>,reads:string[],video=false)=>{
   let pid:string|null=null,clean=false,seen:any=null,failure:any=null;
   try{const p=await graphWrite("/"+fb+path,params,token);pid=providerID(p.id);if(!pid)throw Error("invalid_response");
    for(const fields of reads)try{seen={...seen,...await graph("/"+pid,{fields},token)}}catch(e){failure={fields,...safeErr(e)}}
+   // En un video, el botón se lee en la publicación que lo contiene.
+   if(video&&id(seen?.post_id))try{seen.call_to_action=(await graph("/"+fb+"_"+seen.post_id,{fields:"id,call_to_action"},token)).call_to_action}catch(e){failure=safeErr(e)}
   }catch(e){failure=safeErr(e)}
   finally{if(pid)try{clean=(await graphWrite("/"+pid,{},token,"DELETE")).success===true}catch{}}
-  results.push({test,status:seen&&clean?"passed":"failed",cleaned:clean,public:false,seen:seen?JSON.stringify(seen).slice(0,1500):null,failure});
+  results.push({test,status:seen?.call_to_action&&clean?"passed":"failed",cleaned:clean,public:false,seen:seen?JSON.stringify(seen).slice(0,1500):null,failure});
  };
  await run("facebook_button_link","/feed",{message:"BEDITOURS QA - NO PUBLICAR",link,published:"false",call_to_action:reserveButton(link)},["id,is_published,call_to_action"]);
- try{results.push({test:"facebook_button_leftover",status:(await graphWrite("/182920031572904_122286635480140685",{},token,"DELETE")).success===true?"passed":"failed"})}catch(e){results.push({test:"facebook_button_leftover",status:"failed",failure:safeErr(e)})}
  const path="qa-"+crypto.randomUUID()+".mp4";
  try{const url=await uploadFixture(path,qaVideo,"video/mp4");
-  await run("facebook_button_video","/videos",{file_url:url,published:"false",description:"BEDITOURS QA - NO PUBLICAR",call_to_action:reserveButton(link)},["id,published","post_id","call_to_action","call_to_actions","permalink_url","custom_labels,content_category"]);
+  await run("facebook_button_video","/videos",{file_url:url,published:"false",description:"BEDITOURS QA - NO PUBLICAR",call_to_action:reserveButton(link)},["id,published,post_id"],true);
  }finally{try{await storage("/object/"+bucket,"DELETE",JSON.stringify({prefixes:[path]}))}catch{}}
  return results;
 }
@@ -255,6 +256,36 @@ async function originalURL(path:string){
  if(typeof sign.signedURL!=="string"||!sign.signedURL.startsWith("/object/sign/"+bucket+"/"))throw Error("sign_failure");
  return env("SUPABASE_URL")+"/storage/v1"+sign.signedURL;
 }
+// Página de la excursión con las etiquetas que permiten saber qué publicación trajo la visita.
+const inCaption=/\s*https:\/\/beditours\.com\/\S*$/;
+function postLink(d:any){
+ const written=String(d.caption||"").match(inCaption)?.[0].trim();if(written)return written;
+ if(typeof d.route!=="string"||!/^\/[a-z0-9-]*$/.test(d.route)||!/^[0-9a-f-]{36}$/.test(d.id))return "";
+ return "https://beditours.com"+d.route+"?utm_source="+d.platform+"&utm_medium=organic_social&utm_campaign=beditours_social&bt_post="+d.id;
+}
+// Facebook: tarjeta con la foto de la excursión y botón «Reservar». Las fotos subidas por el propietario se publican tal cual.
+async function publishFacebook(d:any,url:string,fb:string,token:string){
+ const link=postLink(d),cta=link?{call_to_action:reserveButton(link)}:{};
+ // Un rechazo claro de Meta (4xx) no publicó nada: se publica como antes, sin botón. Un fallo dudoso no se repite.
+ const orPlain=async(first:()=>Promise<any>,plain:()=>Promise<any>)=>{
+  if(!link)return plain();
+  try{return await first()}catch(e){if(e instanceof GraphError&&e.http===400&&e.code===100)return plain();throw e}
+ };
+ if(url&&d.mime==="video/mp4"){const v={file_url:url,published:"true",description:d.caption};return orPlain(()=>graphWrite("/"+fb+"/videos",{...v,...cta},token),()=>graphWrite("/"+fb+"/videos",v,token))}
+ const card=()=>graphWrite("/"+fb+"/feed",{message:d.caption.replace(inCaption,""),link,...cta},token);
+ if(url){const photo=()=>graphWrite("/"+fb+"/photos",{url,published:"true",caption:d.caption},token);return ["generated_graphic","edited_photo"].includes(d.origin)?orPlain(card,photo):photo()}
+ return inCaption.test(d.caption)?orPlain(card,()=>graphWrite("/"+fb+"/feed",{message:d.caption},token)):graphWrite("/"+fb+"/feed",{message:d.caption},token);
+}
+// En Instagram los enlaces del texto no se pueden tocar: se indica el del perfil.
+const profileCaption=(c:string)=>c.replace(/(Reserva en Beditours\.com)(?! \()/i,"$1 (enlace en el perfil)").replace(/(Book at Beditours\.com)(?! \()/i,"$1 (link in bio)");
+// Meta no permite poner el botón de enlace en historias automáticas: el propietario recibe el archivo y el enlace listos.
+async function storyToOwner(d:any){
+ const link=postLink({...d,caption:""});if(!link||!d.path)return false;
+ try{
+  const r=await fetch(await originalURL(d.path),{signal:AbortSignal.timeout(20000),redirect:"error"});if(!r.ok)return false;
+  return await sendToOwner(new Uint8Array(await r.arrayBuffer()),d.mime==="video/mp4",link,"📖 Historia lista para Instagram y Facebook\n\n1. Guarda este archivo.\n2. Toca «Copiar enlace».\n3. En Instagram, crea la historia y toca Stickers → Enlace.\n4. Pega el enlace, escribe «Reservar» como texto y publica.",[[{text:"📋 Copiar enlace",copy_text:{text:link}}]]);
+ }catch{return false}
+}
 async function publishDue(ticket:string){
  const result:any[]=[],token=env("META_PAGE_ACCESS_TOKEN"),fb=env("META_PAGE_ID"),ig=env("META_INSTAGRAM_ID");
  if(!token||fb!==expectedFB||ig!==expectedIG)return result;
@@ -269,13 +300,13 @@ async function publishDue(ticket:string){
    if(d.platform==="facebook"){
     const url=d.path?await originalURL(d.path):"";
     if(!await permit()){await save("approved");continue;}
-    const p=url&&d.mime==="video/mp4"?await graphWrite("/"+fb+"/videos",{file_url:url,published:"true",description:d.caption},token):url?await graphWrite("/"+fb+"/photos",{url,published:"true",caption:d.caption},token):await graphWrite("/"+fb+"/feed",{message:d.caption},token);
+    const p=await publishFacebook(d,url,fb,token);
     knownId=providerID(p.post_id||p.id);
    }else if(d.platform==="instagram"){
     if(!d.container_id){
      const url=await originalURL(d.path);
      if(!await permit()){await save("approved");continue;}
-     const a=await graphWrite("/"+ig+"/media",d.mime==="video/mp4"?{video_url:url,media_type:"REELS",caption:d.caption}:{image_url:url,caption:d.caption},token);
+     const a=await graphWrite("/"+ig+"/media",d.mime==="video/mp4"?{video_url:url,media_type:"REELS",caption:profileCaption(d.caption)}:{image_url:url,caption:profileCaption(d.caption)},token);
      const cid=id(a.id);if(!cid)throw Error("container_id");
      await save("processing",{container_id:cid});result.push({platform:d.platform,status:"processing"});continue;
     }
@@ -288,7 +319,8 @@ async function publishDue(ticket:string){
    if(!knownId)throw Error("provider_id");
    const v=await graph("/"+knownId,{fields:"id"},token);
    if(providerID(v.id)!==knownId)throw Error("verify");
-   await save("published",{provider_id:knownId});result.push({platform:d.platform,status:"published"});
+   await save("published",{provider_id:knownId});const row:any={platform:d.platform,status:"published"};result.push(row);
+   if(d.platform==="instagram")row.story_sent=await storyToOwner(d);
   }catch(e){
    try{await save("review",{provider_id:knownId,error:"Resultado no confirmado; revisar antes de reintentar"})}catch{}
    result.push({platform:d.platform,status:"review",failure:safeErr(e)});
