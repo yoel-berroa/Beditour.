@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-24T21:41:28-04:00
+- Fecha: 2026-12-24T21:47:10-04:00
 - Rama: main
-- Último commit base verificado: `40f3d8fe304cd1d98fec566adb6a635fe2324fbf` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Jet ski: el punto de encuentro Sunix con su enlace sale en el correo de la solicitud (con botón al mapa), en el correo y el WhatsApp de aceptación, en «Contactar por WhatsApp» y en el mensaje con la hora exacta. Seis idiomas.
+- Último commit base verificado: `1ca6fb2d4319ba30a5cadc539d9a50d516840582` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Santo Domingo, Saona, Saona VIP, Catalina y Samaná: sin recogida en hoteles de Cap Cana. Punto de encuentro: estación United Petroleum, con enlace. encuentro.js muestra el aviso solo al escribir un hotel de Cap Cana (orden del propietario) y no si el cliente va al muelle por su cuenta. El lugar sale en correos y WhatsApp; el hotel queda en Observaciones.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/jetski.ts, tests/jetski.mjs
-- Avances anteriores: Jet ski: con hotel en Cabeza de Toro o Cap Cana, la reserva guarda la estación Sunix con su enlace como lugar de recogida (correo al cliente, mensaje de la hor… | Jet ski: punto de encuentro fijado por el propietario para Cabeza de Toro y Cap Cana: estación de combustible Sunix, cerca de Coco Bongo, con enlace de Google… | Guía de Santo Domingo: el propietario confirma que se entra al Alcázar de Colón; corregido en seis idiomas. Sin anécdotas, por decisión suya.
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/jetski.ts, .github/beditours-notifications/test.mjs, assets/i18n/de/reservar.js, assets/i18n/en/reservar.js, assets/i18n/fr/reservar.js, assets/i18n/it/reservar.js, assets/i18n/pt/reservar.js, de/isla-catalina.html, de/isla-saona.html, … y 37 más
+- Avances anteriores: Jet ski: el punto de encuentro Sunix con su enlace sale en el correo de la solicitud (con botón al mapa), en el correo y el WhatsApp de aceptación, en «Contact… | Jet ski: con hotel en Cabeza de Toro o Cap Cana, la reserva guarda la estación Sunix con su enlace como lugar de recogida (correo al cliente, mensaje de la hor… | Jet ski: punto de encuentro fijado por el propietario para Cabeza de Toro y Cap Cana: estación de combustible Sunix, cerca de Coco Bongo, con enlace de Google…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

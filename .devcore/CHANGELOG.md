@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-24 · Santo Domingo, Saona, Saona VIP, Catalina y Samaná: sin recogida en hoteles de Cap Cana. Punto de encuentro: estación United Petroleum, con enlace. encuentro.js muestra el aviso solo al escribir un hotel de Cap Cana (orden del propietario) y no si el cliente va al muelle por su cuenta. El lugar sale en correos y WhatsApp; el hotel queda en Observaciones.
 - 2026-12-24 · Jet ski: el punto de encuentro Sunix con su enlace sale en el correo de la solicitud (con botón al mapa), en el correo y el WhatsApp de aceptación, en «Contactar por WhatsApp» y en el mensaje con la hora exacta. Seis idiomas.
 - 2026-12-24 · Jet ski: con hotel en Cabeza de Toro o Cap Cana, la reserva guarda la estación Sunix con su enlace como lugar de recogida (correo al cliente, mensaje de la hora y datos del chofer) y el hotel en Observaciones. Se decide en la web; sin cambios en el servidor. Ficha de Santo Domingo: se entra al Alcázar.
 - 2026-12-24 · Jet ski: punto de encuentro fijado por el propietario para Cabeza de Toro y Cap Cana: estación de combustible Sunix, cerca de Coco Bongo, con enlace de Google Maps. En precios, itinerario, aviso del formulario y nota de la reserva, seis idiomas.

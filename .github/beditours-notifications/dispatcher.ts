@@ -58,7 +58,7 @@ const tour=(x,l)=>x.jet?(l===dictionaries.es?jetName.es:jetName[x.lang]||jetName
 function whatsapp(x){
  const l=dictionaries[x.lang]||dictionaries.es;
  if(!/^\+[1-9]\d{6,14}$/.test(x.phone))return null;
- const msg=l[20].replace(/\{([ntd])\}/g,(_,k)=>({n:clean(x.customer),t:tour(x,l),d:day(x.date)})[k])+(x.jet&&jetMeeting(x)?"\n"+jetMeeting(x).line:"");
+ const msg=l[20].replace(/\{([ntd])\}/g,(_,k)=>({n:clean(x.customer),t:tour(x,l),d:day(x.date)})[k])+(jetMeeting(x)?"\n"+jetMeeting(x).line:"");
  return "https://wa.me/"+x.phone.slice(1)+"?text="+encodeURIComponent(msg);
 }
 const dolphinText={
@@ -135,7 +135,7 @@ function envelope(x,admin,to){
  const intro=admin?"Beditours":l[0]+", "+clean(x.customer)+".";
  const note=admin?x.consent?"WhatsApp abre un borrador que envías tú.":"Este cliente no usa WhatsApp. Escríbele a su correo: "+clean(x.email,254):x.dolphin?"Dolphin Explorer · Punta Cana":x.jet&&x.status==="pending"?jetNote[x.lang]||jetNote.es:x.consent?l[19]:byEmail[x.lang]||byEmail.es;
  const actions=admin?[["Contactar por WhatsApp",whatsapp(x)],["Ver reserva completa",link(x.reference)]]:[["WhatsApp · +1 829 977 2410","https://wa.me/18299772410"],["beditours.com",site]];
- const parts=actions.filter(a=>a[1]&&(!admin||x.consent||a[0]!=="Contactar por WhatsApp"));if(x.dolphin&&!admin)parts.unshift(report.action);if(x.jet&&!admin&&jetMeeting(x))parts.unshift(jetMeeting(x).button);if(direct)parts.unshift([direct[1],site+(["en","fr","pt","it","de"].includes(x.lang)?"/"+x.lang:"")+"/pago#"+x.link]);
+ const parts=actions.filter(a=>a[1]&&(!admin||x.consent||a[0]!=="Contactar por WhatsApp"));if(x.dolphin&&!admin)parts.unshift(report.action);if(!admin&&jetMeeting(x))parts.unshift(jetMeeting(x).button);if(direct)parts.unshift([direct[1],site+(["en","fr","pt","it","de"].includes(x.lang)?"/"+x.lang:"")+"/pago#"+x.link]);
  const html='<div style="background:#eff8f6;padding:14px;font:16px/1.5 Arial,sans-serif;color:#143c42"><div style="max-width:560px;margin:auto;background:white;border-radius:16px;overflow:hidden"><div style="background:#064e52;color:white;padding:20px;font-weight:bold;font-size:25px"><span style="color:#f6ce76">☀</span> Beditours</div><div style="padding:20px"><h2>'+esc(title)+'</h2><p>'+esc(intro)+'</p><table style="border-collapse:collapse;width:100%;font-size:15px">'+rows.map(([k,v])=>'<tr><td style="padding:7px 4px;border-bottom:1px solid #deeeea">'+esc(k)+'</td><td style="padding:7px 4px;border-bottom:1px solid #deeeea;overflow-wrap:anywhere"><b>'+esc(v)+'</b></td></tr>').join("")+'</table><p>'+esc(note)+'</p>'+parts.map(([k,v])=>'<a style="text-decoration:none;display:inline-block;color:white;background:#087567;border-radius:10px;padding:12px;margin:4px" href="'+esc(v)+'">'+esc(k)+'</a>').join("")+'</div></div></div>';
  return {from:sender,to:[to],subject:(x.customer==="Prueba Controlada"?"[PRUEBA] ":"")+"Beditours · "+title+" · "+x.reference,html,text:[title,intro,plain(rows),note,...parts.map(a=>a.join(" "))].join("\n\n")};
 }

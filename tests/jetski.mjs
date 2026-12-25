@@ -22,5 +22,5 @@ for(const lang of ["es","en","fr","pt","it","de"]){
 }
 const spot="Sunix gas station, near Coco Bongo · https://maps.app.goo.gl/hbzVThdJgLcX7adG8";
 for(const lang of ["es","en","fr","pt","it","de"]){const y={...x,lang,pickup:spot,kind:"jet_ok"};for(const s of [jetMail(y,"B").text,jetMail(y,"B").html,decodeURIComponent(jetWhatsapp(y,true))])assert.ok(s.includes(spot)&&!s.includes("undefined"));assert.ok(!jetWhatsapp({...y},false).includes("maps.app"))}
-assert.equal(jetMeeting({...x,pickup:"Riu Bambu"}),null);assert.match(jetMail({...x,pickup:"Riu Bambu",kind:"jet_ok"},"B").text,/el lugar y la hora exacta/);
+assert.equal(jetMeeting({...x,pickup:"Riu Bambu"}),null);assert.match(jetMeeting({pickup:"Estación de combustible United Petroleum · https://maps.app.goo.gl/yWowsPHGBg8uKm9B6",lang:"es"}).button[1],/yWows/);assert.match(jetMail({...x,pickup:"Riu Bambu",kind:"jet_ok"},"B").text,/el lugar y la hora exacta/);
 assert.equal(jetWhatsapp({...x,consent:false},true),null);console.log("jetski ok");

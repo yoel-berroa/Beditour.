@@ -94,7 +94,7 @@
       notes:'Idioma: '+data.get('notice_lang')+(window.btTransportNote?window.btTransportNote():''),transport:window.btTransport?window.btTransport():undefined,whatsapp_opt_in:$('bt-wa').checked,contact:$('bt-wa').checked?'whatsapp':'email', payment_method:boat?'request':data.get('payment_method'),website:data.get('website')};
     // Zonas sin recogida: el cliente recibe el punto de encuentro como lugar y su hotel queda en las observaciones.
     const meeting=window.btMeeting?.(data.get('notice_lang'));
-    if(meeting){body.notes+='\nHotel del cliente: '+body.pickup;body.pickup=meeting}
+    if(meeting){body.notes=body.notes.replace('recogida en el hotel.','punto de encuentro, sin recogida en el hotel.')+'\nHotel del cliente: '+body.pickup;body.pickup=meeting}
     const note=$('bt-status');
     if(!/^\+[1-9]\d{6,14}$/.test(body.whatsapp)){note.textContent="Ländervorwahl angeben. Beispiel: +1 809 000 0000.";$('bt-phone').focus();return}
     if(body.customer_name.split(/\s+/).length<2){note.textContent="Vor- und Nachnamen eingeben.";$('bt-name').focus();return}

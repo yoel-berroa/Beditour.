@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import {stripTypeScriptTypes} from "node:module";
+const {jetMeeting}=await import("data:text/javascript,"+encodeURIComponent(stripTypeScriptTypes(fs.readFileSync("jetski.ts","utf8"))));
 const live=fs.readFileSync('dispatcher.ts','utf8');
 const t=live.slice(live.indexOf('const site='),live.indexOf('async function sendOne'));
-const {whatsapp,details,envelope,buttons,dictionaries}=new Function('const sender="test@example.com";'+t+';return {whatsapp,details,envelope,buttons,dictionaries}')();
+const {whatsapp,details,envelope,buttons,dictionaries}=new Function('jetMeeting','const sender="test@example.com";'+t+';return {whatsapp,details,envelope,buttons,dictionaries}')(jetMeeting);
 for(const lang of Object.keys(dictionaries)){
  for(const tour of ['Isla Saona','Isla Catalina','Santo Domingo','Samaná','Buggy','Lancha privada','Barco privado']){
   const x={lang,tour,reference:'BED-AAAAAAAAAAAA',customer:'Juan <script>',consent:true,phone:'+18095550127',email:'test@example.com',date:'2026-12-28',method:'cash',status:'confirmed',total:175,received:0,paid:'pending',created:new Date(),people:3,origin:'Punta Cana',adults:2,children:1,infants:0,pickup:'Hotel & Spa',notes:'<img src=a>',deposit:0};
@@ -18,6 +20,8 @@ for(const lang of Object.keys(dictionaries)){
   if(x.shift)assert(msg.text.includes(dictionaries[lang][6]+': 2 · 10:10 – 11:10 AM')&&/ATV[^:]*: 1/.test(msg.text)&&!msg.text.includes('Kayo'));
   if(lang==='es')assert.equal(url.searchParams.get('text').replace(/\.$/,''),'Hola, Juan <script>. Te contactamos de Beditours con relación a tu reserva para '+tour+' del día 28/12/2026. Queremos coordinar la hora exacta de recogida desde tu hotel o punto de encuentro');
   assert.equal(whatsapp({...x,phone:'invalid'}),null);
+  {const spot='United Petroleum · https://maps.app.goo.gl/yWowsPHGBg8uKm9B6',y={...x,pickup:spot},m=envelope(y,false,x.email);
+   assert(new URL(whatsapp(y)).searchParams.get('text').includes(spot)&&m.text.includes(spot)&&m.html.includes('href="https://maps.app.goo.gl/yWowsPHGBg8uKm9B6"')&&!msg.text.includes('maps.app'))}
   const quiet={...x,consent:false},soft=envelope(quiet,false,x.email).text;assert(!JSON.stringify(buttons(quiet)).includes('wa.me/18095550127')&&envelope(quiet,true,'a@example.com').text.includes('no usa WhatsApp')&&!soft.includes(dictionaries[lang][19])&&!soft.includes('undefined'));
  }
 }
