@@ -11052,6 +11052,503 @@
       "pt": "Quantas pessoas vão no total?",
       "it": "Quante persone in totale?",
       "de": "Wie viele Personen insgesamt?"
+    },
+    "Excursión a Isla Saona: clásica, VIP o privada | Beditour": {
+      "en": "Saona Island tour: classic, VIP or private | Beditour",
+      "fr": "Excursion à l’île de Saona : classique, VIP ou privée | Beditour",
+      "pt": "Passeio à Ilha Saona: clássico, VIP ou privado | Beditour",
+      "it": "Escursione all’Isola Saona: classica, VIP o privata | Beditour",
+      "de": "Isla Saona Ausflug: klassisch, VIP oder privat | Beditour"
+    },
+    "Excursión a Isla Saona: ¿clásica, VIP o privada?": {
+      "en": "Saona Island tour: classic, VIP or private?",
+      "fr": "Excursion à l’île de Saona : classique, VIP ou privée ?",
+      "pt": "Passeio à Ilha Saona: clássico, VIP ou privado?",
+      "it": "Escursione all’Isola Saona: classica, VIP o privata?",
+      "de": "Isla Saona Ausflug: klassisch, VIP oder privat?"
+    },
+    "Compara las tres formas de visitar Isla Saona: paradas, días de salida, qué incluye cada una y cuánto paga una pareja, una familia o un grupo.": {
+      "en": "Compare the three ways to visit Saona Island: stops, departure days, what each one includes and what a couple, a family or a group pays.",
+      "fr": "Comparez les trois façons de visiter l’île de Saona : étapes, jours de départ, ce qui est inclus et le prix pour un couple, une famille ou un groupe.",
+      "pt": "Compare as três formas de visitar a Ilha Saona: paradas, dias de saída, o que cada uma inclui e quanto paga um casal, uma família ou um grupo.",
+      "it": "Confronta i tre modi di visitare l’Isola Saona: tappe, giorni di partenza, cosa è incluso e quanto paga una coppia, una famiglia o un gruppo.",
+      "de": "Drei Arten, die Isla Saona zu besuchen, im Vergleich: Stopps, Abfahrtstage, Leistungen und Preise für Paare, Familien und Gruppen."
+    },
+    "La clásica cuesta desde US$65 por adulto, sale todos los días y reúne navegación, piscina natural, playa y almuerzo.": {
+      "en": "The classic tour costs from US$65 per adult, runs every day and combines sailing, the natural pool, beach time and lunch.",
+      "fr": "La classique coûte à partir de 65 US$ par adulte, part tous les jours et réunit navigation, piscine naturelle, plage et déjeuner.",
+      "pt": "O clássico custa a partir de US$65 por adulto, sai todos os dias e reúne navegação, piscina natural, praia e almoço.",
+      "it": "La classica costa da US$65 per adulto, parte tutti i giorni e unisce navigazione, piscina naturale, spiaggia e pranzo.",
+      "de": "Die klassische Tour kostet ab 65 US$ pro Erwachsenem, findet täglich statt und verbindet Bootsfahrt, Naturpool, Strand und Mittagessen."
+    },
+    "Saona Vip 4 playas cuesta desde US$105 por adulto, sale lunes, miércoles y viernes y añade snorkeling, el pueblo de Mano Juan y los manglares.": {
+      "en": "Saona Vip 4 playas costs from US$105 per adult, runs on Mondays, Wednesdays and Fridays and adds snorkeling, the village of Mano Juan and the mangroves.",
+      "fr": "Saona Vip 4 playas coûte à partir de 105 US$ par adulte, part les lundis, mercredis et vendredis et ajoute le snorkeling, le village de Mano Juan et les mangroves.",
+      "pt": "Saona Vip 4 playas custa a partir de US$105 por adulto, sai às segundas, quartas e sextas e acrescenta snorkeling, o povoado de Mano Juan e os manguezais.",
+      "it": "Saona Vip 4 playas costa da US$105 per adulto, parte il lunedì, mercoledì e venerdì e aggiunge snorkeling, il villaggio di Mano Juan e le mangrovie.",
+      "de": "Saona Vip 4 playas kostet ab 105 US$ pro Erwachsenem, fährt montags, mittwochs und freitags und bietet zusätzlich Schnorcheln, das Dorf Mano Juan und die Mangroven."
+    },
+    "La privada parte de US$1,050 por una lancha para un grupo de 2 a 4 personas; tú decides los horarios y el tiempo en cada parada.": {
+      "en": "A private trip starts at US$1,050 for a speedboat for a group of 2 to 4; you decide the times and how long to stay at each stop.",
+      "fr": "La privée commence à 1 050 US$ pour un bateau rapide de 2 à 4 personnes ; vous décidez des horaires et du temps à chaque étape.",
+      "pt": "O privado parte de US$1.050 por uma lancha para um grupo de 2 a 4 pessoas; vocês decidem os horários e o tempo em cada parada.",
+      "it": "La privata parte da US$1.050 per un motoscafo per un gruppo da 2 a 4 persone; decidete voi gli orari e il tempo a ogni tappa.",
+      "de": "Privat geht es ab 1.050 US$ für ein Schnellboot für 2 bis 4 Personen; ihr bestimmt die Uhrzeiten und die Dauer jedes Stopps."
+    },
+    "Para elegir tu excursión a Isla Saona, piensa primero en qué quieres hacer allí. La clásica es un día de playa con música y es la más económica. La VIP recorre más lugares de la isla. La privada es solo para tu grupo. Las tres embarcan en Bayahíbe e incluyen transporte, almuerzo y bebidas.": {
+      "en": "To choose your Saona Island tour, start with what you want to do there. The classic one is a beach day with music and the cheapest option. The VIP one covers more of the island. The private one is just for your group. All three leave by boat from Bayahíbe and include transport, lunch and drinks.",
+      "fr": "Pour choisir votre excursion à l’île de Saona, pensez d’abord à ce que vous voulez y faire. La classique est une journée de plage en musique, et la moins chère. La VIP parcourt davantage de lieux de l’île. La privée est réservée à votre groupe. Les trois embarquent à Bayahíbe et comprennent transport, déjeuner et boissons.",
+      "pt": "Para escolher o seu passeio à Ilha Saona, pense primeiro no que quer fazer lá. O clássico é um dia de praia com música e o mais econômico. O VIP percorre mais lugares da ilha. O privado é só para o seu grupo. Os três embarcam em Bayahíbe e incluem transporte, almoço e bebidas.",
+      "it": "Per scegliere la tua escursione all’Isola Saona, parti da ciò che vuoi fare lì. La classica è una giornata di spiaggia con musica ed è la più economica. La VIP tocca più luoghi dell’isola. La privata è solo per il tuo gruppo. Tutte e tre si imbarcano a Bayahíbe e includono trasporto, pranzo e bevande.",
+      "de": "Überlege für deinen Isla Saona Ausflug zuerst, was du dort machen möchtest. Die klassische Tour ist ein Strandtag mit Musik und die günstigste Wahl. Die VIP-Tour zeigt mehr Orte der Insel. Die private Tour ist nur für deine Gruppe. Alle drei legen in Bayahíbe ab und enthalten Transport, Mittagessen und Getränke."
+    },
+    "¿Qué diferencia hay entre las tres excursiones?": {
+      "en": "What is the difference between the three tours?",
+      "fr": "Quelle est la différence entre les trois excursions ?",
+      "pt": "Qual é a diferença entre os três passeios?",
+      "it": "Che differenza c’è tra le tre escursioni?",
+      "de": "Worin unterscheiden sich die drei Touren?"
+    },
+    "Clásica": {
+      "en": "Classic",
+      "fr": "Classique",
+      "pt": "Clássico",
+      "it": "Classica",
+      "de": "Klassisch"
+    },
+    "Privada": {
+      "en": "Private",
+      "fr": "Privée",
+      "pt": "Privado",
+      "it": "Privata",
+      "de": "Privat"
+    },
+    "VIP 4 playas": {
+      "en": "VIP 4 beaches",
+      "fr": "VIP 4 plages",
+      "pt": "VIP 4 praias",
+      "it": "VIP 4 spiagge",
+      "de": "VIP 4 Strände"
+    },
+    "Paradas": {
+      "en": "Stops",
+      "fr": "Étapes",
+      "pt": "Paradas",
+      "it": "Tappe",
+      "de": "Stopps"
+    },
+    "Piscina natural y playa": {
+      "en": "Natural pool and beach",
+      "fr": "Piscine naturelle et plage",
+      "pt": "Piscina natural e praia",
+      "it": "Piscina naturale e spiaggia",
+      "de": "Naturpool und Strand"
+    },
+    "Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, manglares y piscina natural": {
+      "en": "Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, mangroves and natural pool",
+      "fr": "Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, mangroves et piscine naturelle",
+      "pt": "Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, manguezais e piscina natural",
+      "it": "Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, mangrovie e piscina naturale",
+      "de": "Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, Mangroven und Naturpool"
+    },
+    "Isla Saona, con el tiempo que quieras en cada lugar": {
+      "en": "Saona Island, staying as long as you like at each place",
+      "fr": "Île de Saona, avec le temps que vous voulez à chaque endroit",
+      "pt": "Ilha Saona, com o tempo que quiserem em cada lugar",
+      "it": "Isola Saona, con il tempo che volete in ogni luogo",
+      "de": "Isla Saona, an jedem Ort so lange ihr möchtet"
+    },
+    "Días": {
+      "en": "Days",
+      "fr": "Jours",
+      "pt": "Dias",
+      "it": "Giorni",
+      "de": "Tage"
+    },
+    "Precio": {
+      "en": "Price",
+      "fr": "Prix",
+      "pt": "Preço",
+      "it": "Prezzo",
+      "de": "Preis"
+    },
+    "US$65 por adulto; US$45 de 4 a 8 años": {
+      "en": "US$65 per adult; US$45 ages 4 to 8",
+      "fr": "65 US$ par adulte ; 45 US$ de 4 à 8 ans",
+      "pt": "US$65 por adulto; US$45 de 4 a 8 anos",
+      "it": "US$65 per adulto; US$45 da 4 a 8 anni",
+      "de": "65 US$ pro Erwachsenem; 45 US$ von 4 bis 8 Jahren"
+    },
+    "US$105 por adulto; US$70 de 4 a 8 años": {
+      "en": "US$105 per adult; US$70 ages 4 to 8",
+      "fr": "105 US$ par adulte ; 70 US$ de 4 à 8 ans",
+      "pt": "US$105 por adulto; US$70 de 4 a 8 anos",
+      "it": "US$105 per adulto; US$70 da 4 a 8 anni",
+      "de": "105 US$ pro Erwachsenem; 70 US$ von 4 bis 8 Jahren"
+    },
+    "Por grupo, desde US$1,050": {
+      "en": "Per group, from US$1,050",
+      "fr": "Par groupe, à partir de 1 050 US$",
+      "pt": "Por grupo, a partir de US$1.050",
+      "it": "Per gruppo, da US$1.050",
+      "de": "Pro Gruppe, ab 1.050 US$"
+    },
+    "Comida y bebida": {
+      "en": "Food and drinks",
+      "fr": "Repas et boissons",
+      "pt": "Comida e bebida",
+      "it": "Cibo e bevande",
+      "de": "Essen und Getränke"
+    },
+    "Bufé y bebidas con y sin alcohol": {
+      "en": "Buffet, alcoholic and soft drinks",
+      "fr": "Buffet, boissons avec et sans alcool",
+      "pt": "Bufê e bebidas com e sem álcool",
+      "it": "Buffet, bevande alcoliche e analcoliche",
+      "de": "Buffet, Getränke mit und ohne Alkohol"
+    },
+    "Almuerzo dominicano y bebidas ilimitadas": {
+      "en": "Dominican lunch and unlimited drinks",
+      "fr": "Déjeuner dominicain et boissons à volonté",
+      "pt": "Almoço dominicano e bebidas ilimitadas",
+      "it": "Pranzo dominicano e bevande illimitate",
+      "de": "Dominikanisches Mittagessen und unbegrenzte Getränke"
+    },
+    "Bufé privado, frutas, champaña, ron, vodka, cerveza y refrescos": {
+      "en": "Private buffet, fruit, champagne, rum, vodka, beer and soft drinks",
+      "fr": "Buffet privé, fruits, champagne, rhum, vodka, bière et sodas",
+      "pt": "Bufê privado, frutas, champanhe, rum, vodca, cerveja e refrigerantes",
+      "it": "Buffet privato, frutta, champagne, rum, vodka, birra e bibite",
+      "de": "Privates Buffet, Obst, Champagner, Rum, Wodka, Bier und Softdrinks"
+    },
+    "Recogida": {
+      "en": "Pickup",
+      "fr": "Prise en charge",
+      "pt": "Busca",
+      "it": "Prelievo",
+      "de": "Abholung"
+    },
+    "Punta Cana, Bayahíbe o Santo Domingo": {
+      "en": "Punta Cana, Bayahíbe or Santo Domingo",
+      "fr": "Punta Cana, Bayahíbe ou Saint-Domingue",
+      "pt": "Punta Cana, Bayahíbe ou Santo Domingo",
+      "it": "Punta Cana, Bayahíbe o Santo Domingo",
+      "de": "Punta Cana, Bayahíbe oder Santo Domingo"
+    },
+    "Punta Cana o Bayahíbe": {
+      "en": "Punta Cana or Bayahíbe",
+      "fr": "Punta Cana ou Bayahíbe",
+      "pt": "Punta Cana ou Bayahíbe",
+      "it": "Punta Cana o Bayahíbe",
+      "de": "Punta Cana oder Bayahíbe"
+    },
+    "En tu hotel, con transporte privado": {
+      "en": "At your hotel, with private transport",
+      "fr": "À votre hôtel, avec transport privé",
+      "pt": "No seu hotel, com transporte privado",
+      "it": "Nel tuo hotel, con trasporto privato",
+      "de": "An deinem Hotel, mit privatem Transport"
+    },
+    "Para reservar": {
+      "en": "To book",
+      "fr": "Pour réserver",
+      "pt": "Para reservar",
+      "it": "Per prenotare",
+      "de": "Zum Buchen"
+    },
+    "Sin adelanto si pagas en efectivo": {
+      "en": "No deposit if you pay in cash",
+      "fr": "Sans acompte si vous payez en espèces",
+      "pt": "Sem sinal se pagar em dinheiro",
+      "it": "Senza acconto se paghi in contanti",
+      "de": "Ohne Anzahlung bei Barzahlung"
+    },
+    "Adelanto del 40 %": {
+      "en": "40% deposit",
+      "fr": "Acompte de 40 %",
+      "pt": "Sinal de 40%",
+      "it": "Acconto del 40%",
+      "de": "40 % Anzahlung"
+    },
+    "Las tres excursiones a Isla Saona, con recogida en Punta Cana": {
+      "en": "The three Saona Island tours, with pickup in Punta Cana",
+      "fr": "Les trois excursions à l’île de Saona, au départ de Punta Cana",
+      "pt": "Os três passeios à Ilha Saona, com busca em Punta Cana",
+      "it": "Le tre escursioni all’Isola Saona, con prelievo a Punta Cana",
+      "de": "Die drei Isla-Saona-Touren mit Abholung in Punta Cana"
+    },
+    "En la clásica y en la VIP, los niños de 0 a 3 años no pagan. Si te alojas en Bayahíbe, se añaden US$30 por el taxi al muelle por cada grupo de hasta 10 pasajeros de pago. La clásica también sale desde Santo Domingo: US$95 por adulto con recogida y mínimo 6 pasajeros de pago.": {
+      "en": "On the classic and VIP tours, children aged 0 to 3 go free. If you are staying in Bayahíbe, a US$30 taxi to the pier is added for each group of up to 10 paying passengers. The classic tour also leaves from Santo Domingo: US$95 per adult with pickup, with a minimum of 6 paying passengers.",
+      "fr": "Pour la classique et la VIP, les enfants de 0 à 3 ans ne paient pas. Si vous logez à Bayahíbe, un taxi jusqu’au quai s’ajoute : 30 US$ par groupe de 10 passagers payants maximum. La classique part aussi de Saint-Domingue : 95 US$ par adulte avec prise en charge et minimum 6 passagers payants.",
+      "pt": "No clássico e no VIP, crianças de 0 a 3 anos não pagam. Se você se hospeda em Bayahíbe, somam-se US$30 pelo táxi até o píer para cada grupo de até 10 passageiros pagantes. O clássico também sai de Santo Domingo: US$95 por adulto com busca e mínimo de 6 passageiros pagantes.",
+      "it": "Nella classica e nella VIP i bambini da 0 a 3 anni non pagano. Se alloggi a Bayahíbe, si aggiungono US$30 per il taxi fino al molo per ogni gruppo di massimo 10 passeggeri paganti. La classica parte anche da Santo Domingo: US$95 per adulto con prelievo e minimo 6 passeggeri paganti.",
+      "de": "Bei der klassischen und der VIP-Tour fahren Kinder von 0 bis 3 Jahren gratis mit. Wohnst du in Bayahíbe, kommen 30 US$ für das Taxi zum Anleger je Gruppe von bis zu 10 zahlenden Gästen dazu. Die klassische Tour startet auch in Santo Domingo: 95 US$ pro Erwachsenem mit Abholung, ab 6 zahlenden Gästen."
+    },
+    "¿Cuál te conviene?": {
+      "en": "Which one suits you?",
+      "fr": "Laquelle vous convient ?",
+      "pt": "Qual combina com você?",
+      "it": "Quale fa per te?",
+      "de": "Welche passt zu dir?"
+    },
+    "Elige la clásica": {
+      "en": "Choose the classic tour",
+      "fr": "Choisissez la classique",
+      "pt": "Escolha o clássico",
+      "it": "Scegli la classica",
+      "de": "Nimm die klassische Tour"
+    },
+    "si es tu primera vez, quieres navegar en catamarán o motomarán con animación a bordo y pasar el resto del día en la playa. Es también la única compartida con salida diaria.": {
+      "en": "if it is your first time and you want a catamaran or motomaran ride with entertainment on board and the rest of the day on the beach. It is also the only shared tour that runs daily.",
+      "fr": "si c’est votre première fois et que vous voulez naviguer en catamaran ou motomaran avec animation à bord, puis profiter de la plage. C’est aussi la seule excursion partagée qui part tous les jours.",
+      "pt": "se é a sua primeira vez e quer navegar de catamarã ou motomarã com animação a bordo e passar o resto do dia na praia. É também o único compartilhado com saída diária.",
+      "it": "se è la tua prima volta e vuoi navigare in catamarano o motomarano con animazione a bordo e passare il resto della giornata in spiaggia. È anche l’unica condivisa che parte ogni giorno.",
+      "de": "wenn es dein erstes Mal ist und du mit Katamaran oder Motomaran samt Unterhaltung an Bord fahren und den restlichen Tag am Strand verbringen willst. Sie ist auch die einzige Gruppentour mit täglicher Abfahrt."
+    },
+    "Ver la excursión clásica": {
+      "en": "See the classic tour",
+      "fr": "Voir l’excursion classique",
+      "pt": "Ver o passeio clássico",
+      "it": "Vedi l’escursione classica",
+      "de": "Zur klassischen Tour"
+    },
+    "Elige la VIP": {
+      "en": "Choose the VIP tour",
+      "fr": "Choisissez la VIP",
+      "pt": "Escolha o VIP",
+      "it": "Scegli la VIP",
+      "de": "Nimm die VIP-Tour"
+    },
+    "si prefieres moverte y conocer la isla: cuatro playas, snorkeling en Catuano y el pueblo de Mano Juan, con su santuario de tortugas. Esas paradas no están en el itinerario de la clásica.": {
+      "en": "if you would rather keep moving and get to know the island: four beaches, snorkeling at Catuano and the village of Mano Juan with its turtle sanctuary. Those stops are not on the classic itinerary.",
+      "fr": "si vous préférez bouger et découvrir l’île : quatre plages, snorkeling à Catuano et le village de Mano Juan avec son sanctuaire de tortues. Ces étapes ne figurent pas dans l’itinéraire classique.",
+      "pt": "se prefere se movimentar e conhecer a ilha: quatro praias, snorkeling em Catuano e o povoado de Mano Juan, com o seu santuário de tartarugas. Essas paradas não estão no roteiro do clássico.",
+      "it": "se preferisci muoverti e conoscere l’isola: quattro spiagge, snorkeling a Catuano e il villaggio di Mano Juan con il suo santuario delle tartarughe. Queste tappe non sono nell’itinerario della classica.",
+      "de": "wenn du lieber unterwegs bist und die Insel kennenlernen willst: vier Strände, Schnorcheln in Catuano und das Dorf Mano Juan mit seiner Schildkrötenstation. Diese Stopps gehören nicht zur klassischen Route."
+    },
+    "Ver Saona Vip 4 playas": {
+      "en": "See Saona Vip 4 playas",
+      "fr": "Voir Saona Vip 4 playas",
+      "pt": "Ver Saona Vip 4 playas",
+      "it": "Vedi Saona Vip 4 playas",
+      "de": "Zu Saona Vip 4 playas"
+    },
+    "Elige la privada": {
+      "en": "Choose a private trip",
+      "fr": "Choisissez la privée",
+      "pt": "Escolha o privado",
+      "it": "Scegli la privata",
+      "de": "Nimm die private Tour"
+    },
+    "si quieres fijar tú la hora de salida y de regreso, o celebrar algo solo con los tuyos. Hasta 16 personas van en": {
+      "en": "if you want to set your own departure and return times, or celebrate something with just your own people. Up to 16 people travel by",
+      "fr": "si vous voulez fixer vous-même l’heure de départ et de retour, ou fêter quelque chose entre vous. Jusqu’à 16 personnes, vous partez en",
+      "pt": "se querem definir a hora de saída e de volta, ou comemorar algo só com os seus. Até 16 pessoas vão de",
+      "it": "se volete decidere voi l’ora di partenza e di ritorno, o festeggiare qualcosa solo tra voi. Fino a 16 persone si va in",
+      "de": "wenn ihr Abfahrt und Rückkehr selbst festlegen oder unter euch feiern wollt. Bis zu 16 Personen fahren im"
+    },
+    "lancha privada": {
+      "en": "private speedboat",
+      "fr": "bateau rapide privé",
+      "pt": "lancha privada",
+      "it": "motoscafo privato",
+      "de": "privaten Schnellboot"
+    },
+    "; los grupos de hasta 60, en": {
+      "en": "; groups of up to 60 go by",
+      "fr": "; les groupes jusqu’à 60 personnes, en",
+      "pt": "; grupos de até 60, de",
+      "it": "; i gruppi fino a 60, in",
+      "de": "; Gruppen bis 60 Personen im"
+    },
+    "barco privado": {
+      "en": "private boat",
+      "fr": "bateau privé",
+      "pt": "barco privado",
+      "it": "barca privata",
+      "de": "privaten Boot"
+    },
+    "¿Cuánto paga tu grupo en cada opción?": {
+      "en": "How much does your group pay for each option?",
+      "fr": "Combien paie votre groupe pour chaque option ?",
+      "pt": "Quanto o seu grupo paga em cada opção?",
+      "it": "Quanto paga il tuo gruppo per ogni opzione?",
+      "de": "Was zahlt deine Gruppe je Option?"
+    },
+    "US$1,050 en lancha": {
+      "en": "US$1,050 by speedboat",
+      "fr": "1 050 US$ en bateau rapide",
+      "pt": "US$1.050 de lancha",
+      "it": "US$1.050 in motoscafo",
+      "de": "1.050 US$ im Schnellboot"
+    },
+    "US$1,995 en lancha": {
+      "en": "US$1,995 by speedboat",
+      "fr": "1 995 US$ en bateau rapide",
+      "pt": "US$1.995 de lancha",
+      "it": "US$1.995 in motoscafo",
+      "de": "1.995 US$ im Schnellboot"
+    },
+    "Total por grupo, con recogida en Punta Cana": {
+      "en": "Total per group, with pickup in Punta Cana",
+      "fr": "Total par groupe, au départ de Punta Cana",
+      "pt": "Total por grupo, com busca em Punta Cana",
+      "it": "Totale per gruppo, con prelievo a Punta Cana",
+      "de": "Gesamtpreis pro Gruppe mit Abholung in Punta Cana"
+    },
+    "Grupo": {
+      "en": "Group",
+      "fr": "Groupe",
+      "pt": "Grupo",
+      "it": "Gruppo",
+      "de": "Gruppe"
+    },
+    "2 adultos": {
+      "en": "2 adults",
+      "fr": "2 adultes",
+      "pt": "2 adultos",
+      "it": "2 adulti",
+      "de": "2 Erwachsene"
+    },
+    "2 adultos y un niño de 6 años": {
+      "en": "2 adults and a 6-year-old",
+      "fr": "2 adultes et un enfant de 6 ans",
+      "pt": "2 adultos e uma criança de 6 anos",
+      "it": "2 adulti e un bambino di 6 anni",
+      "de": "2 Erwachsene und ein 6-jähriges Kind"
+    },
+    "4 adultos": {
+      "en": "4 adults",
+      "fr": "4 adultes",
+      "pt": "4 adultos",
+      "it": "4 adulti",
+      "de": "4 Erwachsene"
+    },
+    "8 adultos": {
+      "en": "8 adults",
+      "fr": "8 adultes",
+      "pt": "8 adultos",
+      "it": "8 adulti",
+      "de": "8 Erwachsene"
+    },
+    "20 adultos": {
+      "en": "20 adults",
+      "fr": "20 adultes",
+      "pt": "20 adultos",
+      "it": "20 adulti",
+      "de": "20 Erwachsene"
+    },
+    "US$3,675 en barco": {
+      "en": "US$3,675 by boat",
+      "fr": "3 675 US$ en bateau",
+      "pt": "US$3.675 de barco",
+      "it": "US$3.675 in barca",
+      "de": "3.675 US$ im Boot"
+    },
+    "Por persona, la privada siempre sale más cara: unos US$263 con 4 personas en lancha y unos US$184 con 20 en barco. Lo que pagas es tener la embarcación, el transporte y el horario solo para tu grupo. En las privadas, los bebés también cuentan como integrantes.": {
+      "en": "Per person, a private trip always costs more: about US$263 with 4 people on a speedboat and about US$184 with 20 on a boat. What you are paying for is having the boat, the transport and the schedule to yourselves. On private trips, babies count as group members too.",
+      "fr": "Par personne, la privée revient toujours plus cher : environ 263 US$ à 4 en bateau rapide et environ 184 US$ à 20 en bateau. Vous payez pour avoir l’embarcation, le transport et les horaires rien que pour votre groupe. En privé, les bébés comptent aussi dans le groupe.",
+      "pt": "Por pessoa, o privado sempre sai mais caro: cerca de US$263 com 4 pessoas de lancha e cerca de US$184 com 20 de barco. Paga-se para ter a embarcação, o transporte e o horário só para o grupo. Nos privados, os bebês também contam como integrantes.",
+      "it": "A persona, la privata costa sempre di più: circa US$263 in 4 in motoscafo e circa US$184 in 20 in barca. Si paga per avere l’imbarcazione, il trasporto e gli orari solo per il gruppo. Nelle private anche i neonati contano come membri del gruppo.",
+      "de": "Pro Person ist die private Tour immer teurer: rund 263 US$ zu viert im Schnellboot und rund 184 US$ zu zwanzigst im Boot. Dafür habt ihr Boot, Transport und Zeitplan ganz für euch. Bei privaten Touren zählen auch Babys zur Gruppe."
+    },
+    "¿Qué hace especial a Isla Saona?": {
+      "en": "What makes Saona Island special?",
+      "fr": "Qu’est-ce qui rend l’île de Saona spéciale ?",
+      "pt": "O que torna a Ilha Saona especial?",
+      "it": "Cosa rende speciale l’Isola Saona?",
+      "de": "Was macht die Isla Saona besonders?"
+    },
+    "Saona tiene 110 km² y forma parte del Parque Nacional Cotubanamá. Mano Juan es su única zona poblada, y la isla es el lugar de anidación de tortugas más importante del país. También es muy visitada: recibe más gente que todos los demás parques nacionales dominicanos juntos, así que no esperes una isla desierta.": {
+      "en": "Saona covers 110 km² (42 square miles) and is part of Cotubanamá National Park. Mano Juan is its only inhabited area, and the island is the country’s most important turtle-nesting site. It is also very popular: it draws more people than all the other Dominican national parks combined, so do not expect a deserted island.",
+      "fr": "Saona s’étend sur 110 km² et fait partie du parc national Cotubanamá. Mano Juan est sa seule zone habitée, et l’île est le site de ponte de tortues le plus important du pays. Elle est aussi très visitée : elle attire plus de monde que tous les autres parcs nationaux dominicains réunis, alors ne vous attendez pas à une île déserte.",
+      "pt": "Saona tem 110 km² e faz parte do Parque Nacional Cotubanamá. Mano Juan é a sua única área habitada, e a ilha é o local de desova de tartarugas mais importante do país. Também é muito visitada: recebe mais gente que todos os outros parques nacionais dominicanos juntos, então não espere uma ilha deserta.",
+      "it": "Saona si estende su 110 km² e fa parte del Parco Nazionale Cotubanamá. Mano Juan è la sua unica zona abitata e l’isola è il sito di nidificazione delle tartarughe più importante del Paese. È anche molto visitata: accoglie più persone di tutti gli altri parchi nazionali dominicani messi insieme, quindi non aspettarti un’isola deserta.",
+      "de": "Saona ist 110 km² groß und gehört zum Nationalpark Cotubanamá. Mano Juan ist der einzige bewohnte Ort, und die Insel ist der wichtigste Nistplatz für Schildkröten im Land. Sie ist auch sehr beliebt: Sie zieht mehr Besucher an als alle anderen dominikanischen Nationalparks zusammen, also erwarte keine menschenleere Insel."
+    },
+    "Antes de reservar": {
+      "en": "Before you book",
+      "fr": "Avant de réserver",
+      "pt": "Antes de reservar",
+      "it": "Prima di prenotare",
+      "de": "Vor der Buchung"
+    },
+    "En la clásica y la VIP te devolvemos el dinero si avisas al menos 24 horas antes.": {
+      "en": "On the classic and VIP tours you get your money back if you tell us at least 24 hours in advance.",
+      "fr": "Pour la classique et la VIP, nous vous remboursons si vous prévenez au moins 24 heures avant.",
+      "pt": "No clássico e no VIP devolvemos o dinheiro se você avisar com pelo menos 24 horas de antecedência.",
+      "it": "Per la classica e la VIP ti rimborsiamo se avvisi almeno 24 ore prima.",
+      "de": "Bei der klassischen und der VIP-Tour bekommst du dein Geld zurück, wenn du mindestens 24 Stunden vorher absagst."
+    },
+    "En la privada, si cancelas tú, el adelanto del 40 % no se devuelve, porque se usa para apartar el barco y el transporte. Lee la política completa en la ficha antes de pagar.": {
+      "en": "On private trips, if you cancel, the 40% deposit is not refunded, because it is used to hold the boat and the transport. Read the full policy on the tour page before paying.",
+      "fr": "En privé, si vous annulez, l’acompte de 40 % n’est pas remboursé, car il sert à réserver le bateau et le transport. Lisez la politique complète sur la fiche avant de payer.",
+      "pt": "No privado, se você cancelar, o sinal de 40% não é devolvido, porque serve para reservar o barco e o transporte. Leia a política completa na página do passeio antes de pagar.",
+      "it": "Per la privata, se annulli tu, l’acconto del 40% non viene restituito, perché serve a bloccare la barca e il trasporto. Leggi la politica completa nella scheda prima di pagare.",
+      "de": "Bei privaten Touren wird die Anzahlung von 40 % nicht erstattet, wenn du absagst, weil damit Boot und Transport reserviert werden. Lies vor der Zahlung die vollständigen Bedingungen auf der Tourseite."
+    },
+    "La clásica y la VIP no salen el 25 de diciembre ni el 1 de enero.": {
+      "en": "The classic and VIP tours do not run on December 25 or January 1.",
+      "fr": "La classique et la VIP ne partent pas le 25 décembre ni le 1er janvier.",
+      "pt": "O clássico e o VIP não saem em 25 de dezembro nem em 1º de janeiro.",
+      "it": "La classica e la VIP non partono il 25 dicembre né il 1º gennaio.",
+      "de": "Die klassische und die VIP-Tour finden am 25. Dezember und am 1. Januar nicht statt."
+    },
+    "¿Prefieres una isla con más snorkeling? Compara": {
+      "en": "Would you rather have an island with more snorkeling? Compare",
+      "fr": "Vous préférez une île avec plus de snorkeling ? Comparez",
+      "pt": "Prefere uma ilha com mais snorkeling? Compare",
+      "it": "Preferisci un’isola con più snorkeling? Confronta",
+      "de": "Lieber eine Insel mit mehr Schnorcheln? Vergleiche"
+    },
+    "Saona y Catalina": {
+      "en": "Saona and Catalina",
+      "fr": "Saona et Catalina",
+      "pt": "Saona e Catalina",
+      "it": "Saona e Catalina",
+      "de": "Saona und Catalina"
+    },
+    "la guía de recogida": {
+      "en": "the pickup guide",
+      "fr": "le guide de prise en charge",
+      "pt": "o guia de busca",
+      "it": "la guida al prelievo",
+      "de": "den Abhol-Ratgeber"
+    },
+    "¿Se pueden tocar las estrellas de mar?": {
+      "en": "Can you touch the starfish?",
+      "fr": "Peut-on toucher les étoiles de mer ?",
+      "pt": "Pode tocar nas estrelas-do-mar?",
+      "it": "Si possono toccare le stelle marine?",
+      "de": "Darf man die Seesterne anfassen?"
+    },
+    "No. Si las hay ese día, se miran en su sitio, sin tocarlas ni sacarlas del agua.": {
+      "en": "No. If there are any that day, look at them where they are, without touching them or taking them out of the water.",
+      "fr": "Non. S’il y en a ce jour-là, on les observe sur place, sans les toucher ni les sortir de l’eau.",
+      "pt": "Não. Se houver nesse dia, observe-as no lugar, sem tocar nem tirá-las da água.",
+      "it": "No. Se quel giorno ci sono, si guardano dove si trovano, senza toccarle né tirarle fuori dall’acqua.",
+      "de": "Nein. Falls an dem Tag welche da sind, schau sie dir an Ort und Stelle an, ohne sie zu berühren oder aus dem Wasser zu nehmen."
+    },
+    "¿Hay excursión a Isla Saona los domingos?": {
+      "en": "Is there a Saona Island tour on Sundays?",
+      "fr": "Y a-t-il une excursion à l’île de Saona le dimanche ?",
+      "pt": "Tem passeio à Ilha Saona aos domingos?",
+      "it": "C’è un’escursione all’Isola Saona la domenica?",
+      "de": "Gibt es sonntags einen Ausflug zur Isla Saona?"
+    },
+    "Sí, la clásica sale todos los días. La VIP solo sale lunes, miércoles y viernes.": {
+      "en": "Yes, the classic tour runs every day. The VIP tour only runs on Mondays, Wednesdays and Fridays.",
+      "fr": "Oui, la classique part tous les jours. La VIP ne part que les lundis, mercredis et vendredis.",
+      "pt": "Sim, o clássico sai todos os dias. O VIP só sai às segundas, quartas e sextas.",
+      "it": "Sì, la classica parte tutti i giorni. La VIP parte solo il lunedì, mercoledì e venerdì.",
+      "de": "Ja, die klassische Tour fährt täglich. Die VIP-Tour fährt nur montags, mittwochs und freitags."
+    },
+    ". Y si no sabes desde dónde sales, mira": {
+      "en": ". And if you are not sure where you depart from, see",
+      "fr": ". Et si vous ne savez pas d’où vous partez, consultez",
+      "pt": ". E se não sabe de onde sai, veja",
+      "it": ". E se non sai da dove si parte, guarda",
+      "de": ". Und wenn du nicht weißt, wo es losgeht, lies"
     }
   },
   "dynamic": {

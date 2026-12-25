@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-25T01:31:06-04:00
+- Fecha: 2026-12-25T07:50:40-04:00
 - Rama: main
-- Último commit base verificado: `73243580aa177b869e14881e8069cc457c1357b1` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Tarjetas para compartir enlaces (WhatsApp y redes): 11 imágenes JPG de 1200×630 en assets/compartir, para inicio, guías y las 10 excursiones en los seis idiomas. Las guías sueltas siguen con su foto.
+- Último commit base verificado: `0c855a61dc880117b3de459aef845c5394a6f56a` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Guía nueva «Excursión a Isla Saona: ¿clásica, VIP o privada?» (/guia-excursion-isla-saona-clasica-vip-o-privada), seis idiomas. Frase elegida: «isla saona tour» y su grupo («saona island tour», «saona island excursion», «excursion isla saona»: tramo 1.000–10.000 cada una en Google; «saona» 3.632 en Bing); ninguna página comparaba las tres opciones. El clima y la mejor época de Punta Cana quedan como tema para otro día por la rotación de destinos.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, buggy.html, de/barco-privado.html, de/buggy.html, de/delfines-punta-cana.html, de/guias.html, de/index.html, de/isla-catalina.html, de/isla-saona.html, de/jet-ski-punta-cana.html, de/lancha-privada.html, de/samana.html, de/santo-domingo.html, de/saona-vip-4-playas.html, … y 59 más
-- Avances anteriores: Bot, visitas de la web: botón «Ayer» (día completo en hora dominicana, con el formulario de reserva de ese día). | Corregido: en Delfines «Reservar ahora» no abría el formulario por un id repetido. La prueba del catálogo ahora rechaza ids repetidos. | Delfines: los turnos se llaman como en la hoja (Turno 1, 3 y 5; Bayahibe, turno único).
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, de/guia-excursion-isla-saona-clasica-vip-o-privada.html, de/guias.html, en/guia-excursion-isla-saona-clasica-vip-o-privada.html, en/guias.html, fr/guia-excursion-isla-saona-clasica-vip-o-privada.html, fr/guias.html, guia-excursion-isla-saona-clasica-vip-o-privada.html, guias.html, it/guia-excursion-isla-saona-clasica-vip-o-privada.html, it/guias.html, … y 5 más
+- Avances anteriores: Tarjetas para compartir enlaces (WhatsApp y redes): 11 imágenes JPG de 1200×630 en assets/compartir, para inicio, guías y las 10 excursiones en los seis idioma… | Bot, visitas de la web: botón «Ayer» (día completo en hora dominicana, con el formulario de reserva de ese día). | Corregido: en Delfines «Reservar ahora» no abría el formulario por un id repetido. La prueba del catálogo ahora rechaza ids repetidos.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

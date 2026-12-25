@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-25 · Guía nueva «Excursión a Isla Saona: ¿clásica, VIP o privada?» (/guia-excursion-isla-saona-clasica-vip-o-privada), seis idiomas. Frase elegida: «isla saona tour» y su grupo («saona island tour», «saona island excursion», «excursion isla saona»: tramo 1.000–10.000 cada una en Google; «saona» 3.632 en Bing); ninguna página comparaba las tres opciones. El clima y la mejor época de Punta Cana quedan como tema para otro día por la rotación de destinos.
 - 2026-12-25 · Tarjetas para compartir enlaces (WhatsApp y redes): 11 imágenes JPG de 1200×630 en assets/compartir, para inicio, guías y las 10 excursiones en los seis idiomas. Las guías sueltas siguen con su foto.
 - 2026-12-25 · Bot, visitas de la web: botón «Ayer» (día completo en hora dominicana, con el formulario de reserva de ese día).
 - 2026-12-25 · Corregido: en Delfines «Reservar ahora» no abría el formulario por un id repetido. La prueba del catálogo ahora rechaza ids repetidos.
