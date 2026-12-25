@@ -10528,13 +10528,6 @@
       "it": "Visita del mausoleo",
       "de": "Besichtigung des Mausoleums"
     },
-    "Ver sus galerías de arcos desde la Plaza de España": {
-      "en": "See its arched galleries from the Plaza de España",
-      "fr": "Voir ses galeries d’arcades depuis la Plaza de España",
-      "pt": "Ver suas galerias de arcos a partir da Plaza de España",
-      "it": "Vedere le sue gallerie ad archi da Plaza de España",
-      "de": "Die Bogengalerien von der Plaza de España aus ansehen"
-    },
     "Es siempre la primera parada. Bajamos por las escaleras de las cuevas y verás cómo cambia el color del agua entre la sombra y la luz natural. Los escalones pueden estar húmedos: aquí se nota la diferencia entre llevar zapatos cerrados y llevar chancletas.": {
       "en": "This is always the first stop. We go down the cave stairs and you will see the color of the water change between shade and natural light. The steps can be damp, so closed shoes work much better here than flip-flops.",
       "fr": "C’est toujours le premier arrêt. Nous descendons les escaliers des grottes et vous verrez la couleur de l’eau changer entre l’ombre et la lumière naturelle. Les marches peuvent être humides : des chaussures fermées y sont bien plus pratiques que des tongs.",
@@ -10675,13 +10668,6 @@
       "it": "Nel Parque Colón si trova la statua di Cristoforo Colombo con la Cattedrale sullo sfondo. Plaza de España è un’ampia spianata tra le palme, da cui si vede per intero l’Alcázar de Colón. È il punto migliore per la foto di gruppo.",
       "de": "Im Parque Colón steht die Kolumbusstatue mit der Kathedrale im Hintergrund. Die Plaza de España ist ein weiter Platz zwischen Palmen, von dem aus Sie den ganzen Alcázar de Colón sehen. Hier gelingt das beste Gruppenfoto."
     },
-    "Fue la residencia de Diego Colón, hijo de Cristóbal Colón, y de su esposa, María de Toledo. Nos acercamos para ver de cerca las dos galerías de arcos de la fachada. Después pasamos frente a las casas donde vivieron algunos de los colonizadores españoles, con ventanas enrejadas y puertas enmarcadas en piedra.": {
-      "en": "This was the home of Diego Columbus, son of Christopher Columbus, and his wife, María de Toledo. We walk up to see the two arched galleries of its façade up close. Then we pass houses where some of the Spanish colonizers lived, with barred windows and stone-framed doors.",
-      "fr": "Ce fut la résidence de Diego Colomb, fils de Christophe Colomb, et de son épouse, María de Toledo. Nous nous approchons pour voir de près les deux galeries d’arcades de la façade. Nous passons ensuite devant les maisons où vécurent certains colonisateurs espagnols, avec leurs fenêtres grillagées et leurs portes encadrées de pierre.",
-      "pt": "Foi a residência de Diego Colombo, filho de Cristóvão Colombo, e de sua esposa, María de Toledo. Chegamos perto para ver as duas galerias de arcos da fachada. Depois passamos em frente às casas onde viveram alguns dos colonizadores espanhóis, com janelas gradeadas e portas emolduradas em pedra.",
-      "it": "Fu la residenza di Diego Colombo, figlio di Cristoforo Colombo, e di sua moglie, María de Toledo. Ci avviciniamo per vedere da vicino le due gallerie ad archi della facciata. Poi passiamo davanti alle case in cui vissero alcuni dei colonizzatori spagnoli, con finestre a grate e porte incorniciate in pietra.",
-      "de": "Hier wohnten Diego Kolumbus, der Sohn von Christoph Kolumbus, und seine Frau María de Toledo. Wir gehen nah heran, um die zwei Bogengalerien der Fassade zu sehen. Danach kommen wir an Häusern vorbei, in denen einige der spanischen Kolonisatoren lebten, mit vergitterten Fenstern und steingerahmten Türen."
-    },
     "Alcázar de Colón visto desde la Plaza de España": {
       "en": "Alcázar de Colón seen from the Plaza de España",
       "fr": "Alcázar de Colón vu depuis la Plaza de España",
@@ -10745,13 +10731,6 @@
       "it": "Si entra nell’Alcázar de Colón?",
       "de": "Geht man in den Alcázar de Colón hinein?"
     },
-    "El itinerario prevé verlo por fuera: su fachada y sus dos galerías de arcos, desde la Plaza de España.": {
-      "en": "The itinerary covers the outside: its façade and two arched galleries, seen from the Plaza de España.",
-      "fr": "L’itinéraire prévoit de le voir de l’extérieur : sa façade et ses deux galeries d’arcades, depuis la Plaza de España.",
-      "pt": "O roteiro prevê vê-lo por fora: sua fachada e suas duas galerias de arcos, a partir da Plaza de España.",
-      "it": "L’itinerario prevede di vederlo dall’esterno: la facciata e le due gallerie ad archi, da Plaza de España.",
-      "de": "Vorgesehen ist die Außenansicht: die Fassade und die zwei Bogengalerien, von der Plaza de España aus."
-    },
     "Un paseo por la Ciudad Colonial": {
       "en": "Un paseo por la Ciudad Colonial",
       "fr": "Un paseo por la Ciudad Colonial",
@@ -10807,6 +10786,27 @@
       "pt": "Normalmente saímos de Santo Domingo para Punta Cana entre 16h e 16h30. A viagem por estrada dura cerca de duas horas.",
       "it": "Di solito partiamo da Santo Domingo per Punta Cana tra le 16:00 e le 16:30. Il viaggio su strada dura circa due ore.",
       "de": "Normalerweise fahren wir zwischen 16:00 und 16:30 Uhr von Santo Domingo nach Punta Cana zurück. Die Fahrt dauert etwa zwei Stunden."
+    },
+    "Visita de la antigua residencia de Diego Colón": {
+      "en": "Visit Diego Columbus’s former residence",
+      "fr": "Visite de l’ancienne résidence de Diego Colomb",
+      "pt": "Visita à antiga residência de Diego Colombo",
+      "it": "Visita dell’antica residenza di Diego Colombo",
+      "de": "Besichtigung der früheren Residenz von Diego Kolumbus"
+    },
+    "Fue la residencia de Diego Colón, hijo de Cristóbal Colón, y de su esposa, María de Toledo. Primero verás de cerca las dos galerías de arcos de la fachada y después entramos a visitarlo. Al salir pasamos frente a las casas donde vivieron algunos de los colonizadores españoles, con ventanas enrejadas y puertas enmarcadas en piedra.": {
+      "en": "This was the home of Diego Columbus, son of Christopher Columbus, and his wife, María de Toledo. First you will see the two arched galleries of its façade up close, and then we go inside to visit it. Afterwards we pass houses where some of the Spanish colonizers lived, with barred windows and stone-framed doors.",
+      "fr": "Ce fut la résidence de Diego Colomb, fils de Christophe Colomb, et de son épouse, María de Toledo. Vous verrez d’abord de près les deux galeries d’arcades de la façade, puis nous entrons pour la visite. En sortant, nous passons devant les maisons où vécurent certains colonisateurs espagnols, avec leurs fenêtres grillagées et leurs portes encadrées de pierre.",
+      "pt": "Foi a residência de Diego Colombo, filho de Cristóvão Colombo, e de sua esposa, María de Toledo. Primeiro você verá de perto as duas galerias de arcos da fachada e depois entramos para visitá-lo. Ao sair, passamos em frente às casas onde viveram alguns dos colonizadores espanhóis, com janelas gradeadas e portas emolduradas em pedra.",
+      "it": "Fu la residenza di Diego Colombo, figlio di Cristoforo Colombo, e di sua moglie, María de Toledo. Prima vedrai da vicino le due gallerie ad archi della facciata, poi entriamo a visitarlo. All’uscita passiamo davanti alle case in cui vissero alcuni dei colonizzatori spagnoli, con finestre a grate e porte incorniciate in pietra.",
+      "de": "Hier wohnten Diego Kolumbus, der Sohn von Christoph Kolumbus, und seine Frau María de Toledo. Zuerst sehen Sie die zwei Bogengalerien der Fassade aus der Nähe, danach gehen wir zur Besichtigung hinein. Anschließend kommen wir an Häusern vorbei, in denen einige der spanischen Kolonisatoren lebten, mit vergitterten Fenstern und steingerahmten Türen."
+    },
+    "Sí, entramos a visitarlo y la entrada está incluida en el precio.": {
+      "en": "Yes, we go inside, and the entrance fee is included in the price.",
+      "fr": "Oui, nous le visitons à l’intérieur et l’entrée est comprise dans le prix.",
+      "pt": "Sim, entramos para visitá-lo, e a entrada está incluída no preço.",
+      "it": "Sì, entriamo a visitarlo e l’ingresso è incluso nel prezzo.",
+      "de": "Ja, wir besichtigen ihn von innen, und der Eintritt ist im Preis enthalten."
     }
   },
   "dynamic": {

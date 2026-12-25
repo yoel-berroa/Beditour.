@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-24T21:29:30-04:00
+- Fecha: 2026-12-24T21:31:08-04:00
 - Rama: main
-- Último commit base verificado: `8ed6e08f592a1ad25030a8675689a429b4b64461` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Guía de Santo Domingo firmada por Yoel Berroa y con la salida de regreso (4:00 a 4:30 p. m.), seis idiomas, por indicación del propietario. Falta confirmar si se entra al Alcázar y alguna anécdota real.
+- Último commit base verificado: `6844d44d6c9d253e9bbb07cec99392e76f5bd507` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Guía de Santo Domingo: el propietario confirma que se entra al Alcázar de Colón; corregido en seis idiomas. Sin anécdotas, por decisión suya. La ficha /santo-domingo aún describe solo la fachada.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
 - Archivos modificados: .devcore/CHANGELOG.md, de/guia-que-ver-en-santo-domingo.html, en/guia-que-ver-en-santo-domingo.html, fr/guia-que-ver-en-santo-domingo.html, guia-que-ver-en-santo-domingo.html, it/guia-que-ver-en-santo-domingo.html, pt/guia-que-ver-en-santo-domingo.html, scripts/i18n/translations.json
-- Avances anteriores: Guía «Qué ver en Santo Domingo» ampliada en seis idiomas: todas las paradas de la Zona Colonial (Catedral, Hospital San Nicolás, Panteón, Alcázar), tabla de qu… | Jet ski: sin recogida en hoteles de Cabeza de Toro y Cap Cana; el cliente va por su cuenta a un punto de encuentro. Aviso en precios e itinerario, aviso automá… | Título visible del jet ski: «Jet ski en Cañitas desde Punta Cana» en la ficha y la portada, seis idiomas. El nombre interno de la excursión no cambia.
+- Avances anteriores: Guía de Santo Domingo firmada por Yoel Berroa y con la salida de regreso (4:00 a 4:30 p. m.), seis idiomas, por indicación del propietario. | Guía «Qué ver en Santo Domingo» ampliada en seis idiomas: todas las paradas de la Zona Colonial (Catedral, Hospital San Nicolás, Panteón, Alcázar), tabla de qu… | Jet ski: sin recogida en hoteles de Cabeza de Toro y Cap Cana; el cliente va por su cuenta a un punto de encuentro. Aviso en precios e itinerario, aviso automá…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
