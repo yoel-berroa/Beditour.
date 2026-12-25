@@ -8,7 +8,7 @@ Fuente: instrucciones del propietario previas y solicitud DEV CORE; confirmar co
 | Saona desde Santo Domingo (mínimo 6 pagantes) | 0 | 65 | 95 |
 | Catalina / Santo Domingo City Tour desde Punta Cana o Bayahibe | 0 | 45 | 65 |
 | Samaná desde Punta Cana | 0 | 70 | 125 |
-Taxi desde Bayahibe, ida y vuelta, por grupo de hasta 10 de pago (propietario, 24/12/2026): Saona y Saona VIP US$30, del hotel al muelle; Catalina y Santo Domingo US$40, del hotel a un punto de encuentro. Buggies Punta Cana: doble 75, familiar 120 por unidad; tres turnos, sin edades. Lancha privada: 2–4 1050; 5–8 1995; 9–12 2995; 13–16 3995. Barco privado: 1–10 2565; 11–20 3675; 21–30 4785; 31–40 5895; 41–50 6995; 51–60 7995. Menores 0–3 no cuentan para tarifa de lancha; transporte privado incluido en lancha. No alterar precios.
+Taxi desde Bayahibe, ida y vuelta, por grupo de hasta 10 de pago (propietario, 24/12/2026): Saona y Saona VIP US$30, del hotel al muelle; Catalina y Santo Domingo US$40, del hotel a un punto de encuentro (cruce de Benerito). Buggies Punta Cana: doble 75, familiar 120 por unidad; tres turnos, sin edades. Lancha privada: 2–4 1050; 5–8 1995; 9–12 2995; 13–16 3995. Barco privado: 1–10 2565; 11–20 3675; 21–30 4785; 31–40 5895; 41–50 6995; 51–60 7995. Menores 0–3 no cuentan para tarifa de lancha; transporte privado incluido en lancha. No alterar precios.
 
 ## Reserva y pago
 - Regulares: reserva directa; efectivo/tarjeta/PayPal según configuración, opción tarjeta invitado habilitada sin exigir cuenta cuando PayPal la ofrece. Privadas: solicitud, disponibilidad confirmada por administrador, unidad asignada usando identificador estable, anticipo 40% solo después de aprobación. Se eliminó anticipo mínimo de 4 días del barco.
