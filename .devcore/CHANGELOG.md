@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-24 · Reservas con punto de encuentro: el WhatsApp y el correo al cliente ya no mencionan el hotel («hora exacta de recogida desde el punto de encuentro»). Todas las excursiones con punto de encuentro, seis idiomas.
 - 2026-12-24 · Puntos de encuentro (Sunix y United Petroleum): el aviso, la pantalla final, el correo y los WhatsApp dicen «Más adelante te daremos la hora exacta de encuentro», seis idiomas.
 - 2026-12-24 · Jet ski: retirados los textos fijos sobre Cabeza de Toro y Cap Cana en precios e itinerario (orden del propietario). El aviso de la estación Sunix sale solo al escribir un hotel de esas zonas.
 - 2026-12-24 · Santo Domingo, Saona, Saona VIP, Catalina y Samaná: sin recogida en hoteles de Cap Cana. Punto de encuentro: estación United Petroleum, con enlace. encuentro.js muestra el aviso solo al escribir un hotel de Cap Cana (orden del propietario) y no si el cliente va al muelle por su cuenta. El lugar sale en correos y WhatsApp; el hotel queda en Observaciones.

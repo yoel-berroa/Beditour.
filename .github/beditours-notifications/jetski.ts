@@ -27,7 +27,9 @@ const T={
 const spots=["https://maps.app.goo.gl/hbzVThdJgLcX7adG8","https://maps.app.goo.gl/yWowsPHGBg8uKm9B6"];
 // [punto de encuentro, hora pendiente, botón del mapa]
 const M={es:["Punto de encuentro","Más adelante te daremos la hora exacta de encuentro.","📍 Ver punto de encuentro"],en:["Meeting point","We will give you the exact meeting time later.","📍 View meeting point"],fr:["Point de rencontre","Nous vous donnerons plus tard l’heure exacte du rendez-vous.","📍 Voir le point de rencontre"],pt:["Ponto de encontro","Mais adiante informaremos o horário exato do encontro.","📍 Ver ponto de encontro"],it:["Punto di incontro","Più avanti ti daremo l’orario esatto dell’incontro.","📍 Vedi il punto di incontro"],de:["Treffpunkt","Die genaue Treffzeit teilen wir Ihnen später mit.","📍 Treffpunkt ansehen"]};
-export const jetMeeting=x=>{const spot=spots.find(u=>String(x.pickup||"").includes(u));if(!spot)return null;const w=M[Object.hasOwn(M,x.lang||"")?x.lang:"es"];return {line:w[0]+": "+clean(x.pickup,200),later:w[1],button:[w[2],spot]}};
+// Con punto de encuentro no se menciona el hotel (orden del propietario).
+const noHotel={es:["desde tu hotel o punto de encuentro","desde el punto de encuentro"],en:["at your hotel or meeting point","at the meeting point"],fr:["à votre hôtel ou au point de rencontre","au point de rencontre"],pt:["de saída do hotel ou ponto de encontro","de saída do ponto de encontro"],it:["in hotel o al punto di incontro","al punto di incontro"],de:["am Hotel oder Treffpunkt","am Treffpunkt"]};
+export const jetMeeting=x=>{const spot=spots.find(u=>String(x.pickup||"").includes(u));if(!spot)return null;const w=M[Object.hasOwn(M,x.lang||"")?x.lang:"es"];return {line:w[0]+": "+clean(x.pickup,200),later:w[1],button:[w[2],spot],label:w[0],text:s=>s.replace(...noHotel[Object.hasOwn(noHotel,x.lang||"")?x.lang:"es"])}};
 const lang=x=>Object.hasOwn(T,x.lang||"")?x.lang:"es";
 const fill=(s,x)=>s.replace(/\{([ndha])\}/g,(_,k)=>({n:clean(x.customer,80),d:day(x.date),h:jetShift[x.shift],a:usd(x.total)})[k]);
 const link=x=>x.method==="online"&&x.link?"https://beditours.com"+(lang(x)==="es"?"":"/"+lang(x))+"/pago#"+x.link:"";
