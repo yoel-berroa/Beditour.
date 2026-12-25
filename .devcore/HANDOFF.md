@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-24T23:03:58-04:00
+- Fecha: 2026-12-24T23:16:35-04:00
 - Rama: main
-- Último commit base verificado: `373c10f1069b4f5a98eff4cd9caaa82b16004f65` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Delfines: el hotel se elige antes que la fecha. La fecha se activa al elegir hotel y el calendario propio solo deja tocar los días con salida (Bayahibe: lunes y jueves). Si el hotel es de Bayahibe y el día no es lunes ni jueves, sale un aviso junto a la fecha con las próximas cuatro fechas válidas (antes, un «Fecha cerrada» al final). Reglas y precios sin cambios.
+- Último commit base verificado: `ef7dc78b90eea1c4acaf54d5b1c1b9d9d6b4706e` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Guía «Saona o Catalina» corregida: desde Bayahibe también Saona lleva taxi del hotel al puerto (confirmado por el propietario), US$30 por grupo de hasta 10, seis idiomas. El cobro ya era correcto.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, assets/i18n/de/delfines.js, assets/i18n/en/delfines.js, assets/i18n/fr/delfines.js, assets/i18n/it/delfines.js, assets/i18n/pt/delfines.js, de/delfines-punta-cana.html, delfines-punta-cana.html, delfines.css, delfines.js, en/delfines-punta-cana.html, … y 5 más
-- Avances anteriores: Reservas con punto de encuentro: el WhatsApp y el correo al cliente ya no mencionan el hotel («hora exacta de recogida desde el punto de encuentro»). Todas las… | Puntos de encuentro (Sunix y United Petroleum): el aviso, la pantalla final, el correo y los WhatsApp dicen «Más adelante te daremos la hora exacta de encuentr… | Jet ski: retirados los textos fijos sobre Cabeza de Toro y Cap Cana en precios e itinerario (orden del propietario). El aviso de la estación Sunix sale solo al…
+- Archivos modificados: .devcore/CHANGELOG.md, de/guia-saona-o-catalina.html, en/guia-saona-o-catalina.html, fr/guia-saona-o-catalina.html, guia-saona-o-catalina.html, it/guia-saona-o-catalina.html, pt/guia-saona-o-catalina.html, scripts/i18n/translations.json
+- Avances anteriores: Delfines: el hotel se elige antes que la fecha. La fecha se activa al elegir hotel y el calendario propio solo deja tocar los días con salida (Bayahibe: lunes… | Reservas con punto de encuentro: el WhatsApp y el correo al cliente ya no mencionan el hotel («hora exacta de recogida desde el punto de encuentro»). Todas las… | Puntos de encuentro (Sunix y United Petroleum): el aviso, la pantalla final, el correo y los WhatsApp dicen «Más adelante te daremos la hora exacta de encuentr…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

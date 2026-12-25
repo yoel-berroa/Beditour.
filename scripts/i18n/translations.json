@@ -2177,13 +2177,6 @@
       "it": "Quali differenze di costo?",
       "de": "Wie unterscheiden sich die Kosten?"
     },
-    "Desde Punta Cana, ambas excursiones parten de la misma tarifa de adulto en Beditour. Desde Bayahíbe, Catalina añade un suplemento de taxi por grupo; Saona no tiene ese suplemento. Para saber el total de tu familia, elige el lugar de salida y las cantidades de pasajeros en cada calculadora.": {
-      "en": "From Punta Cana, both start at the same Beditour adult price. From Bayahíbe, Catalina adds a taxi supplement per group; Saona does not. Choose departure and passenger counts to calculate the family total.",
-      "fr": "Depuis Punta Cana, même tarif adulte Beditour. Depuis Bayahíbe, Catalina ajoute un taxi par groupe, contrairement à Saona. Choisissez départ et passagers pour le total familial.",
-      "pt": "De Punta Cana, mesma tarifa adulta Beditour. De Bayahíbe, Catalina soma táxi por grupo, Saona não. Escolha origem e passageiros para total familiar.",
-      "it": "Da Punta Cana, stessa tariffa adulta Beditour. Da Bayahíbe, Catalina aggiunge taxi per gruppo, Saona no. Scegli partenza e passeggeri per il totale.",
-      "de": "Ab Punta Cana gleicher Beditour-Erwachsenentarif. Ab Bayahíbe Taxi-Zuschlag pro Gruppe bei Catalina, nicht bei Saona. Abfahrt und Personen für Familientotal wählen."
-    },
     "Qué preparar antes de salir": {
       "en": "What to prepare before leaving",
       "fr": "Que préparer avant le départ",
@@ -10807,6 +10800,13 @@
       "pt": "Os dias riscados estão fechados.",
       "it": "I giorni barrati sono chiusi.",
       "de": "Durchgestrichene Tage sind geschlossen."
+    },
+    "Desde Punta Cana, ambas excursiones parten de la misma tarifa de adulto en Beditour. Si te hospedas en Bayahíbe, en las dos se añade el taxi que te lleva de tu hotel al puerto: US$30 por cada grupo de hasta 10 pasajeros de pago, ida y vuelta. Si llegas por tu cuenta al muelle, no se cobra.": {
+      "en": "From Punta Cana, both tours start at the same Beditour adult price. If you are staying in Bayahíbe, both add the taxi that takes you from your hotel to the port: US$30 round trip for each group of up to 10 paying passengers. If you get to the dock on your own, it is not charged.",
+      "fr": "Depuis Punta Cana, les deux excursions partent du même tarif adulte Beditour. Si vous logez à Bayahíbe, le taxi de votre hôtel au port s’ajoute dans les deux cas : 30 US$ aller-retour par groupe de 10 passagers payants maximum. Si vous rejoignez le quai par vos propres moyens, il n’est pas facturé.",
+      "pt": "Saindo de Punta Cana, os dois passeios partem da mesma tarifa de adulto da Beditour. Se você estiver hospedado em Bayahíbe, nos dois se acrescenta o táxi do seu hotel até o porto: US$30 ida e volta por grupo de até 10 passageiros pagantes. Se você for por conta própria ao cais, não é cobrado.",
+      "it": "Da Punta Cana, entrambe le escursioni partono dalla stessa tariffa per adulto di Beditour. Se alloggi a Bayahíbe, in entrambe si aggiunge il taxi dal tuo hotel al porto: US$30 andata e ritorno per ogni gruppo fino a 10 passeggeri paganti. Se raggiungi il molo per conto tuo, non si paga.",
+      "de": "Ab Punta Cana beginnen beide Ausflüge beim gleichen Beditour-Erwachsenenpreis. Wenn Sie in Bayahíbe wohnen, kommt bei beiden das Taxi vom Hotel zum Hafen hinzu: 30 US$ hin und zurück pro Gruppe von bis zu 10 zahlenden Gästen. Wenn Sie selbst zum Anleger kommen, wird es nicht berechnet."
     }
   },
   "dynamic": {
