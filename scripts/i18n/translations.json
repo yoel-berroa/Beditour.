@@ -10401,6 +10401,34 @@
       "pt": "Jet ski em Cañitas saindo de Punta Cana",
       "it": "Moto d’acqua a Cañitas da Punta Cana",
       "de": "Jetski in Cañitas ab Punta Cana"
+    },
+    "Cabeza de Toro y Cap Cana: sin recogida en el hotel": {
+      "en": "Cabeza de Toro and Cap Cana: no hotel pickup",
+      "fr": "Cabeza de Toro et Cap Cana : pas de prise en charge à l’hôtel",
+      "pt": "Cabeza de Toro e Cap Cana: não buscamos no hotel",
+      "it": "Cabeza de Toro e Cap Cana: nessun prelievo in hotel",
+      "de": "Cabeza de Toro und Cap Cana: keine Abholung am Hotel"
+    },
+    "Si te hospedas en una de estas dos zonas, tienes que llegar por tu cuenta a un punto de encuentro. Te decimos el lugar y la hora exacta cuando confirmemos la disponibilidad.": {
+      "en": "If you are staying in one of these two areas, you need to get to a meeting point on your own. We tell you the place and exact time once we confirm availability.",
+      "fr": "Si vous logez dans l’une de ces deux zones, vous devez rejoindre un point de rencontre par vos propres moyens. Nous vous indiquons le lieu et l’heure exacte une fois la disponibilité confirmée.",
+      "pt": "Se você estiver hospedado em uma dessas duas zonas, precisa ir por conta própria até um ponto de encontro. Informamos o local e o horário exato quando confirmarmos a disponibilidade.",
+      "it": "Se alloggi in una di queste due zone, devi raggiungere un punto di incontro per conto tuo. Ti comunichiamo il luogo e l’orario esatto quando confermiamo la disponibilità.",
+      "de": "Wenn Sie in einem dieser beiden Gebiete wohnen, müssen Sie selbst zu einem Treffpunkt kommen. Ort und genaue Uhrzeit nennen wir, sobald die Verfügbarkeit bestätigt ist."
+    },
+    "Tu hotel está en una zona sin recogida para esta excursión. Tienes que llegar por tu cuenta a un punto de encuentro; te diremos el lugar y la hora exacta cuando confirmemos la disponibilidad.": {
+      "en": "Your hotel is in an area with no pickup for this tour. You need to get to a meeting point on your own; we will tell you the place and exact time once we confirm availability.",
+      "fr": "Votre hôtel se trouve dans une zone sans prise en charge pour cette excursion. Vous devez rejoindre un point de rencontre par vos propres moyens ; nous vous indiquerons le lieu et l’heure exacte une fois la disponibilité confirmée.",
+      "pt": "Seu hotel fica em uma zona onde não buscamos para este passeio. Você precisa ir por conta própria até um ponto de encontro; informaremos o local e o horário exato quando confirmarmos a disponibilidade.",
+      "it": "Il tuo hotel è in una zona senza prelievo per questa escursione. Devi raggiungere un punto di incontro per conto tuo; ti comunicheremo il luogo e l’orario esatto quando confermeremo la disponibilità.",
+      "de": "Ihr Hotel liegt in einem Gebiet ohne Abholung für diesen Ausflug. Sie müssen selbst zu einem Treffpunkt kommen; Ort und genaue Uhrzeit nennen wir, sobald die Verfügbarkeit bestätigt ist."
+    },
+    "Desde Cabeza de Toro y Cap Cana, la salida es en un punto de encuentro.": {
+      "en": "From Cabeza de Toro and Cap Cana, departure is from a meeting point.",
+      "fr": "Depuis Cabeza de Toro et Cap Cana, le départ se fait d’un point de rencontre.",
+      "pt": "De Cabeza de Toro e Cap Cana, a saída é de um ponto de encontro.",
+      "it": "Da Cabeza de Toro e Cap Cana, la partenza è da un punto di incontro.",
+      "de": "Ab Cabeza de Toro und Cap Cana erfolgt die Abfahrt an einem Treffpunkt."
     }
   },
   "dynamic": {

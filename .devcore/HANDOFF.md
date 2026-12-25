@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-24T20:16:37-04:00
+- Fecha: 2026-12-24T20:19:22-04:00
 - Rama: main
-- Último commit base verificado: `1d348f80df5eed00d27293b4f4d2deb07e2efe2c` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Título visible del jet ski: «Jet ski en Cañitas desde Punta Cana» en la ficha y la portada, seis idiomas. El nombre interno de la excursión no cambia.
+- Último commit base verificado: `9fc1a652e80442bf8244c7f2726304a31f03a023` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Jet ski: sin recogida en hoteles de Cabeza de Toro y Cap Cana; el cliente va por su cuenta a un punto de encuentro. Aviso en precios e itinerario, aviso automático al elegir un hotel de esas zonas y nota en Observaciones para el propietario. Solo en esta excursión.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, de/index.html, de/jet-ski-punta-cana.html, en/index.html, en/jet-ski-punta-cana.html, fr/index.html, fr/jet-ski-punta-cana.html, index.html, it/index.html, it/jet-ski-punta-cana.html, jet-ski-punta-cana.html, pt/index.html, pt/jet-ski-punta-cana.html, scripts/i18n/translations.json
-- Avances anteriores: Añadido al repositorio el registro de los canales de IA de «¿Cómo nos encontraste?», ya aplicado en la base. tests/como-nos-encontro.mjs vuelve a pasar. Primer… | Corregidas las reservas que fallaban al guardar por el precio del transporte: Saona, Saona VIP, Catalina y Santo Domingo con recogida en Bayahibe, y Catalina,… | Nueva excursión Jet ski en Cañitas (/jet-ski-punta-cana, seis idiomas, 7 fotos y 6 videos). Single US$190 y doble US$220 por jet ski; turnos 8:00 AM y 12:00 PM…
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/jetski.ts, de/jet-ski-punta-cana.html, en/jet-ski-punta-cana.html, fr/jet-ski-punta-cana.html, it/jet-ski-punta-cana.html, jet-ski-punta-cana.html, pt/jet-ski-punta-cana.html, scripts/i18n/translations.json
+- Avances anteriores: Título visible del jet ski: «Jet ski en Cañitas desde Punta Cana» en la ficha y la portada, seis idiomas. El nombre interno de la excursión no cambia. | Añadido al repositorio el registro de los canales de IA de «¿Cómo nos encontraste?», ya aplicado en la base. tests/como-nos-encontro.mjs vuelve a pasar. Primer… | Corregidas las reservas que fallaban al guardar por el precio del transporte: Saona, Saona VIP, Catalina y Santo Domingo con recogida en Bayahibe, y Catalina,…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
