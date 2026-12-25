@@ -10773,13 +10773,6 @@
       "it": "Sì, entriamo a visitarlo e l’ingresso è incluso nel prezzo.",
       "de": "Ja, wir besichtigen ihn von innen, und der Eintritt ist im Preis enthalten."
     },
-    "Tu hotel está en una zona sin recogida para esta excursión. Tienes que llegar por tu cuenta al punto de encuentro: la estación de combustible Sunix, cerca de Coco Bongo. Te diremos la hora exacta cuando confirmemos la disponibilidad.": {
-      "en": "Your hotel is in an area with no pickup for this tour. You need to get to the meeting point on your own: the Sunix gas station, near Coco Bongo. We will tell you the exact time once we confirm availability.",
-      "fr": "Votre hôtel se trouve dans une zone sans prise en charge pour cette excursion. Vous devez rejoindre par vos propres moyens le point de rencontre : la station-service Sunix, près de Coco Bongo. Nous vous indiquerons l’heure exacte une fois la disponibilité confirmée.",
-      "pt": "Seu hotel fica em uma zona onde não buscamos para este passeio. Você precisa ir por conta própria até o ponto de encontro: o posto de combustível Sunix, perto do Coco Bongo. Informaremos o horário exato quando confirmarmos a disponibilidade.",
-      "it": "Il tuo hotel è in una zona senza prelievo per questa escursione. Devi raggiungere per conto tuo il punto di incontro: la stazione di servizio Sunix, vicino al Coco Bongo. Ti comunicheremo l’orario esatto quando confermeremo la disponibilità.",
-      "de": "Ihr Hotel liegt in einem Gebiet ohne Abholung für diesen Ausflug. Sie müssen selbst zum Treffpunkt kommen: zur Sunix-Tankstelle in der Nähe des Coco Bongo. Die genaue Uhrzeit nennen wir, sobald die Verfügbarkeit bestätigt ist."
-    },
     "Ver el punto de encuentro en Google Maps": {
       "en": "View the meeting point on Google Maps",
       "fr": "Voir le point de rencontre sur Google Maps",
@@ -10793,6 +10786,13 @@
       "pt": "Entraremos para visitar a antiga residência de Diego Colón e María de Toledo e veremos de perto os dois andares de arcos da fachada.",
       "it": "Entreremo a visitare l’antica residenza di Diego Colón e María de Toledo e vedremo da vicino il doppio loggiato della facciata.",
       "de": "Wir besichtigen den ehemaligen Wohnsitz von Diego Colón und María de Toledo von innen und sehen die beiden Arkadengänge der Fassade aus der Nähe."
+    },
+    "Tu hotel está en una zona sin recogida para esta excursión. Tienes que llegar por tu cuenta al punto de encuentro: la estación de combustible Sunix, cerca de Coco Bongo. Más adelante te daremos la hora exacta de encuentro.": {
+      "en": "Your hotel is in an area with no pickup for this tour. You need to get to the meeting point on your own: the Sunix gas station, near Coco Bongo. We will give you the exact meeting time later.",
+      "fr": "Votre hôtel se trouve dans une zone sans prise en charge pour cette excursion. Vous devez rejoindre par vos propres moyens le point de rencontre : la station-service Sunix, près de Coco Bongo. Nous vous donnerons plus tard l’heure exacte du rendez-vous.",
+      "pt": "Seu hotel fica em uma zona onde não buscamos para este passeio. Você precisa ir por conta própria até o ponto de encontro: o posto de combustível Sunix, perto do Coco Bongo. Mais adiante informaremos o horário exato do encontro.",
+      "it": "Il tuo hotel è in una zona senza prelievo per questa escursione. Devi raggiungere per conto tuo il punto di incontro: la stazione di servizio Sunix, vicino al Coco Bongo. Più avanti ti daremo l’orario esatto dell’incontro.",
+      "de": "Ihr Hotel liegt in einem Gebiet ohne Abholung für diesen Ausflug. Sie müssen selbst zum Treffpunkt kommen: zur Sunix-Tankstelle in der Nähe des Coco Bongo. Die genaue Treffzeit teilen wir Ihnen später mit."
     }
   },
   "dynamic": {
@@ -13336,6 +13336,13 @@
       "pt": "\\nPonto de encontro: ",
       "it": "\\nPunto di incontro: ",
       "de": "\\nTreffpunkt: "
+    },
+    "\\nMás adelante te daremos la hora exacta de encuentro.": {
+      "en": "\\nWe will give you the exact meeting time later.",
+      "fr": "\\nNous vous donnerons plus tard l’heure exacte du rendez-vous.",
+      "pt": "\\nMais adiante informaremos o horário exato do encontro.",
+      "it": "\\nPiù avanti ti daremo l’orario esatto dell’incontro.",
+      "de": "\\nDie genaue Treffzeit teilen wir Ihnen später mit."
     }
   }
 }
