@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-24T23:19:14-04:00
+- Fecha: 2026-12-24T23:21:02-04:00
 - Rama: main
-- Último commit base verificado: `94f4fe8c528cfae2746d0c108adb8d1b9fa16f82` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Taxi desde Bayahibe aclarado por el propietario: en Saona lleva del hotel al puerto; en Catalina y Santo Domingo, a un punto de encuentro. Corregidas las guías «Saona o Catalina» y de recogida, seis idiomas. Falta saber cuál es ese punto de encuentro.
+- Último commit base verificado: `8a8da06b15b4564ab46e1c4837df6f140c94447a` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Taxi desde Bayahibe confirmado por el propietario: Saona US$30 al muelle; Catalina y Santo Domingo US$40 a un punto de encuentro. Web y servidor ya cobraban así; corregidas la guía «Saona o Catalina» y DECISIONS.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, de/guia-recogida-punta-cana-bayahibe.html, de/guia-saona-o-catalina.html, en/guia-recogida-punta-cana-bayahibe.html, en/guia-saona-o-catalina.html, fr/guia-recogida-punta-cana-bayahibe.html, fr/guia-saona-o-catalina.html, guia-recogida-punta-cana-bayahibe.html, guia-saona-o-catalina.html, it/guia-recogida-punta-cana-bayahibe.html, it/guia-saona-o-catalina.html, pt/guia-recogida-punta-cana-bayahibe.html, pt/guia-saona-o-catalina.html, scripts/i18n/translations.json
-- Avances anteriores: Guía «Saona o Catalina» corregida: desde Bayahibe también Saona lleva taxi del hotel al puerto (confirmado por el propietario), US$30 por grupo de hasta 10, se… | Delfines: el hotel se elige antes que la fecha. La fecha se activa al elegir hotel y el calendario propio solo deja tocar los días con salida (Bayahibe: lunes… | Reservas con punto de encuentro: el WhatsApp y el correo al cliente ya no mencionan el hotel («hora exacta de recogida desde el punto de encuentro»). Todas las…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, de/guia-saona-o-catalina.html, en/guia-saona-o-catalina.html, fr/guia-saona-o-catalina.html, guia-saona-o-catalina.html, it/guia-saona-o-catalina.html, pt/guia-saona-o-catalina.html, scripts/i18n/translations.json
+- Avances anteriores: Taxi desde Bayahibe aclarado por el propietario: en Saona lleva del hotel al puerto; en Catalina y Santo Domingo, a un punto de encuentro. Corregidas las guías… | Guía «Saona o Catalina» corregida: desde Bayahibe también Saona lleva taxi del hotel al puerto (confirmado por el propietario), US$30 por grupo de hasta 10, se… | Delfines: el hotel se elige antes que la fecha. La fecha se activa al elegir hotel y el calendario propio solo deja tocar los días con salida (Bayahibe: lunes…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
