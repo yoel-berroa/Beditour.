@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {stripTypeScriptTypes} from "node:module";
-const {jetMeeting}=await import("data:text/javascript,"+encodeURIComponent(stripTypeScriptTypes(fs.readFileSync("jetski.ts","utf8"))));
+const {jetMeeting,taxiStop}=await import("data:text/javascript,"+encodeURIComponent(stripTypeScriptTypes(fs.readFileSync("jetski.ts","utf8"))));
 const live=fs.readFileSync('dispatcher.ts','utf8');
 const t=live.slice(live.indexOf('const site='),live.indexOf('async function sendOne'));
-const {whatsapp,details,envelope,buttons,dictionaries}=new Function('jetMeeting','const sender="test@example.com";'+t+';return {whatsapp,details,envelope,buttons,dictionaries}')(jetMeeting);
+const {whatsapp,details,envelope,buttons,dictionaries}=new Function('jetMeeting','taxiStop','const sender="test@example.com";'+t+';return {whatsapp,details,envelope,buttons,dictionaries}')(jetMeeting,taxiStop);
 for(const lang of Object.keys(dictionaries)){
  for(const tour of ['Isla Saona','Isla Catalina','Santo Domingo','Samaná','Buggy','Lancha privada','Barco privado']){
   const x={lang,tour,reference:'BED-AAAAAAAAAAAA',customer:'Juan <script>',consent:true,phone:'+18095550127',email:'test@example.com',date:'2026-12-28',method:'cash',status:'confirmed',total:175,received:0,paid:'pending',created:new Date(),people:3,origin:'Punta Cana',adults:2,children:1,infants:0,pickup:'Hotel & Spa',notes:'<img src=a>',deposit:0};
@@ -22,6 +22,8 @@ for(const lang of Object.keys(dictionaries)){
   assert.equal(whatsapp({...x,phone:'invalid'}),null);
   {const spot='United Petroleum · https://maps.app.goo.gl/yWowsPHGBg8uKm9B6',y={...x,pickup:spot},m=envelope(y,false,x.email);
    assert(new URL(whatsapp(y)).searchParams.get('text').includes(spot)&&m.text.includes(spot)&&m.html.includes('href="https://maps.app.goo.gl/yWowsPHGBg8uKm9B6"')&&!msg.text.includes('maps.app'));const later=jetMeeting(y).later;assert(!/h[oô]tel/i.test(new URL(whatsapp(y)).searchParams.get('text')+m.text));const mail=jetMeeting(y).mail;assert(m.text.includes(mail)&&m.html.includes(mail)&&whatsapp(y).includes(encodeURIComponent(later))&&!msg.text.includes(later)&&!envelope(y,true,x.email).text.includes(later))}
+  {const y={...x,origin:'Bayahibe'},url=taxiStop(y)?.url,m=envelope(y,false,x.email),w=new URL(whatsapp(y)).searchParams.get('text'),yes=['Isla Catalina','Santo Domingo'].includes(tour);
+   assert.equal(!!url,yes);if(yes)assert(m.text.includes(url)&&m.text.includes('Hotel & Spa')&&w.includes(url)&&m.html.includes('href="'+url+'"'));assert.equal(taxiStop({...y,pickup:'Muelle · punto de encuentro'}),null);assert.equal(taxiStop(x),null)}
   const quiet={...x,consent:false},soft=envelope(quiet,false,x.email).text;assert(!JSON.stringify(buttons(quiet)).includes('wa.me/18095550127')&&envelope(quiet,true,'a@example.com').text.includes('no usa WhatsApp')&&!soft.includes(dictionaries[lang][19])&&!soft.includes('undefined'));
  }
 }

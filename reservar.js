@@ -95,6 +95,8 @@
     // Zonas sin recogida: el cliente recibe el punto de encuentro como lugar y su hotel queda en las observaciones.
     const meeting=window.btMeeting?.(data.get('notice_lang'));
     if(meeting){body.notes=body.notes.replace('\nTransporte: recogida en el hotel.','\nTransporte: punto de encuentro, sin recogida en el hotel.')+'\nHotel del cliente: '+body.pickup;body.pickup=meeting}
+    const taxi=window.btTaxi?.();
+    if(taxi)body.notes+=taxi.note;
     const note=$('bt-status');
     if(!/^\+[1-9]\d{6,14}$/.test(body.whatsapp)){note.textContent='Incluye el código de país. Ejemplo: +1 809 000 0000.';$('bt-phone').focus();return}
     if(body.customer_name.split(/\s+/).length<2){note.textContent='Escribe tu nombre y apellido.';$('bt-name').focus();return}
@@ -134,6 +136,7 @@
       }else{
         if(jet)$('bt-detail').textContent+='\nNo has pagado nada. Comprobamos la disponibilidad y te respondemos.';
         if(meeting)$('bt-detail').textContent+='\nPunto de encuentro: '+meeting+'\nMás adelante te daremos la hora exacta de encuentro.';
+        if(taxi)$('bt-detail').textContent+='\n'+taxi.text;
         if(body.transport==='own')$('bt-detail').textContent+='\nElegiste ir por tu cuenta al muelle. Punto de encuentro: el muelle (te confirmamos la hora exacta).';
         const pp=$('bt-pay-online');
         pp.hidden=!saved.paypal_link;

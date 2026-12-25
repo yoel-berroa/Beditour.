@@ -18,18 +18,29 @@
  const applies = () => !own() && (/cap\s*cana/i.test(input.value) || window.beditoursHotelZone?.(input.value) === 'Cap Cana');
  window.btMeeting = lang => applies() ? (words[lang] || words.es)[0] + ' · ' + link : '';
 
+ // Catalina y Santo Domingo con hotel en Bayahibe: el taxi recoge en el hotel y deja en este punto de encuentro.
+ // Mismo criterio que el cobro del taxi en la página: zona del hotel y sin ir por su cuenta.
+ const taxiStop = 'https://maps.app.goo.gl/n15cuyjeB4AtaDiGA';
+ const taxiWords = {"es": "Un taxi te recoge en tu hotel y te lleva al punto de encuentro, donde te reúnes con nosotros. Es ida y vuelta.", "en": "A taxi picks you up at your hotel and takes you to the meeting point, where you join us. It is a round trip.", "fr": "Un taxi vient vous chercher à votre hôtel et vous conduit au point de rencontre, où vous nous rejoignez. L’aller-retour est compris.", "pt": "Um táxi busca você no hotel e leva ao ponto de encontro, onde você se reúne conosco. É ida e volta.", "it": "Un taxi ti viene a prendere in hotel e ti porta al punto di incontro, dove ti unisci a noi. È andata e ritorno.", "de": "Ein Taxi holt Sie am Hotel ab und bringt Sie zum Treffpunkt, wo Sie uns treffen. Hin- und Rückfahrt sind enthalten."};
+ const byTaxi = () => /^(isla-catalina|santo-domingo)$/.test(document.querySelector('[data-salidas]')?.dataset.salidas || '') && !own() && window.beditoursHotelZone?.(input.value) === 'Bayahibe';
+ window.btTaxi = () => byTaxi() ? { note: '\nTaxi: del hotel al punto de encuentro ' + taxiStop, text: (taxiWords[document.documentElement.lang] || taxiWords.es) + ' ' + taxiStop } : null;
+
  const text = words[document.documentElement.lang] || words.es;
+ const notice = (id, message, href) => {
  const box = document.createElement('div');
- box.id = 'cap-cana-aviso';
+ box.id = id;
  box.setAttribute('role', 'status');
  box.style.cssText = 'grid-column:1/-1;background:#fff6e0;border:1px solid #ecd18b;border-radius:14px;padding:12px 14px;font-size:15px;font-weight:400;line-height:1.5;color:#143b40';
  box.hidden = true;
  const a = document.createElement('a');
- a.href = link; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = text[2];
+ a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = text[2];
  a.style.cssText = 'color:#075c57;font-weight:650';
- box.append(text[1] + ' ', a);
+ box.append(message + ' ', a);
  input.closest('label').after(box);
- const refresh = () => { box.hidden = !applies(); };
+ return box;
+ };
+ const cap = notice('cap-cana-aviso', text[1], link), taxi = notice('taxi-aviso', taxiWords[document.documentElement.lang] || taxiWords.es, taxiStop);
+ const refresh = () => { cap.hidden = !applies(); taxi.hidden = !byTaxi(); };
  for (const type of ['input', 'change']) input.addEventListener(type, refresh);
  document.querySelectorAll('input[name="transport"]').forEach(r => r.addEventListener('change', refresh));
  refresh();

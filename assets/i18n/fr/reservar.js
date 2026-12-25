@@ -95,6 +95,8 @@
     // Zonas sin recogida: el cliente recibe el punto de encuentro como lugar y su hotel queda en las observaciones.
     const meeting=window.btMeeting?.(data.get('notice_lang'));
     if(meeting){body.notes=body.notes.replace('\nTransporte: recogida en el hotel.','\nTransporte: punto de encuentro, sin recogida en el hotel.')+'\nHotel del cliente: '+body.pickup;body.pickup=meeting}
+    const taxi=window.btTaxi?.();
+    if(taxi)body.notes+=taxi.note;
     const note=$('bt-status');
     if(!/^\+[1-9]\d{6,14}$/.test(body.whatsapp)){note.textContent="Indiquez l'indicatif. Exemple : +1 809 000 0000.";$('bt-phone').focus();return}
     if(body.customer_name.split(/\s+/).length<2){note.textContent="Saisissez votre prénom et nom.";$('bt-name').focus();return}
@@ -134,6 +136,7 @@
       }else{
         if(jet)$('bt-detail').textContent+="\nVous n’avez rien payé. Nous vérifions la disponibilité et vous répondons.";
         if(meeting)$('bt-detail').textContent+="\nPoint de rencontre : "+meeting+"\nNous vous donnerons plus tard l’heure exacte du rendez-vous.";
+        if(taxi)$('bt-detail').textContent+='\n'+taxi.text;
         if(body.transport==='own')$('bt-detail').textContent+="\nVous avez choisi de vous rendre au quai par vos propres moyens. Point de rencontre : le quai (nous vous confirmerons l’heure exacte).";
         const pp=$('bt-pay-online');
         pp.hidden=!saved.paypal_link;
