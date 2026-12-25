@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-24 · Guía de Santo Domingo firmada por Yoel Berroa y con la salida de regreso (4:00 a 4:30 p. m.), seis idiomas, por indicación del propietario. Falta confirmar si se entra al Alcázar y alguna anécdota real.
 - 2026-12-24 · Guía «Qué ver en Santo Domingo» ampliada en seis idiomas: todas las paradas de la Zona Colonial (Catedral, Hospital San Nicolás, Panteón, Alcázar), tabla de qué se visita, seis fotos, qué llevar, precio para familia, fuentes, autoría y fecha visible. Faltan del propietario: anécdotas reales, hora de regreso y si quiere firmar con su nombre.
 - 2026-12-24 · Jet ski: sin recogida en hoteles de Cabeza de Toro y Cap Cana; el cliente va por su cuenta a un punto de encuentro. Aviso en precios e itinerario, aviso automático al elegir un hotel de esas zonas y nota en Observaciones para el propietario. Solo en esta excursión.
 - 2026-12-24 · Título visible del jet ski: «Jet ski en Cañitas desde Punta Cana» en la ficha y la portada, seis idiomas. El nombre interno de la excursión no cambia.

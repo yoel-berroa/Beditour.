@@ -10437,13 +10437,6 @@
       "it": "Santo Domingo tappa per tappa: Los Tres Ojos, la Cattedrale, il Pantheon nazionale e l’Alcázar de Colón, con prezzi, foto e consigli.",
       "de": "Santo Domingo Station für Station: Los Tres Ojos, die Kathedrale, das Nationalpantheon und der Alcázar de Colón, mit Preisen, Fotos und Tipps."
     },
-    "Por Beditour, que organiza este recorrido · Actualizado el 24 de diciembre de 2026": {
-      "en": "By Beditour, the organizer of this tour · Updated December 24, 2026",
-      "fr": "Par Beditour, organisateur de cette excursion · Mis à jour le 24 décembre 2026",
-      "pt": "Por Beditour, que organiza este passeio · Atualizado em 24 de dezembro de 2026",
-      "it": "A cura di Beditour, che organizza questo tour · Aggiornato il 24 dicembre 2026",
-      "de": "Von Beditour, dem Veranstalter dieser Tour · Aktualisiert am 24. Dezember 2026"
-    },
     "En un solo día ves Los Tres Ojos, el Faro a Colón, el Palacio Nacional, el Malecón y la Zona Colonial, con la Catedral, el Panteón Nacional y el Alcázar de Colón.": {
       "en": "In a single day you see Los Tres Ojos, the Columbus Lighthouse, the National Palace, the Malecón and the Colonial Zone, with the Cathedral, the National Pantheon and the Alcázar de Colón.",
       "fr": "En une seule journée, vous voyez Los Tres Ojos, le Phare de Colomb, le Palais national, le Malecón et la Zone coloniale, avec la cathédrale, le Panthéon national et l’Alcázar de Colón.",
@@ -10793,6 +10786,27 @@
       "pt": "Panteão Nacional",
       "it": "Pantheon nazionale",
       "de": "Nationalpantheon"
+    },
+    "Por Yoel Berroa, de Beditour · Actualizado el 24 de diciembre de 2026": {
+      "en": "By Yoel Berroa, Beditour · Updated December 24, 2026",
+      "fr": "Par Yoel Berroa, de Beditour · Mis à jour le 24 décembre 2026",
+      "pt": "Por Yoel Berroa, da Beditour · Atualizado em 24 de dezembro de 2026",
+      "it": "Di Yoel Berroa, di Beditour · Aggiornato il 24 dicembre 2026",
+      "de": "Von Yoel Berroa, Beditour · Aktualisiert am 24. Dezember 2026"
+    },
+    "¿A qué hora se regresa de Santo Domingo?": {
+      "en": "What time do you head back from Santo Domingo?",
+      "fr": "À quelle heure repart-on de Saint-Domingue ?",
+      "pt": "A que horas se volta de Santo Domingo?",
+      "it": "A che ora si riparte da Santo Domingo?",
+      "de": "Wann geht es von Santo Domingo zurück?"
+    },
+    "Normalmente salimos de Santo Domingo hacia Punta Cana entre las 4:00 y las 4:30 p. m. El viaje por carretera dura unas dos horas.": {
+      "en": "We normally leave Santo Domingo for Punta Cana between 4:00 and 4:30 p.m. The drive takes about two hours.",
+      "fr": "Nous quittons normalement Saint-Domingue pour Punta Cana entre 16 h et 16 h 30. Le trajet par la route dure environ deux heures.",
+      "pt": "Normalmente saímos de Santo Domingo para Punta Cana entre 16h e 16h30. A viagem por estrada dura cerca de duas horas.",
+      "it": "Di solito partiamo da Santo Domingo per Punta Cana tra le 16:00 e le 16:30. Il viaggio su strada dura circa due ore.",
+      "de": "Normalerweise fahren wir zwischen 16:00 und 16:30 Uhr von Santo Domingo nach Punta Cana zurück. Die Fahrt dauert etwa zwei Stunden."
     }
   },
   "dynamic": {

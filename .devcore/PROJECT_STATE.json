@@ -1,9 +1,9 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-24T21:26:31-04:00",
+  "updated_at": "2026-12-24T21:29:30-04:00",
   "rama": "main",
-  "baseline_commit": "bcc0cd6c140240a1e575034ba186bd813727412b",
-  "ultimo_avance": "Guía «Qué ver en Santo Domingo» ampliada en seis idiomas: todas las paradas de la Zona Colonial (Catedral, Hospital San Nicolás, Panteón, Alcázar), tabla de qué se visita, seis fotos, qué llevar, precio para familia, fuentes, autoría y fecha visible. Faltan del propietario: anécdotas reales, hora de regreso y si quiere firmar con su nombre.",
+  "baseline_commit": "8ed6e08f592a1ad25030a8675689a429b4b64461",
+  "ultimo_avance": "Guía de Santo Domingo firmada por Yoel Berroa y con la salida de regreso (4:00 a 4:30 p. m.), seis idiomas, por indicación del propietario. Falta confirmar si se entra al Alcázar y alguna anécdota real.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
     "de/guia-que-ver-en-santo-domingo.html",
@@ -14,7 +14,7 @@
     "pt/guia-que-ver-en-santo-domingo.html",
     "scripts/i18n/translations.json"
   ],
-  "cambios": "Jet ski: sin recogida en hoteles de Cabeza de Toro y Cap Cana; el cliente va por su cuenta a un punto de encuentro. Aviso en precios e itinerario, aviso automá… | Título visible del jet ski: «Jet ski en Cañitas desde Punta Cana» en la ficha y la portada, seis idiomas. El nombre interno de la excursión no cambia. | Añadido al repositorio el registro de los canales de IA de «¿Cómo nos encontraste?», ya aplicado en la base. tests/como-nos-encontro.mjs vuelve a pasar. Primer…",
+  "cambios": "Guía «Qué ver en Santo Domingo» ampliada en seis idiomas: todas las paradas de la Zona Colonial (Catedral, Hospital San Nicolás, Panteón, Alcázar), tabla de qu… | Jet ski: sin recogida en hoteles de Cabeza de Toro y Cap Cana; el cliente va por su cuenta a un punto de encuentro. Aviso en precios e itinerario, aviso automá… | Título visible del jet ski: «Jet ski en Cañitas desde Punta Cana» en la ficha y la portada, seis idiomas. El nombre interno de la excursión no cambia.",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "RES-ORIGEN"
