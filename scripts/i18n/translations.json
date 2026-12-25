@@ -10429,6 +10429,370 @@
       "pt": "De Cabeza de Toro e Cap Cana, a saída é de um ponto de encontro.",
       "it": "Da Cabeza de Toro e Cap Cana, la partenza è da un punto di incontro.",
       "de": "Ab Cabeza de Toro und Cap Cana erfolgt die Abfahrt an einem Treffpunkt."
+    },
+    "Recorrido por Santo Domingo parada a parada: Los Tres Ojos, la Catedral, el Panteón Nacional y el Alcázar de Colón, con precios, fotos y consejos.": {
+      "en": "A stop-by-stop tour of Santo Domingo: Los Tres Ojos, the Cathedral, the National Pantheon and the Alcázar de Colón, with prices, photos and tips.",
+      "fr": "Saint-Domingue étape par étape : Los Tres Ojos, la cathédrale, le Panthéon national et l’Alcázar de Colón, avec prix, photos et conseils.",
+      "pt": "Santo Domingo parada a parada: Los Tres Ojos, a Catedral, o Panteão Nacional e o Alcázar de Colón, com preços, fotos e dicas.",
+      "it": "Santo Domingo tappa per tappa: Los Tres Ojos, la Cattedrale, il Pantheon nazionale e l’Alcázar de Colón, con prezzi, foto e consigli.",
+      "de": "Santo Domingo Station für Station: Los Tres Ojos, die Kathedrale, das Nationalpantheon und der Alcázar de Colón, mit Preisen, Fotos und Tipps."
+    },
+    "Por Beditour, que organiza este recorrido · Actualizado el 24 de diciembre de 2026": {
+      "en": "By Beditour, the organizer of this tour · Updated December 24, 2026",
+      "fr": "Par Beditour, organisateur de cette excursion · Mis à jour le 24 décembre 2026",
+      "pt": "Por Beditour, que organiza este passeio · Atualizado em 24 de dezembro de 2026",
+      "it": "A cura di Beditour, che organizza questo tour · Aggiornato il 24 dicembre 2026",
+      "de": "Von Beditour, dem Veranstalter dieser Tour · Aktualisiert am 24. Dezember 2026"
+    },
+    "En un solo día ves Los Tres Ojos, el Faro a Colón, el Palacio Nacional, el Malecón y la Zona Colonial, con la Catedral, el Panteón Nacional y el Alcázar de Colón.": {
+      "en": "In a single day you see Los Tres Ojos, the Columbus Lighthouse, the National Palace, the Malecón and the Colonial Zone, with the Cathedral, the National Pantheon and the Alcázar de Colón.",
+      "fr": "En une seule journée, vous voyez Los Tres Ojos, le Phare de Colomb, le Palais national, le Malecón et la Zone coloniale, avec la cathédrale, le Panthéon national et l’Alcázar de Colón.",
+      "pt": "Em um só dia você vê Los Tres Ojos, o Farol de Colombo, o Palácio Nacional, o Malecón e a Zona Colonial, com a Catedral, o Panteão Nacional e o Alcázar de Colón.",
+      "it": "In un solo giorno vedi Los Tres Ojos, il Faro a Colón, il Palazzo nazionale, il Malecón e la Zona coloniale, con la Cattedrale, il Pantheon nazionale e l’Alcázar de Colón.",
+      "de": "An einem einzigen Tag sehen Sie Los Tres Ojos, den Kolumbus-Leuchtturm, den Nationalpalast, den Malecón und die Kolonialzone mit Kathedrale, Nationalpantheon und Alcázar de Colón."
+    },
+    "Santo Domingo se fundó en 1498 y su Zona Colonial es Patrimonio Mundial desde 1990, según la": {
+      "en": "Santo Domingo was founded in 1498, and its Colonial Zone has been a World Heritage Site since 1990, according to",
+      "fr": "Saint-Domingue a été fondée en 1498 et sa Zone coloniale est inscrite au patrimoine mondial depuis 1990, selon",
+      "pt": "Santo Domingo foi fundada em 1498 e sua Zona Colonial é Patrimônio Mundial desde 1990, segundo a",
+      "it": "Santo Domingo fu fondata nel 1498 e la sua Zona coloniale è Patrimonio dell’umanità dal 1990, secondo",
+      "de": "Santo Domingo wurde 1498 gegründet, und die Kolonialzone gehört seit 1990 zum Welterbe, laut"
+    },
+    ". En un día desde Punta Cana puedes recorrer sus calles más antiguas y, de camino, bajar a unas cuevas con lagunas. Esto es lo que verás en cada parada.": {
+      "en": ". In one day from Punta Cana you can walk its oldest streets and, on the way, go down into caves with lagoons. Here is what you will see at each stop.",
+      "fr": ". En une journée depuis Punta Cana, vous pouvez parcourir ses plus anciennes rues et, en chemin, descendre dans des grottes abritant des lagunes. Voici ce que vous verrez à chaque arrêt.",
+      "pt": ". Em um dia, saindo de Punta Cana, você pode percorrer suas ruas mais antigas e, no caminho, descer a cavernas com lagoas. Isto é o que você verá em cada parada.",
+      "it": ". In un giorno da Punta Cana puoi percorrere le sue strade più antiche e, lungo il tragitto, scendere in grotte con lagune. Ecco cosa vedrai a ogni tappa.",
+      "de": ". An einem Tag ab Punta Cana können Sie durch die ältesten Straßen gehen und unterwegs in Höhlen mit Lagunen hinabsteigen. Das sehen Sie an jeder Station."
+    },
+    "¿Qué se ve por dentro y qué se ve por fuera?": {
+      "en": "What do you visit inside and what do you see from outside?",
+      "fr": "Que visite-t-on à l’intérieur et que voit-on de l’extérieur ?",
+      "pt": "O que se visita por dentro e o que se vê por fora?",
+      "it": "Cosa si visita all’interno e cosa si vede dall’esterno?",
+      "de": "Was besichtigen Sie von innen, was sehen Sie von außen?"
+    },
+    "No todas las paradas son iguales: en unas entramos y en otras nos detenemos para hacer fotos.": {
+      "en": "Not every stop is the same: we go into some places and pause at others for photos.",
+      "fr": "Tous les arrêts ne se ressemblent pas : nous entrons dans certains lieux et nous nous arrêtons devant d’autres pour prendre des photos.",
+      "pt": "Nem todas as paradas são iguais: em algumas entramos e em outras paramos para tirar fotos.",
+      "it": "Non tutte le tappe sono uguali: in alcune entriamo, in altre ci fermiamo per fare foto.",
+      "de": "Nicht jede Station ist gleich: Manche Orte betreten wir, an anderen halten wir für Fotos."
+    },
+    "Las paradas principales y qué harás en cada una": {
+      "en": "The main stops and what you will do at each one",
+      "fr": "Les principaux arrêts et ce que vous y ferez",
+      "pt": "As principais paradas e o que você fará em cada uma",
+      "it": "Le tappe principali e cosa farai in ognuna",
+      "de": "Die wichtigsten Stationen und was Sie dort machen"
+    },
+    "Parada": {
+      "en": "Stop",
+      "fr": "Arrêt",
+      "pt": "Parada",
+      "it": "Tappa",
+      "de": "Station"
+    },
+    "Bajar por las escaleras de las cuevas hasta las lagunas": {
+      "en": "Go down the cave stairs to the lagoons",
+      "fr": "Descendre les escaliers des grottes jusqu’aux lagunes",
+      "pt": "Descer pelas escadas das cavernas até as lagoas",
+      "it": "Scendere le scale delle grotte fino alle lagune",
+      "de": "Über die Höhlentreppen zu den Lagunen hinabsteigen"
+    },
+    "Fotos del monumento y sus jardines": {
+      "en": "Photos of the monument and its gardens",
+      "fr": "Photos du monument et de ses jardins",
+      "pt": "Fotos do monumento e de seus jardins",
+      "it": "Foto del monumento e dei suoi giardini",
+      "de": "Fotos vom Denkmal und seinen Gärten"
+    },
+    "Ver la cúpula y las columnas de la entrada": {
+      "en": "See the dome and the entrance columns",
+      "fr": "Voir la coupole et les colonnes de l’entrée",
+      "pt": "Ver a cúpula e as colunas da entrada",
+      "it": "Vedere la cupola e le colonne dell’ingresso",
+      "de": "Die Kuppel und die Säulen am Eingang ansehen"
+    },
+    "Bajar del vehículo y hacer fotos junto al letrero": {
+      "en": "Get out of the vehicle and take photos by the sign",
+      "fr": "Descendre du véhicule et prendre des photos près des lettres géantes",
+      "pt": "Descer do veículo e tirar fotos junto ao letreiro",
+      "it": "Scendere dal veicolo e fare foto accanto alla scritta",
+      "de": "Aussteigen und Fotos am Schriftzug machen"
+    },
+    "Visita del templo y de su portada tallada": {
+      "en": "Visit the church and its carved portal",
+      "fr": "Visite de l’édifice et de son portail sculpté",
+      "pt": "Visita ao templo e ao seu portal esculpido",
+      "it": "Visita della chiesa e del suo portale scolpito",
+      "de": "Besichtigung der Kirche und ihres gemeißelten Portals"
+    },
+    "Visita del mausoleo": {
+      "en": "Visit the mausoleum",
+      "fr": "Visite du mausolée",
+      "pt": "Visita ao mausoléu",
+      "it": "Visita del mausoleo",
+      "de": "Besichtigung des Mausoleums"
+    },
+    "Ver sus galerías de arcos desde la Plaza de España": {
+      "en": "See its arched galleries from the Plaza de España",
+      "fr": "Voir ses galeries d’arcades depuis la Plaza de España",
+      "pt": "Ver suas galerias de arcos a partir da Plaza de España",
+      "it": "Vedere le sue gallerie ad archi da Plaza de España",
+      "de": "Die Bogengalerien von der Plaza de España aus ansehen"
+    },
+    "Es siempre la primera parada. Bajamos por las escaleras de las cuevas y verás cómo cambia el color del agua entre la sombra y la luz natural. Los escalones pueden estar húmedos: aquí se nota la diferencia entre llevar zapatos cerrados y llevar chancletas.": {
+      "en": "This is always the first stop. We go down the cave stairs and you will see the color of the water change between shade and natural light. The steps can be damp, so closed shoes work much better here than flip-flops.",
+      "fr": "C’est toujours le premier arrêt. Nous descendons les escaliers des grottes et vous verrez la couleur de l’eau changer entre l’ombre et la lumière naturelle. Les marches peuvent être humides : des chaussures fermées y sont bien plus pratiques que des tongs.",
+      "pt": "É sempre a primeira parada. Descemos pelas escadas das cavernas e você verá como a cor da água muda entre a sombra e a luz natural. Os degraus podem estar úmidos: aqui, sapatos fechados funcionam muito melhor do que chinelos.",
+      "it": "È sempre la prima tappa. Scendiamo le scale delle grotte e vedrai come cambia il colore dell’acqua tra l’ombra e la luce naturale. I gradini possono essere umidi: qui le scarpe chiuse sono molto più adatte delle infradito.",
+      "de": "Das ist immer die erste Station. Wir steigen die Höhlentreppen hinab, und Sie sehen, wie sich die Farbe des Wassers zwischen Schatten und Tageslicht verändert. Die Stufen können feucht sein: Geschlossene Schuhe sind hier viel besser als Flipflops."
+    },
+    "Si alguien del grupo tiene dificultad con las escaleras, dínoslo antes de reservar.": {
+      "en": "If anyone in your group has difficulty with stairs, let us know before booking.",
+      "fr": "Si une personne de votre groupe a du mal avec les escaliers, dites-le-nous avant de réserver.",
+      "pt": "Se alguém do grupo tiver dificuldade com escadas, avise-nos antes de reservar.",
+      "it": "Se qualcuno del gruppo ha difficoltà con le scale, diccelo prima di prenotare.",
+      "de": "Wenn jemand aus Ihrer Gruppe Schwierigkeiten mit Treppen hat, sagen Sie uns vor der Buchung Bescheid."
+    },
+    "Laguna de Los Tres Ojos vista desde una de las cuevas": {
+      "en": "Lagoon at Los Tres Ojos seen from one of the caves",
+      "fr": "Lagune de Los Tres Ojos vue depuis l’une des grottes",
+      "pt": "Lagoa de Los Tres Ojos vista de uma das cavernas",
+      "it": "Laguna di Los Tres Ojos vista da una delle grotte",
+      "de": "Lagune in Los Tres Ojos, von einer der Höhlen aus gesehen"
+    },
+    "Faro a Colón y Palacio Nacional": {
+      "en": "Columbus Lighthouse and National Palace",
+      "fr": "Phare de Colomb et Palais national",
+      "pt": "Farol de Colombo e Palácio Nacional",
+      "it": "Faro a Colón e Palazzo nazionale",
+      "de": "Kolumbus-Leuchtturm und Nationalpalast"
+    },
+    "Son dos paradas para mirar y fotografiar. El Faro a Colón es un monumento enorme de hormigón rodeado de jardines; para que salga entero en la foto, aléjate todo lo que puedas. Del Palacio Nacional, sede de la Presidencia, fíjate en la gran cúpula y en las columnas de la entrada principal.": {
+      "en": "These two stops are for looking and taking photos. The Columbus Lighthouse is a huge concrete monument surrounded by gardens; to fit all of it in the picture, step back as far as you can. At the National Palace, the seat of the Presidency, look for the great dome and the columns at the main entrance.",
+      "fr": "Ces deux arrêts sont faits pour regarder et photographier. Le Phare de Colomb est un immense monument en béton entouré de jardins ; pour le cadrer en entier, reculez autant que possible. Au Palais national, siège de la Présidence, observez la grande coupole et les colonnes de l’entrée principale.",
+      "pt": "São duas paradas para olhar e fotografar. O Farol de Colombo é um enorme monumento de concreto cercado por jardins; para que ele apareça inteiro na foto, afaste-se o máximo possível. No Palácio Nacional, sede da Presidência, observe a grande cúpula e as colunas da entrada principal.",
+      "it": "Sono due tappe per guardare e fotografare. Il Faro a Colón è un enorme monumento in cemento circondato da giardini; per farlo entrare tutto nella foto, allontanati il più possibile. Del Palazzo nazionale, sede della Presidenza, osserva la grande cupola e le colonne dell’ingresso principale.",
+      "de": "Diese beiden Stationen sind zum Schauen und Fotografieren da. Der Kolumbus-Leuchtturm ist ein riesiges Betondenkmal inmitten von Gärten; damit er ganz aufs Foto passt, gehen Sie so weit wie möglich zurück. Achten Sie beim Nationalpalast, dem Sitz des Präsidenten, auf die große Kuppel und die Säulen am Haupteingang."
+    },
+    "Palacio Nacional de Santo Domingo con su cúpula": {
+      "en": "National Palace in Santo Domingo with its dome",
+      "fr": "Palais national de Saint-Domingue et sa coupole",
+      "pt": "Palácio Nacional de Santo Domingo com sua cúpula",
+      "it": "Palazzo nazionale di Santo Domingo con la sua cupola",
+      "de": "Nationalpalast in Santo Domingo mit seiner Kuppel"
+    },
+    "Malecón y almuerzo": {
+      "en": "Malecón and lunch",
+      "fr": "Malecón et déjeuner",
+      "pt": "Malecón e almoço",
+      "it": "Malecón e pranzo",
+      "de": "Malecón und Mittagessen"
+    },
+    "Bajamos del vehículo para hacernos fotos junto al letrero del Malecón, con el mar Caribe de fondo. Después paramos a almorzar, que está incluido en el precio, para empezar la Zona Colonial con energía.": {
+      "en": "We get out of the vehicle for photos by the Malecón sign, with the Caribbean Sea behind you. Then we stop for lunch, which is included in the price, so you start the Colonial Zone with energy.",
+      "fr": "Nous descendons du véhicule pour prendre des photos près des lettres du Malecón, avec la mer des Caraïbes en arrière-plan. Nous nous arrêtons ensuite pour déjeuner, repas compris dans le prix, avant d’aborder la Zone coloniale en pleine forme.",
+      "pt": "Descemos do veículo para tirar fotos junto ao letreiro do Malecón, com o mar do Caribe ao fundo. Depois paramos para almoçar, refeição incluída no preço, e começamos a Zona Colonial com energia.",
+      "it": "Scendiamo dal veicolo per fare foto accanto alla scritta del Malecón, con il Mar dei Caraibi sullo sfondo. Poi ci fermiamo per il pranzo, incluso nel prezzo, così inizi la Zona coloniale con energia.",
+      "de": "Wir steigen für Fotos am Malecón-Schriftzug aus, mit dem Karibischen Meer im Hintergrund. Danach machen wir Mittagspause, das Essen ist im Preis enthalten, und Sie starten gestärkt in die Kolonialzone."
+    },
+    "Zona Colonial, a pie": {
+      "en": "The Colonial Zone, on foot",
+      "fr": "La Zone coloniale, à pied",
+      "pt": "Zona Colonial, a pé",
+      "it": "La Zona coloniale, a piedi",
+      "de": "Die Kolonialzone zu Fuß"
+    },
+    "Es la parte del día en la que más se camina, entre calles de fachadas coloridas, balcones y enredaderas en flor. Las fechas de las paradas que siguen, salvo que se indique otra fuente, son de": {
+      "en": "This is the part of the day with the most walking, along streets with colorful façades, balconies and flowering vines. Unless another source is given, the dates for the stops below come from",
+      "fr": "C’est la partie de la journée où l’on marche le plus, entre façades colorées, balcons et plantes grimpantes en fleurs. Sauf indication contraire, les dates des arrêts suivants proviennent de",
+      "pt": "É a parte do dia em que mais se caminha, entre ruas de fachadas coloridas, varandas e trepadeiras em flor. Salvo indicação de outra fonte, as datas das paradas a seguir são de",
+      "it": "È la parte della giornata in cui si cammina di più, tra facciate colorate, balconi e rampicanti in fiore. Salvo diversa indicazione, le date delle tappe seguenti provengono da",
+      "de": "In diesem Teil des Tages gehen Sie am meisten zu Fuß, vorbei an bunten Fassaden, Balkonen und blühenden Kletterpflanzen. Sofern keine andere Quelle genannt ist, stammen die Daten der folgenden Stationen aus"
+    },
+    ", una publicación del Ministerio de Relaciones Exteriores.": {
+      "en": ", a publication by the Dominican Ministry of Foreign Affairs.",
+      "fr": ", une publication du ministère dominicain des Affaires étrangères.",
+      "pt": ", uma publicação do Ministério das Relações Exteriores dominicano.",
+      "it": ", una pubblicazione del Ministero degli Esteri dominicano.",
+      "de": ", einer Veröffentlichung des dominikanischen Außenministeriums."
+    },
+    "Se construyó en el siglo XVI y es la más antigua de América. Antes de entrar, mira las figuras talladas en piedra a ambos lados de la portada; dentro, levanta la vista hacia las bóvedas.": {
+      "en": "Built in the 16th century, it is the oldest cathedral in the Americas. Before going in, look at the figures carved in stone on both sides of the portal; inside, look up at the vaults.",
+      "fr": "Construite au XVIe siècle, c’est la plus ancienne des Amériques. Avant d’entrer, regardez les figures sculptées dans la pierre de chaque côté du portail ; à l’intérieur, levez les yeux vers les voûtes.",
+      "pt": "Construída no século XVI, é a mais antiga das Américas. Antes de entrar, observe as figuras esculpidas em pedra dos dois lados do portal; lá dentro, olhe para as abóbadas.",
+      "it": "Costruita nel XVI secolo, è la più antica delle Americhe. Prima di entrare, guarda le figure scolpite nella pietra ai lati del portale; all’interno, alza lo sguardo verso le volte.",
+      "de": "Sie wurde im 16. Jahrhundert erbaut und ist die älteste Kathedrale Amerikas. Sehen Sie sich vor dem Eintreten die in Stein gemeißelten Figuren beiderseits des Portals an; innen lohnt der Blick hinauf zu den Gewölben."
+    },
+    "Bóvedas del interior de la Catedral Primada de América": {
+      "en": "Vaults inside the Cathedral of Santo Domingo",
+      "fr": "Voûtes à l’intérieur de la cathédrale de Saint-Domingue",
+      "pt": "Abóbadas no interior da Catedral Primada da América",
+      "it": "Volte all’interno della Cattedrale di Santo Domingo",
+      "de": "Gewölbe im Inneren der Kathedrale von Santo Domingo"
+    },
+    "Quedan en pie muros de piedra y arcos de ladrillo de uno de los primeros hospitales de la América colonial. La obra empezó en 1503 y Francis Drake lo saqueó e incendió en 1586.": {
+      "en": "Stone walls and brick arches still stand from one of the first hospitals in colonial America. Work began in 1503, and Francis Drake looted and burned it in 1586.",
+      "fr": "Il reste des murs de pierre et des arcs de brique de l’un des premiers hôpitaux de l’Amérique coloniale. Les travaux commencèrent en 1503 et Francis Drake le pilla et l’incendia en 1586.",
+      "pt": "Restam de pé muros de pedra e arcos de tijolo de um dos primeiros hospitais da América colonial. A obra começou em 1503, e Francis Drake o saqueou e incendiou em 1586.",
+      "it": "Restano in piedi muri di pietra e archi di mattoni di uno dei primi ospedali dell’America coloniale. I lavori iniziarono nel 1503 e Francis Drake lo saccheggiò e incendiò nel 1586.",
+      "de": "Erhalten sind Steinmauern und Ziegelbögen eines der ersten Krankenhäuser im kolonialen Amerika. Der Bau begann 1503, und Francis Drake plünderte es 1586 und brannte es nieder."
+    },
+    "Ruinas del Hospital San Nicolás de Bari en la Zona Colonial": {
+      "en": "Ruins of the San Nicolás de Bari Hospital in the Colonial Zone",
+      "fr": "Ruines de l’hôpital San Nicolás de Bari dans la Zone coloniale",
+      "pt": "Ruínas do Hospital San Nicolás de Bari na Zona Colonial",
+      "it": "Rovine dell’Ospedale San Nicolás de Bari nella Zona coloniale",
+      "de": "Ruinen des Hospitals San Nicolás de Bari in der Kolonialzone"
+    },
+    "Calle Las Damas y Panteón Nacional": {
+      "en": "Calle Las Damas and the National Pantheon",
+      "fr": "Calle Las Damas et Panthéon national",
+      "pt": "Calle Las Damas e Panteão Nacional",
+      "it": "Calle Las Damas e Pantheon nazionale",
+      "de": "Calle Las Damas und Nationalpantheon"
+    },
+    "La calle se abrió en 1502 y conserva portales de piedra y faroles antiguos. Allí está el Panteón Nacional, un edificio de 1746 convertido en mausoleo en 1956, donde se honra a hombres y mujeres que marcaron la historia dominicana. Es un lugar de respeto: habla en voz baja.": {
+      "en": "The street was laid out in 1502 and still has stone doorways and old lanterns. The National Pantheon stands here, a 1746 building that became a mausoleum in 1956 and honors men and women who shaped Dominican history. It is a place of respect, so keep your voice low.",
+      "fr": "Tracée en 1502, la rue conserve des portails de pierre et de vieilles lanternes. C’est là que se trouve le Panthéon national, un édifice de 1746 devenu mausolée en 1956, qui honore des hommes et des femmes ayant marqué l’histoire dominicaine. C’est un lieu de recueillement : parlez à voix basse.",
+      "pt": "A rua foi aberta em 1502 e conserva portais de pedra e lampiões antigos. Ali fica o Panteão Nacional, um edifício de 1746 transformado em mausoléu em 1956, que homenageia homens e mulheres que marcaram a história dominicana. É um lugar de respeito: fale em voz baixa.",
+      "it": "La strada fu aperta nel 1502 e conserva portali di pietra e vecchi lampioni. Qui si trova il Pantheon nazionale, un edificio del 1746 diventato mausoleo nel 1956, dove si onorano uomini e donne che hanno segnato la storia dominicana. È un luogo di rispetto: parla a bassa voce.",
+      "de": "Die Straße wurde 1502 angelegt und hat noch steinerne Portale und alte Laternen. Hier steht das Nationalpantheon, ein Gebäude von 1746, das seit 1956 als Mausoleum dient und Männer und Frauen ehrt, die die dominikanische Geschichte geprägt haben. Es ist ein Ort des Gedenkens: Sprechen Sie bitte leise."
+    },
+    "Banderas en el interior del Panteón Nacional": {
+      "en": "Flags inside the National Pantheon",
+      "fr": "Drapeaux à l’intérieur du Panthéon national",
+      "pt": "Bandeiras no interior do Panteão Nacional",
+      "it": "Bandiere all’interno del Pantheon nazionale",
+      "de": "Fahnen im Inneren des Nationalpantheons"
+    },
+    "Parque Colón y Plaza de España": {
+      "en": "Parque Colón and Plaza de España",
+      "fr": "Parque Colón et Plaza de España",
+      "pt": "Parque Colón e Plaza de España",
+      "it": "Parque Colón e Plaza de España",
+      "de": "Parque Colón und Plaza de España"
+    },
+    "En el Parque Colón está la estatua de Cristóbal Colón con la Catedral al fondo. La Plaza de España es una explanada amplia, entre palmeras, y desde ella se ve entero el Alcázar de Colón. Es el mejor punto para la foto de grupo.": {
+      "en": "Parque Colón has the statue of Christopher Columbus with the Cathedral behind it. The Plaza de España is a wide open square among palm trees, with a full view of the Alcázar de Colón. It is the best spot for a group photo.",
+      "fr": "Au Parque Colón se dresse la statue de Christophe Colomb, avec la cathédrale en arrière-plan. La Plaza de España est une vaste esplanade bordée de palmiers, d’où l’on voit l’Alcázar de Colón en entier. C’est le meilleur endroit pour la photo de groupe.",
+      "pt": "No Parque Colón fica a estátua de Cristóvão Colombo, com a Catedral ao fundo. A Plaza de España é uma ampla esplanada entre palmeiras, de onde se vê o Alcázar de Colón por inteiro. É o melhor ponto para a foto em grupo.",
+      "it": "Nel Parque Colón si trova la statua di Cristoforo Colombo con la Cattedrale sullo sfondo. Plaza de España è un’ampia spianata tra le palme, da cui si vede per intero l’Alcázar de Colón. È il punto migliore per la foto di gruppo.",
+      "de": "Im Parque Colón steht die Kolumbusstatue mit der Kathedrale im Hintergrund. Die Plaza de España ist ein weiter Platz zwischen Palmen, von dem aus Sie den ganzen Alcázar de Colón sehen. Hier gelingt das beste Gruppenfoto."
+    },
+    "Fue la residencia de Diego Colón, hijo de Cristóbal Colón, y de su esposa, María de Toledo. Nos acercamos para ver de cerca las dos galerías de arcos de la fachada. Después pasamos frente a las casas donde vivieron algunos de los colonizadores españoles, con ventanas enrejadas y puertas enmarcadas en piedra.": {
+      "en": "This was the home of Diego Columbus, son of Christopher Columbus, and his wife, María de Toledo. We walk up to see the two arched galleries of its façade up close. Then we pass houses where some of the Spanish colonizers lived, with barred windows and stone-framed doors.",
+      "fr": "Ce fut la résidence de Diego Colomb, fils de Christophe Colomb, et de son épouse, María de Toledo. Nous nous approchons pour voir de près les deux galeries d’arcades de la façade. Nous passons ensuite devant les maisons où vécurent certains colonisateurs espagnols, avec leurs fenêtres grillagées et leurs portes encadrées de pierre.",
+      "pt": "Foi a residência de Diego Colombo, filho de Cristóvão Colombo, e de sua esposa, María de Toledo. Chegamos perto para ver as duas galerias de arcos da fachada. Depois passamos em frente às casas onde viveram alguns dos colonizadores espanhóis, com janelas gradeadas e portas emolduradas em pedra.",
+      "it": "Fu la residenza di Diego Colombo, figlio di Cristoforo Colombo, e di sua moglie, María de Toledo. Ci avviciniamo per vedere da vicino le due gallerie ad archi della facciata. Poi passiamo davanti alle case in cui vissero alcuni dei colonizzatori spagnoli, con finestre a grate e porte incorniciate in pietra.",
+      "de": "Hier wohnten Diego Kolumbus, der Sohn von Christoph Kolumbus, und seine Frau María de Toledo. Wir gehen nah heran, um die zwei Bogengalerien der Fassade zu sehen. Danach kommen wir an Häusern vorbei, in denen einige der spanischen Kolonisatoren lebten, mit vergitterten Fenstern und steingerahmten Türen."
+    },
+    "Alcázar de Colón visto desde la Plaza de España": {
+      "en": "Alcázar de Colón seen from the Plaza de España",
+      "fr": "Alcázar de Colón vu depuis la Plaza de España",
+      "pt": "Alcázar de Colón visto da Plaza de España",
+      "it": "Alcázar de Colón visto da Plaza de España",
+      "de": "Alcázar de Colón, von der Plaza de España aus gesehen"
+    },
+    "Al final visitamos varias tiendas de recuerdos antes de volver a Punta Cana. Las compras no están incluidas, así que lleva algo de dinero aparte si quieres artesanía. Después de Los Tres Ojos, el orden de las paradas puede variar.": {
+      "en": "At the end we visit several souvenir shops before returning to Punta Cana. Purchases are not included, so bring some extra money if you want crafts. After Los Tres Ojos, the order of the stops may vary.",
+      "fr": "À la fin, nous visitons plusieurs boutiques de souvenirs avant de rentrer à Punta Cana. Les achats ne sont pas compris : prévoyez un peu d’argent si vous voulez de l’artisanat. Après Los Tres Ojos, l’ordre des arrêts peut varier.",
+      "pt": "No final visitamos várias lojas de lembranças antes de voltar a Punta Cana. As compras não estão incluídas, então leve algum dinheiro à parte se quiser artesanato. Depois de Los Tres Ojos, a ordem das paradas pode variar.",
+      "it": "Alla fine visitiamo diversi negozi di souvenir prima di tornare a Punta Cana. Gli acquisti non sono inclusi, quindi porta un po’ di denaro a parte se vuoi dell’artigianato. Dopo Los Tres Ojos, l’ordine delle tappe può variare.",
+      "de": "Zum Schluss besuchen wir mehrere Souvenirläden, bevor es nach Punta Cana zurückgeht. Einkäufe sind nicht enthalten, nehmen Sie also etwas Geld mit, wenn Sie Kunsthandwerk möchten. Nach Los Tres Ojos kann die Reihenfolge der Stationen variieren."
+    },
+    "Qué llevar a Santo Domingo": {
+      "en": "What to bring to Santo Domingo",
+      "fr": "Que prévoir pour Saint-Domingue",
+      "pt": "O que levar a Santo Domingo",
+      "it": "Cosa portare a Santo Domingo",
+      "de": "Was Sie für Santo Domingo einpacken sollten"
+    },
+    "Zapatos cerrados y cómodos, para las escaleras de las cuevas y las calles de piedra.": {
+      "en": "Comfortable closed shoes for the cave stairs and the stone streets.",
+      "fr": "Des chaussures fermées et confortables, pour les escaliers des grottes et les rues pavées.",
+      "pt": "Sapatos fechados e confortáveis, para as escadas das cavernas e as ruas de pedra.",
+      "it": "Scarpe chiuse e comode, per le scale delle grotte e le strade di pietra.",
+      "de": "Bequeme geschlossene Schuhe für die Höhlentreppen und die Steinstraßen."
+    },
+    "Ropa ligera que cubra hombros y rodillas, por respeto en la Catedral y el Panteón.": {
+      "en": "Light clothing that covers shoulders and knees, out of respect at the Cathedral and the Pantheon.",
+      "fr": "Des vêtements légers couvrant les épaules et les genoux, par respect dans la cathédrale et au Panthéon.",
+      "pt": "Roupa leve que cubra ombros e joelhos, por respeito na Catedral e no Panteão.",
+      "it": "Abiti leggeri che coprano spalle e ginocchia, per rispetto nella Cattedrale e nel Pantheon.",
+      "de": "Leichte Kleidung, die Schultern und Knie bedeckt, aus Respekt in der Kathedrale und im Pantheon."
+    },
+    "Gorra, protector solar y agua: en la Zona Colonial se camina al sol.": {
+      "en": "A cap, sunscreen and water: you walk in the sun in the Colonial Zone.",
+      "fr": "Une casquette, de la crème solaire et de l’eau : on marche au soleil dans la Zone coloniale.",
+      "pt": "Boné, protetor solar e água: na Zona Colonial se caminha ao sol.",
+      "it": "Cappellino, crema solare e acqua: nella Zona coloniale si cammina al sole.",
+      "de": "Kappe, Sonnenschutz und Wasser: In der Kolonialzone gehen Sie in der Sonne."
+    },
+    "¿Cuánto cuesta para una familia?": {
+      "en": "How much does it cost for a family?",
+      "fr": "Combien cela coûte-t-il pour une famille ?",
+      "pt": "Quanto custa para uma família?",
+      "it": "Quanto costa per una famiglia?",
+      "de": "Was kostet es für eine Familie?"
+    },
+    "Dos adultos y un niño de 6 años pagan US$175 desde Punta Cana: US$65 por cada adulto y US$45 por el niño. El almuerzo, las entradas y el transporte desde el hotel están incluidos. Si sales desde Bayahíbe, se añade un taxi por grupo, no por persona.": {
+      "en": "Two adults and a 6-year-old child pay US$175 from Punta Cana: US$65 per adult and US$45 for the child. Lunch, entrance fees and transport from your hotel are included. If you leave from Bayahibe, a taxi is added per group, not per person.",
+      "fr": "Deux adultes et un enfant de 6 ans paient 175 US$ depuis Punta Cana : 65 US$ par adulte et 45 US$ pour l’enfant. Le déjeuner, les entrées et le transport depuis l’hôtel sont compris. Au départ de Bayahibe, un taxi s’ajoute par groupe, et non par personne.",
+      "pt": "Dois adultos e uma criança de 6 anos pagam US$175 saindo de Punta Cana: US$65 por adulto e US$45 pela criança. O almoço, as entradas e o transporte desde o hotel estão incluídos. Saindo de Bayahibe, acrescenta-se um táxi por grupo, não por pessoa.",
+      "it": "Due adulti e un bambino di 6 anni pagano US$175 da Punta Cana: US$65 per adulto e US$45 per il bambino. Pranzo, ingressi e trasporto dall’hotel sono inclusi. Partendo da Bayahibe si aggiunge un taxi per gruppo, non a persona.",
+      "de": "Zwei Erwachsene und ein 6-jähriges Kind zahlen ab Punta Cana 175 US$: 65 US$ pro Erwachsenem und 45 US$ für das Kind. Mittagessen, Eintritte und Transport ab Hotel sind enthalten. Ab Bayahibe kommt ein Taxi pro Gruppe hinzu, nicht pro Person."
+    },
+    "¿Se entra al Alcázar de Colón?": {
+      "en": "Do you go inside the Alcázar de Colón?",
+      "fr": "Entre-t-on dans l’Alcázar de Colón ?",
+      "pt": "Entra-se no Alcázar de Colón?",
+      "it": "Si entra nell’Alcázar de Colón?",
+      "de": "Geht man in den Alcázar de Colón hinein?"
+    },
+    "El itinerario prevé verlo por fuera: su fachada y sus dos galerías de arcos, desde la Plaza de España.": {
+      "en": "The itinerary covers the outside: its façade and two arched galleries, seen from the Plaza de España.",
+      "fr": "L’itinéraire prévoit de le voir de l’extérieur : sa façade et ses deux galeries d’arcades, depuis la Plaza de España.",
+      "pt": "O roteiro prevê vê-lo por fora: sua fachada e suas duas galerias de arcos, a partir da Plaza de España.",
+      "it": "L’itinerario prevede di vederlo dall’esterno: la facciata e le due gallerie ad archi, da Plaza de España.",
+      "de": "Vorgesehen ist die Außenansicht: die Fassade und die zwei Bogengalerien, von der Plaza de España aus."
+    },
+    "Un paseo por la Ciudad Colonial": {
+      "en": "Un paseo por la Ciudad Colonial",
+      "fr": "Un paseo por la Ciudad Colonial",
+      "pt": "Un paseo por la Ciudad Colonial",
+      "it": "Un paseo por la Ciudad Colonial",
+      "de": "Un paseo por la Ciudad Colonial"
+    },
+    "Unesco": {
+      "en": "UNESCO",
+      "fr": "l’Unesco",
+      "pt": "Unesco",
+      "it": "l’Unesco",
+      "de": "UNESCO"
+    },
+    "Los Tres Ojos": {
+      "en": "Los Tres Ojos",
+      "fr": "Los Tres Ojos",
+      "pt": "Los Tres Ojos",
+      "it": "Los Tres Ojos",
+      "de": "Los Tres Ojos"
+    },
+    "Malecón": {
+      "en": "Malecón",
+      "fr": "Malecón",
+      "pt": "Malecón",
+      "it": "Malecón",
+      "de": "Malecón"
+    },
+    "Panteón Nacional": {
+      "en": "National Pantheon",
+      "fr": "Panthéon national",
+      "pt": "Panteão Nacional",
+      "it": "Pantheon nazionale",
+      "de": "Nationalpantheon"
     }
   },
   "dynamic": {

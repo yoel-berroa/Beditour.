@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-24T20:19:22-04:00
+- Fecha: 2026-12-24T21:26:31-04:00
 - Rama: main
-- Último commit base verificado: `9fc1a652e80442bf8244c7f2726304a31f03a023` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Jet ski: sin recogida en hoteles de Cabeza de Toro y Cap Cana; el cliente va por su cuenta a un punto de encuentro. Aviso en precios e itinerario, aviso automático al elegir un hotel de esas zonas y nota en Observaciones para el propietario. Solo en esta excursión.
+- Último commit base verificado: `bcc0cd6c140240a1e575034ba186bd813727412b` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Guía «Qué ver en Santo Domingo» ampliada en seis idiomas: todas las paradas de la Zona Colonial (Catedral, Hospital San Nicolás, Panteón, Alcázar), tabla de qué se visita, seis fotos, qué llevar, precio para familia, fuentes, autoría y fecha visible. Faltan del propietario: anécdotas reales, hora de regreso y si quiere firmar con su nombre.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/jetski.ts, de/jet-ski-punta-cana.html, en/jet-ski-punta-cana.html, fr/jet-ski-punta-cana.html, it/jet-ski-punta-cana.html, jet-ski-punta-cana.html, pt/jet-ski-punta-cana.html, scripts/i18n/translations.json
-- Avances anteriores: Título visible del jet ski: «Jet ski en Cañitas desde Punta Cana» en la ficha y la portada, seis idiomas. El nombre interno de la excursión no cambia. | Añadido al repositorio el registro de los canales de IA de «¿Cómo nos encontraste?», ya aplicado en la base. tests/como-nos-encontro.mjs vuelve a pasar. Primer… | Corregidas las reservas que fallaban al guardar por el precio del transporte: Saona, Saona VIP, Catalina y Santo Domingo con recogida en Bayahibe, y Catalina,…
+- Archivos modificados: .devcore/CHANGELOG.md, de/guia-que-ver-en-santo-domingo.html, en/guia-que-ver-en-santo-domingo.html, fr/guia-que-ver-en-santo-domingo.html, guia-que-ver-en-santo-domingo.html, it/guia-que-ver-en-santo-domingo.html, pt/guia-que-ver-en-santo-domingo.html, scripts/i18n/translations.json
+- Avances anteriores: Jet ski: sin recogida en hoteles de Cabeza de Toro y Cap Cana; el cliente va por su cuenta a un punto de encuentro. Aviso en precios e itinerario, aviso automá… | Título visible del jet ski: «Jet ski en Cañitas desde Punta Cana» en la ficha y la portada, seis idiomas. El nombre interno de la excursión no cambia. | Añadido al repositorio el registro de los canales de IA de «¿Cómo nos encontraste?», ya aplicado en la base. tests/como-nos-encontro.mjs vuelve a pasar. Primer…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
