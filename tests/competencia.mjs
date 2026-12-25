@@ -2,9 +2,9 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {rivalReport} from '../.github/beditours-notifications/competencia.ts';
-const d={day:'2026-12-25',summary:'Mandan las plataformas.',queries:13,own:0,rivals:[{domain:'civitatis.com',kind:'plataforma',queries:7}],fresh:['headout.com'],gaps:[{query:'dune buggy punta cana',action:'Añadir la frase\nal título',level:'alta'}],offers:[{action:'Valorar catamarán'}],done:[{action:'Preguntas en Samaná',page:'/samana'}],learned:[{action:'Título',verdict:'funciono',lesson:'Decir «desde Punta Cana» ayuda'}],waiting:1};
+const d={day:'2026-12-25',summary:'Mandan las plataformas.',queries:13,own:0,rivals:[{domain:'civitatis.com',kind:'plataforma',queries:7}],fresh:['headout.com'],gaps:[{query:'dune buggy punta cana',action:'Añadir la frase\nal título',level:'alta'}],offers:[{action:'Valorar catamarán'}],done:[{action:'Preguntas en Samaná',page:'/samana'}],learned:[{action:'Título',verdict:'funciono',lesson:'Decir «desde Punta Cana» ayuda'}],waiting:1,phase:{phase:1,clicks:8,first_page:0,need_clicks:100,need_first_page:10}};
 const t=rivalReport(d);
-assert(t.includes('25/12/2026')&&t.includes('civitatis.com (plataforma de reservas) — en 7 de 13')&&t.includes('🔴 «dune buggy punta cana»: Añadir la frase al título')&&t.includes('https://beditours.com/samana')&&t.includes('💡 Valorar')&&t.includes('📈 Funcionó: Decir')&&t.includes('1 cambio en prueba')&&!/undefined|NaN|null/.test(t));
+assert(t.includes('25/12/2026')&&t.includes('civitatis.com (plataforma de reservas) — en 7 de 13')&&t.includes('🔴 «dune buggy punta cana»: Añadir la frase al título')&&t.includes('https://beditours.com/samana')&&t.includes('💡 Valorar')&&t.includes('Etapa 1 de 3 · Huecos')&&t.includes('0 de 10 frases')&&t.includes('8 de 100 clics')&&t.includes('📈 Funcionó: Decir')&&t.includes('1 cambio en prueba')&&!/undefined|NaN|null/.test(t));
 assert(rivalReport(null).includes('Todavía no hay')&&rivalReport({day:'2026-12-25'}).includes('revisadas: 0'));
 assert(rivalReport({...d,gaps:Array(50).fill({query:'x'.repeat(200),action:'y'.repeat(900),level:'alta'})}).length<=3900);
 let handler;const log=[],env={TELEGRAM_BOT_TOKEN:'123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijk',TELEGRAM_CHAT_ID:'123456789',SUPABASE_URL:'https://project.invalid',SUPABASE_SERVICE_ROLE_KEY:'QA-only'};

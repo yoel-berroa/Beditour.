@@ -2,6 +2,7 @@
 const kinds:Record<string,string>={plataforma:"plataforma de reservas",agencia:"agencia",hotel:"hotel",blog:"blog o guía",parque:"parque",otro:"otra web"};
 const levels:Record<string,string>={alta:"🔴",media:"🟡",baja:"⚪"};
 const verdicts:Record<string,string>={funciono:"📈 Funcionó",igual:"➖ Sin cambio",empeoro:"📉 Empeoró","sin-datos":"❔ Sin datos suficientes"};
+const phases:Record<string,string>={1:"Huecos: búsquedas concretas",2:"Subiendo: huecos y alguna búsqueda grande",3:"De frente: también las búsquedas grandes"};
 const clean=(s:unknown,n=300)=>String(s??"").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g," ").trim().slice(0,n);
 const list=(x:any)=>Array.isArray(x)?x:[];
 const day=(s:unknown)=>clean(s,10).split("-").reverse().join("/");
@@ -9,6 +10,8 @@ export function rivalReport(d:any){
  if(!d?.day)return "🔎 Competencia\n\nTodavía no hay ningún análisis guardado. Se hace solo cada martes por la tarde.";
  const out=["🔎 Competencia · "+day(d.day),""];
  if(d.summary)out.push(clean(d.summary,900),"");
+ const ph=d.phase;
+ if(phases[ph?.phase])out.push("🧭 Etapa "+ph.phase+" de 3 · "+phases[ph.phase],...(ph.need_clicks?["   Para la siguiente: "+Number(ph.first_page)+" de "+ph.need_first_page+" frases en la primera página de Google y "+Number(ph.clicks)+" de "+ph.need_clicks+" clics en 28 días."]:[]),"");
  const n=Number(d.queries)||0,own=Number(d.own)||0;
  out.push("Búsquedas revisadas: "+n+" · Beditours aparece en "+own);
  const top=list(d.rivals).slice(0,6);

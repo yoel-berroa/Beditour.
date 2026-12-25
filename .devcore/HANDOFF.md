@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-25T08:43:42-04:00
+- Fecha: 2026-12-25T08:49:00-04:00
 - Rama: main
-- Último commit base verificado: `226b595420c48c8fb73879ba0d6329642e7d186d` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Competencia y aprendizaje (orden del propietario): tablas bt_growth.rivals, rival_gaps y rival_reports, medición automática de cada cambio, aviso semanal y /competencia en el bot. Primer análisis: 13 búsquedas. Primeras mejoras: título, descripción y preguntas frecuentes en Samaná (seis idiomas) y «dune buggy» en el título inglés de Buggy. Tarea semanal creada con el visto bueno del propietario: martes 14:42 RD, primera el 29-dic. Falta ver el primer resultado medido (desde el 25-ene).
+- Último commit base verificado: `fed5c9cc176733b3e495b6cbe8b3503e242903e6` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Estrategia SEO por etapas (orden del propietario): primero huecos, después de frente. seo_phase() calcula la etapa con Google, query_scope() separa frases concretas y grandes, la cola las ordena y /competencia muestra la etapa. Vale para la tarea del martes y la guía diaria.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/TASKS.json
-- Avances anteriores: Tema fijado para el 26-dic: guía «Qué llevar a Punta Cana», lista en la rama guia-que-llevar-a-punta-cana. Falta publicarla ese día. | Guía nueva «Excursión a Isla Saona: ¿clásica, VIP o privada?» (/guia-excursion-isla-saona-clasica-vip-o-privada), seis idiomas. Frase elegida: «isla saona tour… | Tarjetas para compartir enlaces (WhatsApp y redes): 11 imágenes JPG de 1200×630 en assets/compartir, para inicio, guías y las 10 excursiones en los seis idioma…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, .github/beditours-notifications/competencia.ts, supabase/GROWTH.md, tests/competencia.mjs, supabase/migrations/20261225140000_beditours_estrategia_etapas.sql
+- Avances anteriores: Competencia y aprendizaje (orden del propietario): tablas bt_growth.rivals, rival_gaps y rival_reports, medición automática de cada cambio, aviso semanal y /co… | Tema fijado para el 26-dic: guía «Qué llevar a Punta Cana», lista en la rama guia-que-llevar-a-punta-cana. Falta publicarla ese día. | Guía nueva «Excursión a Isla Saona: ¿clásica, VIP o privada?» (/guia-excursion-isla-saona-clasica-vip-o-privada), seis idiomas. Frase elegida: «isla saona tour…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
