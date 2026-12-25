@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-24T21:59:30-04:00
+- Fecha: 2026-12-24T21:59:44-04:00
 - Rama: main
-- Último commit base verificado: `6c12f3bf418f29e34561b5688e4669888c341f57` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `c7d94234f4b1246f34724f457e65753d17c4e21f` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: Reservas con punto de encuentro: el WhatsApp y el correo al cliente ya no mencionan el hotel («hora exacta de recogida desde el punto de encuentro»). Todas las excursiones con punto de encuentro, seis idiomas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/jetski.ts, .github/beditours-notifications/recibo.ts, .github/beditours-notifications/test.mjs, tests/recibo.mjs
+- Archivos modificados: .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/jetski.ts, .github/beditours-notifications/test.mjs
 - Avances anteriores: Puntos de encuentro (Sunix y United Petroleum): el aviso, la pantalla final, el correo y los WhatsApp dicen «Más adelante te daremos la hora exacta de encuentr… | Jet ski: retirados los textos fijos sobre Cabeza de Toro y Cap Cana en precios e itinerario (orden del propietario). El aviso de la estación Sunix sale solo al… | Santo Domingo, Saona, Saona VIP, Catalina y Samaná: sin recogida en hoteles de Cap Cana. Punto de encuentro: estación United Petroleum, con enlace. encuentro.j…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
