@@ -17,7 +17,7 @@
  const unpaid="Completa il pagamento. Poi confermeremo il turno o te ne proporremo un altro.";
  const newDay="Ti proponiamo un altro giorno. Verificalo prima di accettare.",paidDay="Pagamento ricevuto. Ti proponiamo un altro giorno. Verificalo prima di accettare.",yesDay="Accetta il nuovo giorno";
  const yesTurn=$('yes').textContent;
- const pick="Prelievo",shift="Turno",alt="Alternativa",choose="Seleziona un hotel dall’elenco.",badDate="Data non disponibile. Scegli un’altra data o scrivici su WhatsApp.",again="Aggiorna lo stato o riprova con gli stessi dati.";
+ const pick="Prelievo",shift="Turno",alt="Alternativa",choose="Seleziona un hotel dall’elenco.",onlyDays="Dagli hotel di Bayahibe i delfini sono solo il lunedì e il giovedì. Scegli una di queste date:",badDate="Data non disponibile. Scegli un’altra data o scrivici su WhatsApp.",again="Aggiorna lo stato o riprova con gli stessi dati.";
  const money=n=>'US$'+Number(n).toLocaleString('en-US');
  const methods=Object.fromEntries(Array.from($('method').options,o=>[o.value,o.text]));
  const qtyInputs=[0,1,2,3,4].map(i=>$('q'+i)),names=qtyInputs.map(i=>i.labels[0].firstChild.textContent);
@@ -80,6 +80,7 @@
   }
   if(name===current)return;
   current=name;selected='';$('slots').replaceChildren();
+  date.disabled=$('day-open').disabled=!name;$('day-help').hidden=!!name;
   $('meeting').textContent=name?routes[name].zone+' · '+routes[name].meeting:choose;
   $('route-notice').textContent=name?(routes[name].zone==='Bayahibe'?"Bayahibe: lunedì e giovedì. Supplemento incluso nel totale.":routes[name].schedule_review?"Orario precedente da verificare con la nuova tabella; sarà confermato prima del pagamento.":''):'';
   if(!name){$('slots').textContent=choose;checkDay();price();return}
@@ -110,16 +111,63 @@
   }
  });
  const rd=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Santo_Domingo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+ let closed=()=>false,offDay=()=>false;
  function checkDay(){
   const [day,clock]=rd.format(new Date()).split(' ');
   date.min=new Date(Date.parse(day+'T00:00Z')+(clock>='23:59'?2:1)*86400000).toISOString().slice(0,10);
   const weekdays=routes[current]?.days;
-  const invalid=!!date.value&&(date.value<date.min||/(12-25|01-01)$/.test(date.value)||Array.isArray(weekdays)&&!weekdays.includes(new Date(date.value+'T00:00:00Z').getUTCDay()));
+  closed=d=>d<date.min||/(12-25|01-01)$/.test(d);offDay=d=>Array.isArray(weekdays)&&!weekdays.includes(new Date(d+'T00:00:00Z').getUTCDay());
+  const wrongDay=!!date.value&&offDay(date.value),invalid=!!date.value&&(closed(date.value)||wrongDay);
   for(const input of $('slots').querySelectorAll('input')){input.disabled=invalid;if(invalid)input.checked=false}
   if(invalid)selected='';
-  date.setCustomValidity(invalid?badDate:'');$('error').textContent=invalid?badDate:'';
+  date.setCustomValidity(invalid?wrongDay?onlyDays.replace(/[^.]*:$/,'').trim():badDate:'');$('error').textContent='';
+  // El aviso va junto a la fecha. Si el hotel no tiene salida ese día, se ofrecen las próximas fechas válidas.
+  const notice=$('day-notice');notice.hidden=!invalid;notice.textContent=invalid?wrongDay?onlyDays:badDate:'';
+  if(wrongDay){
+   const from=Date.parse((date.value>date.min?date.value:date.min)+'T00:00Z'),row=document.createElement('div');
+   for(let i=0;i<30&&row.children.length<4;i++){
+    const next=new Date(from+i*86400000),iso=next.toISOString().slice(0,10);
+    if(closed(iso)||offDay(iso))continue;
+    const b=document.createElement('button');b.type='button';b.textContent=new Intl.DateTimeFormat(lang,{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'}).format(next);
+    b.onclick=()=>{date.value=iso;checkDay()};row.append(b);
+   }
+   notice.append(row);
+  }
  }
  date.oninput=date.onchange=checkDay;checkDay();price();
+ // Calendario propio: el del navegador no puede cerrar días sueltos. Solo se pueden tocar los días con salida del hotel elegido.
+ if(window.HTMLDialogElement?.prototype.showModal){
+  const dlg=document.createElement('dialog');dlg.className='salidas-modal';dlg.setAttribute('aria-labelledby','day-title');
+  dlg.innerHTML="<div class=\"sal-head\"><h2 id=\"day-title\">Data della visita</h2><button type=\"button\" aria-label=\"Chiudi calendario\">×</button></div><p class=\"sal-copy\"></p><div class=\"sal-month\"><button type=\"button\" aria-label=\"Mese precedente\">‹</button><strong aria-live=\"polite\"></strong><button type=\"button\" aria-label=\"Mese successivo\">›</button></div><div class=\"sal-labels\" aria-hidden=\"true\"></div><div class=\"sal-days\"></div><p class=\"sal-note\">I giorni barrati sono chiusi.</p>";
+  document.body.append(dlg);
+  const [shut,prev,next]=dlg.querySelectorAll('button'),grid=dlg.querySelector('.sal-days'),iso=d=>d.toISOString().slice(0,10);
+  const fmt=o=>new Intl.DateTimeFormat(lang,{timeZone:'UTC',...o}),monthName=fmt({month:'long',year:'numeric'}),full=fmt({dateStyle:'full'}),short=fmt({weekday:'short'});
+  for(let i=0;i<7;i++){const s=document.createElement('span');s.textContent=short.format(new Date(Date.UTC(2024,0,1+i)));dlg.querySelector('.sal-labels').append(s)}
+  let month;
+  const draw=()=>{
+   const m=iso(month).slice(0,7);dlg.querySelector('strong').textContent=monthName.format(month);prev.disabled=m<=date.min.slice(0,7);
+   grid.replaceChildren();
+   for(let d=new Date(month);iso(d).slice(0,7)===m;d.setUTCDate(d.getUTCDate()+1)){
+    const value=iso(d),b=document.createElement('button');b.type='button';b.textContent=d.getUTCDate();b.dataset.day=value;
+    if(d.getUTCDate()===1)b.style.gridColumnStart=String((d.getUTCDay()+6)%7+1);
+    b.disabled=closed(value)||offDay(value);if(value<date.min)b.className='past';
+    b.setAttribute('aria-label',full.format(d));b.setAttribute('aria-pressed',String(value===date.value&&!b.disabled));
+    b.onclick=()=>{date.value=value;dlg.close();checkDay()};grid.append(b);
+   }
+  };
+  const move=n=>{month.setUTCMonth(month.getUTCMonth()+n);draw()};
+  shut.onclick=()=>dlg.close();prev.onclick=()=>move(-1);next.onclick=()=>move(1);
+  dlg.onclick=e=>{if(e.target===dlg){const b=dlg.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dlg.close()}};
+  const open=e=>{
+   e.preventDefault();if(date.disabled||dlg.open)return;
+   checkDay();dlg.querySelector('.sal-copy').textContent=$('route-notice').textContent;
+   month=new Date((date.value>=date.min?date.value:date.min).slice(0,7)+'-01T00:00:00Z');draw();
+   if(!grid.querySelector(':enabled'))move(1);
+   dlg.showModal();(grid.querySelector('[aria-pressed=true]')||grid.querySelector(':enabled')||next).focus({preventScroll:true});
+  };
+  $('day-open').onclick=open;date.addEventListener('click',open);
+  date.addEventListener('keydown',e=>{if(e.key==='F4'||e.altKey&&e.key==='ArrowDown')open(e)});
+ }else $('day-open').hidden=true;
  form.onsubmit=async event=>{
   event.preventDefault();if(sending)return;
   checkDay();showHotel();if(!form.reportValidity())return;

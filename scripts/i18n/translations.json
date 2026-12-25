@@ -10793,6 +10793,20 @@
       "pt": "Seu hotel fica em uma zona onde não buscamos para este passeio. Você precisa ir por conta própria até o ponto de encontro: o posto de combustível Sunix, perto do Coco Bongo. Mais adiante informaremos o horário exato do encontro.",
       "it": "Il tuo hotel è in una zona senza prelievo per questa escursione. Devi raggiungere per conto tuo il punto di incontro: la stazione di servizio Sunix, vicino al Coco Bongo. Più avanti ti daremo l’orario esatto dell’incontro.",
       "de": "Ihr Hotel liegt in einem Gebiet ohne Abholung für diesen Ausflug. Sie müssen selbst zum Treffpunkt kommen: zur Sunix-Tankstelle in der Nähe des Coco Bongo. Die genaue Treffzeit teilen wir Ihnen später mit."
+    },
+    "Primero elige tu hotel.": {
+      "en": "Choose your hotel first.",
+      "fr": "Choisissez d’abord votre hôtel.",
+      "pt": "Primeiro escolha seu hotel.",
+      "it": "Scegli prima il tuo hotel.",
+      "de": "Wählen Sie zuerst Ihr Hotel."
+    },
+    "Los días tachados están cerrados.": {
+      "en": "Crossed-out days are closed.",
+      "fr": "Les jours barrés sont fermés.",
+      "pt": "Os dias riscados estão fechados.",
+      "it": "I giorni barrati sono chiusi.",
+      "de": "Durchgestrichene Tage sind geschlossen."
     }
   },
   "dynamic": {
@@ -13343,6 +13357,13 @@
       "pt": "\\nMais adiante informaremos o horário exato do encontro.",
       "it": "\\nPiù avanti ti daremo l’orario esatto dell’incontro.",
       "de": "\\nDie genaue Treffzeit teilen wir Ihnen später mit."
+    },
+    "Los hoteles de Bayahibe solo tienen delfines los lunes y jueves. Elige una de estas fechas:": {
+      "en": "Bayahibe hotels only have dolphin tours on Mondays and Thursdays. Choose one of these dates:",
+      "fr": "Depuis les hôtels de Bayahibe, les dauphins ont lieu uniquement les lundis et jeudis. Choisissez l’une de ces dates :",
+      "pt": "Nos hotéis de Bayahibe, os golfinhos são só às segundas e quintas. Escolha uma destas datas:",
+      "it": "Dagli hotel di Bayahibe i delfini sono solo il lunedì e il giovedì. Scegli una di queste date:",
+      "de": "Ab Hotels in Bayahibe gibt es Delfine nur montags und donnerstags. Wählen Sie eines dieser Daten:"
     }
   }
 }

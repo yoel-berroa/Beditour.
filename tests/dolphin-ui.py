@@ -54,6 +54,11 @@ with sync_playwright() as pw:
   assert page.evaluate('document.documentElement.scrollWidth')<=width, (lang,width)
   assert page.evaluate('document.querySelectorAll(".gallery img").length')==10
   assert page.evaluate("getComputedStyle(document.querySelector('.gallery img')).objectFit")=='cover'
+  assert page.is_disabled('#day')
+  page.fill('#hotel','Sunscape Dominicus');page.click('#day-open')
+  assert page.eval_on_selector_all('.sal-days button:enabled',"b=>b.length>0&&b.every(x=>[1,4].includes(new Date(x.dataset.day+'T00:00Z').getUTCDay()))")
+  page.click('.salidas-modal .sal-head button')
+  page.fill('#hotel','Majestic Mirage')
   page.fill('#day','2090-12-25')
   assert not page.eval_on_selector('#day','e=>e.checkValidity()')
   page.fill('#day','2090-01-01')
