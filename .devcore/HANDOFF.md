@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-24T21:36:32-04:00
+- Fecha: 2026-12-24T21:38:58-04:00
 - Rama: main
-- Último commit base verificado: `02129d019e4efd2996c70f42dbffbcf5ddc37312` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Jet ski: punto de encuentro fijado por el propietario para Cabeza de Toro y Cap Cana: estación de combustible Sunix, cerca de Coco Bongo, con enlace de Google Maps. En precios, itinerario, aviso del formulario y nota de la reserva, seis idiomas.
+- Último commit base verificado: `5b1d7efcaee0185d112f72cf58accef484bdcf03` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Jet ski: con hotel en Cabeza de Toro o Cap Cana, la reserva guarda la estación Sunix con su enlace como lugar de recogida (correo al cliente, mensaje de la hora y datos del chofer) y el hotel en Observaciones. Se decide en la web; sin cambios en el servidor. Ficha de Santo Domingo: se entra al Alcázar.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, de/jet-ski-punta-cana.html, en/jet-ski-punta-cana.html, fr/jet-ski-punta-cana.html, it/jet-ski-punta-cana.html, jet-ski-punta-cana.html, pt/jet-ski-punta-cana.html, scripts/i18n/translations.json
-- Avances anteriores: Guía de Santo Domingo: el propietario confirma que se entra al Alcázar de Colón; corregido en seis idiomas. Sin anécdotas, por decisión suya. La ficha /santo-d… | Guía de Santo Domingo firmada por Yoel Berroa y con la salida de regreso (4:00 a 4:30 p. m.), seis idiomas, por indicación del propietario. | Guía «Qué ver en Santo Domingo» ampliada en seis idiomas: todas las paradas de la Zona Colonial (Catedral, Hospital San Nicolás, Panteón, Alcázar), tabla de qu…
+- Archivos modificados: .devcore/CHANGELOG.md, assets/i18n/de/reservar.js, assets/i18n/en/reservar.js, assets/i18n/fr/reservar.js, assets/i18n/it/reservar.js, assets/i18n/pt/reservar.js, de/jet-ski-punta-cana.html, de/santo-domingo.html, en/jet-ski-punta-cana.html, en/santo-domingo.html, fr/jet-ski-punta-cana.html, fr/santo-domingo.html, it/jet-ski-punta-cana.html, it/santo-domingo.html, jet-ski-punta-cana.html, … y 5 más
+- Avances anteriores: Jet ski: punto de encuentro fijado por el propietario para Cabeza de Toro y Cap Cana: estación de combustible Sunix, cerca de Coco Bongo, con enlace de Google… | Guía de Santo Domingo: el propietario confirma que se entra al Alcázar de Colón; corregido en seis idiomas. Sin anécdotas, por decisión suya. | Guía de Santo Domingo firmada por Yoel Berroa y con la salida de regreso (4:00 a 4:30 p. m.), seis idiomas, por indicación del propietario.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

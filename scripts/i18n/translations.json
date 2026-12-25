@@ -6069,13 +6069,6 @@
       "it": "Alcázar de Colón",
       "de": "Alcázar de Colón"
     },
-    "Nos acercaremos a la antigua residencia de Diego Colón y María de Toledo para apreciar las dos galerías de arcos de su fachada.": {
-      "en": "We’ll take a closer look at the two tiers of arches on the former home of Diego Colón and María de Toledo.",
-      "fr": "Nous nous approcherons de l’ancienne résidence de Diego Colón et María de Toledo pour admirer ses deux étages d’arcades.",
-      "pt": "Veremos de perto os dois andares de arcos na fachada da antiga residência de Diego Colón e María de Toledo.",
-      "it": "Ci avvicineremo all’antica residenza di Diego Colón e María de Toledo per ammirare il doppio loggiato della facciata.",
-      "de": "Am ehemaligen Wohnsitz von Diego Colón und María de Toledo betrachten wir die beiden übereinanderliegenden Arkadengänge aus der Nähe."
-    },
     "Casas históricas de los colonizadores": {
       "en": "Historic homes of Spanish settlers",
       "fr": "Anciennes demeures des colons espagnols",
@@ -10814,6 +10807,13 @@
       "pt": "Ver o ponto de encontro no Google Maps",
       "it": "Vedi il punto di incontro su Google Maps",
       "de": "Treffpunkt in Google Maps ansehen"
+    },
+    "Entraremos a visitar la antigua residencia de Diego Colón y María de Toledo y veremos de cerca las dos galerías de arcos de su fachada.": {
+      "en": "We’ll go inside the former home of Diego Colón and María de Toledo and see the two tiers of arches on its façade up close.",
+      "fr": "Nous visiterons l’intérieur de l’ancienne résidence de Diego Colón et María de Toledo et verrons de près les deux étages d’arcades de sa façade.",
+      "pt": "Entraremos para visitar a antiga residência de Diego Colón e María de Toledo e veremos de perto os dois andares de arcos da fachada.",
+      "it": "Entreremo a visitare l’antica residenza di Diego Colón e María de Toledo e vedremo da vicino il doppio loggiato della facciata.",
+      "de": "Wir besichtigen den ehemaligen Wohnsitz von Diego Colón und María de Toledo von innen und sehen die beiden Arkadengänge der Fassade aus der Nähe."
     }
   },
   "dynamic": {
@@ -13350,6 +13350,13 @@
       "pt": " de 5 por turno",
       "it": " su 5 per turno",
       "de": " von 5 pro Termin"
+    },
+    "\\nPunto de encuentro: ": {
+      "en": "\\nMeeting point: ",
+      "fr": "\\nPoint de rencontre : ",
+      "pt": "\\nPonto de encontro: ",
+      "it": "\\nPunto di incontro: ",
+      "de": "\\nTreffpunkt: "
     }
   }
 }
