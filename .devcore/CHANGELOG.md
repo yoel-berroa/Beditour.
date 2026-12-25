@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-26 · Guía nueva «Qué llevar a Punta Cana» (/guia-que-llevar-a-punta-cana), seis idiomas. Frase: «what to pack for punta cana» (pregunta, tramo 100–1.000 en Google). Datos del propietario; fuentes: Turismo (godominicanrepublic.com), NOAA y TSA.
 - 2026-12-25 · Tema fijado para el 26-dic: guía «Qué llevar a Punta Cana», lista en la rama guia-que-llevar-a-punta-cana. Falta publicarla ese día.
 - 2026-12-25 · Guía nueva «Excursión a Isla Saona: ¿clásica, VIP o privada?» (/guia-excursion-isla-saona-clasica-vip-o-privada), seis idiomas. Frase elegida: «isla saona tour» y su grupo («saona island tour», «saona island excursion», «excursion isla saona»: tramo 1.000–10.000 cada una en Google; «saona» 3.632 en Bing); ninguna página comparaba las tres opciones. El clima y la mejor época de Punta Cana quedan como tema para otro día por la rotación de destinos.
 - 2026-12-25 · Tarjetas para compartir enlaces (WhatsApp y redes): 11 imágenes JPG de 1200×630 en assets/compartir, para inicio, guías y las 10 excursiones en los seis idiomas. Las guías sueltas siguen con su foto.

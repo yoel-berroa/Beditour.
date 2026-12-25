@@ -1,14 +1,28 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-25T07:55:31-04:00",
+  "updated_at": "2026-12-25T07:55:50-04:00",
   "rama": "main",
-  "baseline_commit": "54f6836f72f2555ca90622e9a2541c01c9bee53c",
-  "ultimo_avance": "Tema fijado para el 26-dic: guía «Qué llevar a Punta Cana», lista en la rama guia-que-llevar-a-punta-cana. Falta publicarla ese día.",
+  "baseline_commit": "652b4d8484fb25c7e885259f5e039888760dc7d9",
+  "ultimo_avance": "Guía nueva «Qué llevar a Punta Cana» (/guia-que-llevar-a-punta-cana), seis idiomas. Frase: «what to pack for punta cana» (pregunta, tramo 100–1.000 en Google). Datos del propietario; fuentes: Turismo (godominicanrepublic.com), NOAA y TSA.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
-    ".devcore/PREGUNTAS_GUIA.md"
+    ".devcore/PREGUNTAS_GUIA.md",
+    "de/guias.html",
+    "en/guias.html",
+    "fr/guias.html",
+    "guias.html",
+    "it/guias.html",
+    "pt/guias.html",
+    "scripts/i18n/publicaciones.json",
+    "scripts/i18n/translations.json",
+    "sitemap.xml",
+    "de/guia-que-llevar-a-punta-cana.html",
+    "en/guia-que-llevar-a-punta-cana.html",
+    "fr/guia-que-llevar-a-punta-cana.html",
+    "guia-que-llevar-a-punta-cana.html",
+    "… y 2 más"
   ],
-  "cambios": "Guía nueva «Excursión a Isla Saona: ¿clásica, VIP o privada?» (/guia-excursion-isla-saona-clasica-vip-o-privada), seis idiomas. Frase elegida: «isla saona tour… | Tarjetas para compartir enlaces (WhatsApp y redes): 11 imágenes JPG de 1200×630 en assets/compartir, para inicio, guías y las 10 excursiones en los seis idioma… | Bot, visitas de la web: botón «Ayer» (día completo en hora dominicana, con el formulario de reserva de ese día).",
+  "cambios": "Tema fijado para el 26-dic: guía «Qué llevar a Punta Cana», lista en la rama guia-que-llevar-a-punta-cana. Falta publicarla ese día. | Guía nueva «Excursión a Isla Saona: ¿clásica, VIP o privada?» (/guia-excursion-isla-saona-clasica-vip-o-privada), seis idiomas. Frase elegida: «isla saona tour… | Tarjetas para compartir enlaces (WhatsApp y redes): 11 imágenes JPG de 1200×630 en assets/compartir, para inicio, guías y las 10 excursiones en los seis idioma…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "RES-ORIGEN"

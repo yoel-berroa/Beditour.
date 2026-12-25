@@ -2,16 +2,16 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-25T07:55:31-04:00
-- Último avance: Tema fijado para el 26-dic: guía «Qué llevar a Punta Cana», lista en la rama guia-que-llevar-a-punta-cana. Falta publicarla ese día.
+- Memoria: 2026-12-25T07:55:50-04:00
+- Último avance: Guía nueva «Qué llevar a Punta Cana» (/guia-que-llevar-a-punta-cana), seis idiomas. Frase: «what to pack for punta cana» (pregunta, tramo 100–1.000 en Google). Datos del propietario; fuentes: Turismo (godominicanrepublic.com), NOAA y TSA.
 - Avances anteriores (detalle en CHANGELOG.md):
+  - 2026-12-25 · Tema fijado para el 26-dic: guía «Qué llevar a Punta Cana», lista en la rama guia-que-llevar-a-punta-cana. Fa…
   - 2026-12-25 · Guía nueva «Excursión a Isla Saona: ¿clásica, VIP o privada?» (/guia-excursion-isla-saona-clasica-vip-o-priva…
   - 2026-12-25 · Tarjetas para compartir enlaces (WhatsApp y redes): 11 imágenes JPG de 1200×630 en assets/compartir, para ini…
   - 2026-12-25 · Bot, visitas de la web: botón «Ayer» (día completo en hora dominicana, con el formulario de reserva de ese dí…
   - 2026-12-25 · Corregido: en Delfines «Reservar ahora» no abría el formulario por un id repetido. La prueba del catálogo aho…
   - 2026-12-25 · Delfines: los turnos se llaman como en la hoja (Turno 1, 3 y 5; Bayahibe, turno único).
-  - 2026-12-25 · Formulario nuevo por pasos en las 10 excursiones y seis idiomas (formulario.css, formulario.js): primero lo q…
-- Base Git comprobada: `54f6836f72f2555ca90622e9a2541c01c9bee53c` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `652b4d8484fb25c7e885259f5e039888760dc7d9` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: RES-ORIGEN — Confirmar «¿Cómo nos encontraste?» con la primera reserva real
 - Acción exacta: Tras la primera reserva real, comprobar found_via, el aviso de Telegram y /canales. El primer resumen semanal sale el lunes 28-dic a las 8:00.
