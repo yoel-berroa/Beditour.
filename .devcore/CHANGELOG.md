@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-24 · Jet ski: punto de encuentro fijado por el propietario para Cabeza de Toro y Cap Cana: estación de combustible Sunix, cerca de Coco Bongo, con enlace de Google Maps. En precios, itinerario, aviso del formulario y nota de la reserva, seis idiomas.
 - 2026-12-24 · Guía de Santo Domingo: el propietario confirma que se entra al Alcázar de Colón; corregido en seis idiomas. Sin anécdotas, por decisión suya. La ficha /santo-domingo aún describe solo la fachada.
 - 2026-12-24 · Guía de Santo Domingo firmada por Yoel Berroa y con la salida de regreso (4:00 a 4:30 p. m.), seis idiomas, por indicación del propietario.
 - 2026-12-24 · Guía «Qué ver en Santo Domingo» ampliada en seis idiomas: todas las paradas de la Zona Colonial (Catedral, Hospital San Nicolás, Panteón, Alcázar), tabla de qué se visita, seis fotos, qué llevar, precio para familia, fuentes, autoría y fecha visible. Faltan del propietario: anécdotas reales, hora de regreso y si quiere firmar con su nombre.

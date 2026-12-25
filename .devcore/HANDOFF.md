@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-24T21:31:08-04:00
+- Fecha: 2026-12-24T21:36:32-04:00
 - Rama: main
-- Último commit base verificado: `6844d44d6c9d253e9bbb07cec99392e76f5bd507` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Guía de Santo Domingo: el propietario confirma que se entra al Alcázar de Colón; corregido en seis idiomas. Sin anécdotas, por decisión suya. La ficha /santo-domingo aún describe solo la fachada.
+- Último commit base verificado: `02129d019e4efd2996c70f42dbffbcf5ddc37312` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Jet ski: punto de encuentro fijado por el propietario para Cabeza de Toro y Cap Cana: estación de combustible Sunix, cerca de Coco Bongo, con enlace de Google Maps. En precios, itinerario, aviso del formulario y nota de la reserva, seis idiomas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, de/guia-que-ver-en-santo-domingo.html, en/guia-que-ver-en-santo-domingo.html, fr/guia-que-ver-en-santo-domingo.html, guia-que-ver-en-santo-domingo.html, it/guia-que-ver-en-santo-domingo.html, pt/guia-que-ver-en-santo-domingo.html, scripts/i18n/translations.json
-- Avances anteriores: Guía de Santo Domingo firmada por Yoel Berroa y con la salida de regreso (4:00 a 4:30 p. m.), seis idiomas, por indicación del propietario. | Guía «Qué ver en Santo Domingo» ampliada en seis idiomas: todas las paradas de la Zona Colonial (Catedral, Hospital San Nicolás, Panteón, Alcázar), tabla de qu… | Jet ski: sin recogida en hoteles de Cabeza de Toro y Cap Cana; el cliente va por su cuenta a un punto de encuentro. Aviso en precios e itinerario, aviso automá…
+- Archivos modificados: .devcore/CHANGELOG.md, de/jet-ski-punta-cana.html, en/jet-ski-punta-cana.html, fr/jet-ski-punta-cana.html, it/jet-ski-punta-cana.html, jet-ski-punta-cana.html, pt/jet-ski-punta-cana.html, scripts/i18n/translations.json
+- Avances anteriores: Guía de Santo Domingo: el propietario confirma que se entra al Alcázar de Colón; corregido en seis idiomas. Sin anécdotas, por decisión suya. La ficha /santo-d… | Guía de Santo Domingo firmada por Yoel Berroa y con la salida de regreso (4:00 a 4:30 p. m.), seis idiomas, por indicación del propietario. | Guía «Qué ver en Santo Domingo» ampliada en seis idiomas: todas las paradas de la Zona Colonial (Catedral, Hospital San Nicolás, Panteón, Alcázar), tabla de qu…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
