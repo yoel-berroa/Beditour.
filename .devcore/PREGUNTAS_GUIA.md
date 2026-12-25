@@ -6,7 +6,7 @@ Uso: la tarea diaria de artículos y cualquier sesión editorial. Solo informaci
 
 Si hay un tema con la fecha de hoy, es el artículo de hoy: va antes que el orden por demanda y que la rotación de destinos. Se mantienen la verificación, la calidad y el máximo de uno al día. Borrar la línea al publicarlo; si ese día no salió, sigue valiendo para el siguiente.
 
-(Ninguno.)
+- 2026-12-26 · «Qué llevar a Punta Cana: lista para la maleta y cada excursión» (/guia-que-llevar-a-punta-cana). Ya está escrita, traducida y probada en la rama `guia-que-llevar-a-punta-cana`: no redactar otra, publicar esa (el propietario lo pidió el 25-dic). Si ya está en main, no hay nada que publicar ese día.
 
 ## Pendientes
 

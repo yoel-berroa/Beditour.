@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-25T07:50:40-04:00
+- Fecha: 2026-12-25T07:55:31-04:00
 - Rama: main
-- Último commit base verificado: `0c855a61dc880117b3de459aef845c5394a6f56a` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Guía nueva «Excursión a Isla Saona: ¿clásica, VIP o privada?» (/guia-excursion-isla-saona-clasica-vip-o-privada), seis idiomas. Frase elegida: «isla saona tour» y su grupo («saona island tour», «saona island excursion», «excursion isla saona»: tramo 1.000–10.000 cada una en Google; «saona» 3.632 en Bing); ninguna página comparaba las tres opciones. El clima y la mejor época de Punta Cana quedan como tema para otro día por la rotación de destinos.
+- Último commit base verificado: `54f6836f72f2555ca90622e9a2541c01c9bee53c` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Tema fijado para el 26-dic: guía «Qué llevar a Punta Cana», lista en la rama guia-que-llevar-a-punta-cana. Falta publicarla ese día.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, de/guia-excursion-isla-saona-clasica-vip-o-privada.html, de/guias.html, en/guia-excursion-isla-saona-clasica-vip-o-privada.html, en/guias.html, fr/guia-excursion-isla-saona-clasica-vip-o-privada.html, fr/guias.html, guia-excursion-isla-saona-clasica-vip-o-privada.html, guias.html, it/guia-excursion-isla-saona-clasica-vip-o-privada.html, it/guias.html, … y 5 más
-- Avances anteriores: Tarjetas para compartir enlaces (WhatsApp y redes): 11 imágenes JPG de 1200×630 en assets/compartir, para inicio, guías y las 10 excursiones en los seis idioma… | Bot, visitas de la web: botón «Ayer» (día completo en hora dominicana, con el formulario de reserva de ese día). | Corregido: en Delfines «Reservar ahora» no abría el formulario por un id repetido. La prueba del catálogo ahora rechaza ids repetidos.
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/PREGUNTAS_GUIA.md
+- Avances anteriores: Guía nueva «Excursión a Isla Saona: ¿clásica, VIP o privada?» (/guia-excursion-isla-saona-clasica-vip-o-privada), seis idiomas. Frase elegida: «isla saona tour… | Tarjetas para compartir enlaces (WhatsApp y redes): 11 imágenes JPG de 1200×630 en assets/compartir, para inicio, guías y las 10 excursiones en los seis idioma… | Bot, visitas de la web: botón «Ayer» (día completo en hora dominicana, con el formulario de reserva de ese día).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
