@@ -327,7 +327,9 @@ async function work(job){
   const r=await health(job.kind==="install");if(job.kind==="health")await alertOwner(job.email);return r;
  }
  if(job.kind!=="drain")return {error:"invalid"};
- const jobs=await Promise.allSettled([sendOne("telegram",job.email),(async()=>{let n=0;for(let i=0;i<3;i++){if(await sendOne("mail",job.email))n++}return n})()]);
+ // Cada tanda vacía lo que pueda en 15 s; la base marca el ritmo y, si queda algo, encadena la siguiente.
+ const until=Date.now()+15000,lane=async(name,max)=>{let n=0;while(n<max&&Date.now()<until&&await sendOne(name,job.email))n++;return n};
+ const jobs=await Promise.allSettled([lane("telegram",10),lane("mail",10)]);
  await alertOwner(job.email);
  return {results:jobs.map(j=>j.status==="fulfilled"?j.value:"error")};
 }

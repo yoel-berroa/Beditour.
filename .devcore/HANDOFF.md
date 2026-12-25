@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-25T09:12:09-04:00
+- Fecha: 2026-12-25T10:29:21-04:00
 - Rama: main
-- Último commit base verificado: `100ab442e37ae567ac43faf2cd8df87042c81db8` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Aviso de Search Console en fichas de comerciantes: 6 válidas, 0 errores. La marca pasa a tipo Brand en las nueve excursiones que faltaban (seis idiomas); availability ya estaba. shippingDetails y hasMerchantReturnPolicy se dejan vacíos: son para productos que se envían, no para excursiones.
+- Último commit base verificado: `ec07ae6b31cff7c09d86ed743318040863414b6e` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Avisos sin cola de un minuto (orden del propietario): al terminar una tanda arranca la siguiente (bt_notify.chain) y cada tanda envía hasta 10 avisos de Telegram seguidos, luego uno cada 1,1 s; los correos van a 5 por segundo como máximo. Con el cupo de Resend agotado, Telegram sigue y los correos salen al reiniciarse. Prueba: tests/avisos-rafaga.mjs. Falta: al contratar el plan de pago de Resend, subir en bt_notify_claim y bt_notify_done los topes 100/día y 3000/mes.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, buggy.html, de/barco-privado.html, de/buggy.html, de/isla-catalina.html, de/isla-saona.html, de/jet-ski-punta-cana.html, de/lancha-privada.html, de/samana.html, de/santo-domingo.html, de/saona-vip-4-playas.html, en/barco-privado.html, en/buggy.html, en/isla-catalina.html, … y 40 más
-- Avances anteriores: Aviso de Search Console en fragmentos de producto: 11 válidos, 0 errores, 3 campos opcionales. Se añade availability en Saona, Saona VIP, Catalina y Santo Domi… | Estrategia SEO por etapas (orden del propietario): primero huecos, después de frente. seo_phase() calcula la etapa con Google, query_scope() separa frases conc… | Competencia y aprendizaje (orden del propietario): tablas bt_growth.rivals, rival_gaps y rival_reports, medición automática de cada cambio, aviso semanal y /co…
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, supabase/migrations/20261225142447_bt_notify_chain_drain.sql, supabase/migrations/20261225143500_beditours_avisos_en_rafaga.sql, tests/avisos-rafaga.mjs
+- Avances anteriores: Aviso de Search Console en fichas de comerciantes: 6 válidas, 0 errores. La marca pasa a tipo Brand en las nueve excursiones que faltaban (seis idiomas); avail… | Aviso de Search Console en fragmentos de producto: 11 válidos, 0 errores, 3 campos opcionales. Se añade availability en Saona, Saona VIP, Catalina y Santo Domi… | Estrategia SEO por etapas (orden del propietario): primero huecos, después de frente. seo_phase() calcula la etapa con Google, query_scope() separa frases conc…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
