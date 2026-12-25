@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-24 · Jet ski: el punto de encuentro Sunix con su enlace sale en el correo de la solicitud (con botón al mapa), en el correo y el WhatsApp de aceptación, en «Contactar por WhatsApp» y en el mensaje con la hora exacta. Seis idiomas.
 - 2026-12-24 · Jet ski: con hotel en Cabeza de Toro o Cap Cana, la reserva guarda la estación Sunix con su enlace como lugar de recogida (correo al cliente, mensaje de la hora y datos del chofer) y el hotel en Observaciones. Se decide en la web; sin cambios en el servidor. Ficha de Santo Domingo: se entra al Alcázar.
 - 2026-12-24 · Jet ski: punto de encuentro fijado por el propietario para Cabeza de Toro y Cap Cana: estación de combustible Sunix, cerca de Coco Bongo, con enlace de Google Maps. En precios, itinerario, aviso del formulario y nota de la reserva, seis idiomas.
 - 2026-12-24 · Guía de Santo Domingo: el propietario confirma que se entra al Alcázar de Colón; corregido en seis idiomas. Sin anécdotas, por decisión suya.
