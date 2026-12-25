@@ -2,6 +2,7 @@ import {question} from "./reviews.ts";
 import {bookingReport} from "./embudo.ts";
 import {channelReport} from "./canales.ts";
 import {guideNotice} from "./guia.ts";
+import {rivalReport} from "./competencia.ts";
 import {receiptMail,receiptCopy,receiptTelegram,cashButton} from "./recibo.ts";
 import {collect} from "./busquedas.ts";
 import {pick,messages} from "./maps.ts";
@@ -233,6 +234,13 @@ async function sendGuide(){
  const sent=r.ok||!r.status||r.status>=500;if(sent)await db("guide",{p_cmd:{action:"sent",day:g.day}});
  return {sent};
 }
+async function sendRivals(){
+ const x=await db("rivals",{p:{op:"due"}});if(!x)return {sent:false,step:"none"};
+ const r=await tg("sendMessage",{chat_id:chat,text:rivalReport(x),link_preview_options:{is_disabled:true},protect_content:true,reply_markup:{inline_keyboard:[[{text:"Menú",callback_data:"menu"}]]}});
+ // Un resultado incierto cuenta como enviado para no duplicar.
+ const sent=r.ok||!r.status||r.status>=500;if(sent)await db("rivals",{p:{op:"sent",day:x.day}});
+ return {sent};
+}
 async function sendMaps(){
  const p=pick(),m=messages(p);
  // Sin protección: el propietario necesita guardar la foto y copiar el texto.
@@ -309,6 +317,7 @@ async function work(job){
  if(job.kind==="funnel")return sendFunnel();
  if(job.kind==="maps")return sendMaps();
  if(job.kind==="guide")return sendGuide();
+ if(job.kind==="rivals")return sendRivals();
  if(job.kind==="keywords"){
   const {rows,...state}=await collect(env("BING_WEBMASTER_KEY"));
   return {...state,saved:rows.length?await db("keywords",{p_rows:rows}):0};

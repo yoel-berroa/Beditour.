@@ -12,6 +12,17 @@ Se conserva el controlador horario de Supabase, seis motores, protocolo de persi
 
 Validación focalizada: tests/growth-controller.ts, tests/growth-optimizer.ts, tests/studio-panel.mjs, scripts/i18n/build.py y tests/catalog.py. El panel es compatible con resultados 3.0 anteriores. Para recuperación, revertir exclusivamente el commit 4.0, restaurar growth-cycle de la revisión anterior con JWT verificado; no modificar Cron ni tablas. Esperar un ciclo ordinario para confirmar ejecución real.
 
+## Competencia y aprendizaje · 25 de diciembre de 2026
+
+Orden del propietario: examinar a la competencia, elegir dónde entrar, aplicar las mejoras de forma automática y aprender de lo que funciona. Sustituye, solo para lo descrito aquí, la regla de no publicar cambios automáticos en fichas comerciales.
+
+- **Quién lo hace:** una tarea programada de Claude cada martes por la tarde (RD). Sin Cron nuevo ni gasto. El orden de resultados sale de un buscador web general: no es la posición en Google y no debe presentarse así. No se automatiza la extracción de páginas de resultados de Google.
+- **Qué investiga:** unas 6 búsquedas fijas para comparar en el tiempo y 6 nuevas de `bt_growth.rival_queue` (primero las nunca investigadas y con más demanda). Guarda un dominio por búsqueda en `bt_growth.rivals` y los huecos en `bt_growth.rival_gaps` (ficha, guia u oferta).
+- **Qué aplica solo:** hasta dos fichas por semana y nunca una que siga en medición (`verdict` nulo): título, descripción, preguntas frecuentes, texto, enlaces internos y fotos propias que ya estén en el repositorio, en los seis idiomas. Solo hechos ya publicados por Beditours. Nunca precios, horarios, condiciones, itinerario, formulario, pagos ni reseñas. No se copia texto ni fotos de otras webs ni se menciona a competidores en páginas públicas. Las guías nuevas siguen por la tarea diaria.
+- **Qué decide el propietario:** los huecos `oferta` (vender algo que hoy no se vende o cambiar una condición).
+- **Cómo aprende:** al marcar un hueco como `hecha` se guarda solo el punto de partida de Google (`page_google`). Pasados 31 días o más, `rival_measure()` compara la página con el resto de la web y pone `funciono`, `igual`, `empeoro` o `sin-datos`. La tarea escribe la lección en `lesson`, y `bt_growth.rival_lessons` resume qué tipo de cambio funciona. Es una asociación, no una prueba de causa; con poco tráfico predominará `sin-datos`. Lo que empeoró se revisa y se revierte si hay motivo.
+- **Dónde se ve:** aviso de Telegram al terminar, comando `/competencia` y botón «🔎 Competencia».
+
 # Historial: Beditours AI 3.0
 
 ## Autorización de guías nuevas · 20 de diciembre de 2026
@@ -22,6 +33,8 @@ El propietario autoriza la publicación automática de guías de viaje nuevas de
 Primero mirar «Tema fijado por el propietario» en `.devcore/PREGUNTAS_GUIA.md`: si hay uno vigente, ese es el artículo del día.
 
 Consultar `bt_growth.topic_demand` (solo SELECT): `bing_searches` es lo que se busca mucho (Keyword Research de Bing, 3 meses, ocho países, se renueva cada semana) y `google_*` es lo que ya muestra o trae a la web. Bing es una muestra menor que Google: sirve para comparar temas entre sí, no como volumen real. Desde el 24/12/2026 la vista añade `google_searches_min` y `google_searches_max`: búsquedas mensuales en Google por tramos (Planificador de palabras clave, todo el mundo, media de 12 meses), leídas una vez al mes desde el Chrome del propietario; `question` marca lo que los turistas preguntan. Es la medida principal de demanda; Bing desempata dentro de un mismo tramo. Dar preferencia a las preguntas (`question`) con más búsquedas que ninguna página conteste ya. Un tramo es un intervalo, no una cifra exacta: no publicarlo. Las preguntas de seguridad (robos, salir del hotel) no se contestan con opiniones ni promesas; solo con fuentes oficiales, o se elige otro tema. Vacío o antiguo no significa que no se busque. Orden: 1) frase con muchas búsquedas, relevante para una excursión propia y sin página que la responda; 2) frase en la que Google ya enseña la web y ninguna página la contesta bien; 3) preguntas públicas documentadas. Anotar en el registro de cambios la frase elegida y sus cifras. Necesita el secreto BING_WEBMASTER_KEY; sin él se sigue solo con Google.
+
+Además, `select query,topic,action,why,level from bt_growth.rival_gaps where kind='guia' and state='pendiente'` (solo SELECT) da los huecos que dejó la competencia. A igualdad de tramo de búsqueda, preferir uno de esos temas, y mirar `bt_growth.rival_lessons` para repetir lo que ha funcionado. La tarea diaria no escribe ahí: la semanal comprueba si la guía salió y la marca.
 
 ### Aviso al propietario
 Al terminar, publicada o no, la tarea diaria ejecuta una vez `select bt_notify.guide_report(título, ruta o null, motivo, preguntas o null)`; el bot de Telegram envía el resumen. Un aviso por día y sin datos de clientes.

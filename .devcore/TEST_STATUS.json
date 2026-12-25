@@ -531,6 +531,13 @@
       "resultado": "Correcta",
       "fecha": "2026-12-24T19:25:00-04:00",
       "detalle": "50 formularios en navegador con total igual al servidor; 19 inserciones revertidas: guardado, total y enlace pagable."
+    },
+    {
+      "id": "SEO-COMPETENCIA",
+      "modulo": "seo",
+      "resultado": "Correcta",
+      "fecha": "2026-12-25T08:45:00-04:00",
+      "detalle": "tests/competencia.mjs y tests/competencia.sql revertida (punto de partida, medición, permisos, sin duplicados); 126 páginas validadas y 0 textos sin traducir."
     }
   ],
   "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."

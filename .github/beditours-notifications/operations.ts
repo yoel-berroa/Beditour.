@@ -3,6 +3,7 @@ import {read,report,periods,MissingToken} from "./visitas.ts";
 import {bookingLines,bookingReport} from "./embudo.ts";
 import {driverList,driverCheck,roomButton,driverButton,driverMessage,spotButtons,spotName} from "./chofer.ts";
 import {channelReport,spans} from "./canales.ts";
+import {rivalReport} from "./competencia.ts";
 import {email as reviewEmail,whatsappLink} from "./reviews.ts";
 import {privates,parseDate,parseTime,weekday} from "./privadas.ts";
 import {sendPdf} from "./disputas.ts";
@@ -44,6 +45,7 @@ const urlButton={text:"Abrir panel privado",url:panel};
 const groups=[
  [["📊 Visitas de la web","traffic"]],
  [["📣 De dónde vienen los clientes","found"]],
+ [["🔎 Competencia","rivals"]],
  [["✅ Verificación de hoy","checkin"]],
  [["🚐 Chofer: enviadas y pendientes","drivers"]],
  [["🔒 Seguridad de la web","security"]],
@@ -347,6 +349,11 @@ async function foundReport(arg){
  try{return say(channelReport(await db("channels",{p_days:days}),days),keys)}
  catch{return say("No se pudo leer el resumen por canal. Inténtalo de nuevo en unos minutos.",keys)}
 }
+async function rivals(){
+ const keys=[[cb("📣 De dónde vienen","found"),cb("‹ Menú","menu")]];
+ try{return say(rivalReport(await db("rivals",{p:{op:"read"}})),keys)}
+ catch{return say("No se pudo leer el análisis de la competencia. Inténtalo de nuevo en unos minutos.",keys)}
+}
 async function unfinished(){
  const keys=[[cb("↻ Actualizar","funnel")],[cb("Visitas de la web","v:1"),cb("‹ Menú","menu")]];
  try{return say(bookingReport(await db("funnel",{p_days:1,p_back:1}),await db("funnel",{p_days:7})),keys)}
@@ -475,7 +482,7 @@ async function handle(u){
   }catch{return say("No se guardó. Pulsa otra vez el botón y verifica el formato de la hora o del punto de encuentro.")}
  }
  const command=(m.text||"").split(/[ @]/)[0].toLowerCase();
- const [k,arg,extra]=String(q?.data||({"/verificados":"checkin","/hora":"missing","/visitas":"traffic","/chofer":"drivers","/seguridad":"security","/canales":"found","/privadas":"private","/trafico":"traffic","/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore","/control":"control"})[command]||"menu").split(":");
+ const [k,arg,extra]=String(q?.data||({"/verificados":"checkin","/hora":"missing","/visitas":"traffic","/chofer":"drivers","/seguridad":"security","/canales":"found","/competencia":"rivals","/privadas":"private","/trafico":"traffic","/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore","/control":"control"})[command]||"menu").split(":");
  if(k==="df"&&/^BED-[A-F0-9]{12}$/.test(arg)&&/^(approve|reject|list|slot[1235]|yes[1235]|confirm|close|days|write|d20\d{6}[1235B]?|y20\d{6}[1235B])[.][0-9]{1,8}$/.test(extra||"")){
   const [action,revision]=extra.split("."),rev=Number(revision);
   const run=(op,slot=null)=>db("dolphin",{p:{op,slot,rev,ref:arg}});
@@ -533,6 +540,7 @@ async function handle(u){
   }catch{return say("No se pudo completar. Vuelve a intentarlo.")}
  }
 
+ if(k==="rivals")return rivals();
  if(k==="security"){
   const keys=[[cb("↻ Volver a probar","security")],[cb("‹ Menú","menu")]];
   try{

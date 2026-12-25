@@ -920,5 +920,31 @@
     "bloqueos": [],
     "actualizada": "2026-12-24T10:45:00-04:00",
     "siguiente_accion": "Correr /seguridad en Telegram y revisar el primer reporte. Pendiente: activar en el panel de Supabase la proteccion de contrasenas filtradas (gratis)."
+  },
+  {
+    "id": "SEO-COMPETENCIA",
+    "modulo": "seo",
+    "descripcion": "Análisis semanal de la competencia con mejoras automáticas y aprendizaje",
+    "prioridad": "Alta",
+    "estado": "Desplegada",
+    "dependencias": [],
+    "archivos": [
+      ".github/beditours-notifications/competencia.ts",
+      "supabase/migrations/20261225130000_beditours_competencia.sql",
+      "supabase/GROWTH.md",
+      "tests/competencia.mjs",
+      "tests/competencia.sql"
+    ],
+    "criterios_aceptacion": [
+      "La tarea del martes guarda resultados, aplica mejoras y avisa por Telegram",
+      "A los 31 días o más hay un veredicto por cambio"
+    ],
+    "pruebas_requeridas": [
+      "Primera ejecución real de la tarea semanal",
+      "Primer veredicto de rival_measure"
+    ],
+    "bloqueos": [],
+    "actualizada": "2026-12-25T08:45:00-04:00",
+    "siguiente_accion": "Comprobar la ejecución del martes 29-dic y, desde el 25-ene, los primeros veredictos en bt_growth.rival_lessons."
   }
 ]
