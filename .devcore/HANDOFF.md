@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-25T08:49:00-04:00
+- Fecha: 2026-12-25T09:10:54-04:00
 - Rama: main
-- Último commit base verificado: `fed5c9cc176733b3e495b6cbe8b3503e242903e6` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Estrategia SEO por etapas (orden del propietario): primero huecos, después de frente. seo_phase() calcula la etapa con Google, query_scope() separa frases concretas y grandes, la cola las ordena y /competencia muestra la etapa. Vale para la tarea del martes y la guía diaria.
+- Último commit base verificado: `b5632c3e930674ba0e0076815e434b5ce9a2b3ae` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Aviso de Search Console en fragmentos de producto: 11 válidos, 0 errores, 3 campos opcionales. Se añade availability en Saona, Saona VIP, Catalina y Santo Domingo (seis idiomas). aggregateRating y review se dejan vacíos a propósito: las normas de Google no permiten usar ahí reseñas traídas de Google Maps.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, .github/beditours-notifications/competencia.ts, supabase/GROWTH.md, tests/competencia.mjs, supabase/migrations/20261225140000_beditours_estrategia_etapas.sql
-- Avances anteriores: Competencia y aprendizaje (orden del propietario): tablas bt_growth.rivals, rival_gaps y rival_reports, medición automática de cada cambio, aviso semanal y /co… | Tema fijado para el 26-dic: guía «Qué llevar a Punta Cana», lista en la rama guia-que-llevar-a-punta-cana. Falta publicarla ese día. | Guía nueva «Excursión a Isla Saona: ¿clásica, VIP o privada?» (/guia-excursion-isla-saona-clasica-vip-o-privada), seis idiomas. Frase elegida: «isla saona tour…
+- Archivos modificados: .devcore/CHANGELOG.md, de/isla-catalina.html, de/isla-saona.html, de/santo-domingo.html, de/saona-vip-4-playas.html, en/isla-catalina.html, en/isla-saona.html, en/santo-domingo.html, en/saona-vip-4-playas.html, fr/isla-catalina.html, fr/isla-saona.html, fr/santo-domingo.html, fr/saona-vip-4-playas.html, isla-catalina.html, isla-saona.html, … y 10 más
+- Avances anteriores: Estrategia SEO por etapas (orden del propietario): primero huecos, después de frente. seo_phase() calcula la etapa con Google, query_scope() separa frases conc… | Competencia y aprendizaje (orden del propietario): tablas bt_growth.rivals, rival_gaps y rival_reports, medición automática de cada cambio, aviso semanal y /co… | Tema fijado para el 26-dic: guía «Qué llevar a Punta Cana», lista en la rama guia-que-llevar-a-punta-cana. Falta publicarla ese día.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

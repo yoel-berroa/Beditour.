@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-25 · Aviso de Search Console en fragmentos de producto: 11 válidos, 0 errores, 3 campos opcionales. Se añade availability en Saona, Saona VIP, Catalina y Santo Domingo (seis idiomas). aggregateRating y review se dejan vacíos a propósito: las normas de Google no permiten usar ahí reseñas traídas de Google Maps.
 - 2026-12-25 · Estrategia SEO por etapas (orden del propietario): primero huecos, después de frente. seo_phase() calcula la etapa con Google, query_scope() separa frases concretas y grandes, la cola las ordena y /competencia muestra la etapa. Vale para la tarea del martes y la guía diaria.
 - 2026-12-25 · Competencia y aprendizaje (orden del propietario): tablas bt_growth.rivals, rival_gaps y rival_reports, medición automática de cada cambio, aviso semanal y /competencia en el bot. Primer análisis: 13 búsquedas. Primeras mejoras: título, descripción y preguntas frecuentes en Samaná (seis idiomas) y «dune buggy» en el título inglés de Buggy. Tarea semanal creada con el visto bueno del propietario: martes 14:42 RD, primera el 29-dic. Falta ver el primer resultado medido (desde el 25-ene).
 - 2026-12-25 · Tema fijado para el 26-dic: guía «Qué llevar a Punta Cana», lista en la rama guia-que-llevar-a-punta-cana. Falta publicarla ese día.
