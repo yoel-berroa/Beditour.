@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-24T23:16:35-04:00
+- Fecha: 2026-12-24T23:19:14-04:00
 - Rama: main
-- Último commit base verificado: `ef7dc78b90eea1c4acaf54d5b1c1b9d9d6b4706e` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Guía «Saona o Catalina» corregida: desde Bayahibe también Saona lleva taxi del hotel al puerto (confirmado por el propietario), US$30 por grupo de hasta 10, seis idiomas. El cobro ya era correcto.
+- Último commit base verificado: `94f4fe8c528cfae2746d0c108adb8d1b9fa16f82` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Taxi desde Bayahibe aclarado por el propietario: en Saona lleva del hotel al puerto; en Catalina y Santo Domingo, a un punto de encuentro. Corregidas las guías «Saona o Catalina» y de recogida, seis idiomas. Falta saber cuál es ese punto de encuentro.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, de/guia-saona-o-catalina.html, en/guia-saona-o-catalina.html, fr/guia-saona-o-catalina.html, guia-saona-o-catalina.html, it/guia-saona-o-catalina.html, pt/guia-saona-o-catalina.html, scripts/i18n/translations.json
-- Avances anteriores: Delfines: el hotel se elige antes que la fecha. La fecha se activa al elegir hotel y el calendario propio solo deja tocar los días con salida (Bayahibe: lunes… | Reservas con punto de encuentro: el WhatsApp y el correo al cliente ya no mencionan el hotel («hora exacta de recogida desde el punto de encuentro»). Todas las… | Puntos de encuentro (Sunix y United Petroleum): el aviso, la pantalla final, el correo y los WhatsApp dicen «Más adelante te daremos la hora exacta de encuentr…
+- Archivos modificados: .devcore/CHANGELOG.md, de/guia-recogida-punta-cana-bayahibe.html, de/guia-saona-o-catalina.html, en/guia-recogida-punta-cana-bayahibe.html, en/guia-saona-o-catalina.html, fr/guia-recogida-punta-cana-bayahibe.html, fr/guia-saona-o-catalina.html, guia-recogida-punta-cana-bayahibe.html, guia-saona-o-catalina.html, it/guia-recogida-punta-cana-bayahibe.html, it/guia-saona-o-catalina.html, pt/guia-recogida-punta-cana-bayahibe.html, pt/guia-saona-o-catalina.html, scripts/i18n/translations.json
+- Avances anteriores: Guía «Saona o Catalina» corregida: desde Bayahibe también Saona lleva taxi del hotel al puerto (confirmado por el propietario), US$30 por grupo de hasta 10, se… | Delfines: el hotel se elige antes que la fecha. La fecha se activa al elegir hotel y el calendario propio solo deja tocar los días con salida (Bayahibe: lunes… | Reservas con punto de encuentro: el WhatsApp y el correo al cliente ya no mencionan el hotel («hora exacta de recogida desde el punto de encuentro»). Todas las…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
