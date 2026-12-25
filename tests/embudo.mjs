@@ -6,6 +6,6 @@ const d={from:"2026-12-18",to:"2026-12-24",total:{starts:14,submits:3,people:10,
  steps:[...st("/isla-saona",true,5,4,3,3),...st("/lancha-privada",true,1,1,0,0),...st("/lancha-privada",false,2,2,1,1)]};
 assert.deepEqual(stops(d,d.tours[0],true),{only:2,at:[1,1,0,1]});assert.deepEqual(stops(d,d.tours[1],false),{only:2,at:[0,1,0,0]});
 const t=bookingLines(d).join("\n");
-for(const x of ["sin llenar nada · 4 personas","Empezaron a llenarlo y no lo enviaron · 4 personas","Solo abrieron, sin llenar nada: 2\n   Llenaron hasta: la fecha 1 · nombre y contacto 1 · forma de pago 1","Llenaron hasta: personas 1"])assert(t.includes(x),x+"\n"+t);
+for(const x of ["sin llenar nada · 4 personas","Empezaron a llenarlo y no lo enviaron · 4 personas","Solo abrieron, sin llenar nada: 2\n   Llenaron hasta: el hotel 1 · la fecha 1 · forma de pago 1","Llenaron hasta: la fecha 1"])assert(t.includes(x),x+"\n"+t);
 assert(!/undefined|NaN/.test(bookingReport(d,{...d,steps:undefined})));assert(bookingReport(d,d).length<4000);assert.equal(bookingLines({total:{}}).length,1);
 console.log(t);

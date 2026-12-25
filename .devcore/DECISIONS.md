@@ -78,3 +78,7 @@ Siempre hay lanchas, así que desde pasado mañana el cliente paga el 40 % sin p
 ## Saldo del 60 % (22-dic-2026, propietario)
 
 Se paga el día de la excursión, antes de embarcar. El cliente elige la forma después del anticipo y puede cambiarla. Efectivo: lo confirma el titular en Telegram. Tarjeta o PayPal: el titular envía el enlace.
+
+## Formulario de reserva por pasos (aprobado por el propietario, 25/12/2026)
+
+Primero se pide solo lo que decide el precio (salida, versión, grupo, unidades o personas); el resto se abre con el botón. No se pregunta por dónde contactar: se escribe siempre por WhatsApp y se avisa junto al número. Buggy y jet ski: foto, nombre y capacidad de cada unidad; el buggy pide el total de personas en los datos, sin pasar de la capacidad. Jet ski y barco privado son solicitudes: no se paga hasta confirmar disponibilidad. Jet ski: contador «quedan N» sobre 5 según lo que elige ese cliente, aceptado así por el propietario. Precios, horarios y reglas sin cambios.

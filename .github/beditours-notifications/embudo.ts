@@ -8,8 +8,8 @@ const name=p=>names[p]||String(p).slice(0,60);
 const people=n=>(n||0)+(n===1?" persona":" personas"),times=n=>n+(n===1?" vez":" veces");
 const day=d=>String(d).slice(0,10).split("-").reverse().slice(0,2).join("/");
 
-// Parte más avanzada que se llenó. En Isla Saona el nombre va antes que el hotel.
-const parts=p=>p==="/isla-saona"?["la fecha","nombre y contacto","el hotel","forma de pago"]:/^\/(barco|lancha)-privad/.test(p)?["la fecha","personas","nombre y contacto","idioma y política"]:["la fecha","hotel y personas","nombre y contacto","forma de pago"];
+// Parte más avanzada que se llenó, en el orden del formulario (medicion.js).
+const parts=p=>["el hotel","la fecha","nombre y contacto",/^\/(barco|lancha)-privad/.test(p)?"la política":"forma de pago"];
 export function stops(d,x,person){
  const reach=[1,2,3,4].map(n=>Number(list(d.steps).find(s=>s.page===x.page&&s.person===person&&s.part===n)?.n)||0);
  const opened=Number(person?x.m_people:x.m_loose)||0,sent=Number(person?x.m_people_sent:x.m_loose_sent)||0;

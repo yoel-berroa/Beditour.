@@ -5,7 +5,7 @@ from urllib.parse import urlparse
 import os
 root=Path(__file__).resolve().parents[1]
 tours=['isla-saona','isla-catalina','santo-domingo','buggy','samana','barco-privado','lancha-privada']
-prices=[65,65,65,75,105,2565,1050]
+prices=[130,130,130,75,250,2565,1050]
 key='11111111-1111-4111-8111-111111111111'
 link='22222222-2222-4222-8222-222222222222'
 def run(browser):
@@ -63,7 +63,14 @@ def run(browser):
   for slug,price in zip(tours,prices):
    boat='privad' in slug;saona=slug=='isla-saona'
    p.goto('https://beditours.com/'+slug)
-   if slug=='buggy':p.check('input[name="turno"][value="2"]')
+   # Primero lo que decide el precio: sin eso no se abre el resto.
+   panel='#booking' if saona else '#bt-panel'
+   if boat or slug in('buggy','samana'):
+    p.click('#bt-start');assert p.inner_text('#bf-need') and not p.is_visible(panel),slug
+   if boat:p.check('input[name=destino][value="Isla Catalina"]');p.check('input[name="group-size"][value="0"]')
+   if slug=='buggy':
+    p.click('[data-vehicle=double][data-delta="1"]');assert 'Capacidad máxima: 2 personas' in p.inner_text('#units')
+   if slug=='samana':p.check('input[value=normal]')
    p.click('#reserve' if saona else '#bt-start')
    p.wait_for_function("document.body.innerText.includes('Cierre el día')")
    p.locator('[data-salidas] button').first.click()
@@ -76,20 +83,18 @@ def run(browser):
    if saona:
     p.wait_for_function("document.getElementById('date-availability').innerText.includes('disponibles')")
     for k,v in dict(customer_name='Prueba Interna',email='qa@example.invalid',whatsapp='+18095550123',pickup='Hotel prueba').items():p.fill('[name='+k+']',v)
-    p.click('#booking-submit');assert not calls,'sin contacto no se envía';p.check('input[value=whatsapp]');p.check('input[value=cash]');p.click('#booking-submit')
+    p.click('#booking-submit');assert not calls,'sin forma de pago no se envía';p.check('input[value=cash]');p.click('#booking-submit')
     p.wait_for_function("document.body.innerText.includes('BED-TEST')")
    else:
-    if boat or slug=='buggy':p.fill('#bt-count','3')
-    if boat:p.check('input[name=destino][value="Isla Catalina"]')
+    if boat or slug=='buggy':p.select_option('#bt-count','2')
+    if slug=='buggy':assert p.locator('#bt-count option').count()==3;p.check('input[name="turno"][value="2"]')
     p.fill('#hotel' if boat else '#bt-pickup','Hotel prueba')
     p.fill('#bt-phone','+18095550123');p.fill('#bt-email','qa@example.invalid');p.fill('#bt-name','Prueba Interna')
     if not boat:p.check('input[value=cash]')
     else:assert not p.locator('input[name=payment_method]').count()
     if boat:p.check('#bt-policy')
-    sent=len(calls);p.click('#bt-submit');p.wait_for_timeout(150);assert len(calls)==sent,'sin contacto no se envía'
-    p.check('input[value=correo]')
     sent_label=p.inner_text('#bt-submit')
-    if slug=='barco-privado':assert sent_label=='Solicitar disponibilidad'
+    if slug=='barco-privado':assert sent_label=='Enviar solicitud'
     if slug=='lancha-privada':assert 'confirmada' in p.inner_text('#bt-mode')
     p.click('#bt-submit')
     if slug=='lancha-privada':
@@ -99,7 +104,7 @@ def run(browser):
     p.wait_for_selector('#bt-receipt')
     if boat:assert p.is_visible('#bt-track') and not p.is_visible('#bt-pay-online')
    assert calls[-1]['excursion_date']=='2026-12-23'
-   assert (calls[-1]['contact'],calls[-1]['whatsapp_opt_in'])==(('whatsapp',True) if saona else ('email',False)),calls[-1]
+   assert (calls[-1]['contact'],calls[-1]['whatsapp_opt_in'])==('whatsapp',True),calls[-1]
    print(slug,'ok',flush=True)
   p.goto('https://beditours.com/pago#solicitud='+key)
   p.wait_for_function("document.body.innerText.includes('revisando la disponibilidad')")

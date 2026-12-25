@@ -103,15 +103,14 @@
    if(e.target.closest?.('#bt-start,#reserve'))hit('start');
    if(e.target.closest?.('a[href^="https://wa.me/"]'))hit('contact');
  },true);
- // Hasta qué parte se llena el formulario: 1 fecha, 2 hotel y personas, 3 nombre y contacto, 4 pago y envío.
- // En Isla Saona el nombre va antes que el hotel. Solo se envía el número de la parte, nunca el contenido.
- const saona=page==='/isla-saona';
+ // Hasta qué parte se llena el formulario: 1 hotel, 2 fecha y turno, 3 datos del cliente, 4 pago y envío.
+ // Solo se envía el número de la parte, nunca el contenido.
  const partOf=el=>{
    const k=el.id||'',n=el.name||'';
-   if(/^(booking-date|bt-date|day)$/.test(k))return 1;
-   if(/^(customer-pickup|customer-notes|bt-pickup|bt-count|hotel|q[0-4])$/.test(k))return saona?3:2;
-   if(/^(customer-name|customer-whatsapp|customer-email|bt-name|bt-email|bt-phone|name|email)$/.test(k))return saona?2:3;
-   if(/^(payment_method|contacto|notice_lang)$/.test(n)||/^(bt-policy|method)$/.test(k))return 4;
+   if(/^(customer-pickup|bt-pickup|hotel|zone|q[0-4])$/.test(k))return 1;
+   if(/^(booking-date|bt-date|day|date)$/.test(k)||n==='turno'||n==='turn')return 2;
+   if(/^(customer-(name|whatsapp|email|room|notes)|bt-(name|email|phone|room|count)|name|email|room)$/.test(k)||n==='found_via')return 3;
+   if(n==='payment_method'||/^(bt-policy|method)$/.test(k))return 4;
    return 0;
  };
  let reached=0;

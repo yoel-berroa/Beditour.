@@ -11,14 +11,14 @@ for(const b of [{},{found_via:'x'},{found_via:3},{found_note:'x'}])assert.deepEq
 const roomOf=new Function('text',src.slice(src.indexOf('const roomOf='),src.indexOf('function quote(')).replaceAll('b:any','b')+';return roomOf')(text);
 assert.equal(roomOf({room:' 12<b>04\n A '}),'12 b 04 A');for(const b of [{},{room:''},{room:5}])assert.equal(roomOf(b),null);assert.equal(roomOf({room:'9'.repeat(50)}).length,20);
 const live=fs.readFileSync(new URL('../.github/beditours-notifications/dispatcher.ts',import.meta.url),'utf8');
-const {envelope}=new Function('const sender="t@example.com";'+live.slice(live.indexOf('const site='),live.indexOf('async function sendOne'))+';return {envelope}')();
+const {envelope}=new Function('jetMeeting','taxiStop','const sender="t@example.com";'+live.slice(live.indexOf('const site='),live.indexOf('async function sendOne'))+';return {envelope}')(()=>null,()=>null);
 const x={lang:'en',tour:'Isla Saona',reference:'BED-AAAAAAAAAAAA',customer:'QA',consent:true,phone:'+18095550127',email:'t@example.com',date:'2027-02-01',method:'cash',status:'confirmed',total:65,received:0,paid:'pending',created:new Date(),people:1,adults:1,children:0,infants:0,pickup:'H',origin:'Punta Cana',found:'other',foundNote:'Folleto <b>',room:'1204'};
 const own=envelope(x,true,'a@example.com'),client=envelope(x,false,x.email);
 assert(own.text.includes('Cómo nos encontró: Otra opción: Folleto')&&!own.html.includes('Folleto <b>')&&!client.text.includes('Folleto')&&own.text.includes('Habitación: 1204')&&!client.text.includes('1204'));
 assert(!envelope({...x,found:undefined,foundNote:undefined},true,'a@example.com').text.includes('Cómo nos encontró'));
 const migrations=new URL('../supabase/migrations/',import.meta.url),sql=fs.readdirSync(migrations).map(f=>fs.readFileSync(new URL(f,migrations),'utf8')).join('\n');
 const page=fs.readFileSync(new URL('../isla-saona.html',import.meta.url),'utf8');
-const values=[...page.matchAll(/name="found_via" value="(\w+)"/g)].map(m=>m[1]);
+const values=[...page.match(/<select name="found_via">.*?<\/select>/)[0].matchAll(/value="(\w+)"/g)].map(m=>m[1]);
 assert.equal(values.length,14);
 for(const v of values)assert(sql.includes("'"+v+"'")&&found({found_via:v}).found_via===v&&envelope({...x,found:v},true,'a@example.com').text.includes('Cómo nos encontró'));
 console.log('Cómo nos encontraste: 14 opciones, nota limitada, valores ajenos ignorados y aviso solo al propietario OK');

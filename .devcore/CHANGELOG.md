@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-25 · Formulario nuevo por pasos en las 10 excursiones y seis idiomas (formulario.css, formulario.js): primero lo que decide el precio, luego total y botón, después hotel, fecha, turno, datos y pago. Sin pregunta de contacto (siempre WhatsApp y correo), buggy y jet ski con foto por unidad, privadas por grupos, jet ski y barco como solicitud, delfines con turno único automático. Partes del embudo renumeradas: 1 hotel, 2 fecha, 3 datos, 4 pago. Prueba nueva: tests/formulario.py.
 - 2026-12-24 · El punto de encuentro del taxi (Catalina y Santo Domingo desde Bayahibe) lleva nombre: cruce de Benerito. Aviso, observaciones, correo y WhatsApp, seis idiomas.
 - 2026-12-24 · El aviso del taxi explica que no hay recogida directa en Bayahibe y que por eso se agrega el servicio, incluido en el total. Solo con hoteles de Bayahibe: Catalina y Santo Domingo (punto de encuentro con enlace), Saona y Saona VIP (muelle). Web, correo y WhatsApp, seis idiomas.
 - 2026-12-24 · Catalina y Santo Domingo con hotel en Bayahibe: el taxi recoge en el hotel y deja en el punto de encuentro fijado por el propietario (enlace de Google Maps). Aviso solo con esos hoteles, pantalla final, observaciones, correo con botón y WhatsApp, seis idiomas. No sale si el cliente va por su cuenta.

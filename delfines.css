@@ -61,3 +61,11 @@ button:not(:disabled):hover,.btn:hover{background:#074943;color:white}
 @media(max-width:780px){.split{display:block}.heading{padding:20px 0 14px}.heading .btn{width:100%;text-align:center}.story h2{margin-top:18px}.arrows{margin-bottom:10px}#reserva{margin-top:18px}figcaption,article div{padding:10px}article p,figcaption{font-size:.87rem}.step{gap:0}.step input{width:39px}.line{gap:5px}.line label{max-width:calc(100% - 128px)}header{gap:8px}.brand{font-size:21px}}
 #day-notice{background:#fff6e0;border:1px solid #ecd18b;border-radius:14px;padding:12px 14px;margin:10px 0}#day-notice[hidden]{display:none}#day-notice div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#day-notice button{background:white;color:#08655e;border:1px solid #c8dfd9;font-size:.93rem}
 .sal-field{margin:14px 0}.sal-field label{font-weight:650;margin:0 0 6px}#day{display:block;box-sizing:border-box;width:100%;min-height:47px;padding:10px 48px 10px 12px;border:1px solid #a2bfba;border-radius:12px;background:white;color:#153d42;font:400 16px system-ui}#day:disabled{background:#f1f5f4;color:#8b9b9d;cursor:not-allowed}#day-open:disabled{opacity:.45}
+#reserva .bf-card>.bf-step{margin:0 0 10px}#reserva .bf-card .line:last-child{border-bottom:0}
+#reserva .bf-total{background:#075c57;color:white;border-radius:18px;padding:16px;margin:0 0 14px}#reserva .bf-total .total{background:none;color:white;padding:0;border:0}#reserva .bf-total .total strong{font-size:1.75rem}
+#reserva #bt-start{display:block;width:100%;min-height:54px;margin-top:12px;background:white;color:#075c57;font-size:18px;border-radius:14px}
+#reserva #bf-need{color:#ffe2a8;font-weight:650;margin:8px 0 0}#reserva #bf-need:empty{display:none}
+#reserva .bf-card label:not(.bf-opt):not(#slots label){margin:12px 0}#reserva .bf-card>label,#reserva .bt-dial>label{font-weight:650;display:block;font-size:.94rem}
+#reserva .bf-card>label>input,#reserva .bf-card>.bf-found>input{border:1px solid #adc9c2;border-radius:10px;width:100%;min-height:46px;font:400 16px system-ui;padding:10px;color:#143b40;background:white;margin-top:5px}
+#reserva .bf-card>label:not(.bf-found)>input{display:block}#df-rest>h2{margin:18px 0 12px}
+#reserva .bf-note{font-size:15px}#slots label{border-width:2px}

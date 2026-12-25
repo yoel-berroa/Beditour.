@@ -10807,6 +10807,251 @@
       "pt": "Saindo de Punta Cana, os dois passeios partem da mesma tarifa de adulto da Beditour. Se você estiver hospedado em Bayahíbe, acrescenta-se um táxi de ida e volta por grupo de até 10 passageiros pagantes: US$30 em Saona, do seu hotel até o cais, e US$40 em Catalina, até um ponto de encontro. Se você for por conta própria, não é cobrado.",
       "it": "Da Punta Cana, entrambe le escursioni partono dalla stessa tariffa per adulto di Beditour. Se alloggi a Bayahíbe, si aggiunge un taxi andata e ritorno per ogni gruppo fino a 10 passeggeri paganti: US$30 per Saona, dal tuo hotel al molo, e US$40 per Catalina, fino a un punto di incontro. Se arrivi per conto tuo, non si paga.",
       "de": "Ab Punta Cana beginnen beide Ausflüge beim gleichen Beditour-Erwachsenenpreis. Wenn Sie in Bayahíbe wohnen, kommt pro Gruppe von bis zu 10 zahlenden Gästen ein Taxi hin und zurück hinzu: 30 US$ bei Saona, vom Hotel zum Anleger, und 40 US$ bei Catalina, zu einem Treffpunkt. Wenn Sie selbst anreisen, wird es nicht berechnet."
+    },
+    "¿Desde dónde sales?": {
+      "en": "Where are you leaving from?",
+      "fr": "D’où partez-vous ?",
+      "pt": "De onde você sai?",
+      "it": "Da dove parti?",
+      "de": "Von wo starten Sie?"
+    },
+    "¿Cuántos van?": {
+      "en": "How many are going?",
+      "fr": "Combien êtes-vous ?",
+      "pt": "Quantas pessoas vão?",
+      "it": "In quanti siete?",
+      "de": "Wie viele Personen?"
+    },
+    "¿Dónde te hospedas?": {
+      "en": "Where are you staying?",
+      "fr": "Où logez-vous ?",
+      "pt": "Onde você está hospedado?",
+      "it": "Dove alloggi?",
+      "de": "Wo übernachten Sie?"
+    },
+    "¿Qué día?": {
+      "en": "Which day?",
+      "fr": "Quel jour ?",
+      "pt": "Qual dia?",
+      "it": "Che giorno?",
+      "de": "An welchem Tag?"
+    },
+    "Tus datos": {
+      "en": "Your details",
+      "fr": "Vos coordonnées",
+      "pt": "Seus dados",
+      "it": "I tuoi dati",
+      "de": "Ihre Daten"
+    },
+    "¿Cómo quieres pagar?": {
+      "en": "How would you like to pay?",
+      "fr": "Comment souhaitez-vous payer ?",
+      "pt": "Como você quer pagar?",
+      "it": "Come vuoi pagare?",
+      "de": "Wie möchten Sie bezahlen?"
+    },
+    "¿Cómo quieres pagar si hay disponibilidad?": {
+      "en": "How would you like to pay if it is available?",
+      "fr": "Comment souhaitez-vous payer s’il y a de la disponibilité ?",
+      "pt": "Como você quer pagar se houver disponibilidade?",
+      "it": "Come vuoi pagare se c’è disponibilità?",
+      "de": "Wie möchten Sie bezahlen, wenn es verfügbar ist?"
+    },
+    "¿Cómo se paga?": {
+      "en": "How do you pay?",
+      "fr": "Comment payer ?",
+      "pt": "Como se paga?",
+      "it": "Come si paga?",
+      "de": "Wie wird bezahlt?"
+    },
+    "¿Qué turno prefieres?": {
+      "en": "Which time slot do you prefer?",
+      "fr": "Quel créneau préférez-vous ?",
+      "pt": "Qual turno você prefere?",
+      "it": "Quale turno preferisci?",
+      "de": "Welches Zeitfenster bevorzugen Sie?"
+    },
+    "¿Qué programa quieren?": {
+      "en": "Which program do you want?",
+      "fr": "Quel programme voulez-vous ?",
+      "pt": "Qual programa vocês querem?",
+      "it": "Quale programma volete?",
+      "de": "Welches Programm möchten Sie?"
+    },
+    "¿Cuándo vienes?": {
+      "en": "When are you coming?",
+      "fr": "Quand venez-vous ?",
+      "pt": "Quando você vem?",
+      "it": "Quando vieni?",
+      "de": "Wann kommen Sie?"
+    },
+    "¿A qué isla quieres ir?": {
+      "en": "Which island do you want to visit?",
+      "fr": "Sur quelle île voulez-vous aller ?",
+      "pt": "Para qual ilha você quer ir?",
+      "it": "Su quale isola vuoi andare?",
+      "de": "Auf welche Insel möchten Sie?"
+    },
+    "Elige el tamaño de tu grupo": {
+      "en": "Choose your group size",
+      "fr": "Choisissez la taille de votre groupe",
+      "pt": "Escolha o tamanho do seu grupo",
+      "it": "Scegli la dimensione del tuo gruppo",
+      "de": "Wählen Sie Ihre Gruppengröße"
+    },
+    "Elige tu unidad": {
+      "en": "Choose your vehicle",
+      "fr": "Choisissez votre véhicule",
+      "pt": "Escolha seu veículo",
+      "it": "Scegli il tuo veicolo",
+      "de": "Wählen Sie Ihr Fahrzeug"
+    },
+    "Elige tu jet ski": {
+      "en": "Choose your jet ski",
+      "fr": "Choisissez votre jet ski",
+      "pt": "Escolha seu jet ski",
+      "it": "Scegli la tua moto d’acqua",
+      "de": "Wählen Sie Ihren Jetski"
+    },
+    "Elige una opción": {
+      "en": "Choose an option",
+      "fr": "Choisissez une option",
+      "pt": "Escolha uma opção",
+      "it": "Scegli un’opzione",
+      "de": "Option wählen"
+    },
+    "Completa tu reserva": {
+      "en": "Complete your booking",
+      "fr": "Complétez votre réservation",
+      "pt": "Complete sua reserva",
+      "it": "Completa la tua prenotazione",
+      "de": "Schließen Sie Ihre Buchung ab"
+    },
+    "Completa tu solicitud": {
+      "en": "Complete your request",
+      "fr": "Complétez votre demande",
+      "pt": "Complete seu pedido",
+      "it": "Completa la tua richiesta",
+      "de": "Schließen Sie Ihre Anfrage ab"
+    },
+    "Confirmo que cumplimos la edad mínima (11 años para participar y 16 para conducir) y que ningún jet ski llevará más de 125 kg en total, y acepto seguir las instrucciones de los guías.": {
+      "en": "I confirm that we meet the minimum age (11 to take part and 16 to drive), that no jet ski will carry more than 125 kg in total, and I agree to follow the guides’ instructions.",
+      "fr": "Je confirme que nous respectons l’âge minimum (11 ans pour participer et 16 ans pour conduire), qu’aucun jet ski ne portera plus de 125 kg au total, et j’accepte de suivre les instructions des guides.",
+      "pt": "Confirmo que cumprimos a idade mínima (11 anos para participar e 16 para conduzir), que nenhum jet ski levará mais de 125 kg no total, e aceito seguir as instruções dos guias.",
+      "it": "Confermo che rispettiamo l’età minima (11 anni per partecipare e 16 per guidare), che nessuna moto d’acqua porterà più di 125 kg in totale, e accetto di seguire le istruzioni delle guide.",
+      "de": "Ich bestätige, dass wir das Mindestalter erfüllen (11 Jahre zur Teilnahme und 16 Jahre zum Fahren), dass kein Jetski mehr als insgesamt 125 kg trägt, und ich befolge die Anweisungen der Guides."
+    },
+    "Edad mínima: 11 años para participar, con un adulto responsable, y 16 años para conducir. Peso máximo: 125 kg (275 lb) en total por jet ski.": {
+      "en": "Minimum age: 11 to take part, with a responsible adult, and 16 to drive. Maximum weight: 125 kg (275 lb) in total per jet ski.",
+      "fr": "Âge minimum : 11 ans pour participer, avec un adulte responsable, et 16 ans pour conduire. Poids maximum : 125 kg (275 lb) au total par jet ski.",
+      "pt": "Idade mínima: 11 anos para participar, com um adulto responsável, e 16 anos para conduzir. Peso máximo: 125 kg (275 lb) no total por jet ski.",
+      "it": "Età minima: 11 anni per partecipare, con un adulto responsabile, e 16 anni per guidare. Peso massimo: 125 kg (275 lb) in totale per moto d’acqua.",
+      "de": "Mindestalter: 11 Jahre zur Teilnahme, mit einem verantwortlichen Erwachsenen, und 16 Jahre zum Fahren. Höchstgewicht: insgesamt 125 kg (275 lb) pro Jetski."
+    },
+    "Es la hora de la actividad y dura 2 horas. La recogida es antes.": {
+      "en": "This is the activity time and it lasts 2 hours. Pickup is earlier.",
+      "fr": "C’est l’heure de l’activité, qui dure 2 heures. La prise en charge a lieu avant.",
+      "pt": "É o horário da atividade, que dura 2 horas. O embarque é antes.",
+      "it": "È l’orario dell’attività, che dura 2 ore. Il prelievo è prima.",
+      "de": "Das ist die Uhrzeit der Aktivität; sie dauert 2 Stunden. Die Abholung ist früher."
+    },
+    "Esto es una solicitud, todavía no es una reserva. No pagas nada ahora: primero te confirmamos si está disponible.": {
+      "en": "This is a request, not a booking yet. You pay nothing now: we first confirm whether it is available.",
+      "fr": "Ceci est une demande, pas encore une réservation. Vous ne payez rien maintenant : nous vous confirmons d’abord la disponibilité.",
+      "pt": "Isto é um pedido, ainda não é uma reserva. Você não paga nada agora: primeiro confirmamos se está disponível.",
+      "it": "Questa è una richiesta, non è ancora una prenotazione. Ora non paghi nulla: prima ti confermiamo se è disponibile.",
+      "de": "Dies ist eine Anfrage, noch keine Buchung. Sie zahlen jetzt nichts: Zuerst bestätigen wir Ihnen die Verfügbarkeit."
+    },
+    "Lunes y jueves": {
+      "en": "Monday and Thursday",
+      "fr": "Lundi et jeudi",
+      "pt": "Segunda e quinta",
+      "it": "Lunedì e giovedì",
+      "de": "Montag und Donnerstag"
+    },
+    "Más adelante nos pondremos en contacto contigo para darte la hora exacta de recogida.": {
+      "en": "We will contact you later with the exact pickup time.",
+      "fr": "Nous vous contacterons plus tard pour vous donner l’heure exacte de prise en charge.",
+      "pt": "Mais adiante entraremos em contato para informar o horário exato do embarque.",
+      "it": "Più avanti ti contatteremo per darti l’orario esatto del prelievo.",
+      "de": "Wir melden uns später bei Ihnen mit der genauen Abholzeit."
+    },
+    "No pagas nada ahora. Cuando te confirmemos que está disponible, pagas en efectivo el mismo día, en la recogida.": {
+      "en": "You pay nothing now. Once we confirm it is available, you pay in cash on the day, at pickup.",
+      "fr": "Vous ne payez rien maintenant. Une fois la disponibilité confirmée, vous payez en espèces le jour même, lors de la prise en charge.",
+      "pt": "Você não paga nada agora. Quando confirmarmos que está disponível, você paga em dinheiro no mesmo dia, no embarque.",
+      "it": "Ora non paghi nulla. Quando ti confermeremo la disponibilità, pagherai in contanti il giorno stesso, al prelievo.",
+      "de": "Sie zahlen jetzt nichts. Sobald wir die Verfügbarkeit bestätigen, zahlen Sie am selben Tag bar bei der Abholung."
+    },
+    "No pagas nada ahora. Cuando te confirmemos que está disponible, te enviaremos un enlace para pagar.": {
+      "en": "You pay nothing now. Once we confirm it is available, we will send you a payment link.",
+      "fr": "Vous ne payez rien maintenant. Une fois la disponibilité confirmée, nous vous enverrons un lien de paiement.",
+      "pt": "Você não paga nada agora. Quando confirmarmos que está disponível, enviaremos um link para pagar.",
+      "it": "Ora non paghi nulla. Quando ti confermeremo la disponibilità, ti invieremo un link per pagare.",
+      "de": "Sie zahlen jetzt nichts. Sobald wir die Verfügbarkeit bestätigen, senden wir Ihnen einen Zahlungslink."
+    },
+    "Prefiero ir por mi cuenta al muelle": {
+      "en": "I prefer to get to the dock on my own",
+      "fr": "Je préfère me rendre au quai par mes propres moyens",
+      "pt": "Prefiro ir por conta própria até o cais",
+      "it": "Preferisco raggiungere il molo per conto mio",
+      "de": "Ich komme lieber selbst zum Anleger"
+    },
+    "Solo se pueden elegir 5 unidades.": {
+      "en": "You can choose up to 5 jet skis only.",
+      "fr": "Vous pouvez choisir 5 jet skis au maximum.",
+      "pt": "Só é possível escolher 5 unidades.",
+      "it": "Si possono scegliere al massimo 5 moto d’acqua.",
+      "de": "Sie können höchstens 5 Jetskis wählen."
+    },
+    "Te escribiremos por WhatsApp para coordinar tu reserva.": {
+      "en": "We will message you on WhatsApp to arrange your booking.",
+      "fr": "Nous vous écrirons sur WhatsApp pour organiser votre réservation.",
+      "pt": "Escreveremos para você pelo WhatsApp para coordenar sua reserva.",
+      "it": "Ti scriveremo su WhatsApp per organizzare la tua prenotazione.",
+      "de": "Wir schreiben Ihnen per WhatsApp, um Ihre Buchung abzustimmen."
+    },
+    "Total: US$130": {
+      "en": "Total: US$130",
+      "fr": "Total : US$130",
+      "pt": "Total: US$130",
+      "it": "Totale: US$130",
+      "de": "Gesamt: US$130"
+    },
+    "Tu hotel está en Bayahibe: actualizamos la salida y el total.": {
+      "en": "Your hotel is in Bayahibe: we updated the departure point and the total.",
+      "fr": "Votre hôtel est à Bayahibe : nous avons mis à jour le départ et le total.",
+      "pt": "Seu hotel fica em Bayahibe: atualizamos a saída e o total.",
+      "it": "Il tuo hotel è a Bayahibe: abbiamo aggiornato la partenza e il totale.",
+      "de": "Ihr Hotel liegt in Bayahibe: Wir haben Abfahrtsort und Gesamtpreis angepasst."
+    },
+    "Tu hotel no está en Bayahibe: actualizamos la salida y el total.": {
+      "en": "Your hotel is not in Bayahibe: we updated the departure point and the total.",
+      "fr": "Votre hôtel n’est pas à Bayahibe : nous avons mis à jour le départ et le total.",
+      "pt": "Seu hotel não fica em Bayahibe: atualizamos a saída e o total.",
+      "it": "Il tuo hotel non è a Bayahibe: abbiamo aggiornato la partenza e il totale.",
+      "de": "Ihr Hotel liegt nicht in Bayahibe: Wir haben Abfahrtsort und Gesamtpreis angepasst."
+    },
+    "US$95 por adulto": {
+      "en": "US$95 per adult",
+      "fr": "US$95 par adulte",
+      "pt": "US$95 por adulto",
+      "it": "US$95 per adulto",
+      "de": "US$95 pro Erwachsenem"
+    },
+    "Usaremos tus datos para gestionar tu solicitud y contactarte por WhatsApp y por correo electrónico.": {
+      "en": "We will use your details to manage your request and contact you by WhatsApp and email.",
+      "fr": "Nous utiliserons vos données pour traiter votre demande et vous contacter par WhatsApp et par e-mail.",
+      "pt": "Usaremos seus dados para gerenciar seu pedido e entrar em contato por WhatsApp e por e-mail.",
+      "it": "Useremo i tuoi dati per gestire la tua richiesta e contattarti via WhatsApp ed e-mail.",
+      "de": "Wir verwenden Ihre Daten, um Ihre Anfrage zu bearbeiten und Sie per WhatsApp und E-Mail zu kontaktieren."
+    },
+    "¿Cuántas personas van en total?": {
+      "en": "How many people are going in total?",
+      "fr": "Combien de personnes au total ?",
+      "pt": "Quantas pessoas vão no total?",
+      "it": "Quante persone in totale?",
+      "de": "Wie viele Personen insgesamt?"
     }
   },
   "dynamic": {
@@ -13385,6 +13630,209 @@
       "pt": "Você vai por conta própria ao cais: informaremos o ponto e o horário de encontro.",
       "it": "Raggiungi il molo per conto tuo: ti daremo il punto e l’orario di incontro.",
       "de": "Sie kommen selbst zum Anleger: Treffpunkt und Uhrzeit teilen wir Ihnen mit."
+    },
+    "Elige cuándo vienes.": {
+      "en": "Choose when you are coming.",
+      "fr": "Choisissez quand vous venez.",
+      "pt": "Escolha quando você vem.",
+      "it": "Scegli quando vieni.",
+      "de": "Wählen Sie, wann Sie kommen."
+    },
+    "Indica cuántos van.": {
+      "en": "Tell us how many are going.",
+      "fr": "Indiquez combien vous êtes.",
+      "pt": "Informe quantas pessoas vão.",
+      "it": "Indica in quanti siete.",
+      "de": "Geben Sie an, wie viele Personen mitkommen."
+    },
+    "Elige al menos un jet ski.": {
+      "en": "Choose at least one jet ski.",
+      "fr": "Choisissez au moins un jet ski.",
+      "pt": "Escolha pelo menos um jet ski.",
+      "it": "Scegli almeno una moto d’acqua.",
+      "de": "Wählen Sie mindestens einen Jetski."
+    },
+    "Elige al menos una unidad.": {
+      "en": "Choose at least one vehicle.",
+      "fr": "Choisissez au moins un véhicule.",
+      "pt": "Escolha pelo menos um veículo.",
+      "it": "Scegli almeno un veicolo.",
+      "de": "Wählen Sie mindestens ein Fahrzeug."
+    },
+    "Elige el tamaño de tu grupo.": {
+      "en": "Choose your group size.",
+      "fr": "Choisissez la taille de votre groupe.",
+      "pt": "Escolha o tamanho do seu grupo.",
+      "it": "Scegli la dimensione del tuo gruppo.",
+      "de": "Wählen Sie Ihre Gruppengröße."
+    },
+    "Elige la isla.": {
+      "en": "Choose the island.",
+      "fr": "Choisissez l’île.",
+      "pt": "Escolha a ilha.",
+      "it": "Scegli l’isola.",
+      "de": "Wählen Sie die Insel."
+    },
+    "Enviar solicitud": {
+      "en": "Send request",
+      "fr": "Envoyer la demande",
+      "pt": "Enviar pedido",
+      "it": "Invia richiesta",
+      "de": "Anfrage senden"
+    },
+    " unidad": {
+      "en": " vehicle",
+      "fr": " véhicule",
+      "pt": " veículo",
+      "it": " veicolo",
+      "de": " Fahrzeug"
+    },
+    " unidades": {
+      "en": " vehicles",
+      "fr": " véhicules",
+      "pt": " veículos",
+      "it": " veicoli",
+      "de": " Fahrzeuge"
+    },
+    " jet ski": {
+      "en": " jet ski",
+      "fr": " jet ski",
+      "pt": " jet ski",
+      "it": " moto d’acqua",
+      "de": " Jetski"
+    },
+    " jet skis": {
+      "en": " jet skis",
+      "fr": " jet skis",
+      "pt": " jet skis",
+      "it": " moto d’acqua",
+      "de": " Jetskis"
+    },
+    "Capacidad máxima: ": {
+      "en": "Maximum capacity: ",
+      "fr": "Capacité maximale : ",
+      "pt": "Capacidade máxima: ",
+      "it": "Capacità massima: ",
+      "de": "Höchstens: "
+    },
+    " persona": {
+      "en": " person",
+      "fr": " personne",
+      "pt": " pessoa",
+      "it": " persona",
+      "de": " Person"
+    },
+    " personas": {
+      "en": " people",
+      "fr": " personnes",
+      "pt": " pessoas",
+      "it": " persone",
+      "de": " Personen"
+    },
+    "Máximo ": {
+      "en": "Up to ",
+      "fr": "Jusqu’à ",
+      "pt": "Até ",
+      "it": "Fino a ",
+      "de": "Bis zu "
+    },
+    " personas en las unidades que elegiste.": {
+      "en": " people in the vehicles you chose.",
+      "fr": " personnes dans les véhicules choisis.",
+      "pt": " pessoas nos veículos que você escolheu.",
+      "it": " persone nei veicoli scelti.",
+      "de": " Personen in den gewählten Fahrzeugen."
+    },
+    "Ya elegiste las 5.": {
+      "en": "You have chosen all 5.",
+      "fr": "Vous avez choisi les 5.",
+      "pt": "Você já escolheu as 5.",
+      "it": "Le hai scelte tutte e 5.",
+      "de": "Sie haben alle 5 gewählt."
+    },
+    "Queda 1 disponible.": {
+      "en": "1 available.",
+      "fr": "Il en reste 1.",
+      "pt": "Resta 1 disponível.",
+      "it": "Ne resta 1 disponibile.",
+      "de": "Noch 1 verfügbar."
+    },
+    "Quedan 2 disponibles.": {
+      "en": "2 available.",
+      "fr": "Il en reste 2.",
+      "pt": "Restam 2 disponíveis.",
+      "it": "Ne restano 2 disponibili.",
+      "de": "Noch 2 verfügbar."
+    },
+    "Quedan 3 disponibles.": {
+      "en": "3 available.",
+      "fr": "Il en reste 3.",
+      "pt": "Restam 3 disponíveis.",
+      "it": "Ne restano 3 disponibili.",
+      "de": "Noch 3 verfügbar."
+    },
+    "Quedan 4 disponibles.": {
+      "en": "4 available.",
+      "fr": "Il en reste 4.",
+      "pt": "Restam 4 disponíveis.",
+      "it": "Ne restano 4 disponibili.",
+      "de": "Noch 4 verfügbar."
+    },
+    "Hay 5 disponibles.": {
+      "en": "5 available.",
+      "fr": "5 disponibles.",
+      "pt": "Há 5 disponíveis.",
+      "it": "5 disponibili.",
+      "de": "5 verfügbar."
+    },
+    "Desde Santo Domingo el mínimo es de 6 pasajeros de pago.": {
+      "en": "From Santo Domingo the minimum is 6 paying passengers.",
+      "fr": "Depuis Saint-Domingue, le minimum est de 6 passagers payants.",
+      "pt": "Saindo de Santo Domingo, o mínimo é de 6 passageiros pagantes.",
+      "it": "Da Santo Domingo il minimo è di 6 passeggeri paganti.",
+      "de": "Ab Santo Domingo sind mindestens 6 zahlende Gäste nötig."
+    },
+    "Te recogemos a las ": {
+      "en": "We pick you up at ",
+      "fr": "Nous venons vous chercher à ",
+      "pt": "Buscamos você às ",
+      "it": "Ti veniamo a prendere alle ",
+      "de": "Wir holen Sie ab um "
+    },
+    "Tu turno": {
+      "en": "Your time slot",
+      "fr": "Votre créneau",
+      "pt": "Seu turno",
+      "it": "Il tuo turno",
+      "de": "Ihr Zeitfenster"
+    },
+    "Primer turno": {
+      "en": "First slot",
+      "fr": "Premier créneau",
+      "pt": "Primeiro turno",
+      "it": "Primo turno",
+      "de": "Erstes Zeitfenster"
+    },
+    "Segundo turno": {
+      "en": "Second slot",
+      "fr": "Deuxième créneau",
+      "pt": "Segundo turno",
+      "it": "Secondo turno",
+      "de": "Zweites Zeitfenster"
+    },
+    "Tercer turno": {
+      "en": "Third slot",
+      "fr": "Troisième créneau",
+      "pt": "Terceiro turno",
+      "it": "Terzo turno",
+      "de": "Drittes Zeitfenster"
+    },
+    "¿Qué turno prefieres?": {
+      "en": "Which time slot do you prefer?",
+      "fr": "Quel créneau préférez-vous ?",
+      "pt": "Qual turno você prefere?",
+      "it": "Quale turno preferisci?",
+      "de": "Welches Zeitfenster bevorzugen Sie?"
     }
   }
 }

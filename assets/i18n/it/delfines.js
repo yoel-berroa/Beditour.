@@ -23,7 +23,8 @@
  const qtyInputs=[0,1,2,3,4].map(i=>$('q'+i)),names=qtyInputs.map(i=>i.labels[0].firstChild.textContent);
  const clock=t=>{const [h,m]=String(t).split(':');return (h%12||12)+':'+m+(h<12?' AM':' PM')};
  const pickupTime=([time])=>pick+' '+clock(time);
- const slotName=n=>n==='B'?"Turno unico":shift+' '+n;
+ const slotNames={1:"Primo turno",3:"Secondo turno",5:"Terzo turno"};
+ const slotName=(n,slots)=>n==='B'||slots&&Object.keys(slots).length===1?"Turno unico":slotNames[n]||shift+' '+n;
  const routeOrigin=r=>r?.zone==='Bayahibe'?'Bayahibe':'Punta Cana';
  const tokenRE=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
  let track=new URLSearchParams(location.hash.slice(1)).get('solicitud'),last,locked=false;
@@ -34,7 +35,7 @@
   $('df-state').textContent='…';
   try{
    const r=await api({action,track,rev:offer?.rev,slot:offer?.offer}),d=r.details;
-   const turn=n=>slotName(n)+' · '+pickupTime(d.route.slots[n]);
+   const turn=n=>slotName(n,d.route.slots)+' · '+pickupTime(d.route.slots[n]);
    $('df-state').textContent=r.reference+' · '+(d.state==='proposed'&&d.offer_date?(r.paid?paidDay:newDay):r.paid?paidLabels[d.state]:d.method==='cash'?cashLabels[d.state]:d.state==='requested'?unpaid:labels[d.state]);
    $('df-details').textContent=[r.date.split('-').reverse().join('/'),r.hotel+' · '+d.route.meeting,
     turn(d.final||d.requested),d.route.schedule_review&&d.state!=='confirmed'&&"Orario precedente da verificare con la nuova tabella; sarà confermato prima del pagamento.",d.offer&&[alt,d.offer_date&&d.offer_date.split('-').reverse().join('/'),turn(d.offer)].filter(Boolean).join(' · '),
@@ -71,6 +72,24 @@
  gallery.onscroll=()=>$('photo').textContent=(1+Math.round(gallery.scrollLeft/gallery.clientWidth))+' / 10';
  const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\bhotel\b/g,'').replace(/[^a-z0-9]+/g,' ').trim();
  let routes={},selected='',current='',sending=false;
+ const origins=Array.from(document.querySelectorAll('input[name="bf-origin"]')),fromBay=()=>origins.find(o=>o.checked)?.value==='Bayahibe';
+ const bayExtra=()=>Object.values(routes).find(r=>r.zone==='Bayahibe')?.supplement||0;
+ const zoneNote=zone=>document.querySelectorAll('[data-bf-zone]').forEach(n=>{n.hidden=n.dataset.bfZone!==zone});
+ // Al elegir turno se dice la hora de recogida de ese hotel.
+ function pickNote(){
+  const route=routes[current],pair=route?.slots[selected];
+  $('df-pick').hidden=!pair;
+  if(pair)$('df-pick').textContent="Ti veniamo a prendere alle "+clock(pair[0])+' · '+current+' · '+route.meeting;
+ }
+ for(const o of origins)o.onchange=()=>{
+  zoneNote('');
+  if(current&&(routes[current].zone==='Bayahibe')!==fromBay()){hotel.value='';showHotel()}
+  price();
+ };
+ $('bt-start').onclick=()=>{
+  if(!price()){$('bf-need').textContent="Indica in quanti siete.";return}
+  $('bf-need').textContent='';$('df-rest').hidden=false;$('df-rest').scrollIntoView({behavior:'smooth',block:'start'});
+ };
  function showHotel(){
   const query=clean(hotel.value),names=Object.keys(routes),name=names.find(h=>[h,...(routes[h].aliases||[])].some(a=>clean(a)===query));
   $('matches').replaceChildren();hotel.setCustomValidity(name?'':choose);
@@ -80,25 +99,28 @@
   }
   if(name===current)return;
   current=name;selected='';$('slots').replaceChildren();
+  if(name){const zone=routes[name].zone==='Bayahibe'?'Bayahibe':'Punta Cana',card=origins.find(o=>o.value===zone);zoneNote(card.checked?'':zone);card.checked=true}
   date.disabled=$('day-open').disabled=!name;$('day-help').hidden=!!name;
   $('meeting').textContent=name?routes[name].zone+' · '+routes[name].meeting:choose;
   $('route-notice').textContent=name?(routes[name].zone==='Bayahibe'?"Bayahibe: lunedì e giovedì. Supplemento incluso nel totale.":routes[name].schedule_review?"Orario precedente da verificare con la nuova tabella; sarà confermato prima del pagamento.":''):'';
+  $('df-turn').textContent=name&&Object.keys(routes[name].slots).length===1?"Il tuo turno":"Quale turno preferisci?";
   if(!name){$('slots').textContent=choose;checkDay();price();return}
   for(const [n,pair] of Object.entries(routes[name].slots)){
    const label=document.createElement('label'),input=document.createElement('input'),txt=document.createElement('div'),hint=document.createElement('small');
    input.type='radio';input.name='turn';input.value=n;input.required=true;
-   input.onchange=()=>{selected=n};txt.textContent=slotName(n);hint.textContent=pickupTime(pair);
+   input.onchange=()=>{selected=n;pickNote()};txt.textContent=slotName(n,routes[name].slots);hint.textContent=pickupTime(pair);
    txt.append(hint);label.append(input,txt);$('slots').append(label);
   }
   checkDay();price();
  }
  hotel.oninput=showHotel;
  const qty=()=>qtyInputs.map(el=>el.valueAsNumber||0);
- const unitRates=()=>{const t=routes[current]?.supplement||0;return [120+t,120+t,200+t,35+t,0]};
+ const unitRates=()=>{const t=current?routes[current].supplement||0:fromBay()?bayExtra():0;return [120+t,120+t,200+t,35+t,0]};
  const totalQuote=()=>qty().reduce((sum,n,i)=>sum+n*unitRates()[i],0);
  function price(){
   const q=qty(),n=q.reduce((a,b)=>a+b,0),unit=unitRates(),total=totalQuote();
   for(let i=0;i<4;i++)$('q'+i).labels[0].querySelector('small').textContent=money(unit[i]);
+  if(total>0)$('bf-need').textContent='';
   $('people').textContent=n;$('sum').textContent=money(total);
   qtyInputs.forEach(el=>{el.previousElementSibling.disabled=el.valueAsNumber<=0;el.nextElementSibling.disabled=n>=1000});
   return n<=1000&&total>0;
@@ -120,6 +142,9 @@
   const wrongDay=!!date.value&&offDay(date.value),invalid=!!date.value&&(closed(date.value)||wrongDay);
   for(const input of $('slots').querySelectorAll('input')){input.disabled=invalid;if(invalid)input.checked=false}
   if(invalid)selected='';
+  // Un solo turno: se marca solo.
+  else{const only=$('slots').querySelectorAll('input');if(only.length===1){only[0].checked=true;selected=only[0].value}}
+  pickNote();
   date.setCustomValidity(invalid?wrongDay?onlyDays.replace(/[^.]*:$/,'').trim():badDate:'');$('error').textContent='';
   // El aviso va junto a la fecha. Si el hotel no tiene salida ese día, se ofrecen las próximas fechas válidas.
   const notice=$('day-notice');notice.hidden=!invalid;notice.textContent=invalid?wrongDay?onlyDays:badDate:'';
@@ -176,7 +201,7 @@
   const phone=window.beditoursPhone?.()||'';
   if(!phone||$('name').value.trim().split(/\s+/).length<2){$('error').textContent="Verifica nome, cognome e WhatsApp.";return}
   const body={origin:routeOrigin(routes[current]),quote_version:'dolphin-2026-12-21-v3',expected_total:totalQuote(),excursion_date:date.value,pickup:current,slot:selected,qty:qty(),payment_method:$('method').value,
-   customer_name:$('name').value.trim(),whatsapp:phone,email:$('email').value.trim(),whatsapp_opt_in:$('wa').checked,contact:$('wa').checked?'whatsapp':'email',notes:'Idioma: '+lang,website:$('site').value};
+   customer_name:$('name').value.trim(),whatsapp:phone,email:$('email').value.trim(),whatsapp_opt_in:true,contact:'whatsapp',notes:'Idioma: '+lang,website:$('site').value};
   const signature=JSON.stringify(body);
   if(last?.signature!==signature)last={signature,id:crypto.randomUUID()};
   sending=true;$('fields').disabled=true;$('error').textContent='…';

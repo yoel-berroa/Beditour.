@@ -42,11 +42,12 @@ with sync_playwright() as pw:
  gallery.evaluate('(g)=>g.scrollLeft=g.scrollWidth')
  assert gallery.evaluate('(g)=>g.scrollLeft>0')
  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
- assert page.locator('#total').inner_text()=='Total: US$105'
- page.select_option('#origin','Bayahibe')
+ assert page.locator('#total').inner_text()=='Total: US$210'
+ page.check('input[name="bf-origin"][value=Bayahibe]')
+ page.click('[data-group=adult][data-delta="-1"]')
  page.click('[data-group=child][data-delta="1"]')
  page.click('[data-group=baby][data-delta="1"]')
- assert page.locator('#total').inner_text()=='Total: US$175'
+ assert page.locator('#total').inner_text()=='Total: US$205'
  page.click('#bt-start')
  page.wait_for_function("document.body.innerText.includes('Cierre el día anterior')")
  page.locator('[data-salidas] button').first.click()

@@ -196,7 +196,7 @@
   // «¿Cómo nos encontraste?» y la habitación son opcionales y van aparte de los datos que identifican la solicitud.
   window.beditoursFound = () => {
     const room=form.querySelector('input[name="room"]')?.value.trim(),extra=room?{room}:{};
-    const via=form.querySelector('input[name="found_via"]:checked')?.value;
+    const via=form.querySelector('select[name="found_via"]')?.value;
     if(!via)return extra;
     const note=via==='other'?form.querySelector('input[name="found_note"]').value.trim():'';
     return {...extra,found_via:via,...(note?{found_note:note}:{})};

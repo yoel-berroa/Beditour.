@@ -1,0 +1,67 @@
+/* Formulario de reserva por pasos: primero lo que decide el precio, luego el resto. Común a todas las excursiones. */
+#saona.bf{border:0;background:none;padding:0;margin:16px 0}
+.bf-card{background:#fff;border:1px solid #d5e4e0;border-radius:18px;padding:16px;margin:0 0 14px;min-width:0;box-sizing:border-box}
+.bf-card>.bf-step{margin:0 0 12px;font-size:18px;line-height:1.3;letter-spacing:0;color:#143b40;font-weight:750}
+.bf-card>:last-child{margin-bottom:0}
+.bf-card p.bf-hint{margin:6px 0 0;font-size:14px;line-height:1.45;color:#486765}
+.bf-options{display:grid;gap:10px;border:0;padding:0;margin:0;min-width:0}
+#saona .bf-opt,.bf-opt{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;box-sizing:border-box;margin:0;padding:12px 14px;border:2px solid #d5e4e0;border-radius:14px;background:#fff;color:#143b40;font-size:16px;font-weight:650;line-height:1.35;cursor:pointer}
+.bf-opt small{font-size:14px;font-weight:400;color:#486765}
+#saona .bf-opt input,.bf-opt input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;opacity:0;cursor:pointer}
+#saona .bf-opt:has(input:checked),.bf-opt:has(input:checked){border-color:#075c57;background:#e7f4ee}
+.bf-opt:has(:focus-visible),.bf .buggy-unit:has(a:focus-visible){outline:3px solid #168c82;outline-offset:2px}
+#saona .bf-own{display:flex;align-items:center;gap:10px;min-height:44px;margin:8px 0 0;font-size:15px;cursor:pointer}
+#saona .bf-own input{width:22px;height:22px;min-height:0;margin:0;padding:0;flex:none;accent-color:#075c57}
+.bf-note,.bf-left{background:#e7f4ee;border-radius:12px;padding:12px 14px;margin:12px 0 0;font-size:15px;line-height:1.5;color:#143b40}
+.bf-left{margin:0 0 12px}
+.bf-card [hidden],.bf-card[hidden]{display:none!important}
+#saona .bf-total{background:#075c57;color:#fff;border-radius:18px;padding:18px 16px;margin:0 0 14px}
+#saona .bf-total p{margin:6px 0 0;font-size:15px;line-height:1.45;color:#dcefeb;background:none;padding:0}
+#saona .bf-total p:empty{display:none}
+#saona .bf-total #total{margin:0;font-size:28px;line-height:1.2;letter-spacing:-.4px;color:#fff}
+#saona .bf-total #units{font-size:16px;font-weight:650;color:#fff}
+#saona .bf-total #bt-start,#saona .bf-total #reserve{display:block;width:100%;box-sizing:border-box;min-height:54px;margin:14px 0 0;padding:14px;border:0;border-radius:14px;background:#fff;color:#075c57;font-size:18px;font-weight:750;text-align:center}
+#saona .bf-total #bt-start[hidden]{display:none!important}
+#saona .bf-total #bf-need{color:#ffe2a8;font-weight:650}
+#saona .bf-total #quote{display:block;width:auto;min-height:44px;margin:6px auto 0;padding:8px 12px;border:0;background:none!important;color:#dcefeb!important;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.bf-total :focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+#saona .quote-rows{border:0}
+.bf .quote-row{min-height:0;padding:10px 0}
+.bf .quote-group{flex-direction:column;align-items:flex-start;gap:2px}
+.bf .buggy-units{grid-template-columns:minmax(0,1fr)!important}
+.bf .buggy-unit{flex-direction:row;align-items:center;gap:14px;padding:10px;border:2px solid #d5e4e0;border-radius:14px;overflow:visible}
+.bf .buggy-unit.on{border-color:#075c57}
+.bf .buggy-unit>a{flex:0 0 128px;border-radius:10px;overflow:hidden}
+.bf .buggy-unit img{width:128px;height:104px;aspect-ratio:auto}
+.bf .buggy-unit-info{padding:0;min-width:0}
+.bf .buggy-unit .quantity-control{margin-top:6px}
+@media(min-width:700px){.bf .buggy-units{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+#saona.bf .bt-dest,#saona.bf .group-picker,#saona.bf .sam-versions{margin:0}
+/* Panel de reserva */
+.bt-panel.bf{background:none;border:0;padding:0}
+.bt-panel.bf .bt-fields{margin-top:0}
+.bt-panel.bf h2,.bf-form>h2{margin:0 0 14px;font-size:22px;letter-spacing:-.3px}
+.bt-panel.bf .bf-card label,.bf-form .bf-card label{min-width:0}
+.bt-panel.bf #bt-receipt{background:#fff;border:1px solid #dce8e5;border-radius:18px;padding:16px}
+.bf-card select{width:100%;min-height:48px;box-sizing:border-box;margin-top:6px;padding:11px 12px;border:1px solid #a2bfba;border-radius:10px;background:#fff;color:#143b40;font:400 16px system-ui}
+.bf-card .bt-payment,.bf-card .payment-options{margin-top:0}
+.bf-turno{border:0;padding:0;margin:0;min-width:0;display:grid;gap:10px}
+.bf-turno .bf-later{display:none;margin:2px 0 0}
+.bf-turno:has(input:checked) .bf-later:not([hidden]){display:block}
+.bf-turno .turno-txt{display:flex;flex-direction:column;gap:2px;font-weight:650}
+.bf-turno .turno-txt span{font-size:15px;font-weight:400;color:#486765}
+.bf-pay{display:none}
+.bt-payment:has([value=cash]:checked)~.bf-pay-cash,.bt-payment:has([value=card]:checked)~.bf-pay-link,.bt-payment:has([value=paypal]:checked)~.bf-pay-link{display:block}
+.bf-found input{display:none;width:100%;min-height:47px;box-sizing:border-box;margin-top:8px;padding:11px 12px;border:1px solid #a2bfba;border-radius:10px;font:400 16px system-ui}
+.bf-found:has([value=other]:checked) input{display:block}
+.bf-found{display:block;font-size:14px;font-weight:650}
+@media(max-width:350px){.bf .buggy-unit>a{flex-basis:96px}.bf .buggy-unit img{width:96px;height:84px}}
+#saona.bf [hidden],.bf-form [hidden]{display:none!important}
+#saona.bf .bf-total #passengers,#saona.bf .bf-total #minimum,#saona.bf .bf-total #taxi{margin:6px 0 0;padding:0;background:none;color:#dcefeb;font-size:15px}
+#saona.bf .sam-versions label,#saona.bf .bt-dest label{margin:0}
+#saona.bf .group-picker .tier-list{margin-top:0}
+.bf-card .sal-field label{font-size:14px;font-weight:650;color:#143b40}
+.bf-card .sal-input input{display:block;width:100%;box-sizing:border-box;min-height:47px;margin-top:6px;padding:12px 48px 12px 12px;border:1px solid #a2bfba;border-radius:10px;background:#fff;color:#143b40;font:400 16px system-ui}
+.bt-panel.bf .bf-note{color:#143b40;font-weight:400}
+.bt-panel.bf #jet-zone,.bt-panel.bf #bt-mode{color:#143b40;font-weight:400;font-size:15px;line-height:1.5}
+.booking-section.bf #booking-form{border:0;padding:0;background:none;box-shadow:none}

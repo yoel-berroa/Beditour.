@@ -16,7 +16,7 @@
   }
   function buttonText(){
     if(boat&&directDay())return "Prenota e paga il 40%";
-    if(boat||jet)return "Richiedi disponibilità";
+    if(boat||jet)return "Invia richiesta";
     const method=form.querySelector('input[name="payment_method"]:checked')?.value;
     return method==='card'?"Prenota e paga con carta":method==='paypal'?"Prenota e continua su PayPal":"Conferma prenotazione";
   }
@@ -26,6 +26,14 @@
   const api='https://hgiiutdstgqdorvdoyww.supabase.co/functions/v1/create-reservation';
   const usd=n=>'US$'+n.toLocaleString('en-US');
   let busy=false,done=false,last=null;
+  // Personas: solo se ofrecen las que caben en el grupo o en las unidades elegidas.
+  function fillPeople(low,high){
+    const range=low+'-'+high;if(people.dataset.range===range)return;
+    const kept=people.value;people.dataset.range=range;
+    people.replaceChildren(people.options[0]);
+    for(let n=low;n<=high;n++)people.add(new Option(n,n));
+    people.value=Number(kept)>=low&&Number(kept)<=high?kept:'';
+  }
   const controls=$('saona');
   const quote=()=>{
     const q=calc();
@@ -34,21 +42,22 @@
     if(boat){
       const index=Array.from(document.querySelectorAll('input[name="group-size"]')).findIndex(o=>o.checked);
       const tier=tiers[index];
-      if(!tier)return {valid:false,info};
+      if(!tier||!form.elements.destino.value)return {valid:false,info};
       const [low,high]=tier;
-      people.min=low;people.max=high;people.placeholder="Tra "+low+' y '+high;
+      fillPeople(low,high);
       $('bt-range').textContent="Gruppo selezionato di "+low+" a "+high+" persone, neonati inclusi.";
-      info.group_size=people.valueAsNumber;
+      info.group_size=Number(people.value);
       info.hotel_zone=$('zone').value.trim();
       detail="Gruppo di "+low+" a "+high+" persone · Imbarco a Bayahíbe";
     }else if(buggy){
-      valid=q.ok;
-      Object.assign(info,{group_size:people.valueAsNumber,buggy_shift:Number(q.turno),buggy_double:q.vehicles.double,buggy_family:q.vehicles.family,buggy_kayo:q.vehicles.kayo,buggy_kayo_family:q.vehicles.kayo_family,buggy_atv:q.vehicles.atv});
-      detail="Turno "+(q.turno?q.turno+' · '+q.range:"da scegliere")+" · Veicoli: "+(q.list||'0');
+      valid=q.ok;fillPeople(q.count||1,q.seats||1);
+      $('bt-range').textContent=q.ok?"Fino a "+q.seats+" persone nei veicoli scelti.":'';
+      Object.assign(info,{group_size:Number(people.value),buggy_shift:Number(q.turno),buggy_double:q.vehicles.double,buggy_family:q.vehicles.family,buggy_kayo:q.vehicles.kayo,buggy_kayo_family:q.vehicles.kayo_family,buggy_atv:q.vehicles.atv});
+      detail=(q.turno?"Turno "+q.turno+' · '+q.range+' · ':'')+(q.list||'0');
     }else if(jet){
       valid=q.ok;
       Object.assign(info,{jetski_shift:Number(q.turno),jetski_single:q.units.single,jetski_double:q.units.double});
-      detail="Turno "+(q.range||"da scegliere")+' · '+(q.list||'0')+" · Persone: "+q.people;
+      detail=(q.range?"Turno "+q.range+' · ':'')+(q.list||'0')+" · Persone: "+q.people;
     }else{
       valid=q.valid;
       Object.assign(info,{adults:counts.adult,children:counts.child,infants:counts.baby});
@@ -61,26 +70,29 @@
     if(busy||done)return;
     if(boat){explain();submit.textContent=buttonText()}
     const {valid}=quote();
-    start.disabled=!valid;submit.disabled=!valid||date.validity.customError;
-    $('bt-status').textContent=valid?'':(jet?"Scegli un turno e almeno una moto d’acqua qui sopra.":buggy?"Scegli un turno e almeno un veicolo.":"Verifica il numero di passeggeri.");
+    if(valid)$('bf-need').textContent='';
+    submit.disabled=!valid||date.validity.customError;
+    $('bt-status').textContent=valid?'':need();
+  }
+  // Qué falta en el primer paso.
+  function need(){
+    if(jet)return "Scegli almeno una moto d’acqua.";
+    if(buggy)return "Scegli almeno un veicolo.";
+    if(boat)return form.elements.destino.value?"Scegli la dimensione del tuo gruppo.":"Scegli l’isola.";
+    if(tour==='samana'&&!document.querySelector('input[name="sam-version"]:checked'))return "Scegli quando vieni.";
+    return "Indica in quanti siete.";
   }
   function show(){
+    if(!done&&!quote().valid){$('bf-need').textContent=need();return}
     panel.hidden=false;
     if(!done){
-      if(boat&&!form.contains(pickup)){
-        const fields=$('bt-fields');
-        const parts=[date.closest('[data-salidas]'),pickup.closest('label'),$('zone').closest('label')];
-        fields.prepend(...parts);
-        pickup.required=true;pickup.minLength=2;pickup.maxLength=200;
-        $('zone').maxLength=120;
-      }
       date.min=today();date.required=true;update();
     }
     panel.scrollIntoView({behavior:'smooth',block:'start'});
   }
   start.addEventListener('click',show);
   {date.addEventListener('input',update);date.addEventListener('change',update)}
-  controls.addEventListener('change',update);
+  controls.addEventListener('change',update);form.addEventListener('change',update);
   controls.querySelectorAll('.qty-btn,.vehicle-btn').forEach(button=>button.addEventListener('click',update));
   form.addEventListener('submit',async event=>{
     event.preventDefault();
@@ -91,7 +103,7 @@
     const data=new FormData(form);
     const body={...info,invite:window.bookingInvite(),customer_name:$('bt-name').value.trim(),excursion_date:date.value,pickup:pickup.value.trim(),
       email:$('bt-email').value.trim(),whatsapp:window.beditoursPhone ? window.beditoursPhone() : $('bt-phone').value.replace(/[\s().-]/g,''),
-      notes:'Idioma: '+data.get('notice_lang')+(window.btTransportNote?window.btTransportNote():''),transport:window.btTransport?window.btTransport():undefined,whatsapp_opt_in:$('bt-wa').checked,contact:$('bt-wa').checked?'whatsapp':'email', payment_method:boat?'request':data.get('payment_method'),website:data.get('website')};
+      notes:'Idioma: '+data.get('notice_lang')+(window.btTransportNote?window.btTransportNote():''),transport:window.btTransport?window.btTransport():undefined,whatsapp_opt_in:true,contact:'whatsapp', payment_method:boat?'request':data.get('payment_method'),website:data.get('website')};
     // Zonas sin recogida: el cliente recibe el punto de encuentro como lugar y su hotel queda en las observaciones.
     const meeting=window.btMeeting?.(data.get('notice_lang'));
     if(meeting){body.notes=body.notes.replace('\nTransporte: recogida en el hotel.','\nTransporte: punto de encuentro, sin recogida en el hotel.')+'\nHotel del cliente: '+body.pickup;body.pickup=meeting}
