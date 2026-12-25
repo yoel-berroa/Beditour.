@@ -92,6 +92,7 @@ with sync_playwright() as pw:
   assert page.input_value('#hotel')=='Majestic Mirage',page.input_value('#hotel')
   for i,n in enumerate(d['qty']):page.fill('#q'+str(i),str(n))
   assert page.locator('#slots').inner_text().count(':')==3
+  if not lang:assert [page.inner_text('#slots').count('Turno '+n) for n in '135']==[1,1,1]
   assert '9:50 AM' in page.inner_text('#slots') and '12:20 PM' in page.inner_text('#slots')
   page.check('#slots input[value="3"]')
   assert page.inner_text('#sum')=='US$475' and page.inner_text('#people')=='6'

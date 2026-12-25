@@ -23,8 +23,8 @@
  const qtyInputs=[0,1,2,3,4].map(i=>$('q'+i)),names=qtyInputs.map(i=>i.labels[0].firstChild.textContent);
  const clock=t=>{const [h,m]=String(t).split(':');return (h%12||12)+':'+m+(h<12?' AM':' PM')};
  const pickupTime=([time])=>pick+' '+clock(time);
- const slotNames={1:"First slot",3:"Second slot",5:"Third slot"};
- const slotName=(n,slots)=>n==='B'||slots&&Object.keys(slots).length===1?"Single slot":slotNames[n]||shift+' '+n;
+ // Los números de turno son los de las hojas de Dolphin Explorer (1, 3 y 5).
+ const slotName=n=>n==='B'?"Single slot":shift+' '+n;
  const routeOrigin=r=>r?.zone==='Bayahibe'?'Bayahibe':'Punta Cana';
  const tokenRE=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
  let track=new URLSearchParams(location.hash.slice(1)).get('solicitud'),last,locked=false;
@@ -35,7 +35,7 @@
   $('df-state').textContent='…';
   try{
    const r=await api({action,track,rev:offer?.rev,slot:offer?.offer}),d=r.details;
-   const turn=n=>slotName(n,d.route.slots)+' · '+pickupTime(d.route.slots[n]);
+   const turn=n=>slotName(n)+' · '+pickupTime(d.route.slots[n]);
    $('df-state').textContent=r.reference+' · '+(d.state==='proposed'&&d.offer_date?(r.paid?paidDay:newDay):r.paid?paidLabels[d.state]:d.method==='cash'?cashLabels[d.state]:d.state==='requested'?unpaid:labels[d.state]);
    $('df-details').textContent=[r.date.split('-').reverse().join('/'),r.hotel+' · '+d.route.meeting,
     turn(d.final||d.requested),d.route.schedule_review&&d.state!=='confirmed'&&"Previous pickup time awaiting comparison with the new schedule; it will be confirmed before payment.",d.offer&&[alt,d.offer_date&&d.offer_date.split('-').reverse().join('/'),turn(d.offer)].filter(Boolean).join(' · '),
@@ -108,7 +108,7 @@
   for(const [n,pair] of Object.entries(routes[name].slots)){
    const label=document.createElement('label'),input=document.createElement('input'),txt=document.createElement('div'),hint=document.createElement('small');
    input.type='radio';input.name='turn';input.value=n;input.required=true;
-   input.onchange=()=>{selected=n;pickNote()};txt.textContent=slotName(n,routes[name].slots);hint.textContent=pickupTime(pair);
+   input.onchange=()=>{selected=n;pickNote()};txt.textContent=slotName(n);hint.textContent=pickupTime(pair);
    txt.append(hint);label.append(input,txt);$('slots').append(label);
   }
   checkDay();price();
