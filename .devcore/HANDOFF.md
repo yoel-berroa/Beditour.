@@ -1,8 +1,8 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-25T08:41:32-04:00
+- Fecha: 2026-12-25T08:43:42-04:00
 - Rama: main
-- Último commit base verificado: `fe83ac694d5f72a1c0ee3027e537673517dabaa9` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Competencia y aprendizaje (orden del propietario): tablas bt_growth.rivals, rival_gaps y rival_reports, medición automática de cada cambio, aviso semanal y /competencia en el bot. Primer análisis: 13 búsquedas. Primeras mejoras: título, descripción y preguntas frecuentes en Samaná (seis idiomas) y «dune buggy» en el título inglés de Buggy. Falta crear la tarea semanal (pendiente del visto bueno del propietario) y ver el primer resultado medido (desde el 25-ene).
+- Último commit base verificado: `226b595420c48c8fb73879ba0d6329642e7d186d` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Competencia y aprendizaje (orden del propietario): tablas bt_growth.rivals, rival_gaps y rival_reports, medición automática de cada cambio, aviso semanal y /competencia en el bot. Primer análisis: 13 búsquedas. Primeras mejoras: título, descripción y preguntas frecuentes en Samaná (seis idiomas) y «dune buggy» en el título inglés de Buggy. Tarea semanal creada con el visto bueno del propietario: martes 14:42 RD, primera el 29-dic. Falta ver el primer resultado medido (desde el 25-ene).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
 - Archivos modificados: .devcore/CHANGELOG.md, .devcore/TASKS.json
@@ -12,4 +12,4 @@
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
 - Siguiente acción exacta: Tras la primera reserva real, comprobar found_via, el aviso de Telegram y /canales. El primer resumen semanal sale el lunes 28-dic a las 8:00.
 - Archivos de continuación: telefono.js, supabase/functions/create-reservation/index.ts, .github/beditours-notifications/canales.ts, tests/como-nos-encontro.mjs, tests/canales.mjs
-- Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-05: Falta GA4 (no conectado). Search Console, Cloudflare y Bing ya dan datos reales; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal; GSC-BRAND: Sin revisión jurídica profesional; Google no ha emitido confirmación independiente de revisión de marca; PAGO-RETENIDO: Hace falta un pago real; SEO-COMPETENCIA: La tarea programada del martes espera el visto bueno del propietario
+- Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-05: Falta GA4 (no conectado). Search Console, Cloudflare y Bing ya dan datos reales; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal; GSC-BRAND: Sin revisión jurídica profesional; Google no ha emitido confirmación independiente de revisión de marca; PAGO-RETENIDO: Hace falta un pago real

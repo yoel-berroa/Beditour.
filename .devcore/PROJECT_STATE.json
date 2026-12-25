@@ -1,9 +1,9 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-25T08:41:32-04:00",
+  "updated_at": "2026-12-25T08:43:42-04:00",
   "rama": "main",
-  "baseline_commit": "fe83ac694d5f72a1c0ee3027e537673517dabaa9",
-  "ultimo_avance": "Competencia y aprendizaje (orden del propietario): tablas bt_growth.rivals, rival_gaps y rival_reports, medición automática de cada cambio, aviso semanal y /competencia en el bot. Primer análisis: 13 búsquedas. Primeras mejoras: título, descripción y preguntas frecuentes en Samaná (seis idiomas) y «dune buggy» en el título inglés de Buggy. Falta crear la tarea semanal (pendiente del visto bueno del propietario) y ver el primer resultado medido (desde el 25-ene).",
+  "baseline_commit": "226b595420c48c8fb73879ba0d6329642e7d186d",
+  "ultimo_avance": "Competencia y aprendizaje (orden del propietario): tablas bt_growth.rivals, rival_gaps y rival_reports, medición automática de cada cambio, aviso semanal y /competencia en el bot. Primer análisis: 13 búsquedas. Primeras mejoras: título, descripción y preguntas frecuentes en Samaná (seis idiomas) y «dune buggy» en el título inglés de Buggy. Tarea semanal creada con el visto bueno del propietario: martes 14:42 RD, primera el 29-dic. Falta ver el primer resultado medido (desde el 25-ene).",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
     ".devcore/TASKS.json"
