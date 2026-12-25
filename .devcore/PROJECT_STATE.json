@@ -1,14 +1,26 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-24T19:11:25-04:00",
+  "updated_at": "2026-12-24T20:16:37-04:00",
   "rama": "main",
-  "baseline_commit": "f81064c8caebbc2a056a4c901153d3bac5e04b83",
-  "ultimo_avance": "Añadido al repositorio el registro de los canales de IA de «¿Cómo nos encontraste?», ya aplicado en la base. tests/como-nos-encontro.mjs vuelve a pasar. Primera solicitud de jet ski recibida por la web, con sus tres avisos aceptados; falta la respuesta del propietario.",
+  "baseline_commit": "1d348f80df5eed00d27293b4f4d2deb07e2efe2c",
+  "ultimo_avance": "Título visible del jet ski: «Jet ski en Cañitas desde Punta Cana» en la ficha y la portada, seis idiomas. El nombre interno de la excursión no cambia.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
-    "supabase/migrations/20261224154805_beditours_canales_ia.sql"
+    "de/index.html",
+    "de/jet-ski-punta-cana.html",
+    "en/index.html",
+    "en/jet-ski-punta-cana.html",
+    "fr/index.html",
+    "fr/jet-ski-punta-cana.html",
+    "index.html",
+    "it/index.html",
+    "it/jet-ski-punta-cana.html",
+    "jet-ski-punta-cana.html",
+    "pt/index.html",
+    "pt/jet-ski-punta-cana.html",
+    "scripts/i18n/translations.json"
   ],
-  "cambios": "Corregidas las reservas que fallaban al guardar por el precio del transporte: Saona, Saona VIP, Catalina y Santo Domingo con recogida en Bayahibe, y Catalina,… | Nueva excursión Jet ski en Cañitas (/jet-ski-punta-cana, seis idiomas, 7 fotos y 6 videos). Single US$190 y doble US$220 por jet ski; turnos 8:00 AM y 12:00 PM… | Transporte obligatorio y sin opción por defecto en Catalina, Saona y Saona VIP, para que el cliente no pase por alto la elección recogida/muelle. Markup: quita…",
+  "cambios": "Añadido al repositorio el registro de los canales de IA de «¿Cómo nos encontraste?», ya aplicado en la base. tests/como-nos-encontro.mjs vuelve a pasar. Primer… | Corregidas las reservas que fallaban al guardar por el precio del transporte: Saona, Saona VIP, Catalina y Santo Domingo con recogida en Bayahibe, y Catalina,… | Nueva excursión Jet ski en Cañitas (/jet-ski-punta-cana, seis idiomas, 7 fotos y 6 videos). Single US$190 y doble US$220 por jet ski; turnos 8:00 AM y 12:00 PM…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "RES-ORIGEN"
