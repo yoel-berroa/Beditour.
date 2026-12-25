@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-25 · Tarjetas para compartir enlaces (WhatsApp y redes): 11 imágenes JPG de 1200×630 en assets/compartir, para inicio, guías y las 10 excursiones en los seis idiomas. Las guías sueltas siguen con su foto.
 - 2026-12-25 · Bot, visitas de la web: botón «Ayer» (día completo en hora dominicana, con el formulario de reserva de ese día).
 - 2026-12-25 · Corregido: en Delfines «Reservar ahora» no abría el formulario por un id repetido. La prueba del catálogo ahora rechaza ids repetidos.
 - 2026-12-25 · Delfines: los turnos se llaman como en la hoja (Turno 1, 3 y 5; Bayahibe, turno único).

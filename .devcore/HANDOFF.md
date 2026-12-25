@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-25T00:57:33-04:00
+- Fecha: 2026-12-25T01:31:06-04:00
 - Rama: main
-- Último commit base verificado: `f5e3455a6b9abafbe791b9a263fa746e5e7c9970` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Bot, visitas de la web: botón «Ayer» (día completo en hora dominicana, con el formulario de reserva de ese día).
+- Último commit base verificado: `73243580aa177b869e14881e8069cc457c1357b1` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Tarjetas para compartir enlaces (WhatsApp y redes): 11 imágenes JPG de 1200×630 en assets/compartir, para inicio, guías y las 10 excursiones en los seis idiomas. Las guías sueltas siguen con su foto.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/operations.ts, .github/beditours-notifications/visitas.ts, tests/control-telegram.mjs
-- Avances anteriores: Corregido: en Delfines «Reservar ahora» no abría el formulario por un id repetido. La prueba del catálogo ahora rechaza ids repetidos. | Delfines: los turnos se llaman como en la hoja (Turno 1, 3 y 5; Bayahibe, turno único). | Formulario nuevo por pasos en las 10 excursiones y seis idiomas (formulario.css, formulario.js): primero lo que decide el precio, luego total y botón, después…
+- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, buggy.html, de/barco-privado.html, de/buggy.html, de/delfines-punta-cana.html, de/guias.html, de/index.html, de/isla-catalina.html, de/isla-saona.html, de/jet-ski-punta-cana.html, de/lancha-privada.html, de/samana.html, de/santo-domingo.html, de/saona-vip-4-playas.html, … y 59 más
+- Avances anteriores: Bot, visitas de la web: botón «Ayer» (día completo en hora dominicana, con el formulario de reserva de ese día). | Corregido: en Delfines «Reservar ahora» no abría el formulario por un id repetido. La prueba del catálogo ahora rechaza ids repetidos. | Delfines: los turnos se llaman como en la hoja (Turno 1, 3 y 5; Bayahibe, turno único).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
