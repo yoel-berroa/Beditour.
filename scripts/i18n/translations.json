@@ -13364,6 +13364,27 @@
       "pt": "Nos hotéis de Bayahibe, os golfinhos são só às segundas e quintas. Escolha uma destas datas:",
       "it": "Dagli hotel di Bayahibe i delfini sono solo il lunedì e il giovedì. Scegli una di queste date:",
       "de": "Ab Hotels in Bayahibe gibt es Delfine nur montags und donnerstags. Wählen Sie eines dieser Daten:"
+    },
+    "Servicio de taxi: ": {
+      "en": "Taxi service: ",
+      "fr": "Service de taxi : ",
+      "pt": "Serviço de táxi: ",
+      "it": "Servizio taxi: ",
+      "de": "Taxiservice: "
+    },
+    "ida y vuelta, incluido en el total": {
+      "en": "round trip, included in the total",
+      "fr": "aller-retour, compris dans le total",
+      "pt": "ida e volta, incluído no total",
+      "it": "andata e ritorno, incluso nel totale",
+      "de": "hin und zurück, im Gesamtpreis enthalten"
+    },
+    "Vas por tu cuenta al muelle: te daremos el punto y la hora de encuentro.": {
+      "en": "You are going to the dock on your own: we will give you the meeting point and time.",
+      "fr": "Vous vous rendez au quai par vos propres moyens : nous vous indiquerons le lieu et l’heure du rendez-vous.",
+      "pt": "Você vai por conta própria ao cais: informaremos o ponto e o horário de encontro.",
+      "it": "Raggiungi il molo per conto tuo: ti daremo il punto e l’orario di incontro.",
+      "de": "Sie kommen selbst zum Anleger: Treffpunkt und Uhrzeit teilen wir Ihnen mit."
     }
   }
 }

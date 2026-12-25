@@ -18,12 +18,14 @@
  const applies = () => !own() && (/cap\s*cana/i.test(input.value) || window.beditoursHotelZone?.(input.value) === 'Cap Cana');
  window.btMeeting = lang => applies() ? (words[lang] || words.es)[0] + ' · ' + link : '';
 
- // Catalina y Santo Domingo con hotel en Bayahibe: el taxi recoge en el hotel y deja en este punto de encuentro.
+ // Con hotel en Bayahibe se añade un taxi: en Catalina y Santo Domingo deja en este punto de encuentro; en Saona y Saona VIP, en el muelle.
  // Mismo criterio que el cobro del taxi en la página: zona del hotel y sin ir por su cuenta.
  const taxiStop = 'https://maps.app.goo.gl/n15cuyjeB4AtaDiGA';
- const taxiWords = {"es": "Un taxi te recoge en tu hotel y te lleva al punto de encuentro, donde te reúnes con nosotros. Es ida y vuelta.", "en": "A taxi picks you up at your hotel and takes you to the meeting point, where you join us. It is a round trip.", "fr": "Un taxi vient vous chercher à votre hôtel et vous conduit au point de rencontre, où vous nous rejoignez. L’aller-retour est compris.", "pt": "Um táxi busca você no hotel e leva ao ponto de encontro, onde você se reúne conosco. É ida e volta.", "it": "Un taxi ti viene a prendere in hotel e ti porta al punto di incontro, dove ti unisci a noi. È andata e ritorno.", "de": "Ein Taxi holt Sie am Hotel ab und bringt Sie zum Treffpunkt, wo Sie uns treffen. Hin- und Rückfahrt sind enthalten."};
- const byTaxi = () => /^(isla-catalina|santo-domingo)$/.test(document.querySelector('[data-salidas]')?.dataset.salidas || '') && !own() && window.beditoursHotelZone?.(input.value) === 'Bayahibe';
- window.btTaxi = () => byTaxi() ? { note: '\nTaxi: del hotel al punto de encuentro ' + taxiStop, text: (taxiWords[document.documentElement.lang] || taxiWords.es) + ' ' + taxiStop } : null;
+ const taxiWords = {"es": ["No hacemos recogida directa en los hoteles de Bayahibe. Por eso se agrega un servicio de taxi de ida y vuelta, ya incluido en el total. Te recoge en tu hotel y te lleva al punto de encuentro, donde te reúnes con nosotros.", "No hacemos recogida directa en los hoteles de Bayahibe. Por eso se agrega un servicio de taxi de ida y vuelta, ya incluido en el total. Te recoge en tu hotel y te lleva al muelle."], "en": ["We do not pick up directly at Bayahibe hotels, so a round-trip taxi service is added, already included in the total. It picks you up at your hotel and takes you to the meeting point, where you join us.", "We do not pick up directly at Bayahibe hotels, so a round-trip taxi service is added, already included in the total. It picks you up at your hotel and takes you to the dock."], "fr": ["Nous n’assurons pas de prise en charge directe dans les hôtels de Bayahibe. Un service de taxi aller-retour est donc ajouté, déjà compris dans le total. Il vient vous chercher à votre hôtel et vous conduit au point de rencontre, où vous nous rejoignez.", "Nous n’assurons pas de prise en charge directe dans les hôtels de Bayahibe. Un service de taxi aller-retour est donc ajouté, déjà compris dans le total. Il vient vous chercher à votre hôtel et vous conduit au quai."], "pt": ["Não buscamos diretamente nos hotéis de Bayahibe. Por isso se acrescenta um serviço de táxi de ida e volta, já incluído no total. Ele busca você no hotel e leva ao ponto de encontro, onde você se reúne conosco.", "Não buscamos diretamente nos hotéis de Bayahibe. Por isso se acrescenta um serviço de táxi de ida e volta, já incluído no total. Ele busca você no hotel e leva ao cais."], "it": ["Non effettuiamo il prelievo diretto negli hotel di Bayahibe. Per questo si aggiunge un servizio di taxi andata e ritorno, già incluso nel totale. Ti viene a prendere in hotel e ti porta al punto di incontro, dove ti unisci a noi.", "Non effettuiamo il prelievo diretto negli hotel di Bayahibe. Per questo si aggiunge un servizio di taxi andata e ritorno, già incluso nel totale. Ti viene a prendere in hotel e ti porta al molo."], "de": ["Wir holen nicht direkt an den Hotels in Bayahibe ab. Deshalb kommt ein Taxi für die Hin- und Rückfahrt hinzu, das bereits im Gesamtpreis enthalten ist. Es holt Sie am Hotel ab und bringt Sie zum Treffpunkt, wo Sie uns treffen.", "Wir holen nicht direkt an den Hotels in Bayahibe ab. Deshalb kommt ein Taxi für die Hin- und Rückfahrt hinzu, das bereits im Gesamtpreis enthalten ist. Es holt Sie am Hotel ab und bringt Sie zum Anleger."]}; // [con punto de encuentro, al muelle]
+ const tour = location.pathname.split('/').pop().replace('.html', ''), meets = /^(isla-catalina|santo-domingo)$/.test(tour);
+ const taxiText = (taxiWords[document.documentElement.lang] || taxiWords.es)[meets ? 0 : 1];
+ const byTaxi = () => (meets || /^(isla-saona|saona-vip-4-playas)$/.test(tour)) && !own() && window.beditoursHotelZone?.(input.value) === 'Bayahibe';
+ window.btTaxi = () => byTaxi() ? { note: meets ? '\nTaxi: del hotel al punto de encuentro ' + taxiStop : '\nTaxi: del hotel al muelle', text: taxiText + (meets ? ' ' + taxiStop : '') } : null;
 
  const text = words[document.documentElement.lang] || words.es;
  const notice = (id, message, href) => {
@@ -35,11 +37,12 @@
  const a = document.createElement('a');
  a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = text[2];
  a.style.cssText = 'color:#075c57;font-weight:650';
- box.append(message + ' ', a);
+ box.append(message + ' ');
+ if (href) box.append(a);
  input.closest('label').after(box);
  return box;
  };
- const cap = notice('cap-cana-aviso', text[1], link), taxi = notice('taxi-aviso', taxiWords[document.documentElement.lang] || taxiWords.es, taxiStop);
+ const cap = notice('cap-cana-aviso', text[1], link), taxi = notice('taxi-aviso', taxiText, meets ? taxiStop : '');
  const refresh = () => { cap.hidden = !applies(); taxi.hidden = !byTaxi(); };
  for (const type of ['input', 'change']) input.addEventListener(type, refresh);
  document.querySelectorAll('input[name="transport"]').forEach(r => r.addEventListener('change', refresh));

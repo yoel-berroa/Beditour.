@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-24T23:26:14-04:00
+- Fecha: 2026-12-24T23:28:33-04:00
 - Rama: main
-- Último commit base verificado: `5fe3ae3eeb311088f2ae70106068e15db7fc5d11` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Catalina y Santo Domingo con hotel en Bayahibe: el taxi recoge en el hotel y deja en el punto de encuentro fijado por el propietario (enlace de Google Maps). Aviso solo con esos hoteles, pantalla final, observaciones, correo con botón y WhatsApp, seis idiomas. No sale si el cliente va por su cuenta. Falta el nombre o referencia del lugar.
+- Último commit base verificado: `6ca0499c359db65d7a065785fec2dd6d2344f9d4` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: El aviso del taxi explica que no hay recogida directa en Bayahibe y que por eso se agrega el servicio, incluido en el total. Solo con hoteles de Bayahibe: Catalina y Santo Domingo (punto de encuentro con enlace), Saona y Saona VIP (muelle). Web, correo y WhatsApp, seis idiomas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/jetski.ts, .github/beditours-notifications/test.mjs, assets/i18n/de/reservar.js, assets/i18n/en/reservar.js, assets/i18n/fr/reservar.js, assets/i18n/it/reservar.js, assets/i18n/pt/reservar.js, de/isla-catalina.html, de/santo-domingo.html, en/isla-catalina.html, en/santo-domingo.html, encuentro.js, fr/isla-catalina.html, … y 8 más
-- Avances anteriores: Taxi desde Bayahibe confirmado por el propietario: Saona US$30 al muelle; Catalina y Santo Domingo US$40 a un punto de encuentro. Web y servidor ya cobraban as… | Taxi desde Bayahibe aclarado por el propietario: en Saona lleva del hotel al puerto; en Catalina y Santo Domingo, a un punto de encuentro. Corregidas las guías… | Guía «Saona o Catalina» corregida: desde Bayahibe también Saona lleva taxi del hotel al puerto (confirmado por el propietario), US$30 por grupo de hasta 10, se…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/jetski.ts, .github/beditours-notifications/test.mjs, de/isla-catalina.html, de/isla-saona.html, de/samana.html, de/santo-domingo.html, de/saona-vip-4-playas.html, en/isla-catalina.html, en/isla-saona.html, … y 25 más
+- Avances anteriores: Catalina y Santo Domingo con hotel en Bayahibe: el taxi recoge en el hotel y deja en el punto de encuentro fijado por el propietario (enlace de Google Maps). A… | Taxi desde Bayahibe confirmado por el propietario: Saona US$30 al muelle; Catalina y Santo Domingo US$40 a un punto de encuentro. Web y servidor ya cobraban as… | Taxi desde Bayahibe aclarado por el propietario: en Saona lleva del hotel al puerto; en Catalina y Santo Domingo, a un punto de encuentro. Corregidas las guías…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

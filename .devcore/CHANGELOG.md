@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-24 · El aviso del taxi explica que no hay recogida directa en Bayahibe y que por eso se agrega el servicio, incluido en el total. Solo con hoteles de Bayahibe: Catalina y Santo Domingo (punto de encuentro con enlace), Saona y Saona VIP (muelle). Web, correo y WhatsApp, seis idiomas.
 - 2026-12-24 · Catalina y Santo Domingo con hotel en Bayahibe: el taxi recoge en el hotel y deja en el punto de encuentro fijado por el propietario (enlace de Google Maps). Aviso solo con esos hoteles, pantalla final, observaciones, correo con botón y WhatsApp, seis idiomas. No sale si el cliente va por su cuenta. Falta el nombre o referencia del lugar.
 - 2026-12-24 · Taxi desde Bayahibe confirmado por el propietario: Saona US$30 al muelle; Catalina y Santo Domingo US$40 a un punto de encuentro. Web y servidor ya cobraban así; corregidas la guía «Saona o Catalina» y DECISIONS.
 - 2026-12-24 · Taxi desde Bayahibe aclarado por el propietario: en Saona lleva del hotel al puerto; en Catalina y Santo Domingo, a un punto de encuentro. Corregidas las guías «Saona o Catalina» y de recogida, seis idiomas. Falta saber cuál es ese punto de encuentro.
