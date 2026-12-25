@@ -55,8 +55,8 @@ with sync_playwright() as pw:
   assert page.evaluate('document.querySelectorAll(".gallery img").length')==10
   assert page.evaluate("getComputedStyle(document.querySelector('.gallery img')).objectFit")=='cover'
   assert page.is_disabled('#day') and not page.is_visible('#hotel')
-  page.click('#bt-start');assert page.inner_text('#bf-need') and not page.is_visible('#hotel')
-  page.fill('#q0','1');page.click('#bt-start')
+  page.click('#df-start');assert page.inner_text('#bf-need') and not page.is_visible('#hotel')
+  page.fill('#q0','1');page.click('#df-start');assert page.is_visible('#hotel')
   page.fill('#hotel','Sunscape Dominicus');page.click('#day-open')
   assert page.eval_on_selector_all('.sal-days button:enabled',"b=>b.length>0&&b.every(x=>[1,4].includes(new Date(x.dataset.day+'T00:00Z').getUTCDay()))")
   page.click('.salidas-modal .sal-head button')

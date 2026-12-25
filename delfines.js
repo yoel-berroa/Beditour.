@@ -86,7 +86,7 @@
   if(current&&(routes[current].zone==='Bayahibe')!==fromBay()){hotel.value='';showHotel()}
   price();
  };
- $('bt-start').onclick=()=>{
+ $('df-start').onclick=()=>{
   if(!price()){$('bf-need').textContent='Indica cuántos van.';return}
   $('bf-need').textContent='';$('df-rest').hidden=false;$('df-rest').scrollIntoView({behavior:'smooth',block:'start'});
  };

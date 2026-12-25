@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-25T00:41:04-04:00
+- Fecha: 2026-12-25T00:49:25-04:00
 - Rama: main
-- Último commit base verificado: `0f89912bea1742948ac6e8094843676bc76ea288` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Delfines: los turnos se llaman como en la hoja (Turno 1, 3 y 5; Bayahibe, turno único).
+- Último commit base verificado: `559bdecefd05d83014fa6244b4fe42e3a3030ce8` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Corregido: en Delfines «Reservar ahora» no abría el formulario por un id repetido. La prueba del catálogo ahora rechaza ids repetidos.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, assets/i18n/de/delfines.js, assets/i18n/en/delfines.js, assets/i18n/fr/delfines.js, assets/i18n/it/delfines.js, assets/i18n/pt/delfines.js, de/delfines-punta-cana.html, delfines-punta-cana.html, delfines.js, en/delfines-punta-cana.html, fr/delfines-punta-cana.html, it/delfines-punta-cana.html, pt/delfines-punta-cana.html, tests/dolphin-ui.py
-- Avances anteriores: Formulario nuevo por pasos en las 10 excursiones y seis idiomas (formulario.css, formulario.js): primero lo que decide el precio, luego total y botón, después… | El punto de encuentro del taxi (Catalina y Santo Domingo desde Bayahibe) lleva nombre: cruce de Benerito. Aviso, observaciones, correo y WhatsApp, seis idiomas. | El aviso del taxi explica que no hay recogida directa en Bayahibe y que por eso se agrega el servicio, incluido en el total. Solo con hoteles de Bayahibe: Cata…
+- Archivos modificados: .devcore/CHANGELOG.md, assets/i18n/de/delfines.js, assets/i18n/en/delfines.js, assets/i18n/fr/delfines.js, assets/i18n/it/delfines.js, assets/i18n/pt/delfines.js, de/delfines-punta-cana.html, delfines-punta-cana.html, delfines.css, delfines.js, en/delfines-punta-cana.html, fr/delfines-punta-cana.html, it/delfines-punta-cana.html, pt/delfines-punta-cana.html, tests/catalog.py, … y 1 más
+- Avances anteriores: Delfines: los turnos se llaman como en la hoja (Turno 1, 3 y 5; Bayahibe, turno único). | Formulario nuevo por pasos en las 10 excursiones y seis idiomas (formulario.css, formulario.js): primero lo que decide el precio, luego total y botón, después… | El punto de encuentro del taxi (Catalina y Santo Domingo desde Bayahibe) lleva nombre: cruce de Benerito. Aviso, observaciones, correo y WhatsApp, seis idiomas.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

@@ -104,3 +104,7 @@ for item in XML.parse(sitemap).findall('.//{*}url'):
  assert {a.get('hreflang'):a.get('href') for a in item.findall('{*}link')}==page.alts
 assert robots.read_text().strip()==policy.strip()
 print(len(pages),'public pages validated; no private routes in sitemap')
+# Un id repetido deja botones sin acción (pasó en Delfines el 25/12/2026).
+from collections import Counter
+for f in [*Path('.').glob('*.html'),*Path('.').glob('??/*.html')]:
+ body=re.sub(r'<script[\s\S]*?</script>','',f.read_text());dup=[k for k,n in Counter(re.findall(r'\sid="([^"]+)"',body)).items() if n>1];assert not dup,(f.name,dup)

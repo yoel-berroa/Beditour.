@@ -63,7 +63,7 @@ button:not(:disabled):hover,.btn:hover{background:#074943;color:white}
 .sal-field{margin:14px 0}.sal-field label{font-weight:650;margin:0 0 6px}#day{display:block;box-sizing:border-box;width:100%;min-height:47px;padding:10px 48px 10px 12px;border:1px solid #a2bfba;border-radius:12px;background:white;color:#153d42;font:400 16px system-ui}#day:disabled{background:#f1f5f4;color:#8b9b9d;cursor:not-allowed}#day-open:disabled{opacity:.45}
 #reserva .bf-card>.bf-step{margin:0 0 10px}#reserva .bf-card .line:last-child{border-bottom:0}
 #reserva .bf-total{background:#075c57;color:white;border-radius:18px;padding:16px;margin:0 0 14px}#reserva .bf-total .total{background:none;color:white;padding:0;border:0}#reserva .bf-total .total strong{font-size:1.75rem}
-#reserva #bt-start{display:block;width:100%;min-height:54px;margin-top:12px;background:white;color:#075c57;font-size:18px;border-radius:14px}
+#reserva #df-start{display:block;width:100%;min-height:54px;margin-top:12px;background:white;color:#075c57;font-size:18px;border-radius:14px}
 #reserva #bf-need{color:#ffe2a8;font-weight:650;margin:8px 0 0}#reserva #bf-need:empty{display:none}
 #reserva .bf-card label:not(.bf-opt):not(#slots label){margin:12px 0}#reserva .bf-card>label,#reserva .bt-dial>label{font-weight:650;display:block;font-size:.94rem}
 #reserva .bf-card>label>input,#reserva .bf-card>.bf-found>input{border:1px solid #adc9c2;border-radius:10px;width:100%;min-height:46px;font:400 16px system-ui;padding:10px;color:#143b40;background:white;margin-top:5px}

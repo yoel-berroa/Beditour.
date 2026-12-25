@@ -1,9 +1,9 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-25T00:41:04-04:00",
+  "updated_at": "2026-12-25T00:49:25-04:00",
   "rama": "main",
-  "baseline_commit": "0f89912bea1742948ac6e8094843676bc76ea288",
-  "ultimo_avance": "Delfines: los turnos se llaman como en la hoja (Turno 1, 3 y 5; Bayahibe, turno único).",
+  "baseline_commit": "559bdecefd05d83014fa6244b4fe42e3a3030ce8",
+  "ultimo_avance": "Corregido: en Delfines «Reservar ahora» no abría el formulario por un id repetido. La prueba del catálogo ahora rechaza ids repetidos.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
     "assets/i18n/de/delfines.js",
@@ -13,14 +13,16 @@
     "assets/i18n/pt/delfines.js",
     "de/delfines-punta-cana.html",
     "delfines-punta-cana.html",
+    "delfines.css",
     "delfines.js",
     "en/delfines-punta-cana.html",
     "fr/delfines-punta-cana.html",
     "it/delfines-punta-cana.html",
     "pt/delfines-punta-cana.html",
-    "tests/dolphin-ui.py"
+    "tests/catalog.py",
+    "… y 1 más"
   ],
-  "cambios": "Formulario nuevo por pasos en las 10 excursiones y seis idiomas (formulario.css, formulario.js): primero lo que decide el precio, luego total y botón, después… | El punto de encuentro del taxi (Catalina y Santo Domingo desde Bayahibe) lleva nombre: cruce de Benerito. Aviso, observaciones, correo y WhatsApp, seis idiomas. | El aviso del taxi explica que no hay recogida directa en Bayahibe y que por eso se agrega el servicio, incluido en el total. Solo con hoteles de Bayahibe: Cata…",
+  "cambios": "Delfines: los turnos se llaman como en la hoja (Turno 1, 3 y 5; Bayahibe, turno único). | Formulario nuevo por pasos en las 10 excursiones y seis idiomas (formulario.css, formulario.js): primero lo que decide el precio, luego total y botón, después… | El punto de encuentro del taxi (Catalina y Santo Domingo desde Bayahibe) lleva nombre: cruce de Benerito. Aviso, observaciones, correo y WhatsApp, seis idiomas.",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "RES-ORIGEN"
