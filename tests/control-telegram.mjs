@@ -75,6 +75,10 @@ assert(live.protect_content&&live.reply_markup.inline_keyboard.flat().some(b=>b.
 const month=await trafficCb("v:30");
 assert(month.text.includes("Últimos 30 días")&&log.filter(([u])=>u.includes("cloudflare")).length===1);
 assert((await trafficCb("v:now")).text.includes("30 minutos"));
+const ayer=await trafficCb("v:y"),cf=JSON.stringify(log.find(([u])=>u.includes("cloudflare"))[1]);
+assert(ayer.text.includes("Ayer (")&&log.some(([u,b])=>u.endsWith("/rpc/bt_notify_funnel")&&b.p_days===1&&b.p_back===1));
+{const [a,b]=[...cf.matchAll(/datetime_[gl]eq:\W*([0-9TZ:.-]+)/g)].map(m=>Date.parse(m[1])),hoy=Math.floor((Date.now()-14400000)/86400000)*86400000+14400000;assert.equal(a,hoy-86400000);assert.equal(b,hoy-1)}
+assert.deepEqual(ayer.reply_markup.inline_keyboard.slice(0,2).flat().map(b=>b.text),["Ahora","Hoy","Ayer","7 días","30 días"]);
 assert.equal(await trafficCb("v:1",123456777),undefined);assert(!log.length);
 cfRows=null;assert((await trafficCb("v:1")).text.includes("No se pudo consultar Cloudflare"));
 for(const n of [1,7,30,90]){

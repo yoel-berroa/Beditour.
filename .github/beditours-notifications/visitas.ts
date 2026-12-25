@@ -1,7 +1,7 @@
 // Informe en vivo de Cloudflare Web Analytics (sin cookies). Solo lectura y solo agregados.
 // Necesita el secreto CF_ANALYTICS_TOKEN con permiso «Account Analytics: Read».
 const account="10b6ab118b213f0f54db53d9f1ef49df",siteTag="f8a3c9244d1849899cf4f86480bbc1bb";
-export const periods={now:"Últimos 30 minutos",1:"Hoy",7:"Últimos 7 días",30:"Últimos 30 días"};
+export const periods={now:"Últimos 30 minutos",1:"Hoy",y:"Ayer",7:"Últimos 7 días",30:"Últimos 30 días"};
 export class MissingToken extends Error{}
 
 function ranges(period,now){
@@ -9,6 +9,7 @@ function ranges(period,now){
  if(period==="now")return [[now-1800000,now]];
  // Medianoche de República Dominicana (UTC-4 todo el año).
  const today=Math.floor((now-14400000)/day)*day+14400000;
+ if(period==="y")return [[today-day,today-1]];
  const from=today-(Number(period)-1)*day,out=[];
  // Tramos cortos para que Cloudflare no muestree y las cifras no salgan redondeadas.
  for(let a=from;a<now;a+=6*day)out.push([a,Math.min(a+6*day,now)-1]);
@@ -60,7 +61,7 @@ export function report(rows,period,now=Date.now()){
   return [...m].sort((a,b)=>b[1]-a[1]).slice(0,limit).map(([k,v])=>"• "+k+" · "+n(v));
  };
  const stamp=new Intl.DateTimeFormat("es-DO",{timeZone:"America/Santo_Domingo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(now);
- const out=["📊 beditours.com · "+periods[period],"Consultado "+stamp+" (RD)"];
+ const out=["📊 beditours.com · "+periods[period]+(period==="y"?" ("+new Intl.DateTimeFormat("es-DO",{timeZone:"America/Santo_Domingo",day:"2-digit",month:"2-digit"}).format(now-86400000)+", día completo)":""),"Consultado "+stamp+" (RD)"];
  const views=total(rows,"views");
  if(!views)return out.concat("","Sin visitas registradas en este periodo.").join("\n");
  const organic=rows.filter(x=>source(x.dimensions.refererHost).includes("(orgánico)"));

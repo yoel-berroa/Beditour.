@@ -329,12 +329,12 @@ async function socialAction(k,arg,extra){
  }catch(e){return say(e?.message&&e.message.length<150&&!e.message.includes("http")&&!e.message.includes("rpc")?e.message:"No se pudo completar. Vuelve a abrir Social AI.",[stBack])}
 }
 const liveKeys=[
- [cb("Ahora","v:now"),cb("Hoy","v:1"),cb("7 días","v:7"),cb("30 días","v:30")],
+ [cb("Ahora","v:now"),cb("Hoy","v:1"),cb("Ayer","v:y")],[cb("7 días","v:7"),cb("30 días","v:30")],
 ];
 async function liveVisits(period){
  const keys=[...liveKeys,[cb("↻ Actualizar","v:"+period)],[cb("📝 Reservas a medias","funnel")],[cb("Reservas y clics","cc_web:7"),cb("‹ Menú","menu")]];
  try{
-  const [rows,funnel]=await Promise.all([read(env("CF_ANALYTICS_TOKEN"),period),period==="now"?null:db("funnel",{p_days:Number(period)}).catch(()=>null)]);
+  const [rows,funnel]=await Promise.all([read(env("CF_ANALYTICS_TOKEN"),period),period==="now"?null:db("funnel",period==="y"?{p_days:1,p_back:1}:{p_days:Number(period)}).catch(()=>null)]);
   return say(report(rows,period)+(funnel?"\n\n📝 Formulario de reserva\n"+bookingLines(funnel).join("\n"):""),keys);
  }
  catch(e){return say(e instanceof MissingToken

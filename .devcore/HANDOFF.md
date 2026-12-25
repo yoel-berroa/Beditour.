@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-25T00:49:25-04:00
+- Fecha: 2026-12-25T00:57:33-04:00
 - Rama: main
-- Último commit base verificado: `559bdecefd05d83014fa6244b4fe42e3a3030ce8` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Corregido: en Delfines «Reservar ahora» no abría el formulario por un id repetido. La prueba del catálogo ahora rechaza ids repetidos.
+- Último commit base verificado: `f5e3455a6b9abafbe791b9a263fa746e5e7c9970` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Bot, visitas de la web: botón «Ayer» (día completo en hora dominicana, con el formulario de reserva de ese día).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, assets/i18n/de/delfines.js, assets/i18n/en/delfines.js, assets/i18n/fr/delfines.js, assets/i18n/it/delfines.js, assets/i18n/pt/delfines.js, de/delfines-punta-cana.html, delfines-punta-cana.html, delfines.css, delfines.js, en/delfines-punta-cana.html, fr/delfines-punta-cana.html, it/delfines-punta-cana.html, pt/delfines-punta-cana.html, tests/catalog.py, … y 1 más
-- Avances anteriores: Delfines: los turnos se llaman como en la hoja (Turno 1, 3 y 5; Bayahibe, turno único). | Formulario nuevo por pasos en las 10 excursiones y seis idiomas (formulario.css, formulario.js): primero lo que decide el precio, luego total y botón, después… | El punto de encuentro del taxi (Catalina y Santo Domingo desde Bayahibe) lleva nombre: cruce de Benerito. Aviso, observaciones, correo y WhatsApp, seis idiomas.
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/operations.ts, .github/beditours-notifications/visitas.ts, tests/control-telegram.mjs
+- Avances anteriores: Corregido: en Delfines «Reservar ahora» no abría el formulario por un id repetido. La prueba del catálogo ahora rechaza ids repetidos. | Delfines: los turnos se llaman como en la hoja (Turno 1, 3 y 5; Bayahibe, turno único). | Formulario nuevo por pasos en las 10 excursiones y seis idiomas (formulario.css, formulario.js): primero lo que decide el precio, luego total y botón, después…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

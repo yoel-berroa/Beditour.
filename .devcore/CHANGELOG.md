@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-25 · Bot, visitas de la web: botón «Ayer» (día completo en hora dominicana, con el formulario de reserva de ese día).
 - 2026-12-25 · Corregido: en Delfines «Reservar ahora» no abría el formulario por un id repetido. La prueba del catálogo ahora rechaza ids repetidos.
 - 2026-12-25 · Delfines: los turnos se llaman como en la hoja (Turno 1, 3 y 5; Bayahibe, turno único).
 - 2026-12-25 · Formulario nuevo por pasos en las 10 excursiones y seis idiomas (formulario.css, formulario.js): primero lo que decide el precio, luego total y botón, después hotel, fecha, turno, datos y pago. Sin pregunta de contacto (siempre WhatsApp y correo), buggy y jet ski con foto por unidad, privadas por grupos, jet ski y barco como solicitud, delfines con turno único automático. Partes del embudo renumeradas: 1 hotel, 2 fecha, 3 datos, 4 pago. Prueba nueva: tests/formulario.py.
