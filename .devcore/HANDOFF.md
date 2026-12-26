@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T16:58:55-04:00
+- Fecha: 2026-12-26T17:01:26-04:00
 - Rama: main
-- Último commit base verificado: `640361c212e8bfe09944c228c50578e20c922597` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Fichas, inicio y formularios ya no mencionan el 25 de diciembre ni el 1 de enero; siguen bloqueados en el calendario y en el servidor.
+- Último commit base verificado: `672adb56aea7fca92f5fc97a860b6d5a260aba4f` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Lancha y barco privados: «Todos los días» en la tarjeta y en la ficha.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/PREGUNTAS_GUIA.md, buggy.html, de/buggy.html, de/delfines-punta-cana.html, de/index.html, de/isla-catalina.html, de/isla-saona.html, de/jet-ski-punta-cana.html, de/samana.html, de/santo-domingo.html, de/saona-vip-4-playas.html, delfines-punta-cana.html, en/buggy.html, en/delfines-punta-cana.html, … y 42 más
-- Avances anteriores: Duración en las diez excursiones, sin contar el transporte; en lancha y barco privados la elige el cliente. | Duración «todo el día» en Isla Saona, Saona VIP, Catalina y Santo Domingo, seis idiomas. | Duración aproximada con el transporte, visible junto al calendario: buggy, delfines, jet ski y Samaná, seis idiomas.
+- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, de/barco-privado.html, de/index.html, de/lancha-privada.html, en/barco-privado.html, en/index.html, en/lancha-privada.html, fr/barco-privado.html, fr/index.html, fr/lancha-privada.html, index.html, it/barco-privado.html, it/index.html, it/lancha-privada.html, … y 4 más
+- Avances anteriores: Fichas, inicio y formularios ya no mencionan el 25 de diciembre ni el 1 de enero; siguen bloqueados en el calendario y en el servidor. | Duración en las diez excursiones, sin contar el transporte; en lancha y barco privados la elige el cliente. | Duración «todo el día» en Isla Saona, Saona VIP, Catalina y Santo Domingo, seis idiomas.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-26 · Lancha y barco privados: «Todos los días» en la tarjeta y en la ficha.
 - 2026-12-26 · Fichas, inicio y formularios ya no mencionan el 25 de diciembre ni el 1 de enero; siguen bloqueados en el calendario y en el servidor.
 - 2026-12-26 · Duración en las diez excursiones, sin contar el transporte; en lancha y barco privados la elige el cliente.
 - 2026-12-26 · Duración «todo el día» en Isla Saona, Saona VIP, Catalina y Santo Domingo, seis idiomas.
