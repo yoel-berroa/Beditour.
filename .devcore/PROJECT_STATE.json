@@ -1,11 +1,12 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-26T19:15:58-04:00",
+  "updated_at": "2026-12-26T19:18:29-04:00",
   "rama": "main",
-  "baseline_commit": "c14cff090ddc51d0f091531aa3f6ae93e2073569",
-  "ultimo_avance": "Adventure Park: el formulario pregunta con Sí o No si alguien quiere manejar su propia unidad solo; con Sí se elige la cantidad y se explica el suplemento (US$30 buggy, US$50 Polaris).",
+  "baseline_commit": "b9a062259c63bb30d7168e0fa7c27148be45097d",
+  "ultimo_avance": "Adventure Park: el formulario pregunta con Sí o No si alguien quiere manejar su propia unidad solo; con Sí se elige la cantidad, quien queda sin compañía paga también (con aviso) y se explica el suplemento (US$30 buggy, US$50 Polaris).",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
+    ".devcore/TASKS.json",
     "assets/i18n/de/parque.js",
     "assets/i18n/en/parque.js",
     "assets/i18n/fr/parque.js",
@@ -19,8 +20,7 @@
     "de/catamaran-privado-punta-cana.html",
     "de/paseo-a-caballo-punta-cana.html",
     "de/polaris-de-noche-punta-cana.html",
-    "de/polaris-punta-cana.html",
-    "… y 52 más"
+    "… y 50 más"
   ],
   "cambios": "SEO, guías, redes, videos y ficha de Google conocen el Adventure Park: diez temas nuevos en redes (con jet ski), 18 guiones de video y 43 fotos más en el catál… | Página «Bávaro Adventure Park en Punta Cana» con el Full Access (buggy o Polaris). Catamarán privado con la política de cancelación de las otras privadas. | Prueba de avisos al día con los nombres del Adventure Park.",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",

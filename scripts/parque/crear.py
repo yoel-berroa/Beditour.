@@ -134,7 +134,7 @@ def pagina(slug,p):
  if mar:b=b[:-6]+'<p class="bf-hint">Mínimo 15 personas y máximo 70.</p></div>'
  b+=f'<div class="bf-card"><h3 class="bf-step"><b>2.</b> {"Tu experiencia" if night else "Elige tu catamarán" if mar else "Elige tu paquete" if full else "Arma tu combo"}</h3>'+('' if night or mar else '<p class="bf-hint" style="margin:0 0 12px">'+('El precio es por persona.' if full else 'El precio es por persona. Al lado ves cuánto se suma por cada combo.')+'</p>')+f'<div id="paquetes" role="radiogroup" aria-label="{"Tu experiencia" if night else "Elige tu catamarán" if mar else "Elige tu paquete" if full else "Arma tu combo"}">{paquetes(a)}</div>'
  if not night and not mar:b+='<div id="pq-fotos" hidden><h4 class="pq-h">Lo que haces con este paquete</h4><div class="pq-strip">'+''.join(f'<figure data-act="{x}">{img(y)}<figcaption>{z}</figcaption></figure>' for x,y,z in VISTA)+'</div></div>'
- b+='<div class="pq-solo" id="pq-solo" hidden><div id="pq-ask" role="radiogroup" aria-labelledby="pq-ask-t"><p class="pq-q" id="pq-ask-t">¿Alguien en el grupo quiere manejar su propia unidad solo?</p><div class="pq-yn"><label class="bf-opt"><input type="radio" name="pq-own" value="no" checked><span>No</span></label><label class="bf-opt"><input type="radio" name="pq-own" value="si"><span>Sí</span></label></div></div><label class="pq-cuantas" id="pq-many" hidden>¿Cuántas personas quieren manejar solas?<select id="pq-alone"></select></label><p class="bf-hint" id="pq-alone-note" aria-live="polite"></p></div></div>'
+ b+='<div class="pq-solo" id="pq-solo" hidden><div id="pq-ask" role="radiogroup" aria-labelledby="pq-ask-t"><p class="pq-q" id="pq-ask-t">¿Alguien en el grupo quiere manejar su propia unidad solo?</p><div class="pq-yn"><label class="bf-opt"><input type="radio" name="pq-own" value="no" checked><span>No</span></label><label class="bf-opt"><input type="radio" name="pq-own" value="si"><span>Sí</span></label></div></div><label class="pq-cuantas" id="pq-many" hidden>¿Cuántas personas quieren manejar solas?<select id="pq-alone"></select></label><p class="bf-note" id="pq-left" role="status" hidden></p><p class="bf-hint" id="pq-alone-note" aria-live="polite"></p></div></div>'
  b+='<div class="bf-total"><output id="total" aria-live="polite"></output><p id="units"></p><button id="bt-start" type="button" hidden>Reservar ahora</button><p id="bf-need" role="status" aria-live="polite"></p></div></div></section>\n'
  # Panel de reserva: el del jet ski, con hotel, fecha, turno, datos y pago en línea.
  f=s[s.index('<section class="bt-panel bf"'):s.index('<section class="jet-list"><h2>La excursión incluye')]
@@ -192,7 +192,7 @@ def pagina(slug,p):
  b+='<section class="jet-list pq-faq"><h2>Preguntas frecuentes</h2>'+''.join(f'<h3>{x}</h3><p>{y}</p>' for x,y in q)+'</section>'
  tail=s[s.index('<section class="bt-reviews"'):]
  tail=re.sub(r'<strong>US\$190</strong><span>por jet ski</span>',f'<strong>{usd(u)}</strong><span>por persona</span>',tail)
- tail=re.sub(r'</footer><script>.*?</script>','</footer><script src="/parque.js?v=2"></script>',tail,count=1,flags=re.S)
+ tail=re.sub(r'</footer><script>.*?</script>','</footer><script src="/parque.js?v=3"></script>',tail,count=1,flags=re.S)
  tail=tail.replace('/salidas.js?v=10','/salidas.js?v=11').replace('/reservar.js?v=29','/reservar.js?v=30')
  from urllib.parse import quote
  tail=re.sub(r'text=Hola[^"]+',lambda m:'text='+quote('Hola, Beditour. Me gustaría saber más sobre: '+p['h1']+'.'),tail,count=1)

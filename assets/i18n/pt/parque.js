@@ -15,7 +15,7 @@ const zone=()=>{
 };
 function calc(){
  const p=chosen().dataset,solo=Number(p.solo),origin=zone(),usd=Number(p.usd);
- const single=solo&&(people===1||own())?Number(alone.value):0,trip=(fare[origin]||0)*Math.ceil(people/10);
+ const single=solo?riding():0,trip=(fare[origin]||0)*Math.ceil(people/10);
  const turno=document.querySelector('input[name="turno"]:checked')?.value||'';
  const total=people*usd+single*solo+trip;
  el('pq-people').textContent=people;
@@ -25,17 +25,24 @@ function calc(){
  el('units').textContent=people+(people===1?" pessoa":" pessoas")+' × '+money(usd)+(single?' + '+money(single*solo)+" por dirigir sozinho":'')+(trip?' + '+money(trip)+" de transporte":'');
  return {ok:true,valid:true,name:p.name,label:p.name,total,turno,origin,people,single,code:chosen().value,trip};
 }
+// Si solo queda una persona para compartir, también va sola: paga el suplemento y se le avisa.
+const riding=()=>{const n=people===1?1:own()?Number(alone.value):0;return people-n===1?people:n};
 const own=()=>document.querySelector('input[name="pq-own"]:checked').value==='si';
 function vehicles(){
  const p=chosen().dataset,solo=Number(p.solo),kept=Number(alone.value);
  el('pq-solo').hidden=!solo;
  // Quien viaja sin compañía va solo en su unidad: no hace falta preguntarle.
  el('pq-ask').hidden=people===1;el('pq-many').hidden=people===1||!own();
- // Quien queda solo tras repartir los vehículos paga el suplemento: por eso no se ofrece dejar a uno suelto.
- const list=[];for(let n=1;n<=people;n++)if(people-n!==1)list.push(n);
+ const list=Array.from({length:people},(_,i)=>i+1);
  alone.replaceChildren(...list.map(n=>new Option(n===1?"1 pessoa":n+" pessoas",n)));
- alone.value=String(list.includes(kept)?kept:list[0]);
+ alone.value=String(Math.min(kept||1,people));
  el('pq-alone-note').textContent=!solo?'':(chosen().value.includes('b')?"Se alguém quiser dirigir um buggy sozinho, essa pessoa paga ":"Se alguém quiser dirigir um Polaris sozinho, essa pessoa paga ")+money(solo)+" a mais. O preço normal é compartilhando o veículo entre 2, 3 ou 4 pessoas.";
+ extra();
+}
+function extra(){
+ const n=Number(alone.value),solo=Number(chosen().dataset.solo),left=people>1&&own()&&people-n===1,note=el('pq-left');
+ note.hidden=!solo||people>1&&!left;
+ note.textContent=people===1?"Como você vai sozinho no veículo, o suplemento já está somado no total.":left?"Fica uma pessoa sem companhia para dividir o veículo, então ela também dirige sozinha. O suplemento é somado às "+people+" pessoas.":'';
 }
 // Fotos de cada actividad del paquete elegido (solo en combos y Full Access).
 function photos(){
@@ -63,7 +70,7 @@ function shifts(){
 function refresh(){vehicles();photos();shifts();calc()}
 document.querySelectorAll('.qty-btn').forEach(b=>b.addEventListener('click',()=>{people=Math.min(high,Math.max(low,people+Number(b.dataset.delta)));refresh()}));
 document.querySelectorAll('input[name="paquete"],input[name="turno"],input[name="pq-own"]').forEach(r=>r.addEventListener('change',refresh));
-alone.addEventListener('change',calc);
+alone.addEventListener('change',()=>{extra();calc()});
 for(const type of ['input','change'])el('bt-pickup').addEventListener(type,refresh);
 // La hora del parque para ese hotel queda en la reserva, para el propietario.
 window.btTransportNote=()=>{

@@ -16843,6 +16843,27 @@
       "pt": " a mais. O preço normal é compartilhando o veículo entre 2, 3 ou 4 pessoas.",
       "it": " in più. Il prezzo normale è condividendo il veicolo tra 2, 3 o 4 persone.",
       "de": " mehr. Der normale Preis gilt, wenn sich 2, 3 oder 4 Personen das Fahrzeug teilen."
+    },
+    "Como vas solo en tu unidad, el suplemento ya está sumado en el total.": {
+      "en": "You are driving alone, so the extra charge is already included in the total.",
+      "fr": "Vous conduisez seul : le supplément est déjà compris dans le total.",
+      "pt": "Como você vai sozinho no veículo, o suplemento já está somado no total.",
+      "it": "Guidi da solo, quindi il supplemento è già incluso nel totale.",
+      "de": "Du fährst allein, daher ist der Aufpreis bereits im Gesamtpreis enthalten."
+    },
+    "Queda una persona sin compañía para compartir la unidad, así que también maneja sola. El suplemento se suma a las ": {
+      "en": "One person is left with no one to share a vehicle, so that person also drives alone. The extra charge applies to all ",
+      "fr": "Il reste une personne sans partenaire pour partager un véhicule ; elle conduit donc seule aussi. Le supplément s’applique aux ",
+      "pt": "Fica uma pessoa sem companhia para dividir o veículo, então ela também dirige sozinha. O suplemento é somado às ",
+      "it": "Resta una persona senza nessuno con cui condividere il veicolo, quindi guida da sola anche lei. Il supplemento si applica a tutte le ",
+      "de": "Eine Person hat niemanden zum Teilen und fährt daher auch allein. Der Aufpreis gilt für alle "
+    },
+    " personas.": {
+      "en": " people.",
+      "fr": " personnes.",
+      "pt": " pessoas.",
+      "it": " persone.",
+      "de": " Personen."
     }
   }
 }

@@ -1,6 +1,6 @@
 # Historial DEV CORE
 
-- 2026-12-26 · Adventure Park: el formulario pregunta con Sí o No si alguien quiere manejar su propia unidad solo; con Sí se elige la cantidad y se explica el suplemento (US$30 buggy, US$50 Polaris).
+- 2026-12-26 · Adventure Park: el formulario pregunta con Sí o No si alguien quiere manejar su propia unidad solo; con Sí se elige la cantidad, quien queda sin compañía paga también (con aviso) y se explica el suplemento (US$30 buggy, US$50 Polaris).
 - 2026-12-26 · SEO, guías, redes, videos y ficha de Google conocen el Adventure Park: diez temas nuevos en redes (con jet ski), 18 guiones de video y 43 fotos más en el catálogo; ciclo SEO hasta 100 consultas.
 - 2026-12-26 · Página «Bávaro Adventure Park en Punta Cana» con el Full Access (buggy o Polaris). Catamarán privado con la política de cancelación de las otras privadas.
 - 2026-12-26 · Prueba de avisos al día con los nombres del Adventure Park.
