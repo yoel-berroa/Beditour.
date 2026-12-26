@@ -2,7 +2,7 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-26T15:00:33-04:00
+- Memoria: 2026-12-26T15:02:28-04:00
 - Último avance: Redes: las fotos salen completas, en el marco del estilo de su temática, con Bedi y una franja propia para el texto (publicación, reel e historia). scripts/social/photos.py crea los formatos -p y -v; tema-N.jpg también lleva la foto entera, para la versión activa del publicador. PENDIENTE: publicar la función social-c…
 - Avances anteriores (detalle en CHANGELOG.md):
   - 2026-12-26 · Guías por semana (orden del propietario): cola en scripts/guias/cola, publicación diaria sin IA (.github/work…
@@ -11,7 +11,7 @@ Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español 
   - 2026-12-26 · Redes: el espacio para videos y fotos en espera sube de 38 a 110 MB (autorizado por el propietario); los vide…
   - 2026-12-26 · Videos: los de modelos de vehículos usan el estilo con marco para que se vean enteros; el botón final ya no s…
   - 2026-12-26 · Videos y fotos de redes: ACTIVADO el estilo nuevo por orden del propietario (scripts/video/ESTILO = auto; «vi…
-- Base Git comprobada: `42ed7ddf2621f92d643efa430794936edd37c679` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `14398b519f78b3fbfc520ccc06179c7dc0d067c1` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: RES-ORIGEN — Confirmar «¿Cómo nos encontraste?» con la primera reserva real
 - Acción exacta: Tras la primera reserva real, comprobar found_via, el aviso de Telegram y /canales. El primer resumen semanal sale el lunes 28-dic a las 8:00.
