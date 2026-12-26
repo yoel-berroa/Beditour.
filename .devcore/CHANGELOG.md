@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-26 · Redes: el espacio para videos y fotos en espera sube de 38 a 110 MB (autorizado por el propietario); los videos nuevos pesan más y frenaban la creación de fotos. El tope total sigue en 190 MB.
 - 2026-12-26 · Videos: los de modelos de vehículos usan el estilo con marco para que se vean enteros; el botón final ya no se sale de la pantalla. Rehechos con el estilo nuevo los tres videos en cola (28 y 30 de diciembre, 1 de enero).
 - 2026-12-26 · Videos y fotos de redes: ACTIVADO el estilo nuevo por orden del propietario (scripts/video/ESTILO = auto; «viejo» lo apaga). La temática decide entre seis estilos, aunque se repita; gancho al principio y Bedi, la cotorra, como sello. Cada foto tiene ficha con su lugar (estilos/catalogo.json) y cambia cuando la voz la nombra; sin foto, sale un dibujo. tests/videos_fotos.py detiene el video si no corresponden. Las 36 fotos de assets/social llevan a Bedi (scripts/social/photos.py y sello.js). Modo inteligente: tarea mensual (día 10) que investiga tendencias y las guarda en estilos/TENDENCIAS.md. Prueba: ocho videos completos correctos.
 - 2026-12-26 · El aviso de /?no-contar=1 (y =0) desaparece a los 5 segundos, seis idiomas (orden del propietario). La exclusión de estadísticas no cambia.
