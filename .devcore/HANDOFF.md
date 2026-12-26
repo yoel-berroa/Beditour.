@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T18:46:14-04:00
+- Fecha: 2026-12-26T18:48:13-04:00
 - Rama: main
-- Último commit base verificado: `6a4ec402b51ffce6fee13e3be3aa1ed76478ab20` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Catamarán privado del Adventure Park: reserva directa con anticipo del 40 % y saldo del 60 % con tarjeta, PayPal o efectivo. Falta publicar.
+- Último commit base verificado: `a057c07c50890d8dab7fac91e7b0cc9ef3ebfde9` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Adventure Park: migración aplicada en producción. Falta desplegar las funciones y publicar en main.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/privadas.ts, admin-reservas.html, assets/i18n/de/reservar.js, assets/i18n/en/reservar.js, assets/i18n/fr/reservar.js, assets/i18n/it/reservar.js, assets/i18n/pt/reservar.js, catamaran-privado-punta-cana.html, de/catamaran-privado-punta-cana.html, en/catamaran-privado-punta-cana.html, fr/catamaran-privado-punta-cana.html, it/catamaran-privado-punta-cana.html, pt/catamaran-privado-punta-cana.html, … y 10 más
-- Avances anteriores: Adventure Park: peso máximo en kilos y libras en los seis idiomas. Falta publicar. | Adventure Park: el peso máximo se indica solo para zip line y paseo a caballo. También se aceptan pagos en efectivo en la recogida. Falta publicar. | Bávaro Adventure Park: ocho páginas en seis idiomas, armador de combos (23 paquetes), turnos por hotel, avisos y panel. Falta aplicar la migración, desplegar l…
+- Archivos modificados: .devcore/CHANGELOG.md, supabase/migrations/20261226230000_beditours_adventure_park.sql, tests/parque.sql
+- Avances anteriores: Catamarán privado del Adventure Park: reserva directa con anticipo del 40 % y saldo del 60 % con tarjeta, PayPal o efectivo. Falta publicar. | Adventure Park: peso máximo en kilos y libras en los seis idiomas. Falta publicar. | Adventure Park: el peso máximo se indica solo para zip line y paseo a caballo. También se aceptan pagos en efectivo en la recogida. Falta publicar.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

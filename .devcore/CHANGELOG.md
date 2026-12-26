@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-26 · Adventure Park: migración aplicada en producción. Falta desplegar las funciones y publicar en main.
 - 2026-12-26 · Catamarán privado del Adventure Park: reserva directa con anticipo del 40 % y saldo del 60 % con tarjeta, PayPal o efectivo. Falta publicar.
 - 2026-12-26 · Adventure Park: peso máximo en kilos y libras en los seis idiomas. Falta publicar.
 - 2026-12-26 · Adventure Park: el peso máximo se indica solo para zip line y paseo a caballo. También se aceptan pagos en efectivo en la recogida. Falta publicar.

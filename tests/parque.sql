@@ -2,6 +2,7 @@
 do $t$
 declare d date:=(now() at time zone 'America/Santo_Domingo')::date+30;c text;
 begin
+ update bt_notify.config set active=false;
  while extract(isodow from d)<>3 loop d:=d+1;end loop;
  create temp table ok(code text,g int,solo int,s int,o text,usd int,good boolean) on commit drop;
  insert into ok values('b',2,0,3,'Punta Cana',198,true),('bz',3,1,1,'Punta Cana',447,true),('bzcs',2,0,2,'Punta Cana',338,true),('pm',2,0,1,'Punta Cana',358,true),

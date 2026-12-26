@@ -93,8 +93,7 @@ begin
   ('bt_growth.hit(jsonb)','''/jet-ski-punta-cana'')',pages),
   ('bt_growth.signal(jsonb)','''/jet-ski-punta-cana'')',pages),
   -- La página cuenta la reserva si su actividad forma parte del paquete.
-  ('bt_growth.signal(jsonb)','and r.excursion=case p','and case when r.park_code is not null then case p when ''/buggy-vip-punta-cana'' then r.park_code ~ ''^b'' when ''/polaris-punta-cana'' then r.park_code ~ ''^p'' and r.park_code<>''pn'' when ''/zip-line-punta-cana'' then r.park_code ~ ''z'' when ''/paseo-a-caballo-punta-cana'' then r.park_code ~ ''c'' when ''/sacred-river-punta-cana'' then r.park_code ~ ''s'' and r.park_code<>''sn'' when ''/polaris-de-noche-punta-cana'' then r.park_code=''pn'' when ''/sacred-river-de-noche-punta-cana'' then r.park_code=''sn'' when ''/catamaran-privado-punta-cana'' then r.park_code in (''mr'',''mp'') else false end else r.excursion=case p'),
-  ('bt_growth.signal(jsonb)','when ''/jet-ski-punta-cana'' then ''Jet ski en Cañitas'' end;','when ''/jet-ski-punta-cana'' then ''Jet ski en Cañitas'' end end;')
+  ('bt_growth.signal(jsonb)','and r.excursion=case p','and (r.park_code is null or case p when ''/buggy-vip-punta-cana'' then r.park_code ~ ''^b'' when ''/polaris-punta-cana'' then r.park_code ~ ''^p'' and r.park_code<>''pn'' when ''/zip-line-punta-cana'' then r.park_code ~ ''z'' when ''/paseo-a-caballo-punta-cana'' then r.park_code ~ ''c'' when ''/sacred-river-punta-cana'' then r.park_code ~ ''s'' and r.park_code<>''sn'' when ''/polaris-de-noche-punta-cana'' then r.park_code=''pn'' when ''/sacred-river-de-noche-punta-cana'' then r.park_code=''sn'' when ''/catamaran-privado-punta-cana'' then r.park_code in (''mr'',''mp'') else false end) and case when r.park_code is null then r.excursion end is not distinct from case p')
  ) v(f,a,b) loop
   d:=pg_get_functiondef(x.f::regprocedure);n:=replace(d,x.a,x.b);
   if n=d then raise exception 'sin coincidencia: % %',x.f,x.a;end if;
