@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T16:30:05-04:00
+- Fecha: 2026-12-26T16:33:34-04:00
 - Rama: main
-- Último commit base verificado: `fadff89ec6d8ab28742e3b4808670533b1e37dde` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Seguridad: buscador de llaves en cada cambio y en el historial, auditoría de los lunes ampliada (24 pruebas) y cerrada a quien no sea el servidor.
+- Último commit base verificado: `bd88456a4c3dba21be92161febd698dc0bd0876d` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Seguridad: análisis a fondo programado cada lunes y aviso de Telegram con turno propio.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: supabase/migrations/20261226210000_beditours_estado_seguridad.sql -> supabase/migrations/20261226202953_beditours_estado_seguridad.sql
-- Avances anteriores: Bot: el texto del buggy para Google Maps incluye licencia, menores como pasajeros y la regla de los bebés. | Buggy: los bebés van en una unidad de 4 asientos, atrás y acompañados por un adulto (web en seis idiomas y video de niños pasajeros). | Buggy: junto a la licencia se aclara que los menores pueden ir como pasajeros, a cualquier edad (web en seis idiomas y videos).
+- Archivos modificados: .devcore/CHANGELOG.md, supabase/migrations/20261226203328_beditours_aviso_seguridad_telegram.sql
+- Avances anteriores: Seguridad: buscador de llaves en cada cambio y en el historial, auditoría de los lunes ampliada (24 pruebas) y cerrada a quien no sea el servidor. | Bot: el texto del buggy para Google Maps incluye licencia, menores como pasajeros y la regla de los bebés. | Buggy: los bebés van en una unidad de 4 asientos, atrás y acompañados por un adulto (web en seis idiomas y video de niños pasajeros).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

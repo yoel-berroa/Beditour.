@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-26 · Seguridad: análisis a fondo programado cada lunes y aviso de Telegram con turno propio.
 - 2026-12-26 · Seguridad: buscador de llaves en cada cambio y en el historial, auditoría de los lunes ampliada (24 pruebas) y cerrada a quien no sea el servidor.
 - 2026-12-26 · Bot: el texto del buggy para Google Maps incluye licencia, menores como pasajeros y la regla de los bebés.
 - 2026-12-26 · Buggy: los bebés van en una unidad de 4 asientos, atrás y acompañados por un adulto (web en seis idiomas y video de niños pasajeros).
