@@ -12033,55 +12033,6 @@
       "it": "Non si usa. L’ente del turismo lo riserva a spiaggia, piscina e aree esterne dell’hotel: porta qualcosa da metterti sopra.",
       "de": "Das ist nicht üblich. Laut Tourismusbehörde gehören sie an Strand, Pool und in die Außenbereiche des Hotels: Nehmen Sie etwas zum Überziehen mit."
     },
-    "Duración aproximada: 3 horas de actividad": {
-      "en": "Approximate duration: 3-hour activity",
-      "fr": "Durée approximative : 3 heures d’activité",
-      "pt": "Duração aproximada: 3 horas de atividade",
-      "it": "Durata approssimativa: 3 ore di attività",
-      "de": "Ungefähre Dauer: 3 Stunden Aktivität"
-    },
-    "Más el transporte: alrededor de media hora de ida y media hora de vuelta. En total, unas 4 horas.": {
-      "en": "Plus transport: around half an hour each way. About 4 hours in total.",
-      "fr": "Plus le transport : environ une demi-heure à l’aller et une demi-heure au retour. Au total, environ 4 heures.",
-      "pt": "Mais o transporte: cerca de meia hora na ida e meia hora na volta. No total, cerca de 4 horas.",
-      "it": "Più il trasferimento: circa mezz’ora all’andata e mezz’ora al ritorno. In totale, circa 4 ore.",
-      "de": "Dazu die Fahrt: etwa eine halbe Stunde hin und eine halbe Stunde zurück. Insgesamt rund 4 Stunden."
-    },
-    "Duración aproximada: 40, 50 o 60 minutos, según el programa": {
-      "en": "Approximate duration: 40, 50 or 60 minutes, depending on the program",
-      "fr": "Durée approximative : 40, 50 ou 60 minutes, selon le programme",
-      "pt": "Duração aproximada: 40, 50 ou 60 minutos, conforme o programa",
-      "it": "Durata approssimativa: 40, 50 o 60 minuti, a seconda del programma",
-      "de": "Ungefähre Dauer: 40, 50 oder 60 Minuten, je nach Programm"
-    },
-    "Más el transporte desde Punta Cana: entre 25 y 30 minutos de ida y lo mismo de vuelta.": {
-      "en": "Plus transport from Punta Cana: 25 to 30 minutes each way.",
-      "fr": "Plus le transport depuis Punta Cana : 25 à 30 minutes à l’aller et autant au retour.",
-      "pt": "Mais o transporte desde Punta Cana: de 25 a 30 minutos na ida e o mesmo na volta.",
-      "it": "Più il trasferimento da Punta Cana: da 25 a 30 minuti all’andata e altrettanti al ritorno.",
-      "de": "Dazu die Fahrt ab Punta Cana: 25 bis 30 Minuten pro Strecke."
-    },
-    "Duración aproximada: 2 horas en el agua": {
-      "en": "Approximate duration: 2 hours on the water",
-      "fr": "Durée approximative : 2 heures sur l’eau",
-      "pt": "Duração aproximada: 2 horas na água",
-      "it": "Durata approssimativa: 2 ore in acqua",
-      "de": "Ungefähre Dauer: 2 Stunden auf dem Wasser"
-    },
-    "Más el transporte: alrededor de 1 hora y 20 minutos de ida y lo mismo de vuelta.": {
-      "en": "Plus transport: around 1 hour and 20 minutes each way.",
-      "fr": "Plus le transport : environ 1 h 20 à l’aller et autant au retour.",
-      "pt": "Mais o transporte: cerca de 1 hora e 20 minutos na ida e o mesmo na volta.",
-      "it": "Più il trasferimento: circa 1 ora e 20 minuti all’andata e altrettanto al ritorno.",
-      "de": "Dazu die Fahrt: etwa 1 Stunde und 20 Minuten pro Strecke."
-    },
-    "Duración aproximada: día completo, entre 12 y 13 horas": {
-      "en": "Approximate duration: full day, 12 to 13 hours",
-      "fr": "Durée approximative : journée complète, 12 à 13 heures",
-      "pt": "Duração aproximada: dia inteiro, de 12 a 13 horas",
-      "it": "Durata approssimativa: giornata intera, da 12 a 13 ore",
-      "de": "Ungefähre Dauer: ganzer Tag, 12 bis 13 Stunden"
-    },
     "Salida alrededor de las 6:30 a 6:45 a. m. y regreso entre las 6:30 y las 7:30 p. m., según tu hotel.": {
       "en": "Departure around 6:30 to 6:45 a.m. and return between 6:30 and 7:30 p.m., depending on your hotel.",
       "fr": "Départ vers 6 h 30 à 6 h 45 et retour entre 18 h 30 et 19 h 30, selon votre hôtel.",
@@ -12089,26 +12040,54 @@
       "it": "Partenza verso le 6:30–6:45 e rientro tra le 18:30 e le 19:30, in base al tuo hotel.",
       "de": "Abfahrt gegen 6:30 bis 6:45 Uhr, Rückkehr zwischen 18:30 und 19:30 Uhr, je nach Hotel."
     },
-    "El tiempo de transporte varía según la ubicación de tu hotel y las demás recogidas.": {
-      "en": "Travel time varies with your hotel’s location and the other pickups on the way.",
-      "fr": "Le temps de trajet varie selon l’emplacement de votre hôtel et les autres prises en charge.",
-      "pt": "O tempo de transporte varia conforme a localização do seu hotel e as outras recolhas no caminho.",
-      "it": "Il tempo di trasferimento varia in base alla posizione del tuo hotel e agli altri prelievi lungo il percorso.",
-      "de": "Die Fahrzeit hängt von der Lage Ihres Hotels und den weiteren Abholungen unterwegs ab."
-    },
-    "Duración: todo el día": {
-      "en": "Duration: full day",
-      "fr": "Durée : toute la journée",
-      "pt": "Duração: o dia todo",
-      "it": "Durata: tutto il giorno",
-      "de": "Dauer: ganztägig"
-    },
     "Desde la recogida hasta el regreso.": {
       "en": "From pickup to drop-off.",
       "fr": "De la prise en charge au retour.",
       "pt": "Da recolha ao regresso.",
       "it": "Dal prelievo al rientro.",
       "de": "Von der Abholung bis zur Rückkehr."
+    },
+    "Duración: día completo": {
+      "en": "Duration: full day",
+      "fr": "Durée : journée complète",
+      "pt": "Duração: dia inteiro",
+      "it": "Durata: giornata intera",
+      "de": "Dauer: ganzer Tag"
+    },
+    "Duración: cada turno dura 3 horas": {
+      "en": "Duration: each departure lasts 3 hours",
+      "fr": "Durée : chaque départ dure 3 heures",
+      "pt": "Duração: cada turno dura 3 horas",
+      "it": "Durata: ogni turno dura 3 ore",
+      "de": "Dauer: jeder Termin dauert 3 Stunden"
+    },
+    "Duración: 40, 50 o 60 minutos, según el programa": {
+      "en": "Duration: 40, 50 or 60 minutes, depending on the program",
+      "fr": "Durée : 40, 50 ou 60 minutes, selon le programme",
+      "pt": "Duração: 40, 50 ou 60 minutos, conforme o programa",
+      "it": "Durata: 40, 50 o 60 minuti, a seconda del programma",
+      "de": "Dauer: 40, 50 oder 60 Minuten, je nach Programm"
+    },
+    "Duración: 2 horas en el agua": {
+      "en": "Duration: 2 hours on the water",
+      "fr": "Durée : 2 heures sur l’eau",
+      "pt": "Duração: 2 horas na água",
+      "it": "Durata: 2 ore in acqua",
+      "de": "Dauer: 2 Stunden auf dem Wasser"
+    },
+    "Duración: la eliges tú": {
+      "en": "Duration: you choose",
+      "fr": "Durée : c’est vous qui choisissez",
+      "pt": "Duração: você escolhe",
+      "it": "Durata: la scegli tu",
+      "de": "Dauer: Sie entscheiden"
+    },
+    "Puede ser medio día, el día completo o el tiempo que prefieras.": {
+      "en": "It can be half a day, a full day or as long as you prefer.",
+      "fr": "Une demi-journée, une journée complète ou le temps que vous préférez.",
+      "pt": "Pode ser meio dia, o dia inteiro ou o tempo que preferirem.",
+      "it": "Può essere mezza giornata, una giornata intera o il tempo che preferite.",
+      "de": "Ein halber Tag, ein ganzer Tag oder so lange, wie Sie möchten."
     }
   },
   "dynamic": {

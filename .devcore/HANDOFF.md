@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T16:48:51-04:00
+- Fecha: 2026-12-26T16:52:43-04:00
 - Rama: main
-- Último commit base verificado: `b9b7baf77ab303bf451be4fccb1083c6f4e26447` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Duración «todo el día» en Isla Saona, Saona VIP, Catalina y Santo Domingo, seis idiomas.
+- Último commit base verificado: `65641b26c52f68fb972c0f5200a2159d0226b790` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Duración en las diez excursiones, sin contar el transporte; en lancha y barco privados la elige el cliente.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/PREGUNTAS_GUIA.md, de/isla-catalina.html, de/isla-saona.html, de/santo-domingo.html, de/saona-vip-4-playas.html, en/isla-catalina.html, en/isla-saona.html, en/santo-domingo.html, en/saona-vip-4-playas.html, fr/isla-catalina.html, fr/isla-saona.html, fr/santo-domingo.html, fr/saona-vip-4-playas.html, isla-catalina.html, … y 12 más
-- Avances anteriores: Duración aproximada con el transporte, visible junto al calendario: buggy, delfines, jet ski y Samaná, seis idiomas. | Seguridad: análisis a fondo programado cada lunes y aviso de Telegram con turno propio. | Seguridad: buscador de llaves en cada cambio y en el historial, auditoría de los lunes ampliada (24 pruebas) y cerrada a quien no sea el servidor.
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/METRICS.json, .devcore/PREGUNTAS_GUIA.md, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, barco-privado.html, buggy.html, de/barco-privado.html, de/buggy.html, de/delfines-punta-cana.html, de/isla-catalina.html, de/isla-saona.html, de/jet-ski-punta-cana.html, de/lancha-privada.html, … y 48 más
+- Avances anteriores: Duración «todo el día» en Isla Saona, Saona VIP, Catalina y Santo Domingo, seis idiomas. | Duración aproximada con el transporte, visible junto al calendario: buggy, delfines, jet ski y Samaná, seis idiomas. | Seguridad: análisis a fondo programado cada lunes y aviso de Telegram con turno propio.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

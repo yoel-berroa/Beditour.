@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-26 · Duración en las diez excursiones, sin contar el transporte; en lancha y barco privados la elige el cliente.
 - 2026-12-26 · Duración «todo el día» en Isla Saona, Saona VIP, Catalina y Santo Domingo, seis idiomas.
 - 2026-12-26 · Duración aproximada con el transporte, visible junto al calendario: buggy, delfines, jet ski y Samaná, seis idiomas.
 - 2026-12-26 · Seguridad: análisis a fondo programado cada lunes y aviso de Telegram con turno propio.
