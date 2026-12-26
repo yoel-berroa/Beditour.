@@ -1,17 +1,11 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-26T15:00:33-04:00",
+  "updated_at": "2026-12-26T15:02:28-04:00",
   "rama": "main",
-  "baseline_commit": "42ed7ddf2621f92d643efa430794936edd37c679",
+  "baseline_commit": "14398b519f78b3fbfc520ccc06179c7dc0d067c1",
   "ultimo_avance": "Redes: las fotos salen completas, en el marco del estilo de su temática, con Bedi y una franja propia para el texto (publicación, reel e historia). scripts/social/photos.py crea los formatos -p y -v; tema-N.jpg también lleva la foto entera, para la versión activa del publicador. PENDIENTE: publicar la función social-cycle del commit 99ea695 para usar las tarjetas -p y -v (falta el permiso del propietario).",
   "archivos_modificados": [
-    ".devcore/CHANGELOG.md",
-    ".gitignore",
-    "supabase/GROWTH.md",
-    ".devcore/GUIAS_SEMANA.md",
-    ".github/workflows/guias.yml",
-    "scripts/guias/",
-    "tests/guias_cola.py"
+    ".devcore/CHANGELOG.md"
   ],
   "cambios": "Guías por semana (orden del propietario): cola en scripts/guias/cola, publicación diaria sin IA (.github/workflows/guias.yml) con los precios del momento y dat… | Redes, sin trabas (autorizado por el propietario): una prueba privada a medias ya no bloquea los videos en Instagram y se repite cada día hasta pasar; si se re… | Videos: las fotos se ven completas en los seis estilos y en el gancho (corrección del propietario); el fondo se llena con la misma foto difuminada. Al rehacer…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
