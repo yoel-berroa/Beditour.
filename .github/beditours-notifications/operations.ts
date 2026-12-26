@@ -2,6 +2,7 @@ import {jetAction,jetButtons} from "./jetski.ts";
 import {read,report,periods,MissingToken} from "./visitas.ts";
 import {bookingLines,bookingReport} from "./embudo.ts";
 import {aiLines} from "./ia.ts";
+import {uniqueLines} from "./unicas.ts";
 import {driverList,driverCheck,roomButton,driverButton,driverMessage,spotButtons,spotName} from "./chofer.ts";
 import {channelReport,spans} from "./canales.ts";
 import {rivalReport} from "./competencia.ts";
@@ -338,8 +339,8 @@ async function liveVisits(period){
  const keys=[...liveKeys,[cb("↻ Actualizar","v:"+period)],[cb("📝 Reservas a medias","funnel")],[cb("Reservas y clics","cc_web:7"),cb("‹ Menú","menu")]];
  try{
   const span=period==="y"?{p_days:1,p_back:1}:{p_days:Number(period)};
-  const [rows,funnel,ai]=await Promise.all([read(env("CF_ANALYTICS_TOKEN"),period),period==="now"?null:db("funnel",span).catch(()=>null),period==="now"?null:db("ai",span).catch(()=>null)]);
-  return say(report(rows,period)+(ai?"\n\n🤖 Personas que llegaron por una IA\n"+aiLines(ai).join("\n"):"")+(funnel?"\n\n📝 Formulario de reserva\n"+bookingLines(funnel).join("\n"):""),keys);
+  const [rows,funnel,ai,unique]=await Promise.all([read(env("CF_ANALYTICS_TOKEN"),period),period==="now"?null:db("funnel",span).catch(()=>null),period==="now"?null:db("ai",span).catch(()=>null),period==="now"?null:db("unique",span).catch(()=>null)]);
+  return say(report(rows,period)+(unique?"\n\n🙋 Visitas únicas\n"+uniqueLines(unique,span.p_days).join("\n"):"")+(ai?"\n\n🤖 Personas que llegaron por una IA\n"+aiLines(ai).join("\n"):"")+(funnel?"\n\n📝 Formulario de reserva\n"+bookingLines(funnel).join("\n"):""),keys);
  }
  catch(e){return say(e instanceof MissingToken
   ?"📊 Falta un paso para ver las visitas en vivo: guardar la llave de lectura de Cloudflare (CF_ANALYTICS_TOKEN) en los secretos de Supabase."

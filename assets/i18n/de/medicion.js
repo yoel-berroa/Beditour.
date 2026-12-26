@@ -72,7 +72,7 @@
    if(nav==='reload'||nav==='back_forward')return false;
    try{return !document.referrer||new URL(document.referrer).hostname!==location.hostname}catch{return true}
  };
- // Marca diaria: páginas cuyo formulario se abrió (s) o envió (e) hoy en este dispositivo y la última parte llenada (l). No sale de él.
+ // Marca diaria: ya entró hoy (v), páginas cuyo formulario se abrió (s) o envió (e) en este dispositivo y la última parte llenada (l). No sale de él.
  const mark='beditours.hoy',accepted='beditours.marca';
  const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santo_Domingo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  const europe=(()=>{
@@ -86,6 +86,7 @@
     if(!mayMark())return;
     let m;try{m=JSON.parse(localStorage.getItem(mark))}catch{}
     if(m?.d!==today()||!Array.isArray(m.s)||!Array.isArray(m.e))m={d:today(),s:[],e:[]};
+    if(kind==='view'){if(m.v)return false;m.v=1;localStorage.setItem(mark,JSON.stringify(m));return true}
     if(kind==='submit'&&!m.s.includes(page))return;
     const seen=kind==='start'?m.s:m.e;
     if(seen.includes(page))return false;
@@ -97,7 +98,7 @@
    const kind=event==='visit'?'view':event;
    if(choice==='no'||counted.has(kind))return;
    counted.add(kind);
-   const once=kind==='start'||kind==='submit'?first(kind):undefined;
+   const once=kind==='contact'?undefined:first(kind);
    try{fetch(api.replace(/beditour_signal$/,'beditour_hit'),{method:'POST',body:JSON.stringify({ev:{...info,event,...(once===undefined?{}:{first:once})}}),credentials:'omit',referrerPolicy:'no-referrer',
      headers:{apikey:key,'Content-Type':'application/json'},keepalive:true}).catch(()=>{})}catch{/* Never interrupt a booking. */}
  }
@@ -162,7 +163,7 @@
  function render(){
   options.replaceChildren();notice.style.margin='0 0 6px';
   if(!choice){
-   notice.textContent="Wir zählen Besuche anonym. Um dieselbe Person nicht doppelt zu zählen, speichern wir auf diesem Gerät eine nur einen Tag gültige Markierung, die angibt, welche Buchungsformulare geöffnet oder gesendet und wie weit sie ausgefüllt wurden, nie deine Eingaben. Sie enthält weder deinen Namen noch deine Daten oder eine Kennung und wird in Europa nur mit deiner Zustimmung gespeichert. Dürfen wir die Website verbessern? Mit Zustimmung messen wir Seitenaufrufe, Herkunft (einschließlich Social-Beitrag), Sprache, Leistung und Buchungsfortschritt. Sitzungskennung und Zuordnung der Buchung bis zu 181 Tage. Auswahl unten ändern. Bei „Jetzt nicht“ wird dieses Gerät auch nicht anonym gezählt.";
+   notice.textContent="Wir zählen Besuche anonym. Um dieselbe Person nicht doppelt zu zählen, speichern wir auf diesem Gerät eine nur einen Tag gültige Markierung, die angibt, dass du heute schon hier warst, welche Buchungsformulare geöffnet oder gesendet und wie weit sie ausgefüllt wurden, nie deine Eingaben. Sie enthält weder deinen Namen noch deine Daten oder eine Kennung und wird in Europa nur mit deiner Zustimmung gespeichert. Dürfen wir die Website verbessern? Mit Zustimmung messen wir Seitenaufrufe, Herkunft (einschließlich Social-Beitrag), Sprache, Leistung und Buchungsfortschritt. Sitzungskennung und Zuordnung der Buchung bis zu 181 Tage. Auswahl unten ändern. Bei „Jetzt nicht“ wird dieses Gerät auch nicht anonym gezählt.";
    button("Messung erlauben",()=>choose('yes'));button("Jetzt nicht",()=>choose('no'));
   }else{
    notice.textContent=choice==='yes'?"Optionale Messung aktiviert.":"Optionale Messung deaktiviert.";

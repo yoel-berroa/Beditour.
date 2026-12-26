@@ -72,7 +72,7 @@
    if(nav==='reload'||nav==='back_forward')return false;
    try{return !document.referrer||new URL(document.referrer).hostname!==location.hostname}catch{return true}
  };
- // Marca diaria: páginas cuyo formulario se abrió (s) o envió (e) hoy en este dispositivo y la última parte llenada (l). No sale de él.
+ // Marca diaria: ya entró hoy (v), páginas cuyo formulario se abrió (s) o envió (e) en este dispositivo y la última parte llenada (l). No sale de él.
  const mark='beditours.hoy',accepted='beditours.marca';
  const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santo_Domingo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  const europe=(()=>{
@@ -86,6 +86,7 @@
     if(!mayMark())return;
     let m;try{m=JSON.parse(localStorage.getItem(mark))}catch{}
     if(m?.d!==today()||!Array.isArray(m.s)||!Array.isArray(m.e))m={d:today(),s:[],e:[]};
+    if(kind==='view'){if(m.v)return false;m.v=1;localStorage.setItem(mark,JSON.stringify(m));return true}
     if(kind==='submit'&&!m.s.includes(page))return;
     const seen=kind==='start'?m.s:m.e;
     if(seen.includes(page))return false;
@@ -97,7 +98,7 @@
    const kind=event==='visit'?'view':event;
    if(choice==='no'||counted.has(kind))return;
    counted.add(kind);
-   const once=kind==='start'||kind==='submit'?first(kind):undefined;
+   const once=kind==='contact'?undefined:first(kind);
    try{fetch(api.replace(/beditour_signal$/,'beditour_hit'),{method:'POST',body:JSON.stringify({ev:{...info,event,...(once===undefined?{}:{first:once})}}),credentials:'omit',referrerPolicy:'no-referrer',
      headers:{apikey:key,'Content-Type':'application/json'},keepalive:true}).catch(()=>{})}catch{/* Never interrupt a booking. */}
  }
@@ -162,7 +163,7 @@
  function render(){
   options.replaceChildren();notice.style.margin='0 0 6px';
   if(!choice){
-   notice.textContent='Contamos las visitas de forma anónima. Para no contar dos veces a la misma persona, guardamos en este dispositivo una marca que solo vale por un día e indica qué formularios de reserva se abrieron o enviaron y hasta qué parte se llenaron, nunca lo que escribes. No contiene tu nombre, tus datos ni un identificador, y en Europa solo se guarda si la aceptas. ¿Nos ayudas a mejorar la web? Con tu permiso medimos las páginas vistas, el origen (incluida la publicación social de origen), el idioma, el rendimiento y el avance de la reserva. Usamos un identificador de sesión y asociamos la reserva para medir resultados durante un máximo de 181 días. Puedes cambiar tu elección al pie de la página. Si eliges «Ahora no», este dispositivo tampoco se incluye en el recuento anónimo.';
+   notice.textContent='Contamos las visitas de forma anónima. Para no contar dos veces a la misma persona, guardamos en este dispositivo una marca que solo vale por un día e indica que ya nos visitaste hoy, qué formularios de reserva se abrieron o enviaron y hasta qué parte se llenaron, nunca lo que escribes. No contiene tu nombre, tus datos ni un identificador, y en Europa solo se guarda si la aceptas. ¿Nos ayudas a mejorar la web? Con tu permiso medimos las páginas vistas, el origen (incluida la publicación social de origen), el idioma, el rendimiento y el avance de la reserva. Usamos un identificador de sesión y asociamos la reserva para medir resultados durante un máximo de 181 días. Puedes cambiar tu elección al pie de la página. Si eliges «Ahora no», este dispositivo tampoco se incluye en el recuento anónimo.';
    button('Permitir medición',()=>choose('yes'));button('Ahora no',()=>choose('no'));
   }else{
    notice.textContent=choice==='yes'?'Medición opcional activada.':'Medición opcional desactivada.';

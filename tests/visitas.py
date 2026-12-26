@@ -19,13 +19,13 @@ with sync_playwright() as w:
   p.route('**/*',mock);return p,hits,sig
  p,h,s=session();p.goto('https://beditours.com/buggy');p.wait_for_timeout(300)
  assert [x['event'] for x in h]==['visit'] and not s,h
- assert set(h[0])=={'page','channel','lang','mobile','event'} and h[0]['mobile'] is True
- assert p.evaluate("Object.keys(localStorage).concat(Object.keys(sessionStorage)).filter(k=>k.startsWith('beditours'))")==[]
+ assert set(h[0])=={'page','channel','lang','mobile','event','first'} and h[0]['mobile'] is True and h[0]['first'] is True
+ assert p.evaluate("Object.keys(localStorage).concat(Object.keys(sessionStorage)).filter(k=>k.startsWith('beditours'))")==['beditours.hoy'] and p.evaluate("localStorage.getItem('beditours.hoy')").count('"v":1')==1
  assert p.context.cookies()==[]
  p.goto('https://beditours.com/isla-catalina');p.click('#bt-start');p.wait_for_timeout(200);assert h[-1]['event']=='start' and h[-1]['first'] is True,h
  assert set(h[-1])=={'page','channel','lang','mobile','event','first'} and p.locator('#bt-aviso').count()==0
- assert set(p.evaluate("JSON.parse(localStorage.getItem('beditours.hoy'))"))=={'d','s','e'}
- p.reload();p.wait_for_timeout(300);assert h[-1]['event']=='view'
+ assert set(p.evaluate("JSON.parse(localStorage.getItem('beditours.hoy'))"))=={'d','s','e','v'}
+ p.reload();p.wait_for_timeout(300);assert h[-1]['event']=='view' and h[-1]['first'] is False
  p.evaluate("location.href='/guia-preguntas-frecuentes'");p.wait_for_timeout(700);assert (h[-1]['event'],h[-1]['page'])==('view','/guia-preguntas-frecuentes'),h[-1]
  p.goto('https://beditours.com/de/buggy');p.wait_for_timeout(300);assert h[-1]['page']=='/buggy' and h[-1]['lang']=='de',h[-1]
  # Misma persona, mismo día: repite; otro día u otra excursión: vuelve a contar.
@@ -33,11 +33,11 @@ with sync_playwright() as w:
  p.goto('https://beditours.com/isla-catalina');p.click('#bt-start');p.wait_for_timeout(200);assert h[-1]['event']=='start' and h[-1]['first'] is False,h[-1]
  p.evaluate(fire);p.wait_for_timeout(200);assert h[-1]['event']=='submit' and h[-1]['first'] is True,h[-1]
  p.evaluate("localStorage.setItem('beditours.hoy',JSON.stringify({d:'2020-01-01',s:['/isla-catalina'],e:[]}))")
- p.goto('https://beditours.com/isla-catalina');assert p.evaluate("localStorage.getItem('beditours.hoy')") is None
+ p.goto('https://beditours.com/isla-catalina');p.wait_for_timeout(200);assert h[-1]['first'] is True and p.evaluate("JSON.parse(localStorage.getItem('beditours.hoy')).s.length")==0
  p.click('#bt-start');p.wait_for_timeout(200);assert h[-1]['first'] is True
  # Europa: aviso solo donde hay formulario; sin aceptar no se guarda nada; aceptar y rechazar se recuerdan.
  for zone in ['Europe/Madrid','Atlantic/Canary','Europe/London']:
-  p,h,s=session(zone=zone);p.goto('https://beditours.com/guias');p.wait_for_timeout(200);assert p.locator('#bt-aviso').count()==0
+  p,h,s=session(zone=zone);p.goto('https://beditours.com/guias');p.wait_for_timeout(200);assert p.locator('#bt-aviso').count()==0 and 'first' not in h[-1]
   p.goto('https://beditours.com/de/isla-catalina');p.wait_for_timeout(200);assert 'Akzeptieren' in p.locator('#bt-aviso').inner_text()
   p.click('#bt-start');p.wait_for_timeout(200);assert h[-1]['event']=='start' and 'first' not in h[-1],h[-1]
   assert p.evaluate("Object.keys(localStorage).filter(k=>/^beditours[.](hoy|marca|analitica)/.test(k))")==[]

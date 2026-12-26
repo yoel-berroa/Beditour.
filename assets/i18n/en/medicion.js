@@ -72,7 +72,7 @@
    if(nav==='reload'||nav==='back_forward')return false;
    try{return !document.referrer||new URL(document.referrer).hostname!==location.hostname}catch{return true}
  };
- // Marca diaria: páginas cuyo formulario se abrió (s) o envió (e) hoy en este dispositivo y la última parte llenada (l). No sale de él.
+ // Marca diaria: ya entró hoy (v), páginas cuyo formulario se abrió (s) o envió (e) en este dispositivo y la última parte llenada (l). No sale de él.
  const mark='beditours.hoy',accepted='beditours.marca';
  const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santo_Domingo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  const europe=(()=>{
@@ -86,6 +86,7 @@
     if(!mayMark())return;
     let m;try{m=JSON.parse(localStorage.getItem(mark))}catch{}
     if(m?.d!==today()||!Array.isArray(m.s)||!Array.isArray(m.e))m={d:today(),s:[],e:[]};
+    if(kind==='view'){if(m.v)return false;m.v=1;localStorage.setItem(mark,JSON.stringify(m));return true}
     if(kind==='submit'&&!m.s.includes(page))return;
     const seen=kind==='start'?m.s:m.e;
     if(seen.includes(page))return false;
@@ -97,7 +98,7 @@
    const kind=event==='visit'?'view':event;
    if(choice==='no'||counted.has(kind))return;
    counted.add(kind);
-   const once=kind==='start'||kind==='submit'?first(kind):undefined;
+   const once=kind==='contact'?undefined:first(kind);
    try{fetch(api.replace(/beditour_signal$/,'beditour_hit'),{method:'POST',body:JSON.stringify({ev:{...info,event,...(once===undefined?{}:{first:once})}}),credentials:'omit',referrerPolicy:'no-referrer',
      headers:{apikey:key,'Content-Type':'application/json'},keepalive:true}).catch(()=>{})}catch{/* Never interrupt a booking. */}
  }
@@ -162,7 +163,7 @@
  function render(){
   options.replaceChildren();notice.style.margin='0 0 6px';
   if(!choice){
-   notice.textContent="We count visits anonymously. To avoid counting the same person twice, we store a marker on this device that is valid for one day only and records which booking forms were opened or sent and how far they were filled in, never what you type. It does not contain your name, your details or an identifier, and in Europe it is only stored if you accept it. May we improve the website? With your permission we measure page views, source (including originating social post), language, performance and booking progress. We use a session identifier and associate bookings to measure results for up to 181 days. Change your choice at the bottom of the page. If you choose “Not now”, this device is also left out of the anonymous count.";
+   notice.textContent="We count visits anonymously. To avoid counting the same person twice, we store a marker on this device that is valid for one day only and records that you visited today, which booking forms were opened or sent and how far they were filled in, never what you type. It does not contain your name, your details or an identifier, and in Europe it is only stored if you accept it. May we improve the website? With your permission we measure page views, source (including originating social post), language, performance and booking progress. We use a session identifier and associate bookings to measure results for up to 181 days. Change your choice at the bottom of the page. If you choose “Not now”, this device is also left out of the anonymous count.";
    button("Allow measurement",()=>choose('yes'));button("Not now",()=>choose('no'));
   }else{
    notice.textContent=choice==='yes'?"Optional measurement enabled.":"Optional measurement disabled.";
