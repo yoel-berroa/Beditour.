@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-26 · Prueba de avisos al día con los nombres del Adventure Park.
 - 2026-12-26 · Adventure Park publicado: reservas, calendario, pagos y avisos desplegados. Falta desplegar growth-cycle con las páginas nuevas.
 - 2026-12-26 · Adventure Park: migración aplicada en producción. Falta desplegar las funciones y publicar en main.
 - 2026-12-26 · Catamarán privado del Adventure Park: reserva directa con anticipo del 40 % y saldo del 60 % con tarjeta, PayPal o efectivo. Falta publicar.

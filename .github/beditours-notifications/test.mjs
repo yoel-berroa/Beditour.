@@ -2,11 +2,12 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {stripTypeScriptTypes} from "node:module";
 const {jetMeeting,taxiStop}=await import("data:text/javascript,"+encodeURIComponent(stripTypeScriptTypes(fs.readFileSync("jetski.ts","utf8"))));
+import {parkName,parkRows} from './parque.ts';
 const live=fs.readFileSync('dispatcher.ts','utf8');
 const t=live.slice(live.indexOf('const site='),live.indexOf('async function sendOne'));
-const {whatsapp,details,envelope,buttons,dictionaries}=new Function('jetMeeting','taxiStop','const sender="test@example.com";'+t+';return {whatsapp,details,envelope,buttons,dictionaries}')(jetMeeting,taxiStop);
+const {whatsapp,details,envelope,buttons,dictionaries}=new Function('jetMeeting','taxiStop','parkName','parkRows','const sender="test@example.com";'+t+';return {whatsapp,details,envelope,buttons,dictionaries}')(jetMeeting,taxiStop,parkName,parkRows);
 for(const lang of Object.keys(dictionaries)){
- for(const tour of ['Isla Saona','Isla Catalina','Santo Domingo','Samaná','Buggy','Lancha privada','Barco privado']){
+ for(const tour of ['Isla Saona','Isla Catalina','Santo Domingo','Samaná','Buggy','Lancha privada','Barco privado','Adventure Park · Polaris de noche']){
   const x={lang,tour,reference:'BED-AAAAAAAAAAAA',customer:'Juan <script>',consent:true,phone:'+18095550127',email:'test@example.com',date:'2026-12-28',method:'cash',status:'confirmed',total:175,received:0,paid:'pending',created:new Date(),people:3,origin:'Punta Cana',adults:2,children:1,infants:0,pickup:'Hotel & Spa',notes:'<img src=a>',deposit:0};
   if(tour==='Buggy')Object.assign(x,{shift:2,size:3,double:2,family:0,atv:1});
   if(tour.includes('privad'))Object.assign(x,{size:3,method:'online',status:'pending',availability:'requested'});
