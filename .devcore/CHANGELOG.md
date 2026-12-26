@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-26 · Buggy: junto a la licencia se aclara que los menores pueden ir como pasajeros, a cualquier edad (web en seis idiomas y videos).
 - 2026-12-26 · DEV CORE: índice del proyecto, solo en GitHub (decisión del propietario). `devcore.py dato …` busca precios, reglas y horarios; `devcore.py donde …` da el archivo y la línea en el código y la base de datos. INDICE.md se rehace solo con `refresh`. En la base de datos no se añadieron índices: aún es pequeña.
 - 2026-12-26 · Delfines (dato del propietario): en Explorer y Excellen hay que saber nadar; Funtastic es apto para quien no sabe. Ficha, preguntas frecuentes, dos guías, seis idiomas y guiones de video.
 - 2026-12-26 · Guías: aviso por Telegram activado con permiso del propietario (la guía de cada día y, los lunes, los temas de la semana).

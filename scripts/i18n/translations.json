@@ -1169,12 +1169,12 @@
       "it": "Arrivo al ranch e istruzioni di sicurezza",
       "de": "Ankunft auf der Ranch und Sicherheitseinweisung"
     },
-    "El equipo te ofrecerá una charla de seguridad y te explicará cómo manejar el buggy y cómo se desarrollará el recorrido. Para conducir hay que ser mayor de edad y tener licencia de conducir.": {
-      "en": "The team explains buggy handling and safety before the ride. Drivers must be adults with a driving licence.",
-      "fr": "L'équipe explique la conduite du buggy et les consignes de sécurité avant le parcours. Pour conduire, il faut être majeur et avoir le permis de conduire.",
-      "pt": "A equipe explica como dirigir o buggy e as regras de segurança antes do percurso. Para conduzir é preciso ser maior de idade e ter carta de condução.",
-      "it": "Il team spiega la guida del buggy e le regole di sicurezza prima del percorso. Per guidare bisogna essere maggiorenni e avere la patente.",
-      "de": "Das Team erklärt Bedienung und Sicherheit vor der Fahrt. Zum Fahren muss man volljährig sein und einen Führerschein haben."
+    "El equipo te ofrecerá una charla de seguridad y te explicará cómo manejar el buggy y cómo se desarrollará el recorrido. Para conducir hay que ser mayor de edad y tener licencia de conducir. Los menores pueden ir como pasajeros, a cualquier edad.": {
+      "en": "The team explains buggy handling and safety before the ride. Drivers must be adults with a driving licence. Children can ride as passengers, at any age.",
+      "fr": "L'équipe explique la conduite du buggy et les consignes de sécurité avant le parcours. Pour conduire, il faut être majeur et avoir le permis de conduire. Les enfants peuvent monter comme passagers, à tout âge.",
+      "pt": "A equipe explica como dirigir o buggy e as regras de segurança antes do percurso. Para conduzir é preciso ser maior de idade e ter carta de condução. Crianças podem ir como passageiras, em qualquer idade.",
+      "it": "Il team spiega la guida del buggy e le regole di sicurezza prima del percorso. Per guidare bisogna essere maggiorenni e avere la patente. I bambini possono salire come passeggeri, a qualsiasi età.",
+      "de": "Das Team erklärt Bedienung und Sicherheit vor der Fahrt. Zum Fahren muss man volljährig sein und einen Führerschein haben. Kinder dürfen in jedem Alter mitfahren."
     },
     "Recorrido en buggy hacia Playa Macao": {
       "en": "Buggy ride to Macao Beach",
@@ -7525,12 +7525,12 @@
       "it": "Cosa serve per guidare il buggy?",
       "de": "Was brauche ich, um den Buggy zu fahren?"
     },
-    "Para conducir hay que ser mayor de edad y tener licencia de conducir.": {
-      "en": "You must be an adult and have a driving licence to drive.",
-      "fr": "Pour conduire, il faut être majeur et avoir le permis de conduire.",
-      "pt": "Para conduzir é preciso ser maior de idade e ter carta de condução.",
-      "it": "Per guidare bisogna essere maggiorenni e avere la patente.",
-      "de": "Zum Fahren muss man volljährig sein und einen Führerschein haben."
+    "Para conducir hay que ser mayor de edad y tener licencia de conducir. Los menores pueden ir como pasajeros, a cualquier edad.": {
+      "en": "You must be an adult and have a driving licence to drive. Children can ride as passengers, at any age.",
+      "fr": "Pour conduire, il faut être majeur et avoir le permis de conduire. Les enfants peuvent monter comme passagers, à tout âge.",
+      "pt": "Para conduzir é preciso ser maior de idade e ter carta de condução. Crianças podem ir como passageiras, em qualquer idade.",
+      "it": "Per guidare bisogna essere maggiorenni e avere la patente. I bambini possono salire come passeggeri, a qualsiasi età.",
+      "de": "Zum Fahren muss man volljährig sein und einen Führerschein haben. Kinder dürfen in jedem Alter mitfahren."
     },
     "¿Pueden ir niños como pasajeros en el buggy?": {
       "en": "Can children ride as passengers in the buggy?",

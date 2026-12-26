@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T15:52:26-04:00
+- Fecha: 2026-12-26T15:56:33-04:00
 - Rama: main
-- Último commit base verificado: `253c91f3ff053ca145bf3f4a532834bc5f597a61` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: DEV CORE: índice del proyecto, solo en GitHub (decisión del propietario). `devcore.py dato …` busca precios, reglas y horarios; `devcore.py donde …` da el archivo y la línea en el código y la base de datos. INDICE.md se rehace solo con `refresh`. En la base de datos no se añadieron índices: aún es pequeña.
+- Último commit base verificado: `ab3164b88f3f3cc3c482d6d355bc6ff33ad640c1` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Buggy: junto a la licencia se aclara que los menores pueden ir como pasajeros, a cualquier edad (web en seis idiomas y videos).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, AGENTS.md, scripts/devcore.py, tests/indice.py, .devcore/INDICE.md, scripts/mapa.py
-- Avances anteriores: Delfines (dato del propietario): en Explorer y Excellen hay que saber nadar; Funtastic es apto para quien no sabe. Ficha, preguntas frecuentes, dos guías, seis… | Guías: aviso por Telegram activado con permiso del propietario (la guía de cada día y, los lunes, los temas de la semana). | Buggy, corrección del propietario: para conducir hay que ser mayor de edad y tener licencia. Cambiado en la ficha, preguntas frecuentes, seis idiomas, videos,…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/PREGUNTAS_GUIA.md, buggy.html, de/buggy.html, de/guia-preguntas-frecuentes.html, en/buggy.html, en/guia-preguntas-frecuentes.html, fr/buggy.html, fr/guia-preguntas-frecuentes.html, guia-preguntas-frecuentes.html, it/buggy.html, it/guia-preguntas-frecuentes.html, pt/buggy.html, pt/guia-preguntas-frecuentes.html, scripts/i18n/translations.json, … y 1 más
+- Avances anteriores: DEV CORE: índice del proyecto, solo en GitHub (decisión del propietario). `devcore.py dato …` busca precios, reglas y horarios; `devcore.py donde …` da el arch… | Delfines (dato del propietario): en Explorer y Excellen hay que saber nadar; Funtastic es apto para quien no sabe. Ficha, preguntas frecuentes, dos guías, seis… | Guías: aviso por Telegram activado con permiso del propietario (la guía de cada día y, los lunes, los temas de la semana).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
