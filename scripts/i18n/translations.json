@@ -1561,7 +1561,7 @@
       "it": "Organizza la visita da Punta Cana o Bayahíbe",
       "de": "Besuch ab Punta Cana oder Bayahíbe planen"
     },
-    "La recogida comienza en el hotel. Selecciona tu origen y las edades de los viajeros en la calculadora del City Tour. Si sales desde Bayahíbe, Beditour agrega un servicio de taxi por grupo, no por persona.": {
+    "La recogida comienza en el hotel. Selecciona tu origen y las edades de los viajeros en la calculadora de la excursión. Si sales desde Bayahíbe, Beditour agrega un servicio de taxi por grupo, no por persona.": {
       "en": "Hotel pickup: select departure and travelers' ages in the city tour calculator. Bayahíbe adds a taxi supplement per group, not per person.",
       "fr": "Prise en charge à l'hôtel : choisissez départ et âges dans le calculateur. Bayahíbe ajoute un taxi par groupe, non par personne.",
       "pt": "Retirada no hotel: escolha origem e idades na calculadora. Bayahíbe acrescenta táxi por grupo, não por pessoa.",
@@ -2065,12 +2065,12 @@
       "it": "Vedi itinerario Samaná",
       "de": "Samaná-Route ansehen"
     },
-    "Ver el City Tour": {
-      "en": "See the city tour",
-      "fr": "Voir le city tour",
-      "pt": "Ver city tour",
-      "it": "Vedi city tour",
-      "de": "City Tour ansehen"
+    "Ver la excursión a Santo Domingo": {
+      "en": "See the Santo Domingo excursion",
+      "fr": "Voir l’excursion à Santo Domingo",
+      "pt": "Ver o passeio a Santo Domingo",
+      "it": "Vedi l’escursione a Santo Domingo",
+      "de": "Zum Ausflug nach Santo Domingo"
     },
     "Isla Saona o Isla Catalina: ¿cuál excursión elegir? | Beditour": {
       "en": "Saona or Catalina Island: which excursion to choose? | Beditour",
@@ -3759,12 +3759,12 @@
       "it": "Insegna del Malecón di Santo Domingo",
       "de": "Schild des Malecón von Santo Domingo"
     },
-    "Itinerario de Santo Domingo City Tour": {
-      "en": "Santo Domingo city tour itinerary",
-      "fr": "Itinéraire city tour Santo Domingo",
-      "pt": "Roteiro do city tour Santo Domingo",
-      "it": "Itinerario city tour Santo Domingo",
-      "de": "Santo Domingo City Tour Reiseroute"
+    "Itinerario de Santo Domingo": {
+      "en": "Santo Domingo itinerary",
+      "fr": "Itinéraire de Santo Domingo",
+      "pt": "Roteiro de Santo Domingo",
+      "it": "Itinerario di Santo Domingo",
+      "de": "Ablauf in Santo Domingo"
     },
     "Iniciamos la excursión con la recogida en el hotel y el traslado hacia la ciudad de Santo Domingo.": {
       "en": "Hotel pickup and transfer to Santo Domingo.",
@@ -3878,12 +3878,12 @@
       "it": "Dopo Los Tres Ojos, l'ordine può variare secondo operazione.",
       "de": "Nach Los Tres Ojos kann die Reihenfolge betriebsbedingt variieren."
     },
-    "Saona Vip 4 playas desde Punta Cana y Bayahíbe | Beditour": {
-      "en": "Saona Vip 4 playas from Punta Cana and Bayahíbe | Beditour",
-      "fr": "Saona Vip 4 plages depuis Punta Cana et Bayahíbe | Beditour",
-      "pt": "Saona Vip 4 praias de Punta Cana e Bayahíbe | Beditour",
-      "it": "Saona Vip 4 spiagge da Punta Cana e Bayahíbe | Beditour",
-      "de": "Saona Vip 4 Strände ab Punta Cana und Bayahíbe | Beditour"
+    "Isla Saona VIP desde Punta Cana y Bayahíbe | Beditour": {
+      "en": "Saona VIP from Punta Cana and Bayahíbe | Beditour",
+      "fr": "Saona VIP depuis Punta Cana et Bayahíbe | Beditour",
+      "pt": "Saona VIP de Punta Cana e Bayahíbe | Beditour",
+      "it": "Saona VIP da Punta Cana e Bayahíbe | Beditour",
+      "de": "Saona VIP ab Punta Cana und Bayahíbe | Beditour"
     },
     "Una experiencia de día completo desde Punta Cana y Bayahíbe: snorkeling, playas de Saona, Mano Juan, manglares y piscina natural, con almuerzo y bebidas ilimitadas.": {
       "en": "A full-day experience from Punta Cana and Bayahíbe: snorkeling, Saona beaches, Mano Juan, mangroves and natural pool, with lunch and unlimited drinks.",
@@ -3899,12 +3899,12 @@
       "it": "Cosa include",
       "de": "Inklusive"
     },
-    "Descubre Saona Vip 4 playas en fotos y video": {
-      "en": "Discover Saona Vip 4 playas in photos and video",
-      "fr": "Découvrez Saona Vip 4 playas en photos et vidéo",
-      "pt": "Descubra Saona Vip 4 playas em fotos e vídeo",
-      "it": "Scopri Saona Vip 4 playas in foto e video",
-      "de": "Saona Vip 4 playas in Fotos und Video"
+    "Descubre Isla Saona VIP en fotos y video": {
+      "en": "Discover Saona VIP in photos and video",
+      "fr": "Découvrez Saona VIP en photos et vidéo",
+      "pt": "Descubra Saona VIP em fotos e vídeo",
+      "it": "Scopri Saona VIP in foto e video",
+      "de": "Saona VIP in Fotos und Video"
     },
     "Desliza para ver todas las fotos. Toca una foto para ampliarla.": {
       "en": "Swipe to see all photos. Tap a photo to enlarge.",
@@ -4676,12 +4676,12 @@
       "it": "Lungomare di Santo Domingo",
       "de": "Uferpromenade von Santo Domingo"
     },
-    "Excursión Saona Vip 4 playas con snorkeling en Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, manglares, piscina natural, almuerzo y bebidas ilimitadas. Lunes, miércoles y viernes.": {
-      "en": "Saona Vip 4 playas: Catuano snorkeling, Canto de la Playa, Mano Juan, El Toro, Abanico, mangroves, natural pool, lunch and unlimited drinks. Monday, Wednesday, Friday.",
-      "fr": "Saona Vip 4 playas : snorkeling à Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, mangroves, piscine naturelle, déjeuner et boissons à volonté. Lundi, mercredi, vendredi.",
-      "pt": "Saona Vip 4 playas: snorkeling em Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, manguezais, piscina natural, almoço e bebidas ilimitadas. Segunda, quarta e sexta.",
-      "it": "Saona Vip 4 playas: snorkeling a Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, mangrovie, piscina naturale, pranzo e bevande illimitate. Lunedì, mercoledì e venerdì.",
-      "de": "Saona Vip 4 playas: Schnorcheln in Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, Mangroven, Naturpool, Mittagessen und Getränke unbegrenzt. Montag, Mittwoch, Freitag."
+    "Isla Saona VIP: 4 playas con snorkeling en Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, manglares, piscina natural, almuerzo y bebidas ilimitadas. Lunes, miércoles y viernes.": {
+      "en": "Saona VIP: Catuano snorkeling, Canto de la Playa, Mano Juan, El Toro, Abanico, mangroves, natural pool, lunch and unlimited drinks. Monday, Wednesday, Friday.",
+      "fr": "Saona VIP : snorkeling à Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, mangroves, piscine naturelle, déjeuner et boissons à volonté. Lundi, mercredi, vendredi.",
+      "pt": "Saona VIP: snorkeling em Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, manguezais, piscina natural, almoço e bebidas ilimitadas. Segunda, quarta e sexta.",
+      "it": "Saona VIP: snorkeling a Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, mangrovie, piscina naturale, pranzo e bevande illimitate. Lunedì, mercoledì e venerdì.",
+      "de": "Saona VIP: Schnorcheln in Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, Mangroven, Naturpool, Mittagessen und Getränke unbegrenzt. Montag, Mittwoch, Freitag."
     },
     "Ver foto completa de Isla Saona": {
       "en": "Enlarge Saona Island photo",
@@ -4690,12 +4690,12 @@
       "it": "Ingrandisci foto di Saona",
       "de": "Saona-Foto vergrößern"
     },
-    "Galería horizontal de fotos y video de Saona Vip 4 playas": {
-      "en": "Horizontal photo and video gallery for Saona Vip 4 playas",
-      "fr": "Galerie horizontale de photos et vidéo Saona Vip 4 playas",
-      "pt": "Galeria horizontal de fotos e vídeo Saona Vip 4 playas",
-      "it": "Galleria orizzontale foto e video Saona Vip 4 playas",
-      "de": "Horizontale Foto- und Videogalerie Saona Vip 4 playas"
+    "Galería horizontal de fotos y video de Isla Saona VIP": {
+      "en": "Horizontal photo and video gallery for Saona VIP",
+      "fr": "Galerie horizontale de photos et vidéo Saona VIP",
+      "pt": "Galeria horizontal de fotos e vídeo Saona VIP",
+      "it": "Galleria orizzontale foto e video Saona VIP",
+      "de": "Horizontale Foto- und Videogalerie Saona VIP"
     },
     "Punta Cana y Bávaro": {
       "en": "Punta Cana and Bávaro",
@@ -6748,12 +6748,12 @@
       "it": "Nuotare con i delfini a Punta Cana | Beditours",
       "de": "Schwimmen mit Delfinen in Punta Cana | Beditours"
     },
-    "Comparar Saona Vip 4 playas: snorkeling y Mano Juan": {
-      "en": "Compare Saona Vip 4 beaches: snorkeling and Mano Juan",
-      "fr": "Comparer Saona Vip 4 plages : snorkeling et Mano Juan",
-      "pt": "Comparar Saona Vip 4 praias: snorkeling e Mano Juan",
-      "it": "Confronta Saona Vip 4 spiagge: snorkeling e Mano Juan",
-      "de": "Saona Vip 4 Strände vergleichen: Schnorcheln und Mano Juan"
+    "Comparar Isla Saona VIP: snorkeling y Mano Juan": {
+      "en": "Compare Saona VIP: snorkeling and Mano Juan",
+      "fr": "Comparer Saona VIP : snorkeling et Mano Juan",
+      "pt": "Comparar Saona VIP: snorkeling e Mano Juan",
+      "it": "Confronta Saona VIP: snorkeling e Mano Juan",
+      "de": "Saona VIP vergleichen: Schnorcheln und Mano Juan"
     },
     "¿Prefieres la ruta clásica con playa y piscina natural?": {
       "en": "Prefer the classic route with beach and natural pool?",
@@ -6776,12 +6776,12 @@
       "it": "Prenota l’escursione a Isla Saona",
       "de": "Isla-Saona-Ausflug buchen"
     },
-    "Reservar Saona Vip 4 playas": {
-      "en": "Book Saona Vip 4 beaches",
-      "fr": "Réserver Saona Vip 4 plages",
-      "pt": "Reservar Saona Vip 4 praias",
-      "it": "Prenota Saona Vip 4 spiagge",
-      "de": "Saona Vip 4 Strände buchen"
+    "Reservar Isla Saona VIP": {
+      "en": "Book Saona VIP",
+      "fr": "Réserver Saona VIP",
+      "pt": "Reservar Saona VIP",
+      "it": "Prenota Saona VIP",
+      "de": "Saona VIP buchen"
     },
     "Excellen": {
       "en": "Excellen",
@@ -7245,12 +7245,12 @@
       "it": "C’è il prelievo a Punta Cana, Bayahíbe o Santo Domingo e ci si imbarca a Bayahíbe. Da Santo Domingo servono almeno 6 passeggeri paganti.",
       "de": "Abholung in Punta Cana, Bayahíbe oder Santo Domingo, Einschiffung in Bayahíbe. Ab Santo Domingo sind mindestens 6 zahlende Gäste erforderlich."
     },
-    "¿Qué diferencia tiene Saona VIP 4 playas?": {
-      "en": "What is different about Saona VIP 4 beaches?",
-      "fr": "Quelle est la différence avec Saona VIP 4 plages ?",
-      "pt": "O que tem de diferente Saona VIP 4 praias?",
-      "it": "Cosa ha di diverso Saona VIP 4 spiagge?",
-      "de": "Was ist bei Saona VIP 4 Strände anders?"
+    "¿Qué diferencia tiene Isla Saona VIP?": {
+      "en": "What is different about Saona VIP?",
+      "fr": "Quelle est la différence avec Saona VIP ?",
+      "pt": "O que tem de diferente Saona VIP?",
+      "it": "Cosa ha di diverso Saona VIP?",
+      "de": "Was ist bei Saona VIP anders?"
     },
     "Añade snorkeling en Catuano, Mano Juan y su santuario de tortugas, Playa El Toro, Playa Abanico y los manglares.": {
       "en": "It adds snorkelling in Catuano, Mano Juan and its turtle sanctuary, El Toro Beach, Abanico Beach and the mangroves.",
@@ -9576,12 +9576,12 @@
       "it": "Cosa fare a Punta Cana di domenica?",
       "de": "Was kann man sonntags in Punta Cana machen?"
     },
-    "Los domingos puedes ir a Isla Saona, a Santo Domingo, al buggy o a los delfines. Samaná sale de lunes a sábado; Catalina, de lunes a viernes; y Saona Vip 4 playas, los lunes, miércoles y viernes.": {
-      "en": "On Sundays you can go to Saona Island, Santo Domingo, the buggy tour or the dolphins. Samaná runs Monday to Saturday; Catalina, Monday to Friday; and Saona Vip 4 playas, on Mondays, Wednesdays and Fridays.",
-      "fr": "Le dimanche, vous pouvez aller à l’île de Saona, à Saint-Domingue, faire du buggy ou voir les dauphins. Samaná part du lundi au samedi ; Catalina, du lundi au vendredi ; et Saona Vip 4 playas, les lundis, mercredis et vendredis.",
-      "pt": "Aos domingos você pode ir à Ilha Saona, a Santo Domingo, ao buggy ou aos golfinhos. Samaná sai de segunda a sábado; Catalina, de segunda a sexta; e Saona Vip 4 playas, às segundas, quartas e sextas.",
-      "it": "La domenica puoi andare a Isola Saona, a Santo Domingo, in buggy o dai delfini. Samaná parte dal lunedì al sabato; Catalina, dal lunedì al venerdì; e Saona Vip 4 playas, il lunedì, mercoledì e venerdì.",
-      "de": "Sonntags können Sie zur Insel Saona, nach Santo Domingo, auf Buggytour oder zu den Delfinen. Samaná findet montags bis samstags statt, Catalina montags bis freitags und Saona Vip 4 playas montags, mittwochs und freitags."
+    "Los domingos puedes ir a Isla Saona, a Santo Domingo, al buggy o a los delfines. Samaná sale de lunes a sábado; Catalina, de lunes a viernes; e Isla Saona VIP, los lunes, miércoles y viernes.": {
+      "en": "On Sundays you can go to Saona Island, Santo Domingo, the buggy tour or the dolphins. Samaná runs Monday to Saturday; Catalina, Monday to Friday; and Saona VIP, on Mondays, Wednesdays and Fridays.",
+      "fr": "Le dimanche, vous pouvez aller à l’île de Saona, à Saint-Domingue, faire du buggy ou voir les dauphins. Samaná part du lundi au samedi ; Catalina, du lundi au vendredi ; et Saona VIP, les lundis, mercredis et vendredis.",
+      "pt": "Aos domingos você pode ir à Ilha Saona, a Santo Domingo, ao buggy ou aos golfinhos. Samaná sai de segunda a sábado; Catalina, de segunda a sexta; e Saona VIP, às segundas, quartas e sextas.",
+      "it": "La domenica puoi andare a Isola Saona, a Santo Domingo, in buggy o dai delfini. Samaná parte dal lunedì al sabato; Catalina, dal lunedì al venerdì; e Saona VIP, il lunedì, mercoledì e venerdì.",
+      "de": "Sonntags können Sie zur Insel Saona, nach Santo Domingo, auf Buggytour oder zu den Delfinen. Samaná findet montags bis samstags statt, Catalina montags bis freitags und Saona VIP montags, mittwochs und freitags."
     },
     "¿Hay excursiones el 25 de diciembre y el 1 de enero?": {
       "en": "Are there excursions on 25 December and 1 January?",
@@ -11018,12 +11018,12 @@
       "it": "La classica costa da US$65 per adulto, parte tutti i giorni e unisce navigazione, piscina naturale, spiaggia e pranzo.",
       "de": "Die klassische Tour kostet ab 65 US$ pro Erwachsenem, findet täglich statt und verbindet Bootsfahrt, Naturpool, Strand und Mittagessen."
     },
-    "Saona Vip 4 playas cuesta desde US$105 por adulto, sale lunes, miércoles y viernes y añade snorkeling, el pueblo de Mano Juan y los manglares.": {
-      "en": "Saona Vip 4 playas costs from US$105 per adult, runs on Mondays, Wednesdays and Fridays and adds snorkeling, the village of Mano Juan and the mangroves.",
-      "fr": "Saona Vip 4 playas coûte à partir de 105 US$ par adulte, part les lundis, mercredis et vendredis et ajoute le snorkeling, le village de Mano Juan et les mangroves.",
-      "pt": "Saona Vip 4 playas custa a partir de US$105 por adulto, sai às segundas, quartas e sextas e acrescenta snorkeling, o povoado de Mano Juan e os manguezais.",
-      "it": "Saona Vip 4 playas costa da US$105 per adulto, parte il lunedì, mercoledì e venerdì e aggiunge snorkeling, il villaggio di Mano Juan e le mangrovie.",
-      "de": "Saona Vip 4 playas kostet ab 105 US$ pro Erwachsenem, fährt montags, mittwochs und freitags und bietet zusätzlich Schnorcheln, das Dorf Mano Juan und die Mangroven."
+    "Isla Saona VIP cuesta desde US$105 por adulto, sale lunes, miércoles y viernes y añade snorkeling, el pueblo de Mano Juan y los manglares.": {
+      "en": "Saona VIP costs from US$105 per adult, runs on Mondays, Wednesdays and Fridays and adds snorkeling, the village of Mano Juan and the mangroves.",
+      "fr": "Saona VIP coûte à partir de 105 US$ par adulte, part les lundis, mercredis et vendredis et ajoute le snorkeling, le village de Mano Juan et les mangroves.",
+      "pt": "Saona VIP custa a partir de US$105 por adulto, sai às segundas, quartas e sextas e acrescenta snorkeling, o povoado de Mano Juan e os manguezais.",
+      "it": "Saona VIP costa da US$105 per adulto, parte il lunedì, mercoledì e venerdì e aggiunge snorkeling, il villaggio di Mano Juan e le mangrovie.",
+      "de": "Saona VIP kostet ab 105 US$ pro Erwachsenem, fährt montags, mittwochs und freitags und bietet zusätzlich Schnorcheln, das Dorf Mano Juan und die Mangroven."
     },
     "La privada parte de US$1,050 por una lancha para un grupo de 2 a 4 personas; tú decides los horarios y el tiempo en cada parada.": {
       "en": "A private trip starts at US$1,050 for a speedboat for a group of 2 to 4; you decide the times and how long to stay at each stop.",
@@ -11263,12 +11263,12 @@
       "it": "se preferisci muoverti e conoscere l’isola: quattro spiagge, snorkeling a Catuano e il villaggio di Mano Juan con il suo santuario delle tartarughe. Queste tappe non sono nell’itinerario della classica.",
       "de": "wenn du lieber unterwegs bist und die Insel kennenlernen willst: vier Strände, Schnorcheln in Catuano und das Dorf Mano Juan mit seiner Schildkrötenstation. Diese Stopps gehören nicht zur klassischen Route."
     },
-    "Ver Saona Vip 4 playas": {
-      "en": "See Saona Vip 4 playas",
-      "fr": "Voir Saona Vip 4 playas",
-      "pt": "Ver Saona Vip 4 playas",
-      "it": "Vedi Saona Vip 4 playas",
-      "de": "Zu Saona Vip 4 playas"
+    "Ver Isla Saona VIP": {
+      "en": "See Saona VIP",
+      "fr": "Voir Saona VIP",
+      "pt": "Ver Saona VIP",
+      "it": "Vedi Saona VIP",
+      "de": "Zu Saona VIP"
     },
     "Elige la privada": {
       "en": "Choose a private trip",
@@ -14223,6 +14223,13 @@
       "pt": "Buggy VIP em Punta Cana com cenote e almoço | Beditour",
       "it": "Buggy VIP a Punta Cana con cenote e pranzo | Beditour",
       "de": "VIP-Buggy in Punta Cana mit Cenote und Mittagessen | Beditour"
+    },
+    "Isla Saona VIP": {
+      "en": "Saona Island VIP",
+      "fr": "Île Saona VIP",
+      "pt": "Ilha Saona VIP",
+      "it": "Isola Saona VIP",
+      "de": "Insel Saona VIP"
     }
   },
   "dynamic": {
@@ -14681,12 +14688,12 @@
       "it": "Catalina parte da lunedì a venerdì. Scegli un altro giorno.",
       "de": "Catalina fährt Montag bis Freitag. Anderen Tag wählen."
     },
-    "Saona Vip 4 playas sale lunes, miércoles y viernes. Elige otro día.": {
-      "en": "Saona Vip 4 playas departs Monday, Wednesday and Friday. Choose another day.",
-      "fr": "Saona Vip 4 playas part lundi, mercredi et vendredi. Choisissez un autre jour.",
-      "pt": "Saona Vip 4 playas sai segunda, quarta e sexta. Escolha outro dia.",
-      "it": "Saona Vip 4 playas parte lunedì, mercoledì e venerdì. Scegli un altro giorno.",
-      "de": "Saona Vip 4 playas fährt Montag, Mittwoch und Freitag. Anderen Tag wählen."
+    "Isla Saona VIP sale lunes, miércoles y viernes. Elige otro día.": {
+      "en": "Saona VIP departs Monday, Wednesday and Friday. Choose another day.",
+      "fr": "Saona VIP part lundi, mercredi et vendredi. Choisissez un autre jour.",
+      "pt": "Saona VIP sai segunda, quarta e sexta. Escolha outro dia.",
+      "it": "Saona VIP parte lunedì, mercoledì e venerdì. Scegli un altro giorno.",
+      "de": "Saona VIP fährt Montag, Mittwoch und Freitag. Anderen Tag wählen."
     },
     "Samaná no tiene salidas los domingos. Elige otro día.": {
       "en": "Samaná has no Sunday departures. Choose another day.",

@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-26 · Guías, botones y preguntas usan los nombres nuevos (Isla Saona VIP, excursión a Santo Domingo). El nombre interno «Saona Vip 4 playas» no cambia: lo usan la base y el panel.
 - 2026-12-26 · Nombres visibles nuevos, aprobados por el propietario, en Saona, Saona VIP, Catalina, Santo Domingo, Samaná, lancha y barco (título, encabezado y tarjeta) y título de Buggy VIP. Los nombres internos de la base no cambian.
 - 2026-12-26 · Preguntas frecuentes en las 19 excursiones (faltaban nueve), también en datos para buscadores e IA. El buggy de Macao pasa a llamarse «Buggy en Punta Cana: Playa Macao y Cenote Taíno»; en la base sigue siendo Buggy.
 - 2026-12-26 · Adventure Park: el formulario pregunta con Sí o No si alguien quiere manejar su propia unidad solo; con Sí se elige la cantidad, quien queda sin compañía paga también (con aviso) y se explica el suplemento (US$30 buggy, US$50 Polaris).

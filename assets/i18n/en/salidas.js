@@ -32,7 +32,7 @@
     if(md==='12-25'||md==='01-01')return "No departures on this date. Choose another date.";
     const day=at(s).getUTCDay();
     if(slug==='isla-catalina'&&(day===0||day===6))return "Catalina departs Monday to Friday. Choose another day.";
-    if(slug==='saona-vip-4-playas'&&![1,3,5].includes(day))return "Saona Vip 4 playas departs Monday, Wednesday and Friday. Choose another day.";
+    if(slug==='saona-vip-4-playas'&&![1,3,5].includes(day))return "Saona VIP departs Monday, Wednesday and Friday. Choose another day.";
     if(slug==='adventure-park-noche'&&(day===0||day===1))return "The night experience runs Tuesday to Saturday. Choose another day.";
     if(slug==='samana'&&day===0)return "Samaná has no Sunday departures. Choose another day.";
     if(waiver()&&s===policy.special)return '';
