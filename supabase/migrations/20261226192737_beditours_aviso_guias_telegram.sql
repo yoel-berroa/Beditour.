@@ -1,4 +1,4 @@
--- PENDIENTE DE APLICAR (falta el permiso del propietario). Al aplicarla, pasarla a supabase/migrations con su versión.
+-- Autorizado por el propietario el 26-dic-2026: aviso por Telegram de la guía de cada día y, una vez por semana, de los temas.
 -- La guía diaria la publica GitHub Actions sin IA. Para conservar el aviso por Telegram, la base lee el resultado público
 -- (publicación «guia-diaria») y usa el aviso de siempre. Sin llaves nuevas ni entradas públicas. week_report envía la lista de la semana.
 create table bt_notify.guide_pulls(day date primary key,fetch_id bigint,at timestamptz not null default now(),pending boolean not null default true);

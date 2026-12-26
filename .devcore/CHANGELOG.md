@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-26 · Guías: aviso por Telegram activado con permiso del propietario (la guía de cada día y, los lunes, los temas de la semana).
 - 2026-12-26 · Buggy, corrección del propietario: para conducir hay que ser mayor de edad y tener licencia. Cambiado en la ficha, preguntas frecuentes, seis idiomas, videos, redes y aviso de Google Maps. Respuestas revisadas para que contesten su pregunta («ropa que no te importe ensuciar»).
 - 2026-12-26 · Cola de guías: preparada la del domingo 27 (snorkel en Punta Cana: Catalina o Saona VIP; búsqueda «snorkel in punta cana»). La tarea semanal del lunes prepara las siguientes.
 - 2026-12-26 · Redes: las fotos salen completas, en el marco del estilo de su temática, con Bedi y una franja propia para el texto (publicación, reel e historia). scripts/social/photos.py crea los formatos -p y -v; tema-N.jpg también lleva la foto entera, para la versión activa del publicador.
