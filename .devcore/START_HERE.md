@@ -2,7 +2,7 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-26T17:13:04-04:00
+- Memoria: 2026-12-26T17:14:53-04:00
 - Último avance: Telegram: personas que llegaron por una IA (cuál y a qué página), en Visitas y en el informe diario; la web reconoce también los enlaces firmados por ChatGPT y otras.
 - Avances anteriores (detalle en CHANGELOG.md):
   - 2026-12-26 · Lancha y barco privados: 25 de diciembre y 1 de enero bloqueados en el calendario y en el servidor.
@@ -11,7 +11,7 @@ Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español 
   - 2026-12-26 · Duración en las diez excursiones, sin contar el transporte; en lancha y barco privados la elige el cliente.
   - 2026-12-26 · Duración «todo el día» en Isla Saona, Saona VIP, Catalina y Santo Domingo, seis idiomas.
   - 2026-12-26 · Duración aproximada con el transporte, visible junto al calendario: buggy, delfines, jet ski y Samaná, seis i…
-- Base Git comprobada: `b983f7959f62dd1dbc2a42c3ef1344d835bb1040` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `e44f5fa6fc2f287f31d908bed6c33c949ea75b60` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: RES-ORIGEN — Confirmar «¿Cómo nos encontraste?» con la primera reserva real
 - Acción exacta: Tras la primera reserva real, comprobar found_via, el aviso de Telegram y /canales. El primer resumen semanal sale el lunes 28-dic a las 8:00.
