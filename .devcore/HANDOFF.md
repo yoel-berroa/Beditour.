@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T15:57:50-04:00
+- Fecha: 2026-12-26T16:23:19-04:00
 - Rama: main
-- Último commit base verificado: `352bff4d37cee5cd935605d8034594111a449079` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Buggy: los bebés van en una unidad de 4 asientos, atrás y acompañados por un adulto (web en seis idiomas y video de niños pasajeros).
+- Último commit base verificado: `76def6ad39486daa5c176d27f79163f5a72a3b7a` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Bot: el texto del buggy para Google Maps incluye licencia, menores como pasajeros y la regla de los bebés.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/PREGUNTAS_GUIA.md, buggy.html, de/buggy.html, de/guia-excursiones-punta-cana-en-familia.html, de/guia-preguntas-frecuentes.html, en/buggy.html, en/guia-excursiones-punta-cana-en-familia.html, en/guia-preguntas-frecuentes.html, fr/buggy.html, fr/guia-excursiones-punta-cana-en-familia.html, fr/guia-preguntas-frecuentes.html, guia-excursiones-punta-cana-en-familia.html, guia-preguntas-frecuentes.html, it/buggy.html, … y 6 más
-- Avances anteriores: Buggy: junto a la licencia se aclara que los menores pueden ir como pasajeros, a cualquier edad (web en seis idiomas y videos). | DEV CORE: índice del proyecto, solo en GitHub (decisión del propietario). `devcore.py dato …` busca precios, reglas y horarios; `devcore.py donde …` da el arch… | Delfines (dato del propietario): en Explorer y Excellen hay que saber nadar; Funtastic es apto para quien no sabe. Ficha, preguntas frecuentes, dos guías, seis…
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/maps.ts
+- Avances anteriores: Buggy: los bebés van en una unidad de 4 asientos, atrás y acompañados por un adulto (web en seis idiomas y video de niños pasajeros). | Buggy: junto a la licencia se aclara que los menores pueden ir como pasajeros, a cualquier edad (web en seis idiomas y videos). | DEV CORE: índice del proyecto, solo en GitHub (decisión del propietario). `devcore.py dato …` busca precios, reglas y horarios; `devcore.py donde …` da el arch…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

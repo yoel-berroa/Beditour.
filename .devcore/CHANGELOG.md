@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-26 · Bot: el texto del buggy para Google Maps incluye licencia, menores como pasajeros y la regla de los bebés.
 - 2026-12-26 · Buggy: los bebés van en una unidad de 4 asientos, atrás y acompañados por un adulto (web en seis idiomas y video de niños pasajeros).
 - 2026-12-26 · Buggy: junto a la licencia se aclara que los menores pueden ir como pasajeros, a cualquier edad (web en seis idiomas y videos).
 - 2026-12-26 · DEV CORE: índice del proyecto, solo en GitHub (decisión del propietario). `devcore.py dato …` busca precios, reglas y horarios; `devcore.py donde …` da el archivo y la línea en el código y la base de datos. INDICE.md se rehace solo con `refresh`. En la base de datos no se añadieron índices: aún es pequeña.
