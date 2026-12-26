@@ -6,6 +6,7 @@ Memoria del «modo inteligente»: una tarea mensual investiga qué estilos funci
 - El sello es **Bedi, la cotorra**: aparece en todos los videos y fotos, con su mismo dibujo, y se presenta con su nombre.
 - Fotos reales de Beditours. Cada foto necesita ficha en `catalogo.json` y pasa `tests/videos_fotos.py`.
 - Gancho al principio: la imagen más emocionante y una pregunta. Precios en los videos: sí.
+- Preguntas y respuestas con lógica: la frase contesta de verdad su pregunta o completa su título, como lo diría alguien que conoce la excursión. Nada de palabras sueltas («Lodo») ni frases vacías («ropa que se ensucie» → «ropa que no te importe ensuciar»). Los datos salen de la web y de las respuestas del propietario.
 - La temática decide el estilo, aunque se repita.
 - Las fotos se ven COMPLETAS, sin acercarlas ni recortarlas (el propietario rechazó un video por eso el 26-dic-2026).
 - Retoque natural: solo lo que le falte a cada foto (`retoque.py`), nunca colores falsos. En las fotos de redes, la foto es la protagonista: una frase corta y Bedi pequeña en la franja.

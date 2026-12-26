@@ -1169,12 +1169,12 @@
       "it": "Arrivo al ranch e istruzioni di sicurezza",
       "de": "Ankunft auf der Ranch und Sicherheitseinweisung"
     },
-    "El equipo te ofrecerá una charla de seguridad y te explicará cómo manejar el buggy y cómo se desarrollará el recorrido.": {
-      "en": "The team explains buggy handling and safety before the ride.",
-      "fr": "L'équipe explique la conduite du buggy et les consignes de sécurité avant le parcours.",
-      "pt": "A equipe explica como dirigir o buggy e as regras de segurança antes do percurso.",
-      "it": "Il team spiega la guida del buggy e le regole di sicurezza prima del percorso.",
-      "de": "Das Team erklärt Bedienung und Sicherheit vor der Fahrt."
+    "El equipo te ofrecerá una charla de seguridad y te explicará cómo manejar el buggy y cómo se desarrollará el recorrido. Para conducir hay que ser mayor de edad y tener licencia de conducir.": {
+      "en": "The team explains buggy handling and safety before the ride. Drivers must be adults with a driving licence.",
+      "fr": "L'équipe explique la conduite du buggy et les consignes de sécurité avant le parcours. Pour conduire, il faut être majeur et avoir le permis de conduire.",
+      "pt": "A equipe explica como dirigir o buggy e as regras de segurança antes do percurso. Para conduzir é preciso ser maior de idade e ter carta de condução.",
+      "it": "Il team spiega la guida del buggy e le regole di sicurezza prima del percorso. Per guidare bisogna essere maggiorenni e avere la patente.",
+      "de": "Das Team erklärt Bedienung und Sicherheit vor der Fahrt. Zum Fahren muss man volljährig sein und einen Führerschein haben."
     },
     "Recorrido en buggy hacia Playa Macao": {
       "en": "Buggy ride to Macao Beach",
@@ -7168,19 +7168,19 @@
       "it": "In Funtastic, i bambini sotto 1 metro partecipano gratis, trasporto incluso. Da 1 metro pagano la tariffa normale.",
       "de": "Bei Funtastic nehmen Kinder unter 1 Meter kostenlos teil, inklusive Transport. Ab 1 Meter zahlen sie den normalen Preis."
     },
-    "¿Pueden participar mujeres embarazadas en el parque de delfines?": {
-      "en": "Can pregnant women take part at the dolphin park?",
-      "fr": "Les femmes enceintes peuvent-elles participer au parc des dauphins ?",
-      "pt": "As grávidas podem participar no parque dos golfinhos?",
-      "it": "Le donne incinte possono partecipare al parco dei delfini?",
-      "de": "Können Schwangere im Delfinpark teilnehmen?"
+    "¿Pueden participar embarazadas o personas con discapacidad en el parque de delfines?": {
+      "en": "Can pregnant women or people with disabilities take part at the dolphin park?",
+      "fr": "Les femmes enceintes ou les personnes en situation de handicap peuvent-elles participer au parc des dauphins ?",
+      "pt": "As grávidas ou pessoas com deficiência podem participar no parque dos golfinhos?",
+      "it": "Le donne incinte o le persone con disabilità possono partecipare al parco dei delfini?",
+      "de": "Können Schwangere oder Menschen mit Behinderungen im Delfinpark teilnehmen?"
     },
-    "Sí pueden participar. Las personas con discapacidad, según las condiciones de seguridad y accesibilidad del parque.": {
-      "en": "Yes, they can take part. People with disabilities can take part subject to the park’s safety and accessibility conditions.",
-      "fr": "Oui, elles peuvent participer. Les personnes en situation de handicap, selon les conditions de sécurité et d’accessibilité du parc.",
-      "pt": "Sim, podem participar. Pessoas com deficiência, segundo as condições de segurança e acessibilidade do parque.",
-      "it": "Sì, possono partecipare. Le persone con disabilità, secondo le condizioni di sicurezza e accessibilità del parco.",
-      "de": "Ja, sie können teilnehmen. Menschen mit Behinderungen je nach den Sicherheits- und Zugänglichkeitsbedingungen des Parks."
+    "Las embarazadas sí pueden participar. Las personas con discapacidad, según las condiciones de seguridad y accesibilidad del parque.": {
+      "en": "Pregnant women can take part. People with disabilities can take part subject to the park’s safety and accessibility conditions.",
+      "fr": "Les femmes enceintes peuvent participer. Les personnes en situation de handicap, selon les conditions de sécurité et d’accessibilité du parc.",
+      "pt": "As grávidas podem participar. As pessoas com deficiência, segundo as condições de segurança e acessibilidade do parque.",
+      "it": "Le donne incinte possono partecipare. Le persone con disabilità, secondo le condizioni di sicurezza e accessibilità del parco.",
+      "de": "Schwangere können teilnehmen. Menschen mit Behinderungen je nach den Sicherheits- und Zugänglichkeitsbedingungen des Parks."
     },
     "¿Qué incluyen los tres programas?": {
       "en": "What do the three programmes include?",
@@ -7518,19 +7518,19 @@
       "it": "Tre ore, con 3 turni al giorno. Include soste a Playa Macao e al Cenote Taíno. Parte da Punta Cana.",
       "de": "Drei Stunden, 3 Termine täglich. Mit Stopps am Strand Macao und am Cenote Taíno. Ab Punta Cana."
     },
-    "¿Desde qué edad se puede conducir el buggy?": {
-      "en": "From what age can you drive the buggy?",
-      "fr": "À partir de quel âge peut-on conduire le buggy ?",
-      "pt": "A partir de que idade se pode conduzir o buggy?",
-      "it": "Da che età si può guidare il buggy?",
-      "de": "Ab welchem Alter darf man den Buggy fahren?"
+    "¿Qué se necesita para conducir el buggy?": {
+      "en": "What do I need to drive the buggy?",
+      "fr": "Que faut-il pour conduire le buggy ?",
+      "pt": "O que é preciso para conduzir o buggy?",
+      "it": "Cosa serve per guidare il buggy?",
+      "de": "Was brauche ich, um den Buggy zu fahren?"
     },
-    "Para conducir hay que ser mayor de edad. No se pide licencia.": {
-      "en": "You must be an adult to drive. No driving licence is required.",
-      "fr": "Il faut être majeur pour conduire. Aucun permis n’est demandé.",
-      "pt": "Para conduzir é preciso ser maior de idade. Não se pede carta de condução.",
-      "it": "Per guidare bisogna essere maggiorenni. Non è richiesta la patente.",
-      "de": "Zum Fahren muss man volljährig sein. Ein Führerschein wird nicht verlangt."
+    "Para conducir hay que ser mayor de edad y tener licencia de conducir.": {
+      "en": "You must be an adult and have a driving licence to drive.",
+      "fr": "Pour conduire, il faut être majeur et avoir le permis de conduire.",
+      "pt": "Para conduzir é preciso ser maior de idade e ter carta de condução.",
+      "it": "Per guidare bisogna essere maggiorenni e avere la patente.",
+      "de": "Zum Fahren muss man volljährig sein und einen Führerschein haben."
     },
     "¿Pueden ir niños como pasajeros en el buggy?": {
       "en": "Can children ride as passengers in the buggy?",
@@ -8470,11 +8470,11 @@
       "it": "Come mi vesto per il buggy?",
       "de": "Was ziehe ich zur Buggy-Tour an?"
     },
-    "Ropa que se pueda ensuciar, traje de baño debajo, calzado cerrado, gafas y un pañuelo para el polvo. Lleva también toalla y una muda.": {
-      "en": "Clothes that can get dirty, swimwear underneath, closed shoes, glasses and a bandana for the dust. Bring a towel and a change of clothes too.",
+    "Ropa que no te importe ensuciar, traje de baño debajo, calzado cerrado, gafas y un pañuelo para el polvo. Lleva también toalla y una muda.": {
+      "en": "Clothes you don’t mind getting dirty, swimwear underneath, closed shoes, glasses and a bandana for the dust. Bring a towel and a change of clothes too.",
       "fr": "Des vêtements qui ne craignent rien, un maillot de bain dessous, des chaussures fermées, des lunettes et un foulard contre la poussière. Prévoyez aussi une serviette et des vêtements de rechange.",
-      "pt": "Roupa que possa sujar, roupa de banho por baixo, calçado fechado, óculos e um lenço para a poeira. Leve também toalha e uma muda de roupa.",
-      "it": "Vestiti che si possono sporcare, costume sotto, scarpe chiuse, occhiali e una bandana per la polvere. Porta anche un asciugamano e un cambio.",
+      "pt": "Roupa que não se importe de sujar, roupa de banho por baixo, calçado fechado, óculos e um lenço para a poeira. Leve também toalha e uma muda de roupa.",
+      "it": "Vestiti che non ti dispiace sporcare, costume sotto, scarpe chiuse, occhiali e una bandana per la polvere. Porta anche un asciugamano e un cambio.",
       "de": "Kleidung, die schmutzig werden darf, Badesachen darunter, geschlossene Schuhe, Brille und ein Tuch gegen den Staub. Bringen Sie auch ein Handtuch und Wechselkleidung mit."
     },
     "¿Puedo ir en ATV en vez de buggy?": {
@@ -11676,11 +11676,11 @@
       "it": "Acqua, crema solare e soldi per i souvenir",
       "de": "Wasser, Sonnencreme und Geld für Souvenirs"
     },
-    "Ropa que se pueda ensuciar, traje de baño debajo, calzado cerrado, gafas y un pañuelo para cubrirte la cara del polvo y del lodo": {
-      "en": "Clothes that can get dirty, swimwear underneath, closed shoes, glasses and a bandana to cover your face from dust and mud",
+    "Ropa que no te importe ensuciar, traje de baño debajo, calzado cerrado, gafas y un pañuelo para cubrirte la cara del polvo y del lodo": {
+      "en": "Clothes you don’t mind getting dirty, swimwear underneath, closed shoes, glasses and a bandana to cover your face from dust and mud",
       "fr": "Vêtements qui ne craignent rien, maillot dessous, chaussures fermées, lunettes et foulard pour protéger le visage de la poussière et de la boue",
-      "pt": "Roupa que possa sujar, roupa de banho por baixo, calçado fechado, óculos e um lenço para cobrir o rosto da poeira e da lama",
-      "it": "Vestiti che si possono sporcare, costume sotto, scarpe chiuse, occhiali e una bandana per coprire il viso da polvere e fango",
+      "pt": "Roupa que não se importe de sujar, roupa de banho por baixo, calçado fechado, óculos e um lenço para cobrir o rosto da poeira e da lama",
+      "it": "Vestiti che non ti dispiace sporcare, costume sotto, scarpe chiuse, occhiali e una bandana per coprire il viso da polvere e fango",
       "de": "Kleidung, die schmutzig werden darf, Badesachen darunter, geschlossene Schuhe, Brille und ein Tuch, das das Gesicht vor Staub und Schlamm schützt"
     },
     "Toalla y muda completa": {

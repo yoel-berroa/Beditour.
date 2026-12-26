@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T15:09:33-04:00
+- Fecha: 2026-12-26T15:20:11-04:00
 - Rama: main
-- Último commit base verificado: `dd1f2e9448b2eed7d9124b17e1f6db3c5067fef1` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Cola de guías: preparada la del domingo 27 (snorkel en Punta Cana: Catalina o Saona VIP; búsqueda «snorkel in punta cana»). La tarea semanal del lunes prepara las siguientes.
+- Último commit base verificado: `9afa18dc94ad898d50d1ddf92608543aa3d07192` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Buggy, corrección del propietario: para conducir hay que ser mayor de edad y tener licencia. Cambiado en la ficha, preguntas frecuentes, seis idiomas, videos, redes y aviso de Google Maps. Respuestas revisadas para que contesten su pregunta («ropa que no te importe ensuciar»).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/GUIAS_SEMANA.md, .devcore/HANDOFF.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, scripts/guias/cola/
-- Avances anteriores: Redes: las fotos salen completas, en el marco del estilo de su temática, con Bedi y una franja propia para el texto (publicación, reel e historia). scripts/soc… | Guías por semana (orden del propietario): cola en scripts/guias/cola, publicación diaria sin IA (.github/workflows/guias.yml) con los precios del momento y dat… | Fotos: retoque a medida (scripts/video/estilos/retoque.py): mide cada foto y corrige solo lo que le falta en luz, contraste, color y nitidez, con topes para qu…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, .devcore/PREGUNTAS_GUIA.md, .github/beditours-notifications/maps.ts, buggy.html, de/buggy.html, de/guia-preguntas-frecuentes.html, en/buggy.html, en/guia-preguntas-frecuentes.html, en/guia-que-llevar-a-punta-cana.html, fr/buggy.html, fr/guia-preguntas-frecuentes.html, guia-preguntas-frecuentes.html, guia-que-llevar-a-punta-cana.html, it/buggy.html, … y 9 más
+- Avances anteriores: Cola de guías: preparada la del domingo 27 (snorkel en Punta Cana: Catalina o Saona VIP; búsqueda «snorkel in punta cana»). La tarea semanal del lunes prepara… | Redes: las fotos salen completas, en el marco del estilo de su temática, con Bedi y una franja propia para el texto (publicación, reel e historia). scripts/soc… | Guías por semana (orden del propietario): cola en scripts/guias/cola, publicación diaria sin IA (.github/workflows/guias.yml) con los precios del momento y dat…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
