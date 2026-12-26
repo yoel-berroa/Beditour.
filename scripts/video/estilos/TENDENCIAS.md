@@ -1,0 +1,24 @@
+# Tendencias de los videos y las fotos
+
+Memoria del «modo inteligente»: una tarea mensual investiga qué estilos funcionan en turismo, guarda aquí lo aprendido y mejora los estilos.
+
+## Reglas que no cambian
+- El sello es **Bedi, la cotorra**: aparece en todos los videos y fotos, con su mismo dibujo, y se presenta con su nombre.
+- Fotos reales de Beditours. Cada foto necesita ficha en `catalogo.json` y pasa `tests/videos_fotos.py`.
+- Gancho al principio: la imagen más emocionante y una pregunta. Precios en los videos: sí.
+- La temática decide el estilo, aunque se repita.
+- Solo recursos con licencia que permita uso comercial, anotados en `LICENCIAS.md`. Sin personajes, marcas ni música de otros.
+- Presupuesto: US$0.
+
+## Estilos en uso
+| Estilo | Mejor para |
+|---|---|
+| liquido | playa, mar, snorkel, delfines |
+| show | buggy y aventura |
+| trazo | Samaná y naturaleza |
+| collage | Santo Domingo e historia |
+| cristal | lancha y barco privados |
+| pegatinas | dudas, reservas, horarios |
+
+## Registro (lo más reciente arriba)
+- 2026-12-26 · Punto de partida: seis estilos, transiciones de GL Transitions, figuras de Fluent Emoji y fotos que cambian cuando la voz nombra cada lugar.

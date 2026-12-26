@@ -1,3 +1,3 @@
-# «viejo» = dibujo de siempre. «auto» = el programa elige entre los seis estilos nuevos. También vale el nombre de uno.
-# Para activar los estilos nuevos en los videos automáticos, cambia la última línea por: auto
-viejo
+# «auto» = la temática del video decide entre los estilos nuevos (activado por el propietario el 26-dic-2026). También vale el nombre de uno.
+# Para volver al dibujo de siempre, cambia la última línea por: viejo
+auto
