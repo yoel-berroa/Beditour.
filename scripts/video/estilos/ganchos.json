@@ -217,5 +217,131 @@
     ]
    }
   ]
+ },
+ "/bavaro-adventure-park-punta-cana": {
+  "textos": [
+   {
+    "es": "¿Cuántas aventuras caben en un solo día?",
+    "en": "How many adventures fit in a single day?",
+    "fotos": [
+     "assets/parque/zipline-splash.webp",
+     "assets/parque/buggy-lodo.webp",
+     "assets/parque/sacred-river-canon.webp"
+    ]
+   },
+   {
+    "es": "¿Buggy, zip line, caballo y río el mismo día?",
+    "en": "Buggy, zip line, horses and a river on the same day?",
+    "fotos": [
+     "assets/parque/buggy-charco.webp",
+     "assets/parque/caballos-pareja.webp",
+     "assets/parque/jungle-river.webp"
+    ]
+   }
+  ]
+ },
+ "/buggy-vip-punta-cana": {
+  "textos": [
+   {
+    "es": "¿Te atreves a terminar así de lleno de lodo?",
+    "en": "Would you dare to end up this muddy?",
+    "fotos": [
+     "assets/parque/buggy-lodo.webp",
+     "assets/parque/buggy-charco.webp",
+     "assets/parque/buggy-entrada.webp"
+    ]
+   }
+  ]
+ },
+ "/polaris-punta-cana": {
+  "textos": [
+   {
+    "es": "¿Manejarías un Polaris por la selva?",
+    "en": "Would you drive a Polaris through the jungle?",
+    "fotos": [
+     "assets/parque/polaris-lodo.webp",
+     "assets/parque/polaris-agua.webp",
+     "assets/parque/polaris-pista.webp"
+    ]
+   }
+  ]
+ },
+ "/zip-line-punta-cana": {
+  "textos": [
+   {
+    "es": "¿Una zip line que termina en el agua?",
+    "en": "A zip line that ends in the water?",
+    "fotos": [
+     "assets/parque/zipline-splash.webp",
+     "assets/parque/zipline-llegada.webp",
+     "assets/parque/zipline-agua.webp"
+    ]
+   }
+  ]
+ },
+ "/paseo-a-caballo-punta-cana": {
+  "textos": [
+   {
+    "es": "¿Un paseo a caballo con dinosaurios?",
+    "en": "A horseback ride with dinosaurs?",
+    "fotos": [
+     "assets/parque/caballo-dinosaurio.webp",
+     "assets/parque/caballos-pareja.webp",
+     "assets/parque/caballos-sendero.webp"
+    ]
+   }
+  ]
+ },
+ "/sacred-river-punta-cana": {
+  "textos": [
+   {
+    "es": "¿Nadarías entre estas paredes de roca?",
+    "en": "Would you swim between these rock walls?",
+    "fotos": [
+     "assets/parque/sacred-river-canon.webp",
+     "assets/parque/sacred-river-rostro.webp",
+     "assets/parque/sacred-river-cueva.webp"
+    ]
+   }
+  ]
+ },
+ "/polaris-de-noche-punta-cana": {
+  "textos": [
+   {
+    "es": "¿Y si la aventura empieza cuando cae el sol?",
+    "en": "What if the adventure starts after sunset?",
+    "fotos": [
+     "assets/parque/noche-polaris.webp",
+     "assets/parque/noche-bano.webp",
+     "assets/parque/noche-cena.webp"
+    ]
+   }
+  ]
+ },
+ "/sacred-river-de-noche-punta-cana": {
+  "textos": [
+   {
+    "es": "¿Entrarías a este río a la luz de las antorchas?",
+    "en": "Would you enter this river by torchlight?",
+    "fotos": [
+     "assets/parque/noche-sacred-river.webp",
+     "assets/parque/noche-antorcha.webp",
+     "assets/parque/noche-pareja.webp"
+    ]
+   }
+  ]
+ },
+ "/catamaran-privado-punta-cana": {
+  "textos": [
+   {
+    "es": "¿Un catamarán solo para tu grupo?",
+    "en": "A catamaran just for your group?",
+    "fotos": [
+     "assets/parque/catamaran-grupo.webp",
+     "assets/parque/catamaran.webp",
+     "assets/parque/catamaran-grupo.webp"
+    ]
+   }
+  ]
  }
 }

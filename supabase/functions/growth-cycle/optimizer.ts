@@ -53,7 +53,7 @@ export function growthPlan(date:string,slot:string,inventory:string[],audit:Row[
     score:Math.min(100,Math.round(15+Math.log2(1+r.impressions)*5+(intent==="commercial"?15:0))),
     action:"Revisar título, descripción y respuesta a la consulta; contrastar intención antes de editar"};})
   .sort((a,b)=>b.score-a.score||b.impressions-a.impressions);
- const wins=diversify(rankedWins,r=>r.page,12);
+ const wins=diversify(rankedWins,r=>r.page,excursionPages.length+3);
  const funnels=(metrics.pages||[]).filter((r:Row)=>known.has(r.page)&&excursionPages.includes(base(r.page)))
  .flatMap((r:Row)=>{
   const v=count(r.visits),a=count(r.starts),b=count(r.submits),c=count(r.forms);

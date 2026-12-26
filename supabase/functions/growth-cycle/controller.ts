@@ -95,7 +95,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  const watch:string[]=(c.watch||[]).map((k:string)=>k.slice(5).split(" · ")[0]);
  const trend=win.comparable&&win.prior>=100&&win.visits>=100?Math.max(-8,Math.min(8,Math.round(500*(win.previous_bookings/win.prior-win.bookings/win.visits)))):0;
  const send=(url:string,init:RequestInit={},ms=6500)=>{
-  if(calls>=65||Date.now()-start>80000)throw Error("limit");
+  if(calls>=100||Date.now()-start>80000)throw Error("limit");
   calls++;
   return fetcher(url,{...init,redirect:"manual",signal:AbortSignal.timeout(ms)});
  };
@@ -245,7 +245,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
  if(unsized)task("SEO","images","Reservar espacio para imágenes",unsized+" etiquetas sin dimensiones explícitas",3,2,1);
  let gsc=prev.gsc||null,gscError=prev.gscError||false;
  const refresh=(c.daily||!prev.gsc||prev.gscError||prev.release!=="2.1")&&!pressure;
- if(refresh)try{gsc=await google(c.date,allRoutes,send,()=>65-calls);gscError=!!gsc&&!gsc.inspectionComplete}catch{gscError=true}
+ if(refresh)try{gsc=await google(c.date,allRoutes,send,()=>100-calls);gscError=!!gsc&&!gsc.inspectionComplete}catch{gscError=true}
  const external=refresh?await providers(c.date,send,env):prev.external||null;
  const research=intelligence(c.inputs||[],c.date);
  // Recheck the public reference weekly. A differing price is a review signal only.

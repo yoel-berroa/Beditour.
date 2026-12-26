@@ -10,7 +10,8 @@ ESCENA={'camino':{'pegatinas':3},'hotel':{'pegatinas':3},'calendario':{'pegatina
  'ballena':{'collage':3,'liquido':1},'ciudad':{'collage':3,'trazo':1},'cueva':{'liquido':2,'collage':2},'buggy':{'show':3,'trazo':1},'safari':{'show':2},
  'caballo':{'trazo':3},'rancho':{'trazo':1},'cascada':{'liquido':3},'delfin':{'liquido':3,'show':1},'arrecife':{'liquido':3},'piscina':{'liquido':3},'playa':{'liquido':2,'cristal':1},
  'catamaran':{'liquido':2,'cristal':1},'motomaran':{'liquido':1},'lancha':{'cristal':3,'liquido':1},'regreso':{'cristal':1},'foto':{'show':3}}
-RUTA={'/saona-vip-4-playas':{'cristal':7},'/barco-privado':{'cristal':4},'/lancha-privada':{'cristal':3},'/buggy':{'show':3},'/santo-domingo':{'collage':3},'/delfines-punta-cana':{'liquido':2},'/samana':{'trazo':2},'/isla-saona':{'liquido':2},'/isla-catalina':{'liquido':2},'/jet-ski-punta-cana':{'liquido':3}}
+RUTA={'/saona-vip-4-playas':{'cristal':7},'/barco-privado':{'cristal':4},'/lancha-privada':{'cristal':3},'/buggy':{'show':3},'/santo-domingo':{'collage':3},'/delfines-punta-cana':{'liquido':2},'/samana':{'trazo':2},'/isla-saona':{'liquido':2},'/isla-catalina':{'liquido':2},'/jet-ski-punta-cana':{'liquido':3},
+ '/bavaro-adventure-park-punta-cana':{'show':3},'/buggy-vip-punta-cana':{'show':3},'/polaris-punta-cana':{'show':3},'/zip-line-punta-cana':{'show':3},'/paseo-a-caballo-punta-cana':{'trazo':3},'/sacred-river-punta-cana':{'liquido':3},'/polaris-de-noche-punta-cana':{'show':3},'/sacred-river-de-noche-punta-cana':{'collage':3},'/catamaran-privado-punta-cana':{'cristal':4}}
 def puntos(g):
  r=dict.fromkeys(ESTILOS,0.);n=[e['escena'] for e in g['escenas'] if e['escena'] not in('inicio','pregunta','cierre')]
  for s in n:

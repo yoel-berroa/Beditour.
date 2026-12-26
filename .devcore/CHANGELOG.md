@@ -1,6 +1,7 @@
 # Historial DEV CORE
 
-- 2026-12-26 · Página «Bávaro Adventure Park en Punta Cana» con el Full Access (buggy o Polaris). Catamarán privado con la política de cancelación de las otras privadas. Falta desplegar growth-cycle.
+- 2026-12-26 · SEO, guías, redes, videos y ficha de Google conocen el Adventure Park: diez temas nuevos en redes (con jet ski), 18 guiones de video y 43 fotos más en el catálogo; ciclo SEO hasta 100 consultas.
+- 2026-12-26 · Página «Bávaro Adventure Park en Punta Cana» con el Full Access (buggy o Polaris). Catamarán privado con la política de cancelación de las otras privadas.
 - 2026-12-26 · Prueba de avisos al día con los nombres del Adventure Park.
 - 2026-12-26 · Adventure Park publicado: reservas, calendario, pagos y avisos desplegados. Falta desplegar growth-cycle con las páginas nuevas.
 - 2026-12-26 · Adventure Park: migración aplicada en producción. Falta desplegar las funciones y publicar en main.

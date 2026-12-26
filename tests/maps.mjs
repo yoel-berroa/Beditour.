@@ -9,6 +9,6 @@ for(let n=0;n<posts.length*3;n++){
  assert(p.text.length<=1500&&m.caption.length<=1024&&m.text.length<=4000);
  assert(!/US\$|\$\s?\d|\+?1?[ -]?829|https?:/.test(p.text),p.title);
 }
-assert.equal(seen.size,36);assert.equal(pick(at(0)).title,"Isla Saona");assert.equal(pick(at(0)).title,pick(at(12)).title);assert.notEqual(pick(at(0)).photo,pick(at(12)).photo);
+assert.equal(seen.size,posts.length*3);assert.equal(pick(at(0)).title,"Isla Saona");assert.equal(pick(at(0)).title,pick(at(posts.length)).title);assert.notEqual(pick(at(0)).photo,pick(at(posts.length)).photo);
 assert.equal(pick(Date.UTC(2026,11,28,3)).title,"Isla Saona");assert.equal(pick(Date.UTC(2026,11,28,13)).title,"Samaná");
-console.log("Google Maps semanal: 36 semanas sin repetir foto, sin precios ni teléfono, enlaces y límites OK");
+console.log("Google Maps semanal: "+posts.length*3+" semanas sin repetir foto, sin precios ni teléfono, enlaces y límites OK");

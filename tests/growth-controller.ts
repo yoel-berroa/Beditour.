@@ -24,7 +24,7 @@ Deno.test("Site inventory and daily schedule", async () => {
   const a = await cycle(sample, local);
   console.log(a.issues, a.audit.length, a.calls, a.unsized, a.coverage, a.schemas, a.links);
   if (
-    a.state !== "ok" || a.audit.length !== 19+Math.min(2,a.guideInventory-5) || a.locs !== (11+a.guideInventory)*6 || a.calls > 65 || a.unsized || !a.monthly ||
+    a.state !== "ok" || a.audit.length !== excursionPages.length+10+Math.min(2,a.guideInventory-5) || a.locs !== (excursionPages.length+2+a.guideInventory)*6 || a.calls > 100 || a.unsized || !a.monthly ||
     a.gsc !== null
   ) throw Error("audit");
   const b = await cycle({
@@ -99,7 +99,7 @@ Deno.test("Market, competition, confidence and stale prices", () => {
 Deno.test("One official source, editorial gate, freshness, no duplicates", async () => {
   const first = await cycle({ ...sample, inputs, lastEdit: sample.slot }, fact);
   assert(
-    first.editorial.quality === "cooldown" && first.articleCount >= 5 && first.calls <= 65,
+    first.editorial.quality === "cooldown" && first.articleCount >= 5 && first.calls <= 100,
     "weekly limit",
   );
   const next = await cycle({
@@ -228,20 +228,20 @@ Deno.test("GSC closed dates, safe queries, countries and inspection with synthet
     const a = await cycle(sample, reply);
     const localeCoverage=new Set<string>();
     const firsts=new Set<string>();
-    for(let i=0;i<23;i++){
+    for(let i=0;i<Math.ceil(excursionPages.length*5/2);i++){
       const date=new Date(Date.parse(sample.date)+i*86400000).toISOString().slice(0,10);
       const v=await cycle({...sample,date,slot:date+"T04:00:00Z"},reply);
-      assert(v.gsc.inspectionComplete&&v.gsc.priorityIndex.length===2&&v.calls<=65,"daily inspection with reserve");
+      assert(v.gsc.inspectionComplete&&v.gsc.priorityIndex.length===2&&v.calls<=100,"daily inspection with reserve");
       for(const r of v.gsc.priorityIndex)localeCoverage.add(r.page);
       firsts.add(v.gsc.index[0].page);
     }
-    assert(localeCoverage.size===45&&firsts.size===9,"full localized and rotated priority coverage");
+    assert(localeCoverage.size===excursionPages.length*5&&firsts.size===excursionPages.length,"full localized and rotated priority coverage");
     assert(
-      a.gsc.index.length === 16 && a.gsc.countries[0].country === "dom" && a.gsc.queries.length === 1 && a.gsc.queries[0].keys[1].includes("/en/"),
+      a.gsc.index.length === excursionPages.length+7 && a.gsc.countries[0].country === "dom" && a.gsc.queries.length === 1 && a.gsc.queries[0].keys[1].includes("/en/"),
       "query filters",
     );
     assert(
-      a.gsc.endDate === "2026-12-16" && a.gsc.priorityQueries.length===1 && excursionPages.includes(a.gsc.index[0].page)&&excursionPages.every(p=>a.gsc.index.some((r:any)=>r.page===p)) && a.calls <= 65 && !JSON.stringify(a).includes("sample-value"),
+      a.gsc.endDate === "2026-12-16" && a.gsc.priorityQueries.length===1 && excursionPages.includes(a.gsc.index[0].page)&&excursionPages.every(p=>a.gsc.index.some((r:any)=>r.page===p)) && a.calls <= 100 && !JSON.stringify(a).includes("sample-value"),
       "gsc limits",
     );
   } finally {
@@ -273,7 +273,7 @@ Deno.test("4.0: private plans, rotation, source withdrawal, storage, search evid
  for(let i=0;i<10;i++){
   const date="2026-12-"+(20+i);
   const a:any=await cycle({...sample,date,slot:date+"T10:00:00Z",previous},local);
-  assert(a.engineVersion==="4.0"&&a.calls<=65&&a.studio.queue.length<=9,"queue");
+  assert(a.engineVersion==="4.0"&&a.calls<=100&&a.studio.queue.length<=9,"queue");
   if(i<9){
    assert(!seen.has(a.studio.draft.page)&&a.studio.draft.alternatives.length===6,"rotation");
    seen.add(a.studio.draft.page);
@@ -309,6 +309,6 @@ Deno.test("Authorized guide: discover all six versions, flag a missing alternate
   return local(url,init);
  };
  const base=await cycle(sample,local),a=await cycle(sample,fixture(false)),b=await cycle(sample,fixture(true));
- assert(a.locs===base.locs+6&&a.guideInventory===base.guideInventory+1&&a.calls<=65&&a.state==="ok","six routes");
+ assert(a.locs===base.locs+6&&a.guideInventory===base.guideInventory+1&&a.calls<=100&&a.state==="ok","six routes");
  assert(b.issues.includes("sitemap.xml · inventario"),"missing language");
 });

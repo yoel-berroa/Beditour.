@@ -976,5 +976,482 @@
    "jetski",
    "general"
   ]
+ },
+ "assets/parque/buggy-lodo.webp": {
+  "ruta": "/buggy-vip-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Dos personas cubiertas de lodo en un buggy",
+  "temas": [
+   "buggy",
+   "general"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/buggy-charco.webp": {
+  "ruta": "/buggy-vip-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Pareja en buggy salpicando lodo",
+  "temas": [
+   "buggy",
+   "general"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/buggy-entrada.webp": {
+  "ruta": "/buggy-vip-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Dos personas saludan desde un buggy verde",
+  "temas": [
+   "buggy"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/buggy-ruta.webp": {
+  "ruta": "/buggy-vip-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Dos buggies de tubos por un camino de tierra",
+  "temas": [
+   "buggy"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/polaris-lodo.webp": {
+  "ruta": "/polaris-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Pareja en un todoterreno rojo junto a una pared de roca",
+  "temas": [
+   "polaris",
+   "buggy",
+   "general"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/polaris-agua.webp": {
+  "ruta": "/polaris-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Dos todoterrenos cruzan un charco de lodo",
+  "temas": [
+   "polaris",
+   "buggy",
+   "general"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/polaris-pista.webp": {
+  "ruta": "/polaris-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Todoterreno negro en una pista de tierra",
+  "temas": [
+   "polaris",
+   "buggy",
+   "general"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/zipline-splash.webp": {
+  "ruta": "/zip-line-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Mujer aterriza sonriendo en el agua con la zip line",
+  "temas": [
+   "zipline",
+   "general",
+   "mega_splash"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/zipline-puente.webp": {
+  "ruta": "/zip-line-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Mujer con los brazos abiertos en un puente colgante",
+  "temas": [
+   "zipline",
+   "general",
+   "puente"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/zipline-altura.webp": {
+  "ruta": "/zip-line-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Mujer con casco en la zip line sobre los árboles",
+  "temas": [
+   "zipline",
+   "general"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/zipline-agua.webp": {
+  "ruta": "/zip-line-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Mujer toca el agua al final de la zip line",
+  "temas": [
+   "zipline",
+   "general",
+   "mega_splash"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/zipline-llegada.webp": {
+  "ruta": "/zip-line-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Hombre aterriza en el agua con la zip line",
+  "temas": [
+   "zipline",
+   "general",
+   "mega_splash"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/caballos-pareja.webp": {
+  "ruta": "/paseo-a-caballo-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Dos personas a caballo por un sendero verde",
+  "temas": [
+   "caballo",
+   "general"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/caballos-sendero.webp": {
+  "ruta": "/paseo-a-caballo-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Grupo a caballo con cascos amarillos",
+  "temas": [
+   "caballo",
+   "general"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/caballo-dinosaurio.webp": {
+  "ruta": "/paseo-a-caballo-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Mujer a caballo junto a un dinosaurio de tamaño real",
+  "temas": [
+   "caballo",
+   "general"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/sacred-river-canon.webp": {
+  "ruta": "/sacred-river-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Personas flotando en el Sacred River entre paredes de roca",
+  "temas": [
+   "sacred_river",
+   "general"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/sacred-river-pared.webp": {
+  "ruta": "/sacred-river-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Tres personas con chaleco en el agua turquesa",
+  "temas": [
+   "sacred_river",
+   "general"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/sacred-river-cueva.webp": {
+  "ruta": "/sacred-river-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Cueva con agua turquesa en el Sacred River",
+  "temas": [
+   "sacred_river",
+   "general"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/sacred-river-rostro.webp": {
+  "ruta": "/sacred-river-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Mujer en el agua frente a un rostro gigante de piedra",
+  "temas": [
+   "sacred_river",
+   "general"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/jungle-river.webp": {
+  "ruta": "/sacred-river-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Amigos en flotadores por el Jungle River",
+  "temas": [
+   "jungle_river"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/jungle-river-cascada.webp": {
+  "ruta": "/sacred-river-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Grupo en flotadores junto a una cascada y una cueva",
+  "temas": [
+   "jungle_river"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/cenote-blue-lagoon.webp": {
+  "ruta": "/bavaro-adventure-park-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Bañistas en el cenote Blue Lagoon",
+  "temas": [
+   "cenote",
+   "general"
+  ],
+  "tambien": [
+   "/buggy-vip-punta-cana",
+   "/polaris-punta-cana",
+   "/zip-line-punta-cana",
+   "/paseo-a-caballo-punta-cana",
+   "/sacred-river-punta-cana"
+  ]
+ },
+ "assets/parque/cenote-aereo.webp": {
+  "ruta": "/bavaro-adventure-park-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Vista aérea del cenote Blue Lagoon con bañistas",
+  "temas": [
+   "cenote",
+   "general"
+  ],
+  "tambien": [
+   "/buggy-vip-punta-cana",
+   "/polaris-punta-cana",
+   "/zip-line-punta-cana",
+   "/paseo-a-caballo-punta-cana",
+   "/sacred-river-punta-cana"
+  ]
+ },
+ "assets/parque/piscina-cascada.webp": {
+  "ruta": "/bavaro-adventure-park-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Grupo celebra en la piscina con cascada",
+  "temas": [
+   "piscina_cascada"
+  ],
+  "tambien": [
+   "/buggy-vip-punta-cana",
+   "/polaris-punta-cana",
+   "/zip-line-punta-cana",
+   "/paseo-a-caballo-punta-cana",
+   "/sacred-river-punta-cana"
+  ]
+ },
+ "assets/parque/laberinto.webp": {
+  "ruta": "/bavaro-adventure-park-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Laberinto de setos visto desde el aire",
+  "temas": [
+   "laberinto"
+  ],
+  "tambien": [
+   "/buggy-vip-punta-cana",
+   "/polaris-punta-cana",
+   "/zip-line-punta-cana",
+   "/paseo-a-caballo-punta-cana",
+   "/sacred-river-punta-cana"
+  ]
+ },
+ "assets/parque/pueblo-casa.webp": {
+  "ruta": "/bavaro-adventure-park-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Pareja en una casa típica azul",
+  "temas": [
+   "pueblo"
+  ],
+  "tambien": [
+   "/buggy-vip-punta-cana",
+   "/polaris-punta-cana",
+   "/zip-line-punta-cana",
+   "/paseo-a-caballo-punta-cana",
+   "/sacred-river-punta-cana"
+  ]
+ },
+ "assets/parque/pueblo-tienda.webp": {
+  "ruta": "/bavaro-adventure-park-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Visitantes prueban productos dominicanos",
+  "temas": [
+   "pueblo"
+  ],
+  "tambien": [
+   "/buggy-vip-punta-cana",
+   "/polaris-punta-cana",
+   "/zip-line-punta-cana",
+   "/paseo-a-caballo-punta-cana",
+   "/sacred-river-punta-cana"
+  ]
+ },
+ "assets/parque/catamaran.webp": {
+  "ruta": "/catamaran-privado-punta-cana",
+  "lugar": "Catamarán, Punta Cana",
+  "muestra": "Catamarán verde sobre el mar turquesa",
+  "temas": [
+   "catamaran",
+   "general"
+  ],
+  "tambien": [
+   "/buggy-vip-punta-cana",
+   "/polaris-punta-cana",
+   "/zip-line-punta-cana",
+   "/sacred-river-punta-cana"
+  ]
+ },
+ "assets/parque/catamaran-grupo.webp": {
+  "ruta": "/catamaran-privado-punta-cana",
+  "lugar": "Catamarán, Punta Cana",
+  "muestra": "Grupo celebra en la proa del catamarán",
+  "temas": [
+   "catamaran",
+   "general"
+  ],
+  "tambien": [
+   "/buggy-vip-punta-cana",
+   "/polaris-punta-cana",
+   "/zip-line-punta-cana",
+   "/sacred-river-punta-cana"
+  ]
+ },
+ "assets/parque/noche-polaris.webp": {
+  "ruta": "/polaris-de-noche-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Pareja en Polaris con las luces encendidas de noche",
+  "temas": [
+   "polaris",
+   "buggy",
+   "general"
+  ]
+ },
+ "assets/parque/noche-piscina.webp": {
+  "ruta": "/polaris-de-noche-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Piscina iluminada de azul por la noche",
+  "temas": [
+   "piscina_cascada"
+  ],
+  "tambien": [
+   "/sacred-river-de-noche-punta-cana"
+  ]
+ },
+ "assets/parque/noche-bano.webp": {
+  "ruta": "/polaris-de-noche-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Grupo en la piscina iluminada por la noche",
+  "temas": [
+   "coctel",
+   "piscina_cascada"
+  ],
+  "tambien": [
+   "/sacred-river-de-noche-punta-cana"
+  ]
+ },
+ "assets/parque/noche-cena.webp": {
+  "ruta": "/polaris-de-noche-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Cena al aire libre bajo luces colgantes",
+  "temas": [
+   "cena"
+  ],
+  "tambien": [
+   "/sacred-river-de-noche-punta-cana"
+  ]
+ },
+ "assets/parque/noche-plato.webp": {
+  "ruta": "/polaris-de-noche-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Plato de camarones y carne",
+  "temas": [
+   "cena"
+  ],
+  "tambien": [
+   "/sacred-river-de-noche-punta-cana"
+  ]
+ },
+ "assets/parque/noche-sacred-river.webp": {
+  "ruta": "/sacred-river-de-noche-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Grupo con chalecos frente a un rostro de piedra iluminado",
+  "temas": [
+   "sacred_river",
+   "general"
+  ]
+ },
+ "assets/parque/noche-pareja.webp": {
+  "ruta": "/sacred-river-de-noche-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Pareja en el agua dentro de una cueva iluminada",
+  "temas": [
+   "sacred_river",
+   "general"
+  ]
+ },
+ "assets/parque/noche-antorcha.webp": {
+  "ruta": "/sacred-river-de-noche-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Grupo en el agua junto a una antorcha",
+  "temas": [
+   "sacred_river",
+   "general"
+  ]
+ },
+ "assets/parque/noche-cueva.webp": {
+  "ruta": "/sacred-river-de-noche-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Grupo entrando a una cueva iluminada",
+  "temas": [
+   "sacred_river",
+   "general"
+  ]
+ },
+ "assets/parque/noche-entrada.webp": {
+  "ruta": "/sacred-river-de-noche-punta-cana",
+  "lugar": "Bávaro Adventure Park, Punta Cana",
+  "muestra": "Grupo con chalecos a la entrada del Sacred River",
+  "temas": [
+   "sacred_river",
+   "general"
+  ]
  }
 }

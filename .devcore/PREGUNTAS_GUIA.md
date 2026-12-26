@@ -14,6 +14,10 @@ Si hay un tema con la fecha de hoy, es el artículo de hoy: va antes que el orde
 
 ## Respondidas
 
+- 2026-12-26 · Bávaro Adventure Park: nueve fichas nuevas (`-punta-cana`) que entran en la rotación de guías como las demás excursiones. Se pueden usar sus fotos (`assets/parque/`); el parque dio permiso. Los datos, precios y combos salen de cada ficha.
+- 2026-12-26 · Adventure Park: buggy y Polaris nunca van juntos en un combo. Full Access: buggy o Polaris, zip line, caballo y Sacred River con Jungle River; primer o segundo turno. Los paquetes con catamarán y el catamarán privado salen solo por la mañana.
+- 2026-12-26 · Adventure Park, duración: una actividad desde 3.5 horas, combo de dos desde 4.5, Full Access desde 6.5; las de noche, 3.5. Peso máximo de 127 kg (280 lb) en zip line y caballo; estatura mínima de 1.30 m en buggy, Polaris, zip line y caballo.
+- 2026-12-26 · Adventure Park de noche: US$179, confirmado con el parque. Paintball y Wellness Experience: no mencionarlos hasta tener datos.
 - 2026-12-26 · Delfines: en Explorer y Excellen hay que saber nadar; Funtastic es apto para personas que no saben nadar.
 - 2026-12-26 · Buggy: para conducir hay que ser mayor de edad y tener licencia de conducir; los menores pueden ir como pasajeros, a cualquier edad; los bebés, en un buggy de 4 asientos, atrás y acompañados por un adulto (corrige lo publicado antes, que decía que no se pedía).
 - 2026-12-26 · Duración, como la quiere publicada el dueño: Isla Saona, Saona VIP, Catalina, Santo Domingo y Samaná, día completo; buggy, cada turno 3 horas; delfines, 40, 50 o 60 minutos según el programa; jet ski, 2 horas en el agua; lancha y barco privados, la elige el cliente (medio día, día completo o lo que prefiera). No sumar ni mencionar el tiempo de transporte.

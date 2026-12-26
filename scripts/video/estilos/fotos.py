@@ -23,11 +23,16 @@ TEMAS={
  'tres_ojos':(r'tres ojos',None),'faro':(r'faro a col|columbus lighthouse',None),'palacio':(r'palacio nacional|national palace',None),'malecon':(r'malecón',None),'colonial':(r'zona colonial|colonial (zone|city)',None),'catedral':(r'catedral|cathedral',None),'panteon':(r'panteón|pantheon',None),'alcazar':(r'alcázar',None),
  'macao':(r'macao',None),'cenote':(r'cenote',None),'kayo_familiar':(r'kayo familiar|family kayo',None),'familiar_tubos':(r'familiar de tubos|family tub',None),'clasico':(r'clásico|classic',None),'kayo':(r'\bkayo\b(?! familiar)',None),'atv':(r'\batv\b|four wheel',None),'buggy':(r'buggy|conduc|\bdriv',None),
  'foca':(r'foca|león marino|sea lion|\bseal\b',None),'aves':(r'\baves\b|aviario|bird|aviary',None),'delfin':(r'delf|dolphin|funtastic|explorer|excellen',None),
+ # Bávaro Adventure Park
+ 'zipline':(r'zip ?line',None),'mega_splash':(r'mega splash',None),'puente':(r'puente colgante|hanging bridge',None),'polaris':(r'polaris',None),'sacred_river':(r'sacred river',None),'jungle_river':(r'jungle river',None),'piscina_cascada':(r'piscina con cascada|waterfall pool',None),'laberinto':(r'laberinto|\bmaze\b',None),'pueblo':(r'pueblo dominicano|dominican village',None),'coctel':(r'cóctel|cocktail',None),'cena':(r'\bcena\b|dinner',None),
  'lancha':(r'lancha|speedboat',None),'barco':(r'barco privado|private boat',None),'jetski':(r'jet ?ski',None),
  'playa':(r'(?<!macao )(?<!toro )(?<!abanico )\b(playas?|beach(es)?)\b(?! (macao|el toro|abanico))',None)}
 # Al nombrar otro destino sale una foto general de ese destino.
 DESTINOS={'/saona-vip-4-playas':r'saona vip','/isla-saona':r'(isla )?saona(?! vip)( island)?','/isla-catalina':r'(isla )?catalina( island)?','/santo-domingo':r'santo domingo','/samana':r'samaná','/buggy':r'(?!)','/delfines-punta-cana':r'(?!)'}
 NEGADO=re.compile(r"sin (el avistamiento|ballenas)|fuera de la temporada de ballenas|without (the )?whales?( watching)?|outside (of )?whale season|except whale[^.,]*",re.I)
+def de(c,ruta):
+ """La foto es de esa página, o de otra que la comparte («tambien»)."""
+ return c['ruta']==ruta or ruta in c.get('tambien',())
 def menciones(txt):
  """[(posición, tema)] en el orden en que se dicen; el tema «/ruta» es un destino."""
  s=NEGADO.sub(lambda m:' '*len(m[0]),txt);r=[]
@@ -40,14 +45,14 @@ def menciones(txt):
 def busca(tema,ruta,usadas):
  """Foto que muestra ese tema, «d:dibujo» si no hay foto, o None."""
  if tema.startswith('/'):ruta,tema=tema,'general'
- L=[f for f,c in CAT.items() if tema in c['temas'] and (c['ruta']==ruta or ruta=='/' and tema!='playa')]
+ L=[f for f,c in CAT.items() if tema in c['temas'] and (de(c,ruta) or ruta=='/' and tema!='playa')]
  if L:return min(L,key=usadas.count)
  return 'd:'+TEMAS[tema][1] if tema in TEMAS and TEMAS[tema][1] else None
 def muestra(foto,tema):
  if foto.startswith('d:'):return tema in TEMAS and TEMAS[tema][1]==foto[2:]
  return CAT[foto]['ruta']==tema if tema.startswith('/') else tema in CAT[foto]['temas']
 def general(ruta,usadas):
- L=[f for f,c in CAT.items() if 'general' in c['temas'] and (c['ruta']==ruta or ruta=='/' and 'playa' in c['temas'])]
+ L=[f for f,c in CAT.items() if 'general' in c['temas'] and (de(c,ruta) or ruta=='/' and 'playa' in c['temas'])]
  return min(L,key=lambda f:(usadas.count(f),usadas.count(CAT[f]['ruta'])))
 def tramos(e,ruta,usadas):
  """Lista de {c: letra de la voz donde cambia, foto, motivo}."""

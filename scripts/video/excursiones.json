@@ -265,5 +265,258 @@
    {"escena": "foto", "foto": "assets/buggy/unidad-familiar-tubos.webp", "titulo": "Family buggy", "texto": "4 people", "precio": "US$120", "voz": "Four of you? The family buggy costs US$120."},
    {"escena": "foto", "foto": "assets/buggy/unidad-kayo-familiar.webp", "titulo": "Kayo family", "texto": "4 people", "precio": "US$160", "voz": "And the Kayo family, for four people, costs US$160."},
    {"escena": "calendario", "titulo": "3 slots every day", "texto": "We pick you up", "voz": "There are three time slots every day, and we pick you up at your hotel. We tell you the exact time after you book."},
-   {"escena": "cierre", "titulo": "Price per vehicle", "precio": "From US$55", "voz": "The price is per vehicle, not per person. Book at Beditours.com."}]}}
+   {"escena": "cierre", "titulo": "Price per vehicle", "precio": "From US$55", "voz": "The price is per vehicle, not per person. Book at Beditours.com."}]}},
+"parque":{
+ "tour":"Bávaro Adventure Park",
+ "ruta":"/bavaro-adventure-park-punta-cana",
+ "tags":"#BavaroAdventurePark #PuntaCana #FullAccess #RepublicaDominicana",
+ "es":{
+  "verifica":["Full Access desde 6.5 horas", "US$169", "US$199"],
+  "caption":"Todo el parque en un día 🌴 Full Access: buggy o Polaris, zip line, paseo a caballo, Sacred River y Jungle River, con almuerzo y recogida. Desde US$169 por persona.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "Todo el parque en un día", "voz": "¡Hola! ¿Quieres hacerlo todo en un solo día? Así es el Full Access."},
+   {"escena": "buggy", "titulo": "Buggy o Polaris", "texto": "Tú eliges", "voz": "Primero eliges cómo manejar: buggy o Polaris."},
+   {"escena": "cascada", "titulo": "Zip line", "texto": "Seis líneas", "voz": "Después, la zip line, con seis líneas y un final en el agua."},
+   {"escena": "caballo", "titulo": "Paseo a caballo", "texto": "Senderos naturales", "voz": "También hay un paseo a caballo."},
+   {"escena": "cueva", "titulo": "Sacred River", "texto": "Y Jungle River en flotador", "voz": "Y el agua: el Sacred River, y el Jungle River en flotador."},
+   {"escena": "cueva", "titulo": "Cenote Blue Lagoon", "texto": "Almuerzo incluido", "voz": "El cenote y el almuerzo van incluidos."},
+   {"escena": "cierre", "titulo": "Full Access", "precio": "Desde US$169", "voz": "Desde US$169 por persona, con recogida en tu hotel. Reserva en Beditours.com."}
+  ]
+ },
+ "en":{
+  "verifica":["US$169", "US$199"],
+  "caption":"The whole park in one day 🌴 Full Access: buggy or Polaris, zip line, horseback ride, Sacred River and Jungle River, with lunch and pickup. From US$169 per person.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "The whole park in a day", "voz": "Hi! Want to do it all in one day? This is Full Access."},
+   {"escena": "buggy", "titulo": "Buggy or Polaris", "texto": "You choose", "voz": "First, choose your ride: buggy or Polaris."},
+   {"escena": "cascada", "titulo": "Zip line", "texto": "Six lines", "voz": "Then the zip line, with six lines and a splash at the end."},
+   {"escena": "caballo", "titulo": "Horseback ride", "texto": "Nature trails", "voz": "There is a horseback ride too."},
+   {"escena": "cueva", "titulo": "Sacred River", "texto": "And tubing on Jungle River", "voz": "And the water: the Sacred River, and tubing on the Jungle River."},
+   {"escena": "cueva", "titulo": "Blue Lagoon cenote", "texto": "Lunch included", "voz": "The cenote and lunch are included."},
+   {"escena": "cierre", "titulo": "Full Access", "precio": "From US$169", "voz": "From US$169 per person, with hotel pickup. Book at Beditours.com."}
+  ]
+ }
+},
+"buggyvip":{
+ "tour":"Buggy VIP en Punta Cana",
+ "ruta":"/buggy-vip-punta-cana",
+ "tags":"#BavaroAdventurePark #PuntaCana #Buggy #Aventura",
+ "es":{
+  "verifica":["US$99", "al menos 18 años"],
+  "caption":"Lodo, cenote y almuerzo 🚙💨 Buggy VIP por una ruta privada en Bávaro Adventure Park, con recogida en tu hotel. Desde US$99 por persona.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "Buggy VIP", "voz": "¡Hola! ¿Te gusta el lodo? Hoy vamos en buggy por una ruta privada."},
+   {"escena": "buggy", "titulo": "Ruta privada", "texto": "Y pista todoterreno", "voz": "El buggy pasa por el bosque y por una pista todoterreno."},
+   {"escena": "cueva", "titulo": "Cenote Blue Lagoon", "texto": "Lleva traje de baño", "voz": "Después te refrescas en el cenote."},
+   {"escena": "playa", "titulo": "Pueblo dominicano", "texto": "Café, chocolate y mamajuana", "voz": "En el pueblo dominicano pruebas café, chocolate y mamajuana."},
+   {"escena": "buggy", "titulo": "¿Quién maneja?", "texto": "18 años y licencia", "voz": "Para manejar el buggy hay que tener 18 años y licencia."},
+   {"escena": "cierre", "titulo": "Con almuerzo", "precio": "Desde US$99", "voz": "Desde US$99 por persona, con almuerzo. Reserva en Beditours.com."}
+  ]
+ },
+ "en":{
+  "verifica":["US$99", "at least 18"],
+  "caption":"Mud, a cenote and lunch 🚙💨 VIP buggy on a private trail at Bávaro Adventure Park, with hotel pickup. From US$99 per person.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "VIP buggy", "voz": "Hi! Do you like mud? Today we ride a buggy on a private trail."},
+   {"escena": "buggy", "titulo": "Private trail", "texto": "And off-road track", "voz": "The buggy goes through the forest and an off-road track."},
+   {"escena": "cueva", "titulo": "Blue Lagoon cenote", "texto": "Bring your swimsuit", "voz": "Then you cool off in the cenote."},
+   {"escena": "playa", "titulo": "Dominican village", "texto": "Coffee, chocolate, mamajuana", "voz": "At the Dominican village you taste coffee, chocolate and mamajuana."},
+   {"escena": "buggy", "titulo": "Who can drive?", "texto": "18 and licensed", "voz": "To drive the buggy you must be 18 and have a licence."},
+   {"escena": "cierre", "titulo": "Lunch included", "precio": "From US$99", "voz": "From US$99 per person, with lunch. Book at Beditours.com."}
+  ]
+ }
+},
+"polaris":{
+ "tour":"Polaris en Punta Cana",
+ "ruta":"/polaris-punta-cana",
+ "tags":"#BavaroAdventurePark #PuntaCana #Polaris #Aventura",
+ "es":{
+  "verifica":["US$149", "Polaris o Can-Am"],
+  "caption":"La selva en Polaris 🌿 Ruta privada, pista todoterreno, cenote y almuerzo en Bávaro Adventure Park. Desde US$149 por persona.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "La selva en Polaris", "voz": "¡Hola! ¿Listo para la selva? Hoy vamos en Polaris."},
+   {"escena": "buggy", "titulo": "Polaris o Can-Am", "texto": "Hasta 4 personas", "voz": "En cada Polaris caben hasta cuatro personas."},
+   {"escena": "buggy", "titulo": "Pista todoterreno", "texto": "En una antigua mina", "voz": "Con el Polaris pasas por la selva y por una pista en una antigua mina."},
+   {"escena": "cueva", "titulo": "Cenote Blue Lagoon", "texto": "Lleva traje de baño", "voz": "Y al final te bañas en el cenote."},
+   {"escena": "cierre", "titulo": "Con almuerzo", "precio": "Desde US$149", "voz": "Desde US$149 por persona, con almuerzo y recogida. Reserva en Beditours.com."}
+  ]
+ },
+ "en":{
+  "verifica":["US$149", "Polaris or Can-Am"],
+  "caption":"The jungle in a Polaris 🌿 Private trail, off-road track, cenote and lunch at Bávaro Adventure Park. From US$149 per person.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "The jungle by Polaris", "voz": "Hi! Ready for the jungle? Today we ride a Polaris."},
+   {"escena": "buggy", "titulo": "Polaris or Can-Am", "texto": "Up to 4 people", "voz": "Each Polaris seats up to four people."},
+   {"escena": "buggy", "titulo": "Off-road track", "texto": "In an old quarry", "voz": "The Polaris takes you through the jungle and a track in an old quarry."},
+   {"escena": "cueva", "titulo": "Blue Lagoon cenote", "texto": "Bring your swimsuit", "voz": "And at the end you swim in the cenote."},
+   {"escena": "cierre", "titulo": "Lunch included", "precio": "From US$149", "voz": "From US$149 per person, with lunch and pickup. Book at Beditours.com."}
+  ]
+ }
+},
+"zipline":{
+ "tour":"Zip line en Punta Cana",
+ "ruta":"/zip-line-punta-cana",
+ "tags":"#BavaroAdventurePark #PuntaCana #ZipLine #Tirolesa",
+ "es":{
+  "verifica":["6 líneas", "US$99", "1.30 m"],
+  "caption":"Seis líneas y un final en el agua 💦 Zip line en Punta Cana, con cenote, almuerzo y recogida. Desde US$99 por persona.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "Zip line con final en el agua", "voz": "¡Hola! ¿Te gustan las alturas? Esta zip line termina en el agua."},
+   {"escena": "cascada", "titulo": "Seis líneas", "texto": "Sobre los árboles", "voz": "La zip line tiene seis líneas entre los árboles."},
+   {"escena": "cascada", "titulo": "Puente colgante", "texto": "En pleno recorrido", "voz": "También cruzas un puente colgante."},
+   {"escena": "cascada", "titulo": "Mega Splash", "texto": "Ven con traje de baño", "voz": "El último cable, el Mega Splash, aterriza en el agua."},
+   {"escena": "cueva", "titulo": "Cenote Blue Lagoon", "texto": "Incluido", "voz": "Después te relajas en el cenote."},
+   {"escena": "cierre", "titulo": "Con almuerzo", "precio": "Desde US$99", "voz": "Desde US$99 por persona. La estatura mínima es de 1.30 metros. Reserva en Beditours.com."}
+  ]
+ },
+ "en":{
+  "verifica":["6 lines", "US$99", "1.30 m"],
+  "caption":"Six lines and a splash 💦 Zip line in Punta Cana, with cenote, lunch and pickup. From US$99 per person.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "A zip line that ends in water", "voz": "Hi! Do you like heights? This zip line ends in the water."},
+   {"escena": "cascada", "titulo": "Six lines", "texto": "Above the trees", "voz": "The zip line has six lines through the trees."},
+   {"escena": "cascada", "titulo": "Hanging bridge", "texto": "Along the way", "voz": "You also cross a hanging bridge."},
+   {"escena": "cascada", "titulo": "Mega Splash", "texto": "Wear your swimsuit", "voz": "The last cable, the Mega Splash, lands in the water."},
+   {"escena": "cueva", "titulo": "Blue Lagoon cenote", "texto": "Included", "voz": "Then you relax in the cenote."},
+   {"escena": "cierre", "titulo": "Lunch included", "precio": "From US$99", "voz": "From US$99 per person. The minimum height is 1.30 meters. Book at Beditours.com."}
+  ]
+ }
+},
+"caballo":{
+ "tour":"Paseo a caballo en Punta Cana",
+ "ruta":"/paseo-a-caballo-punta-cana",
+ "tags":"#BavaroAdventurePark #PuntaCana #Caballos #Naturaleza",
+ "es":{
+  "verifica":["US$99", "calzado deportivo cerrado"],
+  "caption":"A caballo por la naturaleza 🐎 Senderos, cenote, piscina con cascada y almuerzo en Bávaro Adventure Park. Desde US$99 por persona.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "A caballo en Punta Cana", "voz": "¡Hola! ¿Quieres algo tranquilo? Vamos a pasear a caballo."},
+   {"escena": "caballo", "titulo": "Senderos naturales", "texto": "Con guía y casco", "voz": "Paseas a caballo con un guía, por senderos rodeados de naturaleza."},
+   {"escena": "maleta", "titulo": "¿Qué me pongo?", "texto": "Calzado cerrado", "voz": "Lleva ropa cómoda y calzado cerrado."},
+   {"escena": "playa", "titulo": "Laberinto", "texto": "Y pueblo dominicano", "voz": "Luego puedes buscar la salida del laberinto."},
+   {"escena": "piscina", "titulo": "Piscina con cascada", "texto": "Almuerzo incluido", "voz": "Y descansar en la piscina con cascada."},
+   {"escena": "cierre", "titulo": "Con almuerzo", "precio": "Desde US$99", "voz": "Desde US$99 por persona, con almuerzo. Reserva en Beditours.com."}
+  ]
+ },
+ "en":{
+  "verifica":["US$99", "closed sports shoes"],
+  "caption":"On horseback through nature 🐎 Trails, a cenote, a waterfall pool and lunch at Bávaro Adventure Park. From US$99 per person.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "Horseback in Punta Cana", "voz": "Hi! Want something calm? Let us go horseback riding."},
+   {"escena": "caballo", "titulo": "Nature trails", "texto": "Guide and helmet", "voz": "You ride a horse with a guide, on trails surrounded by nature."},
+   {"escena": "maleta", "titulo": "What to wear", "texto": "Closed shoes", "voz": "Wear comfortable clothes and closed shoes."},
+   {"escena": "playa", "titulo": "The maze", "texto": "And Dominican village", "voz": "Then you can look for the way out of the maze."},
+   {"escena": "piscina", "titulo": "Waterfall pool", "texto": "Lunch included", "voz": "And relax in the waterfall pool."},
+   {"escena": "cierre", "titulo": "Lunch included", "precio": "From US$99", "voz": "From US$99 per person, with lunch. Book at Beditours.com."}
+  ]
+ }
+},
+"sacred":{
+ "tour":"Sacred River en Punta Cana",
+ "ruta":"/sacred-river-punta-cana",
+ "tags":"#BavaroAdventurePark #PuntaCana #SacredRiver #Cenote",
+ "es":{
+  "verifica":["US$99", "Jungle River en flotador"],
+  "caption":"Un río entre paredes de roca 💧 Sacred River, Jungle River en flotador y cenote, con almuerzo y recogida. Desde US$99 por persona.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "Sacred River", "voz": "¡Hola! ¿Buscas un lugar diferente? Mira este río."},
+   {"escena": "cueva", "titulo": "Entre paredes de roca", "texto": "Con chaleco", "voz": "El Sacred River pasa entre paredes de roca y vegetación."},
+   {"escena": "cascada", "titulo": "Jungle River", "texto": "En flotador", "voz": "En el Jungle River te dejas llevar en flotador, entre cortinas de agua."},
+   {"escena": "cueva", "titulo": "Cenote Blue Lagoon", "texto": "Incluido", "voz": "Y también te bañas en el cenote."},
+   {"escena": "cierre", "titulo": "Con almuerzo", "precio": "Desde US$99", "voz": "Desde US$99 por persona, con almuerzo y recogida. Reserva en Beditours.com."}
+  ]
+ },
+ "en":{
+  "verifica":["US$99", "Jungle River"],
+  "caption":"A river between rock walls 💧 Sacred River, tubing on the Jungle River and a cenote, with lunch and pickup. From US$99 per person.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "Sacred River", "voz": "Hi! Looking for somewhere different? Look at this river."},
+   {"escena": "cueva", "titulo": "Between rock walls", "texto": "With a life vest", "voz": "The Sacred River runs between rock walls and greenery."},
+   {"escena": "cascada", "titulo": "Jungle River", "texto": "On a tube", "voz": "On the Jungle River you float on a tube, past curtains of water."},
+   {"escena": "cueva", "titulo": "Blue Lagoon cenote", "texto": "Included", "voz": "And you also swim in the cenote."},
+   {"escena": "cierre", "titulo": "Lunch included", "precio": "From US$99", "voz": "From US$99 per person, with lunch and pickup. Book at Beditours.com."}
+  ]
+ }
+},
+"polarisnoche":{
+ "tour":"Polaris de noche en Punta Cana",
+ "ruta":"/polaris-de-noche-punta-cana",
+ "tags":"#BavaroAdventurePark #PuntaCana #VidaNocturna #Polaris",
+ "es":{
+  "verifica":["De martes a sábado", "US$179", "Cena de mar y tierra"],
+  "caption":"La selva de noche 🌙 Polaris, cócteles, cena de mar y tierra y barra libre. De martes a sábado, US$179 por persona.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "La selva de noche", "voz": "¡Hola! ¿Un plan distinto para esta noche? Vamos a la selva."},
+   {"escena": "buggy", "titulo": "Polaris de noche", "texto": "Con las luces encendidas", "voz": "Recorres la selva en Polaris, con las luces encendidas."},
+   {"escena": "piscina", "titulo": "Hora de cócteles", "texto": "Piscina con cascada", "voz": "Luego hay cócteles junto a la piscina."},
+   {"escena": "playa", "titulo": "Cena de mar y tierra", "texto": "Y barra libre", "voz": "Y una cena de mar y tierra, con barra libre."},
+   {"escena": "cierre", "titulo": "De martes a sábado", "precio": "US$179 por persona", "voz": "De martes a sábado, por US$179 por persona. Reserva en Beditours.com."}
+  ]
+ },
+ "en":{
+  "verifica":["Tuesday to Saturday", "US$179"],
+  "caption":"The jungle at night 🌙 Polaris, cocktails, a surf and turf dinner and an open bar. Tuesday to Saturday, US$179 per person.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "The jungle at night", "voz": "Hi! A different plan for tonight? Let us go to the jungle."},
+   {"escena": "buggy", "titulo": "Polaris at night", "texto": "Headlights on", "voz": "You ride through the jungle in a Polaris, with the headlights on."},
+   {"escena": "piscina", "titulo": "Cocktail hour", "texto": "By the waterfall pool", "voz": "Then there are cocktails by the pool."},
+   {"escena": "playa", "titulo": "Surf and turf dinner", "texto": "And open bar", "voz": "And a surf and turf dinner, with an open bar."},
+   {"escena": "cierre", "titulo": "Tuesday to Saturday", "precio": "US$179 per person", "voz": "Tuesday to Saturday, for US$179 per person. Book at Beditours.com."}
+  ]
+ }
+},
+"sacrednoche":{
+ "tour":"Sacred River de noche en Punta Cana",
+ "ruta":"/sacred-river-de-noche-punta-cana",
+ "tags":"#BavaroAdventurePark #PuntaCana #VidaNocturna #SacredRiver",
+ "es":{
+  "verifica":["De martes a sábado", "US$179", "menores de 3 años"],
+  "caption":"Un río a la luz de las antorchas 🔥 Sacred River de noche, con cena de mar y tierra y barra libre. De martes a sábado, US$179 por persona.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "Un río con antorchas", "voz": "¡Hola! ¿Has visto un río iluminado con antorchas? Mira."},
+   {"escena": "cueva", "titulo": "Sacred River de noche", "texto": "Con chaleco salvavidas", "voz": "El Sacred River de noche se recorre con chaleco, a la luz de las antorchas."},
+   {"escena": "piscina", "titulo": "Hora de cócteles", "texto": "Piscina con cascada", "voz": "Después, cócteles junto a la piscina."},
+   {"escena": "playa", "titulo": "Cena de mar y tierra", "texto": "Y barra libre", "voz": "Y para cerrar, una cena de mar y tierra con barra libre."},
+   {"escena": "cierre", "titulo": "De martes a sábado", "precio": "US$179 por persona", "voz": "De martes a sábado, por US$179 por persona. Reserva en Beditours.com."}
+  ]
+ },
+ "en":{
+  "verifica":["Tuesday to Saturday", "US$179"],
+  "caption":"A river by torchlight 🔥 Sacred River at night, with a surf and turf dinner and an open bar. Tuesday to Saturday, US$179 per person.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "A river by torchlight", "voz": "Hi! Have you seen a river lit by torches? Look."},
+   {"escena": "cueva", "titulo": "Sacred River at night", "texto": "With a life vest", "voz": "You explore the Sacred River at night with a life vest, by torchlight."},
+   {"escena": "piscina", "titulo": "Cocktail hour", "texto": "By the waterfall pool", "voz": "Then, cocktails by the pool."},
+   {"escena": "playa", "titulo": "Surf and turf dinner", "texto": "And open bar", "voz": "And to finish, a surf and turf dinner with an open bar."},
+   {"escena": "cierre", "titulo": "Tuesday to Saturday", "precio": "US$179 per person", "voz": "Tuesday to Saturday, for US$179 per person. Book at Beditours.com."}
+  ]
+ }
+},
+"catamaranprivado":{
+ "tour":"Catamarán privado en Punta Cana",
+ "ruta":"/catamaran-privado-punta-cana",
+ "tags":"#CatamaranPrivado #PuntaCana #ViajesEnGrupo #RepublicaDominicana",
+ "es":{
+  "verifica":["Mínimo 15 personas y máximo 70", "US$89", "anticipo del 40 %", "el anticipo no se devuelve"],
+  "caption":"Un catamarán solo para tu grupo ⛵ De 15 a 70 personas, con snorkel, playa y barra libre. Desde US$89 por persona. El anticipo del 40 % no es reembolsable.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "Un catamarán para tu grupo", "voz": "¡Hola! ¿Vienes en grupo? Este catamarán puede ser solo para ustedes."},
+   {"escena": "catamaran", "titulo": "De 15 a 70 personas", "texto": "Sale por la mañana", "voz": "El catamarán es para grupos de quince a setenta personas, y sale por la mañana."},
+   {"escena": "catamaran", "titulo": "Barra libre", "texto": "Música y animación", "voz": "En el catamarán hay música, animación y barra libre."},
+   {"escena": "pago", "titulo": "Aparta con el 40 %", "texto": "El anticipo no se devuelve", "voz": "Apartas la fecha con un anticipo del 40 %, que no se devuelve."},
+   {"escena": "cierre", "titulo": "De 15 a 70 personas", "precio": "Desde US$89", "voz": "Desde US$89 por persona. Reserva en Beditours.com."}
+  ]
+ },
+ "en":{
+  "verifica":["Minimum 15 people, maximum 70", "US$89", "the deposit is not refunded"],
+  "caption":"A catamaran just for your group ⛵ For 15 to 70 people, with snorkeling, a beach and an open bar. From US$89 per person. The 40% deposit is non-refundable.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "A catamaran for your group", "voz": "Hi! Coming with a group? This catamaran can be just for you."},
+   {"escena": "catamaran", "titulo": "15 to 70 people", "texto": "Morning departure", "voz": "The catamaran is for groups of fifteen to seventy people, and leaves in the morning."},
+   {"escena": "catamaran", "titulo": "Open bar", "texto": "Music and entertainment", "voz": "On the catamaran there is music, entertainment and an open bar."},
+   {"escena": "pago", "titulo": "40% deposit", "texto": "Non-refundable", "voz": "You book the date with a 40% deposit, which is non-refundable."},
+   {"escena": "cierre", "titulo": "15 to 70 people", "precio": "From US$89", "voz": "From US$89 per person. Book at Beditours.com."}
+  ]
+ }
+}
 }
