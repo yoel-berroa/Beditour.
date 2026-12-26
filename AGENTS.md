@@ -8,7 +8,7 @@ Repositorio canónico: yoel-berroa/Beditour. (incluye punto final), rama main; s
 3. Lee `.devcore/HANDOFF.md` si vas a seguir una tarea. Si el propietario pide otra cosa, eso va primero.
 4. Consulta solo la entrada de PROJECT_MAP.json, la nota del módulo y los fragmentos necesarios.
 5. No repitas pruebas ajenas al cambio ni reconstruyas módulos operativos. Evidencia de código y servicios prevalece sobre memoria. Consulta DECISIONS.md únicamente para reglas relevantes.
-6. Conserva los tres trabajos Cron actuales; DEV CORE no ejecuta un coordinador. No gastes dinero sin autorización. No alteres producción, permisos ni reglas comerciales innecesariamente.
+6. Conserva los cuatro trabajos Cron actuales (el cuarto, `beditours-revision-reservas`, prueba las reservas cada día a las 6:00 RD); DEV CORE no ejecuta un coordinador. No gastes dinero sin autorización. No alteres producción, permisos ni reglas comerciales innecesariamente.
 
 ## Con cada cambio, en el mismo commit
 1. Añade una línea arriba del todo en `.devcore/CHANGELOG.md`: `- AAAA-MM-DD · qué cambió y qué falta`. Una entrada por línea.

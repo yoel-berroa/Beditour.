@@ -62,6 +62,7 @@ jobs:
       - run: node tests/social.mjs && node tests/social-telegram.mjs
       - run: node tests/control-ui.mjs && node tests/control-telegram.mjs
       - run: node tests/panel-permisos.mjs
+      - run: node tests/revision-reservas.mjs
       - run: node tests/seguridad-fuzz.mjs
       - run: python3 tests/catalog.py && node tests/payments.mjs
       - run: cd .github/beditours-notifications && node test.mjs

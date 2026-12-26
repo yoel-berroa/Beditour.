@@ -120,6 +120,14 @@ Deno.serve(async(req:Request)=>{
      if(!r.ok)throw {status:r.status,code:data?.code,issue:data?.message};
      return data;
    };
+   // Revisión diaria: con este encabezado la reserva nunca se guarda; la base la inserta y la deshace en el acto.
+   const trial=req.headers.get("x-beditours-prueba");
+   const tryOut=async(row:unknown)=>{
+     const r=await fetch(root+"/rest/v1/rpc/bt_notify_booking_try",{method:"POST",headers,body:JSON.stringify({p_ticket:uuid.test(trial!)?trial:null,p_row:row}),signal:AbortSignal.timeout(6500)});
+     const d=await r.json().catch(()=>null);
+     if(!r.ok||!d?.row)throw {status:409,code:d?.code,issue:d?.message};
+     return [d.row];
+   };
    const ownPier=!boat&&b.transport==="own";
    const pickupFinal=ownPier?"Muelle · punto de encuentro (hora exacta por confirmar)":pickup;
    const notesFinal=ownPier?((notes?notes+" · ":"")+"Hotel indicado por el cliente: "+pickup):notes;
@@ -143,11 +151,11 @@ Deno.serve(async(req:Request)=>{
    const since=new Date(Date.now()-15*60*1000).toISOString();
    const limits:[string,string,number][]=[["whatsapp",whatsapp,5],["email",email,5],["rate_key",rate_key,20]];
    const exceeded=await Promise.all(limits.map(async([k,v,limit])=>(await db({select:"id",[k]:"eq."+v,created_at:"gte."+since,limit:String(limit)})).length>=limit));
-   if(exceeded.some(Boolean))return json({ok:false,message:"Hay varias solicitudes recientes. Espera unos minutos o contacta con Beditour."},429);
+   if(trial===null&&exceeded.some(Boolean))return json({ok:false,message:"Hay varias solicitudes recientes. Espera unos minutos o contacta con Beditour."},429);
    const row={...info,...found(b),room:roomOf(b),transport:["own","pickup"].includes(b.transport)?b.transport:null,...(boat?{policy_accepted_at:new Date().toISOString(),policy_version:"privadas-2026-12-22"}:jet?{policy_accepted_at:new Date().toISOString(),policy_version:"jetski-2026-12-24"}:{}),request_id,rate_key,...(isPayPal&&!dolphin&&!jet?{paypal_link:crypto.randomUUID()}:{}),reservation_status:boat||dolphin||jet?"pending":"confirmed",payment_status:"pending",
     whatsapp_opt_in_at:consent?new Date().toISOString():null,email_notice:"unconfigured",whatsapp_notice:consent?"unconfigured":"declined"};
    let saved;
-   try{[saved]=await db({select:"tracking_key,availability,paypal_link,reference,total_usd,passenger_count,reservation_status,payment_status,email_notice,whatsapp_notice"},"POST",row)}
+   try{[saved]=trial!==null?await tryOut(row):await db({select:"tracking_key,availability,paypal_link,reference,total_usd,passenger_count,reservation_status,payment_status,email_notice,whatsapp_notice"},"POST",row)}
    catch(e:any){
      if(dolphin&&(["P0002","23514"].includes(e?.code)||e?.issue==="INVALID_DOLPHIN_REQUEST"))return json({ok:false,message:"Revisa el hotel, el turno y las cantidades."},400);
      if(e?.code==="23505"){const prev=await replay();if(prev)return prev}

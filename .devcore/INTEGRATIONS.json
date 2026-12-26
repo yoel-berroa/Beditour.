@@ -76,11 +76,15 @@
       {
         "name": "bt-notify-recovery",
         "schedule": "* * * * *"
+      },
+      {
+        "name": "beditours-revision-reservas",
+        "schedule": "0,3,6,9,12 10 * * *"
       }
     ],
     "devcore": "RPC administrativo y servicio; sin cron nuevo",
     "control_center": "Migración 20261220083728 aplicada y roles comprobados; sin cron adicional",
-    "cron_status": "Tres trabajos activos con último run correcto en auditoría"
+    "cron_status": "Los tres trabajos anteriores se conservan; el cuarto, revisión diaria de reservas (6:00 RD), autorizado por el propietario el 26-dic-2026"
   },
   "github": {
     "repo": "yoel-berroa/Beditour.",
