@@ -1,0 +1,267 @@
+{
+"/isla-saona": {
+"_": [
+"assets/saona/originales/playa-palmeras.webp",
+"assets/saona/originales/catamaran-saona.webp",
+"assets/saona/aerea.webp",
+"assets/saona/originales/playa-agua.webp",
+"assets/saona/originales/playa-tumbonas.webp"
+],
+"inicio": [
+"assets/saona/originales/playa-palmeras.webp"
+],
+"pregunta": [
+"assets/saona/originales/playa-agua.webp"
+],
+"camino": [
+"assets/saona/embarque.webp"
+],
+"hotel": [
+"assets/saona/embarque.webp"
+],
+"catamaran": [
+"assets/saona/originales/catamaran-velas.webp",
+"assets/saona/originales/catamaran-costa.webp",
+"assets/saona/originales/motomaran.webp"
+],
+"piscina": [
+"assets/saona/originales/piscina-natural.webp",
+"assets/saona/estrella.webp",
+"assets/saona/piscina.webp"
+],
+"playa": [
+"assets/saona/originales/playa-tumbonas.webp",
+"assets/saona/originales/buffet-variedad.webp"
+],
+"regreso": [
+"assets/saona/originales/embarcaciones.webp"
+],
+"maleta": [
+"assets/saona/playa-turistas.webp"
+],
+"cierre": [
+"assets/saona/originales/catamaran-saona.webp"
+]
+},
+"/saona-vip-4-playas": {
+"_": [
+"assets/saona-vip/1430655.webp",
+"assets/saona-vip/1430656.webp",
+"assets/saona-vip/1430686.webp",
+"assets/saona-vip/1430683.webp"
+],
+"arrecife": [
+"assets/saona-vip/1430641.webp",
+"assets/saona-vip/1430640.webp"
+],
+"piscina": [
+"assets/saona-vip/1430802.webp",
+"assets/saona-vip/1430801.webp"
+],
+"foto": [
+"assets/saona-vip/1430660.webp"
+],
+"cierre": [
+"assets/saona-vip/1430655.webp"
+]
+},
+"/isla-catalina": {
+"_": [
+"assets/catalina/playa-vista-aerea.webp",
+"assets/catalina/playa-palmeras.webp",
+"assets/catalina/playa-lancha.webp"
+],
+"arrecife": [
+"assets/catalina/snorkeling-pareja.webp",
+"assets/catalina/snorkeling-familia.webp",
+"assets/catalina/snorkeling-grupo.webp"
+],
+"lancha": [
+"assets/catalina/embarcacion-mar.webp"
+],
+"motomaran": [
+"assets/catalina/embarcacion-mar.webp"
+],
+"catamaran": [
+"assets/catalina/embarcacion-mar.webp"
+],
+"cierre": [
+"assets/catalina/playa-vista-aerea.webp"
+]
+},
+"/samana": {
+"_": [
+"assets/samana/cayo-levantado-playa.webp",
+"assets/samana/salto-el-limon.webp",
+"assets/samana/casitas-jardines.webp",
+"assets/samana/playa-cayo-levantado.webp"
+],
+"inicio": [
+"assets/samana/cayo-levantado-panorama.webp"
+],
+"pregunta": [
+"assets/samana/cayo-levantado-playa.webp"
+],
+"camino": [
+"assets/samana/muelle-embarque.webp",
+"assets/samana/casitas-coloridas.webp"
+],
+"hotel": [
+"assets/samana/muelle-embarque.webp"
+],
+"muelle": [
+"assets/samana/muelle-embarque.webp"
+],
+"motomaran": [
+"assets/samana/muelle-canitas.webp"
+],
+"ballena": [
+"assets/samana/ballena-superficie.webp",
+"assets/samana/ballena-salto.jpeg",
+"assets/samana/dos-ballenas.webp"
+],
+"safari": [
+"assets/samana/camion-safari.webp",
+"assets/samana/casitas-coloridas.webp"
+],
+"caballo": [
+"assets/samana/cabalgata-tropical.webp",
+"assets/samana/caballo-mirador.webp"
+],
+"cascada": [
+"assets/samana/salto-el-limon.webp",
+"assets/samana/cascada-detalle.jpeg"
+],
+"rancho": [
+"assets/samana/almuerzo-buffet.webp"
+],
+"playa": [
+"assets/samana/playa-cayo-levantado.webp",
+"assets/samana/cayo-levantado-playa.webp"
+],
+"regreso": [
+"assets/samana/cayo-levantado-costa.webp"
+],
+"cierre": [
+"assets/samana/cayo-levantado-panorama.webp"
+]
+},
+"/buggy": {
+"_": [
+"assets/buggy/buggy-aventura.webp",
+"assets/buggy/buggies-en-grupo.webp",
+"assets/buggy/buggy-verde.webp"
+],
+"buggy": [
+"assets/buggy/buggy-aventura.webp",
+"assets/buggy/buggy-doble-en-el-lodo.webp",
+"assets/buggy/buggy-azul-grupo.webp",
+"assets/buggy/buggies-en-grupo.webp"
+],
+"playa": [
+"assets/buggy/playa-salto.webp",
+"assets/buggy/playa-pareja.webp"
+],
+"cueva": [
+"assets/buggy/cueva-grupo.webp",
+"assets/buggy/cueva-excursion.webp"
+],
+"maleta": [
+"assets/buggy/buggy-naranja-salpicaduras.webp"
+],
+"cierre": [
+"assets/buggy/caravana-buggies-punta-cana.webp"
+]
+},
+"/santo-domingo": {
+"_": [
+"assets/santo-domingo/catedral-fachada.webp",
+"assets/santo-domingo/palacio-panoramica.webp",
+"assets/santo-domingo/calle-el-conde.webp"
+],
+"inicio": [
+"assets/santo-domingo/catedral-atardecer.webp"
+],
+"ciudad": [
+"assets/santo-domingo/calle-el-conde.webp",
+"assets/santo-domingo/catedral-atardecer.webp",
+"assets/santo-domingo/arte-zona-colonial.webp"
+],
+"cueva": [
+"assets/santo-domingo/tres-ojos-laguna.webp",
+"assets/santo-domingo/tres-ojos-mirador.webp"
+],
+"camino": [
+"assets/santo-domingo/malecon-letrero.webp"
+],
+"cierre": [
+"assets/santo-domingo/palacio-bandera.webp"
+]
+},
+"/delfines-punta-cana": {
+"_": [
+"assets/delfines/abrazo.webp",
+"assets/delfines/encuentro.webp",
+"assets/delfines/nado.webp"
+],
+"delfin": [
+"assets/delfines/nado.webp",
+"assets/delfines/encuentro.webp",
+"assets/delfines/abrazo.webp"
+],
+"cierre": [
+"assets/delfines/abrazo.webp"
+]
+},
+"/lancha-privada": {
+"_": [
+"assets/lancha-privada/lancha-junto-a-la-playa.webp",
+"assets/lancha-privada/lancha-privada-bayahibe.webp"
+],
+"cierre": [
+"assets/lancha-privada/lancha-privada-bayahibe.webp"
+],
+"playa": [
+"assets/saona/originales/playa-palmeras.webp"
+]
+},
+"/barco-privado": {
+"_": [
+"assets/barco-privado/barco-aguas-turquesas.webp",
+"assets/barco-privado/barco-privado-bayahibe.webp",
+"assets/barco-privado/saludo-desde-la-proa.webp",
+"assets/barco-privado/grupo-en-el-agua.webp"
+]
+},
+"/jet-ski-punta-cana": {
+"_": [
+"assets/jet-ski/pareja-mar-abierto.webp",
+"assets/jet-ski/grupo-manglares.webp",
+"assets/jet-ski/portada.webp"
+]
+},
+"/": {
+"_": [
+"assets/saona/originales/playa-palmeras.webp",
+"assets/catalina/playa-vista-aerea.webp",
+"assets/samana/cayo-levantado-playa.webp",
+"assets/barco-privado/barco-aguas-turquesas.webp"
+],
+"playa": [
+"assets/catalina/playa-palmeras.webp",
+"assets/saona/playa-turistas.webp"
+],
+"pago": [
+"assets/saona/originales/playa-tumbonas.webp"
+],
+"calendario": [
+"assets/saona/aerea.webp"
+],
+"hotel": [
+"assets/catalina/playa-palmeras.webp"
+],
+"maleta": [
+"assets/saona/originales/playa-tumbonas.webp"
+]
+}
+}

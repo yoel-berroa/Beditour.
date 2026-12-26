@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T09:05:17-04:00
+- Fecha: 2026-12-26T11:38:43-04:00
 - Rama: main
-- Último commit base verificado: `34ed7befb94b96b7d7fc54d3c6be776c5a58fad0` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: El aviso de /?no-contar=1 (y =0) desaparece a los 5 segundos, seis idiomas (orden del propietario). La exclusión de estadísticas no cambia.
+- Último commit base verificado: `14f045b0b76df2e062d22b7de3ad9cee5fc51e7a` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Rama videos-estilos-nuevos, SIN ACTIVAR (orden del propietario): seis estilos nuevos para los videos (scripts/video/estilos), con fotos reales y elección automática según el tema sin repetir el anterior; la cotorra se llama Bedi y se presenta al empezar. El interruptor es scripts/video/ESTILO (viejo/auto). Prueba comparativa: videos-prueba.yml y publicación «videos-prueba», que no se publica en redes. Falta: aprobación del propietario; al activar, fusionar, poner «auto» y borrar videos-prueba.yml y PRUEBA.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, assets/i18n/de/medicion.js, assets/i18n/en/medicion.js, assets/i18n/fr/medicion.js, assets/i18n/it/medicion.js, assets/i18n/pt/medicion.js, medicion.js
-- Avances anteriores: Revisión de botones y precios (orden del propietario): GitHub recorre cada día la web publicada como un cliente (.github/workflows/revision-botones.yml, script… | Revisión diaria de reservas a las 6:00 RD (orden del propietario): cuarto trabajo Cron, beditours-revision-reservas. 18 reservas de prueba de las 10 excursione… | Panel que expulsaba al entrar: faltaba el permiso de lectura de las tres columnas de jet ski (migración 20261226121000, aplicada). El panel ya no cierra la ses…
+- Archivos modificados: .devcore/CHANGELOG.md, .github/workflows/videos.yml, scripts/video/crear.py, scripts/video/voz.py, .github/workflows/videos-prueba.yml, scripts/video/ESTILO, scripts/video/PRUEBA, scripts/video/estilos/
+- Avances anteriores: El aviso de /?no-contar=1 (y =0) desaparece a los 5 segundos, seis idiomas (orden del propietario). La exclusión de estadísticas no cambia. | Revisión de botones y precios (orden del propietario): GitHub recorre cada día la web publicada como un cliente (.github/workflows/revision-botones.yml, script… | Revisión diaria de reservas a las 6:00 RD (orden del propietario): cuarto trabajo Cron, beditours-revision-reservas. 18 reservas de prueba de las 10 excursione…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
