@@ -27,6 +27,9 @@ begin
   values(gen_random_uuid(),'Adventure Park · Catamarán privado',(now() at time zone 'America/Santo_Domingo')::date+1,'Punta Cana',0,0,0,0,0,1424,16,'mr',1,0,'Prueba Controlada','+18095550100','prueba@example.com','Hotel Prueba','online','t') returning * into r;
   assert r.availability='approved' and r.reservation_status='pending' and r.instant and r.paypal_link is not null,'directa';
   assert public.beditour_payable(r.paypal_link),'anticipo pagable';
+  update public.beditour_reservations set paypal_state='creating',paypal_attempt=gen_random_uuid() where id=r.id;
+  update public.beditour_reservations set paypal_state='created',paypal_order_id='PRUEBA0001' where id=r.id;
+  update public.beditour_reservations set paypal_state='capturing' where id=r.id;
   update public.beditour_reservations set availability='secured',reservation_status='confirmed',paypal_state='paid',paypal_capture_id='PRUEBA',paypal_received_at=now(),paypal_received_usd=569 where id=r.id returning * into r;
   assert r.payment_status='pending' and r.total_usd-r.paypal_received_usd=855,'saldo';
  end;

@@ -2,20 +2,20 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-26T18:48:13-04:00
-- Último avance: Adventure Park: migración aplicada en producción. Falta desplegar las funciones y publicar en main.
+- Memoria: 2026-12-26T18:49:08-04:00
+- Último avance: Adventure Park publicado: reservas, calendario, pagos y avisos desplegados. Falta desplegar growth-cycle con las páginas nuevas.
 - Avances anteriores (detalle en CHANGELOG.md):
+  - 2026-12-26 · Adventure Park: migración aplicada en producción. Falta desplegar las funciones y publicar en main.
   - 2026-12-26 · Catamarán privado del Adventure Park: reserva directa con anticipo del 40 % y saldo del 60 % con tarjeta, Pay…
   - 2026-12-26 · Adventure Park: peso máximo en kilos y libras en los seis idiomas. Falta publicar.
   - 2026-12-26 · Adventure Park: el peso máximo se indica solo para zip line y paseo a caballo. También se aceptan pagos en ef…
   - 2026-12-26 · Bávaro Adventure Park: ocho páginas en seis idiomas, armador de combos (23 paquetes), turnos por hotel, aviso…
   - 2026-12-26 · Telegram: «Visitas por IA» muestra el total arriba y debajo cada IA con su cantidad.
-  - 2026-12-26 · Visitas únicas en Telegram, informe diario y panel: cada dispositivo suma una vez al día con la marca local a…
-- Base Git comprobada: `a057c07c50890d8dab7fac91e7b0cc9ef3ebfde9` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `f6dc5a3095d4a25583f74b78a79a06d8b2025712` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
-- Siguiente tarea: RES-ORIGEN — Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Acción exacta: Tras la primera reserva real, comprobar found_via, el aviso de Telegram y /canales. El primer resumen semanal sale el lunes 28-dic a las 8:00.
-- Bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-05: Falta GA4 (no conectado). Search Console, Cloudflare y Bing ya…; OP-07: No se efectuó cobro real; disponibilidad de invitado depende d…; GSC-BRAND: Sin revisión jurídica profesional; Google no ha emitido co…; PAGO-RETENIDO: Hace falta un pago real; PARQUE-01: Aprobación del propietario para la migración
+- Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
+- Acción exacta: Comprobar la revisión diaria de las 6:00 y desplegar growth-cycle.
+- Bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-05: Falta GA4 (no conectado). Search Console, Cloudflare y Bing ya…; OP-07: No se efectuó cobro real; disponibilidad de invitado depende d…; GSC-BRAND: Sin revisión jurídica profesional; Google no ha emitido co…; PAGO-RETENIDO: Hace falta un pago real
 - Índice: `python3 scripts/devcore.py dato …` (precios, reglas) o `donde …` (código, base de datos); lista en INDICE.md.
 - Mapa técnico: PROJECT_MAP.json; diagrama ARCHITECTURE.md; decisiones DECISIONS.md.
 - Continuación: ejecutar `python3 scripts/devcore.py inicio`, leer HANDOFF.md, abrir solo módulo y archivos de la tarea. No repetir auditoría ni pruebas ajenas. Si se pide «Continúa Beditours», aplicar AGENTS.md.

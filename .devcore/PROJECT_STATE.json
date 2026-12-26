@@ -1,16 +1,16 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-26T18:48:13-04:00",
+  "updated_at": "2026-12-26T18:49:08-04:00",
   "rama": "main",
-  "baseline_commit": "a057c07c50890d8dab7fac91e7b0cc9ef3ebfde9",
-  "ultimo_avance": "Adventure Park: migración aplicada en producción. Falta desplegar las funciones y publicar en main.",
+  "baseline_commit": "f6dc5a3095d4a25583f74b78a79a06d8b2025712",
+  "ultimo_avance": "Adventure Park publicado: reservas, calendario, pagos y avisos desplegados. Falta desplegar growth-cycle con las páginas nuevas.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
-    "supabase/migrations/20261226230000_beditours_adventure_park.sql",
+    ".devcore/TASKS.json",
     "tests/parque.sql"
   ],
-  "cambios": "Catamarán privado del Adventure Park: reserva directa con anticipo del 40 % y saldo del 60 % con tarjeta, PayPal o efectivo. Falta publicar. | Adventure Park: peso máximo en kilos y libras en los seis idiomas. Falta publicar. | Adventure Park: el peso máximo se indica solo para zip line y paseo a caballo. También se aceptan pagos en efectivo en la recogida. Falta publicar.",
+  "cambios": "Adventure Park: migración aplicada en producción. Falta desplegar las funciones y publicar en main. | Catamarán privado del Adventure Park: reserva directa con anticipo del 40 % y saldo del 60 % con tarjeta, PayPal o efectivo. Falta publicar. | Adventure Park: peso máximo en kilos y libras en los seis idiomas. Falta publicar.",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
-  "tarea_siguiente": "RES-ORIGEN"
+  "tarea_siguiente": "PARQUE-01"
 }

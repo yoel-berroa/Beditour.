@@ -952,7 +952,7 @@
     "modulo": "reservations",
     "descripcion": "Publicar Bávaro Adventure Park",
     "prioridad": "Alta",
-    "estado": "Bloqueada",
+    "estado": "Desplegada",
     "dependencias": [],
     "archivos": [
       "supabase/migrations/20261226230000_beditours_adventure_park.sql",
@@ -967,10 +967,8 @@
       "tests/parque.py",
       "tests/parque.sql"
     ],
-    "bloqueos": [
-      "Aprobación del propietario para la migración"
-    ],
+    "bloqueos": [],
     "actualizada": "2026-12-26T19:00:00-04:00",
-    "siguiente_accion": "Aplicar migración, desplegar funciones y pasar la rama a main."
+    "siguiente_accion": "Comprobar la revisión diaria de las 6:00 y desplegar growth-cycle."
   }
 ]

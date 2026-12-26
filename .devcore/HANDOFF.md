@@ -1,15 +1,15 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T18:48:13-04:00
+- Fecha: 2026-12-26T18:49:08-04:00
 - Rama: main
-- Último commit base verificado: `a057c07c50890d8dab7fac91e7b0cc9ef3ebfde9` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Adventure Park: migración aplicada en producción. Falta desplegar las funciones y publicar en main.
+- Último commit base verificado: `f6dc5a3095d4a25583f74b78a79a06d8b2025712` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Adventure Park publicado: reservas, calendario, pagos y avisos desplegados. Falta desplegar growth-cycle con las páginas nuevas.
 - Tarea activa: Ninguna resoluble registrada
-- Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, supabase/migrations/20261226230000_beditours_adventure_park.sql, tests/parque.sql
-- Avances anteriores: Catamarán privado del Adventure Park: reserva directa con anticipo del 40 % y saldo del 60 % con tarjeta, PayPal o efectivo. Falta publicar. | Adventure Park: peso máximo en kilos y libras en los seis idiomas. Falta publicar. | Adventure Park: el peso máximo se indica solo para zip line y paseo a caballo. También se aceptan pagos en efectivo en la recogida. Falta publicar.
+- Objetivo: Publicar Bávaro Adventure Park
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/TASKS.json, tests/parque.sql
+- Avances anteriores: Adventure Park: migración aplicada en producción. Falta desplegar las funciones y publicar en main. | Catamarán privado del Adventure Park: reserva directa con anticipo del 40 % y saldo del 60 % con tarjeta, PayPal o efectivo. Falta publicar. | Adventure Park: peso máximo en kilos y libras en los seis idiomas. Falta publicar.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
-- Siguiente acción exacta: Tras la primera reserva real, comprobar found_via, el aviso de Telegram y /canales. El primer resumen semanal sale el lunes 28-dic a las 8:00.
-- Archivos de continuación: telefono.js, supabase/functions/create-reservation/index.ts, .github/beditours-notifications/canales.ts, tests/como-nos-encontro.mjs, tests/canales.mjs
-- Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-05: Falta GA4 (no conectado). Search Console, Cloudflare y Bing ya dan datos reales; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal; GSC-BRAND: Sin revisión jurídica profesional; Google no ha emitido confirmación independiente de revisión de marca; PAGO-RETENIDO: Hace falta un pago real; PARQUE-01: Aprobación del propietario para la migración
+- Siguiente acción exacta: Comprobar la revisión diaria de las 6:00 y desplegar growth-cycle.
+- Archivos de continuación: supabase/migrations/20261226230000_beditours_adventure_park.sql, scripts/parque/crear.py, parque.js
+- Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-05: Falta GA4 (no conectado). Search Console, Cloudflare y Bing ya dan datos reales; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal; GSC-BRAND: Sin revisión jurídica profesional; Google no ha emitido confirmación independiente de revisión de marca; PAGO-RETENIDO: Hace falta un pago real
