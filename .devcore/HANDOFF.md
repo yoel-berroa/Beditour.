@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T19:34:28-04:00
+- Fecha: 2026-12-26T19:39:09-04:00
 - Rama: main
-- Último commit base verificado: `c1e0e40f655988afddbcbe7c9d3039e1dddb50f9` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Preguntas frecuentes en las 19 excursiones (faltaban nueve), también en datos para buscadores e IA. El buggy de Macao pasa a llamarse «Buggy en Punta Cana: Playa Macao y Cenote Taíno»; en la base sigue siendo Buggy.
+- Último commit base verificado: `e040ea090ae724babb4c9fe016e7fcbd927cee02` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Nombres visibles nuevos, aprobados por el propietario, en Saona, Saona VIP, Catalina, Santo Domingo, Samaná, lancha y barco (título, encabezado y tarjeta) y título de Buggy VIP. Los nombres internos de la base no cambian.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-punta-cana.html, de/index.html, de/isla-catalina.html, de/isla-saona.html, … y 108 más
-- Avances anteriores: Adventure Park: el formulario pregunta con Sí o No si alguien quiere manejar su propia unidad solo; con Sí se elige la cantidad, quien queda sin compañía paga… | SEO, guías, redes, videos y ficha de Google conocen el Adventure Park: diez temas nuevos en redes (con jet ski), 18 guiones de video y 43 fotos más en el catál… | Página «Bávaro Adventure Park en Punta Cana» con el Full Access (buggy o Polaris). Catamarán privado con la política de cancelación de las otras privadas.
+- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, buggy-vip-punta-cana.html, de/barco-privado.html, de/buggy-vip-punta-cana.html, de/index.html, de/isla-catalina.html, de/isla-saona.html, de/lancha-privada.html, de/samana.html, de/santo-domingo.html, de/saona-vip-4-playas.html, en/barco-privado.html, en/buggy-vip-punta-cana.html, en/index.html, … y 42 más
+- Avances anteriores: Preguntas frecuentes en las 19 excursiones (faltaban nueve), también en datos para buscadores e IA. El buggy de Macao pasa a llamarse «Buggy en Punta Cana: Pla… | Adventure Park: el formulario pregunta con Sí o No si alguien quiere manejar su propia unidad solo; con Sí se elige la cantidad, quien queda sin compañía paga… | SEO, guías, redes, videos y ficha de Google conocen el Adventure Park: diez temas nuevos en redes (con jet ski), 18 guiones de video y 43 fotos más en el catál…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

@@ -10,9 +10,9 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `_headers` — Cabeceras y seguridad de Cloudflare
 - `acceso.js` — Verificación en dos pasos del panel (TOTP de Supabase Auth)
 - `admin-reservas.html` — Reservas | Beditour
-- `barco-privado.html` — Barco privado desde Bayahíbe para grupos | Beditour
+- `barco-privado.html` — Barco privado a Isla Saona o Catalina para grupos | Beditour
 - `bavaro-adventure-park-punta-cana.html` — Bávaro Adventure Park en Punta Cana · Full Access y precios | Beditour
-- `buggy-vip-punta-cana.html` — Buggy en Punta Cana con cenote y almuerzo · Adventure Park | Beditour
+- `buggy-vip-punta-cana.html` — Buggy VIP en Punta Cana con cenote y almuerzo | Beditour
 - `buggy.html` — Buggy en Punta Cana: Playa Macao y Cenote Taíno | Beditour
 - `catamaran-privado-punta-cana.html` — Catamarán privado en Punta Cana para grupos con snorkel | Beditour
 - `confirmar.html` — Confirma tu excursión | Beditours
@@ -45,10 +45,10 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `idiomas.css` — Estilo del selector de idioma
 - `idiomas.js` — Cambio de idioma
 - `index.html` — Excursiones en República Dominicana desde Punta Cana | Beditour
-- `isla-catalina.html` — Isla Catalina y snorkeling desde Punta Cana y Bayahíbe | Beditour
-- `isla-saona.html` — Excursión Isla Saona desde Punta Cana, Bayahíbe o Santo Domingo | Beditour
+- `isla-catalina.html` — Isla Catalina desde Punta Cana con snorkeling | Beditour
+- `isla-saona.html` — Excursión a Isla Saona desde Punta Cana | Beditour
 - `jet-ski-punta-cana.html` — Jet ski en Cañitas desde Punta Cana, 2 horas en mar abierto | Beditour
-- `lancha-privada.html` — Lancha privada desde Bayahíbe con transporte | Beditour
+- `lancha-privada.html` — Lancha privada a Isla Saona o Catalina | Beditour
 - `medicion.js` — Estadísticas propias de visitas
 - `opciones-pago.css` — Payment choices in regular booking forms
 - `pago.html` — Pago de tu reserva | Beditour
@@ -67,9 +67,9 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `sacred-river-punta-cana.html` — Sacred River en Punta Cana y Jungle River · Bávaro | Beditour
 - `salidas.css` — Estilo de salida y calendario
 - `salidas.js` — Lugar de salida y calendario del formulario
-- `samana.html` — Excursión a Samaná desde Punta Cana: ballenas y El Limón | Beditour
-- `santo-domingo.html` — Santo Domingo City Tour desde Punta Cana | Beditour
-- `saona-vip-4-playas.html` — Saona Vip 4 playas desde Punta Cana y Bayahíbe | Beditour
+- `samana.html` — Samaná desde Punta Cana: Cayo Levantado y El Limón | Beditour
+- `santo-domingo.html` — Santo Domingo desde Punta Cana: Zona Colonial y Los Tres Ojos | Beditour
+- `saona-vip-4-playas.html` — Isla Saona VIP: 4 playas, Mano Juan y snorkeling | Beditour
 - `sitemap.xml` — Mapa del sitio para buscadores
 - `social.css` — social summary{font-weight:800;color:#095e57;cursor:pointer}#social h3{margin:1.5rem 0 .65rem;color:#17413e}#social h4{font-size:1rem;margin:0 0 .45rem}#social textarea,#
 - `social.js` — Panel: redes sociales

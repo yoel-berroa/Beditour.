@@ -12152,13 +12152,6 @@
       "it": "Buggy VIP a Punta Cana",
       "de": "VIP-Buggy in Punta Cana"
     },
-    "Buggy en Punta Cana con cenote y almuerzo · Adventure Park | Beditour": {
-      "en": "Punta Cana buggy tour with cenote and lunch · Adventure Park | Beditour",
-      "fr": "Buggy à Punta Cana avec cénote et déjeuner · Adventure Park | Beditour",
-      "pt": "Buggy em Punta Cana com cenote e almoço · Adventure Park | Beditour",
-      "it": "Buggy a Punta Cana con cenote e pranzo · Adventure Park | Beditour",
-      "de": "Buggy in Punta Cana mit Cenote und Mittagessen · Adventure Park | Beditour"
-    },
     "Buggy en Punta Cana por ruta privada y pista todoterreno, con cenote Blue Lagoon, piscina con cascada, almuerzo y recogida. Desde US$99 o arma tu combo.": {
       "en": "Punta Cana buggy ride on a private trail and off-road track, with the Blue Lagoon cenote, waterfall pool, lunch and pickup. From US$99, or build your combo.",
       "fr": "Buggy à Punta Cana sur parcours privé et piste tout-terrain, avec cénote Blue Lagoon, piscine à cascade, déjeuner et transfert. Dès US$99 ou en combo.",
@@ -14125,6 +14118,111 @@
       "pt": "Buggy ou quadriciclo por caminhos de lama, com rancho típico, Praia de Macao e Cenote Taíno. Três turnos por dia e veículos para 2 ou 4 desde US$55.",
       "it": "Buggy o quad su strade di fango, con ranch tipico, spiaggia di Macao e Cenote Taíno. Tre turni al giorno e mezzi per 2 o 4 persone da US$55.",
       "de": "Buggy oder Quad auf Schlammwegen, mit typischer Ranch, Strand von Macao und Cenote Taíno. Drei Zeiten täglich, Fahrzeuge für 2 oder 4 ab US$55."
+    },
+    "Excursión a Isla Saona desde Punta Cana": {
+      "en": "Saona Island excursion from Punta Cana",
+      "fr": "Excursion à l’île Saona depuis Punta Cana",
+      "pt": "Passeio à Ilha Saona saindo de Punta Cana",
+      "it": "Escursione all’isola Saona da Punta Cana",
+      "de": "Ausflug zur Insel Saona ab Punta Cana"
+    },
+    "Excursión a Isla Saona desde Punta Cana | Beditour": {
+      "en": "Saona Island excursion from Punta Cana | Beditour",
+      "fr": "Excursion à l’île Saona depuis Punta Cana | Beditour",
+      "pt": "Passeio à Ilha Saona saindo de Punta Cana | Beditour",
+      "it": "Escursione all’isola Saona da Punta Cana | Beditour",
+      "de": "Ausflug zur Insel Saona ab Punta Cana | Beditour"
+    },
+    "Isla Saona VIP: 4 playas, Mano Juan y snorkeling": {
+      "en": "Saona Island VIP: 4 beaches, Mano Juan and snorkeling",
+      "fr": "Île Saona VIP : 4 plages, Mano Juan et snorkeling",
+      "pt": "Ilha Saona VIP: 4 praias, Mano Juan e snorkeling",
+      "it": "Isola Saona VIP: 4 spiagge, Mano Juan e snorkeling",
+      "de": "Insel Saona VIP: 4 Strände, Mano Juan und Schnorcheln"
+    },
+    "Isla Saona VIP: 4 playas, Mano Juan y snorkeling | Beditour": {
+      "en": "Saona Island VIP: 4 beaches, Mano Juan and snorkeling | Beditour",
+      "fr": "Île Saona VIP : 4 plages, Mano Juan et snorkeling | Beditour",
+      "pt": "Ilha Saona VIP: 4 praias, Mano Juan e snorkeling | Beditour",
+      "it": "Isola Saona VIP: 4 spiagge, Mano Juan e snorkeling | Beditour",
+      "de": "Insel Saona VIP: 4 Strände, Mano Juan und Schnorcheln | Beditour"
+    },
+    "Isla Catalina desde Punta Cana con snorkeling": {
+      "en": "Catalina Island from Punta Cana with snorkeling",
+      "fr": "Île Catalina depuis Punta Cana avec snorkeling",
+      "pt": "Ilha Catalina saindo de Punta Cana com snorkeling",
+      "it": "Isola Catalina da Punta Cana con snorkeling",
+      "de": "Insel Catalina ab Punta Cana mit Schnorcheln"
+    },
+    "Isla Catalina desde Punta Cana con snorkeling | Beditour": {
+      "en": "Catalina Island from Punta Cana with snorkeling | Beditour",
+      "fr": "Île Catalina depuis Punta Cana avec snorkeling | Beditour",
+      "pt": "Ilha Catalina saindo de Punta Cana com snorkeling | Beditour",
+      "it": "Isola Catalina da Punta Cana con snorkeling | Beditour",
+      "de": "Insel Catalina ab Punta Cana mit Schnorcheln | Beditour"
+    },
+    "Santo Domingo desde Punta Cana: Zona Colonial y Los Tres Ojos": {
+      "en": "Santo Domingo from Punta Cana: Colonial Zone and Los Tres Ojos",
+      "fr": "Santo Domingo depuis Punta Cana : zone coloniale et Los Tres Ojos",
+      "pt": "Santo Domingo saindo de Punta Cana: Zona Colonial e Los Tres Ojos",
+      "it": "Santo Domingo da Punta Cana: Zona Coloniale e Los Tres Ojos",
+      "de": "Santo Domingo ab Punta Cana: Kolonialzone und Los Tres Ojos"
+    },
+    "Santo Domingo desde Punta Cana: Zona Colonial y Los Tres Ojos | Beditour": {
+      "en": "Santo Domingo from Punta Cana: Colonial Zone and Los Tres Ojos | Beditour",
+      "fr": "Santo Domingo depuis Punta Cana : zone coloniale et Los Tres Ojos | Beditour",
+      "pt": "Santo Domingo saindo de Punta Cana: Zona Colonial e Los Tres Ojos | Beditour",
+      "it": "Santo Domingo da Punta Cana: Zona Coloniale e Los Tres Ojos | Beditour",
+      "de": "Santo Domingo ab Punta Cana: Kolonialzone und Los Tres Ojos | Beditour"
+    },
+    "Samaná desde Punta Cana: Cayo Levantado y El Limón": {
+      "en": "Samaná from Punta Cana: Cayo Levantado and El Limón",
+      "fr": "Samaná depuis Punta Cana : Cayo Levantado et El Limón",
+      "pt": "Samaná saindo de Punta Cana: Cayo Levantado e El Limón",
+      "it": "Samaná da Punta Cana: Cayo Levantado ed El Limón",
+      "de": "Samaná ab Punta Cana: Cayo Levantado und El Limón"
+    },
+    "Samaná desde Punta Cana: Cayo Levantado y El Limón | Beditour": {
+      "en": "Samaná from Punta Cana: Cayo Levantado and El Limón | Beditour",
+      "fr": "Samaná depuis Punta Cana : Cayo Levantado et El Limón | Beditour",
+      "pt": "Samaná saindo de Punta Cana: Cayo Levantado e El Limón | Beditour",
+      "it": "Samaná da Punta Cana: Cayo Levantado ed El Limón | Beditour",
+      "de": "Samaná ab Punta Cana: Cayo Levantado und El Limón | Beditour"
+    },
+    "Lancha privada a Isla Saona o Catalina": {
+      "en": "Private speedboat to Saona or Catalina Island",
+      "fr": "Bateau rapide privé vers l’île Saona ou Catalina",
+      "pt": "Lancha privada para a Ilha Saona ou Catalina",
+      "it": "Motoscafo privato per l’isola Saona o Catalina",
+      "de": "Privates Schnellboot zur Insel Saona oder Catalina"
+    },
+    "Lancha privada a Isla Saona o Catalina | Beditour": {
+      "en": "Private speedboat to Saona or Catalina Island | Beditour",
+      "fr": "Bateau rapide privé vers l’île Saona ou Catalina | Beditour",
+      "pt": "Lancha privada para a Ilha Saona ou Catalina | Beditour",
+      "it": "Motoscafo privato per l’isola Saona o Catalina | Beditour",
+      "de": "Privates Schnellboot zur Insel Saona oder Catalina | Beditour"
+    },
+    "Barco privado a Isla Saona o Catalina para grupos": {
+      "en": "Private boat to Saona or Catalina Island for groups",
+      "fr": "Bateau privé vers l’île Saona ou Catalina pour groupes",
+      "pt": "Barco privado para a Ilha Saona ou Catalina para grupos",
+      "it": "Barca privata per l’isola Saona o Catalina per gruppi",
+      "de": "Privates Boot zur Insel Saona oder Catalina für Gruppen"
+    },
+    "Barco privado a Isla Saona o Catalina para grupos | Beditour": {
+      "en": "Private boat to Saona or Catalina Island for groups | Beditour",
+      "fr": "Bateau privé vers l’île Saona ou Catalina pour groupes | Beditour",
+      "pt": "Barco privado para a Ilha Saona ou Catalina para grupos | Beditour",
+      "it": "Barca privata per l’isola Saona o Catalina per gruppi | Beditour",
+      "de": "Privates Boot zur Insel Saona oder Catalina für Gruppen | Beditour"
+    },
+    "Buggy VIP en Punta Cana con cenote y almuerzo | Beditour": {
+      "en": "VIP buggy in Punta Cana with cenote and lunch | Beditour",
+      "fr": "Buggy VIP à Punta Cana avec cénote et déjeuner | Beditour",
+      "pt": "Buggy VIP em Punta Cana com cenote e almoço | Beditour",
+      "it": "Buggy VIP a Punta Cana con cenote e pranzo | Beditour",
+      "de": "VIP-Buggy in Punta Cana mit Cenote und Mittagessen | Beditour"
     }
   },
   "dynamic": {
