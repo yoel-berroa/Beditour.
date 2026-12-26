@@ -6,6 +6,7 @@
 **Dependencias:** infrastructure; APIs: Supabase Auth.
 **Configuración/automatización:** Sin cron propio; rutas: Interno.
 **Tablas:** beditour_private.admin_emails, bt_devcore.snapshot.
-**Pruebas disponibles:** tests/seguridad-fuzz.mjs, tests/seguridad-audit.mjs, tests/social.mjs, tests/devcore-telegram.mjs, tests/devcore-ui.mjs (resultados en TEST_STATUS.json).
+**Auditoría de los lunes:** la base de datos llama a security-audit (solo servidor), que prueba las puertas desde fuera, compara permisos con beditour_security_state() y lee el resultado de .github/workflows/seguridad.yml (scripts/llaves.py busca llaves en cada cambio y en todo el historial). Avisa por Telegram solo si algo falla. Una función pública nueva se añade a la lista aprobada de beditour_security_state.
+**Pruebas disponibles:** tests/llaves.py, tests/seguridad-fuzz.mjs, tests/seguridad-audit.mjs, tests/social.mjs, tests/devcore-telegram.mjs, tests/devcore-ui.mjs (resultados en TEST_STATUS.json).
 **Pendientes / problemas:** OP-09
 **Documentación existente:** supabase/README.md, supabase/SOCIAL.md; no duplicar procedimientos. Consultar DECISIONS.md solo si corresponde.

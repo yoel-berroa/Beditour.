@@ -1,0 +1,20 @@
+name: Seguridad · llaves a la vista
+# El repositorio es público: en cada cambio y cada lunes se busca si se coló alguna llave o contraseña.
+# La auditoría de los lunes (security-audit) lee el resultado y avisa por Telegram si falla.
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '23 9 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  llaves:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0, persist-credentials: false}
+      - run: python3 tests/llaves.py
+      - run: python3 scripts/llaves.py --historial

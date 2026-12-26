@@ -1,23 +1,31 @@
 // Verifica la lógica del reporte de la auditoría suave (sin red real).
 import assert from 'node:assert/strict';
 let handler;const calls=[];
-globalThis.Deno={env:{get:k=>({SUPABASE_URL:'https://p.invalid',SUPABASE_ANON_KEY:'anon',TELEGRAM_BOT_TOKEN:'123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijk',TELEGRAM_CHAT_ID:'123456789'})[k]},serve:f=>{handler=f}};
+globalThis.Deno={env:{get:k=>({SUPABASE_URL:'https://p.invalid',SUPABASE_ANON_KEY:'anon',SUPABASE_SERVICE_ROLE_KEY:'srv',TELEGRAM_BOT_TOKEN:'123456:ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijk',TELEGRAM_CHAT_ID:'123456789'})[k]},serve:f=>{handler=f}};
 let mode='safe';
 globalThis.fetch=async(u,o={})=>{u=String(u);calls.push([u,o]);
  if(u.includes('/functions/v1/create-reservation'))return new Response(JSON.stringify({ok:false,message:'no'}),{status:400});
  if(u.includes('/rest/v1/beditour_reservations'))return new Response(JSON.stringify(mode==='leak'?[{reference:'BED-X'}]:[]),{status:200});
  if(u.includes('/rest/v1/beditour_balances'))return new Response(JSON.stringify([]),{status:200});
+ if(u.includes('/rest/v1/beditour_paypal_sandbox_orders'))return new Response('[]');
+ if(u.includes('/rpc/beditour_security_state')&&o.headers.Authorization==='Bearer srv')return new Response(JSON.stringify(mode==='drift'?['Tabla sin protección por filas: public.x']:[]));
+ if(u.includes('/functions/v1/beditours-operations'))return new Response(null,{status:403});
+ if(u.includes('/functions/v1/security-audit'))return handler(new Request(u,o));
+ if(u.includes('badge.svg'))return new Response(mode==='key'?'<svg>failing</svg>':'<svg>passing</svg>');
+ if(/beditours\.com\/(\.devcore|AGENTS|scripts|supabase)/.test(u))return new Response('',{status:404});
  if(u.includes('/rest/v1/rpc/'))return new Response(JSON.stringify({code:'42501'}),{status:403});
  if(u.endsWith('/admin-reservas'))return new Response('<html>ok</html>',{headers:{'x-frame-options':'DENY'}});
  if(u.includes('api.telegram.org'))return new Response(JSON.stringify({ok:true}));
  return new Response('{}',{status:200});
 };
 await import('../supabase/functions/security-audit/index.ts');
-const run=async body=>{const r=await handler(new Request('https://p.invalid/x',{method:'POST',body:JSON.stringify(body)}));return r.json();};
-let r=await run({});assert(r.ok&&r.failed===0&&r.total===10,JSON.stringify(r));
+const run=async body=>{const r=await handler(new Request('https://p.invalid/x',{method:'POST',headers:{authorization:'Bearer srv'},body:JSON.stringify(body)}));return r.json();};
+let r=await run({});assert(r.ok&&r.failed===0&&r.total===24,JSON.stringify(r));
 assert.equal((await handler(new Request('https://p.invalid/x',{method:'GET'}))).status,405);
 mode='leak';calls.length=0;r=await run({notify:true});
 assert(!r.ok&&r.probes.find(p=>p.id==='Datos de reservas protegidos'&&!p.ok));
 assert(calls.some(([u,o])=>u.includes('api.telegram.org')&&o.body.includes('FALLARON')));
+calls.length=0;assert.equal((await handler(new Request('https://p.invalid/x',{method:'POST',headers:{authorization:'Bearer anon'},body:'{"notify":true,"always":true}'}))).status,401);assert.equal(calls.length,0);
+for(const [m,id] of [['drift','Permisos de la base de datos'],['key','Sin llaves a la vista en GitHub']]){mode=m;r=await run({});assert(r.failed===1&&!r.probes.find(p=>p.id===id).ok,m);}
 mode='safe';calls.length=0;await run({notify:true});assert(!calls.some(([u])=>u.includes('api.telegram.org')));
-console.log('Auditoría suave: 10 pruebas, reporte y aviso solo al fallar OK');
+console.log('Auditoría suave: 24 pruebas, cerrada a extraños, reporte y aviso solo al fallar OK');
