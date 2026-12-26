@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T08:36:59-04:00
+- Fecha: 2026-12-26T09:05:17-04:00
 - Rama: main
-- Último commit base verificado: `6f73cf688b9f69c29452ec7af1ab2dd43b06a56c` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Revisión de botones y precios (orden del propietario): GitHub recorre cada día la web publicada como un cliente (.github/workflows/revision-botones.yml, scripts/revision_botones.py) sin enviar reservas; a las 6:00 RD la base prueba lo que enviaría cada formulario y compara el precio mostrado con el registrado. Ya no hay precios fijos en bt_notify.booking_launch (sustituye la nota anterior sobre Delfines). Portada: «10 experiencias» en seis idiomas (decía 8); la revisión también compara ese número.
+- Último commit base verificado: `34ed7befb94b96b7d7fc54d3c6be776c5a58fad0` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: El aviso de /?no-contar=1 (y =0) desaparece a los 5 segundos, seis idiomas (orden del propietario). La exclusión de estadísticas no cambia.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, de/index.html, en/index.html, fr/index.html, index.html, it/index.html, pt/index.html, scripts/i18n/translations.json, .github/workflows/revision-botones.yml, scripts/revision_botones.py, supabase/migrations/20261226130000_beditours_revision_botones_precios.sql
-- Avances anteriores: Revisión diaria de reservas a las 6:00 RD (orden del propietario): cuarto trabajo Cron, beditours-revision-reservas. 18 reservas de prueba de las 10 excursione… | Panel que expulsaba al entrar: faltaba el permiso de lectura de las tres columnas de jet ski (migración 20261226121000, aplicada). El panel ya no cierra la ses… | Guía nueva «Qué llevar a Punta Cana» (/guia-que-llevar-a-punta-cana), seis idiomas, tema fijado por el propietario. Frase: «what to pack for punta cana» (pregu…
+- Archivos modificados: .devcore/CHANGELOG.md, assets/i18n/de/medicion.js, assets/i18n/en/medicion.js, assets/i18n/fr/medicion.js, assets/i18n/it/medicion.js, assets/i18n/pt/medicion.js, medicion.js
+- Avances anteriores: Revisión de botones y precios (orden del propietario): GitHub recorre cada día la web publicada como un cliente (.github/workflows/revision-botones.yml, script… | Revisión diaria de reservas a las 6:00 RD (orden del propietario): cuarto trabajo Cron, beditours-revision-reservas. 18 reservas de prueba de las 10 excursione… | Panel que expulsaba al entrar: faltaba el permiso de lectura de las tres columnas de jet ski (migración 20261226121000, aplicada). El panel ya no cierra la ses…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

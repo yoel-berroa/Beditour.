@@ -16,7 +16,7 @@
    const note=document.createElement('p');note.id='bt-no-contar';note.setAttribute('role','status');
    note.textContent=own?'✅ Este dispositivo ya no se cuenta en las estadísticas.':'Este dispositivo vuelve a contarse en las estadísticas.';
    note.style.cssText='position:sticky;top:0;z-index:9999;margin:0;padding:14px;text-align:center;font:700 16px system-ui;background:#087567;color:#fff';
-   document.body.prepend(note);
+   document.body.prepend(note);setTimeout(()=>note.remove(),5000);
   }
   if(own){
    // El contador de Cloudflare lo inserta la red después de este archivo; se bloquea solo su envío.
