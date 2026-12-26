@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T15:05:11-04:00
+- Fecha: 2026-12-26T15:05:37-04:00
 - Rama: main
-- Último commit base verificado: `bcac50820d8bbc110a98ef4b9cbf925e742ea49a` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Redes: las fotos salen completas, en el marco del estilo de su temática, con Bedi y una franja propia para el texto (publicación, reel e historia). scripts/social/photos.py crea los formatos -p y -v; tema-N.jpg también lleva la foto entera, para la versión activa del publicador. PENDIENTE: publicar la función social-cycle del commit 99ea695 para usar las tarjetas -p y -v (falta el permiso del propietario).
+- Último commit base verificado: `1048a6b28908956962bc30207cb6ffc41b4f79bc` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Redes: las fotos salen completas, en el marco del estilo de su temática, con Bedi y una franja propia para el texto (publicación, reel e historia). scripts/social/photos.py crea los formatos -p y -v; tema-N.jpg también lleva la foto entera, para la versión activa del publicador.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/TENDENCIAS_GOOGLE.md, scripts/guias/aviso-telegram.sql
-- Avances anteriores: Guías por semana (orden del propietario): cola en scripts/guias/cola, publicación diaria sin IA (.github/workflows/guias.yml) con los precios del momento y dat… | Redes, sin trabas (autorizado por el propietario): una prueba privada a medias ya no bloquea los videos en Instagram y se repite cada día hasta pasar; si se re… | Videos: las fotos se ven completas en los seis estilos y en el gancho (corrección del propietario); el fondo se llena con la misma foto difuminada. Al rehacer…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, assets/social/barco-1-p.jpg, assets/social/barco-1-v.jpg, assets/social/barco-1.jpg, assets/social/barco-2-p.jpg, assets/social/barco-2-v.jpg, assets/social/barco-2.jpg, assets/social/barco-3-p.jpg, assets/social/barco-3-v.jpg, assets/social/buggy-1-p.jpg, assets/social/buggy-1-v.jpg, … y 103 más
+- Avances anteriores: Guías por semana (orden del propietario): cola en scripts/guias/cola, publicación diaria sin IA (.github/workflows/guias.yml) con los precios del momento y dat… | Fotos: retoque a medida (scripts/video/estilos/retoque.py): mide cada foto y corrige solo lo que le falta en luz, contraste, color y nitidez, con topes para qu… | Guías por semana (orden del propietario): cola en scripts/guias/cola, publicación diaria sin IA (.github/workflows/guias.yml) con los precios del momento y dat…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

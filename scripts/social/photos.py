@@ -33,6 +33,9 @@ ESTILO = {
     "samana": ("trazo", "palma ola camara"), "saona": ("liquido", "sol velero ola"), "vip": ("liquido", "palma tortuga aro"),
 }
 V = Path("scripts/video"); N = V / "estilos"
+sys.path.insert(0, str(N))
+import numpy as np
+import retoque  # solo lo que le falta a cada foto, con topes
 b64 = lambda f: base64.b64encode(Path(f).read_bytes()).decode()
 
 
@@ -57,6 +60,7 @@ def main():
             for n, (path, cx, cy) in enumerate(items, 1):
                 image = ImageOps.exif_transpose(Image.open("assets/" + path)).convert("RGB")
                 image.thumbnail((1600, 1600), Image.LANCZOS)
+                image = Image.fromarray(retoque.retocar(np.asarray(image)[:, :, ::-1].copy())[0][:, :, ::-1])
                 est, figs = ESTILO[topic]; figs = figs.split()
                 f = io.BytesIO(); image.save(f, "PNG"); chica = image.copy(); chica.thumbnail((540, 540)); g = io.BytesIO(); chica.filter(ImageFilter.GaussianBlur(7)).save(g, "PNG")
                 p.evaluate("""async([a,b])=>{for(const [k,v] of [['foto',a],['b:foto',b]]){const i=new Image();i.src='data:image/png;base64,'+v;await i.decode();IMG[k]=i}}""", [base64.b64encode(q.getvalue()).decode() for q in (f, g)])

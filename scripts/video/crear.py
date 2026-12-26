@@ -20,7 +20,7 @@ def estilo_pedido():
  return e
 def b64(f):return base64.b64encode(Path(f).read_bytes()).decode()
 def pagina_nueva(w,spec):
- import cv2
+ import cv2,retoque
  b=w.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']);p=b.new_page();err=[];p.on('pageerror',lambda e:err.append(str(e)))
  motor=(aqui/'motor.js').read_text();antes="c=document.getElementById('c'),x=c.getContext"
  if antes not in motor:raise SystemExit('motor.js cambió: revisar estilos')
@@ -32,8 +32,9 @@ def pagina_nueva(w,spec):
  web=aqui.parent.parent;I={}
  for f in {q for e in spec['escenas'] for q in [e['foto'],*e.get('fotos',[]),*(r['foto'] for r in e.get('tramos',[]))] if not q.startswith('d:')}:
   if not re.fullmatch(r'assets/[A-Za-z0-9/_-]+\.(webp|jpe?g)',f):raise SystemExit('Foto no válida: '+f)
-  I[f]='data:image/'+('webp' if f.endswith('webp') else 'jpeg')+';base64,'+b64(web/f)
-  m=cv2.imread(str(web/f));k=540/max(m.shape[:2]);m=cv2.GaussianBlur(cv2.resize(m,None,fx=k,fy=k,interpolation=cv2.INTER_AREA),(0,0),7);I['b:'+f]='data:image/jpeg;base64,'+base64.b64encode(cv2.imencode('.jpg',m)[1]).decode()
+  # Cada foto lleva solo el retoque que le falta (estilos/retoque.py); el original no cambia.
+  m,_=retoque.retocar(cv2.imread(str(web/f)));I[f]='data:image/jpeg;base64,'+base64.b64encode(cv2.imencode('.jpg',m,[cv2.IMWRITE_JPEG_QUALITY,94])[1]).decode()
+  k=540/max(m.shape[:2]);m=cv2.GaussianBlur(cv2.resize(m,None,fx=k,fy=k,interpolation=cv2.INTER_AREA),(0,0),7);I['b:'+f]='data:image/jpeg;base64,'+base64.b64encode(cv2.imencode('.jpg',m)[1]).decode()
  for f in {q for e in spec['escenas'] for q in e['fig']}|{'bus'}:I['f:'+f]='data:image/png;base64,'+b64(nuevos/'figuras'/(f+'.png'))
  I['t:kraft']='data:image/jpeg;base64,'+b64(nuevos/'texturas/kraft.jpg');I['t:diario']='data:image/png;base64,'+b64(nuevos/'texturas/diario.png')
  p.evaluate("async([f,s])=>{window.spec=s;window.IMG={};for(const k in f){const i=new Image();i.src=f[k];await i.decode();IMG[k]=i}}",[I,spec])

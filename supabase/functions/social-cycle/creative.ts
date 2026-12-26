@@ -65,7 +65,7 @@ export const tarjetas=new WeakSet<Uint8Array>();
 function photoDesign(r:Raster,a:Uint8Array,design:Design,photo:Uint8Array,vertical:boolean,slide:number,story=false){
  const W=r.width,H=r.height,es=design.language==="es";
  // La composición se define a 720 px de ancho y se escala. La franja del texto empieza en top; en vertical deja libre lo que tapa la interfaz de las redes.
- const k=W/720,z=(v:number)=>Math.round(v*k),top=z(vertical?693:528),d=photoDecode(photo),lista=tarjetas.has(photo);
+ const k=W/720,z=(v:number)=>Math.round(v*k),top=z(vertical?693:573),d=photoDecode(photo),lista=tarjetas.has(photo);
  photoCrop(r,d,0,0,W,H);
  if(!lista){
   // Foto del propietario: entera y centrada; la misma foto oscurecida llena el fondo.
@@ -74,13 +74,14 @@ function photoDesign(r:Raster,a:Uint8Array,design:Design,photo:Uint8Array,vertic
   rounded(r,x-z(7),y-z(7),w+z(14),h+z(14),z(14),C.white);photoCrop(r,d,x,y,w,h);
   shade(r,top,H,0.85,0.95);const o=vertical?z(100):0;rect(r,z(40),z(30)+o,z(86),z(6),C.gold);write(r,a,"BEDITOURS",z(40),z(74)+o,z(30),"bold",C.white);
  }
- let y=fitText(r,a,design.title,z(40),top+z(26),W-z(80),2,z(50),"bold",C.white)+z(18);
+ let y=fitText(r,a,design.title,z(40),top+z(22),W-z(80),2,z(46),"bold",C.white)+z(14);
+ // Una sola frase corta: la foto manda y lo demás va en la descripción (decisión del propietario).
  // Bedi está a la derecha de la franja: el resto del texto no pasa de ahí.
- const line=vertical&&slide>0?design.tips[slide%design.tips.length]:design.tips.join(" · ");
- y=fitText(r,a,line,z(40),y,z(470),vertical?3:2,z(28),"regular",C.white)+z(20);
+ const line=design.tips[slide%design.tips.length];
+ y=fitText(r,a,line,z(40),y,z(470),2,z(28),"regular",C.white)+z(20);
  const cta=story?es?"Toca el enlace y reserva":"Tap the link to book":es?"Reserva en beditours.com":"Book at beditours.com",cw=Math.round(measure(cta,z(28),"bold"))+z(48);
  rounded(r,z(40),y,cw,z(62),z(18),C.gold);write(r,a,cta,z(64),y+z(41),z(28),"bold",C.ink);
- if(!story)write(r,a,"WhatsApp +1 829 977 2410",z(42),y+z(100),z(25),"regular",C.mint);
+ if(!story&&y+z(112)<H)write(r,a,"WhatsApp +1 829 977 2410",z(42),y+z(100),z(25),"regular",C.mint);
 }
 export async function renderDesign(design:Design,vertical=false,photo?:Uint8Array,slide=0):Promise<Raster>{
  // El video queda en 720x1280 (H.264 sin compresión); la publicación con foto sale en 1080x1350.

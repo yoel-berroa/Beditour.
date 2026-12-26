@@ -8,6 +8,7 @@ Memoria del «modo inteligente»: una tarea mensual investiga qué estilos funci
 - Gancho al principio: la imagen más emocionante y una pregunta. Precios en los videos: sí.
 - La temática decide el estilo, aunque se repita.
 - Las fotos se ven COMPLETAS, sin acercarlas ni recortarlas (el propietario rechazó un video por eso el 26-dic-2026).
+- Retoque natural: solo lo que le falte a cada foto (`retoque.py`), nunca colores falsos. En las fotos de redes, la foto es la protagonista: una frase corta y Bedi pequeña en la franja.
 - Solo recursos con licencia que permita uso comercial, anotados en `LICENCIAS.md`. Sin personajes, marcas ni música de otros.
 - Presupuesto: US$0.
 
