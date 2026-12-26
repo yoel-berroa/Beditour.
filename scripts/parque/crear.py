@@ -152,7 +152,7 @@ def pagina(slug,p):
  if a=='pn':C=['Estatura mínima: 1.30 m (4.26 pies).',cond]
  elif a=='sn':C=['No pueden participar menores de 3 años.','Los niños de 3 a 12 años van acompañados por un adulto.']
  elif mar:C=['Mínimo 15 personas y máximo 70 por reserva.','Sale solo por la mañana.','No se recomienda para personas con movilidad reducida.']
- else:C=[est,'Peso máximo: 127 kg (280 lb) por persona.',cond,'Los niños van acompañados por un adulto.']
+ else:C=[est,'Peso máximo: 127 kg (280 lb) por persona.' if a in('z','c') else 'Peso máximo en zip line y paseo a caballo: 127 kg (280 lb) por persona.',cond,'Los niños van acompañados por un adulto.']
  if solo or a in 'zcs':C.append('El precio de buggy y Polaris es con 2, 3 o 4 personas por vehículo. Para ir solo se suman US$30 en buggy o US$50 en Polaris.' if a!='pn' else 'El precio es con 2, 3 o 4 personas por vehículo. Para ir solo se suman US$50.')
  if not night:C+=['Desde Bayahibe se suman US$100 y desde Miches US$180 por cada grupo de hasta 10 personas, solo en el primer turno.']
  b+=lista('Condiciones y restricciones',C)
