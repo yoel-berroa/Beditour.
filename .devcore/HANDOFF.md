@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T18:32:58-04:00
+- Fecha: 2026-12-26T18:33:08-04:00
 - Rama: main
-- Último commit base verificado: `129be109750b177edc53d653dd1306f4ee069ea6` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `2ba71ab5c9ea7abfede3f727725a6104a04a9432` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: Bávaro Adventure Park: ocho páginas en seis idiomas, armador de combos (23 paquetes), turnos por hotel, avisos y panel. Falta aplicar la migración, desplegar las funciones y publicar en main.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/INDICE.md, .devcore/METRICS.json, .devcore/TASKS.json, .devcore/TEST_STATUS.json, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/embudo.ts, .github/beditours-notifications/ia.ts, .github/beditours-notifications/operations.ts, .github/beditours-notifications/recibo.ts, .github/beditours-notifications/recogida.ts, .github/beditours-notifications/saldo.ts, .github/beditours-notifications/titular.ts, .github/beditours-notifications/verificacion.ts, .github/beditours-notifications/visitas.ts, … y 108 más
+- Archivos modificados: .devcore/TASKS.json, .devcore/TEST_STATUS.json
 - Avances anteriores: Telegram: «Visitas por IA» muestra el total arriba y debajo cada IA con su cantidad. | Visitas únicas en Telegram, informe diario y panel: cada dispositivo suma una vez al día con la marca local anónima; aviso actualizado en seis idiomas. | Telegram: personas que llegaron por una IA (cuál y a qué página), en Visitas y en el informe diario; la web reconoce también los enlaces firmados por ChatGPT y…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.

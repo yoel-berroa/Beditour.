@@ -949,10 +949,10 @@
   },
   {
     "id": "PARQUE-01",
-    "modulo": "reservas",
+    "modulo": "reservations",
     "descripcion": "Publicar Bávaro Adventure Park",
     "prioridad": "Alta",
-    "estado": "Pendiente",
+    "estado": "Bloqueada",
     "dependencias": [],
     "archivos": [
       "supabase/migrations/20261226230000_beditours_adventure_park.sql",

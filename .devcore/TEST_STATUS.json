@@ -548,7 +548,7 @@
     },
     {
       "id": "PARQUE",
-      "modulo": "reservas",
+      "modulo": "reservations",
       "resultado": "Correcta",
       "fecha": "2026-12-26T19:00:00-04:00",
       "detalle": "Local: precios iguales en servidor y base, combos prohibidos, turnos por hotel, 32 recorridos de botones y reglas nuevas en PostgreSQL 16. Sin probar en producción."
