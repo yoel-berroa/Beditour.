@@ -38,7 +38,7 @@ function source(host){
  if(/(^|\.)instagram\.com$/.test(h))return "Instagram";
  if(/(^|\.)tiktok\.com$/.test(h))return "TikTok";
  if(/(^|\.)(whatsapp\.com|wa\.me|wl\.co)$/.test(h))return "WhatsApp";
- if(/(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com)$/.test(h))return "Asistentes de IA";
+ if(/(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com)$/.test(h))return "Inteligencia artificial (detalle abajo)";
  return "Otras webs";
 }
 

@@ -47,6 +47,9 @@
    if(['gclid','gbraid','wbraid','msclkid','dclid','gad_source'].some(k=>tags.has(k))||
      /^(cpc|ppc|paid|paid[-_ ]?(social|search|shopping|video)|display|cpm|cpa|sem|sponsored|retargeting)$/i.test(tags.get('utm_medium')||''))return 'paid';
    if(/^(facebook|instagram|tiktok)$/.test(tags.get('utm_source')||'')&&tags.get('utm_medium')==='organic_social'&&tags.get('utm_campaign')==='beditours_social')return 'social';
+   // ChatGPT y otras IAs firman sus enlaces; la app del teléfono no manda la página de origen, pero sí esta firma.
+   const signed=(tags.get('utm_source')||'').toLowerCase().match(/^(?:www\.)?(chatgpt|openai|perplexity|claude|gemini|copilot)(?:\.com|\.ai)?$/)?.[1];
+   if(signed)return signed==='openai'?'chatgpt':signed;
    if(!document.referrer)return 'direct';
    const h=new URL(document.referrer).hostname.toLowerCase();
    if(h===location.hostname)return 'direct';

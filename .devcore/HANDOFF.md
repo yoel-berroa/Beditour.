@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T17:03:59-04:00
+- Fecha: 2026-12-26T17:13:04-04:00
 - Rama: main
-- Último commit base verificado: `e096f1cf77d08b54d3975c89609846612ceb0c08` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Lancha y barco privados: 25 de diciembre y 1 de enero bloqueados en el calendario y en el servidor.
+- Último commit base verificado: `b983f7959f62dd1dbc2a42c3ef1344d835bb1040` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Telegram: personas que llegaron por una IA (cuál y a qué página), en Visitas y en el informe diario; la web reconoce también los enlaces firmados por ChatGPT y otras.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/PREGUNTAS_GUIA.md, assets/i18n/de/salidas.js, assets/i18n/en/salidas.js, assets/i18n/fr/salidas.js, assets/i18n/it/salidas.js, assets/i18n/pt/salidas.js, barco-privado.html, buggy.html, de/barco-privado.html, de/buggy.html, de/isla-catalina.html, de/isla-saona.html, de/jet-ski-punta-cana.html, de/lancha-privada.html, … y 42 más
-- Avances anteriores: Lancha y barco privados: «Todos los días» en la tarjeta y en la ficha. | Fichas, inicio y formularios ya no mencionan el 25 de diciembre ni el 1 de enero; siguen bloqueados en el calendario y en el servidor. | Duración en las diez excursiones, sin contar el transporte; en lancha y barco privados la elige el cliente.
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/operations.ts, .github/beditours-notifications/visitas.ts, assets/i18n/de/medicion.js, assets/i18n/en/medicion.js, assets/i18n/fr/medicion.js, assets/i18n/it/medicion.js, assets/i18n/pt/medicion.js, barco-privado.html, buggy.html, de/barco-privado.html, de/buggy.html, de/delfines-punta-cana.html, de/guia-ballenas-samana-desde-punta-cana.html, … y 130 más
+- Avances anteriores: Lancha y barco privados: 25 de diciembre y 1 de enero bloqueados en el calendario y en el servidor. | Lancha y barco privados: «Todos los días» en la tarjeta y en la ficha. | Fichas, inicio y formularios ya no mencionan el 25 de diciembre ni el 1 de enero; siguen bloqueados en el calendario y en el servidor.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

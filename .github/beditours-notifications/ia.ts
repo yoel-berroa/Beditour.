@@ -1,0 +1,15 @@
+// Personas que llegaron tocando un enlace dentro de la respuesta de una inteligencia artificial.
+// Sumas anónimas de bt_growth.hits. Los robots de las IAs no cuentan aquí. Lo que la persona preguntó no se puede saber:
+// la página a la que entró es la única pista.
+const ias={chatgpt:"ChatGPT",perplexity:"Perplexity",claude:"Claude",gemini:"Gemini",copilot:"Copilot"};
+const pages={"/":"la página principal","/guias":"la lista de guías","/isla-saona":"Isla Saona","/saona-vip-4-playas":"Saona VIP 4 playas","/isla-catalina":"Isla Catalina","/santo-domingo":"Santo Domingo","/samana":"Samaná","/buggy":"Buggy","/jet-ski-punta-cana":"Jet ski","/delfines-punta-cana":"Delfines","/barco-privado":"Barco privado","/lancha-privada":"Lancha privada"};
+const name=p=>{const g=String(p).replace(/^\/guia-/,"");return pages[p]||(g!==p?"Guía: "+g.replaceAll("-"," ").slice(0,60):String(p).slice(0,60))};
+export function aiLines(rows){
+ const list=(Array.isArray(rows)?rows:[]).filter(x=>ias[x?.channel]&&Number(x.visits)>0);
+ if(!list.length)return ["Nadie llegó desde una IA."];
+ const by=new Map();
+ for(const x of list)by.set(x.channel,[...(by.get(x.channel)||[]),x]);
+ const sum=l=>l.reduce((n,x)=>n+Number(x.visits),0);
+ return [...by].sort((a,b)=>sum(b[1])-sum(a[1])).flatMap(([k,l])=>[ias[k]+" · "+sum(l),
+  ...l.sort((a,b)=>b.visits-a.visits).slice(0,6).map(x=>"   • "+x.visits+" a "+name(x.page)+(x.submits>0?" · envió una reserva":x.starts>0?" · abrió la reserva":x.contacts>0?" · tocó WhatsApp":""))]);
+}

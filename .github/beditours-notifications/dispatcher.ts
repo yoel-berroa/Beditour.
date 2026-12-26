@@ -1,5 +1,6 @@
 import {question} from "./reviews.ts";
 import {bookingReport} from "./embudo.ts";
+import {aiLines} from "./ia.ts";
 import {channelReport} from "./canales.ts";
 import {guideNotice} from "./guia.ts";
 import {rivalReport} from "./competencia.ts";
@@ -215,7 +216,8 @@ async function askReviews(){
  return {asked:sent};
 }
 async function sendFunnel(){
- const text=bookingReport(await db("funnel",{p_days:1,p_back:1}),await db("funnel",{p_days:7}));
+ const ai=await Promise.all([db("ai",{p_days:1,p_back:1}),db("ai",{p_days:7})]).catch(()=>null);
+ const text=(ai?"🤖 Personas que llegaron por una IA\n\nAYER\n"+aiLines(ai[0]).join("\n")+"\n\nÚLTIMOS 7 DÍAS (con hoy)\n"+aiLines(ai[1]).join("\n")+"\n\n":"")+bookingReport(await db("funnel",{p_days:1,p_back:1}),await db("funnel",{p_days:7}));
  const r=await tg("sendMessage",{chat_id:chat,text:text.slice(0,4000),link_preview_options:{is_disabled:true},protect_content:true,
   reply_markup:{inline_keyboard:[[{text:"Visitas de la web",callback_data:"v:1"},{text:"Menú",callback_data:"menu"}]]}});
  // Los lunes sale también el resumen por canal, una sola vez y sin afectar al informe diario.
