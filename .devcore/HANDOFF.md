@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T17:19:22-04:00
+- Fecha: 2026-12-26T17:41:47-04:00
 - Rama: main
-- Último commit base verificado: `6c7112881982699192a57f79e8d3e28ae6f9e55c` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Visitas únicas en Telegram, informe diario y panel: cada dispositivo suma una vez al día con la marca local anónima; aviso actualizado en seis idiomas.
+- Último commit base verificado: `75e355f217643a4a1577732d0e4a9814a6770ee4` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Telegram: «Visitas por IA» muestra el total arriba y debajo cada IA con su cantidad.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/ia.ts, .github/beditours-notifications/operations.ts, assets/i18n/de/medicion.js, assets/i18n/en/medicion.js, assets/i18n/fr/medicion.js, assets/i18n/it/medicion.js, assets/i18n/pt/medicion.js, barco-privado.html, buggy.html, control.js, de/barco-privado.html, de/buggy.html, de/delfines-punta-cana.html, … y 134 más
-- Avances anteriores: Telegram: personas que llegaron por una IA (cuál y a qué página), en Visitas y en el informe diario; la web reconoce también los enlaces firmados por ChatGPT y… | Lancha y barco privados: 25 de diciembre y 1 de enero bloqueados en el calendario y en el servidor. | Lancha y barco privados: «Todos los días» en la tarjeta y en la ficha.
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/ia.ts, .github/beditours-notifications/operations.ts, tests/ia.mjs, tests/unicas.mjs
+- Avances anteriores: Visitas únicas en Telegram, informe diario y panel: cada dispositivo suma una vez al día con la marca local anónima; aviso actualizado en seis idiomas. | Telegram: personas que llegaron por una IA (cuál y a qué página), en Visitas y en el informe diario; la web reconoce también los enlaces firmados por ChatGPT y… | Lancha y barco privados: 25 de diciembre y 1 de enero bloqueados en el calendario y en el servidor.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

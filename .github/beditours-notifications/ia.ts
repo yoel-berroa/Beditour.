@@ -6,10 +6,10 @@ const pages={"/":"la página principal","/guias":"la lista de guías","/isla-sao
 const name=p=>{const g=String(p).replace(/^\/guia-/,"");return pages[p]||(g!==p?"Guía: "+g.replaceAll("-"," ").slice(0,60):String(p).slice(0,60))};
 export function aiLines(rows){
  const list=(Array.isArray(rows)?rows:[]).filter(x=>ias[x?.channel]&&Number(x.visits)>0);
- if(!list.length)return ["Nadie llegó desde una IA."];
+ if(!list.length)return ["Total: 0"];
  const by=new Map();
  for(const x of list)by.set(x.channel,[...(by.get(x.channel)||[]),x]);
  const sum=(l,k="visits")=>l.reduce((n,x)=>n+(Number(x[k])||0),0);
- return [...by].sort((a,b)=>sum(b[1])-sum(a[1])).flatMap(([k,l])=>[ias[k]+" · "+sum(l)+(sum(l,"people")>0&&!sum(l,"loose")&&sum(l,"people")<sum(l)?" visitas de "+sum(l,"people")+(sum(l,"people")===1?" persona":" personas"):""),
-  ...l.sort((a,b)=>b.visits-a.visits).slice(0,6).map(x=>"   • "+x.visits+" a "+name(x.page)+(x.submits>0?" · envió una reserva":x.starts>0?" · abrió la reserva":x.contacts>0?" · tocó WhatsApp":""))]);
+ return ["Total: "+sum(list),...[...by].sort((a,b)=>sum(b[1])-sum(a[1])).flatMap(([k,l])=>[ias[k]+" · "+sum(l)+(sum(l,"people")>0&&!sum(l,"loose")&&sum(l,"people")<sum(l)?" visitas de "+sum(l,"people")+(sum(l,"people")===1?" persona":" personas"):""),
+  ...l.sort((a,b)=>b.visits-a.visits).slice(0,6).map(x=>"   • "+x.visits+" a "+name(x.page)+(x.submits>0?" · envió una reserva":x.starts>0?" · abrió la reserva":x.contacts>0?" · tocó WhatsApp":""))])];
 }

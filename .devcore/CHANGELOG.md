@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-26 · Telegram: «Visitas por IA» muestra el total arriba y debajo cada IA con su cantidad.
 - 2026-12-26 · Visitas únicas en Telegram, informe diario y panel: cada dispositivo suma una vez al día con la marca local anónima; aviso actualizado en seis idiomas.
 - 2026-12-26 · Telegram: personas que llegaron por una IA (cuál y a qué página), en Visitas y en el informe diario; la web reconoce también los enlaces firmados por ChatGPT y otras.
 - 2026-12-26 · Lancha y barco privados: 25 de diciembre y 1 de enero bloqueados en el calendario y en el servidor.
