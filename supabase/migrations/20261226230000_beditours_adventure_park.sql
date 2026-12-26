@@ -57,7 +57,6 @@ begin
   -- Un vehículo lleva de 2 a 4 personas; quien queda solo paga el suplemento.
   or (case when k.solo=0 then new.park_solo<>0 else new.group_size-new.park_solo=1 end)
   or new.extra_usd is distinct from new.group_size*k.usd+new.park_solo*k.solo+((new.group_size+9)/10)*(case new.origin when 'Bayahibe' then 100 when 'Miches' then 180 else 0 end)
-  or (tg_op='INSERT' and new.payment_method<>'online')
  then raise exception using errcode='P0001',message='BEDITOUR_INVALID_PARK';end if;
  return new;
 end $$;
@@ -96,7 +95,7 @@ begin
  d:=pg_get_functiondef('bt_notify.booking_launch(date)'::regprocedure);
  n:=replace(d,'  (''Lancha privada'',''Lancha privada''','  (''Adventure Park · combo'',''Adventure Park · Zip Line'',p||''{"tour":"adventure-park","payment_method":"card","park_code":"bz","park_shift":3,"park_solo":0,"group_size":2}''),
   (''Adventure Park · desde Bayahibe'',''Adventure Park · Zip Line'',p||''{"tour":"adventure-park","payment_method":"card","origin":"Bayahibe","park_code":"zsm","park_shift":1,"park_solo":0,"group_size":2}''),
-  (''Adventure Park · noche'',''Adventure Park · Polaris de noche'',p||''{"tour":"adventure-park","payment_method":"paypal","park_code":"pn","park_shift":4,"park_solo":1,"group_size":1}''),
+  (''Adventure Park · noche'',''Adventure Park · Polaris de noche'',p||''{"tour":"adventure-park","payment_method":"cash","park_code":"pn","park_shift":4,"park_solo":1,"group_size":1}''),
   (''Adventure Park · catamarán'',''Adventure Park · Catamarán privado'',p||''{"tour":"adventure-park","payment_method":"card","park_code":"mr","park_shift":1,"park_solo":0,"group_size":15}''),
   (''Lancha privada'',''Lancha privada''');
  if n=d then raise exception 'revisión';end if;d:=n;

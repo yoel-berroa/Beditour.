@@ -12859,13 +12859,6 @@
       "it": "No. È un’esperienza notturna completa, con orario, cena e open bar propri.",
       "de": "Nein. Es ist ein komplettes Nachterlebnis mit eigener Uhrzeit, Abendessen und Open Bar."
     },
-    "Pagas el total en línea al reservar, con tarjeta o PayPal. Te devolvemos el dinero si avisas al menos 24 horas antes de la excursión.": {
-      "en": "You pay the full amount online when booking, by card or PayPal. We refund you if you let us know at least 24 hours before the excursion.",
-      "fr": "Vous payez la totalité en ligne à la réservation, par carte ou PayPal. Nous vous remboursons si vous prévenez au moins 24 heures avant l’excursion.",
-      "pt": "Você paga o total online ao reservar, com cartão ou PayPal. Devolvemos o dinheiro se avisar pelo menos 24 horas antes da excursão.",
-      "it": "Paghi il totale online al momento della prenotazione, con carta o PayPal. Ti rimborsiamo se avvisi almeno 24 ore prima dell’escursione.",
-      "de": "Sie zahlen den Gesamtbetrag online bei der Buchung, per Karte oder PayPal. Bei Absage mindestens 24 Stunden vorher erstatten wir den Betrag."
-    },
     "Para conducir hay que tener al menos 18 años y licencia de conducir.": {
       "en": "Drivers must be at least 18 and have a driver’s license.",
       "fr": "Pour conduire, il faut avoir au moins 18 ans et un permis de conduire.",
@@ -13775,6 +13768,13 @@
       "pt": "Peso máximo na tirolesa e no passeio a cavalo: 127 kg por pessoa.",
       "it": "Peso massimo per zip line e passeggiata a cavallo: 127 kg a persona.",
       "de": "Höchstgewicht für Zipline und Ausritt: 127 kg pro Person."
+    },
+    "Con tarjeta o PayPal pagas el total en línea al reservar, y te devolvemos el dinero si avisas al menos 24 horas antes de la excursión. En efectivo pagas el mismo día, al momento de la recogida.": {
+      "en": "By card or PayPal, you pay the full amount online when booking, and we refund you if you let us know at least 24 hours before the excursion. In cash, you pay on the day, at pickup.",
+      "fr": "Par carte ou PayPal, vous payez la totalité en ligne à la réservation, et nous vous remboursons si vous prévenez au moins 24 heures avant l’excursion. En espèces, vous payez le jour même, lors de la prise en charge.",
+      "pt": "Com cartão ou PayPal, você paga o total online ao reservar, e devolvemos o dinheiro se avisar pelo menos 24 horas antes da excursão. Em dinheiro, você paga no mesmo dia, na hora em que buscamos você.",
+      "it": "Con carta o PayPal paghi il totale online al momento della prenotazione, e ti rimborsiamo se avvisi almeno 24 ore prima dell’escursione. In contanti paghi il giorno stesso, al momento del prelievo.",
+      "de": "Mit Karte oder PayPal zahlen Sie den Gesamtbetrag online bei der Buchung; bei Absage mindestens 24 Stunden vorher erstatten wir ihn. Bar zahlen Sie am selben Tag bei der Abholung."
     }
   },
   "dynamic": {

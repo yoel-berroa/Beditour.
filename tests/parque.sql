@@ -13,7 +13,7 @@ begin
   select name into n from beditour_private.park_packages where code=x.code;
   begin
    insert into public.beditour_reservations(request_id,excursion,excursion_date,origin,adults,children,infants,adult_rate_usd,child_rate_usd,extra_usd,group_size,park_code,park_shift,park_solo,customer_name,whatsapp,email,pickup,payment_method,rate_key)
-   values(gen_random_uuid(),'Adventure Park · '||n,d,x.o,0,0,0,0,0,x.usd,x.g,x.code,x.s,x.solo,'Prueba Controlada','+18095550100','prueba@example.com','Hotel Prueba','online','t');
+   values(gen_random_uuid(),'Adventure Park · '||n,d,x.o,0,0,0,0,0,x.usd,x.g,x.code,x.s,x.solo,'Prueba Controlada','+18095550100','prueba@example.com','Hotel Prueba',case when x.g=2 then 'cash' else 'online' end,'t');
    c:='ok';
   exception when raise_exception then c:=sqlerrm;end;
   if (c='ok')<>x.good then raise exception 'caso %: %',x,c;end if;

@@ -64,7 +64,7 @@ function quote(b:any){
  }
  if(slug==="adventure-park"){
    const {park_code:c,park_shift:s,park_solo:o,group_size:g}=b;
-   if(typeof c!=="string"||!Object.hasOwn(park,c)||!Object.hasOwn(parkTrip,origin)||!validInt(g)||!validInt(o)||g<(/^m/.test(c)?15:1)||g>(/^m/.test(c)?70:50)||o>g||!["paypal","card"].includes(b.payment_method))return null;
+   if(typeof c!=="string"||!Object.hasOwn(park,c)||!Object.hasOwn(parkTrip,origin)||!validInt(g)||!validInt(o)||g<(/^m/.test(c)?15:1)||g>(/^m/.test(c)?70:50)||o>g||!["paypal","card","cash"].includes(b.payment_method))return null;
    const [name,usd,solo,shifts]=park[c],far=origin!=="Punta Cana";
    if(!Number.isInteger(s)||(shifts===4?s!==4||far:s<1||s>(far?1:shifts))||(solo?g-o===1:o!==0))return null;
    return {...fields,excursion:"Adventure Park · "+name,park_code:c,park_shift:s,park_solo:o,group_size:g,extra_usd:g*usd+o*solo+Math.ceil(g/10)*parkTrip[origin]};

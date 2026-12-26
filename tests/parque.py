@@ -15,7 +15,7 @@ def mock(route):
  if u.path.endswith('/create-reservation'):
   calls.append(b);return route.fulfill(json=dict(ok=True,reference='BED-TEST',passenger_count=2,total_usd=1,reservation_status='confirmed',payment_status='pending'),headers=H)
  if b.get('calendar'):return route.fulfill(json=dict(ok=True,clock='2026-12-26T10:00:00',cutoff='23:59',blocked=[]),headers=H)
- route.fulfill(json=dict(ok=True,enabled=True,configured=True,sales_open=True,available=999),headers=H)
+ route.fulfill(json=dict(ok=True,client_id='x',enabled=True,configured=True,sales_open=True,available=999),headers=H)
 with sync_playwright() as pw:
  b=pw.chromium.launch();p=b.new_page(viewport={'width':390,'height':800},locale='es-DO');p.set_default_timeout(5000);errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)));p.route('**/*',mock);p.clock.set_fixed_time('2026-12-26T10:30:00-04:00')
@@ -31,10 +31,9 @@ with sync_playwright() as pw:
   p.fill('[data-salidas] input[type=date]',day);p.wait_for_timeout(200)
   p.locator(f'label:has(input[name=turno][value="{shift}"])').click()
   p.fill('#bt-name','Prueba Interna');p.fill('#bt-phone','+18095550123');p.fill('#bt-email','qa@example.invalid')
-  assert not p.locator('#bt-panel input[value=cash]').count(),'solo pago en línea'
-  p.locator('#bt-panel label:has(input[value=paypal])').click()
+  pay={'p':'cash','mr':'cash','s':'card'}.get(code,'paypal');p.locator(f'#bt-panel label:has(input[value={pay}])').click()
   n=len(calls);p.click('#bt-submit');p.wait_for_timeout(400);assert len(calls)==n+1,(t,p.inner_text('#bt-status'))
-  c=calls[-1];return got,total(),c
+  c=calls[-1];assert c['payment_method']==pay;return got,total(),c
  for t,code,hotel,s,want,usd,origin in [
   ('buggy-vip-punta-cana','bzcs','Barceló Bávaro Palace',2,'12',338,'Punta Cana'),
   ('buggy-vip-punta-cana','bm','Barceló Bávaro Palace',1,'1',298,'Punta Cana'),

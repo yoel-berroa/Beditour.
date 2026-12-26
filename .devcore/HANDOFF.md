@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T18:38:26-04:00
+- Fecha: 2026-12-26T18:40:23-04:00
 - Rama: main
-- Último commit base verificado: `a8887084fc646546b24ee51a8f2b351d718c8130` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Adventure Park: el peso máximo se indica solo para zip line y paseo a caballo. Falta publicar.
+- Último commit base verificado: `422ba4d944c60b796c7c4202f6c13f55ca5892ad` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Adventure Park: el peso máximo se indica solo para zip line y paseo a caballo. También se aceptan pagos en efectivo en la recogida. Falta publicar.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, buggy-vip-punta-cana.html, de/buggy-vip-punta-cana.html, de/polaris-punta-cana.html, de/sacred-river-punta-cana.html, en/buggy-vip-punta-cana.html, en/polaris-punta-cana.html, en/sacred-river-punta-cana.html, fr/buggy-vip-punta-cana.html, fr/polaris-punta-cana.html, fr/sacred-river-punta-cana.html, it/buggy-vip-punta-cana.html, it/polaris-punta-cana.html, it/sacred-river-punta-cana.html, polaris-punta-cana.html, … y 6 más
+- Archivos modificados: .devcore/CHANGELOG.md, buggy-vip-punta-cana.html, catamaran-privado-punta-cana.html, de/buggy-vip-punta-cana.html, de/catamaran-privado-punta-cana.html, de/paseo-a-caballo-punta-cana.html, de/polaris-de-noche-punta-cana.html, de/polaris-punta-cana.html, de/sacred-river-de-noche-punta-cana.html, de/sacred-river-punta-cana.html, de/zip-line-punta-cana.html, en/buggy-vip-punta-cana.html, en/catamaran-privado-punta-cana.html, en/paseo-a-caballo-punta-cana.html, en/polaris-de-noche-punta-cana.html, … y 42 más
 - Avances anteriores: Bávaro Adventure Park: ocho páginas en seis idiomas, armador de combos (23 paquetes), turnos por hotel, avisos y panel. Falta aplicar la migración, desplegar l… | Telegram: «Visitas por IA» muestra el total arriba y debajo cada IA con su cantidad. | Visitas únicas en Telegram, informe diario y panel: cada dispositivo suma una vez al día con la marca local anónima; aviso actualizado en seis idiomas.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.

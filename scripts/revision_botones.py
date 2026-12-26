@@ -54,7 +54,6 @@ def calendar(p,trigger):
 def tour(p,slug,pay='cash',origin=None,lang='',pack=None):
  p.goto('https://beditours.com'+lang+'/'+slug);p.wait_for_function("document.body.innerText.length>500")
  saona,boat,park=slug=='isla-saona',slug in('lancha-privada','barco-privado'),slug in PARK
- if park and pay=='cash':pay='paypal'   # El parque se paga en línea.
  need(p.locator('a[href*="wa.me/"],a[href*="whatsapp"]').count(),'falta el botón de WhatsApp')
  if slug=='delfines-punta-cana':return dolphin(p,pay,origin)
  p.wait_for_function("!!document.querySelector('[data-salidas].sal-ready')||!!document.querySelector('[data-salidas] button:not([hidden])')")
@@ -108,7 +107,7 @@ TOURS={'isla-saona':'Isla Saona','saona-vip-4-playas':'Saona VIP','isla-catalina
 PARK=[t for t in TOURS if t.endswith('-punta-cana') and t not in('jet-ski-punta-cana','delfines-punta-cana')]
 CASES=[(n,lambda p,s=s:tour(p,s)) for s,n in TOURS.items()]+[
  ('Isla Saona con PayPal',lambda p:tour(p,'isla-saona','paypal')),('Isla Saona desde Bayahibe',lambda p:tour(p,'isla-saona',origin='Bayahibe')),
- ('Full Access con buggy',lambda p:tour(p,'buggy-vip-punta-cana','card',pack='bzcs')),('Polaris con catamarán',lambda p:tour(p,'polaris-punta-cana',pack='pm')),
+ ('Full Access con buggy',lambda p:tour(p,'buggy-vip-punta-cana','card',pack='bzcs')),('Polaris con catamarán',lambda p:tour(p,'polaris-punta-cana','paypal',pack='pm')),
  ('Santo Domingo con tarjeta',lambda p:tour(p,'santo-domingo','card')),
  ('Delfines con tarjeta',lambda p:tour(p,'delfines-punta-cana','card')),('Delfines desde Bayahibe',lambda p:tour(p,'delfines-punta-cana',origin='Bayahibe'))]+[
  ('Isla Catalina en '+l,lambda p,l=l:tour(p,'isla-catalina',lang='/'+l)) for l in ('en','fr','pt','it','de')]+[('Portada',home),('Página de pago',pay)]
