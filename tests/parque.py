@@ -31,7 +31,8 @@ with sync_playwright() as pw:
   p.fill('[data-salidas] input[type=date]',day);p.wait_for_timeout(200)
   p.locator(f'label:has(input[name=turno][value="{shift}"])').click()
   p.fill('#bt-name','Prueba Interna');p.fill('#bt-phone','+18095550123');p.fill('#bt-email','qa@example.invalid')
-  pay={'p':'cash','mr':'cash','s':'card'}.get(code,'paypal');p.locator(f'#bt-panel label:has(input[value={pay}])').click()
+  pay={'p':'cash','mr':'request','s':'card'}.get(code,'paypal')
+  if code!='mr':p.locator(f'#bt-panel label:has(input[value={pay}])').click()
   n=len(calls);p.click('#bt-submit');p.wait_for_timeout(400);assert len(calls)==n+1,(t,p.inner_text('#bt-status'))
   c=calls[-1];assert c['payment_method']==pay;return got,total(),c
  for t,code,hotel,s,want,usd,origin in [

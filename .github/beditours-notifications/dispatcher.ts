@@ -111,7 +111,7 @@ function details(x,admin){
  ...parkRows(x.park,admin||!dictionaries[x.lang]?"es":x.lang),
  ...(x.shift?[...buggyUnits(x,admin),[l[6],x.shift+" · "+(buggyPickup[x.shift]||"")]]:[]),
  [l[7],money(x.total)],[l[8],money(x.availability?x.deposit:0)],[l[9],money(Math.max(0,x.total-x.received))],
- [l[10],x.method==="online"?"PayPal":x.method==="card"?l[13]:l[12]],...(admin&&["approved","secured"].includes(x.availability)?[["Embarcación",x.vessel||"⚠️ Sin asignar"]]:[]),[l[23],x.paid==="paid"?l[24]:l[25]],[l[11],l[status]],
+ [l[10],x.method==="online"?"PayPal":x.method==="card"?l[13]:l[12]],...(admin&&!x.park&&["approved","secured"].includes(x.availability)?[["Embarcación",x.vessel||"⚠️ Sin asignar"]]:[]),[l[23],x.paid==="paid"?l[24]:l[25]],[l[11],l[status]],
  ...foundRow(x,admin),...(admin?[["Observaciones",clean(x.notes,500)||"—"],["Registro (RD)",rd(x.created)]]:[])];
  return {rows,l};
 }
@@ -126,7 +126,7 @@ function buttons(x){
    ...(wa?[[{text:"Contactar por WhatsApp",url:wa}]]:[]),
    [{text:"Ver detalles",url:link(ref)}],[{text:"Marcar como contactado",callback_data:"contact:"+ref}]]};
  }
- return {inline_keyboard:[...(x.jet&&x.status==="pending"?jetButtons(ref):[]),...(["approved","secured"].includes(x.availability)&&!x.vessel?[[{text:"🛥 Asignar embarcación",callback_data:"pv:"+ref+":assign"}]]:[]),...(x.availability==="requested"?[[{text:"✅ Aprobar",callback_data:"pv:"+ref+":approve"},{text:"❌ Rechazar",callback_data:"pv:"+ref+":reject"}],[{text:"📅 Proponer otra fecha",callback_data:"pv:"+ref+":date"}]]:[]),...(wa?[[{text:"💬 Contactar cliente por WhatsApp",url:wa}]]:[]),
+ return {inline_keyboard:[...(x.jet&&x.status==="pending"?jetButtons(ref):[]),...(["approved","secured"].includes(x.availability)&&!x.vessel&&!x.park?[[{text:"🛥 Asignar embarcación",callback_data:"pv:"+ref+":assign"}]]:[]),...(x.availability==="requested"?[[{text:"✅ Aprobar",callback_data:"pv:"+ref+":approve"},{text:"❌ Rechazar",callback_data:"pv:"+ref+":reject"}],[{text:"📅 Proponer otra fecha",callback_data:"pv:"+ref+":date"}]]:[]),...(wa?[[{text:"💬 Contactar cliente por WhatsApp",url:wa}]]:[]),
  [{text:"📋 Ver reserva completa",url:link(ref)}],
  [{text:"✅ Marcar como contactado",callback_data:"contact:"+ref}],
  [{text:"🕐 Poner o cambiar hora de recogida",callback_data:"time:"+ref}],

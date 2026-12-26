@@ -64,7 +64,7 @@ function quote(b:any){
  }
  if(slug==="adventure-park"){
    const {park_code:c,park_shift:s,park_solo:o,group_size:g}=b;
-   if(typeof c!=="string"||!Object.hasOwn(park,c)||!Object.hasOwn(parkTrip,origin)||!validInt(g)||!validInt(o)||g<(/^m/.test(c)?15:1)||g>(/^m/.test(c)?70:50)||o>g||!["paypal","card","cash"].includes(b.payment_method))return null;
+   if(typeof c!=="string"||!Object.hasOwn(park,c)||!Object.hasOwn(parkTrip,origin)||!validInt(g)||!validInt(o)||g<(/^m/.test(c)?15:1)||g>(/^m/.test(c)?70:50)||o>g||(!/^m/.test(c)&&!["paypal","card","cash"].includes(b.payment_method)))return null;
    const [name,usd,solo,shifts]=park[c],far=origin!=="Punta Cana";
    if(!Number.isInteger(s)||(shifts===4?s!==4||far:s<1||s>(far?1:shifts))||(solo?g-o===1:o!==0))return null;
    return {...fields,excursion:"Adventure Park · "+name,park_code:c,park_shift:s,park_solo:o,group_size:g,extra_usd:g*usd+o*solo+Math.ceil(g/10)*parkTrip[origin]};
@@ -112,9 +112,10 @@ Deno.serve(async(req:Request)=>{
    const customer_name=text(b.customer_name).replace(/\s+/g," "),pickup=text(b.pickup),notes=text(b.notes)||null;
    const email=text(b.email).toLowerCase(),whatsapp=text(b.whatsapp).replace(/[\s().-]/g,"");
    const dolphin=b.tour==="delfines-punta-cana";
-   const boat=["Lancha privada","Barco privado"].includes(price.excursion);
+   const catamaran=["mr","mp"].includes(price.park_code);
+   const boat=catamaran||["Lancha privada","Barco privado"].includes(price.excursion);
    // Privadas: sin aceptar la política de cancelación no se registra la solicitud.
-   if(boat&&b.policy_accepted!==true)return json({ok:false,message:"Acepta la política de cancelación para continuar. Si no ves la casilla, recarga la página."},400);
+   if(boat&&!catamaran&&b.policy_accepted!==true)return json({ok:false,message:"Acepta la política de cancelación para continuar. Si no ves la casilla, recarga la página."},400);
    const jet=price.excursion==="Jet ski en Cañitas";
    if(jet&&b.policy_accepted!==true)return json({ok:false,message:"Acepta las condiciones de edad, peso y seguridad para continuar."},400);
    const isPayPal=!boat&&["paypal","card"].includes(b.payment_method);
@@ -171,7 +172,7 @@ Deno.serve(async(req:Request)=>{
    const limits:[string,string,number][]=[["whatsapp",whatsapp,5],["email",email,5],["rate_key",rate_key,20]];
    const exceeded=await Promise.all(limits.map(async([k,v,limit])=>(await db({select:"id",[k]:"eq."+v,created_at:"gte."+since,limit:String(limit)})).length>=limit));
    if(trial===null&&exceeded.some(Boolean))return json({ok:false,message:"Hay varias solicitudes recientes. Espera unos minutos o contacta con Beditour."},429);
-   const row={...info,...found(b),room:roomOf(b),transport:["own","pickup"].includes(b.transport)?b.transport:null,...(boat?{policy_accepted_at:new Date().toISOString(),policy_version:"privadas-2026-12-22"}:jet?{policy_accepted_at:new Date().toISOString(),policy_version:"jetski-2026-12-24"}:{}),request_id,rate_key,...(isPayPal&&!dolphin&&!jet?{paypal_link:crypto.randomUUID()}:{}),reservation_status:boat||dolphin||jet?"pending":"confirmed",payment_status:"pending",
+   const row={...info,...found(b),room:roomOf(b),transport:["own","pickup"].includes(b.transport)?b.transport:null,...(boat&&!catamaran?{policy_accepted_at:new Date().toISOString(),policy_version:"privadas-2026-12-22"}:jet?{policy_accepted_at:new Date().toISOString(),policy_version:"jetski-2026-12-24"}:{}),request_id,rate_key,...(isPayPal&&!dolphin&&!jet?{paypal_link:crypto.randomUUID()}:{}),reservation_status:boat||dolphin||jet?"pending":"confirmed",payment_status:"pending",
     whatsapp_opt_in_at:consent?new Date().toISOString():null,email_notice:"unconfigured",whatsapp_notice:consent?"unconfigured":"declined"};
    let saved;
    try{[saved]=trial!==null?await tryOut(row):await db({select:"tracking_key,availability,paypal_link,reference,total_usd,passenger_count,reservation_status,payment_status,email_notice,whatsapp_notice"},"POST",row)}

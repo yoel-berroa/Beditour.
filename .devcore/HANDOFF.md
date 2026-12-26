@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T18:41:50-04:00
+- Fecha: 2026-12-26T18:46:14-04:00
 - Rama: main
-- Último commit base verificado: `f523c28304e43c75587f491dc5e238072f7c802e` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Adventure Park: peso máximo en kilos y libras en los seis idiomas. Falta publicar.
+- Último commit base verificado: `6a4ec402b51ffce6fee13e3be3aa1ed76478ab20` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Catamarán privado del Adventure Park: reserva directa con anticipo del 40 % y saldo del 60 % con tarjeta, PayPal o efectivo. Falta publicar.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, de/buggy-vip-punta-cana.html, de/paseo-a-caballo-punta-cana.html, de/polaris-punta-cana.html, de/sacred-river-punta-cana.html, de/zip-line-punta-cana.html, fr/buggy-vip-punta-cana.html, fr/paseo-a-caballo-punta-cana.html, fr/polaris-punta-cana.html, fr/sacred-river-punta-cana.html, fr/zip-line-punta-cana.html, it/buggy-vip-punta-cana.html, it/paseo-a-caballo-punta-cana.html, it/polaris-punta-cana.html, it/sacred-river-punta-cana.html, … y 7 más
-- Avances anteriores: Adventure Park: el peso máximo se indica solo para zip line y paseo a caballo. También se aceptan pagos en efectivo en la recogida. Falta publicar. | Bávaro Adventure Park: ocho páginas en seis idiomas, armador de combos (23 paquetes), turnos por hotel, avisos y panel. Falta aplicar la migración, desplegar l… | Telegram: «Visitas por IA» muestra el total arriba y debajo cada IA con su cantidad.
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/privadas.ts, admin-reservas.html, assets/i18n/de/reservar.js, assets/i18n/en/reservar.js, assets/i18n/fr/reservar.js, assets/i18n/it/reservar.js, assets/i18n/pt/reservar.js, catamaran-privado-punta-cana.html, de/catamaran-privado-punta-cana.html, en/catamaran-privado-punta-cana.html, fr/catamaran-privado-punta-cana.html, it/catamaran-privado-punta-cana.html, pt/catamaran-privado-punta-cana.html, … y 10 más
+- Avances anteriores: Adventure Park: peso máximo en kilos y libras en los seis idiomas. Falta publicar. | Adventure Park: el peso máximo se indica solo para zip line y paseo a caballo. También se aceptan pagos en efectivo en la recogida. Falta publicar. | Bávaro Adventure Park: ocho páginas en seis idiomas, armador de combos (23 paquetes), turnos por hotel, avisos y panel. Falta aplicar la migración, desplegar l…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

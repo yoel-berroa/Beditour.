@@ -88,6 +88,7 @@ def paquetes(a):
 CAL='<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></svg>'
 REL='<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
 VISTA=[('b','buggy-lodo','Buggy VIP'),('p','polaris-lodo','Polaris VIP'),('z','zipline-splash','Zip Line'),('c','caballos-pareja','Paseo a caballo'),('s','sacred-river-canon','Sacred River'),('s','jungle-river','Jungle River'),('m','catamaran','Catamarán')]
+ABONO='Al reservar pagas un anticipo del 40 % con tarjeta o PayPal y tu fecha queda confirmada. El 60 % restante lo pagas con tarjeta, con PayPal o en efectivo, justo antes de embarcar.'
 lista=lambda t,xs,id='':f'<section class="jet-list"{id}><h2>{t}</h2><ul>'+''.join(f'<li>{x}</li>' for x in xs)+'</ul></section>'
 def paso(i,t,x,f=None):return f'<li><span class="buggy-step-number" aria-hidden="true">{i}</span><div class="buggy-step"><div><h3>{t}</h3><p>{x}</p></div>{img(f) if f else ""}</div></li>'
 CSS='''<style>.pq-op{align-items:flex-start!important}.pq-txt{display:flex;flex-direction:column;gap:3px;min-width:0}.pq-txt strong{font-size:16px}.pq-usd{display:flex;flex-direction:column;align-items:flex-end;flex:none;white-space:nowrap}.pq-usd b{font-size:17px;color:#075c57}.pq-h{margin:16px 0 0;font-size:15px;line-height:1.3;letter-spacing:0;color:#486765}#paquetes{display:grid;gap:10px}.pq-n{display:flex;align-items:center;gap:14px}.pq-solo{margin-top:14px}#saona .pq-solo label{margin:0;font-size:15px;font-weight:650}.jet-grid img{aspect-ratio:4/3}.jet-grid figure{flex-basis:min(78%,340px)}.page .buggy-step img{aspect-ratio:4/3}.pq-faq h3{font-size:18px;margin:16px 0 4px}.pq-faq p{margin:0 0 10px}.pq-full:before{display:none}.page .pq-full li{display:block}.pq-strip{display:flex;gap:10px;overflow-x:auto;padding:0 0 8px;margin-top:8px;scrollbar-width:thin}.pq-strip figure{flex:0 0 min(62%,220px);margin:0}.pq-strip img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px}.pq-strip figcaption{font-size:14px;color:#486765;margin-top:4px}.bf-turno label[hidden]{display:none!important}</style>'''
@@ -124,7 +125,7 @@ def pagina(slug,p):
  b+='<div class="bf-total"><output id="total" aria-live="polite"></output><p id="units"></p><button id="bt-start" type="button" hidden>Reservar ahora</button><p id="bf-need" role="status" aria-live="polite"></p></div></div></section>\n'
  # Panel de reserva: el del jet ski, con hotel, fecha, turno, datos y pago en línea.
  f=s[s.index('<section class="bt-panel bf"'):s.index('<section class="jet-list"><h2>La excursión incluye')]
- f=f.replace('data-tour="jet-ski-punta-cana"',f'data-tour="adventure-park{"-noche" if night else ""}" data-hoteles="/assets/parque/hoteles.json?v=1"').replace('jet-ski-punta-cana',slug)
+ f=f.replace('data-tour="jet-ski-punta-cana"',f'data-tour="adventure-park{"-noche" if night else "-privado" if mar else ""}" data-hoteles="/assets/parque/hoteles.json?v=1"').replace('jet-ski-punta-cana',slug)
  f=re.sub(r'(data-salidas=")[^"]+',lambda m:m[1]+('adventure-park-noche' if night else 'adventure-park'),f)
  i=f.index('<div class="bf-card"><h3 class="bf-step"><b>4.</b>');j=f.index('<div class="bf-card"><h3 class="bf-step"><b>5.</b>')
  turno=lambda v,t,r:f'<label class="bf-opt"><input type="radio" name="turno" value="{v}" required><span class="turno-txt"><strong>{t}</strong><span data-hora="{v}">{r}</span></span></label>'
@@ -136,6 +137,10 @@ def pagina(slug,p):
  f=f.replace('>Solicitar disponibilidad<','>Confirmar reserva<').replace('Solicitud enviada','Reserva registrada').replace('Guarda este código. Te avisaremos cuando comprobemos la disponibilidad.','Guarda este código para dar seguimiento a tu reserva.')
  f=re.sub(r'<div[^>]*id="jet-zone".*?</div>','<p class="bf-note" id="pq-zona" role="status" hidden></p>',f,count=1,flags=re.S)
  f=re.sub(r'<small id="sal-help" class="sal-help">.*?</small>',f'<small id="sal-help" class="sal-help">{dias}</small>',f)
+ if mar:
+  f=re.sub(r'<fieldset class="bt-payment">.*?</fieldset>',f'<p class="bf-note">{ABONO}</p>',f,count=1,flags=re.S).replace('¿Cómo quieres pagar?','Pago')
+  f=re.sub(r'<a id="bt-pay-online".*?</a>','<a id="bt-track" class="bt-pay-link" hidden>Pagar el anticipo</a>',f,count=1,flags=re.S).replace('<h3>Reserva registrada</h3>','<h3 id="bt-receipt-title">Falta pagar el anticipo</h3>')
+  f=re.sub(r'Cancelación: te devolvemos el dinero si avisas[^<]*','Cancelación: te devolvemos el anticipo si avisas al menos 24 horas antes de la excursión.',f)
  b+=f
  if night:
   b+=lista('La excursión incluye',['Transporte de ida y vuelta desde tu hotel','Equipo y charla de seguridad',PAQUETES[a][0],'Sorpresa en el cenote Blue Lagoon','Hora de cócteles junto a la piscina con cascada','Cena de mar y tierra de tres tiempos','Barra libre y selección de vino tinto y blanco','Fiesta en la selva'])
@@ -171,7 +176,7 @@ def pagina(slug,p):
  b+='<ol class="buggy-itinerary-list">'+''.join(paso(i+1,*x) for i,x in enumerate(pasos))+'</ol></section>'
  q=[p['mas']]
  if not night and not mar:q+=[('¿Qué actividades se pueden combinar?','Puedes unir zip line, paseo a caballo, y Sacred River y Jungle River entre sí, o cualquiera de ellas con buggy o Polaris. Con el Full Access haces las cuatro el mismo día.')]
- q+=[('¿Dónde se hace la actividad?','El catamarán navega por la costa de Punta Cana. El transporte de ida y vuelta desde los hoteles de la zona está incluido.' if mar else 'En Bávaro Adventure Park, en Bávaro, Punta Cana. El transporte de ida y vuelta desde los hoteles de la zona está incluido.'),('¿Cuándo se paga?','Con tarjeta o PayPal pagas el total en línea al reservar, y te devolvemos el dinero si avisas al menos 24 horas antes de la excursión. En efectivo pagas el mismo día, al momento de la recogida.')]
+ q+=[('¿Dónde se hace la actividad?','El catamarán navega por la costa de Punta Cana. El transporte de ida y vuelta desde los hoteles de la zona está incluido.' if mar else 'En Bávaro Adventure Park, en Bávaro, Punta Cana. El transporte de ida y vuelta desde los hoteles de la zona está incluido.'),('¿Cuándo se paga?',ABONO+' Te devolvemos el anticipo si avisas al menos 24 horas antes de la excursión.' if mar else 'Con tarjeta o PayPal pagas el total en línea al reservar, y te devolvemos el dinero si avisas al menos 24 horas antes de la excursión. En efectivo pagas el mismo día, al momento de la recogida.')]
  b+='<section class="jet-list pq-faq"><h2>Preguntas frecuentes</h2>'+''.join(f'<h3>{x}</h3><p>{y}</p>' for x,y in q)+'</section>'
  tail=s[s.index('<section class="bt-reviews"'):]
  tail=re.sub(r'<strong>US\$190</strong><span>por jet ski</span>',f'<strong>{usd(u)}</strong><span>por persona</span>',tail)

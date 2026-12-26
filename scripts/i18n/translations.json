@@ -13775,6 +13775,41 @@
       "pt": "Com cartão ou PayPal, você paga o total online ao reservar, e devolvemos o dinheiro se avisar pelo menos 24 horas antes da excursão. Em dinheiro, você paga no mesmo dia, na hora em que buscamos você.",
       "it": "Con carta o PayPal paghi il totale online al momento della prenotazione, e ti rimborsiamo se avvisi almeno 24 ore prima dell’escursione. In contanti paghi il giorno stesso, al momento del prelievo.",
       "de": "Mit Karte oder PayPal zahlen Sie den Gesamtbetrag online bei der Buchung; bei Absage mindestens 24 Stunden vorher erstatten wir ihn. Bar zahlen Sie am selben Tag bei der Abholung."
+    },
+    "Al reservar pagas un anticipo del 40 % con tarjeta o PayPal y tu fecha queda confirmada. El 60 % restante lo pagas con tarjeta, con PayPal o en efectivo, justo antes de embarcar.": {
+      "en": "When booking, you pay a 40% deposit by card or PayPal and your date is confirmed. You pay the remaining 60% by card, PayPal or in cash, right before boarding.",
+      "fr": "À la réservation, vous payez un acompte de 40 % par carte ou PayPal et votre date est confirmée. Vous réglez les 60 % restants par carte, PayPal ou en espèces, juste avant d’embarquer.",
+      "pt": "Ao reservar, você paga um sinal de 40 % com cartão ou PayPal e sua data fica confirmada. Os 60 % restantes você paga com cartão, PayPal ou em dinheiro, logo antes de embarcar.",
+      "it": "Alla prenotazione paghi un acconto del 40 % con carta o PayPal e la tua data è confermata. Il restante 60 % lo paghi con carta, PayPal o in contanti, subito prima dell’imbarco.",
+      "de": "Bei der Buchung zahlen Sie eine Anzahlung von 40 % per Karte oder PayPal und Ihr Termin ist bestätigt. Die restlichen 60 % zahlen Sie per Karte, PayPal oder bar, direkt vor dem Einsteigen."
+    },
+    "Al reservar pagas un anticipo del 40 % con tarjeta o PayPal y tu fecha queda confirmada. El 60 % restante lo pagas con tarjeta, con PayPal o en efectivo, justo antes de embarcar. Te devolvemos el anticipo si avisas al menos 24 horas antes de la excursión.": {
+      "en": "When booking, you pay a 40% deposit by card or PayPal and your date is confirmed. You pay the remaining 60% by card, PayPal or in cash, right before boarding. We refund the deposit if you let us know at least 24 hours before the excursion.",
+      "fr": "À la réservation, vous payez un acompte de 40 % par carte ou PayPal et votre date est confirmée. Vous réglez les 60 % restants par carte, PayPal ou en espèces, juste avant d’embarquer. Nous remboursons l’acompte si vous prévenez au moins 24 heures avant l’excursion.",
+      "pt": "Ao reservar, você paga um sinal de 40 % com cartão ou PayPal e sua data fica confirmada. Os 60 % restantes você paga com cartão, PayPal ou em dinheiro, logo antes de embarcar. Devolvemos o sinal se avisar pelo menos 24 horas antes da excursão.",
+      "it": "Alla prenotazione paghi un acconto del 40 % con carta o PayPal e la tua data è confermata. Il restante 60 % lo paghi con carta, PayPal o in contanti, subito prima dell’imbarco. Ti rimborsiamo l’acconto se avvisi almeno 24 ore prima dell’escursione.",
+      "de": "Bei der Buchung zahlen Sie eine Anzahlung von 40 % per Karte oder PayPal und Ihr Termin ist bestätigt. Die restlichen 60 % zahlen Sie per Karte, PayPal oder bar, direkt vor dem Einsteigen. Bei Absage mindestens 24 Stunden vor dem Ausflug erstatten wir die Anzahlung."
+    },
+    "Cancelación: te devolvemos el anticipo si avisas al menos 24 horas antes de la excursión.": {
+      "en": "Cancellation: we refund the deposit if you let us know at least 24 hours before the excursion.",
+      "fr": "Annulation : nous remboursons l’acompte si vous prévenez au moins 24 heures avant l’excursion.",
+      "pt": "Cancelamento: devolvemos o sinal se avisar pelo menos 24 horas antes da excursão.",
+      "it": "Cancellazione: ti rimborsiamo l’acconto se avvisi almeno 24 ore prima dell’escursione.",
+      "de": "Stornierung: Bei Absage mindestens 24 Stunden vor dem Ausflug erstatten wir die Anzahlung."
+    },
+    "Pagar el anticipo": {
+      "en": "Pay the deposit",
+      "fr": "Payer l’acompte",
+      "pt": "Pagar o sinal",
+      "it": "Paga l’acconto",
+      "de": "Anzahlung bezahlen"
+    },
+    "Falta pagar el anticipo": {
+      "en": "Deposit still to be paid",
+      "fr": "Il reste à payer l’acompte",
+      "pt": "Falta pagar o sinal",
+      "it": "Manca il pagamento dell’acconto",
+      "de": "Anzahlung noch offen"
     }
   },
   "dynamic": {

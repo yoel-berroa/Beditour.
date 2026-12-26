@@ -238,7 +238,7 @@ e('rule-save').onclick=()=>saveRule('cutoff');
 for(const action of ['block','reopen','invite'])e('rule-'+action).onclick=()=>saveRule(action);
 e('invite-copy').onclick=async()=>{try{await navigator.clipboard.writeText(e('invite-link').value);notice('rule-status','Enlace copiado.')}catch{e('invite-link').select()}};
 function privateActions(article,r,reviewing){
- const approved=r.availability==='approved',missing=['approved','secured'].includes(r.availability)&&!r.vessel;
+ const approved=r.availability==='approved',missing=['approved','secured'].includes(r.availability)&&!r.vessel&&!r.park_shift;
  if(!missing&&(!['requested','proposed','approved'].includes(r.availability)||reviewing))return;
  const wrap=mk('div','private-controls'),inputs=mk('div','capacity-grid'),buttons=mk('div','edit-actions'),note=mk('p','notice');
  note.setAttribute('role','status');
@@ -290,7 +290,7 @@ function privateActions(article,r,reviewing){
    add('Proponer fecha','propose','secondary');
  }
  if(missing)add('Asignar embarcación','assign','primary');
- if(r.availability!=='secured'&&!reviewing)add(approved?'Rechazar y liberar unidad':'Rechazar','reject','secondary');
+ if(r.availability!=='secured'&&!reviewing)add(approved?r.park_shift?'Cancelar la reserva':'Rechazar y liberar unidad':'Rechazar','reject','secondary');
  wrap.append(buttons,note);article.append(wrap);
 }
 
@@ -439,7 +439,7 @@ function card(r){
  if(r.late)field(dl,"Modalidad","Última hora");
  if(r.proposed_date)field(dl,"Fecha propuesta",dateLabel(r.proposed_date));
  if(r.vessel)field(dl,"Embarcación",r.vessel);
- if(r.availability)field(dl,"Anticipo del 40 %","US$"+r.total_usd*2/5);
+ if(r.availability)field(dl,"Anticipo del 40 %","US$"+Math.floor(r.total_usd*2/5));
  if(r.dolphin)dfCard(r,article,dl);
  if(r.found_via)field(dl,"Cómo nos encontró",({facebook:"Facebook",instagram:"Instagram",tiktok:"TikTok",friend:"Recomendación de un amigo",google:"Búsqueda en Google",maps:"Google Maps",chatgpt:"Recomendación de ChatGPT",claude:"Recomendación de Claude",perplexity:"Recomendación de Perplexity",gemini:"Recomendación de Gemini",copilot:"Recomendación de Copilot",grok:"Recomendación de Grok",metaai:"Recomendación de Meta AI",other:"Otra opción"}[r.found_via]||r.found_via)+(r.found_note?": "+r.found_note:""));
  if(r.notes)field(dl,"Observaciones",r.notes,true);article.append(dl);

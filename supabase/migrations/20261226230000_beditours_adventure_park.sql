@@ -30,10 +30,13 @@ grant execute on function beditour_private.park(text) to service_role;
 do $patch$
 declare d text; n text; c text;
 begin
- foreach c in array array['beditour_tours','beditour_group','beditour_pricing'] loop
+ foreach c in array array['beditour_tours','beditour_group','beditour_pricing','beditour_live_receipt','beditour_private_lifecycle'] loop
   select pg_get_constraintdef(oid) into strict d from pg_constraint where conrelid='public.beditour_reservations'::regclass and conname=c;
   if c='beditour_group' then
    n:=replace(d,'WHEN (excursion = ANY (ARRAY[''Buggy''::text','WHEN ((park_code IS NOT NULL) OR excursion = ANY (ARRAY[''Buggy''::text');
+  -- El catamarán privado se reserva como la lancha: anticipo del 40 % y saldo del 60 %.
+  elsif c in ('beditour_live_receipt','beditour_private_lifecycle') then
+   n:=replace(d,'WHEN (excursion = ANY (ARRAY[''Lancha privada''::text, ''Barco privado''::text]))','WHEN ((excursion = ANY (ARRAY[''Lancha privada''::text, ''Barco privado''::text])) OR (excursion ~~ ''Adventure Park · Catamarán privado%''::text))');
   else n:=replace(d,'CHECK (((excursion = ''Delfines en Punta Cana''::text) OR','CHECK (((park_code IS NOT NULL) OR (excursion = ''Delfines en Punta Cana''::text) OR');end if;
   if n=d then raise exception 'sin coincidencia: %',c;end if;
   execute 'alter table public.beditour_reservations drop constraint '||c;
@@ -77,6 +80,12 @@ begin
   ('public.beditour_window(text,date,uuid)','blocks where tour=p_tour','blocks where tour=beditour_private.park(p_tour)'),
   ('beditour_private.booking_guard()','token=new.late_token and tour=new.excursion','token=new.late_token and tour=beditour_private.park(new.excursion)'),
   ('beditour_private.booking_guard()','cutoffs where tour=new.excursion for share','cutoffs where tour=beditour_private.park(new.excursion) for share'),
+  -- Catamarán privado: reserva directa cualquier día abierto; se confirma al pagar el anticipo.
+  ('beditour_private.booking_guard()','declare boat boolean:=new.excursion in (''Lancha privada'',''Barco privado'');','declare boat boolean:=new.excursion in (''Lancha privada'',''Barco privado'') or new.excursion like ''Adventure Park · Catamarán privado%'';'),
+  ('beditour_private.booking_guard()','new.instant:=new.excursion=''Lancha privada'' and','new.instant:=new.excursion like ''Adventure Park · Catamarán privado%'' or new.excursion=''Lancha privada'' and'),
+  ('public.beditour_payable(uuid)','(not instant or vessel is not null','(not instant or vessel is not null or excursion like ''Adventure Park · Catamarán privado%'''),
+  ('public.bt_notify_private(jsonb)','reference=p->>''ref'' and excursion in (''Lancha privada'',''Barco privado'')','reference=p->>''ref'' and (excursion in (''Lancha privada'',''Barco privado'') or park_code in (''mr'',''mp''))'),
+  ('bt_notify.review_due()','''Jet ski en Cañitas'') or r.reservation_status','''Jet ski en Cañitas'') and r.availability is null or r.reservation_status'),
   ('public.bt_notify_claim(text)','''shift'',buggy_shift,','''shift'',buggy_shift,''park'',case when park_code is not null then jsonb_build_object(''shift'',park_shift,''solo'',park_solo) end,'),
   ('public.bt_notify_driver(jsonb)','when r.jetski_shift is not null then concat_ws(','when r.park_solo>0 then r.park_solo||'' persona(s) sola(s) en su vehículo'''||E'\n  '||'when r.jetski_shift is not null then concat_ws('),
   ('public.bt_notify_driver(jsonb)','r.excursion||case when r.jetski_shift is not null','r.excursion||case when r.park_code is not null then case r.park_shift when 4 then '' · noche'' else '' · turno ''||r.park_shift end when r.jetski_shift is not null'),

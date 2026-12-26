@@ -23,7 +23,7 @@ def handle(route):
  b=(q.post_data_json or {}) if q.method=='POST' else {}
  if u.path.endswith('/create-reservation'):
   if not b.get('action'):sent.append(b)
-  boat='privad' in str(b.get('tour'));dol=b.get('tour')=='delfines-punta-cana';now=b.get('tour')=='lancha-privada'
+  boat='privad' in str(b.get('tour'));dol=b.get('tour')=='delfines-punta-cana';cat=b.get('park_code') in('mr','mp');now=cat or b.get('tour')=='lancha-privada';boat=boat or cat
   return route.fulfill(headers=H,json=dict(ok=True,reference='BED-PRUEBA',passenger_count=2,total_usd=100,reservation_status='pending' if boat or dol else 'confirmed',payment_status='pending',
    tracking=KEY if boat or dol else None,availability='approved' if now else 'requested' if boat else None,paypal_link=LINK if now else None,
    **(dict(date=b.get('excursion_date'),total=100,link=LINK if b.get('action') else None) if dol else {})))
@@ -74,7 +74,7 @@ def tour(p,slug,pay='cash',origin=None,lang='',pack=None):
  if park:p.locator('label:not([hidden]):has(input[name=turno])').first.click()
  for s,v in zip(('#customer-name','#customer-whatsapp','#customer-email') if saona else ('#bt-name','#bt-phone','#bt-email'),('Prueba Interna','+18095550100','qa@example.invalid')):p.fill(s,v)
  if boat or slug=='jet-ski-punta-cana':p.check('#bt-policy')
- if not boat:
+ if not boat and slug!='catamaran-privado-punta-cana':
   p.wait_for_function(f"!document.querySelector('input[name=payment_method][value={pay}]').disabled");p.check(f'input[name=payment_method][value={pay}]')
  shown=money(p,'#total');n=len(sent)
  if saona:p.wait_for_function("!document.querySelector('#booking-submit').disabled")

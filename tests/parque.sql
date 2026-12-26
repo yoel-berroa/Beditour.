@@ -20,5 +20,14 @@ begin
  end loop;end;
  assert beditour_private.reason('Adventure Park · Polaris de noche',d+4,now()::timestamp) is not null,'domingo sin noche';
  assert beditour_private.reason('Adventure Park · Zip Line',d+4,now()::timestamp) is null,'domingo de día';
+ -- Catamarán privado: reserva directa para mañana, anticipo del 40 % y confirmación al pagarlo.
+ declare r public.beditour_reservations;begin
+  insert into public.beditour_reservations(request_id,excursion,excursion_date,origin,adults,children,infants,adult_rate_usd,child_rate_usd,extra_usd,group_size,park_code,park_shift,park_solo,customer_name,whatsapp,email,pickup,payment_method,rate_key)
+  values(gen_random_uuid(),'Adventure Park · Catamarán privado',(now() at time zone 'America/Santo_Domingo')::date+1,'Punta Cana',0,0,0,0,0,1424,16,'mr',1,0,'Prueba Controlada','+18095550100','prueba@example.com','Hotel Prueba','online','t') returning * into r;
+  assert r.availability='approved' and r.reservation_status='pending' and r.instant and r.paypal_link is not null,'directa';
+  assert public.beditour_payable(r.paypal_link),'anticipo pagable';
+  update public.beditour_reservations set availability='secured',reservation_status='confirmed',paypal_state='paid',paypal_capture_id='PRUEBA',paypal_received_at=now(),paypal_received_usd=569 where id=r.id returning * into r;
+  assert r.payment_status='pending' and r.total_usd-r.paypal_received_usd=855,'saldo';
+ end;
  raise exception 'PARQUE_OK';
 end $t$;

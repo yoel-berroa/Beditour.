@@ -2,7 +2,7 @@
   const $ = id => document.getElementById(id);
   const panel=$('bt-panel'), form=$('bt-form'), start=$('bt-start'), submit=$('bt-submit');
   const tour=panel.dataset.tour, title=document.querySelector('main h1').textContent.trim();
-  const boat=tour==='lancha-privada'||tour==='barco-privado', buggy=tour==='buggy', jet=tour==='jet-ski-punta-cana', park=tour.startsWith('adventure-park');
+  const boat=tour==='lancha-privada'||tour==='barco-privado', buggy=tour==='buggy', jet=tour==='jet-ski-punta-cana', park=tour.startsWith('adventure-park'), deposit=tour==='adventure-park-privado';
   const people=$('bt-count'), date=boat?$('date'):$('bt-date'), pickup=boat?$('hotel'):$('bt-pickup');
   // Lancha: desde pasado mañana se paga el anticipo directamente. Para mañana se comprueba la disponibilidad.
   const directDay=()=>{
@@ -15,7 +15,7 @@
     mode.textContent=directDay()?"Pay the 40% deposit now and your booking is confirmed. The remaining 60% is paid right before boarding.":"For tomorrow we first check that a speedboat is available. Send your request without paying; once we approve it, you can pay the 40% deposit.";
   }
   function buttonText(){
-    if(boat&&directDay())return "Book and pay 40%";
+    if(deposit||(boat&&directDay()))return "Book and pay 40%";
     if(boat||jet)return "Send request";
     const method=form.querySelector('input[name="payment_method"]:checked')?.value;
     return method==='card'?"Book and pay by card":method==='paypal'?"Book and continue to PayPal":"Confirm booking";
@@ -61,7 +61,7 @@
     }else if(park){
       info.tour='adventure-park';
       Object.assign(info,{group_size:q.people,park_code:q.code,park_shift:Number(q.turno),park_solo:q.single});
-      detail=(q.turno&&q.turno!=='4'?"Slot "+q.turno+' · ':'')+"People: "+q.people;
+      detail=(q.turno&&q.turno!=='4'&&!deposit?"Slot "+q.turno+' · ':'')+"People: "+q.people+(deposit?'\nAnticipo (40 %): '+usd(Math.floor(q.total*2/5)):'');
     }else{
       valid=q.valid;
       Object.assign(info,{adults:counts.adult,children:counts.child,infants:counts.baby});
@@ -108,7 +108,7 @@
     const data=new FormData(form);
     const body={...info,invite:window.bookingInvite(),customer_name:$('bt-name').value.trim(),excursion_date:date.value,pickup:pickup.value.trim(),
       email:$('bt-email').value.trim(),whatsapp:window.beditoursPhone ? window.beditoursPhone() : $('bt-phone').value.replace(/[\s().-]/g,''),
-      notes:'Idioma: '+data.get('notice_lang')+(window.btTransportNote?window.btTransportNote():''),transport:window.btTransport?window.btTransport():undefined,whatsapp_opt_in:true,contact:'whatsapp', payment_method:boat?'request':data.get('payment_method'),website:data.get('website')};
+      notes:'Idioma: '+data.get('notice_lang')+(window.btTransportNote?window.btTransportNote():''),transport:window.btTransport?window.btTransport():undefined,whatsapp_opt_in:true,contact:'whatsapp', payment_method:boat||deposit?'request':data.get('payment_method'),website:data.get('website')};
     // Zonas sin recogida: el cliente recibe el punto de encuentro como lugar y su hotel queda en las observaciones.
     const meeting=window.btMeeting?.(data.get('notice_lang'));
     if(meeting){body.notes=body.notes.replace('\nTransporte: recogida en el hotel.','\nTransporte: punto de encuentro, sin recogida en el hotel.')+'\nHotel del cliente: '+body.pickup;body.pickup=meeting}
@@ -135,10 +135,10 @@
       const method=body.payment_method==='card'?"Card":body.payment_method==='paypal'?'PayPal':"Cash";
       $('bt-code').textContent=saved.reference;
       $('bt-detail').textContent=[tourName+' · '+body.excursion_date.split('-').reverse().join('/'), "People: "+saved.passenger_count+' · '+usd(saved.total_usd),"Booking: "+status,"Payment: "+method+' · '+(saved.payment_status==='paid'?"Paid":"Pending")].join('\n');
-      const direct=boat&&saved.availability==='approved'&&saved.paypal_link;
-      if(boat){
+      const direct=(boat||deposit)&&saved.availability==='approved'&&saved.paypal_link;
+      if(boat||deposit){
         $('bt-detail').textContent=[tourName+' · '+body.excursion_date.split('-').reverse().join('/'),"People: "+saved.passenger_count+' · '+usd(saved.total_usd),
-          (direct?"Deposit (40%): ":"Deposit after date approval (40%): ")+usd(saved.total_usd*2/5),"Balance after deposit (60%): "+usd(saved.total_usd*3/5)].join('\n')+'\n'+data.get('destino');
+          (direct?"Deposit (40%): ":"Deposit after date approval (40%): ")+usd(Math.floor(saved.total_usd*2/5)),"Balance after deposit (60%): "+usd(saved.total_usd-Math.floor(saved.total_usd*2/5))].join('\n')+(boat?'\n'+data.get('destino'):'');
         if(saved.tracking){
           const track=$('bt-track'),copy=$('bt-copy-track');
           track.href='/en/pago#solicitud='+saved.tracking;track.hidden=false;

@@ -1,3 +1,4 @@
+import {isPark} from "./parque.ts";
 // Aprobar o rechazar reservas privadas desde el chat del titular. Las reglas viven en la base (manage_core); aquí solo hay pantallas.
 import {balanceButtons,balanceLink,balanceWhatsapp,methods,usd as money} from "./saldo.ts";
 export const reference=/^BED-[A-F0-9]{12}$/;
@@ -62,7 +63,7 @@ export function privates({call,say,ask,cb,back}){
   const keys=[];
   if(["requested","proposed"].includes(x.state))keys.push([cb(x.state==="proposed"?"✅ Aceptó: aprobar "+day(x.date):"✅ Aprobar","pv:"+ref+":approve")],[cb("📅 Proponer otra fecha","pv:"+ref+":date"),cb("❌ Rechazar","pv:"+ref+":reject")]);
   if(x.balance?.open)keys.push(...balanceButtons(ref,x.balance.method));
-  if(["approved","secured"].includes(x.state)&&!x.vessel)keys.push([cb("🛥 Asignar embarcación","pv:"+ref+":assign")]);
+  if(["approved","secured"].includes(x.state)&&!x.vessel&&!isPark(x.tour))keys.push([cb("🛥 Asignar embarcación","pv:"+ref+":assign")]);
   if(x.state==="approved")keys.push([cb(x.instant?"❌ Cancelar reserva":"❌ Cancelar aprobación","pv:"+ref+":reject")]);
   const wa=clientWhatsapp(x);if(wa)keys.push([{text:x.state==="proposed"?"💬 Preguntar por WhatsApp":"💬 Enviar enlace de pago por WhatsApp",url:wa}]);
   return say(card(x),[...keys,back]);
@@ -134,7 +135,7 @@ export function privates({call,say,ask,cb,back}){
   for(const [title,wanted] of groups){
    const found=rows.filter(r=>wanted.includes(r.paid?"paid":r.state));
    lines.push(title+": "+(found.length||"ninguna"));
-   for(const r of found)keys.push([cb(title.split(" ")[0]+" "+day(r.date)+" · "+clean(r.customer).slice(0,20)+" · "+(r.vessel?r.vessel.slice(0,16):["approved","secured"].includes(r.state)?"sin lancha":usd(r.total)),"pv:"+r.ref+":open")]);
+   for(const r of found)keys.push([cb(title.split(" ")[0]+" "+day(r.date)+" · "+clean(r.customer).slice(0,20)+" · "+(r.vessel?r.vessel.slice(0,16):["approved","secured"].includes(r.state)&&!isPark(r.tour)?"sin lancha":usd(r.total)),"pv:"+r.ref+":open")]);
   }
   return say("🛥 RESERVAS PRIVADAS\n\n"+lines.join("\n")+(rows.length?"\n\nToca una para verla.":""),[...keys,back]);
  }

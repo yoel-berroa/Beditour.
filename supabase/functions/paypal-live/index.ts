@@ -101,9 +101,9 @@ Deno.serve(async(req:Request)=>{
   let row=await db();
   if(!row&&act!=="balance"){balance=true;row=await db()}
   if(!row)return fail("Enlace no válido. Solicita el enlace de tu reserva a Beditour.",404);
-  const privateTour=!balance&&["Barco privado","Lancha privada"].includes(row.excursion);
+  const privateTour=!balance&&(["Barco privado","Lancha privada"].includes(row.excursion)||row.excursion.startsWith("Adventure Park · Catamarán privado"));
   const dolphin=row.excursion==="Delfines en Punta Cana";
-  const amount=balance?row.amount:privateTour?row.total_usd*2/5:row.total_usd;
+  const amount=balance?row.amount:privateTour?Math.floor(row.total_usd*2/5):row.total_usd;
   if(!Number.isSafeInteger(amount)||amount<=0)return fail("Consulta el importe con Beditour.",409);
   const allowed=async()=>{
    const r=await fetch(dbRoot.replace(/beditour_reservations$/,"rpc/beditour_payable"),{method:"POST",headers:{apikey:dbKey,Authorization:"Bearer "+dbKey,"Content-Type":"application/json"},body:JSON.stringify({p_link:b.link}),signal:AbortSignal.timeout(6000)});
