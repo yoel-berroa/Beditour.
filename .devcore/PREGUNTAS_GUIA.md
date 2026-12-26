@@ -10,11 +10,11 @@ Si hay un tema con la fecha de hoy, es el artículo de hoy: va antes que el orde
 
 ## Pendientes
 
-- 2026-12-26 · Delfines: ¿hace falta saber nadar en Explorer y en Excellen? La web solo contesta por Funtastic.
 - 2026-12-22 · ¿A qué hora es cada uno de los 3 turnos de Buggy? (El propietario dijo que lo dará más tarde; no insistir antes del 29-dic.)
 
 ## Respondidas
 
+- 2026-12-26 · Delfines: en Explorer y Excellen hay que saber nadar; Funtastic es apto para personas que no saben nadar.
 - 2026-12-26 · Buggy: para conducir hay que ser mayor de edad y tener licencia de conducir (corrige lo publicado antes, que decía que no se pedía).
 - 2026-12-26 · Estilo de respuestas: que cada respuesta conteste su pregunta con lógica, como lo diría alguien que conoce la excursión. Ejemplo: «ropa que no te importe ensuciar», no «ropa que se ensucie».
 - 2026-12-25 · Delfines y jet ski: no se pide a los clientes que lleven nada más que traje de baño, toalla, protector solar y una muda.

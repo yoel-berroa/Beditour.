@@ -174,8 +174,8 @@
   "escenas":[
    {"escena": "inicio", "titulo": "Elige tu nado con delfines", "voz": "¡Hola! ¿Quieres nadar con delfines? Hay tres programas. Te ayudo a elegir."},
    {"escena": "delfin", "titulo": "Funtastic", "texto": "40 minutos · US$120", "voz": "Funtastic: 40 minutos de interacción con un delfín. No necesitas saber nadar."},
-   {"escena": "delfin", "titulo": "Explorer", "texto": "50 minutos · US$120", "voz": "Explorer: 50 minutos de nado con un delfín."},
-   {"escena": "delfin", "titulo": "Excellen", "texto": "60 minutos · US$200", "voz": "Excellen: 60 minutos de nado con dos delfines."},
+   {"escena": "delfin", "titulo": "Explorer", "texto": "50 minutos · US$120", "voz": "Explorer: 50 minutos de nado con un delfín. Hay que saber nadar."},
+   {"escena": "delfin", "titulo": "Excellen", "texto": "60 minutos · US$200", "voz": "Excellen: 60 minutos de nado con dos delfines. También hay que saber nadar."},
    {"escena": "hotel", "titulo": "Transporte incluido", "texto": "Bayahíbe: lunes y jueves", "voz": "El transporte de ida y vuelta está incluido. Desde Bayahíbe, solo lunes y jueves, con otro precio."},
    {"escena": "cierre", "titulo": "Elige tu programa", "precio": "Desde US$120", "voz": "Desde US$120 por persona, saliendo de Punta Cana. Reserva en Beditours.com."}]},
  "en":{
@@ -184,8 +184,8 @@
   "escenas":[
    {"escena": "inicio", "titulo": "Choose your dolphin swim", "voz": "Hi! Want to swim with dolphins? There are three programs. Let me help you choose."},
    {"escena": "delfin", "titulo": "Funtastic", "texto": "40 minutes · US$120", "voz": "Funtastic: 40 minutes of interaction with one dolphin. You don't need to know how to swim."},
-   {"escena": "delfin", "titulo": "Explorer", "texto": "50 minutes · US$120", "voz": "Explorer: a 50 minute swim with one dolphin."},
-   {"escena": "delfin", "titulo": "Excellen", "texto": "60 minutes · US$200", "voz": "Excellen: a 60 minute swim with two dolphins."},
+   {"escena": "delfin", "titulo": "Explorer", "texto": "50 minutes · US$120", "voz": "Explorer: a 50 minute swim with one dolphin. You need to know how to swim."},
+   {"escena": "delfin", "titulo": "Excellen", "texto": "60 minutes · US$200", "voz": "Excellen: a 60 minute swim with two dolphins. You need to know how to swim too."},
    {"escena": "hotel", "titulo": "Transport included", "texto": "Bayahíbe: Mon and Thu", "voz": "Round trip transport is included. From Bayahíbe, only on Mondays and Thursdays, at a different price."},
    {"escena": "cierre", "titulo": "Pick your program", "precio": "From US$120", "voz": "From US$120 per person, leaving from Punta Cana. Book at Beditours.com."}]}},
 "privada":{

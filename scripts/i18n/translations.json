@@ -6433,12 +6433,12 @@
       "it": "50 minuti di nuoto con i delfini.",
       "de": "50 Minuten mit Delfinen schwimmen."
     },
-    "60 minutos de nado con dos delfines.": {
-      "en": "Swim with two dolphins for 60 minutes.",
-      "fr": "60 minutes de nage avec deux dauphins.",
-      "pt": "60 minutos de nado com dois golfinhos.",
-      "it": "60 minuti di nuoto con due delfini.",
-      "de": "60 Minuten mit zwei Delfinen schwimmen."
+    "60 minutos de nado con dos delfines; hay que saber nadar.": {
+      "en": "Swim with two dolphins for 60 minutes; you need to know how to swim.",
+      "fr": "60 minutes de nage avec deux dauphins ; il faut savoir nager.",
+      "pt": "60 minutos de nado com dois golfinhos; é preciso saber nadar.",
+      "it": "60 minuti di nuoto con due delfini; bisogna saper nuotare.",
+      "de": "60 Minuten mit zwei Delfinen schwimmen; Sie müssen schwimmen können."
     },
     "Aceptar el nuevo turno": {
       "en": "Accept the new time slot",
@@ -6531,12 +6531,12 @@
       "it": "Scegli la tua esperienza",
       "de": "Erlebnis auswählen"
     },
-    "En Funtastic no hace falta saber nadar. Los niños de menos de un metro participan gratis solo en este programa.": {
-      "en": "You don’t need to swim for Funtastic. Children under 1 m tall join for free in this program only.",
-      "fr": "Pas besoin de savoir nager pour Funtastic. Seul ce programme est gratuit pour les enfants mesurant moins d’un mètre.",
-      "pt": "Para o Funtastic não é preciso saber nadar. Crianças com menos de 1 m de altura só participam grátis neste programa.",
-      "it": "Per Funtastic non occorre saper nuotare. I bambini sotto il metro di altezza partecipano gratis solo a questo programma.",
-      "de": "Für Funtastic müssen Sie nicht schwimmen können. Nur hier nehmen Kinder unter 1 m Körpergröße kostenlos teil."
+    "En Funtastic no hace falta saber nadar. Los niños de menos de un metro participan gratis solo en este programa. En Explorer y Excellen hay que saber nadar.": {
+      "en": "You don’t need to swim for Funtastic. Children under 1 m tall join for free in this program only. For Explorer and Excellen you need to know how to swim.",
+      "fr": "Pas besoin de savoir nager pour Funtastic. Seul ce programme est gratuit pour les enfants mesurant moins d’un mètre. Pour Explorer et Excellen, il faut savoir nager.",
+      "pt": "Para o Funtastic não é preciso saber nadar. Crianças com menos de 1 m de altura só participam grátis neste programa. No Explorer e no Excellen é preciso saber nadar.",
+      "it": "Per Funtastic non occorre saper nuotare. I bambini sotto il metro di altezza partecipano gratis solo a questo programma. Per Explorer ed Excellen bisogna saper nuotare.",
+      "de": "Für Funtastic müssen Sie nicht schwimmen können. Nur hier nehmen Kinder unter 1 m Körpergröße kostenlos teil. Für Explorer und Excellen müssen Sie schwimmen können."
     },
     "Encuentro con un delfín": {
       "en": "Dolphin encounter",
@@ -6860,12 +6860,12 @@
       "it": "40 minuti di interazione con un delfino; non occorre saper nuotare.",
       "de": "40 Minuten Interaktion mit einem Delfin; Schwimmkenntnisse sind nicht nötig."
     },
-    "50 minutos de nado con un delfín.": {
-      "en": "50 minutes swimming with one dolphin.",
-      "fr": "50 minutes de nage avec un dauphin.",
-      "pt": "50 minutos de nado com um golfinho.",
-      "it": "50 minuti di nuoto con un delfino.",
-      "de": "50 Minuten Schwimmen mit einem Delfin."
+    "50 minutos de nado con un delfín; hay que saber nadar.": {
+      "en": "50 minutes swimming with one dolphin; you need to know how to swim.",
+      "fr": "50 minutes de nage avec un dauphin ; il faut savoir nager.",
+      "pt": "50 minutos de nado com um golfinho; é preciso saber nadar.",
+      "it": "50 minuti di nuoto con un delfino; bisogna saper nuotare.",
+      "de": "50 Minuten Schwimmen mit einem Delfin; Sie müssen schwimmen können."
     },
     "En Funtastic los niños de menos de 1 metro participan gratis, incluido el transporte. Desde 1 metro pagan la tarifa normal. Las mujeres embarazadas pueden participar; las personas con discapacidad, según las condiciones de seguridad y accesibilidad del parque.": {
       "en": "In Funtastic, children under 1 metre participate free, including transport. From 1 metre they pay the regular rate. Pregnant women can participate; people with disabilities can participate subject to the park’s safety and accessibility conditions.",
@@ -7147,12 +7147,12 @@
       "it": "Devo saper nuotare?",
       "de": "Muss ich schwimmen können?"
     },
-    "En Funtastic no necesitas saber nadar.": {
-      "en": "For Funtastic you do not need to know how to swim.",
-      "fr": "Pour Funtastic, il n’est pas nécessaire de savoir nager.",
-      "pt": "No Funtastic não precisa de saber nadar.",
-      "it": "Per Funtastic non è necessario saper nuotare.",
-      "de": "Für Funtastic müssen Sie nicht schwimmen können."
+    "En Funtastic, no: es apto para personas que no saben nadar. En Explorer y Excellen sí hay que saber nadar.": {
+      "en": "Not for Funtastic: it is suitable for people who can’t swim. For Explorer and Excellen you do need to know how to swim.",
+      "fr": "Pas pour Funtastic : il convient aux personnes qui ne savent pas nager. Pour Explorer et Excellen, il faut savoir nager.",
+      "pt": "No Funtastic, não: é adequado para quem não sabe nadar. No Explorer e no Excellen é preciso saber nadar.",
+      "it": "Per Funtastic no: è adatto a chi non sa nuotare. Per Explorer ed Excellen bisogna saper nuotare.",
+      "de": "Für Funtastic nicht: Es eignet sich für Nichtschwimmer. Für Explorer und Excellen müssen Sie schwimmen können."
     },
     "¿Pagan los niños en el parque de delfines?": {
       "en": "Do children pay at the dolphin park?",
@@ -9317,12 +9317,12 @@
       "it": "Delfini.",
       "de": "Delfine."
     },
-    "Los programas de Dolphin Explorer duran 40, 50 o 60 minutos, más el traslado. En el de 40 minutos no hace falta saber nadar.": {
-      "en": "The Dolphin Explorer programmes last 40, 50 or 60 minutes, plus the transfer. You do not need to know how to swim for the 40-minute one.",
-      "fr": "Les programmes de Dolphin Explorer durent 40, 50 ou 60 minutes, plus le transfert. Pour celui de 40 minutes, il n’est pas nécessaire de savoir nager.",
-      "pt": "Os programas do Dolphin Explorer duram 40, 50 ou 60 minutos, mais o traslado. No de 40 minutos não é preciso saber nadar.",
-      "it": "I programmi di Dolphin Explorer durano 40, 50 o 60 minuti, più il trasferimento. Per quello da 40 minuti non serve saper nuotare.",
-      "de": "Die Programme bei Dolphin Explorer dauern 40, 50 oder 60 Minuten, zuzüglich Transfer. Für das 40-Minuten-Programm müssen Sie nicht schwimmen können."
+    "Los programas de Dolphin Explorer duran 40, 50 o 60 minutos, más el traslado. En el de 40 minutos no hace falta saber nadar. En los otros dos, sí.": {
+      "en": "The Dolphin Explorer programmes last 40, 50 or 60 minutes, plus the transfer. You do not need to know how to swim for the 40-minute one. For the other two you do.",
+      "fr": "Les programmes de Dolphin Explorer durent 40, 50 ou 60 minutes, plus le transfert. Pour celui de 40 minutes, il n’est pas nécessaire de savoir nager. Pour les deux autres, si.",
+      "pt": "Os programas do Dolphin Explorer duram 40, 50 ou 60 minutos, mais o traslado. No de 40 minutos não é preciso saber nadar. Nos outros dois, sim.",
+      "it": "I programmi di Dolphin Explorer durano 40, 50 o 60 minuti, più il trasferimento. Per quello da 40 minuti non serve saper nuotare. Per gli altri due sì.",
+      "de": "Die Programme bei Dolphin Explorer dauern 40, 50 oder 60 Minuten, zuzüglich Transfer. Für das 40-Minuten-Programm müssen Sie nicht schwimmen können. Für die beiden anderen schon."
     },
     "Comparar los tres programas": {
       "en": "Compare the three programmes",
