@@ -1,0 +1,73 @@
+name: Guía del día
+# Cada mañana publica la siguiente guía de la cola (scripts/guias/cola), sin IA ni credenciales: pone los precios
+# del momento, comprueba los datos y sube un solo commit. La cola la prepara Claude una vez por semana.
+# El resultado queda en la publicación «guia-diaria»; de ahí lo lee la base para el aviso por Telegram.
+on:
+  schedule:
+    - cron: '41 10 * * *'
+    - cron: '23 12 * * *'
+    - cron: '9 15 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+  checks: read
+concurrency:
+  group: guias
+jobs:
+  publicar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PYTHONDONTWRITEBYTECODE: 1
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install -q lxml
+      - name: Publicar
+        run: |
+          git config user.name 'Beditours guias'; git config user.email 'beditours-guias@users.noreply.github.com'
+          for intento in 1 2 3; do
+            git fetch -q origin "$GITHUB_REF_NAME"; git reset -q --hard "origin/$GITHUB_REF_NAME"
+            python scripts/guias/publicar.py publicar
+            [ "$(jq -r .estado estado.json)" = publicada ] || exit 0
+            python3 scripts/devcore.py refresh; python3 scripts/devcore.py check
+            git add -A
+            # Solo puede tocar guías, traducciones, sitemap, cola y la memoria del proyecto.
+            MAL=$(git diff --cached --name-only | grep -vE '^((en|fr|pt|it|de)/)?gui(a-[a-z0-9-]+|as)\.html$|^sitemap\.xml$|^scripts/(guias/cola/|i18n/(translations|publicaciones)\.json$)|^\.devcore/' || true)
+            [ -z "$MAL" ] || { echo "::error::Cambios imprevistos: $MAL"; jq '.estado="error"|.ruta=null|.titulo="Hoy no salió ninguna guía"|.motivo="La comprobación encontró cambios imprevistos en otras páginas y se detuvo."' estado.json > e && mv e estado.json; exit 0; }
+            git commit -qm "Guía del día: $(jq -r .titulo estado.json)"
+            if git push -q origin "HEAD:$GITHUB_REF_NAME"; then echo "SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"; exit 0; fi
+            sleep 10
+          done
+          jq '.estado="error"|.ruta=null|.titulo="Hoy no salió ninguna guía"|.motivo="No se pudo guardar el cambio en GitHub."' estado.json > e && mv e estado.json
+      - name: Comprobar en la web
+        if: env.SHA != '' && github.ref == 'refs/heads/main'
+        run: |
+          gh workflow run devcore-sync.yml --ref main || true
+          R=$(jq -r .ruta estado.json); T=$(jq -r .titulo estado.json)
+          for i in $(seq 1 40); do
+            C=$(gh api "repos/$GH_REPO/commits/$SHA/check-runs" --jq '[.check_runs[]|select(.name|startswith("Workers Builds"))][0].conclusion // ""')
+            if [ "$C" = failure ]; then
+              git revert --no-edit "$SHA" && git push -q origin HEAD:main
+              jq '.estado="error"|.ruta=null|.titulo="Hoy no salió ninguna guía"|.motivo="La web no aceptó el cambio y se deshizo solo."' estado.json > e && mv e estado.json; exit 0
+            fi
+            if curl -sfL "https://beditours.com$R" -o es.html && grep -qF "$R" es.html && curl -sfL "https://beditours.com/en$R" -o en.html && grep -q '<html lang="en"' en.html; then echo "visible en español y en inglés: $T"; exit 0; fi
+            sleep 15
+          done
+          jq '.avisos+=["Se subió, pero en diez minutos todavía no se veía en la web."]' estado.json > e && mv e estado.json
+      - name: Dejar el resultado
+        if: always() && github.ref == 'refs/heads/main'
+        run: |
+          [ -f estado.json ] || jq -n --arg f "$(TZ=America/Santo_Domingo date +%F)" '{fecha:$f,estado:"error",titulo:"Hoy no salió ninguna guía",ruta:null,motivo:"El programa que publica las guías falló.",avisos:[],quedan:0}' > estado.json
+          # Un segundo pase del mismo día no borra el resultado del primero.
+          [ "$(jq -r .estado estado.json)" != ya ] || exit 0
+          gh release view guia-diaria >/dev/null 2>&1 || gh release create guia-diaria --prerelease --title 'Guía del día' --notes 'Resultado de la publicación automática de guías.' --target main
+          gh release upload guia-diaria estado.json --clobber
+      - name: Avisar en GitHub si algo falló
+        if: always()
+        run: '[ "$(jq -r .estado estado.json 2>/dev/null)" != error ]'

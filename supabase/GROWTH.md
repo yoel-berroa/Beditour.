@@ -34,6 +34,9 @@ Orden del propietario: examinar a la competencia, elegir dónde entrar, aplicar 
 
 El propietario autoriza la publicación automática de guías de viaje nuevas de Beditours, hasta una guía original por día de República Dominicana con sus seis versiones ES, EN, FR, PT, IT y DE. Esta regla sustituye el requisito de aprobación individual para páginas editoriales nuevas. La reserva semanal de bt_growth.reserve_edit corresponde exclusivamente a cambios de contenido de guías existentes. No usar ese RPC para altas. La autorización no cubre cambios comerciales, productos nuevos, reseñas inventadas, contenido sensible, pagos, comunicación externa ni gastos.
 
+### Cola semanal (orden del propietario, 26-dic-2026)
+Una vez por semana, el lunes, la tarea de Claude mira el mismo día la lista de Bing (se renueva los lunes de madrugada) y Search Console (nuestra lectura es diaria; Google entrega los datos con unos tres días de retraso), más la lista de Google Ads y `.devcore/TENDENCIAS_GOOGLE.md` (Google Trends), que se renuevan el día 5 de cada mes. Con eso deja siete guías en `scripts/guias/cola`, sin repetir temas, y mejora como máximo una guía ya publicada. Cada mañana `.github/workflows/guias.yml` publica una sin IA y pone los precios del momento. Formato y reglas: `scripts/guias/README.md`; lo que va a salir: `.devcore/GUIAS_SEMANA.md`. Donde este documento dice «tarea diaria» de guías, ahora escribe la semanal y publica el programa. El procedimiento de alta sigue valiendo para el contenido.
+
 ### Elección del tema con datos
 Primero mirar «Tema fijado por el propietario» en `.devcore/PREGUNTAS_GUIA.md`: si hay uno vigente, ese es el artículo del día.
 

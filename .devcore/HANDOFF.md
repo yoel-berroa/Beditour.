@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T14:58:09-04:00
+- Fecha: 2026-12-26T15:00:33-04:00
 - Rama: main
-- Último commit base verificado: `4c9a0f99fef760d4ea13f78d2c7567a80715de8a` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `42ed7ddf2621f92d643efa430794936edd37c679` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: Redes: las fotos salen completas, en el marco del estilo de su temática, con Bedi y una franja propia para el texto (publicación, reel e historia). scripts/social/photos.py crea los formatos -p y -v; tema-N.jpg también lleva la foto entera, para la versión activa del publicador. PENDIENTE: publicar la función social-cycle del commit 99ea695 para usar las tarjetas -p y -v (falta el permiso del propietario).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, assets/social/barco-1.jpg, assets/social/barco-2.jpg, assets/social/barco-3.jpg, assets/social/buggy-1.jpg, assets/social/buggy-2.jpg, assets/social/buggy-3.jpg, assets/social/catalina-1.jpg, assets/social/catalina-2.jpg, assets/social/catalina-3.jpg, assets/social/city-1.jpg, assets/social/city-2.jpg, assets/social/city-3.jpg, assets/social/delfines-1.jpg, assets/social/delfines-2.jpg, … y 24 más
-- Avances anteriores: Redes, sin trabas (autorizado por el propietario): una prueba privada a medias ya no bloquea los videos en Instagram y se repite cada día hasta pasar; si se re… | Videos: las fotos se ven completas en los seis estilos y en el gancho (corrección del propietario); el fondo se llena con la misma foto difuminada. Al rehacer… | Redes: el espacio para videos y fotos en espera sube de 38 a 110 MB (autorizado por el propietario); los videos nuevos pesan más y frenaban la creación de foto…
+- Archivos modificados: .devcore/CHANGELOG.md, .gitignore, supabase/GROWTH.md, .devcore/GUIAS_SEMANA.md, .github/workflows/guias.yml, scripts/guias/, tests/guias_cola.py
+- Avances anteriores: Guías por semana (orden del propietario): cola en scripts/guias/cola, publicación diaria sin IA (.github/workflows/guias.yml) con los precios del momento y dat… | Redes, sin trabas (autorizado por el propietario): una prueba privada a medias ya no bloquea los videos en Instagram y se repite cada día hasta pasar; si se re… | Videos: las fotos se ven completas en los seis estilos y en el gancho (corrección del propietario); el fondo se llena con la misma foto difuminada. Al rehacer…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
