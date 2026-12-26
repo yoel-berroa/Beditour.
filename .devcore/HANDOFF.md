@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T15:02:48-04:00
+- Fecha: 2026-12-26T15:02:28-04:00
 - Rama: main
-- Último commit base verificado: `0f01d836f9623dadf48f6a6d2edf88d878cd0151` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Guía del día publicada desde la cola: Prueba de cola guia-ensayo-interno (/guia-ensayo-interno). Búsqueda elegida: frase guia-ensayo-interno. Quedan 1 preparadas.
+- Último commit base verificado: `14398b519f78b3fbfc520ccc06179c7dc0d067c1` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Redes: las fotos salen completas, en el marco del estilo de su temática, con Bedi y una franja propia para el texto (publicación, reel e historia). scripts/social/photos.py crea los formatos -p y -v; tema-N.jpg también lleva la foto entera, para la versión activa del publicador. PENDIENTE: publicar la función social-cycle del commit 99ea695 para usar las tarjetas -p y -v (falta el permiso del propietario).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/GUIAS_SEMANA.md, de/guias.html, en/guias.html, fr/guias.html, guias.html, it/guias.html, pt/guias.html, scripts/guias/cola/guia-ensayo-interno.html, scripts/guias/cola/guia-ensayo-interno.json, scripts/i18n/publicaciones.json, scripts/i18n/translations.json, sitemap.xml, de/guia-ensayo-interno.html, en/guia-ensayo-interno.html, … y 4 más
-- Avances anteriores: Redes: las fotos salen completas, en el marco del estilo de su temática, con Bedi y una franja propia para el texto (publicación, reel e historia). scripts/soc… | Guías por semana (orden del propietario): cola en scripts/guias/cola, publicación diaria sin IA (.github/workflows/guias.yml) con los precios del momento y dat… | Redes, sin trabas (autorizado por el propietario): una prueba privada a medias ya no bloquea los videos en Instagram y se repite cada día hasta pasar; si se re…
+- Archivos modificados: .devcore/CHANGELOG.md
+- Avances anteriores: Guías por semana (orden del propietario): cola en scripts/guias/cola, publicación diaria sin IA (.github/workflows/guias.yml) con los precios del momento y dat… | Redes, sin trabas (autorizado por el propietario): una prueba privada a medias ya no bloquea los videos en Instagram y se repite cada día hasta pasar; si se re… | Videos: las fotos se ven completas en los seis estilos y en el gancho (corrección del propietario); el fondo se llena con la misma foto difuminada. Al rehacer…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
