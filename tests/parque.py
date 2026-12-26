@@ -33,9 +33,11 @@ with sync_playwright() as pw:
   p.fill('#bt-name','Prueba Interna');p.fill('#bt-phone','+18095550123');p.fill('#bt-email','qa@example.invalid')
   pay={'p':'cash','mr':'request','s':'card'}.get(code,'paypal')
   if code!='mr':p.locator(f'#bt-panel label:has(input[value={pay}])').click()
+  if code=='mr':p.check('#bt-policy')
   n=len(calls);p.click('#bt-submit');p.wait_for_timeout(400);assert len(calls)==n+1,(t,p.inner_text('#bt-status'))
-  c=calls[-1];assert c['payment_method']==pay;return got,total(),c
+  c=calls[-1];assert (code!='mr') or c['policy_accepted'] is True;assert c['payment_method']==pay;return got,total(),c
  for t,code,hotel,s,want,usd,origin in [
+  ('bavaro-adventure-park-punta-cana','pzcs','Barceló Bávaro Palace',2,'12',398,'Punta Cana'),
   ('buggy-vip-punta-cana','bzcs','Barceló Bávaro Palace',2,'12',338,'Punta Cana'),
   ('buggy-vip-punta-cana','bm','Barceló Bávaro Palace',1,'1',298,'Punta Cana'),
   ('zip-line-punta-cana','zc','Barceló Bávaro Palace',3,'123',278,'Punta Cana'),
@@ -50,5 +52,6 @@ with sync_playwright() as pw:
  for t,no in [('buggy-vip-punta-cana','p'),('polaris-punta-cana','b')]:
   go(t);codes=p.evaluate("[...document.querySelectorAll('input[name=paquete]')].map(x=>x.value)");assert not any(no in c for c in codes),codes
  go('buggy-vip-punta-cana');pick('bz');assert p.locator('#pq-fotos figure:visible').count()==2;pick('bzcs');assert p.locator('#pq-fotos figure:visible').count()==5
+ go('bavaro-adventure-park-punta-cana');assert p.evaluate("[...document.querySelectorAll('input[name=paquete]')].map(x=>x.value).join()")=='bzcs,pzcs';assert p.locator('#pq-fotos figure:visible').count()==5
  assert not errors,errors;b.close()
 print('Adventure Park en la página OK')

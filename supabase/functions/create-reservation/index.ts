@@ -115,7 +115,7 @@ Deno.serve(async(req:Request)=>{
    const catamaran=["mr","mp"].includes(price.park_code);
    const boat=catamaran||["Lancha privada","Barco privado"].includes(price.excursion);
    // Privadas: sin aceptar la política de cancelación no se registra la solicitud.
-   if(boat&&!catamaran&&b.policy_accepted!==true)return json({ok:false,message:"Acepta la política de cancelación para continuar. Si no ves la casilla, recarga la página."},400);
+   if(boat&&b.policy_accepted!==true)return json({ok:false,message:"Acepta la política de cancelación para continuar. Si no ves la casilla, recarga la página."},400);
    const jet=price.excursion==="Jet ski en Cañitas";
    if(jet&&b.policy_accepted!==true)return json({ok:false,message:"Acepta las condiciones de edad, peso y seguridad para continuar."},400);
    const isPayPal=!boat&&["paypal","card"].includes(b.payment_method);
@@ -172,7 +172,7 @@ Deno.serve(async(req:Request)=>{
    const limits:[string,string,number][]=[["whatsapp",whatsapp,5],["email",email,5],["rate_key",rate_key,20]];
    const exceeded=await Promise.all(limits.map(async([k,v,limit])=>(await db({select:"id",[k]:"eq."+v,created_at:"gte."+since,limit:String(limit)})).length>=limit));
    if(trial===null&&exceeded.some(Boolean))return json({ok:false,message:"Hay varias solicitudes recientes. Espera unos minutos o contacta con Beditour."},429);
-   const row={...info,...found(b),room:roomOf(b),transport:["own","pickup"].includes(b.transport)?b.transport:null,...(boat&&!catamaran?{policy_accepted_at:new Date().toISOString(),policy_version:"privadas-2026-12-22"}:jet?{policy_accepted_at:new Date().toISOString(),policy_version:"jetski-2026-12-24"}:{}),request_id,rate_key,...(isPayPal&&!dolphin&&!jet?{paypal_link:crypto.randomUUID()}:{}),reservation_status:boat||dolphin||jet?"pending":"confirmed",payment_status:"pending",
+   const row={...info,...found(b),room:roomOf(b),transport:["own","pickup"].includes(b.transport)?b.transport:null,...(boat?{policy_accepted_at:new Date().toISOString(),policy_version:"privadas-2026-12-22"}:jet?{policy_accepted_at:new Date().toISOString(),policy_version:"jetski-2026-12-24"}:{}),request_id,rate_key,...(isPayPal&&!dolphin&&!jet?{paypal_link:crypto.randomUUID()}:{}),reservation_status:boat||dolphin||jet?"pending":"confirmed",payment_status:"pending",
     whatsapp_opt_in_at:consent?new Date().toISOString():null,email_notice:"unconfigured",whatsapp_notice:consent?"unconfigured":"declined"};
    let saved;
    try{[saved]=trial!==null?await tryOut(row):await db({select:"tracking_key,availability,paypal_link,reference,total_usd,passenger_count,reservation_status,payment_status,email_notice,whatsapp_notice"},"POST",row)}

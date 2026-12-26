@@ -13699,13 +13699,6 @@
       "it": "Scegli buggy o Polaris e le altre tre attività sono incluse. Puoi anche abbinarne solo due.",
       "de": "Sie wählen Buggy oder Polaris, die drei anderen Aktivitäten sind inbegriffen. Sie können auch nur zwei kombinieren."
     },
-    "REPÚBLICA DOMINICANA · 18 EXPERIENCIAS": {
-      "en": "DOMINICAN REPUBLIC · 18 EXPERIENCES",
-      "fr": "RÉPUBLIQUE DOMINICAINE · 18 EXPÉRIENCES",
-      "pt": "REPÚBLICA DOMINICANA · 18 EXPERIÊNCIAS",
-      "it": "REPUBBLICA DOMINICANA · 18 ESPERIENZE",
-      "de": "DOMINIKANISCHE REPUBLIK · 18 ERLEBNISSE"
-    },
     "Ruta privada y pista de lodo, con cenote, piscina con cascada y almuerzo.": {
       "en": "Private trail and mud track, with cenote, waterfall pool and lunch.",
       "fr": "Parcours privé et piste de boue, avec cénote, piscine à cascade et déjeuner.",
@@ -13783,20 +13776,6 @@
       "it": "Alla prenotazione paghi un acconto del 40 % con carta o PayPal e la tua data è confermata. Il restante 60 % lo paghi con carta, PayPal o in contanti, subito prima dell’imbarco.",
       "de": "Bei der Buchung zahlen Sie eine Anzahlung von 40 % per Karte oder PayPal und Ihr Termin ist bestätigt. Die restlichen 60 % zahlen Sie per Karte, PayPal oder bar, direkt vor dem Einsteigen."
     },
-    "Al reservar pagas un anticipo del 40 % con tarjeta o PayPal y tu fecha queda confirmada. El 60 % restante lo pagas con tarjeta, con PayPal o en efectivo, justo antes de embarcar. Te devolvemos el anticipo si avisas al menos 24 horas antes de la excursión.": {
-      "en": "When booking, you pay a 40% deposit by card or PayPal and your date is confirmed. You pay the remaining 60% by card, PayPal or in cash, right before boarding. We refund the deposit if you let us know at least 24 hours before the excursion.",
-      "fr": "À la réservation, vous payez un acompte de 40 % par carte ou PayPal et votre date est confirmée. Vous réglez les 60 % restants par carte, PayPal ou en espèces, juste avant d’embarquer. Nous remboursons l’acompte si vous prévenez au moins 24 heures avant l’excursion.",
-      "pt": "Ao reservar, você paga um sinal de 40 % com cartão ou PayPal e sua data fica confirmada. Os 60 % restantes você paga com cartão, PayPal ou em dinheiro, logo antes de embarcar. Devolvemos o sinal se avisar pelo menos 24 horas antes da excursão.",
-      "it": "Alla prenotazione paghi un acconto del 40 % con carta o PayPal e la tua data è confermata. Il restante 60 % lo paghi con carta, PayPal o in contanti, subito prima dell’imbarco. Ti rimborsiamo l’acconto se avvisi almeno 24 ore prima dell’escursione.",
-      "de": "Bei der Buchung zahlen Sie eine Anzahlung von 40 % per Karte oder PayPal und Ihr Termin ist bestätigt. Die restlichen 60 % zahlen Sie per Karte, PayPal oder bar, direkt vor dem Einsteigen. Bei Absage mindestens 24 Stunden vor dem Ausflug erstatten wir die Anzahlung."
-    },
-    "Cancelación: te devolvemos el anticipo si avisas al menos 24 horas antes de la excursión.": {
-      "en": "Cancellation: we refund the deposit if you let us know at least 24 hours before the excursion.",
-      "fr": "Annulation : nous remboursons l’acompte si vous prévenez au moins 24 heures avant l’excursion.",
-      "pt": "Cancelamento: devolvemos o sinal se avisar pelo menos 24 horas antes da excursão.",
-      "it": "Cancellazione: ti rimborsiamo l’acconto se avvisi almeno 24 ore prima dell’escursione.",
-      "de": "Stornierung: Bei Absage mindestens 24 Stunden vor dem Ausflug erstatten wir die Anzahlung."
-    },
     "Pagar el anticipo": {
       "en": "Pay the deposit",
       "fr": "Payer l’acompte",
@@ -13810,6 +13789,153 @@
       "pt": "Falta pagar o sinal",
       "it": "Manca il pagamento dell’acconto",
       "de": "Anzahlung noch offen"
+    },
+    "REPÚBLICA DOMINICANA · 19 EXPERIENCIAS": {
+      "en": "DOMINICAN REPUBLIC · 19 EXPERIENCES",
+      "fr": "RÉPUBLIQUE DOMINICAINE · 19 EXPÉRIENCES",
+      "pt": "REPÚBLICA DOMINICANA · 19 EXPERIÊNCIAS",
+      "it": "REPUBBLICA DOMINICANA · 19 ESPERIENZE",
+      "de": "DOMINIKANISCHE REPUBLIK · 19 ERLEBNISSE"
+    },
+    "Bávaro Adventure Park en Punta Cana": {
+      "en": "Bávaro Adventure Park in Punta Cana",
+      "fr": "Bávaro Adventure Park à Punta Cana",
+      "pt": "Bávaro Adventure Park em Punta Cana",
+      "it": "Bávaro Adventure Park a Punta Cana",
+      "de": "Bávaro Adventure Park in Punta Cana"
+    },
+    "Bávaro Adventure Park en Punta Cana · Full Access y precios | Beditour": {
+      "en": "Bávaro Adventure Park Punta Cana · Full Access and prices | Beditour",
+      "fr": "Bávaro Adventure Park à Punta Cana · Full Access et prix | Beditour",
+      "pt": "Bávaro Adventure Park em Punta Cana · Full Access e preços | Beditour",
+      "it": "Bávaro Adventure Park a Punta Cana · Full Access e prezzi | Beditour",
+      "de": "Bávaro Adventure Park in Punta Cana · Full Access und Preise | Beditour"
+    },
+    "Reserva Bávaro Adventure Park en Punta Cana con Full Access: buggy o Polaris, zip line, paseo a caballo y Sacred River en un día. Recogida y almuerzo, US$169.": {
+      "en": "Book Bávaro Adventure Park in Punta Cana with Full Access: buggy or Polaris, zip line, horseback ride and Sacred River in one day. Pickup and lunch, US$169.",
+      "fr": "Réservez Bávaro Adventure Park à Punta Cana avec Full Access : buggy ou Polaris, tyrolienne, balade à cheval et Sacred River en un jour. Transfert et déjeuner, US$169.",
+      "pt": "Reserve o Bávaro Adventure Park em Punta Cana com Full Access: buggy ou Polaris, tirolesa, passeio a cavalo e Sacred River em um dia. Transporte e almoço, US$169.",
+      "it": "Prenota Bávaro Adventure Park a Punta Cana con Full Access: buggy o Polaris, zip line, passeggiata a cavallo e Sacred River in un giorno. Transfer e pranzo, US$169.",
+      "de": "Bávaro Adventure Park in Punta Cana mit Full Access buchen: Buggy oder Polaris, Zipline, Ausritt und Sacred River an einem Tag. Abholung und Mittagessen, US$169."
+    },
+    "Todo el parque en un solo día con Full Access: buggy o Polaris, zip line, paseo a caballo, Sacred River y Jungle River. Reserva con Beditour y te recogemos en tu hotel.": {
+      "en": "The whole park in a single day with Full Access: buggy or Polaris, zip line, horseback ride, Sacred River and Jungle River. Book with Beditour and we pick you up at your hotel.",
+      "fr": "Tout le parc en une seule journée avec Full Access : buggy ou Polaris, tyrolienne, balade à cheval, Sacred River et Jungle River. Réservez avec Beditour, nous venons vous chercher à l’hôtel.",
+      "pt": "O parque inteiro em um só dia com o Full Access: buggy ou Polaris, tirolesa, passeio a cavalo, Sacred River e Jungle River. Reserve com a Beditour e buscamos você no hotel.",
+      "it": "Tutto il parco in un solo giorno con Full Access: buggy o Polaris, zip line, passeggiata a cavallo, Sacred River e Jungle River. Prenota con Beditour e ti veniamo a prendere in hotel.",
+      "de": "Der ganze Park an einem Tag mit Full Access: Buggy oder Polaris, Zipline, Ausritt, Sacred River und Jungle River. Buchen Sie bei Beditour, wir holen Sie am Hotel ab."
+    },
+    "El recorrido en buggy o Polaris": {
+      "en": "The buggy or Polaris ride",
+      "fr": "Le parcours en buggy ou Polaris",
+      "pt": "O percurso de buggy ou Polaris",
+      "it": "Il percorso in buggy o Polaris",
+      "de": "Die Buggy- oder Polaris-Tour"
+    },
+    "Conduces por la ruta privada entre la selva y por la pista todoterreno. En cada vehículo caben hasta 4 personas.": {
+      "en": "Drive the private jungle trail and the off-road track. Each vehicle seats up to 4 people.",
+      "fr": "Vous conduisez sur le parcours privé dans la jungle et sur la piste tout-terrain. Chaque véhicule accueille jusqu’à 4 personnes.",
+      "pt": "Você dirige pela rota privada na selva e pela pista off-road. Cada veículo leva até 4 pessoas.",
+      "it": "Guidi sul percorso privato nella giungla e sulla pista fuoristrada. Ogni veicolo porta fino a 4 persone.",
+      "de": "Sie fahren auf der privaten Dschungelstrecke und der Offroad-Piste. Jedes Fahrzeug bietet Platz für bis zu 4 Personen."
+    },
+    "¿Qué es el Full Access?": {
+      "en": "What is Full Access?",
+      "fr": "Qu’est-ce que le Full Access ?",
+      "pt": "O que é o Full Access?",
+      "it": "Cos’è il Full Access?",
+      "de": "Was ist Full Access?"
+    },
+    "Es el paquete más completo del parque. En un mismo día haces buggy o Polaris, zip line, paseo a caballo, y Sacred River con Jungle River. También incluye el cenote Blue Lagoon, la piscina con cascada, el pueblo dominicano, el laberinto y el almuerzo.": {
+      "en": "It is the park’s most complete package. In one day you do buggy or Polaris, zip line, horseback ride, and Sacred River with Jungle River. It also includes the Blue Lagoon cenote, the waterfall pool, the Dominican village, the maze and lunch.",
+      "fr": "C’est le forfait le plus complet du parc. En une journée, vous faites buggy ou Polaris, tyrolienne, balade à cheval, et Sacred River avec Jungle River. Il comprend aussi le cénote Blue Lagoon, la piscine à cascade, le village dominicain, le labyrinthe et le déjeuner.",
+      "pt": "É o pacote mais completo do parque. No mesmo dia você faz buggy ou Polaris, tirolesa, passeio a cavalo, e Sacred River com Jungle River. Também inclui o cenote Blue Lagoon, a piscina com cascata, a vila dominicana, o labirinto e o almoço.",
+      "it": "È il pacchetto più completo del parco. Nello stesso giorno fai buggy o Polaris, zip line, passeggiata a cavallo, e Sacred River con Jungle River. Include anche il cenote Blue Lagoon, la piscina con cascata, il villaggio dominicano, il labirinto e il pranzo.",
+      "de": "Es ist das umfassendste Paket des Parks. An einem Tag machen Sie Buggy oder Polaris, Zipline, Ausritt sowie Sacred River mit Jungle River. Auch die Cenote Blue Lagoon, der Pool mit Wasserfall, das dominikanische Dorf, der Irrgarten und das Mittagessen sind inbegriffen."
+    },
+    "Elige tu paquete": {
+      "en": "Choose your package",
+      "fr": "Choisissez votre forfait",
+      "pt": "Escolha seu pacote",
+      "it": "Scegli il tuo pacchetto",
+      "de": "Paket wählen"
+    },
+    "El precio es por persona.": {
+      "en": "Prices are per person.",
+      "fr": "Le prix est par personne.",
+      "pt": "O preço é por pessoa.",
+      "it": "Il prezzo è a persona.",
+      "de": "Der Preis gilt pro Person."
+    },
+    "Duración: Full Access desde 6.5 horas": {
+      "en": "Duration: Full Access from 6.5 hours",
+      "fr": "Durée : Full Access dès 6,5 heures",
+      "pt": "Duração: Full Access a partir de 6,5 horas",
+      "it": "Durata: Full Access da 6,5 ore",
+      "de": "Dauer: Full Access ab 6,5 Stunden"
+    },
+    "Primer o segundo turno. El orden de las actividades puede cambiar.": {
+      "en": "First or second time slot. The order of activities may change.",
+      "fr": "Premier ou deuxième créneau. L’ordre des activités peut changer.",
+      "pt": "Primeiro ou segundo turno. A ordem das atividades pode mudar.",
+      "it": "Primo o secondo turno. L’ordine delle attività può cambiare.",
+      "de": "Erster oder zweiter Turnus. Die Reihenfolge der Aktivitäten kann variieren."
+    },
+    "Ver Bávaro Adventure Park": {
+      "en": "See Bávaro Adventure Park",
+      "fr": "Voir Bávaro Adventure Park",
+      "pt": "Ver Bávaro Adventure Park",
+      "it": "Vedi Bávaro Adventure Park",
+      "de": "Bávaro Adventure Park ansehen"
+    },
+    "¿Qué más se puede hacer en el parque?": {
+      "en": "What else can you do at the park?",
+      "fr": "Que faire d’autre au parc ?",
+      "pt": "O que mais se pode fazer no parque?",
+      "it": "Cos’altro si può fare nel parco?",
+      "de": "Was kann man im Park noch machen?"
+    },
+    "También puedes venir de noche o reservar un catamarán para tu grupo:": {
+      "en": "You can also come at night or book a catamaran for your group:",
+      "fr": "Vous pouvez aussi venir de nuit ou réserver un catamaran pour votre groupe :",
+      "pt": "Você também pode vir à noite ou reservar um catamarã para o seu grupo:",
+      "it": "Puoi anche venire di notte o prenotare un catamarano per il tuo gruppo:",
+      "de": "Sie können auch abends kommen oder einen Katamaran für Ihre Gruppe buchen:"
+    },
+    "Al reservar pagas un anticipo del 40 % con tarjeta o PayPal y tu fecha queda confirmada. El 60 % restante lo pagas con tarjeta, con PayPal o en efectivo, justo antes de embarcar. Si cancelas, el anticipo no se devuelve, porque se usa para apartar la fecha.": {
+      "en": "When booking, you pay a 40% deposit by card or PayPal and your date is confirmed. You pay the remaining 60% by card, PayPal or in cash, right before boarding. If you cancel, the deposit is not refunded, because it is used to hold the date.",
+      "fr": "À la réservation, vous payez un acompte de 40 % par carte ou PayPal et votre date est confirmée. Vous réglez les 60 % restants par carte, PayPal ou en espèces, juste avant d’embarquer. Si vous annulez, l’acompte n’est pas remboursé, car il sert à réserver la date.",
+      "pt": "Ao reservar, você paga um sinal de 40 % com cartão ou PayPal e sua data fica confirmada. Os 60 % restantes você paga com cartão, PayPal ou em dinheiro, logo antes de embarcar. Se você cancelar, o sinal não é devolvido, porque é usado para garantir a data.",
+      "it": "Alla prenotazione paghi un acconto del 40 % con carta o PayPal e la tua data è confermata. Il restante 60 % lo paghi con carta, PayPal o in contanti, subito prima dell’imbarco. Se annulli, l’acconto non viene rimborsato, perché serve a bloccare la data.",
+      "de": "Bei der Buchung zahlen Sie eine Anzahlung von 40 % per Karte oder PayPal und Ihr Termin ist bestätigt. Die restlichen 60 % zahlen Sie per Karte, PayPal oder bar, direkt vor dem Einsteigen. Bei einer Stornierung wird die Anzahlung nicht erstattet, da sie zur Reservierung des Termins dient."
+    },
+    "Eliges buggy o Polaris, y las otras tres actividades van incluidas.": {
+      "en": "You choose a buggy or a Polaris, and the other three activities are included.",
+      "fr": "Vous choisissez buggy ou Polaris, et les trois autres activités sont comprises.",
+      "pt": "Você escolhe buggy ou Polaris, e as outras três atividades estão incluídas.",
+      "it": "Scegli buggy o Polaris e le altre tre attività sono incluse.",
+      "de": "Sie wählen Buggy oder Polaris, die drei anderen Aktivitäten sind inbegriffen."
+    },
+    "Full Access: buggy o Polaris, zip line, caballo y Sacred River en un solo día, con almuerzo y recogida.": {
+      "en": "Full Access: buggy or Polaris, zip line, horseback ride and Sacred River in a single day, with lunch and pickup.",
+      "fr": "Full Access : buggy ou Polaris, tyrolienne, cheval et Sacred River en une seule journée, avec déjeuner et transfert.",
+      "pt": "Full Access: buggy ou Polaris, tirolesa, cavalo e Sacred River em um só dia, com almoço e transporte.",
+      "it": "Full Access: buggy o Polaris, zip line, cavallo e Sacred River in un solo giorno, con pranzo e transfer.",
+      "de": "Full Access: Buggy oder Polaris, Zipline, Reiten und Sacred River an einem einzigen Tag, mit Mittagessen und Abholung."
+    },
+    "Catamarán privado": {
+      "en": "Private catamaran",
+      "fr": "Catamaran privé",
+      "pt": "Catamarã privado",
+      "it": "Catamarano privato",
+      "de": "Privater Katamaran"
+    },
+    "Buggy o Polaris": {
+      "en": "Buggy or Polaris",
+      "fr": "Buggy ou Polaris",
+      "pt": "Buggy ou Polaris",
+      "it": "Buggy o Polaris",
+      "de": "Buggy oder Polaris"
     }
   },
   "dynamic": {

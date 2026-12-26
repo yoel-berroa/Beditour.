@@ -119,7 +119,7 @@
     if(body.customer_name.split(/\s+/).length<2){note.textContent="Saisissez votre prénom et nom.";$('bt-name').focus();return}
     if(window.btTransport&&!window.btTransport()){note.textContent="Choisissez comment vous rendre au quai pour continuer.";const bt=document.querySelector('input[name="transport"]');if(bt)bt.focus();return}
     if(boat){body.notes+='\nDestino: '+data.get('destino');body.policy_accepted=$('bt-policy').checked}
-    if(jet)body.policy_accepted=$('bt-policy').checked;
+    if(jet||deposit)body.policy_accepted=$('bt-policy').checked;
     const signature=JSON.stringify(body);
     if(!last||signature!==last.signature)last={signature,id:crypto.randomUUID()};
     busy=true;note.textContent='';submit.textContent="Enregistrement…";

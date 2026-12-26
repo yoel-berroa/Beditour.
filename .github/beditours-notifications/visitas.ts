@@ -42,7 +42,7 @@ function source(host){
  return "Otras webs";
 }
 
-const names={"":"Inicio",samana:"Samaná","isla-saona":"Isla Saona","isla-catalina":"Isla Catalina","santo-domingo":"Santo Domingo","saona-vip-4-playas":"Saona Vip 4 playas","delfines-punta-cana":"Delfines",buggy:"Buggy","jet-ski-punta-cana":"Jet ski","buggy-vip-punta-cana":"Buggy VIP","polaris-punta-cana":"Polaris","zip-line-punta-cana":"Zip line","paseo-a-caballo-punta-cana":"Paseo a caballo","sacred-river-punta-cana":"Sacred River","polaris-de-noche-punta-cana":"Polaris de noche","sacred-river-de-noche-punta-cana":"Sacred River de noche","catamaran-privado-punta-cana":"Catamarán privado","barco-privado":"Barco privado","lancha-privada":"Lancha privada",guias:"Guías",pago:"Pago","guia-preguntas-frecuentes":"Preguntas frecuentes"};
+const names={"":"Inicio",samana:"Samaná","isla-saona":"Isla Saona","isla-catalina":"Isla Catalina","santo-domingo":"Santo Domingo","saona-vip-4-playas":"Saona Vip 4 playas","delfines-punta-cana":"Delfines",buggy:"Buggy","jet-ski-punta-cana":"Jet ski","buggy-vip-punta-cana":"Buggy VIP","polaris-punta-cana":"Polaris","zip-line-punta-cana":"Zip line","paseo-a-caballo-punta-cana":"Paseo a caballo","sacred-river-punta-cana":"Sacred River","polaris-de-noche-punta-cana":"Polaris de noche","sacred-river-de-noche-punta-cana":"Sacred River de noche","catamaran-privado-punta-cana":"Catamarán privado","bavaro-adventure-park-punta-cana":"Adventure Park","barco-privado":"Barco privado","lancha-privada":"Lancha privada",guias:"Guías",pago:"Pago","guia-preguntas-frecuentes":"Preguntas frecuentes"};
 function page(path){
  const m=String(path||"/").split(/[?#]/)[0].match(/^\/(?:(en|fr|pt|it|de)(?:\/|$))?(.*?)(?:\.html)?\/?$/);
  const slug=m?.[2]==="index"?"":m?.[2]||"";

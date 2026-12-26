@@ -1,4 +1,4 @@
-"""Crea las ocho páginas de Bávaro Adventure Park (español) a partir de la ficha del jet ski.
+"""Crea las nueve páginas de Bávaro Adventure Park (español) a partir de la ficha del jet ski.
 Uso: python3 scripts/parque/crear.py && python3 scripts/i18n/build.py
 Precios y combinaciones: PAQUETES. La base los comprueba (beditour_private.park_packages); si cambian, hay que cambiar los dos."""
 import json,re,html
@@ -57,6 +57,10 @@ P={ # página: actividad, título, h1, entrada, precio, fotos, pasos propios, co
  intro='El río subterráneo a la luz de las antorchas, una sorpresa en el cenote Blue Lagoon, cena de mar y tierra y barra libre.',fotos=['noche-sacred-river','noche-pareja','noche-antorcha','noche-cueva','noche-entrada','noche-bano','noche-cena','noche-plato'],
  paso=('El Sacred River de noche','Te deslizas por el río subterráneo iluminado con antorchas, con chaleco salvavidas.','noche-pareja'),
  mas=('¿Desde qué edad se puede ir?','Desde los 3 años. Los niños de 3 a 12 años van siempre acompañados por un adulto.')),
+'bavaro-adventure-park-punta-cana':dict(a='bzcs',titulo='Bávaro Adventure Park en Punta Cana · Full Access y precios',h1='Bávaro Adventure Park en Punta Cana',desc='Reserva Bávaro Adventure Park en Punta Cana con Full Access: buggy o Polaris, zip line, paseo a caballo y Sacred River en un día. Recogida y almuerzo, US$169.',
+ intro='Todo el parque en un solo día con Full Access: buggy o Polaris, zip line, paseo a caballo, Sacred River y Jungle River. Reserva con Beditour y te recogemos en tu hotel.',fotos=['cenote-aereo','buggy-lodo','polaris-lodo','zipline-splash','caballos-pareja','sacred-river-canon','jungle-river-cascada','zipline-puente','caballo-dinosaurio','sacred-river-rostro','piscina-cascada','pueblo-tienda','laberinto'],
+ paso=('El recorrido en buggy o Polaris','Conduces por la ruta privada entre la selva y por la pista todoterreno. En cada vehículo caben hasta 4 personas.','buggy-lodo'),
+ mas=('¿Qué es el Full Access?','Es el paquete más completo del parque. En un mismo día haces buggy o Polaris, zip line, paseo a caballo, y Sacred River con Jungle River. También incluye el cenote Blue Lagoon, la piscina con cascada, el pueblo dominicano, el laberinto y el almuerzo.')),
 'catamaran-privado-punta-cana':dict(a='mr',titulo='Catamarán privado en Punta Cana para grupos con snorkel',h1='Catamarán privado en Punta Cana',desc='Catamarán privado en Punta Cana para grupos de 15 a 70 personas: snorkel, playa semivirgen, barra libre, animación y transporte. Desde US$89 por persona.',
  intro='Un catamarán solo para tu grupo por la costa de Punta Cana, con snorkel, parada en una playa semivirgen y barra libre.',fotos=['catamaran-grupo','catamaran'],
  paso=('Navegación por la costa','Zarpas con tu grupo por la costa de Punta Cana, con música y animación a bordo.','catamaran'),
@@ -72,14 +76,17 @@ def opcion(c,titulo,texto,desde,on=False):
 NOM={'b':'Buggy VIP','p':'Polaris VIP','z':'Zip Line','c':'Paseo a caballo','s':'Sacred River y Jungle River'}
 SOLA={'b':'Solo Buggy VIP','p':'Solo Polaris VIP','z':'Solo Zip Line','c':'Solo Paseo a caballo','s':'Solo Sacred River y Jungle River'}
 def par(a,b):return ''.join(sorted(a+b,key='bpzcs'.index))
+FULL=(('b','Buggy, zip line, paseo a caballo, Sacred River y Jungle River. Desde 6.5 horas; primer o segundo turno.'),('p','Polaris, zip line, paseo a caballo, Sacred River y Jungle River. Desde 6.5 horas; primer o segundo turno.'))
 def paquetes(a):
  u=PAQUETES[a][1]
+ if a=='bzcs':
+  return ''.join(opcion(v+'zcs',PAQUETES[v+'zcs'][0],t,u,v=='b') for v,t in FULL)
  if a=='mr':return opcion('mr','Regular','3 horas de navegación, barra libre de bebidas nacionales, nachos y salsas.',u,True)+opcion('mp','Premium','4 horas de navegación, barra libre premium, aperitivos premium, foto de grupo y brindis con vino espumoso.',u)
  if a in('pn','sn'):return opcion(a,PAQUETES[a][0],'Traslado, cena de mar y tierra y barra libre incluidos.',u,True)
  h=opcion(a,SOLA[a],QUE[a],u,True)+'<h4 class="pq-h">Agrega una actividad</h4>'
  h+=''.join(opcion(par(a,x),'+ '+NOM[x],QUE[x],u) for x in 'bpzcs' if x!=a and {a,x}!={'b','p'})
  h+='<h4 class="pq-h">Hazlo todo con Full Access</h4>'
- for v,t in (('b','Buggy, zip line, paseo a caballo, Sacred River y Jungle River. Desde 6.5 horas; primer o segundo turno.'),('p','Polaris, zip line, paseo a caballo, Sacred River y Jungle River. Desde 6.5 horas; primer o segundo turno.')):
+ for v,t in FULL:
   if a in 'bp' and v!=a:continue
   h+=opcion(v+'zcs',PAQUETES[v+'zcs'][0],t,u)
  m={'b':('bm','+ Catamarán'),'p':('pm','+ Catamarán'),'z':('zsm','+ Sacred River, Jungle River y catamarán'),'s':('zsm','+ Zip Line y catamarán')}.get(a)
@@ -92,8 +99,13 @@ ABONO='Al reservar pagas un anticipo del 40 % con tarjeta o PayPal y tu fecha qu
 lista=lambda t,xs,id='':f'<section class="jet-list"{id}><h2>{t}</h2><ul>'+''.join(f'<li>{x}</li>' for x in xs)+'</ul></section>'
 def paso(i,t,x,f=None):return f'<li><span class="buggy-step-number" aria-hidden="true">{i}</span><div class="buggy-step"><div><h3>{t}</h3><p>{x}</p></div>{img(f) if f else ""}</div></li>'
 CSS='''<style>.pq-op{align-items:flex-start!important}.pq-txt{display:flex;flex-direction:column;gap:3px;min-width:0}.pq-txt strong{font-size:16px}.pq-usd{display:flex;flex-direction:column;align-items:flex-end;flex:none;white-space:nowrap}.pq-usd b{font-size:17px;color:#075c57}.pq-h{margin:16px 0 0;font-size:15px;line-height:1.3;letter-spacing:0;color:#486765}#paquetes{display:grid;gap:10px}.pq-n{display:flex;align-items:center;gap:14px}.pq-solo{margin-top:14px}#saona .pq-solo label{margin:0;font-size:15px;font-weight:650}.jet-grid img{aspect-ratio:4/3}.jet-grid figure{flex-basis:min(78%,340px)}.page .buggy-step img{aspect-ratio:4/3}.pq-faq h3{font-size:18px;margin:16px 0 4px}.pq-faq p{margin:0 0 10px}.pq-full:before{display:none}.page .pq-full li{display:block}.pq-strip{display:flex;gap:10px;overflow-x:auto;padding:0 0 8px;margin-top:8px;scrollbar-width:thin}.pq-strip figure{flex:0 0 min(62%,220px);margin:0}.pq-strip img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px}.pq-strip figcaption{font-size:14px;color:#486765;margin-top:4px}.bf-turno label[hidden]{display:none!important}</style>'''
+def todo(enlace='<a href="#precios">Ver precios y reservar</a>',full=False):
+ b=f'<section class="buggy-itinerary" aria-labelledby="full-title"><div class="buggy-section-heading"><h2 id="full-title">Full Access: todo lo que haces en un día</h2>{enlace}</div><p class="buggy-duration">{'Eliges buggy o Polaris, y las otras tres actividades van incluidas.' if full else 'Eliges buggy o Polaris, y las otras tres actividades van incluidas. También puedes combinar solo dos.'}</p><ul class="buggy-itinerary-list pq-full">'
+ for k,g in (('buggy-vip-punta-cana','buggy-lodo'),('polaris-punta-cana','polaris-agua'),('zip-line-punta-cana','zipline-splash'),('paseo-a-caballo-punta-cana','caballos-pareja'),('sacred-river-punta-cana','sacred-river-canon')):
+  b+=f'<li><div class="buggy-step"><div><h3><a href="/{k}">{NOM[P[k]["a"]]}</a></h3><p>{P[k]["paso"][1]}</p></div>{img(g)}</div></li>'
+ return b+'</ul></section>'
 def pagina(slug,p):
- a=p['a'];n,u,solo,t=PAQUETES[a];night=t==4;mar=a=='mr';veh=a in('b','p','pn');url='https://beditours.com/'+slug;cover=p['fotos'][0]
+ a=p['a'];n,u,solo,t=PAQUETES[a];night=t==4;mar=a=='mr';full=a=='bzcs';veh=a in('b','p','pn','bzcs');url='https://beditours.com/'+slug;cover=p['fotos'][0]
  s=base
  head=s[:s.index('</head>')]
  head=re.sub(r'<title>.*?</title>',f'<title>{p["titulo"]} | Beditour</title>',head,count=1)
@@ -104,22 +116,23 @@ def pagina(slug,p):
   {'@type':'WebSite','@id':'https://beditours.com/#website','url':'https://beditours.com/','name':'Beditour','inLanguage':'es-DO','publisher':org},
   {'@type':'WebPage','@id':url+'#webpage','name':p['titulo']+' | Beditour','description':p['desc'],'url':url,'isPartOf':{'@id':'https://beditours.com/#website'},'inLanguage':'es-DO','primaryImageOfPage':{'@type':'ImageObject','url':foto}},
   {'@type':'TouristTrip','name':p['h1'],'description':p['desc'],'url':url,'provider':org,'image':foto,'offers':[{'@type':'Offer','name':PAQUETES[c][0],'price':PAQUETES[c][1],'priceCurrency':'USD','url':url} for c in usados]},
-  {'@type':'Product','@id':url+'#product','name':p['h1'],'description':p['desc'],'image':foto,'url':url,'brand':{'@type':'Brand','name':'Beditour'},'offers':{'@type':'AggregateOffer','lowPrice':u,'highPrice':max(PAQUETES[c][1] for c in usados),'offerCount':len(usados),'priceCurrency':'USD','url':url}}]
+  {'@type':'Product','@id':url+'#product','name':p['h1'],'description':p['desc'],'image':foto,'url':url,'brand':{'@type':'Brand','name':'Beditour'},'offers':{'@type':'AggregateOffer','lowPrice':min(PAQUETES[c][1] for c in usados),'highPrice':max(PAQUETES[c][1] for c in usados),'offerCount':len(usados),'priceCurrency':'USD','url':url}}]
  head=head.replace('@@LD@@','<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':g},ensure_ascii=False,separators=(',',':'))+'</script>').replace('/hotel-autocomplete.js?v=2','/hotel-autocomplete.js?v=3')+CSS+'</head>'
- fotos=p['fotos']+([] if night or mar else [f for f in('cenote-blue-lagoon','piscina-cascada','pueblo-casa','laberinto') if f not in p['fotos']])+([] if night or mar or a=='c' else ['catamaran','catamaran-grupo'])
+ fotos=p['fotos']+([] if night or mar or full else [f for f in('cenote-blue-lagoon','piscina-cascada','pueblo-casa','laberinto') if f not in p['fotos']])+([] if night or mar or full or a=='c' else ['catamaran','catamaran-grupo'])
  fotos=[f for f in fotos if f in FOTO]
- dias='De martes a sábado' if night else 'Todos los días';dur='Duración: 3.5 horas de actividad' if night else 'Duración: 3 o 4 horas de navegación' if mar else 'Duración: desde 3.5 horas; combos desde 4.5 horas'
+ dias='De martes a sábado' if night else 'Todos los días';dur='Duración: 3.5 horas de actividad' if night else 'Duración: 3 o 4 horas de navegación' if mar else 'Duración: Full Access desde 6.5 horas' if full else 'Duración: desde 3.5 horas; combos desde 4.5 horas'
  b=s[s.index('<body>'):s.index('<main')]+'<main class="page">'
  w,h=S[cover]
  b+=f'<figure style="margin:0;background:#edf5f2;border-radius:20px;overflow:hidden"><img src="assets/parque/{cover}.webp" alt="{e(FOTO[cover][0])}" width="{w}" height="{h}" loading="eager" decoding="async" style="width:100%;height:auto;display:block" fetchpriority="high"></figure><h1 style="font-size:clamp(32px,6vw,52px)">{p["h1"]}</h1><p>{p["intro"]}</p>'
  b+='<nav class="buggy-nav" aria-label="Navegación de la excursión"><a class="buggy-jump" href="#precios">Ver precios y reservar</a><a class="buggy-jump secondary" href="#itinerario">Ver itinerario</a></nav>'
  b+='<section aria-labelledby="jet-gallery-title"><h2 id="jet-gallery-title">Galería de la experiencia</h2><p class="tour-gallery-hint">Desliza para ver más fotografías.</p><div class="jet-grid" tabindex="0" aria-label="Galería horizontal">'+''.join(map(fig,fotos))+'</div></section>'
+ if full:b+=todo(full=True)
  b+=f'<div class="tour-lead"><span>Desde</span><strong>{usd(u)}</strong><span>/ persona</span></div>'
- b+=f'<section id="precios"><div id="saona" class="bf"><h2>{"Precio por persona" if night or mar else "Precios y combos"}</h2><div class="sal-info">{CAL}<div><strong>{dias}</strong></div></div><div class="sal-info">{REL}<div><strong>{dur}</strong></div></div>'
+ b+=f'<section id="precios"><div id="saona" class="bf"><h2>{"Precio por persona" if night or mar or full else "Precios y combos"}</h2><div class="sal-info">{CAL}<div><strong>{dias}</strong></div></div><div class="sal-info">{REL}<div><strong>{dur}</strong></div></div>'
  b+='<div class="bf-card"><h3 class="bf-step"><b>1.</b> ¿Cuántas personas van?</h3><div class="pq-n"><div class="quantity-control"><button type="button" class="qty-btn" data-delta="-1" aria-label="Quitar una persona">−</button><span class="qty-value" id="pq-people" data-min="@@MIN@@" data-max="@@MAX@@" aria-live="polite">2</span><button type="button" class="qty-btn" data-delta="1" aria-label="Agregar una persona">+</button></div></div></div>'
  b=b.replace('@@MIN@@','15' if mar else '1').replace('@@MAX@@','70' if mar else '50')
  if mar:b=b[:-6]+'<p class="bf-hint">Mínimo 15 personas y máximo 70.</p></div>'
- b+=f'<div class="bf-card"><h3 class="bf-step"><b>2.</b> {"Tu experiencia" if night else "Elige tu catamarán" if mar else "Arma tu combo"}</h3>'+('' if night or mar else '<p class="bf-hint" style="margin:0 0 12px">El precio es por persona. Al lado ves cuánto se suma por cada combo.</p>')+f'<div id="paquetes" role="radiogroup" aria-label="{"Tu experiencia" if night else "Elige tu catamarán" if mar else "Arma tu combo"}">{paquetes(a)}</div>'
+ b+=f'<div class="bf-card"><h3 class="bf-step"><b>2.</b> {"Tu experiencia" if night else "Elige tu catamarán" if mar else "Elige tu paquete" if full else "Arma tu combo"}</h3>'+('' if night or mar else '<p class="bf-hint" style="margin:0 0 12px">'+('El precio es por persona.' if full else 'El precio es por persona. Al lado ves cuánto se suma por cada combo.')+'</p>')+f'<div id="paquetes" role="radiogroup" aria-label="{"Tu experiencia" if night else "Elige tu catamarán" if mar else "Elige tu paquete" if full else "Arma tu combo"}">{paquetes(a)}</div>'
  if not night and not mar:b+='<div id="pq-fotos" hidden><h4 class="pq-h">Lo que haces con este paquete</h4><div class="pq-strip">'+''.join(f'<figure data-act="{x}">{img(y)}<figcaption>{z}</figcaption></figure>' for x,y,z in VISTA)+'</div></div>'
  b+='<div class="pq-solo" id="pq-solo" hidden><label>¿Alguien quiere ir solo en su vehículo?<select id="pq-alone"></select></label><p class="bf-hint" id="pq-alone-note"></p></div></div>'
  b+='<div class="bf-total"><output id="total" aria-live="polite"></output><p id="units"></p><button id="bt-start" type="button" hidden>Reservar ahora</button><p id="bf-need" role="status" aria-live="polite"></p></div></div></section>\n'
@@ -140,14 +153,15 @@ def pagina(slug,p):
  if mar:
   f=re.sub(r'<fieldset class="bt-payment">.*?</fieldset>',f'<p class="bf-note">{ABONO}</p>',f,count=1,flags=re.S).replace('¿Cómo quieres pagar?','Pago')
   f=re.sub(r'<a id="bt-pay-online".*?</a>','<a id="bt-track" class="bt-pay-link" hidden>Pagar el anticipo</a>',f,count=1,flags=re.S).replace('<h3>Reserva registrada</h3>','<h3 id="bt-receipt-title">Falta pagar el anticipo</h3>')
-  f=re.sub(r'Cancelación: te devolvemos el dinero si avisas[^<]*','Cancelación: te devolvemos el anticipo si avisas al menos 24 horas antes de la excursión.',f)
+  pol=re.search(r'<p class="bt-policy".*?</label>',(R/'lancha-privada.html').read_text(),re.S)[0]
+  f=re.sub(r'<p class="bt-policy".*?</p>',lambda m:pol,f,count=1,flags=re.S)
  b+=f
  if night:
   b+=lista('La excursión incluye',['Transporte de ida y vuelta desde tu hotel','Equipo y charla de seguridad',PAQUETES[a][0],'Sorpresa en el cenote Blue Lagoon','Hora de cócteles junto a la piscina con cascada','Cena de mar y tierra de tres tiempos','Barra libre y selección de vino tinto y blanco','Fiesta en la selva'])
  elif mar:
   b+=lista('La excursión incluye',['Transporte de ida y vuelta desde tu hotel','Catamarán privado para tu grupo','Equipo y charla de seguridad','Equipo de snorkel','Visita a una playa semivirgen','Animación a bordo','Regular: 3 horas de navegación, barra libre de bebidas nacionales, nachos y salsas','Premium: 4 horas de navegación y barra libre con vino espumoso, whisky, ginebra, vodka, tequila, ron y refrescos','Premium: aperitivos premium, foto de grupo de bienvenida y brindis con vino espumoso'])
  else:
-  b+=lista('La excursión incluye',['Transporte de ida y vuelta desde tu hotel','Equipo y charla de seguridad','Las actividades del paquete que elijas','Cenote Blue Lagoon','Piscina con cascada','Laberinto','Pueblo dominicano con degustación de café, chocolate, tabaco y mamajuana','Almuerzo típico dominicano, sin bebidas'])
+  b+=lista('La excursión incluye',['Transporte de ida y vuelta desde tu hotel','Equipo y charla de seguridad',*(['Buggy o Polaris','Zip Line','Paseo a caballo','Sacred River y Jungle River'] if full else ['Las actividades del paquete que elijas']),'Cenote Blue Lagoon','Piscina con cascada','Laberinto','Pueblo dominicano con degustación de café, chocolate, tabaco y mamajuana','Almuerzo típico dominicano, sin bebidas'])
  b+=lista('No incluye',(['Fotografías, propinas y recuerdos'] if night or mar else ['Bebidas en el almuerzo','Fotografías, propinas y recuerdos'])+['Casilleros: pequeño US$7 y grande US$10','Consumos y actividades adicionales'])
  b+=lista('Qué llevar',['Tu código de reserva','Ropa ligera y cómoda','Calzado para el agua' if mar else 'Calzado deportivo cerrado','Traje de baño y toalla','Protector solar' if not night else 'Una muda de ropa seca','Efectivo o tarjeta para fotografías, propinas y casilleros']+(['Licencia de conducir, si vas a manejar'] if veh or a in 'zcs' else []))
  if not mar:b+=lista('Qué no llevar a la actividad',['Teléfonos celulares y cámaras','Sombreros y gorras','Chanclas','Bolsos y carteras'])
@@ -161,22 +175,20 @@ def pagina(slug,p):
  if not night:C+=['Desde Bayahibe se suman US$100 y desde Miches US$180 por cada grupo de hasta 10 personas, solo en el primer turno.']
  b+=lista('Condiciones y restricciones',C)
  t1,x1,f1=p['paso']
- if not night and not mar:
-  b+='<section class="buggy-itinerary" aria-labelledby="full-title"><div class="buggy-section-heading"><h2 id="full-title">Full Access: todo lo que haces en un día</h2><a href="#precios">Ver precios y reservar</a></div><p class="buggy-duration">Eliges buggy o Polaris, y las otras tres actividades van incluidas. También puedes combinar solo dos.</p><ul class="buggy-itinerary-list pq-full">'
-  for k,g in (('buggy-vip-punta-cana','buggy-lodo'),('polaris-punta-cana','polaris-agua'),('zip-line-punta-cana','zipline-splash'),('paseo-a-caballo-punta-cana','caballos-pareja'),('sacred-river-punta-cana','sacred-river-canon')):
-   b+=f'<li><div class="buggy-step"><div><h3><a href="/{k}">{NOM[P[k]["a"]]}</a></h3><p>{P[k]["paso"][1]}</p></div>{img(g)}</div></li>'
-  b+='</ul></section>'
+ if not night and not mar and not full:b+=todo('<a href="/bavaro-adventure-park-punta-cana">Ver Bávaro Adventure Park</a>')
  pasos=[('Recogida en el hotel','Te recogemos en tu hotel por la mañana y vamos al catamarán.' if mar else 'Te recogemos en tu hotel y vamos a Bávaro Adventure Park.',None),('Llegada y charla de seguridad','El equipo te entrega el material y te explica las normas antes de empezar.',None),(t1,x1,f1)]
+ if full:pasos+=[P[k]['paso'] for k in('zip-line-punta-cana','paseo-a-caballo-punta-cana','sacred-river-punta-cana')]
  if night:pasos+=[('Sorpresa en el cenote Blue Lagoon','Una experiencia especial en el cenote, ya de noche.',None),('Cócteles junto a la cascada','Hora de cócteles en la piscina con cascada iluminada.','noche-bano'),('Cena y fiesta en la selva','Cena de mar y tierra de tres tiempos, barra libre y fiesta en la selva.','noche-plato')]
  elif mar:pasos+=[('Snorkel en aguas cristalinas','Bajas al agua con el equipo de snorkel para ver la vida marina.',None),('Playa semivirgen','Una parada para bañarte y descansar en la playa.',None),('Música y barra libre a bordo','El regreso es con música, animación y barra libre.','catamaran-grupo')]
  else:pasos+=[('Baño en el cenote Blue Lagoon','Tiempo para nadar y refrescarte en el cenote, rodeado de vegetación.','cenote-blue-lagoon'),('Pueblo dominicano y laberinto','Prueba café, chocolate, tabaco y mamajuana, y busca la salida del laberinto.','pueblo-tienda'),('Almuerzo y piscina con cascada','Almuerzo típico dominicano y descanso en la piscina con cascada.','piscina-cascada')]
  pasos.append(('Vuelta a tu hotel','Te llevamos de regreso a tu hotel.',None))
  b+='<section class="buggy-itinerary" id="itinerario" aria-labelledby="itinerary-title"><div class="buggy-section-heading"><h2 id="itinerary-title">Itinerario de la excursión</h2><a href="#precios">Ver precios</a></div>'
- b+='<p class="buggy-duration">'+('Recogida a las 5:30 PM. La experiencia es de 6:30 a 10:00 PM.' if night else 'Sale por la mañana: 3 horas de navegación el regular y 4 horas el premium.' if mar else 'Tres turnos diarios. Con un combo se añaden las otras actividades que elijas. El orden puede cambiar según el turno.')+'</p>'
+ b+='<p class="buggy-duration">'+('Recogida a las 5:30 PM. La experiencia es de 6:30 a 10:00 PM.' if night else 'Sale por la mañana: 3 horas de navegación el regular y 4 horas el premium.' if mar else 'Primer o segundo turno. El orden de las actividades puede cambiar.' if full else 'Tres turnos diarios. Con un combo se añaden las otras actividades que elijas. El orden puede cambiar según el turno.')+'</p>'
  b+='<ol class="buggy-itinerary-list">'+''.join(paso(i+1,*x) for i,x in enumerate(pasos))+'</ol></section>'
  q=[p['mas']]
- if not night and not mar:q+=[('¿Qué actividades se pueden combinar?','Puedes unir zip line, paseo a caballo, y Sacred River y Jungle River entre sí, o cualquiera de ellas con buggy o Polaris. Con el Full Access haces las cuatro el mismo día.')]
- q+=[('¿Dónde se hace la actividad?','El catamarán navega por la costa de Punta Cana. El transporte de ida y vuelta desde los hoteles de la zona está incluido.' if mar else 'En Bávaro Adventure Park, en Bávaro, Punta Cana. El transporte de ida y vuelta desde los hoteles de la zona está incluido.'),('¿Cuándo se paga?',ABONO+' Te devolvemos el anticipo si avisas al menos 24 horas antes de la excursión.' if mar else 'Con tarjeta o PayPal pagas el total en línea al reservar, y te devolvemos el dinero si avisas al menos 24 horas antes de la excursión. En efectivo pagas el mismo día, al momento de la recogida.')]
+ if not night and not mar and not full:q+=[('¿Qué actividades se pueden combinar?','Puedes unir zip line, paseo a caballo, y Sacred River y Jungle River entre sí, o cualquiera de ellas con buggy o Polaris. Con el Full Access haces las cuatro el mismo día.')]
+ if full:q+=[('¿Qué más se puede hacer en el parque?','También puedes venir de noche o reservar un catamarán para tu grupo: <a href="/polaris-de-noche-punta-cana">Polaris de noche</a>, <a href="/sacred-river-de-noche-punta-cana">Sacred River de noche</a> y <a href="/catamaran-privado-punta-cana">Catamarán privado</a>.')]
+ q+=[('¿Dónde se hace la actividad?','El catamarán navega por la costa de Punta Cana. El transporte de ida y vuelta desde los hoteles de la zona está incluido.' if mar else 'En Bávaro Adventure Park, en Bávaro, Punta Cana. El transporte de ida y vuelta desde los hoteles de la zona está incluido.'),('¿Cuándo se paga?',ABONO+' Si cancelas, el anticipo no se devuelve, porque se usa para apartar la fecha.' if mar else 'Con tarjeta o PayPal pagas el total en línea al reservar, y te devolvemos el dinero si avisas al menos 24 horas antes de la excursión. En efectivo pagas el mismo día, al momento de la recogida.')]
  b+='<section class="jet-list pq-faq"><h2>Preguntas frecuentes</h2>'+''.join(f'<h3>{x}</h3><p>{y}</p>' for x,y in q)+'</section>'
  tail=s[s.index('<section class="bt-reviews"'):]
  tail=re.sub(r'<strong>US\$190</strong><span>por jet ski</span>',f'<strong>{usd(u)}</strong><span>por persona</span>',tail)

@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T18:51:56-04:00
+- Fecha: 2026-12-26T19:01:30-04:00
 - Rama: main
-- Último commit base verificado: `515cd0bb057c88bc01008681036ccdab8451cd46` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Prueba de avisos al día con los nombres del Adventure Park.
+- Último commit base verificado: `ab378e2b9775ad2b70c5051be1740c1593ad84b6` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Página «Bávaro Adventure Park en Punta Cana» con el Full Access (buggy o Polaris). Catamarán privado con la política de cancelación de las otras privadas. Falta desplegar growth-cycle.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/test.mjs
-- Avances anteriores: Adventure Park publicado: reservas, calendario, pagos y avisos desplegados. Falta desplegar growth-cycle con las páginas nuevas. | Adventure Park: migración aplicada en producción. Falta desplegar las funciones y publicar en main. | Catamarán privado del Adventure Park: reserva directa con anticipo del 40 % y saldo del 60 % con tarjeta, PayPal o efectivo. Falta publicar.
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/embudo.ts, .github/beditours-notifications/ia.ts, .github/beditours-notifications/operations.ts, .github/beditours-notifications/visitas.ts, assets/i18n/de/reservar.js, assets/i18n/en/reservar.js, assets/i18n/fr/reservar.js, assets/i18n/it/reservar.js, assets/i18n/pt/reservar.js, buggy-vip-punta-cana.html, catamaran-privado-punta-cana.html, control.js, de/buggy-vip-punta-cana.html, de/catamaran-privado-punta-cana.html, … y 58 más
+- Avances anteriores: Prueba de avisos al día con los nombres del Adventure Park. | Adventure Park publicado: reservas, calendario, pagos y avisos desplegados. Falta desplegar growth-cycle con las páginas nuevas. | Adventure Park: migración aplicada en producción. Falta desplegar las funciones y publicar en main.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

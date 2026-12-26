@@ -11,6 +11,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `acceso.js` — Verificación en dos pasos del panel (TOTP de Supabase Auth)
 - `admin-reservas.html` — Reservas | Beditour
 - `barco-privado.html` — Barco privado desde Bayahíbe para grupos | Beditour
+- `bavaro-adventure-park-punta-cana.html` — Bávaro Adventure Park en Punta Cana · Full Access y precios | Beditour
 - `buggy-vip-punta-cana.html` — Buggy en Punta Cana con cenote y almuerzo · Adventure Park | Beditour
 - `buggy.html` — Excursión Buggy en Punta Cana, Playa Macao y Cenote Taíno | Beditour
 - `catamaran-privado-punta-cana.html` — Catamarán privado en Punta Cana para grupos con snorkel | Beditour
@@ -168,7 +169,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/i18n/translations.json` — Todas las traducciones, por texto en español
 - `scripts/indice.py` — Índice de datos del negocio
 - `scripts/llaves.py` — Busca llaves y contraseñas que se hayan colado en el repositorio (público)
-- `scripts/parque/crear.py` — Crea las ocho páginas de Bávaro Adventure Park (español) a partir de la ficha del jet ski.
+- `scripts/parque/crear.py` — Crea las nueve páginas de Bávaro Adventure Park (español) a partir de la ficha del jet ski.
 - `scripts/parque/fotos.json`
 - `scripts/revision_botones.py` — Revisión diaria de botones
 
