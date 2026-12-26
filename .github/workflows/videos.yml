@@ -39,6 +39,8 @@ jobs:
           bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  v.bin' | sha256sum -c -
       - run: sudo apt-get update -qq && sudo apt-get install -yqq espeak-ng ffmpeg
       - run: pip install -q numpy==2.5.5 scipy==1.18.1 onnxruntime==1.32.0 playwright==1.66.1 opencv-python-headless faster-whisper==1.2.1 ctranslate2==4.9.4 av==19.1.0 && playwright install --with-deps chromium
+      - name: Cada foto corresponde a lo que se dice
+        run: PYTHONDONTWRITEBYTECODE=1 python tests/videos_fotos.py
       - name: Crear
         run: |
           gh release view videos-animados >/dev/null 2>&1 || gh release create videos-animados --prerelease --title 'Videos animados' --notes 'Videos creados automáticamente para las redes de Beditours.' --target main

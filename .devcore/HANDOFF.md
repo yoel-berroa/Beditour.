@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T11:50:08-04:00
+- Fecha: 2026-12-26T12:53:23-04:00
 - Rama: main
-- Último commit base verificado: `83dfdfdb5533db94c76339e50a7280a70acf1a44` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Rama videos-estilos-nuevos, SIN ACTIVAR (orden del propietario): seis estilos nuevos para los videos (scripts/video/estilos), con fotos reales y elección automática según el tema sin repetir el anterior; cada video abre con un gancho según el tema (ganchos.json: fotos impactantes y una pregunta) y después se presenta la cotorra, que se llama Bedi. El interruptor es scripts/video/ESTILO (viejo/auto). Prueba comparativa: videos-prueba.yml y publicación «videos-prueba», que no se publica en redes. Falta: aprobación del propietario; al activar, fusionar, poner «auto» y borrar videos-prueba.yml y PRUEBA.
+- Último commit base verificado: `fab8bdbc3eaa0ee2a37194ecb36ea96ea9fb7a80` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Videos (rama de prueba): cada foto tiene ficha con su lugar (`estilos/catalogo.json`) y cambia justo cuando la voz la nombra; si no hay foto de algo, sale su dibujo. `tests/videos_fotos.py` detiene el video si una foto no corresponde. El estilo lo decide la temática, aunque se repita.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .github/workflows/videos.yml, scripts/video/PRUEBA, scripts/video/crear.py, scripts/video/estilos/elegir.py, scripts/video/estilos/estilos.js, scripts/video/estilos/ganchos.json
-- Avances anteriores: El aviso de /?no-contar=1 (y =0) desaparece a los 5 segundos, seis idiomas (orden del propietario). La exclusión de estadísticas no cambia. | Revisión de botones y precios (orden del propietario): GitHub recorre cada día la web publicada como un cliente (.github/workflows/revision-botones.yml, script… | Revisión diaria de reservas a las 6:00 RD (orden del propietario): cuarto trabajo Cron, beditours-revision-reservas. 18 reservas de prueba de las 10 excursione…
+- Archivos modificados: .devcore/CHANGELOG.md, .github/workflows/videos-prueba.yml, .github/workflows/videos.yml, scripts/video/PRUEBA, scripts/video/crear.py, scripts/video/estilos/elegir.py, scripts/video/estilos/estilos.js, scripts/video/estilos/fotos.json, scripts/video/estilos/ganchos.json, scripts/video/estilos/catalogo.json, scripts/video/estilos/fotos.py, tests/videos_fotos.py
+- Avances anteriores: Rama videos-estilos-nuevos, SIN ACTIVAR (orden del propietario): seis estilos nuevos para los videos (scripts/video/estilos), con fotos reales y elección autom… | El aviso de /?no-contar=1 (y =0) desaparece a los 5 segundos, seis idiomas (orden del propietario). La exclusión de estadísticas no cambia. | Revisión de botones y precios (orden del propietario): GitHub recorre cada día la web publicada como un cliente (.github/workflows/revision-botones.yml, script…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

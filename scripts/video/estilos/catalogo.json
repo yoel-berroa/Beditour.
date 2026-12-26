@@ -1,0 +1,980 @@
+{
+ "assets/saona/originales/playa-palmeras.webp": {
+  "ruta": "/isla-saona",
+  "lugar": "Isla Saona",
+  "muestra": "Playa de arena blanca y palmeras",
+  "temas": [
+   "playa",
+   "general"
+  ]
+ },
+ "assets/saona/originales/playa-agua.webp": {
+  "ruta": "/isla-saona",
+  "lugar": "Isla Saona",
+  "muestra": "Playa y agua cristalina",
+  "temas": [
+   "playa",
+   "general"
+  ]
+ },
+ "assets/saona/aerea.webp": {
+  "ruta": "/isla-saona",
+  "lugar": "Isla Saona",
+  "muestra": "Vista aérea de la playa",
+  "temas": [
+   "playa",
+   "general"
+  ]
+ },
+ "assets/saona/playa-turistas.webp": {
+  "ruta": "/isla-saona",
+  "lugar": "Isla Saona",
+  "muestra": "Playa con visitantes",
+  "temas": [
+   "playa"
+  ]
+ },
+ "assets/saona/originales/playa-tumbonas.webp": {
+  "ruta": "/isla-saona",
+  "lugar": "Isla Saona",
+  "muestra": "Tumbonas en la playa",
+  "temas": [
+   "playa"
+  ]
+ },
+ "assets/saona/originales/piscina-natural.webp": {
+  "ruta": "/isla-saona",
+  "lugar": "Piscina natural, camino a Isla Saona",
+  "muestra": "Vista aérea de la piscina natural",
+  "temas": [
+   "piscina_natural"
+  ]
+ },
+ "assets/saona/piscina.webp": {
+  "ruta": "/isla-saona",
+  "lugar": "Piscina natural, camino a Isla Saona",
+  "muestra": "Bañistas en la piscina natural",
+  "temas": [
+   "piscina_natural"
+  ]
+ },
+ "assets/saona/estrella.webp": {
+  "ruta": "/isla-saona",
+  "lugar": "Piscina natural, camino a Isla Saona",
+  "muestra": "Estrella de mar en el agua",
+  "temas": [
+   "estrella",
+   "piscina_natural"
+  ]
+ },
+ "assets/saona/originales/catamaran-velas.webp": {
+  "ruta": "/isla-saona",
+  "lugar": "Mar Caribe, excursión a Isla Saona",
+  "muestra": "Catamarán a vela en la travesía",
+  "temas": [
+   "catamaran"
+  ]
+ },
+ "assets/saona/originales/catamaran-saona.webp": {
+  "ruta": "/isla-saona",
+  "lugar": "Mar Caribe, excursión a Isla Saona",
+  "muestra": "Catamarán frente a Isla Saona",
+  "temas": [
+   "catamaran",
+   "general"
+  ]
+ },
+ "assets/saona/originales/catamaran-costa.webp": {
+  "ruta": "/isla-saona",
+  "lugar": "Mar Caribe, excursión a Isla Saona",
+  "muestra": "Catamarán en el Caribe",
+  "temas": [
+   "catamaran"
+  ]
+ },
+ "assets/saona/originales/motomaran.webp": {
+  "ruta": "/isla-saona",
+  "lugar": "Mar Caribe, excursión a Isla Saona",
+  "muestra": "Motomarán",
+  "temas": [
+   "motomaran"
+  ]
+ },
+ "assets/saona/embarque.webp": {
+  "ruta": "/isla-saona",
+  "lugar": "Bayahíbe, zona de embarque",
+  "muestra": "Embarcaciones en la orilla",
+  "temas": [
+   "bayahibe"
+  ]
+ },
+ "assets/saona/originales/embarcaciones.webp": {
+  "ruta": "/isla-saona",
+  "lugar": "Bayahíbe, zona de embarque",
+  "muestra": "Catamaranes en la zona de embarque",
+  "temas": [
+   "bayahibe"
+  ]
+ },
+ "assets/saona/originales/buffet-variedad.webp": {
+  "ruta": "/isla-saona",
+  "lugar": "Almuerzo de la excursión a Isla Saona",
+  "muestra": "Almuerzo buffet",
+  "temas": [
+   "almuerzo"
+  ]
+ },
+ "assets/saona/originales/buffet-ensalada.webp": {
+  "ruta": "/isla-saona",
+  "lugar": "Almuerzo de la excursión a Isla Saona",
+  "muestra": "Ensalada del buffet",
+  "temas": [
+   "almuerzo"
+  ]
+ },
+ "assets/saona/originales/buffet-frutas.webp": {
+  "ruta": "/isla-saona",
+  "lugar": "Almuerzo de la excursión a Isla Saona",
+  "muestra": "Frutas del buffet",
+  "temas": [
+   "almuerzo"
+  ]
+ },
+ "assets/saona-vip/1430641.webp": {
+  "ruta": "/saona-vip-4-playas",
+  "lugar": "Catuano, Isla Saona",
+  "muestra": "Visitantes haciendo snorkel",
+  "temas": [
+   "catuano",
+   "snorkel"
+  ]
+ },
+ "assets/saona-vip/1430640.webp": {
+  "ruta": "/saona-vip-4-playas",
+  "lugar": "Catuano, Isla Saona",
+  "muestra": "Snorkel en Catuano",
+  "temas": [
+   "catuano",
+   "snorkel"
+  ]
+ },
+ "assets/saona-vip/1430699.webp": {
+  "ruta": "/saona-vip-4-playas",
+  "lugar": "Catuano, Isla Saona",
+  "muestra": "Manglares del canal",
+  "temas": [
+   "manglares"
+  ]
+ },
+ "assets/saona-vip/1430700.webp": {
+  "ruta": "/saona-vip-4-playas",
+  "lugar": "Catuano, Isla Saona",
+  "muestra": "Canal entre manglares",
+  "temas": [
+   "manglares"
+  ]
+ },
+ "assets/saona-vip/1430655.webp": {
+  "ruta": "/saona-vip-4-playas",
+  "lugar": "Canto de la Playa, Isla Saona",
+  "muestra": "Vista aérea de la playa",
+  "temas": [
+   "playa",
+   "general"
+  ]
+ },
+ "assets/saona-vip/1430656.webp": {
+  "ruta": "/saona-vip-4-playas",
+  "lugar": "Canto de la Playa, Isla Saona",
+  "muestra": "Agua turquesa",
+  "temas": [
+   "playa",
+   "general"
+  ]
+ },
+ "assets/saona-vip/1430660.webp": {
+  "ruta": "/saona-vip-4-playas",
+  "lugar": "Mano Juan, Isla Saona",
+  "muestra": "Calle del pueblo",
+  "temas": [
+   "mano_juan"
+  ]
+ },
+ "assets/saona-vip/1430659.webp": {
+  "ruta": "/saona-vip-4-playas",
+  "lugar": "Mano Juan, Isla Saona",
+  "muestra": "Costa y casas",
+  "temas": [
+   "mano_juan"
+  ]
+ },
+ "assets/saona-vip/1430661.webp": {
+  "ruta": "/saona-vip-4-playas",
+  "lugar": "Mano Juan, Isla Saona",
+  "muestra": "Entrada del pueblo",
+  "temas": [
+   "mano_juan"
+  ]
+ },
+ "assets/saona-vip/1430662.webp": {
+  "ruta": "/saona-vip-4-playas",
+  "lugar": "Mano Juan, Isla Saona",
+  "muestra": "Santuario de tortugas",
+  "temas": [
+   "tortugas"
+  ]
+ },
+ "assets/saona-vip/1430663.webp": {
+  "ruta": "/saona-vip-4-playas",
+  "lugar": "Mano Juan, Isla Saona",
+  "muestra": "Santuario de tortugas",
+  "temas": [
+   "tortugas"
+  ]
+ },
+ "assets/saona-vip/1430679.webp": {
+  "ruta": "/saona-vip-4-playas",
+  "lugar": "Playa El Toro, Isla Saona",
+  "muestra": "Arena blanca",
+  "temas": [
+   "toro",
+   "playa"
+  ]
+ },
+ "assets/saona-vip/1430678.webp": {
+  "ruta": "/saona-vip-4-playas",
+  "lugar": "Playa El Toro, Isla Saona",
+  "muestra": "Costa",
+  "temas": [
+   "toro",
+   "playa"
+  ]
+ },
+ "assets/saona-vip/1430686.webp": {
+  "ruta": "/saona-vip-4-playas",
+  "lugar": "Playa Abanico, Isla Saona",
+  "muestra": "Vista aérea",
+  "temas": [
+   "abanico",
+   "playa"
+  ]
+ },
+ "assets/saona-vip/1430685.webp": {
+  "ruta": "/saona-vip-4-playas",
+  "lugar": "Playa Abanico, Isla Saona",
+  "muestra": "Palmeras",
+  "temas": [
+   "abanico",
+   "playa"
+  ]
+ },
+ "assets/saona-vip/1430683.webp": {
+  "ruta": "/saona-vip-4-playas",
+  "lugar": "Costa de Isla Saona",
+  "muestra": "Vista aérea de la costa",
+  "temas": [
+   "general"
+  ]
+ },
+ "assets/saona-vip/1430801.webp": {
+  "ruta": "/saona-vip-4-playas",
+  "lugar": "Piscina natural de Isla Saona",
+  "muestra": "Vista aérea",
+  "temas": [
+   "piscina_natural"
+  ]
+ },
+ "assets/saona-vip/1430802.webp": {
+  "ruta": "/saona-vip-4-playas",
+  "lugar": "Piscina natural de Isla Saona",
+  "muestra": "Visitantes y embarcaciones",
+  "temas": [
+   "piscina_natural"
+  ]
+ },
+ "assets/catalina/playa-vista-aerea.webp": {
+  "ruta": "/isla-catalina",
+  "lugar": "Isla Catalina",
+  "muestra": "Vista de la playa",
+  "temas": [
+   "playa",
+   "general"
+  ]
+ },
+ "assets/catalina/playa-lancha.webp": {
+  "ruta": "/isla-catalina",
+  "lugar": "Isla Catalina",
+  "muestra": "Arena blanca y agua turquesa",
+  "temas": [
+   "playa",
+   "general"
+  ]
+ },
+ "assets/catalina/playa-palmeras.webp": {
+  "ruta": "/isla-catalina",
+  "lugar": "Isla Catalina",
+  "muestra": "Palmeras junto al mar",
+  "temas": [
+   "playa",
+   "general"
+  ]
+ },
+ "assets/catalina/snorkeling-pareja.webp": {
+  "ruta": "/isla-catalina",
+  "lugar": "Isla Catalina",
+  "muestra": "Pareja haciendo snorkel",
+  "temas": [
+   "snorkel"
+  ]
+ },
+ "assets/catalina/snorkeling-familia.webp": {
+  "ruta": "/isla-catalina",
+  "lugar": "Isla Catalina",
+  "muestra": "Snorkel en grupo",
+  "temas": [
+   "snorkel"
+  ]
+ },
+ "assets/catalina/snorkeling-grupo.webp": {
+  "ruta": "/isla-catalina",
+  "lugar": "Isla Catalina",
+  "muestra": "Grupo en el mar",
+  "temas": [
+   "snorkel"
+  ]
+ },
+ "assets/catalina/embarcacion-mar.webp": {
+  "ruta": "/isla-catalina",
+  "lugar": "Isla Catalina",
+  "muestra": "Salto al mar desde el barco",
+  "temas": [
+   "barco_catalina"
+  ]
+ },
+ "assets/samana/cayo-levantado-playa.webp": {
+  "ruta": "/samana",
+  "lugar": "Cayo Levantado, Samaná",
+  "muestra": "Playa desde el aire",
+  "temas": [
+   "cayo",
+   "playa",
+   "general"
+  ]
+ },
+ "assets/samana/playa-cayo-levantado.webp": {
+  "ruta": "/samana",
+  "lugar": "Cayo Levantado, Samaná",
+  "muestra": "Playa",
+  "temas": [
+   "cayo",
+   "playa"
+  ]
+ },
+ "assets/samana/cayo-levantado-panorama.webp": {
+  "ruta": "/samana",
+  "lugar": "Cayo Levantado, Samaná",
+  "muestra": "Vista aérea",
+  "temas": [
+   "cayo",
+   "general"
+  ]
+ },
+ "assets/samana/cayo-levantado-costa.webp": {
+  "ruta": "/samana",
+  "lugar": "Cayo Levantado, Samaná",
+  "muestra": "Playa y palmeras",
+  "temas": [
+   "cayo",
+   "playa"
+  ]
+ },
+ "assets/samana/salto-el-limon.webp": {
+  "ruta": "/samana",
+  "lugar": "Salto El Limón, Samaná",
+  "muestra": "Cascada y su piscina natural",
+  "temas": [
+   "cascada",
+   "general"
+  ]
+ },
+ "assets/samana/cascada-detalle.jpeg": {
+  "ruta": "/samana",
+  "lugar": "Salto El Limón, Samaná",
+  "muestra": "Caída de agua",
+  "temas": [
+   "cascada"
+  ]
+ },
+ "assets/samana/cascada-piscina.webp": {
+  "ruta": "/samana",
+  "lugar": "Salto El Limón, Samaná",
+  "muestra": "Piscina al pie de la cascada",
+  "temas": [
+   "cascada"
+  ]
+ },
+ "assets/samana/cascada-salto.jpeg": {
+  "ruta": "/samana",
+  "lugar": "Salto El Limón, Samaná",
+  "muestra": "Cascada entre la vegetación",
+  "temas": [
+   "cascada"
+  ]
+ },
+ "assets/samana/cabalgata-tropical.webp": {
+  "ruta": "/samana",
+  "lugar": "Camino al Salto El Limón, Samaná",
+  "muestra": "A caballo por el sendero",
+  "temas": [
+   "caballo"
+  ]
+ },
+ "assets/samana/caballo-mirador.webp": {
+  "ruta": "/samana",
+  "lugar": "Camino al Salto El Limón, Samaná",
+  "muestra": "Paseo a caballo con vistas",
+  "temas": [
+   "caballo"
+  ]
+ },
+ "assets/samana/caballos-cascada.webp": {
+  "ruta": "/samana",
+  "lugar": "Camino al Salto El Limón, Samaná",
+  "muestra": "Jinetes en el recorrido",
+  "temas": [
+   "caballo"
+  ]
+ },
+ "assets/samana/rancho-caballos.webp": {
+  "ruta": "/samana",
+  "lugar": "Camino al Salto El Limón, Samaná",
+  "muestra": "Caballos en el rancho",
+  "temas": [
+   "rancho",
+   "caballo"
+  ]
+ },
+ "assets/samana/casitas-coloridas.webp": {
+  "ruta": "/samana",
+  "lugar": "Pueblo de Samaná",
+  "muestra": "Casitas de colores",
+  "temas": [
+   "casitas"
+  ]
+ },
+ "assets/samana/casitas-jardines.webp": {
+  "ruta": "/samana",
+  "lugar": "Pueblo de Samaná",
+  "muestra": "Casitas de colores",
+  "temas": [
+   "casitas"
+  ]
+ },
+ "assets/samana/camion-safari.webp": {
+  "ruta": "/samana",
+  "lugar": "Pueblo de Samaná",
+  "muestra": "Camión estilo safari",
+  "temas": [
+   "safari"
+  ]
+ },
+ "assets/samana/camion-grupo.webp": {
+  "ruta": "/samana",
+  "lugar": "Pueblo de Samaná",
+  "muestra": "Grupo en el camión safari",
+  "temas": [
+   "safari"
+  ]
+ },
+ "assets/samana/muelle-canitas.webp": {
+  "ruta": "/samana",
+  "lugar": "Muelle de Cañitas",
+  "muestra": "Embarque en el muelle",
+  "temas": [
+   "canitas",
+   "motomaran"
+  ]
+ },
+ "assets/samana/muelle-embarque.webp": {
+  "ruta": "/samana",
+  "lugar": "Muelle de Cañitas",
+  "muestra": "Embarcaciones en el muelle",
+  "temas": [
+   "canitas",
+   "motomaran"
+  ]
+ },
+ "assets/samana/ballena-superficie.webp": {
+  "ruta": "/samana",
+  "lugar": "Bahía de Samaná",
+  "muestra": "Ballena jorobada",
+  "temas": [
+   "ballena"
+  ]
+ },
+ "assets/samana/ballena-salto.jpeg": {
+  "ruta": "/samana",
+  "lugar": "Bahía de Samaná",
+  "muestra": "Ballena saltando",
+  "temas": [
+   "ballena"
+  ]
+ },
+ "assets/samana/dos-ballenas.webp": {
+  "ruta": "/samana",
+  "lugar": "Bahía de Samaná",
+  "muestra": "Dos ballenas",
+  "temas": [
+   "ballena"
+  ]
+ },
+ "assets/samana/almuerzo-buffet.webp": {
+  "ruta": "/samana",
+  "lugar": "Almuerzo de la excursión a Samaná",
+  "muestra": "Almuerzo buffet",
+  "temas": [
+   "almuerzo"
+  ]
+ },
+ "assets/buggy/buggy-aventura.webp": {
+  "ruta": "/buggy",
+  "lugar": "Ruta en buggy, Punta Cana",
+  "muestra": "Buggy rojo en el barro",
+  "temas": [
+   "buggy",
+   "general"
+  ]
+ },
+ "assets/buggy/buggy-doble-en-el-lodo.webp": {
+  "ruta": "/buggy",
+  "lugar": "Ruta en buggy, Punta Cana",
+  "muestra": "Buggy naranja en un charco",
+  "temas": [
+   "buggy",
+   "general"
+  ]
+ },
+ "assets/buggy/buggies-en-grupo.webp": {
+  "ruta": "/buggy",
+  "lugar": "Ruta en buggy, Punta Cana",
+  "muestra": "Grupo de buggies",
+  "temas": [
+   "buggy",
+   "general"
+  ]
+ },
+ "assets/buggy/caravana-buggies-punta-cana.webp": {
+  "ruta": "/buggy",
+  "lugar": "Ruta en buggy, Punta Cana",
+  "muestra": "Caravana de buggies",
+  "temas": [
+   "buggy",
+   "general"
+  ]
+ },
+ "assets/buggy/buggy-verde.webp": {
+  "ruta": "/buggy",
+  "lugar": "Ruta en buggy, Punta Cana",
+  "muestra": "Buggy verde",
+  "temas": [
+   "buggy"
+  ]
+ },
+ "assets/buggy/buggy-azul-grupo.webp": {
+  "ruta": "/buggy",
+  "lugar": "Ruta en buggy, Punta Cana",
+  "muestra": "Buggy azul",
+  "temas": [
+   "buggy"
+  ]
+ },
+ "assets/buggy/buggy-naranja-salpicaduras.webp": {
+  "ruta": "/buggy",
+  "lugar": "Ruta en buggy, Punta Cana",
+  "muestra": "Buggy salpicando",
+  "temas": [
+   "buggy"
+  ]
+ },
+ "assets/buggy/unidad-atv.webp": {
+  "ruta": "/buggy",
+  "lugar": "Ruta en buggy, Punta Cana",
+  "muestra": "ATV para dos personas",
+  "temas": [
+   "atv"
+  ]
+ },
+ "assets/buggy/atv-azul.webp": {
+  "ruta": "/buggy",
+  "lugar": "Ruta en buggy, Punta Cana",
+  "muestra": "ATV azul",
+  "temas": [
+   "atv"
+  ]
+ },
+ "assets/buggy/unidad-clasico.webp": {
+  "ruta": "/buggy",
+  "lugar": "Ruta en buggy, Punta Cana",
+  "muestra": "Clásico de tubos",
+  "temas": [
+   "clasico"
+  ]
+ },
+ "assets/buggy/unidad-kayo.webp": {
+  "ruta": "/buggy",
+  "lugar": "Ruta en buggy, Punta Cana",
+  "muestra": "Kayo",
+  "temas": [
+   "kayo"
+  ]
+ },
+ "assets/buggy/unidad-familiar-tubos.webp": {
+  "ruta": "/buggy",
+  "lugar": "Ruta en buggy, Punta Cana",
+  "muestra": "Familiar de tubos",
+  "temas": [
+   "familiar_tubos"
+  ]
+ },
+ "assets/buggy/unidad-kayo-familiar.webp": {
+  "ruta": "/buggy",
+  "lugar": "Ruta en buggy, Punta Cana",
+  "muestra": "Kayo familiar",
+  "temas": [
+   "kayo_familiar"
+  ]
+ },
+ "assets/buggy/playa-salto.webp": {
+  "ruta": "/buggy",
+  "lugar": "Playa Macao",
+  "muestra": "Visitantes en la playa",
+  "temas": [
+   "macao",
+   "playa"
+  ]
+ },
+ "assets/buggy/playa-pareja.webp": {
+  "ruta": "/buggy",
+  "lugar": "Playa Macao",
+  "muestra": "Pareja en las olas",
+  "temas": [
+   "macao",
+   "playa"
+  ]
+ },
+ "assets/buggy/cueva-grupo.webp": {
+  "ruta": "/buggy",
+  "lugar": "Cenote Taíno",
+  "muestra": "Baño en la cueva",
+  "temas": [
+   "cenote"
+  ]
+ },
+ "assets/buggy/cueva-excursion.webp": {
+  "ruta": "/buggy",
+  "lugar": "Cenote Taíno",
+  "muestra": "Grupo en el agua de la cueva",
+  "temas": [
+   "cenote"
+  ]
+ },
+ "assets/buggy/cueva-bano.webp": {
+  "ruta": "/buggy",
+  "lugar": "Cenote Taíno",
+  "muestra": "Baño en la cueva",
+  "temas": [
+   "cenote"
+  ]
+ },
+ "assets/santo-domingo/tres-ojos-laguna.webp": {
+  "ruta": "/santo-domingo",
+  "lugar": "Los Tres Ojos, Santo Domingo",
+  "muestra": "Laguna dentro de la cueva",
+  "temas": [
+   "tres_ojos"
+  ]
+ },
+ "assets/santo-domingo/tres-ojos-mirador.webp": {
+  "ruta": "/santo-domingo",
+  "lugar": "Los Tres Ojos, Santo Domingo",
+  "muestra": "Laguna desde una cueva",
+  "temas": [
+   "tres_ojos"
+  ]
+ },
+ "assets/santo-domingo/catedral-fachada.webp": {
+  "ruta": "/santo-domingo",
+  "lugar": "Catedral Primada de América, Santo Domingo",
+  "muestra": "Fachada de la Catedral",
+  "temas": [
+   "catedral",
+   "general"
+  ]
+ },
+ "assets/santo-domingo/catedral-atardecer.webp": {
+  "ruta": "/santo-domingo",
+  "lugar": "Catedral Primada de América, Santo Domingo",
+  "muestra": "La Catedral al atardecer",
+  "temas": [
+   "catedral",
+   "general"
+  ]
+ },
+ "assets/santo-domingo/catedral-interior.webp": {
+  "ruta": "/santo-domingo",
+  "lugar": "Catedral Primada de América, Santo Domingo",
+  "muestra": "Bóvedas de la Catedral",
+  "temas": [
+   "catedral"
+  ]
+ },
+ "assets/santo-domingo/calle-el-conde.webp": {
+  "ruta": "/santo-domingo",
+  "lugar": "Zona Colonial, Santo Domingo",
+  "muestra": "Calle de la Zona Colonial",
+  "temas": [
+   "colonial",
+   "general"
+  ]
+ },
+ "assets/santo-domingo/arte-zona-colonial.webp": {
+  "ruta": "/santo-domingo",
+  "lugar": "Zona Colonial, Santo Domingo",
+  "muestra": "Arte en la Zona Colonial",
+  "temas": [
+   "colonial"
+  ]
+ },
+ "assets/santo-domingo/recorrido-26.webp": {
+  "ruta": "/santo-domingo",
+  "lugar": "Zona Colonial, Santo Domingo",
+  "muestra": "Panteón Nacional",
+  "temas": [
+   "panteon"
+  ]
+ },
+ "assets/santo-domingo/recorrido-33.webp": {
+  "ruta": "/santo-domingo",
+  "lugar": "Zona Colonial, Santo Domingo",
+  "muestra": "Alcázar de Colón",
+  "temas": [
+   "alcazar"
+  ]
+ },
+ "assets/santo-domingo/recorrido-31.webp": {
+  "ruta": "/santo-domingo",
+  "lugar": "Zona Colonial, Santo Domingo",
+  "muestra": "Alcázar desde la Plaza de España",
+  "temas": [
+   "alcazar"
+  ]
+ },
+ "assets/santo-domingo/palacio-panoramica.webp": {
+  "ruta": "/santo-domingo",
+  "lugar": "Palacio Nacional, Santo Domingo",
+  "muestra": "Palacio Nacional",
+  "temas": [
+   "palacio",
+   "general"
+  ]
+ },
+ "assets/santo-domingo/palacio-bandera.webp": {
+  "ruta": "/santo-domingo",
+  "lugar": "Palacio Nacional, Santo Domingo",
+  "muestra": "Palacio Nacional",
+  "temas": [
+   "palacio"
+  ]
+ },
+ "assets/santo-domingo/malecon-letrero.webp": {
+  "ruta": "/santo-domingo",
+  "lugar": "Malecón de Santo Domingo",
+  "muestra": "Letrero del Malecón",
+  "temas": [
+   "malecon"
+  ]
+ },
+ "assets/santo-domingo/malecon-palmeras.webp": {
+  "ruta": "/santo-domingo",
+  "lugar": "Malecón de Santo Domingo",
+  "muestra": "Palmeras del Malecón",
+  "temas": [
+   "malecon"
+  ]
+ },
+ "assets/santo-domingo/faro-vista-aerea.webp": {
+  "ruta": "/santo-domingo",
+  "lugar": "Faro a Colón, Santo Domingo",
+  "muestra": "Vista aérea del Faro",
+  "temas": [
+   "faro"
+  ]
+ },
+ "assets/delfines/abrazo.webp": {
+  "ruta": "/delfines-punta-cana",
+  "lugar": "Parque de delfines, Punta Cana",
+  "muestra": "Visitante junto a un delfín",
+  "temas": [
+   "delfin",
+   "general"
+  ]
+ },
+ "assets/delfines/encuentro.webp": {
+  "ruta": "/delfines-punta-cana",
+  "lugar": "Parque de delfines, Punta Cana",
+  "muestra": "Encuentro con un delfín",
+  "temas": [
+   "delfin",
+   "general"
+  ]
+ },
+ "assets/delfines/nado.webp": {
+  "ruta": "/delfines-punta-cana",
+  "lugar": "Parque de delfines, Punta Cana",
+  "muestra": "Nado con un delfín",
+  "temas": [
+   "delfin",
+   "general"
+  ]
+ },
+ "assets/delfines/explorer.webp": {
+  "ruta": "/delfines-punta-cana",
+  "lugar": "Parque de delfines, Punta Cana",
+  "muestra": "Visitante con un delfín",
+  "temas": [
+   "delfin",
+   "general"
+  ]
+ },
+ "assets/delfines/aves.webp": {
+  "ruta": "/delfines-punta-cana",
+  "lugar": "Parque de delfines, Punta Cana",
+  "muestra": "Aves tropicales",
+  "temas": [
+   "aves"
+  ]
+ },
+ "assets/delfines/beso.webp": {
+  "ruta": "/delfines-punta-cana",
+  "lugar": "Parque de delfines, Punta Cana",
+  "muestra": "Beso del león marino",
+  "temas": [
+   "foca"
+  ]
+ },
+ "assets/delfines/saludo.webp": {
+  "ruta": "/delfines-punta-cana",
+  "lugar": "Parque de delfines, Punta Cana",
+  "muestra": "Saludo del león marino",
+  "temas": [
+   "foca"
+  ]
+ },
+ "assets/lancha-privada/lancha-privada-bayahibe.webp": {
+  "ruta": "/lancha-privada",
+  "lugar": "Lancha privada, Bayahíbe",
+  "muestra": "Lancha en el agua",
+  "temas": [
+   "lancha",
+   "general"
+  ]
+ },
+ "assets/lancha-privada/lancha-junto-a-la-playa.webp": {
+  "ruta": "/lancha-privada",
+  "lugar": "Lancha privada, Bayahíbe",
+  "muestra": "Lancha junto a la playa",
+  "temas": [
+   "lancha",
+   "general"
+  ]
+ },
+ "assets/lancha-privada/asientos-azules.webp": {
+  "ruta": "/lancha-privada",
+  "lugar": "Lancha privada, Bayahíbe",
+  "muestra": "Asientos de la lancha",
+  "temas": [
+   "lancha",
+   "general"
+  ]
+ },
+ "assets/lancha-privada/interior-lancha.webp": {
+  "ruta": "/lancha-privada",
+  "lugar": "Lancha privada, Bayahíbe",
+  "muestra": "Interior de la lancha",
+  "temas": [
+   "lancha"
+  ]
+ },
+ "assets/barco-privado/barco-aguas-turquesas.webp": {
+  "ruta": "/barco-privado",
+  "lugar": "Barco privado, Bayahíbe",
+  "muestra": "Barco de dos niveles",
+  "temas": [
+   "barco",
+   "general"
+  ]
+ },
+ "assets/barco-privado/barco-privado-bayahibe.webp": {
+  "ruta": "/barco-privado",
+  "lugar": "Barco privado, Bayahíbe",
+  "muestra": "Vista aérea del barco",
+  "temas": [
+   "barco",
+   "general"
+  ]
+ },
+ "assets/barco-privado/saludo-desde-la-proa.webp": {
+  "ruta": "/barco-privado",
+  "lugar": "Barco privado, Bayahíbe",
+  "muestra": "Grupo en la proa",
+  "temas": [
+   "barco",
+   "general"
+  ]
+ },
+ "assets/barco-privado/grupo-en-el-agua.webp": {
+  "ruta": "/barco-privado",
+  "lugar": "Barco privado, Bayahíbe",
+  "muestra": "Grupo en el agua frente al barco",
+  "temas": [
+   "barco",
+   "general"
+  ]
+ },
+ "assets/jet-ski/pareja-mar-abierto.webp": {
+  "ruta": "/jet-ski-punta-cana",
+  "lugar": "Cañitas, excursión de jet ski",
+  "muestra": "Pareja en jet ski",
+  "temas": [
+   "jetski",
+   "general"
+  ]
+ },
+ "assets/jet-ski/olas-mar-abierto.webp": {
+  "ruta": "/jet-ski-punta-cana",
+  "lugar": "Cañitas, excursión de jet ski",
+  "muestra": "Jet ski entre olas",
+  "temas": [
+   "jetski",
+   "general"
+  ]
+ },
+ "assets/jet-ski/grupo-manglares.webp": {
+  "ruta": "/jet-ski-punta-cana",
+  "lugar": "Cañitas, excursión de jet ski",
+  "muestra": "Grupo de jet skis",
+  "temas": [
+   "jetski",
+   "general"
+  ]
+ },
+ "assets/jet-ski/pareja-navegando.webp": {
+  "ruta": "/jet-ski-punta-cana",
+  "lugar": "Cañitas, excursión de jet ski",
+  "muestra": "Pareja a toda velocidad",
+  "temas": [
+   "jetski",
+   "general"
+  ]
+ }
+}

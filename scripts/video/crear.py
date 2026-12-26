@@ -30,7 +30,7 @@ def pagina_nueva(w,spec):
  p.evaluate("async()=>{for(const f of ['800 40px Poppins','40px Anton','40px Comic'])await document.fonts.load(f)}")
  if err:raise SystemExit('Error de dibujo: '+err[0])
  web=aqui.parent.parent;I={}
- for f in {q for e in spec['escenas'] for q in [e['foto'],*e.get('fotos',[])]}:
+ for f in {q for e in spec['escenas'] for q in [e['foto'],*e.get('fotos',[]),*(r['foto'] for r in e.get('tramos',[]))] if not q.startswith('d:')}:
   if not re.fullmatch(r'assets/[A-Za-z0-9/_-]+\.(webp|jpe?g)',f):raise SystemExit('Foto no válida: '+f)
   I[f]='data:image/'+('webp' if f.endswith('webp') else 'jpeg')+';base64,'+b64(web/f)
   m=cv2.imread(str(web/f));k=540/max(m.shape[:2]);m=cv2.GaussianBlur(cv2.resize(m,None,fx=k,fy=k,interpolation=cv2.INTER_AREA),(0,0),7);I['b:'+f]='data:image/jpeg;base64,'+base64.b64encode(cv2.imencode('.jpg',m)[1]).decode()
@@ -98,7 +98,7 @@ def main():
  if r:raise SystemExit('ffmpeg falló')
  os.replace(tmp,mp4);(out/'m.wav').unlink();n=mp4.stat().st_size
  red='\n\n'+('Reserva en Beditours.com o escríbenos por WhatsApp: +1 829 977 2410.' if l=='es' else 'Book at Beditours.com or message us on WhatsApp: +1 829 977 2410.')+'\n'+g['tags']+' #Beditours'
- (out/'ultimo.json').write_text(json.dumps(dict(id=vid,clave=clave,fecha=hoy,archivo=mp4.name,bytes=n,sha256=hashlib.sha256(mp4.read_bytes()).hexdigest(),segundos=round(dur,1),idioma=l,tour=g['tour'],ruta=g['ruta'],estilo=spec.get('estilo','viejo'),titulo=g['titulo'],caption=g['caption']+red,claridad=round(nota,2),dice=dicho,oido=oido),ensure_ascii=False,indent=1))
+ (out/'ultimo.json').write_text(json.dumps(dict(id=vid,clave=clave,fecha=hoy,archivo=mp4.name,bytes=n,sha256=hashlib.sha256(mp4.read_bytes()).hexdigest(),segundos=round(dur,1),idioma=l,tour=g['tour'],ruta=g['ruta'],estilo=spec.get('estilo','viejo'),fotos=[[e['escena'],r['motivo'],r['foto']] for e in spec['escenas'] for r in e.get('tramos',[])],titulo=g['titulo'],caption=g['caption']+red,claridad=round(nota,2),dice=dicho,oido=oido),ensure_ascii=False,indent=1))
  (out/'historial.json').write_text(json.dumps([*usados,clave],ensure_ascii=False));print(mp4,round(n/1e6,1),'MB',round(dur,1),'s')
  if nota<.78 or not 6<dur<115 or n>19_000_000:raise SystemExit('El video no pasó el control de calidad')
 main()

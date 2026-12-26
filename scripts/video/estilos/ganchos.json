@@ -1,185 +1,220 @@
 {
  "/isla-saona": {
-  "fotos": [
-   "assets/saona/estrella.webp",
-   "assets/saona/originales/piscina-natural.webp",
-   "assets/saona/originales/playa-palmeras.webp"
-  ],
   "textos": [
    {
     "es": "¿Nadarías en una piscina natural en medio del mar?",
-    "en": "Would you swim in a natural pool in the middle of the sea?"
+    "en": "Would you swim in a natural pool in the middle of the sea?",
+    "fotos": [
+     "assets/saona/originales/piscina-natural.webp",
+     "assets/saona/estrella.webp",
+     "assets/saona/piscina.webp"
+    ]
    },
    {
     "es": "¿Buscas la playa que sale en las postales?",
-    "en": "Looking for that postcard beach?"
+    "en": "Looking for that postcard beach?",
+    "fotos": [
+     "assets/saona/originales/playa-palmeras.webp",
+     "assets/saona/aerea.webp",
+     "assets/saona/originales/playa-agua.webp"
+    ]
    }
   ]
  },
  "/saona-vip-4-playas": {
-  "fotos": [
-   "assets/saona-vip/1430683.webp",
-   "assets/saona-vip/1430641.webp",
-   "assets/saona-vip/1430801.webp"
-  ],
   "textos": [
    {
     "es": "¿Cuatro playas en un solo día?",
-    "en": "Four beaches in a single day?"
+    "en": "Four beaches in a single day?",
+    "fotos": [
+     "assets/saona-vip/1430655.webp",
+     "assets/saona-vip/1430679.webp",
+     "assets/saona-vip/1430686.webp"
+    ]
    }
   ]
  },
  "/isla-catalina": {
-  "fotos": [
-   "assets/catalina/snorkeling-pareja.webp",
-   "assets/catalina/playa-vista-aerea.webp",
-   "assets/catalina/embarcacion-mar.webp"
-  ],
   "textos": [
    {
     "es": "¿Te atreves a saltar a un mar así?",
-    "en": "Would you jump into water like this?"
+    "en": "Would you jump into water like this?",
+    "fotos": [
+     "assets/catalina/embarcacion-mar.webp",
+     "assets/catalina/snorkeling-pareja.webp",
+     "assets/catalina/snorkeling-grupo.webp"
+    ]
    },
    {
     "es": "¿Y si mañana amaneces camino a esta isla?",
-    "en": "What if tomorrow you were on your way to this island?"
+    "en": "What if tomorrow you were on your way to this island?",
+    "fotos": [
+     "assets/catalina/playa-vista-aerea.webp",
+     "assets/catalina/playa-lancha.webp",
+     "assets/catalina/playa-palmeras.webp"
+    ]
    }
   ]
  },
  "/samana": {
-  "fotos": [
-   "assets/samana/salto-el-limon.webp",
-   "assets/samana/cabalgata-tropical.webp",
-   "assets/samana/cayo-levantado-playa.webp"
-  ],
   "textos": [
    {
     "es": "¿Una cascada, caballos y una isla en un solo día?",
-    "en": "A waterfall, horses and an island in a single day?"
+    "en": "A waterfall, horses and an island in a single day?",
+    "fotos": [
+     "assets/samana/salto-el-limon.webp",
+     "assets/samana/cabalgata-tropical.webp",
+     "assets/samana/cayo-levantado-playa.webp"
+    ]
    },
    {
     "es": "¿Te imaginas llegar a una cascada así?",
-    "en": "Can you imagine finding a waterfall like this?"
+    "en": "Can you imagine finding a waterfall like this?",
+    "fotos": [
+     "assets/samana/salto-el-limon.webp",
+     "assets/samana/cascada-detalle.jpeg",
+     "assets/samana/cascada-piscina.webp"
+    ]
    }
   ]
  },
  "/buggy": {
-  "fotos": [
-   "assets/buggy/buggy-aventura.webp",
-   "assets/buggy/cueva-grupo.webp",
-   "assets/buggy/buggy-doble-en-el-lodo.webp"
-  ],
   "textos": [
    {
     "es": "¿Listo para terminar lleno de lodo?",
-    "en": "Ready to end up covered in mud?"
+    "en": "Ready to end up covered in mud?",
+    "fotos": [
+     "assets/buggy/buggy-aventura.webp",
+     "assets/buggy/buggy-doble-en-el-lodo.webp",
+     "assets/buggy/buggy-naranja-salpicaduras.webp"
+    ]
    },
    {
     "es": "¿Cuándo fue la última vez que te ensuciaste así?",
-    "en": "When was the last time you got this dirty?"
+    "en": "When was the last time you got this dirty?",
+    "fotos": [
+     "assets/buggy/buggy-doble-en-el-lodo.webp",
+     "assets/buggy/buggy-aventura.webp",
+     "assets/buggy/buggy-naranja-salpicaduras.webp"
+    ]
    }
   ]
  },
  "/santo-domingo": {
-  "fotos": [
-   "assets/santo-domingo/tres-ojos-laguna.webp",
-   "assets/santo-domingo/catedral-atardecer.webp",
-   "assets/santo-domingo/calle-el-conde.webp"
-  ],
   "textos": [
    {
     "es": "¿Una laguna escondida dentro de una cueva, en plena ciudad?",
-    "en": "A hidden lagoon inside a cave, right in the city?"
+    "en": "A hidden lagoon inside a cave, right in the city?",
+    "fotos": [
+     "assets/santo-domingo/tres-ojos-laguna.webp",
+     "assets/santo-domingo/tres-ojos-mirador.webp",
+     "assets/santo-domingo/tres-ojos-laguna.webp"
+    ]
    },
    {
     "es": "¿Te gustaría caminar por la Zona Colonial?",
-    "en": "Would you like to walk through the Colonial Zone?"
+    "en": "Would you like to walk through the Colonial Zone?",
+    "fotos": [
+     "assets/santo-domingo/calle-el-conde.webp",
+     "assets/santo-domingo/catedral-atardecer.webp",
+     "assets/santo-domingo/arte-zona-colonial.webp"
+    ]
    }
   ]
  },
  "/delfines-punta-cana": {
-  "fotos": [
-   "assets/delfines/nado.webp",
-   "assets/delfines/abrazo.webp",
-   "assets/delfines/encuentro.webp"
-  ],
   "textos": [
    {
     "es": "¿Alguna vez has abrazado a un delfín?",
-    "en": "Have you ever hugged a dolphin?"
+    "en": "Have you ever hugged a dolphin?",
+    "fotos": [
+     "assets/delfines/abrazo.webp",
+     "assets/delfines/encuentro.webp",
+     "assets/delfines/explorer.webp"
+    ]
    },
    {
     "es": "¿Te imaginas nadar así con un delfín?",
-    "en": "Can you imagine swimming with a dolphin like this?"
+    "en": "Can you imagine swimming with a dolphin like this?",
+    "fotos": [
+     "assets/delfines/nado.webp",
+     "assets/delfines/explorer.webp",
+     "assets/delfines/encuentro.webp"
+    ]
    }
   ]
  },
  "/lancha-privada": {
-  "fotos": [
-   "assets/lancha-privada/lancha-privada-bayahibe.webp",
-   "assets/saona/originales/playa-palmeras.webp",
-   "assets/lancha-privada/lancha-junto-a-la-playa.webp"
-  ],
   "textos": [
    {
     "es": "¿Y si la lancha fuera solo para ustedes?",
-    "en": "What if the speedboat was just for your group?"
+    "en": "What if the speedboat was just for your group?",
+    "fotos": [
+     "assets/lancha-privada/lancha-privada-bayahibe.webp",
+     "assets/lancha-privada/lancha-junto-a-la-playa.webp",
+     "assets/lancha-privada/asientos-azules.webp"
+    ]
    }
   ]
  },
  "/barco-privado": {
-  "fotos": [
-   "assets/barco-privado/saludo-desde-la-proa.webp",
-   "assets/barco-privado/grupo-en-el-agua.webp",
-   "assets/barco-privado/barco-aguas-turquesas.webp"
-  ],
   "textos": [
    {
     "es": "¿Te imaginas un barco solo para tu grupo?",
-    "en": "Can you imagine a boat just for your group?"
+    "en": "Can you imagine a boat just for your group?",
+    "fotos": [
+     "assets/barco-privado/saludo-desde-la-proa.webp",
+     "assets/barco-privado/barco-aguas-turquesas.webp",
+     "assets/barco-privado/grupo-en-el-agua.webp"
+    ]
    }
   ]
  },
  "/jet-ski-punta-cana": {
-  "fotos": [
-   "assets/jet-ski/pareja-mar-abierto.webp",
-   "assets/jet-ski/olas-mar-abierto.webp",
-   "assets/jet-ski/grupo-manglares.webp"
-  ],
   "textos": [
    {
     "es": "¿Te imaginas manejando un jet ski en mar abierto?",
-    "en": "Can you imagine riding a jet ski on the open sea?"
+    "en": "Can you imagine riding a jet ski on the open sea?",
+    "fotos": [
+     "assets/jet-ski/pareja-mar-abierto.webp",
+     "assets/jet-ski/olas-mar-abierto.webp",
+     "assets/jet-ski/pareja-navegando.webp"
+    ]
    }
   ]
  },
  "/": {
-  "fotos": [
-   "assets/saona/originales/playa-palmeras.webp",
-   "assets/buggy/buggy-aventura.webp",
-   "assets/samana/salto-el-limon.webp"
-  ],
   "textos": [
    {
     "es": "¿Vienes a Punta Cana? Mira esto antes de reservar.",
-    "en": "Coming to Punta Cana? Watch this before you book."
+    "en": "Coming to Punta Cana? Watch this before you book.",
+    "fotos": [
+     "assets/saona/originales/playa-palmeras.webp",
+     "assets/buggy/buggy-aventura.webp",
+     "assets/samana/salto-el-limon.webp"
+    ]
    },
    {
     "es": "¿Playa, aventura o cultura? En Punta Cana hay de todo.",
-    "en": "Beach, adventure or culture? Punta Cana has it all."
+    "en": "Beach, adventure or culture? Punta Cana has it all.",
+    "fotos": [
+     "assets/saona/originales/playa-palmeras.webp",
+     "assets/buggy/buggy-aventura.webp",
+     "assets/santo-domingo/catedral-atardecer.webp"
+    ]
    }
   ]
  },
  "ballena": {
-  "fotos": [
-   "assets/samana/ballena-salto.jpeg",
-   "assets/samana/dos-ballenas.webp",
-   "assets/samana/ballena-superficie.webp"
-  ],
   "textos": [
    {
     "es": "¿Te imaginas ver una ballena saltar frente a ti?",
-    "en": "Can you imagine watching a whale jump?"
+    "en": "Can you imagine watching a whale jump?",
+    "fotos": [
+     "assets/samana/ballena-salto.jpeg",
+     "assets/samana/dos-ballenas.webp",
+     "assets/samana/ballena-superficie.webp"
+    ]
    }
   ]
  }
