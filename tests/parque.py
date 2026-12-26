@@ -1,0 +1,54 @@
+"""Bávaro Adventure Park: armador de combos, turnos por hotel y datos enviados. Sin red: todo se intercepta."""
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+from urllib.parse import urlparse
+root=Path(__file__).resolve().parents[1];calls=[]
+H={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'}
+def mock(route):
+ u=urlparse(route.request.url)
+ if u.hostname=='beditours.com':
+  f=root/(u.path[1:]+('' if '.' in u.path else '.html'))
+  return route.fulfill(path=f) if f.is_file() else route.fulfill(status=204)
+ if not u.hostname.endswith('.supabase.co'):return route.abort()
+ if route.request.method=='OPTIONS':return route.fulfill(json={},headers=H)
+ b=route.request.post_data_json or {}
+ if u.path.endswith('/create-reservation'):
+  calls.append(b);return route.fulfill(json=dict(ok=True,reference='BED-TEST',passenger_count=2,total_usd=1,reservation_status='confirmed',payment_status='pending'),headers=H)
+ if b.get('calendar'):return route.fulfill(json=dict(ok=True,clock='2026-12-26T10:00:00',cutoff='23:59',blocked=[]),headers=H)
+ route.fulfill(json=dict(ok=True,enabled=True,configured=True,sales_open=True,available=999),headers=H)
+with sync_playwright() as pw:
+ b=pw.chromium.launch();p=b.new_page(viewport={'width':390,'height':800},locale='es-DO');p.set_default_timeout(5000);errors=[]
+ p.on('pageerror',lambda e:errors.append(str(e)));p.route('**/*',mock);p.clock.set_fixed_time('2026-12-26T10:30:00-04:00')
+ def go(t):
+  p.goto('https://beditours.com/'+t);p.wait_for_function("document.body.innerText.length>500 && !!window.beditoursHotelZone?.('Sunscape Dominicus')")
+ total=lambda:p.inner_text('#total')
+ pick=lambda c:p.locator(f'label:has(input[name=paquete][value={c}])').click()
+ shifts=lambda:p.evaluate("[...document.querySelectorAll('input[name=turno]')].filter(r=>!r.disabled).map(r=>r.value).join('')")
+ def book(t,code,hotel,shift,day='2027-01-06'):
+  go(t);pick(code)
+  assert p.evaluate("document.querySelector('#pq-alone').selectedIndex")==0
+  p.click('#bt-start');p.fill('#bt-pickup',hotel);p.wait_for_timeout(100);got=shifts()
+  p.fill('[data-salidas] input[type=date]',day);p.wait_for_timeout(200)
+  p.locator(f'label:has(input[name=turno][value="{shift}"])').click()
+  p.fill('#bt-name','Prueba Interna');p.fill('#bt-phone','+18095550123');p.fill('#bt-email','qa@example.invalid')
+  assert not p.locator('#bt-panel input[value=cash]').count(),'solo pago en línea'
+  p.locator('#bt-panel label:has(input[value=paypal])').click()
+  n=len(calls);p.click('#bt-submit');p.wait_for_timeout(400);assert len(calls)==n+1,(t,p.inner_text('#bt-status'))
+  c=calls[-1];return got,total(),c
+ for t,code,hotel,s,want,usd,origin in [
+  ('buggy-vip-punta-cana','bzcs','Barceló Bávaro Palace',2,'12',338,'Punta Cana'),
+  ('buggy-vip-punta-cana','bm','Barceló Bávaro Palace',1,'1',298,'Punta Cana'),
+  ('zip-line-punta-cana','zc','Barceló Bávaro Palace',3,'123',278,'Punta Cana'),
+  ('polaris-punta-cana','p','Sunscape Dominicus',1,'1',398,'Bayahibe'),
+  ('sacred-river-punta-cana','s','Hotel en Miches',1,'1',378,'Miches'),
+  ('polaris-de-noche-punta-cana','pn','Barceló Bávaro Palace',4,'4',358,'Punta Cana'),
+  ('catamaran-privado-punta-cana','mr','Barceló Bávaro Palace',1,'1',1335,'Punta Cana')]:
+  got,tt,c=book(t,code,hotel,s);assert got==want,(t,code,got);assert tt==f'Total: US${usd:,}',(t,tt)
+  assert (c['tour'],c['park_code'],c['park_shift'],c['park_solo'],c['origin'])==('adventure-park',code,s,0,origin),c
+  print(t,code,'ok',c['notes'].split('\n')[-1] if c.get('notes') else '')
+ # Buggy y Polaris nunca se ofrecen en la misma página, y las fotos siguen al paquete.
+ for t,no in [('buggy-vip-punta-cana','p'),('polaris-punta-cana','b')]:
+  go(t);codes=p.evaluate("[...document.querySelectorAll('input[name=paquete]')].map(x=>x.value)");assert not any(no in c for c in codes),codes
+ go('buggy-vip-punta-cana');pick('bz');assert p.locator('#pq-fotos figure:visible').count()==2;pick('bzcs');assert p.locator('#pq-fotos figure:visible').count()==5
+ assert not errors,errors;b.close()
+print('Adventure Park en la página OK')

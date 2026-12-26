@@ -11,7 +11,7 @@ for(const b of [{},{found_via:'x'},{found_via:3},{found_note:'x'}])assert.deepEq
 const roomOf=new Function('text',src.slice(src.indexOf('const roomOf='),src.indexOf('function quote(')).replaceAll('b:any','b')+';return roomOf')(text);
 assert.equal(roomOf({room:' 12<b>04\n A '}),'12 b 04 A');for(const b of [{},{room:''},{room:5}])assert.equal(roomOf(b),null);assert.equal(roomOf({room:'9'.repeat(50)}).length,20);
 const live=fs.readFileSync(new URL('../.github/beditours-notifications/dispatcher.ts',import.meta.url),'utf8');
-const {envelope}=new Function('jetMeeting','taxiStop','const sender="t@example.com";'+live.slice(live.indexOf('const site='),live.indexOf('async function sendOne'))+';return {envelope}')(()=>null,()=>null);
+const {envelope}=new Function('jetMeeting','taxiStop','parkName','parkRows','const sender="t@example.com";'+live.slice(live.indexOf('const site='),live.indexOf('async function sendOne'))+';return {envelope}')(()=>null,()=>null,()=>null,()=>[]);
 const x={lang:'en',tour:'Isla Saona',reference:'BED-AAAAAAAAAAAA',customer:'QA',consent:true,phone:'+18095550127',email:'t@example.com',date:'2027-02-01',method:'cash',status:'confirmed',total:65,received:0,paid:'pending',created:new Date(),people:1,adults:1,children:0,infants:0,pickup:'H',origin:'Punta Cana',found:'other',foundNote:'Folleto <b>',room:'1204'};
 const own=envelope(x,true,'a@example.com'),client=envelope(x,false,x.email);
 assert(own.text.includes('Cómo nos encontró: Otra opción: Folleto')&&!own.html.includes('Folleto <b>')&&!client.text.includes('Folleto')&&own.text.includes('Habitación: 1204')&&!client.text.includes('1204'));

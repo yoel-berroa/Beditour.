@@ -34,7 +34,7 @@
         }
         radio.disabled=false;chooser.hidden=false;if(cardRadio)cardRadio.disabled=!data.client_id;feedback.hidden=!!data.client_id;if(!data.client_id)feedback.textContent="La tarjeta no está disponible en este momento.";
       }catch{
-        feedback.textContent="No se pudo habilitar el pago en línea. Puedes volver a intentar o elegir efectivo.";
+        feedback.textContent=document.querySelector("input[value=cash]")?"No se pudo habilitar el pago en línea. Puedes volver a intentar o elegir efectivo.":"No se pudo habilitar el pago en línea. Vuelve a intentarlo o escríbenos por WhatsApp.";
         retry.hidden=false;
       }finally{checking=false}
     }

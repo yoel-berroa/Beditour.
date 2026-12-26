@@ -34,7 +34,7 @@
         }
         radio.disabled=false;chooser.hidden=false;if(cardRadio)cardRadio.disabled=!data.client_id;feedback.hidden=!!data.client_id;if(!data.client_id)feedback.textContent="Paiement par carte indisponible actuellement.";
       }catch{
-        feedback.textContent="Paiement en ligne indisponible. Réessayez ou choisissez espèces.";
+        feedback.textContent=document.querySelector("input[value=cash]")?"Paiement en ligne indisponible. Réessayez ou choisissez espèces.":"Le paiement en ligne n’a pas pu être chargé. Réessayez ou écrivez-nous sur WhatsApp.";
         retry.hidden=false;
       }finally{checking=false}
     }

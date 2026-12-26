@@ -10,8 +10,20 @@ async function keyedHash(value:string,secret:string){const enc=new TextEncoder()
 const catalog = {
  "delfines-punta-cana":"Delfines en Punta Cana",
  "isla-saona": "Isla Saona", "saona-vip-4-playas": "Saona Vip 4 playas", "isla-catalina": "Isla Catalina", "santo-domingo": "Santo Domingo",
- "samana": "Samaná", "buggy": "Buggy", "jet-ski-punta-cana": "Jet ski en Cañitas", "barco-privado": "Barco privado", "lancha-privada": "Lancha privada"
+ "samana": "Samaná", "buggy": "Buggy", "jet-ski-punta-cana": "Jet ski en Cañitas", "barco-privado": "Barco privado", "lancha-privada": "Lancha privada", "adventure-park": "Bávaro Adventure Park"
 };
+// Bávaro Adventure Park: [nombre, US$ por persona, suplemento por ir solo, turnos (4 = noche)]. La base lo vuelve a comprobar.
+const river="Sacred River y Jungle River";
+const park:Record<string,[string,number,number,number]>={
+ b:["Buggy VIP",99,30,3],p:["Polaris VIP",149,50,3],z:["Zip Line",99,0,3],c:["Paseo a caballo",99,0,3],s:[river,99,0,3],
+ bz:["Buggy VIP + Zip Line",139,30,3],bc:["Buggy VIP + Paseo a caballo",139,30,3],bs:["Buggy VIP + "+river,139,30,3],
+ zc:["Zip Line + Paseo a caballo",139,0,3],zs:["Zip Line + "+river,139,0,3],cs:["Paseo a caballo + "+river,139,0,3],
+ pz:["Polaris VIP + Zip Line",169,50,3],pc:["Polaris VIP + Paseo a caballo",169,50,3],ps:["Polaris VIP + "+river,169,50,3],
+ bzcs:["Full Access con buggy",169,30,2],pzcs:["Full Access con Polaris",199,50,2],
+ zsm:["Zip Line + "+river+" + Catamarán",179,0,1],bm:["Buggy VIP + Catamarán",149,30,1],pm:["Polaris VIP + Catamarán",179,50,1],
+ mr:["Catamarán privado",89,0,1],mp:["Catamarán privado premium",129,0,1],
+ pn:["Polaris de noche",179,50,4],sn:["Sacred River de noche",179,0,4]};
+const parkTrip:Record<string,number>={"Punta Cana":0,Bayahibe:100,Miches:180};
 // Respuesta opcional a «¿Cómo nos encontraste?»: un valor desconocido se ignora y nunca impide reservar.
 const foundVia=["facebook","instagram","tiktok","friend","google","maps","chatgpt","claude","perplexity","gemini","copilot","grok","metaai","other"];
 function found(b:any){
@@ -49,6 +61,13 @@ function quote(b:any){
    const {jetski_shift:s,jetski_single:one,jetski_double:two}=b;
    if(origin!=="Punta Cana"||![1,2].includes(s)||!validInt(one)||!validInt(two)||one+two<1||one+two>5)return null;
    return {...fields,jetski_shift:s,jetski_single:one,jetski_double:two,group_size:one+2*two,extra_usd:one*190+two*220};
+ }
+ if(slug==="adventure-park"){
+   const {park_code:c,park_shift:s,park_solo:o,group_size:g}=b;
+   if(typeof c!=="string"||!Object.hasOwn(park,c)||!Object.hasOwn(parkTrip,origin)||!validInt(g)||!validInt(o)||g<(/^m/.test(c)?15:1)||g>(/^m/.test(c)?70:50)||o>g||!["paypal","card"].includes(b.payment_method))return null;
+   const [name,usd,solo,shifts]=park[c],far=origin!=="Punta Cana";
+   if(!Number.isInteger(s)||(shifts===4?s!==4||far:s<1||s>(far?1:shifts))||(solo?g-o===1:o!==0))return null;
+   return {...fields,excursion:"Adventure Park · "+name,park_code:c,park_shift:s,park_solo:o,group_size:g,extra_usd:g*usd+o*solo+Math.ceil(g/10)*parkTrip[origin]};
  }
  if(slug==="lancha-privada"||slug==="barco-privado"){
    const g=b.group_size, launch=slug==="lancha-privada", zone=text(b.hotel_zone);

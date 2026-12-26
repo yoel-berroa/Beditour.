@@ -51,9 +51,10 @@ def calendar(p,trigger):
   if ok:p.click(f'[data-day="{ok[0]}"]');return
   p.click('.salidas-modal .sal-month button:last-child')
  raise AssertionError('el calendario no ofrece fechas')
-def tour(p,slug,pay='cash',origin=None,lang=''):
+def tour(p,slug,pay='cash',origin=None,lang='',pack=None):
  p.goto('https://beditours.com'+lang+'/'+slug);p.wait_for_function("document.body.innerText.length>500")
- saona,boat=slug=='isla-saona','privad' in slug
+ saona,boat,park=slug=='isla-saona',slug in('lancha-privada','barco-privado'),slug in PARK
+ if park and pay=='cash':pay='paypal'   # El parque se paga en línea.
  need(p.locator('a[href*="wa.me/"],a[href*="whatsapp"]').count(),'falta el botón de WhatsApp')
  if slug=='delfines-punta-cana':return dolphin(p,pay,origin)
  p.wait_for_function("!!document.querySelector('[data-salidas].sal-ready')||!!document.querySelector('[data-salidas] button:not([hidden])')")
@@ -61,6 +62,7 @@ def tour(p,slug,pay='cash',origin=None,lang=''):
  if boat:p.check('input[name=destino][value="Isla Catalina"]');p.check('input[name="group-size"][value="0"]')
  if slug=='buggy':p.click('[data-vehicle=double][data-delta="1"]')
  if slug=='jet-ski-punta-cana':p.click('[data-vehicle=single][data-delta="1"]')
+ if park and pack:p.click(f'label:has(input[name=paquete][value={pack}])')
  if slug=='samana':p.locator('input[value=normal],input[value=whales],input[value=ballenas]').first.check()
  p.click('#reserve' if saona else '#bt-start')
  hotel='#hotel' if boat else '#customer-pickup' if saona else '#bt-pickup'
@@ -70,6 +72,7 @@ def tour(p,slug,pay='cash',origin=None,lang=''):
  if slug=='buggy':p.select_option('#bt-count','2')
  calendar(p,'[data-salidas] button')
  if slug in('buggy','jet-ski-punta-cana'):p.check('input[name=turno][value="2"]')
+ if park:p.locator('label:not([hidden]):has(input[name=turno])').first.click()
  for s,v in zip(('#customer-name','#customer-whatsapp','#customer-email') if saona else ('#bt-name','#bt-phone','#bt-email'),('Prueba Interna','+18095550100','qa@example.invalid')):p.fill(s,v)
  if boat or slug=='jet-ski-punta-cana':p.check('#bt-policy')
  if not boat:
@@ -101,9 +104,11 @@ def home(p):
 def pay(p):
  p.goto('https://beditours.com/pago#'+LINK);p.wait_for_selector('#pay-now')
  need(p.is_enabled('#pay-now'),'el botón de pagar está desactivado')
-TOURS={'isla-saona':'Isla Saona','saona-vip-4-playas':'Saona VIP','isla-catalina':'Isla Catalina','santo-domingo':'Santo Domingo','samana':'Samaná','buggy':'Buggy','jet-ski-punta-cana':'Jet ski','lancha-privada':'Lancha privada','barco-privado':'Barco privado','delfines-punta-cana':'Delfines'}
+TOURS={'isla-saona':'Isla Saona','saona-vip-4-playas':'Saona VIP','isla-catalina':'Isla Catalina','santo-domingo':'Santo Domingo','samana':'Samaná','buggy':'Buggy','jet-ski-punta-cana':'Jet ski','buggy-vip-punta-cana':'Buggy VIP','polaris-punta-cana':'Polaris','zip-line-punta-cana':'Zip line','paseo-a-caballo-punta-cana':'Paseo a caballo','sacred-river-punta-cana':'Sacred River','polaris-de-noche-punta-cana':'Polaris de noche','sacred-river-de-noche-punta-cana':'Sacred River de noche','catamaran-privado-punta-cana':'Catamarán privado','lancha-privada':'Lancha privada','barco-privado':'Barco privado','delfines-punta-cana':'Delfines'}
+PARK=[t for t in TOURS if t.endswith('-punta-cana') and t not in('jet-ski-punta-cana','delfines-punta-cana')]
 CASES=[(n,lambda p,s=s:tour(p,s)) for s,n in TOURS.items()]+[
  ('Isla Saona con PayPal',lambda p:tour(p,'isla-saona','paypal')),('Isla Saona desde Bayahibe',lambda p:tour(p,'isla-saona',origin='Bayahibe')),
+ ('Full Access con buggy',lambda p:tour(p,'buggy-vip-punta-cana','card',pack='bzcs')),('Polaris con catamarán',lambda p:tour(p,'polaris-punta-cana',pack='pm')),
  ('Santo Domingo con tarjeta',lambda p:tour(p,'santo-domingo','card')),
  ('Delfines con tarjeta',lambda p:tour(p,'delfines-punta-cana','card')),('Delfines desde Bayahibe',lambda p:tour(p,'delfines-punta-cana',origin='Bayahibe'))]+[
  ('Isla Catalina en '+l,lambda p,l=l:tour(p,'isla-catalina',lang='/'+l)) for l in ('en','fr','pt','it','de')]+[('Portada',home),('Página de pago',pay)]

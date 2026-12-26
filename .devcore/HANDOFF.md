@@ -1,15 +1,15 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T17:41:47-04:00
+- Fecha: 2026-12-26T18:32:58-04:00
 - Rama: main
-- Último commit base verificado: `75e355f217643a4a1577732d0e4a9814a6770ee4` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Telegram: «Visitas por IA» muestra el total arriba y debajo cada IA con su cantidad.
+- Último commit base verificado: `129be109750b177edc53d653dd1306f4ee069ea6` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Bávaro Adventure Park: ocho páginas en seis idiomas, armador de combos (23 paquetes), turnos por hotel, avisos y panel. Falta aplicar la migración, desplegar las funciones y publicar en main.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/ia.ts, .github/beditours-notifications/operations.ts, tests/ia.mjs, tests/unicas.mjs
-- Avances anteriores: Visitas únicas en Telegram, informe diario y panel: cada dispositivo suma una vez al día con la marca local anónima; aviso actualizado en seis idiomas. | Telegram: personas que llegaron por una IA (cuál y a qué página), en Visitas y en el informe diario; la web reconoce también los enlaces firmados por ChatGPT y… | Lancha y barco privados: 25 de diciembre y 1 de enero bloqueados en el calendario y en el servidor.
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/INDICE.md, .devcore/METRICS.json, .devcore/TASKS.json, .devcore/TEST_STATUS.json, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/embudo.ts, .github/beditours-notifications/ia.ts, .github/beditours-notifications/operations.ts, .github/beditours-notifications/recibo.ts, .github/beditours-notifications/recogida.ts, .github/beditours-notifications/saldo.ts, .github/beditours-notifications/titular.ts, .github/beditours-notifications/verificacion.ts, .github/beditours-notifications/visitas.ts, … y 108 más
+- Avances anteriores: Telegram: «Visitas por IA» muestra el total arriba y debajo cada IA con su cantidad. | Visitas únicas en Telegram, informe diario y panel: cada dispositivo suma una vez al día con la marca local anónima; aviso actualizado en seis idiomas. | Telegram: personas que llegaron por una IA (cuál y a qué página), en Visitas y en el informe diario; la web reconoce también los enlaces firmados por ChatGPT y…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
 - Siguiente acción exacta: Tras la primera reserva real, comprobar found_via, el aviso de Telegram y /canales. El primer resumen semanal sale el lunes 28-dic a las 8:00.
 - Archivos de continuación: telefono.js, supabase/functions/create-reservation/index.ts, .github/beditours-notifications/canales.ts, tests/como-nos-encontro.mjs, tests/canales.mjs
-- Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-05: Falta GA4 (no conectado). Search Console, Cloudflare y Bing ya dan datos reales; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal; GSC-BRAND: Sin revisión jurídica profesional; Google no ha emitido confirmación independiente de revisión de marca; PAGO-RETENIDO: Hace falta un pago real
+- Permisos/bloqueos: DC-04: Confirmación del propietario en Telegram; DC-05: Confirmación de inicio de sesión del propietario; CC-02: Confirmación real del propietario y prueba visual autenticada; CC-03: Confirmación real del propietario desde Telegram; OP-05: Falta GA4 (no conectado). Search Console, Cloudflare y Bing ya dan datos reales; OP-07: No se efectuó cobro real; disponibilidad de invitado depende de PayPal; GSC-BRAND: Sin revisión jurídica profesional; Google no ha emitido confirmación independiente de revisión de marca; PAGO-RETENIDO: Hace falta un pago real; PARQUE-01: Aprobación del propietario para la migración

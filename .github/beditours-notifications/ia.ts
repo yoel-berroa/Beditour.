@@ -2,7 +2,7 @@
 // Sumas anónimas de bt_growth.hits. Los robots de las IAs no cuentan aquí. Lo que la persona preguntó no se puede saber:
 // la página a la que entró es la única pista.
 const ias={chatgpt:"ChatGPT",perplexity:"Perplexity",claude:"Claude",gemini:"Gemini",copilot:"Copilot"};
-const pages={"/":"la página principal","/guias":"la lista de guías","/isla-saona":"Isla Saona","/saona-vip-4-playas":"Saona VIP 4 playas","/isla-catalina":"Isla Catalina","/santo-domingo":"Santo Domingo","/samana":"Samaná","/buggy":"Buggy","/jet-ski-punta-cana":"Jet ski","/delfines-punta-cana":"Delfines","/barco-privado":"Barco privado","/lancha-privada":"Lancha privada"};
+const pages={"/":"la página principal","/guias":"la lista de guías","/isla-saona":"Isla Saona","/saona-vip-4-playas":"Saona VIP 4 playas","/isla-catalina":"Isla Catalina","/santo-domingo":"Santo Domingo","/samana":"Samaná","/buggy":"Buggy","/jet-ski-punta-cana":"Jet ski","/buggy-vip-punta-cana":"Buggy VIP","/polaris-punta-cana":"Polaris","/zip-line-punta-cana":"Zip line","/paseo-a-caballo-punta-cana":"Paseo a caballo","/sacred-river-punta-cana":"Sacred River","/polaris-de-noche-punta-cana":"Polaris de noche","/sacred-river-de-noche-punta-cana":"Sacred River de noche","/catamaran-privado-punta-cana":"Catamarán privado","/delfines-punta-cana":"Delfines","/barco-privado":"Barco privado","/lancha-privada":"Lancha privada"};
 const name=p=>{const g=String(p).replace(/^\/guia-/,"");return pages[p]||(g!==p?"Guía: "+g.replaceAll("-"," ").slice(0,60):String(p).slice(0,60))};
 export function aiLines(rows){
  const list=(Array.isArray(rows)?rows:[]).filter(x=>ias[x?.channel]&&Number(x.visits)>0);

@@ -2261,13 +2261,6 @@
       "it": "Escursioni in Repubblica Dominicana da Punta Cana | Beditour",
       "de": "Ausflüge in der Dominikanischen Republik ab Punta Cana | Beditour"
     },
-    "REPÚBLICA DOMINICANA · 10 EXPERIENCIAS": {
-      "en": "DOMINICAN REPUBLIC · 10 EXPERIENCES",
-      "fr": "RÉPUBLIQUE DOMINICAINE · 10 EXPÉRIENCES",
-      "pt": "REPÚBLICA DOMINICANA · 10 EXPERIÊNCIAS",
-      "it": "REPUBBLICA DOMINICANA · 10 ESPERIENZE",
-      "de": "DOMINIKANISCHE REPUBLIK · 10 ERLEBNISSE"
-    },
     "Excursiones en República Dominicana": {
       "en": "Excursions in the Dominican Republic",
       "fr": "Excursions en République dominicaine",
@@ -12039,6 +12032,1742 @@
       "pt": "Recolha em Punta Cana e arredores; Bayahibe apenas às segundas e quintas, turno único. Peça até às 11:59 PM do dia anterior, hora dominicana.",
       "it": "Prelievo a Punta Cana e dintorni; Bayahibe solo lunedì e giovedì, un turno. Richiedi entro le 11:59 PM del giorno precedente, ora dominicana.",
       "de": "Abholung in Punta Cana und Umgebung; Bayahibe nur Montag und Donnerstag, ein Termin. Anfrage bis 11:59 PM am Vortag, dominikanische Zeit."
+    },
+    "3 horas de navegación, barra libre de bebidas nacionales, nachos y salsas.": {
+      "en": "3 hours of sailing, open bar with local drinks, nachos and dips.",
+      "fr": "3 heures de navigation, open bar de boissons locales, nachos et sauces.",
+      "pt": "3 horas de navegação, open bar de bebidas nacionais, nachos e molhos.",
+      "it": "3 ore di navigazione, open bar di bevande locali, nachos e salse.",
+      "de": "3 Stunden auf See, Open Bar mit einheimischen Getränken, Nachos und Dips."
+    },
+    "4 horas de navegación, barra libre premium, aperitivos premium, foto de grupo y brindis con vino espumoso.": {
+      "en": "4 hours of sailing, premium open bar, premium appetizers, group photo and a sparkling wine toast.",
+      "fr": "4 heures de navigation, open bar premium, apéritifs premium, photo de groupe et toast au vin pétillant.",
+      "pt": "4 horas de navegação, open bar premium, aperitivos premium, foto do grupo e brinde com espumante.",
+      "it": "4 ore di navigazione, open bar premium, stuzzichini premium, foto di gruppo e brindisi con spumante.",
+      "de": "4 Stunden auf See, Premium-Open-Bar, Premium-Häppchen, Gruppenfoto und Anstoßen mit Sekt."
+    },
+    "Agrega una actividad": {
+      "en": "Add an activity",
+      "fr": "Ajoutez une activité",
+      "pt": "Adicione uma atividade",
+      "it": "Aggiungi un’attività",
+      "de": "Aktivität hinzufügen"
+    },
+    "Agregar una persona": {
+      "en": "Add one person",
+      "fr": "Ajouter une personne",
+      "pt": "Adicionar uma pessoa",
+      "it": "Aggiungi una persona",
+      "de": "Eine Person hinzufügen"
+    },
+    "Almuerzo típico dominicano y descanso en la piscina con cascada.": {
+      "en": "A typical Dominican lunch and time to relax in the waterfall pool.",
+      "fr": "Déjeuner dominicain typique et détente dans la piscine à cascade.",
+      "pt": "Almoço típico dominicano e descanso na piscina com cascata.",
+      "it": "Pranzo tipico dominicano e relax nella piscina con cascata.",
+      "de": "Typisch dominikanisches Mittagessen und Entspannung im Pool mit Wasserfall."
+    },
+    "Almuerzo típico dominicano, sin bebidas": {
+      "en": "Typical Dominican lunch, drinks not included",
+      "fr": "Déjeuner dominicain typique, boissons non comprises",
+      "pt": "Almoço típico dominicano, sem bebidas",
+      "it": "Pranzo tipico dominicano, bevande escluse",
+      "de": "Typisch dominikanisches Mittagessen, ohne Getränke"
+    },
+    "Almuerzo y piscina con cascada": {
+      "en": "Lunch and waterfall pool",
+      "fr": "Déjeuner et piscine à cascade",
+      "pt": "Almoço e piscina com cascata",
+      "it": "Pranzo e piscina con cascata",
+      "de": "Mittagessen und Pool mit Wasserfall"
+    },
+    "Amigos en flotadores por el Jungle River": {
+      "en": "Friends tubing down the Jungle River",
+      "fr": "Des amis en bouée sur la Jungle River",
+      "pt": "Amigos em boias no Jungle River",
+      "it": "Amici in ciambella sul Jungle River",
+      "de": "Freunde in Schwimmreifen auf dem Jungle River"
+    },
+    "Arma tu combo": {
+      "en": "Build your combo",
+      "fr": "Composez votre combo",
+      "pt": "Monte o seu combo",
+      "it": "Crea la tua combo",
+      "de": "Kombi zusammenstellen"
+    },
+    "Avanzas por el Sacred River entre paredes de roca y vegetación. Después te dejas llevar en flotador por el Jungle River, entre cortinas de agua y una caverna.": {
+      "en": "Make your way along the Sacred River between rock walls and greenery. Then float down the Jungle River on a tube, past curtains of water and a cavern.",
+      "fr": "Vous avancez dans la Sacred River entre parois rocheuses et végétation. Ensuite, laissez-vous porter en bouée sur la Jungle River, entre rideaux d’eau et caverne.",
+      "pt": "Você avança pelo Sacred River entre paredões de rocha e vegetação. Depois se deixa levar de boia pelo Jungle River, entre cortinas de água e uma caverna.",
+      "it": "Attraversi il Sacred River tra pareti di roccia e vegetazione. Poi ti lasci trasportare in ciambella sul Jungle River, tra cortine d’acqua e una caverna.",
+      "de": "Es geht durch den Sacred River zwischen Felswänden und Grün. Danach lassen Sie sich im Schwimmreifen den Jungle River hinuntertreiben, vorbei an Wasservorhängen und einer Höhle."
+    },
+    "Bajas al agua con el equipo de snorkel para ver la vida marina.": {
+      "en": "Get into the water with snorkel gear to see the marine life.",
+      "fr": "Mettez-vous à l’eau avec l’équipement de snorkeling pour voir la vie marine.",
+      "pt": "Você entra na água com o equipamento de snorkel para ver a vida marinha.",
+      "it": "Ti immergi con l’attrezzatura da snorkeling per vedere la vita marina.",
+      "de": "Mit der Schnorchelausrüstung geht es ins Wasser, um die Meereswelt zu sehen."
+    },
+    "Barra libre y selección de vino tinto y blanco": {
+      "en": "Open bar with a selection of red and white wine",
+      "fr": "Open bar et sélection de vins rouge et blanc",
+      "pt": "Open bar e seleção de vinho tinto e branco",
+      "it": "Open bar e selezione di vino rosso e bianco",
+      "de": "Open Bar mit Auswahl an Rot- und Weißwein"
+    },
+    "Bañistas en el cenote Blue Lagoon": {
+      "en": "Swimmers in the Blue Lagoon cenote",
+      "fr": "Des baigneurs dans le cénote Blue Lagoon",
+      "pt": "Banhistas no cenote Blue Lagoon",
+      "it": "Bagnanti nel cenote Blue Lagoon",
+      "de": "Badende in der Cenote Blue Lagoon"
+    },
+    "Baño en el cenote Blue Lagoon": {
+      "en": "Swim in the Blue Lagoon cenote",
+      "fr": "Baignade dans le cénote Blue Lagoon",
+      "pt": "Banho no cenote Blue Lagoon",
+      "it": "Bagno nel cenote Blue Lagoon",
+      "de": "Baden in der Cenote Blue Lagoon"
+    },
+    "Bebidas en el almuerzo": {
+      "en": "Drinks with lunch",
+      "fr": "Boissons au déjeuner",
+      "pt": "Bebidas no almoço",
+      "it": "Bevande a pranzo",
+      "de": "Getränke zum Mittagessen"
+    },
+    "Bolsos y carteras": {
+      "en": "Bags and purses",
+      "fr": "Sacs et sacs à main",
+      "pt": "Bolsas e carteiras",
+      "it": "Borse e portafogli",
+      "de": "Taschen und Handtaschen"
+    },
+    "Buggy VIP en Punta Cana": {
+      "en": "VIP buggy in Punta Cana",
+      "fr": "Buggy VIP à Punta Cana",
+      "pt": "Buggy VIP em Punta Cana",
+      "it": "Buggy VIP a Punta Cana",
+      "de": "VIP-Buggy in Punta Cana"
+    },
+    "Buggy en Punta Cana con cenote y almuerzo · Adventure Park | Beditour": {
+      "en": "Punta Cana buggy tour with cenote and lunch · Adventure Park | Beditour",
+      "fr": "Buggy à Punta Cana avec cénote et déjeuner · Adventure Park | Beditour",
+      "pt": "Buggy em Punta Cana com cenote e almoço · Adventure Park | Beditour",
+      "it": "Buggy a Punta Cana con cenote e pranzo · Adventure Park | Beditour",
+      "de": "Buggy in Punta Cana mit Cenote und Mittagessen · Adventure Park | Beditour"
+    },
+    "Buggy en Punta Cana por ruta privada y pista todoterreno, con cenote Blue Lagoon, piscina con cascada, almuerzo y recogida. Desde US$99 o arma tu combo.": {
+      "en": "Punta Cana buggy ride on a private trail and off-road track, with the Blue Lagoon cenote, waterfall pool, lunch and pickup. From US$99, or build your combo.",
+      "fr": "Buggy à Punta Cana sur parcours privé et piste tout-terrain, avec cénote Blue Lagoon, piscine à cascade, déjeuner et transfert. Dès US$99 ou en combo.",
+      "pt": "Buggy em Punta Cana por rota privada e pista off-road, com cenote Blue Lagoon, piscina com cascata, almoço e transporte. A partir de US$99 ou monte seu combo.",
+      "it": "Buggy a Punta Cana su percorso privato e pista fuoristrada, con cenote Blue Lagoon, piscina con cascata, pranzo e transfer. Da US$99 o crea la tua combo.",
+      "de": "Buggy in Punta Cana auf privater Strecke und Offroad-Piste, mit Cenote Blue Lagoon, Wasserfall-Pool, Mittagessen und Abholung. Ab US$99 oder als Kombi."
+    },
+    "Buggy, zip line, paseo a caballo, Sacred River y Jungle River. Desde 6.5 horas; primer o segundo turno.": {
+      "en": "Buggy, zip line, horseback ride, Sacred River and Jungle River. From 6.5 hours; first or second time slot.",
+      "fr": "Buggy, tyrolienne, balade à cheval, Sacred River et Jungle River. Dès 6,5 heures ; premier ou deuxième créneau.",
+      "pt": "Buggy, tirolesa, passeio a cavalo, Sacred River e Jungle River. A partir de 6,5 horas; primeiro ou segundo turno.",
+      "it": "Buggy, zip line, passeggiata a cavallo, Sacred River e Jungle River. Da 6,5 ore; primo o secondo turno.",
+      "de": "Buggy, Zipline, Ausritt, Sacred River und Jungle River. Ab 6,5 Stunden; erster oder zweiter Turnus."
+    },
+    "Calzado deportivo cerrado": {
+      "en": "Closed sports shoes",
+      "fr": "Chaussures de sport fermées",
+      "pt": "Calçado esportivo fechado",
+      "it": "Scarpe sportive chiuse",
+      "de": "Geschlossene Sportschuhe"
+    },
+    "Calzado para el agua": {
+      "en": "Water shoes",
+      "fr": "Chaussures d’eau",
+      "pt": "Calçado para a água",
+      "it": "Scarpe da acqua",
+      "de": "Wasserschuhe"
+    },
+    "Casilleros: pequeño US$7 y grande US$10": {
+      "en": "Lockers: small US$7, large US$10",
+      "fr": "Casiers : petit US$7, grand US$10",
+      "pt": "Armários: pequeno US$7 e grande US$10",
+      "it": "Armadietti: piccolo US$7, grande US$10",
+      "de": "Schließfächer: klein US$7, groß US$10"
+    },
+    "Catamarán": {
+      "en": "Catamaran",
+      "fr": "Catamaran",
+      "pt": "Catamarã",
+      "it": "Catamarano",
+      "de": "Katamaran"
+    },
+    "Catamarán privado en Punta Cana": {
+      "en": "Private catamaran in Punta Cana",
+      "fr": "Catamaran privé à Punta Cana",
+      "pt": "Catamarã privado em Punta Cana",
+      "it": "Catamarano privato a Punta Cana",
+      "de": "Privater Katamaran in Punta Cana"
+    },
+    "Catamarán privado en Punta Cana para grupos con snorkel | Beditour": {
+      "en": "Private catamaran in Punta Cana for groups, with snorkeling | Beditour",
+      "fr": "Catamaran privé à Punta Cana pour groupes avec snorkeling | Beditour",
+      "pt": "Catamarã privado em Punta Cana para grupos com snorkel | Beditour",
+      "it": "Catamarano privato a Punta Cana per gruppi con snorkeling | Beditour",
+      "de": "Privater Katamaran in Punta Cana für Gruppen mit Schnorcheln | Beditour"
+    },
+    "Catamarán privado en Punta Cana para grupos de 15 a 70 personas: snorkel, playa semivirgen, barra libre, animación y transporte. Desde US$89 por persona.": {
+      "en": "Private catamaran in Punta Cana for groups of 15 to 70: snorkeling, a secluded beach, open bar, entertainment and transport. From US$89 per person.",
+      "fr": "Catamaran privé à Punta Cana pour groupes de 15 à 70 personnes : snorkeling, plage préservée, open bar, animation et transport. Dès US$89 par personne.",
+      "pt": "Catamarã privado em Punta Cana para grupos de 15 a 70 pessoas: snorkel, praia semivirgem, open bar, animação e transporte. A partir de US$89 por pessoa.",
+      "it": "Catamarano privato a Punta Cana per gruppi da 15 a 70 persone: snorkeling, spiaggia semivergine, open bar, animazione e trasporto. Da US$89 a persona.",
+      "de": "Privater Katamaran in Punta Cana für Gruppen von 15 bis 70 Personen: Schnorcheln, naturbelassener Strand, Open Bar, Unterhaltung und Transfer. Ab US$89 pro Person."
+    },
+    "Catamarán privado para tu grupo": {
+      "en": "Private catamaran for your group",
+      "fr": "Catamaran privé pour votre groupe",
+      "pt": "Catamarã privado para o seu grupo",
+      "it": "Catamarano privato per il tuo gruppo",
+      "de": "Privater Katamaran für Ihre Gruppe"
+    },
+    "Catamarán verde sobre el mar turquesa": {
+      "en": "Green catamaran on the turquoise sea",
+      "fr": "Catamaran vert sur la mer turquoise",
+      "pt": "Catamarã verde no mar turquesa",
+      "it": "Catamarano verde sul mare turchese",
+      "de": "Grüner Katamaran auf türkisfarbenem Meer"
+    },
+    "Cena al aire libre bajo luces colgantes": {
+      "en": "Outdoor dinner under string lights",
+      "fr": "Dîner en plein air sous des guirlandes lumineuses",
+      "pt": "Jantar ao ar livre sob luzes",
+      "it": "Cena all’aperto sotto le luci",
+      "de": "Abendessen im Freien unter Lichterketten"
+    },
+    "Cena de mar y tierra de tres tiempos": {
+      "en": "Three-course surf and turf dinner",
+      "fr": "Dîner terre et mer en trois services",
+      "pt": "Jantar de mar e terra em três etapas",
+      "it": "Cena mare e terra di tre portate",
+      "de": "Dreigängiges Surf-and-Turf-Abendessen"
+    },
+    "Cena de mar y tierra de tres tiempos, barra libre y fiesta en la selva.": {
+      "en": "Three-course surf and turf dinner, open bar and a jungle party.",
+      "fr": "Dîner terre et mer en trois services, open bar et fête dans la jungle.",
+      "pt": "Jantar de mar e terra em três etapas, open bar e festa na selva.",
+      "it": "Cena mare e terra di tre portate, open bar e festa nella giungla.",
+      "de": "Dreigängiges Surf-and-Turf-Abendessen, Open Bar und Dschungelparty."
+    },
+    "Cena y fiesta en la selva": {
+      "en": "Dinner and jungle party",
+      "fr": "Dîner et fête dans la jungle",
+      "pt": "Jantar e festa na selva",
+      "it": "Cena e festa nella giungla",
+      "de": "Abendessen und Dschungelparty"
+    },
+    "Cenote Blue Lagoon": {
+      "en": "Blue Lagoon cenote",
+      "fr": "Cénote Blue Lagoon",
+      "pt": "Cenote Blue Lagoon",
+      "it": "Cenote Blue Lagoon",
+      "de": "Cenote Blue Lagoon"
+    },
+    "Chanclas": {
+      "en": "Flip-flops",
+      "fr": "Tongs",
+      "pt": "Chinelos",
+      "it": "Infradito",
+      "de": "Flip-Flops"
+    },
+    "Con el casco puesto, sigues al guía por senderos rodeados de naturaleza dentro del parque.": {
+      "en": "With your helmet on, follow the guide along trails surrounded by nature inside the park.",
+      "fr": "Casque sur la tête, vous suivez le guide sur des sentiers en pleine nature dans le parc.",
+      "pt": "De capacete, você segue o guia por trilhas cercadas de natureza dentro do parque.",
+      "it": "Con il casco in testa, segui la guida lungo sentieri immersi nella natura del parco.",
+      "de": "Mit Helm folgen Sie dem Guide auf naturnahen Wegen durch den Park."
+    },
+    "Conduce por una ruta privada entre el bosque y por una pista todoterreno.": {
+      "en": "Drive a private forest trail and an off-road track.",
+      "fr": "Conduisez sur un parcours privé en forêt et une piste tout-terrain.",
+      "pt": "Dirija por uma rota privada na mata e por uma pista off-road.",
+      "it": "Guida su un percorso privato nel bosco e su una pista fuoristrada.",
+      "de": "Fahrt auf einer privaten Waldstrecke und einer Offroad-Piste."
+    },
+    "Conduce tu buggy por una ruta privada en Bávaro Adventure Park y termina la aventura con un baño en el cenote Blue Lagoon.": {
+      "en": "Drive your buggy along a private trail at Bávaro Adventure Park and end the adventure with a swim in the Blue Lagoon cenote.",
+      "fr": "Conduisez votre buggy sur un parcours privé à Bávaro Adventure Park et terminez l’aventure par une baignade dans le cénote Blue Lagoon.",
+      "pt": "Dirija seu buggy por uma rota privada no Bávaro Adventure Park e termine a aventura com um banho no cenote Blue Lagoon.",
+      "it": "Guida il tuo buggy su un percorso privato al Bávaro Adventure Park e concludi l’avventura con un bagno nel cenote Blue Lagoon.",
+      "de": "Fahren Sie Ihren Buggy auf einer privaten Strecke im Bávaro Adventure Park und beenden Sie das Abenteuer mit einem Bad in der Cenote Blue Lagoon."
+    },
+    "Conduce un Polaris o Can-Am en Punta Cana por la selva y una pista todoterreno. Incluye cenote, piscina con cascada, almuerzo y recogida. Desde US$149.": {
+      "en": "Drive a Polaris or Can-Am in Punta Cana through the jungle and an off-road track. Includes cenote, waterfall pool, lunch and pickup. From US$149.",
+      "fr": "Conduisez un Polaris ou un Can-Am à Punta Cana dans la jungle et sur piste tout-terrain. Cénote, piscine à cascade, déjeuner et transfert inclus. Dès US$149.",
+      "pt": "Dirija um Polaris ou Can-Am em Punta Cana pela selva e por uma pista off-road. Inclui cenote, piscina com cascata, almoço e transporte. A partir de US$149.",
+      "it": "Guida un Polaris o Can-Am a Punta Cana nella giungla e su pista fuoristrada. Inclusi cenote, piscina con cascata, pranzo e transfer. Da US$149.",
+      "de": "Fahren Sie einen Polaris oder Can-Am in Punta Cana durch den Dschungel und über eine Offroad-Piste. Mit Cenote, Wasserfall-Pool, Mittagessen und Abholung. Ab US$149."
+    },
+    "Conduces por la selva con las luces encendidas. En cada vehículo caben hasta 4 personas.": {
+      "en": "Drive through the jungle with the headlights on. Each vehicle seats up to 4 people.",
+      "fr": "Vous roulez dans la jungle, phares allumés. Chaque véhicule accueille jusqu’à 4 personnes.",
+      "pt": "Você dirige pela selva com os faróis acesos. Cada veículo leva até 4 pessoas.",
+      "it": "Guidi nella giungla con i fari accesi. Ogni veicolo porta fino a 4 persone.",
+      "de": "Mit eingeschalteten Scheinwerfern geht es durch den Dschungel. Jedes Fahrzeug bietet Platz für bis zu 4 Personen."
+    },
+    "Conduces un Polaris o Can-Am por la ruta de la selva y pasas por la pista todoterreno en una antigua mina. En cada vehículo caben hasta 4 personas.": {
+      "en": "Drive a Polaris or Can-Am along the jungle trail and across the off-road track in an old quarry. Each vehicle seats up to 4 people.",
+      "fr": "Vous conduisez un Polaris ou un Can-Am sur le parcours de la jungle et sur la piste tout-terrain d’une ancienne mine. Chaque véhicule accueille jusqu’à 4 personnes.",
+      "pt": "Você dirige um Polaris ou Can-Am pela rota da selva e passa pela pista off-road em uma antiga mina. Cada veículo leva até 4 pessoas.",
+      "it": "Guidi un Polaris o Can-Am sul percorso della giungla e sulla pista fuoristrada in una vecchia miniera. Ogni veicolo porta fino a 4 persone.",
+      "de": "Sie fahren einen Polaris oder Can-Am auf der Dschungelstrecke und über die Offroad-Piste in einer alten Mine. Jedes Fahrzeug bietet Platz für bis zu 4 Personen."
+    },
+    "Consumos y actividades adicionales": {
+      "en": "Extra purchases and activities",
+      "fr": "Consommations et activités supplémentaires",
+      "pt": "Consumos e atividades adicionais",
+      "it": "Consumazioni e attività extra",
+      "de": "Zusätzliche Käufe und Aktivitäten"
+    },
+    "Cueva con agua turquesa en el Sacred River": {
+      "en": "Cave with turquoise water on the Sacred River",
+      "fr": "Grotte aux eaux turquoise de la Sacred River",
+      "pt": "Caverna com água turquesa no Sacred River",
+      "it": "Grotta con acqua turchese nel Sacred River",
+      "de": "Höhle mit türkisfarbenem Wasser im Sacred River"
+    },
+    "Cócteles junto a la cascada": {
+      "en": "Cocktails by the waterfall",
+      "fr": "Cocktails près de la cascade",
+      "pt": "Coquetéis junto à cascata",
+      "it": "Cocktail accanto alla cascata",
+      "de": "Cocktails am Wasserfall"
+    },
+    "De martes a sábado": {
+      "en": "Tuesday to Saturday",
+      "fr": "Du mardi au samedi",
+      "pt": "De terça a sábado",
+      "it": "Dal martedì al sabato",
+      "de": "Dienstag bis Samstag"
+    },
+    "Desde Bayahibe se suman US$100 y desde Miches US$180 por cada grupo de hasta 10 personas, solo en el primer turno.": {
+      "en": "From Bayahibe, US$100 is added, and from Miches US$180, for each group of up to 10 people, first time slot only.",
+      "fr": "Depuis Bayahibe, ajoutez US$100 et depuis Miches US$180 par groupe de 10 personnes maximum, uniquement au premier créneau.",
+      "pt": "De Bayahibe somam-se US$100 e de Miches US$180 por grupo de até 10 pessoas, somente no primeiro turno.",
+      "it": "Da Bayahibe si aggiungono US$100 e da Miches US$180 per ogni gruppo fino a 10 persone, solo nel primo turno.",
+      "de": "Ab Bayahibe kommen US$100 und ab Miches US$180 je Gruppe bis 10 Personen hinzu, nur im ersten Turnus."
+    },
+    "Desde los 3 años. Los niños de 3 a 12 años van siempre acompañados por un adulto.": {
+      "en": "From age 3. Children aged 3 to 12 must always be with an adult.",
+      "fr": "Dès 3 ans. Les enfants de 3 à 12 ans sont toujours accompagnés d’un adulte.",
+      "pt": "A partir dos 3 anos. Crianças de 3 a 12 anos vão sempre acompanhadas por um adulto.",
+      "it": "Dai 3 anni. I bambini dai 3 ai 12 anni sono sempre accompagnati da un adulto.",
+      "de": "Ab 3 Jahren. Kinder von 3 bis 12 Jahren immer in Begleitung eines Erwachsenen."
+    },
+    "Dos buggies de tubos por un camino de tierra": {
+      "en": "Two tube-frame buggies on a dirt road",
+      "fr": "Deux buggys tubulaires sur un chemin de terre",
+      "pt": "Dois buggies tubulares em uma estrada de terra",
+      "it": "Due buggy tubolari su una strada sterrata",
+      "de": "Zwei Rohrrahmen-Buggys auf einem Feldweg"
+    },
+    "Dos personas a caballo por un sendero verde": {
+      "en": "Two people on horseback on a green trail",
+      "fr": "Deux personnes à cheval sur un sentier verdoyant",
+      "pt": "Duas pessoas a cavalo por uma trilha verde",
+      "it": "Due persone a cavallo su un sentiero verde",
+      "de": "Zwei Personen zu Pferd auf einem grünen Weg"
+    },
+    "Dos personas cubiertas de lodo en un buggy": {
+      "en": "Two people covered in mud in a buggy",
+      "fr": "Deux personnes couvertes de boue dans un buggy",
+      "pt": "Duas pessoas cobertas de lama em um buggy",
+      "it": "Due persone coperte di fango in un buggy",
+      "de": "Zwei schlammbedeckte Personen in einem Buggy"
+    },
+    "Dos personas saludan desde un buggy verde": {
+      "en": "Two people waving from a green buggy",
+      "fr": "Deux personnes saluent depuis un buggy vert",
+      "pt": "Duas pessoas acenam de um buggy verde",
+      "it": "Due persone salutano da un buggy verde",
+      "de": "Zwei Personen winken aus einem grünen Buggy"
+    },
+    "Dos todoterrenos cruzan un charco de lodo": {
+      "en": "Two off-road vehicles crossing a mud puddle",
+      "fr": "Deux tout-terrain traversent une flaque de boue",
+      "pt": "Dois off-roads atravessam uma poça de lama",
+      "it": "Due fuoristrada attraversano una pozza di fango",
+      "de": "Zwei Geländefahrzeuge durchqueren eine Schlammpfütze"
+    },
+    "Duración: 3 o 4 horas de navegación": {
+      "en": "Duration: 3 or 4 hours of sailing",
+      "fr": "Durée : 3 ou 4 heures de navigation",
+      "pt": "Duração: 3 ou 4 horas de navegação",
+      "it": "Durata: 3 o 4 ore di navigazione",
+      "de": "Dauer: 3 oder 4 Stunden auf See"
+    },
+    "Duración: 3.5 horas de actividad": {
+      "en": "Duration: 3.5 hours of activity",
+      "fr": "Durée : 3,5 heures d’activité",
+      "pt": "Duração: 3,5 horas de atividade",
+      "it": "Durata: 3,5 ore di attività",
+      "de": "Dauer: 3,5 Stunden Aktivität"
+    },
+    "Duración: desde 3.5 horas; combos desde 4.5 horas": {
+      "en": "Duration: from 3.5 hours; combos from 4.5 hours",
+      "fr": "Durée : dès 3,5 heures ; combos dès 4,5 heures",
+      "pt": "Duração: a partir de 3,5 horas; combos a partir de 4,5 horas",
+      "it": "Durata: da 3,5 ore; combo da 4,5 ore",
+      "de": "Dauer: ab 3,5 Stunden; Kombis ab 4,5 Stunden"
+    },
+    "Durante las actividades todo eso se guarda en un casillero, por seguridad.": {
+      "en": "For safety, all of this stays in a locker during the activities.",
+      "fr": "Par sécurité, tout cela reste dans un casier pendant les activités.",
+      "pt": "Por segurança, tudo isso fica em um armário durante as atividades.",
+      "it": "Per sicurezza, durante le attività tutto questo si lascia in un armadietto.",
+      "de": "Aus Sicherheitsgründen bleibt all das während der Aktivitäten im Schließfach."
+    },
+    "Efectivo o tarjeta para fotografías, propinas y casilleros": {
+      "en": "Cash or card for photos, tips and lockers",
+      "fr": "Espèces ou carte pour les photos, pourboires et casiers",
+      "pt": "Dinheiro ou cartão para fotos, gorjetas e armários",
+      "it": "Contanti o carta per foto, mance e armadietti",
+      "de": "Bargeld oder Karte für Fotos, Trinkgeld und Schließfächer"
+    },
+    "El Sacred River de noche": {
+      "en": "The Sacred River at night",
+      "fr": "La Sacred River de nuit",
+      "pt": "O Sacred River à noite",
+      "it": "Il Sacred River di notte",
+      "de": "Der Sacred River bei Nacht"
+    },
+    "El catamarán navega por la costa de Punta Cana. El transporte de ida y vuelta desde los hoteles de la zona está incluido.": {
+      "en": "The catamaran sails along the Punta Cana coast. Round-trip transport from hotels in the area is included.",
+      "fr": "Le catamaran navigue le long de la côte de Punta Cana. Le transport aller-retour depuis les hôtels de la zone est compris.",
+      "pt": "O catamarã navega pela costa de Punta Cana. O transporte de ida e volta dos hotéis da região está incluído.",
+      "it": "Il catamarano naviga lungo la costa di Punta Cana. Il trasporto andata e ritorno dagli hotel della zona è incluso.",
+      "de": "Der Katamaran fährt entlang der Küste von Punta Cana. Der Hin- und Rücktransfer ab den Hotels der Umgebung ist inbegriffen."
+    },
+    "El catamarán privado es para grupos de 15 personas o más. Si son menos, puedes combinar el catamarán con buggy, Polaris o zip line en su página.": {
+      "en": "The private catamaran is for groups of 15 or more. If there are fewer of you, combine the catamaran with a buggy, Polaris or zip line on their pages.",
+      "fr": "Le catamaran privé est réservé aux groupes de 15 personnes ou plus. Si vous êtes moins, combinez le catamaran avec buggy, Polaris ou tyrolienne sur leur page.",
+      "pt": "O catamarã privado é para grupos de 15 pessoas ou mais. Se forem menos, combine o catamarã com buggy, Polaris ou tirolesa na página de cada um.",
+      "it": "Il catamarano privato è per gruppi di almeno 15 persone. Se siete di meno, potete abbinare il catamarano a buggy, Polaris o zip line nella loro pagina.",
+      "de": "Der private Katamaran ist für Gruppen ab 15 Personen. Sind Sie weniger, können Sie den Katamaran auf der jeweiligen Seite mit Buggy, Polaris oder Zipline kombinieren."
+    },
+    "El circuito de zip line": {
+      "en": "The zip line circuit",
+      "fr": "Le circuit de tyrolienne",
+      "pt": "O circuito de tirolesa",
+      "it": "Il circuito di zip line",
+      "de": "Der Zipline-Parcours"
+    },
+    "El equipo te entrega el material y te explica las normas antes de empezar.": {
+      "en": "The team gives you your gear and explains the rules before you start.",
+      "fr": "L’équipe vous remet le matériel et explique les règles avant de commencer.",
+      "pt": "A equipe entrega o equipamento e explica as regras antes de começar.",
+      "it": "Lo staff ti consegna l’attrezzatura e spiega le regole prima di iniziare.",
+      "de": "Das Team gibt Ihnen die Ausrüstung und erklärt die Regeln, bevor es losgeht."
+    },
+    "El paseo a caballo": {
+      "en": "The horseback ride",
+      "fr": "La balade à cheval",
+      "pt": "O passeio a cavalo",
+      "it": "La passeggiata a cavallo",
+      "de": "Der Ausritt"
+    },
+    "El precio de buggy y Polaris es con 2, 3 o 4 personas por vehículo. Para ir solo se suman US$30 en buggy o US$50 en Polaris.": {
+      "en": "Buggy and Polaris prices are for 2, 3 or 4 people per vehicle. To ride alone, add US$30 for a buggy or US$50 for a Polaris.",
+      "fr": "Les prix buggy et Polaris s’entendent à 2, 3 ou 4 personnes par véhicule. Pour rouler seul, ajoutez US$30 en buggy ou US$50 en Polaris.",
+      "pt": "O preço de buggy e Polaris é com 2, 3 ou 4 pessoas por veículo. Para ir sozinho, somam-se US$30 no buggy ou US$50 no Polaris.",
+      "it": "Il prezzo di buggy e Polaris è con 2, 3 o 4 persone per veicolo. Per andare da soli si aggiungono US$30 in buggy o US$50 in Polaris.",
+      "de": "Die Preise für Buggy und Polaris gelten bei 2, 3 oder 4 Personen pro Fahrzeug. Wer allein fährt, zahlt US$30 (Buggy) oder US$50 (Polaris) mehr."
+    },
+    "El precio es con 2, 3 o 4 personas por vehículo. Para ir solo se suman US$50.": {
+      "en": "The price is for 2, 3 or 4 people per vehicle. To ride alone, add US$50.",
+      "fr": "Le prix s’entend à 2, 3 ou 4 personnes par véhicule. Pour rouler seul, ajoutez US$50.",
+      "pt": "O preço é com 2, 3 ou 4 pessoas por veículo. Para ir sozinho, somam-se US$50.",
+      "it": "Il prezzo è con 2, 3 o 4 persone per veicolo. Per andare da soli si aggiungono US$50.",
+      "de": "Der Preis gilt bei 2, 3 oder 4 Personen pro Fahrzeug. Wer allein fährt, zahlt US$50 mehr."
+    },
+    "El precio es por persona. Al lado ves cuánto se suma por cada combo.": {
+      "en": "Prices are per person. Next to each combo you see how much it adds.",
+      "fr": "Le prix est par personne. À côté, vous voyez le supplément de chaque combo.",
+      "pt": "O preço é por pessoa. Ao lado você vê quanto cada combo acrescenta.",
+      "it": "Il prezzo è a persona. Accanto vedi quanto si aggiunge per ogni combo.",
+      "de": "Der Preis gilt pro Person. Daneben sehen Sie den Aufpreis je Kombi."
+    },
+    "El recorrido en Polaris": {
+      "en": "The Polaris ride",
+      "fr": "Le parcours en Polaris",
+      "pt": "O percurso de Polaris",
+      "it": "Il percorso in Polaris",
+      "de": "Die Polaris-Tour"
+    },
+    "El recorrido en buggy": {
+      "en": "The buggy ride",
+      "fr": "Le parcours en buggy",
+      "pt": "O percurso de buggy",
+      "it": "Il percorso in buggy",
+      "de": "Die Buggy-Tour"
+    },
+    "El regreso es con música, animación y barra libre.": {
+      "en": "Head back with music, entertainment and an open bar.",
+      "fr": "Retour en musique, avec animation et open bar.",
+      "pt": "A volta é com música, animação e open bar.",
+      "it": "Si rientra con musica, animazione e open bar.",
+      "de": "Zurück geht es mit Musik, Unterhaltung und Open Bar."
+    },
+    "El río subterráneo a la luz de las antorchas, una sorpresa en el cenote Blue Lagoon, cena de mar y tierra y barra libre.": {
+      "en": "The underground river by torchlight, a surprise at the Blue Lagoon cenote, a surf and turf dinner and an open bar.",
+      "fr": "La rivière souterraine à la lueur des torches, une surprise au cénote Blue Lagoon, un dîner terre et mer et un open bar.",
+      "pt": "O rio subterrâneo à luz de tochas, uma surpresa no cenote Blue Lagoon, jantar de mar e terra e open bar.",
+      "it": "Il fiume sotterraneo alla luce delle torce, una sorpresa nel cenote Blue Lagoon, cena mare e terra e open bar.",
+      "de": "Der unterirdische Fluss im Fackelschein, eine Überraschung in der Cenote Blue Lagoon, Surf-and-Turf-Dinner und Open Bar."
+    },
+    "Elige tu catamarán": {
+      "en": "Choose your catamaran",
+      "fr": "Choisissez votre catamaran",
+      "pt": "Escolha seu catamarã",
+      "it": "Scegli il tuo catamarano",
+      "de": "Katamaran wählen"
+    },
+    "En Bávaro Adventure Park, en Bávaro, Punta Cana. El transporte de ida y vuelta desde los hoteles de la zona está incluido.": {
+      "en": "At Bávaro Adventure Park in Bávaro, Punta Cana. Round-trip transport from hotels in the area is included.",
+      "fr": "À Bávaro Adventure Park, à Bávaro, Punta Cana. Le transport aller-retour depuis les hôtels de la zone est compris.",
+      "pt": "No Bávaro Adventure Park, em Bávaro, Punta Cana. O transporte de ida e volta dos hotéis da região está incluído.",
+      "it": "Al Bávaro Adventure Park, a Bávaro, Punta Cana. Il trasporto andata e ritorno dagli hotel della zona è incluso.",
+      "de": "Im Bávaro Adventure Park in Bávaro, Punta Cana. Der Hin- und Rücktransfer ab den Hotels der Umgebung ist inbegriffen."
+    },
+    "Equipo de snorkel": {
+      "en": "Snorkel gear",
+      "fr": "Équipement de snorkeling",
+      "pt": "Equipamento de snorkel",
+      "it": "Attrezzatura da snorkeling",
+      "de": "Schnorchelausrüstung"
+    },
+    "Equipo y charla de seguridad": {
+      "en": "Safety gear and briefing",
+      "fr": "Équipement et consignes de sécurité",
+      "pt": "Equipamento e instruções de segurança",
+      "it": "Attrezzatura e istruzioni di sicurezza",
+      "de": "Sicherheitsausrüstung und Einweisung"
+    },
+    "Estatura mínima para buggy, Polaris, zip line y caballo: 1.30 m (4.26 pies).": {
+      "en": "Minimum height for buggy, Polaris, zip line and horseback riding: 1.30 m (4.26 ft).",
+      "fr": "Taille minimale pour buggy, Polaris, tyrolienne et cheval : 1,30 m.",
+      "pt": "Altura mínima para buggy, Polaris, tirolesa e cavalo: 1,30 m.",
+      "it": "Altezza minima per buggy, Polaris, zip line e cavallo: 1,30 m.",
+      "de": "Mindestgröße für Buggy, Polaris, Zipline und Reiten: 1,30 m."
+    },
+    "Estatura mínima: 1.30 m (4.26 pies).": {
+      "en": "Minimum height: 1.30 m (4.26 ft).",
+      "fr": "Taille minimale : 1,30 m.",
+      "pt": "Altura mínima: 1,30 m.",
+      "it": "Altezza minima: 1,30 m.",
+      "de": "Mindestgröße: 1,30 m."
+    },
+    "Este recorrido se hace dentro de Bávaro Adventure Park y pagas por persona, con almuerzo, cenote y piscina incluidos. El que va a Playa Macao se paga por unidad y visita la playa y el Cenote Taíno.": {
+      "en": "This ride takes place inside Bávaro Adventure Park and is priced per person, with lunch, cenote and pool included. The Macao Beach tour is priced per vehicle and visits the beach and the Taíno Cenote.",
+      "fr": "Ce parcours se fait dans Bávaro Adventure Park et se paie par personne, avec déjeuner, cénote et piscine compris. Celui de Playa Macao se paie par véhicule et passe par la plage et le cénote Taíno.",
+      "pt": "Este percurso é dentro do Bávaro Adventure Park e se paga por pessoa, com almoço, cenote e piscina incluídos. O que vai à Playa Macao se paga por veículo e visita a praia e o Cenote Taíno.",
+      "it": "Questo percorso si svolge nel Bávaro Adventure Park e si paga a persona, con pranzo, cenote e piscina inclusi. Quello per Playa Macao si paga a veicolo e visita la spiaggia e il Cenote Taíno.",
+      "de": "Diese Tour findet im Bávaro Adventure Park statt und kostet pro Person, inklusive Mittagessen, Cenote und Pool. Die Tour zur Playa Macao kostet pro Fahrzeug und führt zum Strand und zur Taíno-Cenote."
+    },
+    "Experiencia de noche": {
+      "en": "Night experience",
+      "fr": "Expérience nocturne",
+      "pt": "Experiência noturna",
+      "it": "Esperienza notturna",
+      "de": "Nachterlebnis"
+    },
+    "Fiesta en la selva": {
+      "en": "Jungle party",
+      "fr": "Fête dans la jungle",
+      "pt": "Festa na selva",
+      "it": "Festa nella giungla",
+      "de": "Dschungelparty"
+    },
+    "Fotografías, propinas y recuerdos": {
+      "en": "Photos, tips and souvenirs",
+      "fr": "Photos, pourboires et souvenirs",
+      "pt": "Fotos, gorjetas e lembranças",
+      "it": "Foto, mance e souvenir",
+      "de": "Fotos, Trinkgeld und Souvenirs"
+    },
+    "Full Access con Polaris": {
+      "en": "Full Access with Polaris",
+      "fr": "Full Access avec Polaris",
+      "pt": "Full Access com Polaris",
+      "it": "Full Access con Polaris",
+      "de": "Full Access mit Polaris"
+    },
+    "Full Access con buggy": {
+      "en": "Full Access with buggy",
+      "fr": "Full Access avec buggy",
+      "pt": "Full Access com buggy",
+      "it": "Full Access con buggy",
+      "de": "Full Access mit Buggy"
+    },
+    "Grupo a caballo con cascos amarillos": {
+      "en": "Group on horseback wearing yellow helmets",
+      "fr": "Groupe à cheval avec des casques jaunes",
+      "pt": "Grupo a cavalo com capacetes amarelos",
+      "it": "Gruppo a cavallo con caschi gialli",
+      "de": "Reitergruppe mit gelben Helmen"
+    },
+    "Grupo celebra en la piscina con cascada": {
+      "en": "Group celebrating in the waterfall pool",
+      "fr": "Un groupe fait la fête dans la piscine à cascade",
+      "pt": "Grupo comemora na piscina com cascata",
+      "it": "Gruppo festeggia nella piscina con cascata",
+      "de": "Gruppe feiert im Pool mit Wasserfall"
+    },
+    "Grupo celebra en la proa del catamarán": {
+      "en": "Group celebrating on the catamaran’s bow",
+      "fr": "Un groupe fait la fête à la proue du catamaran",
+      "pt": "Grupo comemora na proa do catamarã",
+      "it": "Gruppo festeggia sulla prua del catamarano",
+      "de": "Gruppe feiert am Bug des Katamarans"
+    },
+    "Grupo con chalecos a la entrada del Sacred River": {
+      "en": "Group in life vests at the Sacred River entrance",
+      "fr": "Groupe en gilets à l’entrée de la Sacred River",
+      "pt": "Grupo de coletes na entrada do Sacred River",
+      "it": "Gruppo con giubbotti all’ingresso del Sacred River",
+      "de": "Gruppe mit Schwimmwesten am Eingang des Sacred River"
+    },
+    "Grupo con chalecos frente a un rostro de piedra iluminado": {
+      "en": "Group in life vests facing an illuminated stone face",
+      "fr": "Groupe en gilets face à un visage de pierre illuminé",
+      "pt": "Grupo de coletes diante de um rosto de pedra iluminado",
+      "it": "Gruppo con giubbotti davanti a un volto di pietra illuminato",
+      "de": "Gruppe mit Schwimmwesten vor einem beleuchteten Steingesicht"
+    },
+    "Grupo en el agua junto a una antorcha": {
+      "en": "Group in the water beside a torch",
+      "fr": "Groupe dans l’eau près d’une torche",
+      "pt": "Grupo na água ao lado de uma tocha",
+      "it": "Gruppo in acqua accanto a una torcia",
+      "de": "Gruppe im Wasser neben einer Fackel"
+    },
+    "Grupo en flotadores junto a una cascada y una cueva": {
+      "en": "Group on tubes beside a waterfall and a cave",
+      "fr": "Groupe en bouée près d’une cascade et d’une grotte",
+      "pt": "Grupo em boias junto a uma cascata e uma caverna",
+      "it": "Gruppo in ciambella accanto a una cascata e una grotta",
+      "de": "Gruppe in Schwimmreifen neben Wasserfall und Höhle"
+    },
+    "Grupo en la piscina iluminada por la noche": {
+      "en": "Group in the illuminated pool at night",
+      "fr": "Groupe dans la piscine illuminée la nuit",
+      "pt": "Grupo na piscina iluminada à noite",
+      "it": "Gruppo nella piscina illuminata di notte",
+      "de": "Gruppe im nachts beleuchteten Pool"
+    },
+    "Grupo entrando a una cueva iluminada": {
+      "en": "Group entering an illuminated cave",
+      "fr": "Groupe entrant dans une grotte illuminée",
+      "pt": "Grupo entrando em uma caverna iluminada",
+      "it": "Gruppo che entra in una grotta illuminata",
+      "de": "Gruppe betritt eine beleuchtete Höhle"
+    },
+    "Hazlo todo con Full Access": {
+      "en": "Do it all with Full Access",
+      "fr": "Faites tout avec Full Access",
+      "pt": "Faça tudo com o Full Access",
+      "it": "Fai tutto con Full Access",
+      "de": "Alles erleben mit Full Access"
+    },
+    "Hombre aterriza en el agua con la zip line": {
+      "en": "Man landing in the water on the zip line",
+      "fr": "Un homme atterrit dans l’eau en tyrolienne",
+      "pt": "Homem aterrissa na água com a tirolesa",
+      "it": "Uomo atterra in acqua con la zip line",
+      "de": "Mann landet mit der Zipline im Wasser"
+    },
+    "Hora de cócteles en la piscina con cascada iluminada.": {
+      "en": "Cocktail hour at the illuminated waterfall pool.",
+      "fr": "Heure des cocktails à la piscine à cascade illuminée.",
+      "pt": "Hora dos coquetéis na piscina com cascata iluminada.",
+      "it": "L’ora dei cocktail nella piscina con cascata illuminata.",
+      "de": "Cocktailstunde am beleuchteten Pool mit Wasserfall."
+    },
+    "Hora de cócteles junto a la piscina con cascada": {
+      "en": "Cocktail hour by the waterfall pool",
+      "fr": "Heure des cocktails près de la piscine à cascade",
+      "pt": "Hora dos coquetéis junto à piscina com cascata",
+      "it": "L’ora dei cocktail accanto alla piscina con cascata",
+      "de": "Cocktailstunde am Pool mit Wasserfall"
+    },
+    "Laberinto": {
+      "en": "Maze",
+      "fr": "Labyrinthe",
+      "pt": "Labirinto",
+      "it": "Labirinto",
+      "de": "Irrgarten"
+    },
+    "Laberinto de setos visto desde el aire": {
+      "en": "Hedge maze seen from above",
+      "fr": "Labyrinthe de haies vu du ciel",
+      "pt": "Labirinto de cerca viva visto do alto",
+      "it": "Labirinto di siepi visto dall’alto",
+      "de": "Heckenlabyrinth aus der Luft"
+    },
+    "Las actividades del paquete que elijas": {
+      "en": "The activities in the package you choose",
+      "fr": "Les activités du forfait choisi",
+      "pt": "As atividades do pacote que você escolher",
+      "it": "Le attività del pacchetto scelto",
+      "de": "Die Aktivitäten des gewählten Pakets"
+    },
+    "Licencia de conducir, si vas a manejar": {
+      "en": "Driver’s license, if you are going to drive",
+      "fr": "Permis de conduire, si vous conduisez",
+      "pt": "Carteira de motorista, se for dirigir",
+      "it": "Patente di guida, se guiderai",
+      "de": "Führerschein, wenn Sie fahren"
+    },
+    "Llegada y charla de seguridad": {
+      "en": "Arrival and safety briefing",
+      "fr": "Arrivée et consignes de sécurité",
+      "pt": "Chegada e instruções de segurança",
+      "it": "Arrivo e istruzioni di sicurezza",
+      "de": "Ankunft und Sicherheitseinweisung"
+    },
+    "Los dos hacen un recorrido todoterreno, así que se elige uno u otro. El Polaris es un todoterreno más grande y cuesta más; el buggy es de tubos y más económico.": {
+      "en": "Both are off-road rides, so you choose one or the other. The Polaris is a larger off-road vehicle and costs more; the buggy has a tube frame and is cheaper.",
+      "fr": "Les deux font un parcours tout-terrain, on choisit donc l’un ou l’autre. Le Polaris est plus grand et plus cher ; le buggy est tubulaire et plus économique.",
+      "pt": "Os dois fazem um percurso off-road, então se escolhe um ou outro. O Polaris é maior e custa mais; o buggy é tubular e mais econômico.",
+      "it": "Entrambi fanno un percorso fuoristrada, quindi si sceglie l’uno o l’altro. Il Polaris è più grande e costa di più; il buggy è tubolare e più economico.",
+      "de": "Beides sind Offroad-Touren, man wählt also eins davon. Der Polaris ist größer und teurer, der Buggy hat einen Rohrrahmen und ist günstiger."
+    },
+    "Los niños de 3 a 12 años van acompañados por un adulto.": {
+      "en": "Children aged 3 to 12 must be with an adult.",
+      "fr": "Les enfants de 3 à 12 ans sont accompagnés d’un adulte.",
+      "pt": "Crianças de 3 a 12 anos vão acompanhadas por um adulto.",
+      "it": "I bambini dai 3 ai 12 anni sono accompagnati da un adulto.",
+      "de": "Kinder von 3 bis 12 Jahren in Begleitung eines Erwachsenen."
+    },
+    "Los niños van acompañados por un adulto.": {
+      "en": "Children must be with an adult.",
+      "fr": "Les enfants sont accompagnés d’un adulte.",
+      "pt": "As crianças vão acompanhadas por um adulto.",
+      "it": "I bambini sono accompagnati da un adulto.",
+      "de": "Kinder in Begleitung eines Erwachsenen."
+    },
+    "Mínimo 15 personas y máximo 70 por reserva.": {
+      "en": "Minimum 15 and maximum 70 people per booking.",
+      "fr": "Minimum 15 et maximum 70 personnes par réservation.",
+      "pt": "Mínimo de 15 e máximo de 70 pessoas por reserva.",
+      "it": "Minimo 15 e massimo 70 persone per prenotazione.",
+      "de": "Mindestens 15 und höchstens 70 Personen pro Buchung."
+    },
+    "Mínimo 15 personas y máximo 70.": {
+      "en": "Minimum 15 people, maximum 70.",
+      "fr": "Minimum 15 personnes, maximum 70.",
+      "pt": "Mínimo de 15 pessoas e máximo de 70.",
+      "it": "Minimo 15 persone, massimo 70.",
+      "de": "Mindestens 15, höchstens 70 Personen."
+    },
+    "Mujer a caballo junto a un dinosaurio de tamaño real": {
+      "en": "Woman on horseback next to a life-size dinosaur",
+      "fr": "Femme à cheval près d’un dinosaure grandeur nature",
+      "pt": "Mulher a cavalo ao lado de um dinossauro em tamanho real",
+      "it": "Donna a cavallo accanto a un dinosauro a grandezza naturale",
+      "de": "Frau zu Pferd neben einem lebensgroßen Dinosaurier"
+    },
+    "Mujer aterriza sonriendo en el agua con la zip line": {
+      "en": "Smiling woman landing in the water on the zip line",
+      "fr": "Une femme souriante atterrit dans l’eau en tyrolienne",
+      "pt": "Mulher aterrissa sorrindo na água com a tirolesa",
+      "it": "Donna atterra sorridente in acqua con la zip line",
+      "de": "Lächelnde Frau landet mit der Zipline im Wasser"
+    },
+    "Mujer con casco en la zip line sobre los árboles": {
+      "en": "Woman in a helmet on the zip line above the trees",
+      "fr": "Femme casquée en tyrolienne au-dessus des arbres",
+      "pt": "Mulher de capacete na tirolesa sobre as árvores",
+      "it": "Donna con casco sulla zip line sopra gli alberi",
+      "de": "Frau mit Helm auf der Zipline über den Bäumen"
+    },
+    "Mujer con los brazos abiertos en un puente colgante": {
+      "en": "Woman with open arms on a hanging bridge",
+      "fr": "Femme les bras ouverts sur un pont suspendu",
+      "pt": "Mulher de braços abertos em uma ponte suspensa",
+      "it": "Donna a braccia aperte su un ponte sospeso",
+      "de": "Frau mit ausgebreiteten Armen auf einer Hängebrücke"
+    },
+    "Mujer en el agua frente a un rostro gigante de piedra": {
+      "en": "Woman in the water in front of a giant stone face",
+      "fr": "Femme dans l’eau devant un visage de pierre géant",
+      "pt": "Mulher na água diante de um rosto gigante de pedra",
+      "it": "Donna in acqua davanti a un volto di pietra gigante",
+      "de": "Frau im Wasser vor einem riesigen Steingesicht"
+    },
+    "Mujer toca el agua al final de la zip line": {
+      "en": "Woman touching the water at the end of the zip line",
+      "fr": "Une femme touche l’eau à la fin de la tyrolienne",
+      "pt": "Mulher toca a água no fim da tirolesa",
+      "it": "Donna tocca l’acqua alla fine della zip line",
+      "de": "Frau berührt am Ende der Zipline das Wasser"
+    },
+    "Música y barra libre a bordo": {
+      "en": "Music and open bar on board",
+      "fr": "Musique et open bar à bord",
+      "pt": "Música e open bar a bordo",
+      "it": "Musica e open bar a bordo",
+      "de": "Musik und Open Bar an Bord"
+    },
+    "Navegación con snorkel, barra libre de bebidas nacionales y aperitivos. Día completo, solo en el primer turno.": {
+      "en": "Sailing with snorkeling, open bar with local drinks and appetizers. Full day, first time slot only.",
+      "fr": "Navigation avec snorkeling, open bar de boissons locales et apéritifs. Journée entière, uniquement au premier créneau.",
+      "pt": "Navegação com snorkel, open bar de bebidas nacionais e aperitivos. Dia inteiro, somente no primeiro turno.",
+      "it": "Navigazione con snorkeling, open bar di bevande locali e stuzzichini. Giornata intera, solo nel primo turno.",
+      "de": "Bootsfahrt mit Schnorcheln, Open Bar mit einheimischen Getränken und Häppchen. Ganztägig, nur im ersten Turnus."
+    },
+    "Navegación por la costa": {
+      "en": "Sailing along the coast",
+      "fr": "Navigation le long de la côte",
+      "pt": "Navegação pela costa",
+      "it": "Navigazione lungo la costa",
+      "de": "Fahrt entlang der Küste"
+    },
+    "No incluye": {
+      "en": "Not included",
+      "fr": "Non compris",
+      "pt": "Não inclui",
+      "it": "Non include",
+      "de": "Nicht inbegriffen"
+    },
+    "No pueden participar menores de 3 años.": {
+      "en": "Children under 3 cannot take part.",
+      "fr": "Les enfants de moins de 3 ans ne peuvent pas participer.",
+      "pt": "Menores de 3 anos não podem participar.",
+      "it": "Non possono partecipare i bambini sotto i 3 anni.",
+      "de": "Kinder unter 3 Jahren können nicht teilnehmen."
+    },
+    "No se recomienda para personas con movilidad reducida.": {
+      "en": "Not recommended for people with reduced mobility.",
+      "fr": "Déconseillé aux personnes à mobilité réduite.",
+      "pt": "Não recomendado para pessoas com mobilidade reduzida.",
+      "it": "Non consigliato a persone con mobilità ridotta.",
+      "de": "Nicht empfohlen für Personen mit eingeschränkter Mobilität."
+    },
+    "No. Es una experiencia de noche completa, con su propio horario, cena y barra libre.": {
+      "en": "No. It is a complete night experience with its own schedule, dinner and open bar.",
+      "fr": "Non. C’est une expérience nocturne complète, avec ses horaires, son dîner et son open bar.",
+      "pt": "Não. É uma experiência noturna completa, com horário próprio, jantar e open bar.",
+      "it": "No. È un’esperienza notturna completa, con orario, cena e open bar propri.",
+      "de": "Nein. Es ist ein komplettes Nachterlebnis mit eigener Uhrzeit, Abendessen und Open Bar."
+    },
+    "Pagas el total en línea al reservar, con tarjeta o PayPal. Te devolvemos el dinero si avisas al menos 24 horas antes de la excursión.": {
+      "en": "You pay the full amount online when booking, by card or PayPal. We refund you if you let us know at least 24 hours before the excursion.",
+      "fr": "Vous payez la totalité en ligne à la réservation, par carte ou PayPal. Nous vous remboursons si vous prévenez au moins 24 heures avant l’excursion.",
+      "pt": "Você paga o total online ao reservar, com cartão ou PayPal. Devolvemos o dinheiro se avisar pelo menos 24 horas antes da excursão.",
+      "it": "Paghi il totale online al momento della prenotazione, con carta o PayPal. Ti rimborsiamo se avvisi almeno 24 ore prima dell’escursione.",
+      "de": "Sie zahlen den Gesamtbetrag online bei der Buchung, per Karte oder PayPal. Bei Absage mindestens 24 Stunden vorher erstatten wir den Betrag."
+    },
+    "Para conducir hay que tener al menos 18 años y licencia de conducir.": {
+      "en": "Drivers must be at least 18 and have a driver’s license.",
+      "fr": "Pour conduire, il faut avoir au moins 18 ans et un permis de conduire.",
+      "pt": "Para dirigir é preciso ter pelo menos 18 anos e carteira de motorista.",
+      "it": "Per guidare bisogna avere almeno 18 anni e la patente.",
+      "de": "Fahrer müssen mindestens 18 Jahre alt sein und einen Führerschein haben."
+    },
+    "Pareja en Polaris con las luces encendidas de noche": {
+      "en": "Couple in a Polaris with headlights on at night",
+      "fr": "Couple en Polaris, phares allumés, de nuit",
+      "pt": "Casal em um Polaris com os faróis acesos à noite",
+      "it": "Coppia in Polaris con i fari accesi di notte",
+      "de": "Paar im Polaris mit eingeschalteten Scheinwerfern bei Nacht"
+    },
+    "Pareja en buggy salpicando lodo": {
+      "en": "Couple in a buggy splashing mud",
+      "fr": "Couple en buggy projetant de la boue",
+      "pt": "Casal de buggy espirrando lama",
+      "it": "Coppia in buggy che schizza fango",
+      "de": "Paar im Buggy, das Schlamm aufspritzt"
+    },
+    "Pareja en el agua dentro de una cueva iluminada": {
+      "en": "Couple in the water inside an illuminated cave",
+      "fr": "Couple dans l’eau d’une grotte illuminée",
+      "pt": "Casal na água dentro de uma caverna iluminada",
+      "it": "Coppia in acqua dentro una grotta illuminata",
+      "de": "Paar im Wasser in einer beleuchteten Höhle"
+    },
+    "Pareja en un todoterreno rojo junto a una pared de roca": {
+      "en": "Couple in a red off-road vehicle beside a rock wall",
+      "fr": "Couple dans un tout-terrain rouge près d’une paroi rocheuse",
+      "pt": "Casal em um off-road vermelho junto a um paredão de rocha",
+      "it": "Coppia in un fuoristrada rosso accanto a una parete di roccia",
+      "de": "Paar in einem roten Geländefahrzeug neben einer Felswand"
+    },
+    "Pareja en una casa típica azul": {
+      "en": "Couple at a traditional blue house",
+      "fr": "Couple devant une maison typique bleue",
+      "pt": "Casal em uma casa típica azul",
+      "it": "Coppia in una casa tipica azzurra",
+      "de": "Paar an einem typischen blauen Haus"
+    },
+    "Parque y mar": {
+      "en": "Park and sea",
+      "fr": "Parc et mer",
+      "pt": "Parque e mar",
+      "it": "Parco e mare",
+      "de": "Park und Meer"
+    },
+    "Paseo a caballo": {
+      "en": "Horseback ride",
+      "fr": "Balade à cheval",
+      "pt": "Passeio a cavalo",
+      "it": "Passeggiata a cavallo",
+      "de": "Ausritt"
+    },
+    "Paseo a caballo en Punta Cana": {
+      "en": "Horseback riding in Punta Cana",
+      "fr": "Balade à cheval à Punta Cana",
+      "pt": "Passeio a cavalo em Punta Cana",
+      "it": "Passeggiata a cavallo a Punta Cana",
+      "de": "Reiten in Punta Cana"
+    },
+    "Paseo a caballo en Punta Cana con cenote y almuerzo | Beditour": {
+      "en": "Horseback riding in Punta Cana with cenote and lunch | Beditour",
+      "fr": "Balade à cheval à Punta Cana avec cénote et déjeuner | Beditour",
+      "pt": "Passeio a cavalo em Punta Cana com cenote e almoço | Beditour",
+      "it": "Passeggiata a cavallo a Punta Cana con cenote e pranzo | Beditour",
+      "de": "Reiten in Punta Cana mit Cenote und Mittagessen | Beditour"
+    },
+    "Paseo a caballo en Punta Cana por senderos naturales, con cenote Blue Lagoon, piscina con cascada, almuerzo dominicano y recogida en tu hotel. Desde US$99.": {
+      "en": "Horseback riding in Punta Cana on nature trails, with the Blue Lagoon cenote, waterfall pool, Dominican lunch and hotel pickup. From US$99.",
+      "fr": "Balade à cheval à Punta Cana sur sentiers naturels, avec cénote Blue Lagoon, piscine à cascade, déjeuner dominicain et transfert depuis l’hôtel. Dès US$99.",
+      "pt": "Passeio a cavalo em Punta Cana por trilhas naturais, com cenote Blue Lagoon, piscina com cascata, almoço dominicano e transporte do hotel. A partir de US$99.",
+      "it": "Passeggiata a cavallo a Punta Cana su sentieri naturali, con cenote Blue Lagoon, piscina con cascata, pranzo dominicano e transfer dall’hotel. Da US$99.",
+      "de": "Reiten in Punta Cana auf Naturwegen, mit Cenote Blue Lagoon, Wasserfall-Pool, dominikanischem Mittagessen und Hotelabholung. Ab US$99."
+    },
+    "Personas flotando en el Sacred River entre paredes de roca": {
+      "en": "People floating in the Sacred River between rock walls",
+      "fr": "Des personnes flottent dans la Sacred River entre des parois rocheuses",
+      "pt": "Pessoas flutuando no Sacred River entre paredões de rocha",
+      "it": "Persone che galleggiano nel Sacred River tra pareti di roccia",
+      "de": "Menschen treiben im Sacred River zwischen Felswänden"
+    },
+    "Peso máximo: 127 kg (280 lb) por persona.": {
+      "en": "Maximum weight: 127 kg (280 lb) per person.",
+      "fr": "Poids maximal : 127 kg par personne.",
+      "pt": "Peso máximo: 127 kg por pessoa.",
+      "it": "Peso massimo: 127 kg a persona.",
+      "de": "Höchstgewicht: 127 kg pro Person."
+    },
+    "Piscina con cascada": {
+      "en": "Waterfall pool",
+      "fr": "Piscine à cascade",
+      "pt": "Piscina com cascata",
+      "it": "Piscina con cascata",
+      "de": "Pool mit Wasserfall"
+    },
+    "Piscina iluminada de azul por la noche": {
+      "en": "Pool lit in blue at night",
+      "fr": "Piscine éclairée en bleu la nuit",
+      "pt": "Piscina iluminada de azul à noite",
+      "it": "Piscina illuminata di blu di notte",
+      "de": "Nachts blau beleuchteter Pool"
+    },
+    "Plato de camarones y carne": {
+      "en": "Plate of shrimp and beef",
+      "fr": "Assiette de crevettes et de viande",
+      "pt": "Prato de camarões e carne",
+      "it": "Piatto di gamberi e carne",
+      "de": "Teller mit Garnelen und Fleisch"
+    },
+    "Playa semivirgen": {
+      "en": "Secluded beach",
+      "fr": "Plage préservée",
+      "pt": "Praia semivirgem",
+      "it": "Spiaggia semivergine",
+      "de": "Naturbelassener Strand"
+    },
+    "Polaris de noche": {
+      "en": "Polaris at night",
+      "fr": "Polaris de nuit",
+      "pt": "Polaris à noite",
+      "it": "Polaris di notte",
+      "de": "Polaris bei Nacht"
+    },
+    "Polaris de noche en Punta Cana": {
+      "en": "Polaris at night in Punta Cana",
+      "fr": "Polaris de nuit à Punta Cana",
+      "pt": "Polaris à noite em Punta Cana",
+      "it": "Polaris di notte a Punta Cana",
+      "de": "Polaris bei Nacht in Punta Cana"
+    },
+    "Polaris de noche en Punta Cana con cena y barra libre | Beditour": {
+      "en": "Punta Cana Polaris night tour with dinner and open bar | Beditour",
+      "fr": "Polaris de nuit à Punta Cana avec dîner et open bar | Beditour",
+      "pt": "Polaris à noite em Punta Cana com jantar e open bar | Beditour",
+      "it": "Polaris di notte a Punta Cana con cena e open bar | Beditour",
+      "de": "Polaris bei Nacht in Punta Cana mit Abendessen und Open Bar | Beditour"
+    },
+    "Polaris de noche en Punta Cana: recorrido por la selva, sorpresa en el cenote, cócteles, cena de mar y tierra y barra libre. De martes a sábado, US$179.": {
+      "en": "Punta Cana Polaris night tour: jungle ride, cenote surprise, cocktails, surf and turf dinner and open bar. Tuesday to Saturday, US$179.",
+      "fr": "Polaris de nuit à Punta Cana : parcours dans la jungle, surprise au cénote, cocktails, dîner terre et mer et open bar. Du mardi au samedi, US$179.",
+      "pt": "Polaris à noite em Punta Cana: percurso pela selva, surpresa no cenote, coquetéis, jantar de mar e terra e open bar. De terça a sábado, US$179.",
+      "it": "Polaris di notte a Punta Cana: percorso nella giungla, sorpresa nel cenote, cocktail, cena mare e terra e open bar. Dal martedì al sabato, US$179.",
+      "de": "Polaris bei Nacht in Punta Cana: Dschungeltour, Überraschung in der Cenote, Cocktails, Surf-and-Turf-Dinner und Open Bar. Dienstag bis Samstag, US$179."
+    },
+    "Polaris en Punta Cana": {
+      "en": "Polaris in Punta Cana",
+      "fr": "Polaris à Punta Cana",
+      "pt": "Polaris em Punta Cana",
+      "it": "Polaris a Punta Cana",
+      "de": "Polaris in Punta Cana"
+    },
+    "Polaris en Punta Cana por la selva, con cenote y almuerzo | Beditour": {
+      "en": "Punta Cana Polaris jungle tour with cenote and lunch | Beditour",
+      "fr": "Polaris à Punta Cana dans la jungle, avec cénote et déjeuner | Beditour",
+      "pt": "Polaris em Punta Cana pela selva, com cenote e almoço | Beditour",
+      "it": "Polaris a Punta Cana nella giungla, con cenote e pranzo | Beditour",
+      "de": "Polaris in Punta Cana durch den Dschungel, mit Cenote und Mittagessen | Beditour"
+    },
+    "Polaris por la selva de noche": {
+      "en": "Polaris through the jungle at night",
+      "fr": "Polaris dans la jungle de nuit",
+      "pt": "Polaris pela selva à noite",
+      "it": "Polaris nella giungla di notte",
+      "de": "Mit dem Polaris nachts durch den Dschungel"
+    },
+    "Polaris, zip line, paseo a caballo, Sacred River y Jungle River. Desde 6.5 horas; primer o segundo turno.": {
+      "en": "Polaris, zip line, horseback ride, Sacred River and Jungle River. From 6.5 hours; first or second time slot.",
+      "fr": "Polaris, tyrolienne, balade à cheval, Sacred River et Jungle River. Dès 6,5 heures ; premier ou deuxième créneau.",
+      "pt": "Polaris, tirolesa, passeio a cavalo, Sacred River e Jungle River. A partir de 6,5 horas; primeiro ou segundo turno.",
+      "it": "Polaris, zip line, passeggiata a cavallo, Sacred River e Jungle River. Da 6,5 ore; primo o secondo turno.",
+      "de": "Polaris, Zipline, Ausritt, Sacred River und Jungle River. Ab 6,5 Stunden; erster oder zweiter Turnus."
+    },
+    "Por la mañana": {
+      "en": "In the morning",
+      "fr": "Le matin",
+      "pt": "Pela manhã",
+      "it": "Al mattino",
+      "de": "Am Vormittag"
+    },
+    "Precio por persona": {
+      "en": "Price per person",
+      "fr": "Prix par personne",
+      "pt": "Preço por pessoa",
+      "it": "Prezzo a persona",
+      "de": "Preis pro Person"
+    },
+    "Precios y combos": {
+      "en": "Prices and combos",
+      "fr": "Prix et combos",
+      "pt": "Preços e combos",
+      "it": "Prezzi e combo",
+      "de": "Preise und Kombis"
+    },
+    "Premium: 4 horas de navegación y barra libre con vino espumoso, whisky, ginebra, vodka, tequila, ron y refrescos": {
+      "en": "Premium: 4 hours of sailing and open bar with sparkling wine, whiskey, gin, vodka, tequila, rum and soft drinks",
+      "fr": "Premium : 4 heures de navigation et open bar avec vin pétillant, whisky, gin, vodka, tequila, rhum et sodas",
+      "pt": "Premium: 4 horas de navegação e open bar com espumante, uísque, gim, vodca, tequila, rum e refrigerantes",
+      "it": "Premium: 4 ore di navigazione e open bar con spumante, whisky, gin, vodka, tequila, rum e bibite",
+      "de": "Premium: 4 Stunden auf See und Open Bar mit Sekt, Whisky, Gin, Wodka, Tequila, Rum und Softdrinks"
+    },
+    "Premium: aperitivos premium, foto de grupo de bienvenida y brindis con vino espumoso": {
+      "en": "Premium: premium appetizers, welcome group photo and a sparkling wine toast",
+      "fr": "Premium : apéritifs premium, photo de groupe de bienvenue et toast au vin pétillant",
+      "pt": "Premium: aperitivos premium, foto de boas-vindas do grupo e brinde com espumante",
+      "it": "Premium: stuzzichini premium, foto di gruppo di benvenuto e brindisi con spumante",
+      "de": "Premium: Premium-Häppchen, Begrüßungs-Gruppenfoto und Anstoßen mit Sekt"
+    },
+    "Protector solar": {
+      "en": "Sunscreen",
+      "fr": "Crème solaire",
+      "pt": "Protetor solar",
+      "it": "Crema solare",
+      "de": "Sonnencreme"
+    },
+    "Prueba café, chocolate, tabaco y mamajuana, y busca la salida del laberinto.": {
+      "en": "Try coffee, chocolate, tobacco and mamajuana, and find your way out of the maze.",
+      "fr": "Goûtez café, chocolat, tabac et mamajuana, et trouvez la sortie du labyrinthe.",
+      "pt": "Prove café, chocolate, tabaco e mamajuana e procure a saída do labirinto.",
+      "it": "Prova caffè, cioccolato, tabacco e mamajuana e cerca l’uscita del labirinto.",
+      "de": "Probieren Sie Kaffee, Schokolade, Tabak und Mamajuana und finden Sie den Weg aus dem Irrgarten."
+    },
+    "Pueblo dominicano con degustación de café, chocolate, tabaco y mamajuana": {
+      "en": "Dominican village with coffee, chocolate, tobacco and mamajuana tasting",
+      "fr": "Village dominicain avec dégustation de café, chocolat, tabac et mamajuana",
+      "pt": "Vila dominicana com degustação de café, chocolate, tabaco e mamajuana",
+      "it": "Villaggio dominicano con degustazione di caffè, cioccolato, tabacco e mamajuana",
+      "de": "Dominikanisches Dorf mit Verkostung von Kaffee, Schokolade, Tabak und Mamajuana"
+    },
+    "Pueblo dominicano y laberinto": {
+      "en": "Dominican village and maze",
+      "fr": "Village dominicain et labyrinthe",
+      "pt": "Vila dominicana e labirinto",
+      "it": "Villaggio dominicano e labirinto",
+      "de": "Dominikanisches Dorf und Irrgarten"
+    },
+    "Puedes unir zip line, paseo a caballo, y Sacred River y Jungle River entre sí, o cualquiera de ellas con buggy o Polaris. Con el Full Access haces las cuatro el mismo día.": {
+      "en": "You can combine zip line, horseback ride, and Sacred River and Jungle River with each other, or any of them with a buggy or Polaris. With Full Access you do all four on the same day.",
+      "fr": "Vous pouvez associer tyrolienne, balade à cheval, et Sacred River et Jungle River entre elles, ou l’une d’elles avec buggy ou Polaris. Avec Full Access, vous faites les quatre le même jour.",
+      "pt": "Você pode unir tirolesa, passeio a cavalo, e Sacred River e Jungle River entre si, ou qualquer uma delas com buggy ou Polaris. Com o Full Access você faz as quatro no mesmo dia.",
+      "it": "Puoi abbinare zip line, passeggiata a cavallo, e Sacred River e Jungle River tra loro, o una di queste con buggy o Polaris. Con Full Access le fai tutte e quattro lo stesso giorno.",
+      "de": "Sie können Zipline, Ausritt sowie Sacred River und Jungle River miteinander kombinieren oder jeweils mit Buggy oder Polaris. Mit Full Access machen Sie alle vier an einem Tag."
+    },
+    "Quitar una persona": {
+      "en": "Remove one person",
+      "fr": "Retirer une personne",
+      "pt": "Remover uma pessoa",
+      "it": "Rimuovi una persona",
+      "de": "Eine Person entfernen"
+    },
+    "Qué no llevar a la actividad": {
+      "en": "What not to take on the activity",
+      "fr": "Ce qu’il ne faut pas emporter pendant l’activité",
+      "pt": "O que não levar para a atividade",
+      "it": "Cosa non portare durante l’attività",
+      "de": "Was Sie nicht zur Aktivität mitnehmen"
+    },
+    "Recogida 10:00 – 11:25 AM": {
+      "en": "Pickup 10:00 – 11:25 AM",
+      "fr": "Prise en charge 10:00 – 11:25 AM",
+      "pt": "Saída do hotel 10:00 – 11:25 AM",
+      "it": "Prelievo 10:00 – 11:25 AM",
+      "de": "Abholung 10:00 – 11:25 AM"
+    },
+    "Recogida 12:00 – 1:25 PM": {
+      "en": "Pickup 12:00 – 1:25 PM",
+      "fr": "Prise en charge 12:00 – 1:25 PM",
+      "pt": "Saída do hotel 12:00 – 1:25 PM",
+      "it": "Prelievo 12:00 – 1:25 PM",
+      "de": "Abholung 12:00 – 1:25 PM"
+    },
+    "Recogida 5:30 PM": {
+      "en": "Pickup 5:30 PM",
+      "fr": "Prise en charge 5:30 PM",
+      "pt": "Saída do hotel 5:30 PM",
+      "it": "Prelievo 5:30 PM",
+      "de": "Abholung 5:30 PM"
+    },
+    "Recogida 7:00 – 8:25 AM": {
+      "en": "Pickup 7:00 – 8:25 AM",
+      "fr": "Prise en charge 7:00 – 8:25 AM",
+      "pt": "Saída do hotel 7:00 – 8:25 AM",
+      "it": "Prelievo 7:00 – 8:25 AM",
+      "de": "Abholung 7:00 – 8:25 AM"
+    },
+    "Recogida a las 5:30 PM. La experiencia es de 6:30 a 10:00 PM.": {
+      "en": "Pickup at 5:30 PM. The experience runs from 6:30 to 10:00 PM.",
+      "fr": "Prise en charge à 5:30 PM. L’expérience a lieu de 6:30 à 10:00 PM.",
+      "pt": "Saída do hotel às 5:30 PM. A experiência é das 6:30 às 10:00 PM.",
+      "it": "Prelievo alle 5:30 PM. L’esperienza va dalle 6:30 alle 10:00 PM.",
+      "de": "Abholung um 5:30 PM. Das Erlebnis dauert von 6:30 bis 10:00 PM."
+    },
+    "Recorre a caballo los senderos de Bávaro Adventure Park y luego descansa en la piscina con cascada.": {
+      "en": "Ride the trails of Bávaro Adventure Park on horseback, then relax in the waterfall pool.",
+      "fr": "Parcourez à cheval les sentiers de Bávaro Adventure Park, puis détendez-vous dans la piscine à cascade.",
+      "pt": "Percorra a cavalo as trilhas do Bávaro Adventure Park e depois descanse na piscina com cascata.",
+      "it": "Percorri a cavallo i sentieri del Bávaro Adventure Park e poi rilassati nella piscina con cascata.",
+      "de": "Reiten Sie über die Wege des Bávaro Adventure Park und entspannen Sie danach im Pool mit Wasserfall."
+    },
+    "Recorre la selva en Polaris cuando cae el sol y quédate a la fiesta: cócteles junto a la cascada, cena de mar y tierra y barra libre.": {
+      "en": "Ride through the jungle in a Polaris after sunset and stay for the party: cocktails by the waterfall, surf and turf dinner and open bar.",
+      "fr": "Traversez la jungle en Polaris à la tombée de la nuit et restez pour la fête : cocktails près de la cascade, dîner terre et mer et open bar.",
+      "pt": "Percorra a selva de Polaris ao cair da noite e fique para a festa: coquetéis junto à cascata, jantar de mar e terra e open bar.",
+      "it": "Attraversa la giungla in Polaris al calar del sole e resta per la festa: cocktail accanto alla cascata, cena mare e terra e open bar.",
+      "de": "Fahren Sie nach Sonnenuntergang im Polaris durch den Dschungel und bleiben Sie zur Party: Cocktails am Wasserfall, Surf-and-Turf-Dinner und Open Bar."
+    },
+    "Recorres 6 líneas, cruzas un puente colgante y sobrevuelas el cenote Blue Lagoon. El cable Mega Splash cierra el circuito aterrizando en el agua.": {
+      "en": "Ride 6 lines, cross a hanging bridge and fly over the Blue Lagoon cenote. The Mega Splash cable ends the circuit with a landing in the water.",
+      "fr": "Vous parcourez 6 lignes, traversez un pont suspendu et survolez le cénote Blue Lagoon. Le câble Mega Splash termine le circuit dans l’eau.",
+      "pt": "Você percorre 6 linhas, atravessa uma ponte suspensa e sobrevoa o cenote Blue Lagoon. O cabo Mega Splash fecha o circuito aterrissando na água.",
+      "it": "Percorri 6 linee, attraversi un ponte sospeso e sorvoli il cenote Blue Lagoon. Il cavo Mega Splash chiude il circuito con l’atterraggio in acqua.",
+      "de": "6 Seile, eine Hängebrücke und ein Flug über die Cenote Blue Lagoon. Das Mega-Splash-Seil beendet den Parcours mit einer Landung im Wasser."
+    },
+    "Regular: 3 horas de navegación, barra libre de bebidas nacionales, nachos y salsas": {
+      "en": "Regular: 3 hours of sailing, open bar with local drinks, nachos and dips",
+      "fr": "Regular : 3 heures de navigation, open bar de boissons locales, nachos et sauces",
+      "pt": "Regular: 3 horas de navegação, open bar de bebidas nacionais, nachos e molhos",
+      "it": "Regular: 3 ore di navigazione, open bar di bevande locali, nachos e salse",
+      "de": "Regular: 3 Stunden auf See, Open Bar mit einheimischen Getränken, Nachos und Dips"
+    },
+    "Ropa ligera y cómoda": {
+      "en": "Light, comfortable clothes",
+      "fr": "Vêtements légers et confortables",
+      "pt": "Roupa leve e confortável",
+      "it": "Abbigliamento leggero e comodo",
+      "de": "Leichte, bequeme Kleidung"
+    },
+    "Ropa ligera y cómoda y calzado deportivo cerrado. No se permiten chanclas durante el paseo.": {
+      "en": "Light, comfortable clothes and closed sports shoes. Flip-flops are not allowed during the ride.",
+      "fr": "Vêtements légers et confortables et chaussures de sport fermées. Les tongs sont interdites pendant la balade.",
+      "pt": "Roupa leve e confortável e calçado esportivo fechado. Não são permitidos chinelos durante o passeio.",
+      "it": "Abbigliamento leggero e comodo e scarpe sportive chiuse. Le infradito non sono ammesse durante la passeggiata.",
+      "de": "Leichte, bequeme Kleidung und geschlossene Sportschuhe. Flip-Flops sind beim Ausritt nicht erlaubt."
+    },
+    "Sacred River de noche": {
+      "en": "Sacred River at night",
+      "fr": "Sacred River de nuit",
+      "pt": "Sacred River à noite",
+      "it": "Sacred River di notte",
+      "de": "Sacred River bei Nacht"
+    },
+    "Sacred River de noche en Punta Cana": {
+      "en": "Sacred River at night in Punta Cana",
+      "fr": "Sacred River de nuit à Punta Cana",
+      "pt": "Sacred River à noite em Punta Cana",
+      "it": "Sacred River di notte a Punta Cana",
+      "de": "Sacred River bei Nacht in Punta Cana"
+    },
+    "Sacred River de noche en Punta Cana con cena incluida | Beditour": {
+      "en": "Sacred River at night in Punta Cana with dinner included | Beditour",
+      "fr": "Sacred River de nuit à Punta Cana, dîner compris | Beditour",
+      "pt": "Sacred River à noite em Punta Cana com jantar incluído | Beditour",
+      "it": "Sacred River di notte a Punta Cana con cena inclusa | Beditour",
+      "de": "Sacred River bei Nacht in Punta Cana inklusive Abendessen | Beditour"
+    },
+    "Sacred River de noche en Punta Cana: río subterráneo con antorchas, sorpresa en el cenote, cena de mar y tierra y barra libre. De martes a sábado, US$179.": {
+      "en": "Sacred River at night in Punta Cana: torchlit underground river, cenote surprise, surf and turf dinner and open bar. Tuesday to Saturday, US$179.",
+      "fr": "Sacred River de nuit à Punta Cana : rivière souterraine aux torches, surprise au cénote, dîner terre et mer et open bar. Du mardi au samedi, US$179.",
+      "pt": "Sacred River à noite em Punta Cana: rio subterrâneo com tochas, surpresa no cenote, jantar de mar e terra e open bar. De terça a sábado, US$179.",
+      "it": "Sacred River di notte a Punta Cana: fiume sotterraneo con torce, sorpresa nel cenote, cena mare e terra e open bar. Dal martedì al sabato, US$179.",
+      "de": "Sacred River bei Nacht in Punta Cana: unterirdischer Fluss mit Fackeln, Überraschung in der Cenote, Surf-and-Turf-Dinner und Open Bar. Dienstag bis Samstag, US$179."
+    },
+    "Sacred River en Punta Cana y Jungle River · Bávaro | Beditour": {
+      "en": "Sacred River Punta Cana and Jungle River · Bávaro | Beditour",
+      "fr": "Sacred River à Punta Cana et Jungle River · Bávaro | Beditour",
+      "pt": "Sacred River em Punta Cana e Jungle River · Bávaro | Beditour",
+      "it": "Sacred River a Punta Cana e Jungle River · Bávaro | Beditour",
+      "de": "Sacred River in Punta Cana und Jungle River · Bávaro | Beditour"
+    },
+    "Sacred River en Punta Cana: nada entre paredes de roca, flota por el Jungle River y báñate en el cenote Blue Lagoon. Almuerzo y recogida. Desde US$99.": {
+      "en": "Sacred River in Punta Cana: swim between rock walls, float down the Jungle River and bathe in the Blue Lagoon cenote. Lunch and pickup. From US$99.",
+      "fr": "Sacred River à Punta Cana : nagez entre des parois rocheuses, flottez sur la Jungle River et baignez-vous dans le cénote Blue Lagoon. Déjeuner et transfert. Dès US$99.",
+      "pt": "Sacred River em Punta Cana: nade entre paredões de rocha, flutue pelo Jungle River e mergulhe no cenote Blue Lagoon. Almoço e transporte. A partir de US$99.",
+      "it": "Sacred River a Punta Cana: nuota tra pareti di roccia, galleggia sul Jungle River e fai il bagno nel cenote Blue Lagoon. Pranzo e transfer. Da US$99.",
+      "de": "Sacred River in Punta Cana: zwischen Felswänden schwimmen, auf dem Jungle River treiben und in der Cenote Blue Lagoon baden. Mittagessen und Abholung. Ab US$99."
+    },
+    "Sacred River y Jungle River": {
+      "en": "Sacred River and Jungle River",
+      "fr": "Sacred River et Jungle River",
+      "pt": "Sacred River e Jungle River",
+      "it": "Sacred River e Jungle River",
+      "de": "Sacred River und Jungle River"
+    },
+    "Sacred River y Jungle River en Punta Cana": {
+      "en": "Sacred River and Jungle River in Punta Cana",
+      "fr": "Sacred River et Jungle River à Punta Cana",
+      "pt": "Sacred River e Jungle River em Punta Cana",
+      "it": "Sacred River e Jungle River a Punta Cana",
+      "de": "Sacred River und Jungle River in Punta Cana"
+    },
+    "Sacred River, Jungle River y catamarán": {
+      "en": "Sacred River, Jungle River and catamaran",
+      "fr": "Sacred River, Jungle River et catamaran",
+      "pt": "Sacred River, Jungle River e catamarã",
+      "it": "Sacred River, Jungle River e catamarano",
+      "de": "Sacred River, Jungle River und Katamaran"
+    },
+    "Sale por la mañana: 3 horas de navegación el regular y 4 horas el premium.": {
+      "en": "Departs in the morning: 3 hours of sailing for regular and 4 hours for premium.",
+      "fr": "Départ le matin : 3 heures de navigation en regular et 4 heures en premium.",
+      "pt": "Sai pela manhã: 3 horas de navegação no regular e 4 horas no premium.",
+      "it": "Parte al mattino: 3 ore di navigazione per il regular e 4 ore per il premium.",
+      "de": "Start am Vormittag: 3 Stunden auf See bei Regular, 4 Stunden bei Premium."
+    },
+    "Sale solo por la mañana.": {
+      "en": "Morning departures only.",
+      "fr": "Départ uniquement le matin.",
+      "pt": "Sai somente pela manhã.",
+      "it": "Parte solo al mattino.",
+      "de": "Nur vormittags."
+    },
+    "Sales por la ruta privada entre bosque y vegetación, y llegas a la pista todoterreno en una antigua mina. En cada buggy caben hasta 4 personas.": {
+      "en": "Set off on the private trail through forest and greenery and reach the off-road track in an old quarry. Each buggy seats up to 4 people.",
+      "fr": "Vous partez sur le parcours privé entre forêt et végétation jusqu’à la piste tout-terrain d’une ancienne mine. Chaque buggy accueille jusqu’à 4 personnes.",
+      "pt": "Você sai pela rota privada entre mata e vegetação e chega à pista off-road em uma antiga mina. Cada buggy leva até 4 pessoas.",
+      "it": "Parti sul percorso privato tra bosco e vegetazione e arrivi alla pista fuoristrada in una vecchia miniera. Ogni buggy porta fino a 4 persone.",
+      "de": "Es geht über die private Strecke durch Wald und Grün bis zur Offroad-Piste in einer alten Mine. Jeder Buggy bietet Platz für bis zu 4 Personen."
+    },
+    "Seis líneas, un puente colgante y un cable final que termina en el agua.": {
+      "en": "Six lines, a hanging bridge and a final cable that ends in the water.",
+      "fr": "Six lignes, un pont suspendu et un dernier câble qui finit dans l’eau.",
+      "pt": "Seis linhas, uma ponte suspensa e um cabo final que termina na água.",
+      "it": "Sei linee, un ponte sospeso e un cavo finale che termina in acqua.",
+      "de": "Sechs Seile, eine Hängebrücke und ein letztes Seil, das im Wasser endet."
+    },
+    "Seis líneas, un puente colgante y un vuelo sobre el cenote Blue Lagoon. El último cable, el Mega Splash, termina en el agua.": {
+      "en": "Six lines, a hanging bridge and a flight over the Blue Lagoon cenote. The last cable, the Mega Splash, ends in the water.",
+      "fr": "Six lignes, un pont suspendu et un vol au-dessus du cénote Blue Lagoon. Le dernier câble, le Mega Splash, finit dans l’eau.",
+      "pt": "Seis linhas, uma ponte suspensa e um voo sobre o cenote Blue Lagoon. O último cabo, o Mega Splash, termina na água.",
+      "it": "Sei linee, un ponte sospeso e un volo sul cenote Blue Lagoon. L’ultimo cavo, il Mega Splash, termina in acqua.",
+      "de": "Sechs Seile, eine Hängebrücke und ein Flug über die Cenote Blue Lagoon. Das letzte Seil, der Mega Splash, endet im Wasser."
+    },
+    "Snorkel en aguas cristalinas": {
+      "en": "Snorkeling in clear waters",
+      "fr": "Snorkeling en eaux cristallines",
+      "pt": "Snorkel em águas cristalinas",
+      "it": "Snorkeling in acque cristalline",
+      "de": "Schnorcheln in klarem Wasser"
+    },
+    "Solo Buggy VIP": {
+      "en": "Buggy VIP only",
+      "fr": "Buggy VIP seul",
+      "pt": "Só Buggy VIP",
+      "it": "Solo Buggy VIP",
+      "de": "Nur Buggy VIP"
+    },
+    "Solo Paseo a caballo": {
+      "en": "Horseback ride only",
+      "fr": "Balade à cheval seule",
+      "pt": "Só passeio a cavalo",
+      "it": "Solo passeggiata a cavallo",
+      "de": "Nur Ausritt"
+    },
+    "Solo Polaris VIP": {
+      "en": "Polaris VIP only",
+      "fr": "Polaris VIP seul",
+      "pt": "Só Polaris VIP",
+      "it": "Solo Polaris VIP",
+      "de": "Nur Polaris VIP"
+    },
+    "Solo Sacred River y Jungle River": {
+      "en": "Sacred River and Jungle River only",
+      "fr": "Sacred River et Jungle River seuls",
+      "pt": "Só Sacred River e Jungle River",
+      "it": "Solo Sacred River e Jungle River",
+      "de": "Nur Sacred River und Jungle River"
+    },
+    "Solo Zip Line": {
+      "en": "Zip Line only",
+      "fr": "Tyrolienne seule",
+      "pt": "Só Zip Line",
+      "it": "Solo Zip Line",
+      "de": "Nur Zipline"
+    },
+    "Sombreros y gorras": {
+      "en": "Hats and caps",
+      "fr": "Chapeaux et casquettes",
+      "pt": "Chapéus e bonés",
+      "it": "Cappelli e berretti",
+      "de": "Hüte und Mützen"
+    },
+    "Sorpresa en el cenote Blue Lagoon": {
+      "en": "Surprise at the Blue Lagoon cenote",
+      "fr": "Surprise au cénote Blue Lagoon",
+      "pt": "Surpresa no cenote Blue Lagoon",
+      "it": "Sorpresa nel cenote Blue Lagoon",
+      "de": "Überraschung in der Cenote Blue Lagoon"
+    },
+    "Sube a un todoterreno en Bávaro Adventure Park, recorre la ruta de la selva y refréscate en el cenote Blue Lagoon.": {
+      "en": "Get into an off-road vehicle at Bávaro Adventure Park, ride the jungle trail and cool off in the Blue Lagoon cenote.",
+      "fr": "Montez dans un tout-terrain à Bávaro Adventure Park, parcourez la jungle et rafraîchissez-vous dans le cénote Blue Lagoon.",
+      "pt": "Suba em um off-road no Bávaro Adventure Park, percorra a rota da selva e refresque-se no cenote Blue Lagoon.",
+      "it": "Sali su un fuoristrada al Bávaro Adventure Park, percorri la giungla e rinfrescati nel cenote Blue Lagoon.",
+      "de": "Steigen Sie im Bávaro Adventure Park in ein Geländefahrzeug, fahren Sie durch den Dschungel und erfrischen Sie sich in der Cenote Blue Lagoon."
+    },
+    "Sí, acompañados de un adulto durante las actividades. La estatura mínima de 1.30 m es para buggy, Polaris, zip line y caballo.": {
+      "en": "Yes, with an adult during the activities. The 1.30 m (4.26 ft) minimum height is for buggy, Polaris, zip line and horseback riding.",
+      "fr": "Oui, accompagnés d’un adulte pendant les activités. La taille minimale de 1,30 m concerne le buggy, le Polaris, la tyrolienne et le cheval.",
+      "pt": "Sim, acompanhadas de um adulto durante as atividades. A altura mínima de 1,30 m é para buggy, Polaris, tirolesa e cavalo.",
+      "it": "Sì, accompagnati da un adulto durante le attività. L’altezza minima di 1,30 m vale per buggy, Polaris, zip line e cavallo.",
+      "de": "Ja, in Begleitung eines Erwachsenen. Die Mindestgröße von 1,30 m gilt für Buggy, Polaris, Zipline und Reiten."
+    },
+    "Sí. El último cable termina en el agua, así que ven con el traje de baño puesto y trae una toalla.": {
+      "en": "Yes. The last cable ends in the water, so come with your swimsuit on and bring a towel.",
+      "fr": "Oui. Le dernier câble finit dans l’eau : venez en maillot de bain et apportez une serviette.",
+      "pt": "Sim. O último cabo termina na água, então venha com roupa de banho e traga uma toalha.",
+      "it": "Sì. L’ultimo cavo termina in acqua, quindi vieni già in costume e porta un asciugamano.",
+      "de": "Ja. Das letzte Seil endet im Wasser. Kommen Sie also in Badekleidung und bringen Sie ein Handtuch mit."
+    },
+    "Te confirmamos la hora de recogida por WhatsApp.": {
+      "en": "We will confirm your pickup time by WhatsApp.",
+      "fr": "Nous vous confirmons l’heure de prise en charge par WhatsApp.",
+      "pt": "Confirmamos o horário de saída do hotel pelo WhatsApp.",
+      "it": "Ti confermiamo l’orario di prelievo via WhatsApp.",
+      "de": "Wir bestätigen Ihre Abholzeit per WhatsApp."
+    },
+    "Te deslizas por el río subterráneo iluminado con antorchas, con chaleco salvavidas.": {
+      "en": "Glide along the torchlit underground river wearing a life vest.",
+      "fr": "Vous glissez sur la rivière souterraine éclairée aux torches, avec un gilet de sauvetage.",
+      "pt": "Você desliza pelo rio subterrâneo iluminado por tochas, com colete salva-vidas.",
+      "it": "Scivoli lungo il fiume sotterraneo illuminato dalle torce, con giubbotto di salvataggio.",
+      "de": "Mit Schwimmweste gleiten Sie durch den von Fackeln erleuchteten unterirdischen Fluss."
+    },
+    "Te llevamos de regreso a tu hotel.": {
+      "en": "We take you back to your hotel.",
+      "fr": "Nous vous ramenons à votre hôtel.",
+      "pt": "Levamos você de volta ao hotel.",
+      "it": "Ti riportiamo in hotel.",
+      "de": "Wir bringen Sie zurück zum Hotel."
+    },
+    "Te recogemos en tu hotel por la mañana y vamos al catamarán.": {
+      "en": "We pick you up at your hotel in the morning and head to the catamaran.",
+      "fr": "Nous venons vous chercher à l’hôtel le matin et partons vers le catamaran.",
+      "pt": "Buscamos você no hotel pela manhã e vamos ao catamarã.",
+      "it": "Ti veniamo a prendere in hotel al mattino e andiamo al catamarano.",
+      "de": "Wir holen Sie morgens am Hotel ab und fahren zum Katamaran."
+    },
+    "Te recogemos en tu hotel y vamos a Bávaro Adventure Park.": {
+      "en": "We pick you up at your hotel and head to Bávaro Adventure Park.",
+      "fr": "Nous venons vous chercher à l’hôtel et partons vers Bávaro Adventure Park.",
+      "pt": "Buscamos você no hotel e vamos ao Bávaro Adventure Park.",
+      "it": "Ti veniamo a prendere in hotel e andiamo al Bávaro Adventure Park.",
+      "de": "Wir holen Sie am Hotel ab und fahren zum Bávaro Adventure Park."
+    },
+    "Teléfonos celulares y cámaras": {
+      "en": "Cell phones and cameras",
+      "fr": "Téléphones portables et appareils photo",
+      "pt": "Celulares e câmeras",
+      "it": "Cellulari e fotocamere",
+      "de": "Handys und Kameras"
+    },
+    "Tiempo para nadar y refrescarte en el cenote, rodeado de vegetación.": {
+      "en": "Time to swim and cool off in the cenote, surrounded by greenery.",
+      "fr": "Du temps pour nager et vous rafraîchir dans le cénote, entouré de végétation.",
+      "pt": "Tempo para nadar e se refrescar no cenote, cercado de vegetação.",
+      "it": "Tempo per nuotare e rinfrescarti nel cenote, circondato dalla vegetazione.",
+      "de": "Zeit zum Schwimmen und Abkühlen in der von Grün umgebenen Cenote."
+    },
+    "Todoterreno negro en una pista de tierra": {
+      "en": "Black off-road vehicle on a dirt track",
+      "fr": "Tout-terrain noir sur une piste en terre",
+      "pt": "Off-road preto em uma pista de terra",
+      "it": "Fuoristrada nero su una pista sterrata",
+      "de": "Schwarzes Geländefahrzeug auf einer Sandpiste"
+    },
+    "Transporte de ida y vuelta desde tu hotel": {
+      "en": "Round-trip transport from your hotel",
+      "fr": "Transport aller-retour depuis votre hôtel",
+      "pt": "Transporte de ida e volta do seu hotel",
+      "it": "Trasporto andata e ritorno dal tuo hotel",
+      "de": "Hin- und Rücktransfer ab Ihrem Hotel"
+    },
+    "Traslado, cena de mar y tierra y barra libre incluidos.": {
+      "en": "Transport, surf and turf dinner and open bar included.",
+      "fr": "Transfert, dîner terre et mer et open bar compris.",
+      "pt": "Transporte, jantar de mar e terra e open bar incluídos.",
+      "it": "Trasporto, cena mare e terra e open bar inclusi.",
+      "de": "Transfer, Surf-and-Turf-Dinner und Open Bar inbegriffen."
+    },
+    "Tres personas con chaleco en el agua turquesa": {
+      "en": "Three people in life vests in turquoise water",
+      "fr": "Trois personnes en gilet dans l’eau turquoise",
+      "pt": "Três pessoas de colete na água turquesa",
+      "it": "Tre persone con giubbotto nell’acqua turchese",
+      "de": "Drei Personen mit Schwimmweste im türkisfarbenen Wasser"
+    },
+    "Tres turnos diarios. Con un combo se añaden las otras actividades que elijas. El orden puede cambiar según el turno.": {
+      "en": "Three daily time slots. With a combo, the other activities you choose are added. The order may change depending on the slot.",
+      "fr": "Trois créneaux par jour. Avec un combo, les autres activités choisies s’ajoutent. L’ordre peut changer selon le créneau.",
+      "pt": "Três turnos por dia. Com um combo, somam-se as outras atividades que você escolher. A ordem pode mudar conforme o turno.",
+      "it": "Tre turni al giorno. Con una combo si aggiungono le altre attività scelte. L’ordine può cambiare in base al turno.",
+      "de": "Drei Turnusse täglich. Bei einer Kombi kommen die weiteren gewählten Aktivitäten hinzu. Die Reihenfolge kann je nach Turnus variieren."
+    },
+    "Tu código de reserva": {
+      "en": "Your booking code",
+      "fr": "Votre code de réservation",
+      "pt": "Seu código de reserva",
+      "it": "Il tuo codice di prenotazione",
+      "de": "Ihr Buchungscode"
+    },
+    "Tu experiencia": {
+      "en": "Your experience",
+      "fr": "Votre expérience",
+      "pt": "Sua experiência",
+      "it": "La tua esperienza",
+      "de": "Ihr Erlebnis"
+    },
+    "Un catamarán solo para tu grupo por la costa de Punta Cana, con snorkel, parada en una playa semivirgen y barra libre.": {
+      "en": "A catamaran just for your group along the Punta Cana coast, with snorkeling, a stop at a secluded beach and an open bar.",
+      "fr": "Un catamaran rien que pour votre groupe le long de la côte de Punta Cana, avec snorkeling, arrêt sur une plage préservée et open bar.",
+      "pt": "Um catamarã só para o seu grupo pela costa de Punta Cana, com snorkel, parada em uma praia semivirgem e open bar.",
+      "it": "Un catamarano solo per il tuo gruppo lungo la costa di Punta Cana, con snorkeling, sosta in una spiaggia semivergine e open bar.",
+      "de": "Ein Katamaran nur für Ihre Gruppe entlang der Küste von Punta Cana, mit Schnorcheln, Stopp an einem naturbelassenen Strand und Open Bar."
+    },
+    "Un día de agua en Bávaro Adventure Park: el Sacred River entre paredes de roca, el Jungle River en flotador y el cenote Blue Lagoon.": {
+      "en": "A day in the water at Bávaro Adventure Park: the Sacred River between rock walls, tubing on the Jungle River and the Blue Lagoon cenote.",
+      "fr": "Une journée dans l’eau à Bávaro Adventure Park : la Sacred River entre parois rocheuses, la Jungle River en bouée et le cénote Blue Lagoon.",
+      "pt": "Um dia de água no Bávaro Adventure Park: o Sacred River entre paredões de rocha, o Jungle River de boia e o cenote Blue Lagoon.",
+      "it": "Una giornata in acqua al Bávaro Adventure Park: il Sacred River tra pareti di roccia, il Jungle River in ciambella e il cenote Blue Lagoon.",
+      "de": "Ein Tag im Wasser im Bávaro Adventure Park: der Sacred River zwischen Felswänden, der Jungle River im Schwimmreifen und die Cenote Blue Lagoon."
+    },
+    "Un paseo guiado por senderos rodeados de naturaleza.": {
+      "en": "A guided ride along trails surrounded by nature.",
+      "fr": "Une balade guidée sur des sentiers en pleine nature.",
+      "pt": "Um passeio guiado por trilhas cercadas de natureza.",
+      "it": "Una passeggiata guidata lungo sentieri immersi nella natura.",
+      "de": "Ein geführter Ausritt auf naturnahen Wegen."
+    },
+    "Un río entre paredes de roca y un paseo en flotador entre cortinas de agua.": {
+      "en": "A river between rock walls and a tube ride past curtains of water.",
+      "fr": "Une rivière entre parois rocheuses et une descente en bouée entre rideaux d’eau.",
+      "pt": "Um rio entre paredões de rocha e um passeio de boia entre cortinas de água.",
+      "it": "Un fiume tra pareti di roccia e un giro in ciambella tra cortine d’acqua.",
+      "de": "Ein Fluss zwischen Felswänden und eine Fahrt im Schwimmreifen durch Wasservorhänge."
+    },
+    "Un todoterreno Polaris o Can-Am por la ruta de la selva y la pista todoterreno.": {
+      "en": "A Polaris or Can-Am along the jungle trail and the off-road track.",
+      "fr": "Un Polaris ou un Can-Am sur le parcours de la jungle et la piste tout-terrain.",
+      "pt": "Um Polaris ou Can-Am pela rota da selva e pela pista off-road.",
+      "it": "Un Polaris o Can-Am sul percorso della giungla e sulla pista fuoristrada.",
+      "de": "Ein Polaris oder Can-Am auf der Dschungelstrecke und der Offroad-Piste."
+    },
+    "Una experiencia especial en el cenote, ya de noche.": {
+      "en": "A special experience at the cenote after dark.",
+      "fr": "Une expérience spéciale au cénote, à la nuit tombée.",
+      "pt": "Uma experiência especial no cenote, já de noite.",
+      "it": "Un’esperienza speciale nel cenote, ormai di notte.",
+      "de": "Ein besonderes Erlebnis in der Cenote nach Einbruch der Dunkelheit."
+    },
+    "Una muda de ropa seca": {
+      "en": "A change of dry clothes",
+      "fr": "Des vêtements secs de rechange",
+      "pt": "Uma muda de roupa seca",
+      "it": "Un cambio di vestiti asciutti",
+      "de": "Trockene Wechselkleidung"
+    },
+    "Una parada para bañarte y descansar en la playa.": {
+      "en": "A stop to swim and relax on the beach.",
+      "fr": "Un arrêt pour vous baigner et vous reposer sur la plage.",
+      "pt": "Uma parada para nadar e descansar na praia.",
+      "it": "Una sosta per fare il bagno e rilassarti in spiaggia.",
+      "de": "Ein Stopp zum Baden und Ausruhen am Strand."
+    },
+    "Visita a una playa semivirgen": {
+      "en": "Visit to a secluded beach",
+      "fr": "Visite d’une plage préservée",
+      "pt": "Visita a uma praia semivirgem",
+      "it": "Visita a una spiaggia semivergine",
+      "de": "Besuch eines naturbelassenen Strandes"
+    },
+    "Visitantes prueban productos dominicanos": {
+      "en": "Visitors trying Dominican products",
+      "fr": "Des visiteurs goûtent des produits dominicains",
+      "pt": "Visitantes provam produtos dominicanos",
+      "it": "Visitatori provano prodotti dominicani",
+      "de": "Besucher probieren dominikanische Produkte"
+    },
+    "Zarpas con tu grupo por la costa de Punta Cana, con música y animación a bordo.": {
+      "en": "Set sail with your group along the Punta Cana coast, with music and entertainment on board.",
+      "fr": "Vous prenez la mer avec votre groupe le long de la côte de Punta Cana, avec musique et animation à bord.",
+      "pt": "Você zarpa com seu grupo pela costa de Punta Cana, com música e animação a bordo.",
+      "it": "Salpi con il tuo gruppo lungo la costa di Punta Cana, con musica e animazione a bordo.",
+      "de": "Mit Ihrer Gruppe geht es entlang der Küste von Punta Cana, mit Musik und Unterhaltung an Bord."
+    },
+    "Zip Line y catamarán": {
+      "en": "Zip Line and catamaran",
+      "fr": "Tyrolienne et catamaran",
+      "pt": "Zip Line e catamarã",
+      "it": "Zip Line e catamarano",
+      "de": "Zipline und Katamaran"
+    },
+    "Zip line en Punta Cana": {
+      "en": "Zip line in Punta Cana",
+      "fr": "Tyrolienne à Punta Cana",
+      "pt": "Tirolesa em Punta Cana",
+      "it": "Zip line a Punta Cana",
+      "de": "Zipline in Punta Cana"
+    },
+    "Zip line en Punta Cana con 6 líneas, puente colgante, vuelo sobre un cenote y un cable final que aterriza en el agua. Almuerzo y recogida. Desde US$99.": {
+      "en": "Punta Cana zip line with 6 lines, a hanging bridge, a flight over a cenote and a final cable that lands in the water. Lunch and pickup. From US$99.",
+      "fr": "Tyrolienne à Punta Cana avec 6 lignes, pont suspendu, vol au-dessus d’un cénote et dernier câble qui finit dans l’eau. Déjeuner et transfert. Dès US$99.",
+      "pt": "Tirolesa em Punta Cana com 6 linhas, ponte suspensa, voo sobre um cenote e um cabo final que aterrissa na água. Almoço e transporte. A partir de US$99.",
+      "it": "Zip line a Punta Cana con 6 linee, ponte sospeso, volo su un cenote e un cavo finale che atterra in acqua. Pranzo e transfer. Da US$99.",
+      "de": "Zipline in Punta Cana mit 6 Seilen, Hängebrücke, Flug über eine Cenote und einem letzten Seil mit Landung im Wasser. Mittagessen und Abholung. Ab US$99."
+    },
+    "Zip line en Punta Cana con caída al agua · Mega Splash | Beditour": {
+      "en": "Punta Cana zip line with a water landing · Mega Splash | Beditour",
+      "fr": "Tyrolienne à Punta Cana avec arrivée dans l’eau · Mega Splash | Beditour",
+      "pt": "Tirolesa em Punta Cana com queda na água · Mega Splash | Beditour",
+      "it": "Zip line a Punta Cana con tuffo in acqua · Mega Splash | Beditour",
+      "de": "Zipline in Punta Cana mit Wasserlandung · Mega Splash | Beditour"
+    },
+    "por persona": {
+      "en": "per person",
+      "fr": "par personne",
+      "pt": "por pessoa",
+      "it": "a persona",
+      "de": "pro Person"
+    },
+    "¿Alguien quiere ir solo en su vehículo?": {
+      "en": "Does anyone want to ride alone in their vehicle?",
+      "fr": "Quelqu’un veut-il rouler seul dans son véhicule ?",
+      "pt": "Alguém quer ir sozinho no veículo?",
+      "it": "Qualcuno vuole andare da solo nel veicolo?",
+      "de": "Möchte jemand allein im Fahrzeug fahren?"
+    },
+    "¿Buggy o Polaris?": {
+      "en": "Buggy or Polaris?",
+      "fr": "Buggy ou Polaris ?",
+      "pt": "Buggy ou Polaris?",
+      "it": "Buggy o Polaris?",
+      "de": "Buggy oder Polaris?"
+    },
+    "¿Cuándo se paga?": {
+      "en": "When do I pay?",
+      "fr": "Quand paie-t-on ?",
+      "pt": "Quando se paga?",
+      "it": "Quando si paga?",
+      "de": "Wann wird bezahlt?"
+    },
+    "¿Cuántas personas van?": {
+      "en": "How many people are going?",
+      "fr": "Combien de personnes y vont ?",
+      "pt": "Quantas pessoas vão?",
+      "it": "Quante persone vanno?",
+      "de": "Wie viele Personen kommen mit?"
+    },
+    "¿Desde qué edad se puede ir?": {
+      "en": "What is the minimum age?",
+      "fr": "À partir de quel âge peut-on y aller ?",
+      "pt": "A partir de que idade se pode ir?",
+      "it": "Da che età si può partecipare?",
+      "de": "Ab welchem Alter kann man mitmachen?"
+    },
+    "¿Dónde se hace la actividad?": {
+      "en": "Where does the activity take place?",
+      "fr": "Où se déroule l’activité ?",
+      "pt": "Onde se faz a atividade?",
+      "it": "Dove si svolge l’attività?",
+      "de": "Wo findet die Aktivität statt?"
+    },
+    "¿En qué se diferencia del buggy a Playa Macao?": {
+      "en": "How is it different from the Macao Beach buggy tour?",
+      "fr": "Quelle différence avec le buggy à Playa Macao ?",
+      "pt": "Qual a diferença do buggy à Playa Macao?",
+      "it": "In cosa è diverso dal buggy a Playa Macao?",
+      "de": "Was ist der Unterschied zur Buggy-Tour zur Playa Macao?"
+    },
+    "¿Me voy a mojar en la zip line?": {
+      "en": "Will I get wet on the zip line?",
+      "fr": "Vais-je me mouiller sur la tyrolienne ?",
+      "pt": "Vou me molhar na tirolesa?",
+      "it": "Mi bagnerò sulla zip line?",
+      "de": "Werde ich auf der Zipline nass?"
+    },
+    "¿Pueden ir niños al Sacred River?": {
+      "en": "Can children go to the Sacred River?",
+      "fr": "Les enfants peuvent-ils aller à la Sacred River ?",
+      "pt": "Crianças podem ir ao Sacred River?",
+      "it": "I bambini possono andare al Sacred River?",
+      "de": "Können Kinder zum Sacred River mitkommen?"
+    },
+    "¿Puedo reservar el catamarán para una pareja?": {
+      "en": "Can I book the catamaran for a couple?",
+      "fr": "Puis-je réserver le catamaran pour un couple ?",
+      "pt": "Posso reservar o catamarã para um casal?",
+      "it": "Posso prenotare il catamarano per una coppia?",
+      "de": "Kann ich den Katamaran für ein Paar buchen?"
+    },
+    "¿Qué actividades se pueden combinar?": {
+      "en": "Which activities can be combined?",
+      "fr": "Quelles activités peut-on combiner ?",
+      "pt": "Quais atividades podem ser combinadas?",
+      "it": "Quali attività si possono abbinare?",
+      "de": "Welche Aktivitäten lassen sich kombinieren?"
+    },
+    "¿Qué ropa conviene para montar a caballo?": {
+      "en": "What should I wear for horseback riding?",
+      "fr": "Quelle tenue pour monter à cheval ?",
+      "pt": "Que roupa usar para andar a cavalo?",
+      "it": "Come vestirsi per andare a cavallo?",
+      "de": "Was zieht man zum Reiten an?"
+    },
+    "¿Se puede combinar con otra actividad?": {
+      "en": "Can it be combined with another activity?",
+      "fr": "Peut-on la combiner avec une autre activité ?",
+      "pt": "Pode ser combinada com outra atividade?",
+      "it": "Si può abbinare a un’altra attività?",
+      "de": "Lässt es sich mit einer anderen Aktivität kombinieren?"
+    },
+    "Vista aérea del cenote Blue Lagoon con bañistas": {
+      "en": "Aerial view of the Blue Lagoon cenote with swimmers",
+      "fr": "Vue aérienne du cénote Blue Lagoon avec des baigneurs",
+      "pt": "Vista aérea do cenote Blue Lagoon com banhistas",
+      "it": "Vista aerea del cenote Blue Lagoon con bagnanti",
+      "de": "Luftaufnahme der Cenote Blue Lagoon mit Badenden"
+    },
+    "Lo que haces con este paquete": {
+      "en": "What you do with this package",
+      "fr": "Ce que vous faites avec ce forfait",
+      "pt": "O que você faz com este pacote",
+      "it": "Cosa fai con questo pacchetto",
+      "de": "Das machen Sie mit diesem Paket"
+    },
+    "Full Access: todo lo que haces en un día": {
+      "en": "Full Access: everything you do in one day",
+      "fr": "Full Access : tout ce que vous faites en une journée",
+      "pt": "Full Access: tudo o que você faz em um dia",
+      "it": "Full Access: tutto quello che fai in un giorno",
+      "de": "Full Access: Das alles erleben Sie an einem Tag"
+    },
+    "Eliges buggy o Polaris, y las otras tres actividades van incluidas. También puedes combinar solo dos.": {
+      "en": "You choose a buggy or a Polaris, and the other three activities are included. You can also combine just two.",
+      "fr": "Vous choisissez buggy ou Polaris, et les trois autres activités sont comprises. Vous pouvez aussi n’en combiner que deux.",
+      "pt": "Você escolhe buggy ou Polaris, e as outras três atividades estão incluídas. Também pode combinar só duas.",
+      "it": "Scegli buggy o Polaris e le altre tre attività sono incluse. Puoi anche abbinarne solo due.",
+      "de": "Sie wählen Buggy oder Polaris, die drei anderen Aktivitäten sind inbegriffen. Sie können auch nur zwei kombinieren."
+    },
+    "REPÚBLICA DOMINICANA · 18 EXPERIENCIAS": {
+      "en": "DOMINICAN REPUBLIC · 18 EXPERIENCES",
+      "fr": "RÉPUBLIQUE DOMINICAINE · 18 EXPÉRIENCES",
+      "pt": "REPÚBLICA DOMINICANA · 18 EXPERIÊNCIAS",
+      "it": "REPUBBLICA DOMINICANA · 18 ESPERIENZE",
+      "de": "DOMINIKANISCHE REPUBLIK · 18 ERLEBNISSE"
+    },
+    "Ruta privada y pista de lodo, con cenote, piscina con cascada y almuerzo.": {
+      "en": "Private trail and mud track, with cenote, waterfall pool and lunch.",
+      "fr": "Parcours privé et piste de boue, avec cénote, piscine à cascade et déjeuner.",
+      "pt": "Rota privada e pista de lama, com cenote, piscina com cascata e almoço.",
+      "it": "Percorso privato e pista di fango, con cenote, piscina con cascata e pranzo.",
+      "de": "Private Strecke und Schlammpiste, mit Cenote, Wasserfall-Pool und Mittagessen."
+    },
+    "Todoterreno por la selva, con cenote, piscina con cascada y almuerzo.": {
+      "en": "Off-road through the jungle, with cenote, waterfall pool and lunch.",
+      "fr": "Tout-terrain dans la jungle, avec cénote, piscine à cascade et déjeuner.",
+      "pt": "Off-road pela selva, com cenote, piscina com cascata e almoço.",
+      "it": "Fuoristrada nella giungla, con cenote, piscina con cascata e pranzo.",
+      "de": "Offroad durch den Dschungel, mit Cenote, Wasserfall-Pool und Mittagessen."
+    },
+    "Senderos naturales, cenote, piscina con cascada y almuerzo.": {
+      "en": "Nature trails, cenote, waterfall pool and lunch.",
+      "fr": "Sentiers naturels, cénote, piscine à cascade et déjeuner.",
+      "pt": "Trilhas naturais, cenote, piscina com cascata e almoço.",
+      "it": "Sentieri naturali, cenote, piscina con cascata e pranzo.",
+      "de": "Naturwege, Cenote, Wasserfall-Pool und Mittagessen."
+    },
+    "Un río entre paredes de roca, flotadores y cenote.": {
+      "en": "A river between rock walls, tubing and a cenote.",
+      "fr": "Une rivière entre parois rocheuses, des bouées et un cénote.",
+      "pt": "Um rio entre paredões de rocha, boias e cenote.",
+      "it": "Un fiume tra pareti di roccia, ciambelle e cenote.",
+      "de": "Ein Fluss zwischen Felswänden, Schwimmreifen und Cenote."
+    },
+    "La selva de noche, cócteles, cena de mar y tierra y barra libre.": {
+      "en": "The jungle at night, cocktails, surf and turf dinner and open bar.",
+      "fr": "La jungle de nuit, cocktails, dîner terre et mer et open bar.",
+      "pt": "A selva à noite, coquetéis, jantar de mar e terra e open bar.",
+      "it": "La giungla di notte, cocktail, cena mare e terra e open bar.",
+      "de": "Der Dschungel bei Nacht, Cocktails, Surf-and-Turf-Dinner und Open Bar."
+    },
+    "Río subterráneo con antorchas, cena de mar y tierra y barra libre.": {
+      "en": "Torchlit underground river, surf and turf dinner and open bar.",
+      "fr": "Rivière souterraine aux torches, dîner terre et mer et open bar.",
+      "pt": "Rio subterrâneo com tochas, jantar de mar e terra e open bar.",
+      "it": "Fiume sotterraneo con torce, cena mare e terra e open bar.",
+      "de": "Unterirdischer Fluss mit Fackeln, Surf-and-Turf-Dinner und Open Bar."
+    },
+    "Para grupos de 15 a 70 personas, con snorkel y barra libre.": {
+      "en": "For groups of 15 to 70, with snorkeling and open bar.",
+      "fr": "Pour groupes de 15 à 70 personnes, avec snorkeling et open bar.",
+      "pt": "Para grupos de 15 a 70 pessoas, com snorkel e open bar.",
+      "it": "Per gruppi da 15 a 70 persone, con snorkeling e open bar.",
+      "de": "Für Gruppen von 15 bis 70 Personen, mit Schnorcheln und Open Bar."
+    },
+    "Seis líneas, puente colgante y un cable final que termina en el agua.": {
+      "en": "Six lines, a hanging bridge and a final cable that ends in the water.",
+      "fr": "Six lignes, un pont suspendu et un dernier câble qui finit dans l’eau.",
+      "pt": "Seis linhas, ponte suspensa e um cabo final que termina na água.",
+      "it": "Sei linee, un ponte sospeso e un cavo finale che termina in acqua.",
+      "de": "Sechs Seile, eine Hängebrücke und ein letztes Seil, das im Wasser endet."
     }
   },
   "dynamic": {
@@ -14820,6 +16549,111 @@
       "pt": "Contamos as visitas de forma anônima. Para não contar a mesma pessoa duas vezes, guardamos neste dispositivo uma marca válida por apenas um dia, que indica que você já nos visitou hoje, quais formulários de reserva foram abertos ou enviados e até que parte foram preenchidos, nunca o que você escreve. Ela não contém seu nome, seus dados nem um identificador e, na Europa, só é guardada se você aceitar. Podemos melhorar o site? Com sua permissão, medimos visualizações, origem (incluindo publicação social), idioma, desempenho e avanço da reserva. Usamos identificador de sessão e associação da reserva por até 181 dias. Altere a escolha no rodapé. Se escolher “Agora não”, este dispositivo também fica fora da contagem anônima.",
       "it": "Contiamo le visite in forma anonima. Per non contare due volte la stessa persona, salviamo su questo dispositivo un contrassegno valido un solo giorno, che indica che ci hai già visitato oggi, quali moduli di prenotazione sono stati aperti o inviati e fino a che punto sono stati compilati, mai ciò che scrivi. Non contiene il tuo nome, i tuoi dati né un identificatore e, in Europa, viene salvato solo se lo accetti. Possiamo migliorare il sito? Con il tuo consenso misuriamo visualizzazioni, origine (anche post social), lingua, prestazioni e prenotazione. Identificatore di sessione e associazione della prenotazione fino a 181 giorni. Modifica la scelta in fondo alla pagina. Se scegli “Non ora”, anche il conteggio anonimo esclude questo dispositivo.",
       "de": "Wir zählen Besuche anonym. Um dieselbe Person nicht doppelt zu zählen, speichern wir auf diesem Gerät eine nur einen Tag gültige Markierung, die angibt, dass du heute schon hier warst, welche Buchungsformulare geöffnet oder gesendet und wie weit sie ausgefüllt wurden, nie deine Eingaben. Sie enthält weder deinen Namen noch deine Daten oder eine Kennung und wird in Europa nur mit deiner Zustimmung gespeichert. Dürfen wir die Website verbessern? Mit Zustimmung messen wir Seitenaufrufe, Herkunft (einschließlich Social-Beitrag), Sprache, Leistung und Buchungsfortschritt. Sitzungskennung und Zuordnung der Buchung bis zu 181 Tage. Auswahl unten ändern. Bei „Jetzt nicht“ wird dieses Gerät auch nicht anonym gezählt."
+    },
+    " por ir solo": {
+      "en": " to ride alone",
+      "fr": " pour rouler seul",
+      "pt": " por ir sozinho",
+      "it": " per andare da soli",
+      "de": " für Einzelfahrt"
+    },
+    " de transporte": {
+      "en": " for transport",
+      "fr": " de transport",
+      "pt": " de transporte",
+      "it": " di trasporto",
+      "de": " Transfer"
+    },
+    "No, vamos juntos": {
+      "en": "No, we ride together",
+      "fr": "Non, nous roulons ensemble",
+      "pt": "Não, vamos juntos",
+      "it": "No, andiamo insieme",
+      "de": "Nein, wir fahren zusammen"
+    },
+    "1 persona": {
+      "en": "1 person",
+      "fr": "1 personne",
+      "pt": "1 pessoa",
+      "it": "1 persona",
+      "de": "1 Person"
+    },
+    "Se suman ": {
+      "en": "Adds ",
+      "fr": "Supplément de ",
+      "pt": "Somam-se ",
+      "it": "Si aggiungono ",
+      "de": "Aufpreis: "
+    },
+    " por cada persona que vaya sola.": {
+      "en": " for each person riding alone.",
+      "fr": " par personne seule.",
+      "pt": " por pessoa que for sozinha.",
+      "it": " per ogni persona che va da sola.",
+      "de": " je Person, die allein fährt."
+    },
+    "Recogida en tu hotel: ": {
+      "en": "Pickup at your hotel: ",
+      "fr": "Prise en charge à votre hôtel : ",
+      "pt": "Saída do seu hotel: ",
+      "it": "Prelievo dal tuo hotel: ",
+      "de": "Abholung an Ihrem Hotel: "
+    },
+    "Desde tu hotel solo hay recogida en el primer turno.": {
+      "en": "From your hotel, pickup is only available for the first time slot.",
+      "fr": "Depuis votre hôtel, prise en charge uniquement au premier créneau.",
+      "pt": "Do seu hotel só há transporte no primeiro turno.",
+      "it": "Dal tuo hotel il prelievo è previsto solo per il primo turno.",
+      "de": "Ab Ihrem Hotel gibt es nur im ersten Turnus eine Abholung."
+    },
+    "El catamarán sale solo en el primer turno.": {
+      "en": "The catamaran only departs in the first time slot.",
+      "fr": "Le catamaran part uniquement au premier créneau.",
+      "pt": "O catamarã sai somente no primeiro turno.",
+      "it": "Il catamarano parte solo nel primo turno.",
+      "de": "Der Katamaran fährt nur im ersten Turnus."
+    },
+    "El Full Access necesita más tiempo: solo primer o segundo turno.": {
+      "en": "Full Access takes longer: first or second time slot only.",
+      "fr": "Le Full Access demande plus de temps : premier ou deuxième créneau uniquement.",
+      "pt": "O Full Access precisa de mais tempo: só primeiro ou segundo turno.",
+      "it": "Il Full Access richiede più tempo: solo primo o secondo turno.",
+      "de": "Full Access dauert länger: nur erster oder zweiter Turnus."
+    },
+    "Desde esa zona no hay recogida para la experiencia de noche. Escríbenos por WhatsApp.": {
+      "en": "There is no pickup from that area for the night experience. Message us on WhatsApp.",
+      "fr": "Pas de prise en charge depuis cette zone pour l’expérience nocturne. Écrivez-nous sur WhatsApp.",
+      "pt": "Dessa região não há transporte para a experiência noturna. Fale conosco pelo WhatsApp.",
+      "it": "Da quella zona non è previsto il prelievo per l’esperienza notturna. Scrivici su WhatsApp.",
+      "de": "Aus dieser Gegend gibt es keine Abholung für das Nachterlebnis. Schreiben Sie uns auf WhatsApp."
+    },
+    "El transporte desde tu zona suma ": {
+      "en": "Transport from your area adds ",
+      "fr": "Le transport depuis votre zone ajoute ",
+      "pt": "O transporte da sua região soma ",
+      "it": "Il trasporto dalla tua zona aggiunge ",
+      "de": "Der Transfer aus Ihrer Gegend kostet zusätzlich "
+    },
+    " por el grupo.": {
+      "en": " for the group.",
+      "fr": " pour le groupe.",
+      "pt": " pelo grupo.",
+      "it": " per il gruppo.",
+      "de": " für die Gruppe."
+    },
+    "La experiencia de noche sale de martes a sábado. Elige otro día.": {
+      "en": "The night experience runs Tuesday to Saturday. Choose another day.",
+      "fr": "L’expérience nocturne a lieu du mardi au samedi. Choisissez un autre jour.",
+      "pt": "A experiência noturna acontece de terça a sábado. Escolha outro dia.",
+      "it": "L’esperienza notturna si svolge dal martedì al sabato. Scegli un altro giorno.",
+      "de": "Das Nachterlebnis findet Dienstag bis Samstag statt. Wählen Sie einen anderen Tag."
+    },
+    "No se pudo habilitar el pago en línea. Vuelve a intentarlo o escríbenos por WhatsApp.": {
+      "en": "Online payment could not be loaded. Try again or message us on WhatsApp.",
+      "fr": "Le paiement en ligne n’a pas pu être chargé. Réessayez ou écrivez-nous sur WhatsApp.",
+      "pt": "Não foi possível carregar o pagamento online. Tente novamente ou fale conosco pelo WhatsApp.",
+      "it": "Impossibile caricare il pagamento online. Riprova o scrivici su WhatsApp.",
+      "de": "Die Online-Zahlung konnte nicht geladen werden. Versuchen Sie es erneut oder schreiben Sie uns auf WhatsApp."
     }
   }
 }

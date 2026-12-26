@@ -1,3 +1,4 @@
+import {parkName} from "./parque.ts";
 // Confirmación del cliente el día de la excursión: correo, borrador de WhatsApp, avisos y prueba para una reclamación.
 const clean=(s,n=120)=>String(s??"").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g," ").trim().slice(0,n);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -12,7 +13,7 @@ const T={
  it:["Conferma che sei in escursione","Ciao {n}, oggi è il giorno della tua escursione: {t}. Quando sarai con noi, apri questo link e conferma che stai partecipando.","Conferma la mia escursione"],
  de:["Bestätigen Sie Ihre Teilnahme am Ausflug","Hallo {n}, heute ist Ihr Ausflug: {t}. Sobald Sie bei uns sind, öffnen Sie diesen Link und bestätigen Sie Ihre Teilnahme.","Meinen Ausflug bestätigen"]};
 const lang=x=>Object.hasOwn(T,x.lang||"")?x.lang:"es";
-const tour=x=>boats[x.tour]?.[lang(x)]||clean(x.tour);
+const tour=x=>(parkName(x.tour,lang(x))||boats[x.tour]?.[lang(x)])||clean(x.tour);
 const body=x=>T[lang(x)][1].replace(/\{([nt])\}/g,(_,k)=>k==="n"?clean(x.customer,80):tour(x));
 export const checkinLink=x=>"https://beditours.com/confirmar?l="+lang(x)+"#"+x.link;
 export function checkinWhatsapp(x){

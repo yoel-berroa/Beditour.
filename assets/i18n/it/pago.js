@@ -34,7 +34,7 @@
         }
         radio.disabled=false;chooser.hidden=false;if(cardRadio)cardRadio.disabled=!data.client_id;feedback.hidden=!!data.client_id;if(!data.client_id)feedback.textContent="Carta non disponibile al momento.";
       }catch{
-        feedback.textContent="Pagamento online non disponibile. Riprova o scegli contanti.";
+        feedback.textContent=document.querySelector("input[value=cash]")?"Pagamento online non disponibile. Riprova o scegli contanti.":"Impossibile caricare il pagamento online. Riprova o scrivici su WhatsApp.";
         retry.hidden=false;
       }finally{checking=false}
     }

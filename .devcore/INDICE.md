@@ -11,7 +11,9 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `acceso.js` — Verificación en dos pasos del panel (TOTP de Supabase Auth)
 - `admin-reservas.html` — Reservas | Beditour
 - `barco-privado.html` — Barco privado desde Bayahíbe para grupos | Beditour
+- `buggy-vip-punta-cana.html` — Buggy en Punta Cana con cenote y almuerzo · Adventure Park | Beditour
 - `buggy.html` — Excursión Buggy en Punta Cana, Playa Macao y Cenote Taíno | Beditour
+- `catamaran-privado-punta-cana.html` — Catamarán privado en Punta Cana para grupos con snorkel | Beditour
 - `confirmar.html` — Confirma tu excursión | Beditours
 - `confirmar.js` — título, consultando, pregunta, botón, aviso de datos, guardando, listo, aún no, cerrado, enlace inválido, error, ubicación
 - `contacto.css` — Estilo del bloque de contacto
@@ -50,12 +52,18 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `opciones-pago.css` — Payment choices in regular booking forms
 - `pago.html` — Pago de tu reserva | Beditour
 - `pago.js` — Página de pago
+- `parque.js` — Bávaro Adventure Park
+- `paseo-a-caballo-punta-cana.html` — Paseo a caballo en Punta Cana con cenote y almuerzo | Beditour
+- `polaris-de-noche-punta-cana.html` — Polaris de noche en Punta Cana con cena y barra libre | Beditour
+- `polaris-punta-cana.html` — Polaris en Punta Cana por la selva, con cenote y almuerzo | Beditour
 - `reloj.js` — Cuenta regresiva hasta la fecha límite, con la hora del servidor para no depender del reloj del teléfono.
 - `resenas.css` — Estilo de las reseñas
 - `resenas.js` — Reseñas de 5 estrellas elegidas por el propietario en Google Maps
 - `reservar.css` — saona #bt-start,.bt-panel .bt-action{display:block;width:100%;padding:14px;background:#075c57;color:white;border:1px solid #075c57;font-size:16px;font-weight:750;border-r
 - `reservar.js` — Formulario de reserva de las excursiones
 - `robots.txt` — Permisos para buscadores e IAs
+- `sacred-river-de-noche-punta-cana.html` — Sacred River de noche en Punta Cana con cena incluida | Beditour
+- `sacred-river-punta-cana.html` — Sacred River en Punta Cana y Jungle River · Bávaro | Beditour
 - `salidas.css` — Estilo de salida y calendario
 - `salidas.js` — Lugar de salida y calendario del formulario
 - `samana.html` — Excursión a Samaná desde Punta Cana: ballenas y El Limón | Beditour
@@ -68,6 +76,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `telefono.js` — Prefix and numbering patterns adapted from Google libphonenumber, PhoneNumberMetadata.xml
 - `verificar.html` — Confirma tu identidad | Beditours
 - `verificar.js` — t título, l cargando, h retenido, n sin retener, k consejos, p elegir, q cambiar, s enviar, w aviso, g enviando, d recibida, r repetir, a aprobada, c cobrada, x rechazada
+- `zip-line-punta-cana.html` — Zip line en Punta Cana con caída al agua · Mega Splash | Beditour
 
 ## Bot de Telegram y avisos
 
@@ -86,6 +95,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `.github/beditours-notifications/jetski.ts` — Jet ski
 - `.github/beditours-notifications/maps.ts` — Publicación semanal para la ficha de Google
 - `.github/beditours-notifications/operations.ts` — Bot de Telegram: recibe botones y comandos del propietario (función beditours-operations)
+- `.github/beditours-notifications/parque.ts` — Bávaro Adventure Park
 - `.github/beditours-notifications/privadas.ts` — Aprobar o rechazar reservas privadas desde el chat del titular
 - `.github/beditours-notifications/recibo.ts` — Recibo de pago para el cliente (seis idiomas) y aviso de pago para el propietario.
 - `.github/beditours-notifications/recogida.ts` — Mensaje al cliente con la hora exacta de recogida, nueva o cambiada, en su idioma.
@@ -158,6 +168,8 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/i18n/translations.json` — Todas las traducciones, por texto en español
 - `scripts/indice.py` — Índice de datos del negocio
 - `scripts/llaves.py` — Busca llaves y contraseñas que se hayan colado en el repositorio (público)
+- `scripts/parque/crear.py` — Crea las ocho páginas de Bávaro Adventure Park (español) a partir de la ficha del jet ski.
+- `scripts/parque/fotos.json`
 - `scripts/revision_botones.py` — Revisión diaria de botones
 
 ## Tareas automáticas de GitHub
@@ -212,11 +224,11 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 
 ## Pruebas
 
-avisos-rafaga.mjs · busquedas.mjs · canales.mjs · catalog.py · chofer.mjs · como-nos-encontro.mjs · competencia.mjs · competencia.sql · control-browser.py · control-telegram.mjs · control-ui.mjs · deno-shim.mjs · devcore-sync.mjs · devcore-telegram.mjs · devcore-ui.mjs · devcore.py · dolphin-ui.py · dolphin.mjs · dolphin.sql · embudo.mjs · facebook-boton-video.sql · formulario.py · growth-controller.ts · growth-optimizer.ts · growth.sql · growth_ui.py · guia.mjs · guias_cola.py · hotel-autocomplete.mjs · ia.mjs · indice.py · jetski.mjs · jetski.sql · llaves.py · maps.mjs · panel-permisos.mjs · partes-formulario.sql · payments.mjs · privadas-telegram.mjs · recibo.mjs · recibo.sql · resenas.mjs · reservas.sql · revision-reservas.mjs · saldo.mjs · saona-seo.py · saona-vip-payment-e2e.mjs · saona-vip-quote.mjs · saona-vip.py · seguridad-audit.mjs · seguridad-fuzz.mjs · seo-ai-branding.py · social-boton.mjs · social-creative.mjs · social-delivery.mjs · social-telegram.mjs · social-video.mjs · social.mjs · studio-panel.mjs · studio-ui.py · titular-bot.mjs · titular.mjs · titular.sql · ui.py · unicas.mjs · verificacion.mjs · verificacion.sql · videos_fotos.py · visitas.py
+avisos-rafaga.mjs · busquedas.mjs · canales.mjs · catalog.py · chofer.mjs · como-nos-encontro.mjs · competencia.mjs · competencia.sql · control-browser.py · control-telegram.mjs · control-ui.mjs · deno-shim.mjs · devcore-sync.mjs · devcore-telegram.mjs · devcore-ui.mjs · devcore.py · dolphin-ui.py · dolphin.mjs · dolphin.sql · embudo.mjs · facebook-boton-video.sql · formulario.py · growth-controller.ts · growth-optimizer.ts · growth.sql · growth_ui.py · guia.mjs · guias_cola.py · hotel-autocomplete.mjs · ia.mjs · indice.py · jetski.mjs · jetski.sql · llaves.py · maps.mjs · panel-permisos.mjs · parque.mjs · parque.py · parque.sql · partes-formulario.sql · payments.mjs · privadas-telegram.mjs · recibo.mjs · recibo.sql · resenas.mjs · reservas.sql · revision-reservas.mjs · saldo.mjs · saona-seo.py · saona-vip-payment-e2e.mjs · saona-vip-quote.mjs · saona-vip.py · seguridad-audit.mjs · seguridad-fuzz.mjs · seo-ai-branding.py · social-boton.mjs · social-creative.mjs · social-delivery.mjs · social-telegram.mjs · social-video.mjs · social.mjs · studio-panel.mjs · studio-ui.py · titular-bot.mjs · titular.mjs · titular.sql · ui.py · unicas.mjs · verificacion.mjs · verificacion.sql · videos_fotos.py · visitas.py
 
 ## Tablas de la base de datos
 
-- **beditour_private**: blocks, cutoffs, dolphin_rates, dolphin_routes, last_minutes, notifications, recoveries, vessels
+- **beditour_private**: blocks, cutoffs, dolphin_rates, dolphin_routes, last_minutes, notifications, park_packages, recoveries, vessels
 - **bt_devcore**: snapshot
 - **bt_growth**: attribution, checkpoints, config, form_steps, google_keywords, gsc_links, hits, index_history, keywords, log, observations, pages, readings, rival_gaps, rival_reports, rivals, runs, sessions, tasks, usage
 - **bt_notify**: booking_checks, checkins, consents, disputes, guide_pulls, guide_reports, payer_checks, private_intents, rate_notices, reviews

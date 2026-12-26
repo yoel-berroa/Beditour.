@@ -11,14 +11,14 @@ ROOT=Path(__file__).resolve().parents[2]; D=Path(__file__).parent
 SITE='https://beditours.com'; LANGS=['es','en','fr','pt','it','de']
 NAMES=['Español','English','Français','Português','Italiano','Deutsch']
 LANG_LABEL={'es':'Idioma','en':'Language','fr':'Langue','pt':'Idioma','it':'Lingua','de':'Sprache'}
-SCRIPTS=['delfines.js','reservar.js','salidas.js','telefono.js','pago.js','medicion.js']
+SCRIPTS=['delfines.js','reservar.js','salidas.js','telefono.js','pago.js','medicion.js','parque.js']
 TR=json.loads((D/'translations.json').read_text())
 TEXT=TR['text']; DYN=TR['dynamic']
 PAGES=sorted(p for p in ROOT.glob('*.html') if p.stem not in ('admin-reservas','404','confirmar','verificar'))
 PATHS={'/' if p.stem=='index' else '/'+p.stem:p for p in PAGES}
 PUBLIC=[p for p in PATHS if p!='/pago']
 # Locale-independent proper nouns, brand/product names and currency.
-KEEP=set(['Beditour','Beditours','WhatsApp','PayPal','beditours.com','Buggy','Saona','Catalina','Santo Domingo','Samaná','Punta Cana','Bayahíbe','Bayahibe','Saona Vip 4 playas','Santo Domingo City Tour','Santa Bárbara de Samaná','Cayo Levantado','Canto de la Playa','Playa El Toro','Playa Abanico',*NAMES])
+KEEP=set(['Beditour','Beditours','WhatsApp','PayPal','beditours.com','Buggy','Saona','Catalina','Santo Domingo','Samaná','Punta Cana','Bayahíbe','Bayahibe','Saona Vip 4 playas','Santo Domingo City Tour','Santa Bárbara de Samaná','Cayo Levantado','Canto de la Playa','Playa El Toro','Playa Abanico','Buggy VIP','Polaris VIP','Zip Line','Sacred River','Jungle River','Premium','Regular',*NAMES])
 DAYS={'en':['Mo','Tu','We','Th','Fr','Sa','Su'],'fr':['Lu','Ma','Me','Je','Ve','Sa','Di'],'pt':['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],'it':['Lu','Ma','Me','Gi','Ve','Sa','Do'],'de':['Mo','Di','Mi','Do','Fr','Sa','So']}
 def localized(path,lang):
  return path if lang=='es' else '/'+lang+path
@@ -28,7 +28,8 @@ def translate(s,lang,missing=None):
  key=s.strip()
  if not key:return s
  if key in TEXT:v=TEXT[key][lang]
- elif key in KEEP or re.match(r'^US\$[\d,.]+$',key) or not any(c.isalpha() for c in key):return s
+ elif key.startswith('+ '):v='+ '+translate(key[2:],lang,missing)
+ elif key in KEEP or re.match(r'^\+?US\$[\d,.]+$',key) or not any(c.isalpha() for c in key):return s
  elif missing is not None:missing.add(key);return s
  else:return s
  return s[:len(s)-len(s.lstrip())]+v+s[len(s.rstrip()):]

@@ -1,0 +1,70 @@
+// Bávaro Adventure Park: personas, paquete, persona sola en su vehículo, zona del hotel y turnos.
+// calc() lo lee reservar.js. La base vuelve a comprobar paquete, turno e importe.
+const el=id=>document.getElementById(id);
+const money=n=>'US$'+n.toLocaleString('en-US');
+const limit=el('pq-people').dataset,low=Number(limit.min),high=Number(limit.max);
+let people=Math.max(2,low);
+const chosen=()=>document.querySelector('input[name="paquete"]:checked');
+const alone=el('pq-alone');
+// Bayahibe y Miches: transporte con suplemento por cada 10 personas, solo en el primer turno.
+const fare={Bayahibe:100,Miches:180};
+const zone=()=>{
+ const v=el('bt-pickup').value,known=window.beditoursHotelZone?.(v);
+ if(known)return fare[known]?known:'Punta Cana';
+ return /miches|esmeralda/i.test(v)&&!/leyend|pr[ií]ncipe/i.test(v)?'Miches':/bayah[ií]be|dominicus|la romana/i.test(v)?'Bayahibe':'Punta Cana';
+};
+function calc(){
+ const p=chosen().dataset,solo=Number(p.solo),origin=zone(),usd=Number(p.usd);
+ const single=solo?Number(alone.value):0,trip=(fare[origin]||0)*Math.ceil(people/10);
+ const turno=document.querySelector('input[name="turno"]:checked')?.value||'';
+ const total=people*usd+single*solo+trip;
+ el('pq-people').textContent=people;
+ document.querySelector('.qty-btn[data-delta="-1"]').disabled=people<=low;
+ document.querySelector('.qty-btn[data-delta="1"]').disabled=people>=high;
+ el('total').textContent="Gesamt: "+money(total);
+ el('units').textContent=people+(people===1?" Person":" Personen")+' × '+money(usd)+(single?' + '+money(single*solo)+" für Einzelfahrt":'')+(trip?' + '+money(trip)+" Transfer":'');
+ return {ok:true,valid:true,name:p.name,label:p.name,total,turno,origin,people,single,code:chosen().value,trip};
+}
+function vehicles(){
+ const p=chosen().dataset,solo=Number(p.solo),kept=alone.value;
+ el('pq-solo').hidden=!solo;
+ // Quien queda solo tras repartir los vehículos paga el suplemento: por eso no se ofrece dejar a uno suelto.
+ const list=[];for(let n=0;n<=people;n++)if(people-n!==1)list.push(n);
+ alone.replaceChildren(...list.map(n=>new Option(n===0?"Nein, wir fahren zusammen":n===1?"1 Person":n+" Personen",n)));
+ alone.value=list.includes(Number(kept))?String(Number(kept)):String(list[0]);
+ el('pq-alone-note').textContent=solo?"Aufpreis: "+money(solo)+" je Person, die allein fährt.":'';
+}
+// Fotos de cada actividad del paquete elegido (solo en combos y Full Access).
+function photos(){
+ const box=el('pq-fotos');if(!box)return;
+ const code=chosen().value;box.hidden=code.length<2;
+ box.querySelectorAll('[data-act]').forEach(f=>{f.hidden=!code.includes(f.dataset.act)});
+}
+function shifts(){
+ const max=Number(chosen().dataset.turnos),far=zone()!=='Punta Cana',times=window.beditoursHotel?.(el('bt-pickup').value)?.turnos;
+ let open=0;
+ document.querySelectorAll('input[name="turno"]').forEach(r=>{
+  const n=Number(r.value),ok=max===4?!far:n<=(far?1:max);
+  r.closest('label').hidden=!ok;r.disabled=!ok;if(!ok)r.checked=false;else open++;
+  const text=r.closest('label').querySelector('[data-hora]');
+  text.dataset.rango??=text.textContent;
+  const t=times?.[n-1],[h,m]=(t||'').split(':');
+  text.textContent=t?"Abholung an Ihrem Hotel: "+(h%12||12)+':'+m+(h<12?' AM':' PM'):text.dataset.rango;
+ });
+ el('pq-turno').textContent=max===4?'':far?"Ab Ihrem Hotel gibt es nur im ersten Turnus eine Abholung.":max===1?"Der Katamaran fährt nur im ersten Turnus.":max===2?"Full Access dauert länger: nur erster oder zweiter Turnus.":'';
+ const note=el('pq-zona'),trip=(fare[zone()]||0)*Math.ceil(people/10);
+ note.hidden=!far;
+ note.textContent=!far?'':max===4?"Aus dieser Gegend gibt es keine Abholung für das Nachterlebnis. Schreiben Sie uns auf WhatsApp.":"Der Transfer aus Ihrer Gegend kostet zusätzlich "+money(trip)+" für die Gruppe.";
+ el('bt-pickup').setCustomValidity(open?'':"Aus dieser Gegend gibt es keine Abholung für das Nachterlebnis. Schreiben Sie uns auf WhatsApp.");
+}
+function refresh(){vehicles();photos();shifts();calc()}
+document.querySelectorAll('.qty-btn').forEach(b=>b.addEventListener('click',()=>{people=Math.min(high,Math.max(low,people+Number(b.dataset.delta)));refresh()}));
+document.querySelectorAll('input[name="paquete"],input[name="turno"]').forEach(r=>r.addEventListener('change',refresh));
+alone.addEventListener('change',calc);
+for(const type of ['input','change'])el('bt-pickup').addEventListener(type,refresh);
+// La hora del parque para ese hotel queda en la reserva, para el propietario.
+window.btTransportNote=()=>{
+ const n=Number(document.querySelector('input[name="turno"]:checked')?.value),t=window.beditoursHotel?.(el('bt-pickup').value)?.turnos?.[n-1];
+ return t?'\nHora de recogida según el parque: '+t:'\nHora de recogida: hotel fuera de la lista del parque, hay que consultarla.';
+};
+refresh();

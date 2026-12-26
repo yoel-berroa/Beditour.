@@ -194,7 +194,7 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
   if(p.startsWith("/guia-")){
     textset.set(p,new Set(content.split(" ").filter(t=>t.length>4)));
     const linksInGuide=new Set(Array.from(main.matchAll(/href="([^"]+)"/g),x=>x[1].split("#")[0]));
-    const related=[["saona vip","/saona-vip-4-playas"],["saona","/isla-saona"],["catalina","/isla-catalina"],["samana","/samana"],["santo domingo","/santo-domingo"],["macao","/buggy"],["jet ski","/jet-ski-punta-cana"],["delfines","/delfines-punta-cana"],["lancha privada","/lancha-privada"],["barco privado","/barco-privado"]];
+    const related=[["saona vip","/saona-vip-4-playas"],["saona","/isla-saona"],["catalina","/isla-catalina"],["samana","/samana"],["santo domingo","/santo-domingo"],["macao","/buggy"],["jet ski","/jet-ski-punta-cana"],["polaris de noche","/polaris-de-noche-punta-cana"],["sacred river de noche","/sacred-river-de-noche-punta-cana"],["polaris","/polaris-punta-cana"],["zip line","/zip-line-punta-cana"],["caballo","/paseo-a-caballo-punta-cana"],["sacred river","/sacred-river-punta-cana"],["catamarán privado","/catamaran-privado-punta-cana"],["delfines","/delfines-punta-cana"],["lancha privada","/lancha-privada"],["barco privado","/barco-privado"]];
     const match=related.find(([word,path])=>content.includes(word)&&!linksInGuide.has(path)&&crawled.has(path));
     if(match)task("SEO","link:"+p,"Valorar enlace desde "+p+" a "+match[1],"El destino se menciona sin enlace directo. Incluir solo si facilita la decisión.",2,3,1);
   }

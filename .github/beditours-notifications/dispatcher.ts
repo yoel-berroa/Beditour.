@@ -1,3 +1,4 @@
+import {parkName,parkRows} from "./parque.ts";
 import {question} from "./reviews.ts";
 import {bookingReport} from "./embudo.ts";
 import {aiLines} from "./ia.ts";
@@ -57,7 +58,7 @@ pt:["Olá","Código","Passeio","Data","Hotel ou ponto de encontro","Passageiros"
 it:["Ciao","Codice","Escursione","Data","Hotel o punto di incontro","Passeggeri","Turno","Totale","Acconto ricevuto","Saldo dovuto","Metodo di pagamento","Stato della prenotazione","Contanti","Carta","Disponibilità da verificare","In attesa di pagamento","Confermata","Annullata","Conclusa","Il nostro team ti contatterà personalmente su WhatsApp per comunicarti l’orario esatto del prelievo in hotel o al punto di incontro.","Ciao, {n}. Ti scriviamo da Beditours per la tua prenotazione per {t} del {d}. Vorremmo concordare l’orario esatto del prelievo in hotel o al punto di incontro.","Abbiamo ricevuto la tua richiesta","Partenza","Pagamento","Pagato","In sospeso","Doppi","Familiari","In attesa di conferma","Motoscafo privato","Barca privata"],
 de:["Hallo","Code","Ausflug","Datum","Hotel oder Treffpunkt","Gäste","Zeitfenster","Gesamt","Anzahlung erhalten","Restbetrag","Zahlungsart","Buchungsstatus","Bar","Karte","Verfügbarkeit wird geprüft","Zahlung ausstehend","Bestätigt","Storniert","Abgeschlossen","Unser Team wird dich persönlich per WhatsApp kontaktieren, um dir die genaue Abholzeit am Hotel oder Treffpunkt mitzuteilen.","Hallo, {n}. Hier ist Beditours. Zu deiner Buchung für {t} am {d} möchten wir die genaue Abholzeit am Hotel oder Treffpunkt vereinbaren.","Wir haben deine Anfrage erhalten","Abfahrt","Zahlung","Bezahlt","Ausstehend","Doppelsitzer","Familienfahrzeuge","Bestätigung ausstehend","Privates Schnellboot","Privates Boot"]
 };
-const tour=(x,l)=>x.jet?(l===dictionaries.es?jetName.es:jetName[x.lang]||jetName.es):x.tour==="Lancha privada"?l[29]:x.tour==="Barco privado"?l[30]:x.tour;
+const tour=(x,l)=>x.jet?(l===dictionaries.es?jetName.es:jetName[x.lang]||jetName.es):x.tour==="Lancha privada"?l[29]:x.tour==="Barco privado"?l[30]:parkName(x.tour,l===dictionaries.es?"es":x.lang)||x.tour;
 function whatsapp(x){
  const l=dictionaries[x.lang]||dictionaries.es;
  if(!/^\+[1-9]\d{6,14}$/.test(x.phone))return null;
@@ -107,6 +108,7 @@ function details(x,admin){
  [l[2],tour(x,l)],[l[22],x.origin],[l[3],day(x.date)],[!admin&&jetMeeting(x)?.label||l[4],clean(x.pickup)],...roomRow(x,admin),...(admin&&x.zone?[["Zona",clean(x.zone)]]:[]),
  [l[5],x.size||x.people],...(admin&&!x.size?[["Adultos y niños de 9+",x.adults],["Niños 4–8",x.children],["Niños 0–3",x.infants]]:[]),
  ...(x.jet?[...jetUnits(x.jet,admin?"es":x.lang),[l[6],jetShift[x.jet.shift]+" · Las Cañitas"]]:[]),
+ ...parkRows(x.park,admin||!dictionaries[x.lang]?"es":x.lang),
  ...(x.shift?[...buggyUnits(x,admin),[l[6],x.shift+" · "+(buggyPickup[x.shift]||"")]]:[]),
  [l[7],money(x.total)],[l[8],money(x.availability?x.deposit:0)],[l[9],money(Math.max(0,x.total-x.received))],
  [l[10],x.method==="online"?"PayPal":x.method==="card"?l[13]:l[12]],...(admin&&["approved","secured"].includes(x.availability)?[["Embarcación",x.vessel||"⚠️ Sin asignar"]]:[]),[l[23],x.paid==="paid"?l[24]:l[25]],[l[11],l[status]],

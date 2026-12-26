@@ -545,6 +545,13 @@
       "resultado": "Correcta",
       "fecha": "2026-12-26T08:15:00-04:00",
       "detalle": "tests/panel-permisos.mjs; consulta real con el rol del administrador sin error; Chrome con servidor simulado: con permisos ausentes entra y muestra la reserva, sin autorización sale. Falta la entrada real del propietario."
+    },
+    {
+      "id": "PARQUE",
+      "modulo": "reservas",
+      "resultado": "Correcta",
+      "fecha": "2026-12-26T19:00:00-04:00",
+      "detalle": "Local: precios iguales en servidor y base, combos prohibidos, turnos por hotel, 32 recorridos de botones y reglas nuevas en PostgreSQL 16. Sin probar en producción."
     }
   ],
   "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."

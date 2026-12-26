@@ -34,7 +34,7 @@
         }
         radio.disabled=false;chooser.hidden=false;if(cardRadio)cardRadio.disabled=!data.client_id;feedback.hidden=!!data.client_id;if(!data.client_id)feedback.textContent="Kartenzahlung derzeit nicht verfügbar.";
       }catch{
-        feedback.textContent="Online-Zahlung nicht verfügbar. Erneut versuchen oder bar zahlen.";
+        feedback.textContent=document.querySelector("input[value=cash]")?"Online-Zahlung nicht verfügbar. Erneut versuchen oder bar zahlen.":"Die Online-Zahlung konnte nicht geladen werden. Versuchen Sie es erneut oder schreiben Sie uns auf WhatsApp.";
         retry.hidden=false;
       }finally{checking=false}
     }

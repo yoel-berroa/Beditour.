@@ -34,7 +34,7 @@
         }
         radio.disabled=false;chooser.hidden=false;if(cardRadio)cardRadio.disabled=!data.client_id;feedback.hidden=!!data.client_id;if(!data.client_id)feedback.textContent="Card payment is currently unavailable.";
       }catch{
-        feedback.textContent="Online payment could not be enabled. Try again or choose cash.";
+        feedback.textContent=document.querySelector("input[value=cash]")?"Online payment could not be enabled. Try again or choose cash.":"Online payment could not be loaded. Try again or message us on WhatsApp.";
         retry.hidden=false;
       }finally{checking=false}
     }

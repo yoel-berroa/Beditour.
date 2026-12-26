@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-26 · Bávaro Adventure Park: ocho páginas en seis idiomas, armador de combos (23 paquetes), turnos por hotel, avisos y panel. Falta aplicar la migración, desplegar las funciones y publicar en main.
 - 2026-12-26 · Telegram: «Visitas por IA» muestra el total arriba y debajo cada IA con su cantidad.
 - 2026-12-26 · Visitas únicas en Telegram, informe diario y panel: cada dispositivo suma una vez al día con la marca local anónima; aviso actualizado en seis idiomas.
 - 2026-12-26 · Telegram: personas que llegaron por una IA (cuál y a qué página), en Visitas y en el informe diario; la web reconoce también los enlaces firmados por ChatGPT y otras.

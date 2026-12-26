@@ -2,7 +2,7 @@
   const $ = id => document.getElementById(id);
   const panel=$('bt-panel'), form=$('bt-form'), start=$('bt-start'), submit=$('bt-submit');
   const tour=panel.dataset.tour, title=document.querySelector('main h1').textContent.trim();
-  const boat=tour==='lancha-privada'||tour==='barco-privado', buggy=tour==='buggy', jet=tour==='jet-ski-punta-cana';
+  const boat=tour==='lancha-privada'||tour==='barco-privado', buggy=tour==='buggy', jet=tour==='jet-ski-punta-cana', park=tour.startsWith('adventure-park');
   const people=$('bt-count'), date=boat?$('date'):$('bt-date'), pickup=boat?$('hotel'):$('bt-pickup');
   // Lancha: desde pasado mañana se paga el anticipo directamente. Para mañana se comprueba la disponibilidad.
   const directDay=()=>{
@@ -37,7 +37,7 @@
   const controls=$('saona');
   const quote=()=>{
     const q=calc();
-    const info={tour,origin:boat?'Bayahibe':buggy||jet?'Punta Cana':$('origin').value};
+    const info={tour,origin:boat?'Bayahibe':buggy||jet?'Punta Cana':park?q.origin:$('origin').value};
     let detail, valid=true;
     if(boat){
       const index=Array.from(document.querySelectorAll('input[name="group-size"]')).findIndex(o=>o.checked);
@@ -58,6 +58,10 @@
       valid=q.ok;
       Object.assign(info,{jetski_shift:Number(q.turno),jetski_single:q.units.single,jetski_double:q.units.double});
       detail=(q.range?'Turno '+q.range+' · ':'')+(q.list||'0')+' · Personas: '+q.people;
+    }else if(park){
+      info.tour='adventure-park';
+      Object.assign(info,{group_size:q.people,park_code:q.code,park_shift:Number(q.turno),park_solo:q.single});
+      detail=(q.turno&&q.turno!=='4'?'Turno '+q.turno+' · ':'')+'Personas: '+q.people;
     }else{
       valid=q.valid;
       Object.assign(info,{adults:counts.adult,children:counts.child,infants:counts.baby});
@@ -93,6 +97,7 @@
   start.addEventListener('click',show);
   {date.addEventListener('input',update);date.addEventListener('change',update)}
   controls.addEventListener('change',update);form.addEventListener('change',update);
+  if(park)$('bt-pickup').addEventListener('input',()=>setTimeout(update));
   controls.querySelectorAll('.qty-btn,.vehicle-btn').forEach(button=>button.addEventListener('click',update));
   form.addEventListener('submit',async event=>{
     event.preventDefault();

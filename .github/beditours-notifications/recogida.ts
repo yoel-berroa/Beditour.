@@ -1,3 +1,4 @@
+import {parkName} from "./parque.ts";
 // Mensaje al cliente con la hora exacta de recogida, nueva o cambiada, en su idioma.
 const clean=(s,n=120)=>String(s??"").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g," ").trim().slice(0,n);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -14,7 +15,7 @@ const spots={lobby:{es:"en el lobby",en:"in the lobby",fr:"dans le lobby",pt:"no
 const lang=x=>Object.hasOwn(T,x.lang||"")?x.lang:"es";
 export const clock=t=>{const [h,m]=String(t).split(":");return (h%12||12)+":"+m+(h<12?" AM":" PM")};
 const changed=x=>!!x.old&&x.old.slice(0,5)!==x.time.slice(0,5);
-export const pickupText=x=>{const w=T[lang(x)];return (w[changed(x)?3:1]+(x.place?" "+w[4]:"")).replace(/\{([ntdhop])\}/g,(_,k)=>({n:clean(x.customer,80),t:boats[x.tour]?.[lang(x)]||clean(x.tour),d:x.date.split("-").reverse().join("/"),h:clock(x.time),o:x.old?clock(x.old):"",p:clean(x.place,200)+(spots[x.spot]?", "+spots[x.spot][lang(x)]:"")})[k])};
+export const pickupText=x=>{const w=T[lang(x)];return (w[changed(x)?3:1]+(x.place?" "+w[4]:"")).replace(/\{([ntdhop])\}/g,(_,k)=>({n:clean(x.customer,80),t:(parkName(x.tour,lang(x))||boats[x.tour]?.[lang(x)])||clean(x.tour),d:x.date.split("-").reverse().join("/"),h:clock(x.time),o:x.old?clock(x.old):"",p:clean(x.place,200)+(spots[x.spot]?", "+spots[x.spot][lang(x)]:"")})[k])};
 export function pickupWhatsapp(x){
  const d=String(x.phone||"").replace(/\D/g,"");
  return x.consent&&d.length>=8&&d.length<=15?"https://wa.me/"+d+"?text="+encodeURIComponent(pickupText(x)):null;
