@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T15:51:17-04:00
+- Fecha: 2026-12-26T15:52:26-04:00
 - Rama: main
-- Último commit base verificado: `082c8587d8ac8c4139970ef9a74d86ad97814633` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Índice de datos del negocio (scripts/indice.py): busca al momento precios, reglas y horarios en la web y en las respuestas del propietario, y dice en qué página están.
+- Último commit base verificado: `253c91f3ff053ca145bf3f4a532834bc5f597a61` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: DEV CORE: índice del proyecto, solo en GitHub (decisión del propietario). `devcore.py dato …` busca precios, reglas y horarios; `devcore.py donde …` da el archivo y la línea en el código y la base de datos. INDICE.md se rehace solo con `refresh`. En la base de datos no se añadieron índices: aún es pequeña.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, AGENTS.md, scripts/indice.py, tests/indice.py
+- Archivos modificados: .devcore/CHANGELOG.md, AGENTS.md, scripts/devcore.py, tests/indice.py, .devcore/INDICE.md, scripts/mapa.py
 - Avances anteriores: Delfines (dato del propietario): en Explorer y Excellen hay que saber nadar; Funtastic es apto para quien no sabe. Ficha, preguntas frecuentes, dos guías, seis… | Guías: aviso por Telegram activado con permiso del propietario (la guía de cada día y, los lunes, los temas de la semana). | Buggy, corrección del propietario: para conducir hay que ser mayor de edad y tener licencia. Cambiado en la ficha, preguntas frecuentes, seis idiomas, videos,…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.

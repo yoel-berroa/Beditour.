@@ -1,6 +1,6 @@
 # Historial DEV CORE
 
-- 2026-12-26 · Índice de datos del negocio (scripts/indice.py): busca al momento precios, reglas y horarios en la web y en las respuestas del propietario, y dice en qué página están.
+- 2026-12-26 · DEV CORE: índice del proyecto, solo en GitHub (decisión del propietario). `devcore.py dato …` busca precios, reglas y horarios; `devcore.py donde …` da el archivo y la línea en el código y la base de datos. INDICE.md se rehace solo con `refresh`. En la base de datos no se añadieron índices: aún es pequeña.
 - 2026-12-26 · Delfines (dato del propietario): en Explorer y Excellen hay que saber nadar; Funtastic es apto para quien no sabe. Ficha, preguntas frecuentes, dos guías, seis idiomas y guiones de video.
 - 2026-12-26 · Guías: aviso por Telegram activado con permiso del propietario (la guía de cada día y, los lunes, los temas de la semana).
 - 2026-12-26 · Buggy, corrección del propietario: para conducir hay que ser mayor de edad y tener licencia. Cambiado en la ficha, preguntas frecuentes, seis idiomas, videos, redes y aviso de Google Maps. Respuestas revisadas para que contesten su pregunta («ropa que no te importe ensuciar»).

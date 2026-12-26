@@ -60,6 +60,7 @@ Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español 
 - Siguiente tarea: {fmt(nxt)}
 - Acción exacta: {action['siguiente_accion'] if action else 'Revisar TASKS.json y resolver bloqueos.'}
 - Bloqueos: {'; '.join(short(b,70) for b in blocked) or 'Ninguno registrado.'}
+- Índice: `python3 scripts/devcore.py dato …` (precios, reglas) o `donde …` (código, base de datos); lista en INDICE.md.
 - Mapa técnico: PROJECT_MAP.json; diagrama ARCHITECTURE.md; decisiones DECISIONS.md.
 - Continuación: ejecutar `python3 scripts/devcore.py inicio`, leer HANDOFF.md, abrir solo módulo y archivos de la tarea. No repetir auditoría ni pruebas ajenas. Si se pide «Continúa Beditours», aplicar AGENTS.md.
 """
@@ -81,6 +82,7 @@ Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español 
 - Permisos/bloqueos: {'; '.join(blocked) or 'Ninguno registrado.'}
 """
     (D/'HANDOFF.md').write_text(hand)
+    import mapa;mapa.escribir()
     m=load('METRICS.json');m['memoria_activa_bytes']=sum(p.stat().st_size for p in D.rglob('*') if p.is_file() and 'archive' not in p.parts and p.name!='METRICS.json');m['tareas_verificadas']=sum(t['estado']=='Verificada' for t in tasks);m['tareas_registradas']=len(tasks);write('METRICS.json',m)
 def check():
     tasks=load('TASKS.json');modules=load('PROJECT_MAP.json')['modules'];s=load('PROJECT_STATE.json')
@@ -118,7 +120,15 @@ def snapshot(commit):
         assert not subprocess.check_output(['git','status','--porcelain'],cwd=ROOT,text=True).strip(),'No sincronizar un árbol sin guardar'
     s=load('PROJECT_STATE.json');tasks=load('TASKS.json');a,n=choose(tasks)
     return {'available':True,'commit':commit,'updated_at':s['updated_at'],'state':s['estado'],'last_completed':s['ultimo_avance'],'deployment':s['despliegue'],'active':a,'next':n,'blockers':[t['id']+': '+', '.join(t['bloqueos']) for t in tasks if t['bloqueos']], 'tasks':tasks,'modules':load('PROJECT_MAP.json')['modules'],'tests':load('TEST_STATUS.json')['tests'],'issues':load('KNOWN_ISSUES.json')['issues'],'history':[{'fecha':d,'resumen':t} for d,t in entries()[:15]],'metrics':load('METRICS.json')}
+def dato(q):
+    import indice
+    for t,s,x,p in indice.busca(q):print(f'• [{t} · {s}] {x[:420]}  → {p}')
+def donde(q):
+    import mapa
+    print('\n'.join('• '+t for t in mapa.busca(q)) or 'Nada con esas palabras.')
 def main():
+    # Índice de DEV CORE: «dato» busca en el negocio y «donde», en el código y la base de datos.
+    if len(sys.argv)>2 and sys.argv[1] in ('dato','donde'):return (dato if sys.argv[1]=='dato' else donde)(' '.join(sys.argv[2:]))
     p=argparse.ArgumentParser();p.add_argument('command',choices=['inicio','next','refresh','check','snapshot','snapshot-sql','sync']);p.add_argument('--commit');args=p.parse_args()
     if args.command=='next':
         a,n=choose(load('TASKS.json')); print(json.dumps({'activa':a,'siguiente':n},ensure_ascii=False,indent=2));return
