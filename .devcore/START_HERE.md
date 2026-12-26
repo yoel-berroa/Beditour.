@@ -2,8 +2,8 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-26T14:56:25-04:00
-- Último avance: Redes: las fotos salen completas, en el marco del estilo de su temática, con Bedi y una franja propia para el texto (publicación, reel e historia). scripts/social/photos.py crea los formatos -p y -v; tema-N.jpg es la foto entera para Google Maps.
+- Memoria: 2026-12-26T14:58:09-04:00
+- Último avance: Redes: las fotos salen completas, en el marco del estilo de su temática, con Bedi y una franja propia para el texto (publicación, reel e historia). scripts/social/photos.py crea los formatos -p y -v; tema-N.jpg también lleva la foto entera, para la versión activa del publicador. PENDIENTE: publicar la función social-c…
 - Avances anteriores (detalle en CHANGELOG.md):
   - 2026-12-26 · Redes, sin trabas (autorizado por el propietario): una prueba privada a medias ya no bloquea los videos en In…
   - 2026-12-26 · Videos: las fotos se ven completas en los seis estilos y en el gancho (corrección del propietario); el fondo…
@@ -11,7 +11,7 @@ Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español 
   - 2026-12-26 · Videos: los de modelos de vehículos usan el estilo con marco para que se vean enteros; el botón final ya no s…
   - 2026-12-26 · Videos y fotos de redes: ACTIVADO el estilo nuevo por orden del propietario (scripts/video/ESTILO = auto; «vi…
   - 2026-12-26 · El aviso de /?no-contar=1 (y =0) desaparece a los 5 segundos, seis idiomas (orden del propietario). La exclus…
-- Base Git comprobada: `5b6dbb17c01fb0b33e0f46fa6ef7278b0aa6e964` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `4c9a0f99fef760d4ea13f78d2c7567a80715de8a` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: RES-ORIGEN — Confirmar «¿Cómo nos encontraste?» con la primera reserva real
 - Acción exacta: Tras la primera reserva real, comprobar found_via, el aviso de Telegram y /canales. El primer resumen semanal sale el lunes 28-dic a las 8:00.

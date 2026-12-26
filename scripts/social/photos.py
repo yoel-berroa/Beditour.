@@ -1,6 +1,6 @@
 """Fotos para redes: recorte 3:4 desde las originales de assets/ con el sello de Bedi en el estilo de cada temática.
 Las fotos se ven COMPLETAS (decisión del propietario). Tres archivos por foto:
-  tema-N.jpg    la foto entera y limpia (la usa el aviso para la ficha de Google Maps)
+  tema-N.jpg    1080x1440 con la foto entera en la zona libre de texto (versión del publicador anterior a las tarjetas, y aviso de Google Maps)
   tema-N-p.jpg  tarjeta 1080x1350 para publicaciones, con la franja de abajo libre para el texto
   tema-N-v.jpg  tarjeta 1080x1920 para reels e historias, igual
 Uso: python3 scripts/social/photos.py [carpeta]   (sin carpeta, assets/social)"""
@@ -57,10 +57,11 @@ def main():
             for n, (path, cx, cy) in enumerate(items, 1):
                 image = ImageOps.exif_transpose(Image.open("assets/" + path)).convert("RGB")
                 image.thumbnail((1600, 1600), Image.LANCZOS)
-                guarda(image, out / f"{topic}-{n}.jpg")
                 est, figs = ESTILO[topic]; figs = figs.split()
                 f = io.BytesIO(); image.save(f, "PNG"); chica = image.copy(); chica.thumbnail((540, 540)); g = io.BytesIO(); chica.filter(ImageFilter.GaussianBlur(7)).save(g, "PNG")
                 p.evaluate("""async([a,b])=>{for(const [k,v] of [['foto',a],['b:foto',b]]){const i=new Image();i.src='data:image/png;base64,'+v;await i.decode();IMG[k]=i}}""", [base64.b64encode(q.getvalue()).decode() for q in (f, g)])
+                r = p.evaluate("n=>libre('foto',n)", n)
+                guarda(Image.open(io.BytesIO(base64.b64decode(r))).convert("RGB"), out / f"{topic}-{n}.jpg")
                 for sufijo, vertical in (("-p", False), ("-v", True)):
                     r = p.evaluate("([e,f,n,v])=>tarjeta(e,f,'foto',n,v)", [est, [figs[n - 1], figs[n % 3]], n, vertical])
                     guarda(Image.open(io.BytesIO(base64.b64decode(r))).convert("RGB"), out / f"{topic}-{n}{sufijo}.jpg")
