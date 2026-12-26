@@ -1,17 +1,15 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-26T14:23:54-04:00",
+  "updated_at": "2026-12-26T14:31:00-04:00",
   "rama": "main",
-  "baseline_commit": "2901cdb1af079a29b667b48f670e7b1ae7c0c6c9",
-  "ultimo_avance": "Videos: las fotos se ven completas en los seis estilos y en el gancho (corrección del propietario); el fondo se llena con la misma foto difuminada. Al rehacer un video, la cola descarta su versión anterior.",
+  "baseline_commit": "804795296def59d670ce07cad7100723d949df08",
+  "ultimo_avance": "Redes, sin trabas (autorizado por el propietario): una prueba privada a medias ya no bloquea los videos en Instagram y se repite cada día hasta pasar; si se rechaza un video, su día queda libre para el siguiente.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
-    ".github/workflows/videos.yml",
-    "scripts/video/estilos/TENDENCIAS.md",
-    "scripts/video/estilos/estilos.js",
-    "supabase/migrations/PEND_beditours_prueba_instagram_a_medias.sql"
+    "supabase/migrations/20261226182405_beditours_prueba_instagram_a_medias.sql",
+    "supabase/migrations/20261226182425_beditours_dia_libre_al_rechazar_video.sql"
   ],
-  "cambios": "Redes: el espacio para videos y fotos en espera sube de 38 a 110 MB (autorizado por el propietario); los videos nuevos pesan más y frenaban la creación de foto… | Videos: los de modelos de vehículos usan el estilo con marco para que se vean enteros; el botón final ya no se sale de la pantalla. Rehechos con el estilo nuev… | Videos y fotos de redes: ACTIVADO el estilo nuevo por orden del propietario (scripts/video/ESTILO = auto; «viejo» lo apaga). La temática decide entre seis esti…",
+  "cambios": "Videos: las fotos se ven completas en los seis estilos y en el gancho (corrección del propietario); el fondo se llena con la misma foto difuminada. Al rehacer… | Redes: el espacio para videos y fotos en espera sube de 38 a 110 MB (autorizado por el propietario); los videos nuevos pesan más y frenaban la creación de foto… | Videos: los de modelos de vehículos usan el estilo con marco para que se vean enteros; el botón final ya no se sale de la pantalla. Rehechos con el estilo nuev…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "RES-ORIGEN"

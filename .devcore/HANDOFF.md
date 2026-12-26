@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T14:23:54-04:00
+- Fecha: 2026-12-26T14:31:00-04:00
 - Rama: main
-- Último commit base verificado: `2901cdb1af079a29b667b48f670e7b1ae7c0c6c9` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Videos: las fotos se ven completas en los seis estilos y en el gancho (corrección del propietario); el fondo se llena con la misma foto difuminada. Al rehacer un video, la cola descarta su versión anterior.
+- Último commit base verificado: `804795296def59d670ce07cad7100723d949df08` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Redes, sin trabas (autorizado por el propietario): una prueba privada a medias ya no bloquea los videos en Instagram y se repite cada día hasta pasar; si se rechaza un video, su día queda libre para el siguiente.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .github/workflows/videos.yml, scripts/video/estilos/TENDENCIAS.md, scripts/video/estilos/estilos.js, supabase/migrations/PEND_beditours_prueba_instagram_a_medias.sql
-- Avances anteriores: Redes: el espacio para videos y fotos en espera sube de 38 a 110 MB (autorizado por el propietario); los videos nuevos pesan más y frenaban la creación de foto… | Videos: los de modelos de vehículos usan el estilo con marco para que se vean enteros; el botón final ya no se sale de la pantalla. Rehechos con el estilo nuev… | Videos y fotos de redes: ACTIVADO el estilo nuevo por orden del propietario (scripts/video/ESTILO = auto; «viejo» lo apaga). La temática decide entre seis esti…
+- Archivos modificados: .devcore/CHANGELOG.md, supabase/migrations/20261226182405_beditours_prueba_instagram_a_medias.sql, supabase/migrations/20261226182425_beditours_dia_libre_al_rechazar_video.sql
+- Avances anteriores: Videos: las fotos se ven completas en los seis estilos y en el gancho (corrección del propietario); el fondo se llena con la misma foto difuminada. Al rehacer… | Redes: el espacio para videos y fotos en espera sube de 38 a 110 MB (autorizado por el propietario); los videos nuevos pesan más y frenaban la creación de foto… | Videos: los de modelos de vehículos usan el estilo con marco para que se vean enteros; el botón final ya no se sale de la pantalla. Rehechos con el estilo nuev…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-26 · Redes, sin trabas (autorizado por el propietario): una prueba privada a medias ya no bloquea los videos en Instagram y se repite cada día hasta pasar; si se rechaza un video, su día queda libre para el siguiente.
 - 2026-12-26 · Videos: las fotos se ven completas en los seis estilos y en el gancho (corrección del propietario); el fondo se llena con la misma foto difuminada. Al rehacer un video, la cola descarta su versión anterior.
 - 2026-12-26 · Redes: el espacio para videos y fotos en espera sube de 38 a 110 MB (autorizado por el propietario); los videos nuevos pesan más y frenaban la creación de fotos. El tope total sigue en 190 MB.
 - 2026-12-26 · Videos: los de modelos de vehículos usan el estilo con marco para que se vean enteros; el botón final ya no se sale de la pantalla. Rehechos con el estilo nuevo los tres videos en cola (28 y 30 de diciembre, 1 de enero).
