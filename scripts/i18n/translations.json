@@ -13957,6 +13957,174 @@
       "pt": "Sim",
       "it": "Sì",
       "de": "Ja"
+    },
+    "Si tenemos que cancelar por el tiempo, te contactamos para cambiar la fecha. Si no puedes cambiarla y ya pagaste, te devolvemos el 100 % de tu dinero.": {
+      "en": "If we have to cancel because of the weather, we contact you to change the date. If you cannot change it and have already paid, we refund 100% of your money.",
+      "fr": "Si nous devons annuler à cause de la météo, nous vous contactons pour changer la date. Si vous ne pouvez pas la changer et avez déjà payé, nous vous remboursons 100 % du montant.",
+      "pt": "Se precisarmos cancelar por causa do tempo, entramos em contato para mudar a data. Se você não puder mudar e já tiver pago, devolvemos 100% do seu dinheiro.",
+      "it": "Se dobbiamo annullare per il maltempo, ti contattiamo per cambiare la data. Se non puoi cambiarla e hai già pagato, ti rimborsiamo il 100% dell’importo.",
+      "de": "Wenn wir wetterbedingt absagen müssen, kontaktieren wir Sie, um das Datum zu ändern. Ist das nicht möglich und haben Sie bereits bezahlt, erstatten wir Ihnen 100 % des Betrags."
+    },
+    "En las excursiones privadas canceladas el mismo día por mal tiempo te sugerimos otra fecha. Si no la aceptas, te entregamos todo lo comprado con el adelanto del 40 %; algunos gastos, como el transporte terrestre, no se pueden reembolsar. El 60 % restante no se cobra, porque se paga justo antes de embarcar.": {
+      "en": "For private excursions cancelled on the same day because of bad weather, we offer you another date. If you do not accept it, we give you everything purchased with the 40% deposit; some costs, such as ground transport, cannot be refunded. The remaining 60% is not charged, because it is paid just before boarding.",
+      "fr": "Pour les excursions privées annulées le jour même à cause du mauvais temps, nous vous proposons une autre date. Si vous ne l’acceptez pas, nous vous remettons tout ce qui a été acheté avec l’acompte de 40 % ; certains frais, comme le transport terrestre, ne sont pas remboursables. Les 60 % restants ne sont pas facturés, car ils se paient juste avant l’embarquement.",
+      "pt": "Nos passeios privados cancelados no mesmo dia por mau tempo, oferecemos outra data. Se você não aceitar, entregamos tudo o que foi comprado com o sinal de 40%; alguns gastos, como o transporte terrestre, não podem ser reembolsados. Os 60% restantes não são cobrados, porque são pagos pouco antes do embarque.",
+      "it": "Per le escursioni private annullate il giorno stesso per maltempo, ti proponiamo un’altra data. Se non la accetti, ti consegniamo tutto ciò che è stato acquistato con l’acconto del 40%; alcune spese, come il trasporto via terra, non sono rimborsabili. Il restante 60% non viene addebitato, perché si paga subito prima dell’imbarco.",
+      "de": "Bei privaten Ausflügen, die wegen schlechten Wetters am selben Tag abgesagt werden, bieten wir Ihnen einen anderen Termin an. Nehmen Sie ihn nicht an, übergeben wir Ihnen alles, was mit der Anzahlung von 40 % gekauft wurde; einige Kosten, etwa der Landtransport, sind nicht erstattbar. Die restlichen 60 % werden nicht berechnet, da sie erst direkt vor dem Einsteigen bezahlt werden."
+    },
+    "En las excursiones privadas, en las 24 horas antes de la excursión no se admiten cancelaciones. Si cancelas antes, el adelanto del 40 % no se devuelve, porque se usa para apartar la fecha del barco y del transporte. Si cancelamos nosotros, te devolvemos el dinero (salvo cancelación el mismo día por mal tiempo).": {
+      "en": "For private excursions, cancellations are not accepted in the 24 hours before the excursion. If you cancel earlier, the 40% deposit is not refunded, because it is used to reserve the date for the boat and the transport. If we cancel, we refund your money (except same-day cancellations due to bad weather).",
+      "fr": "Pour les excursions privées, aucune annulation n’est acceptée dans les 24 heures précédant l’excursion. Si vous annulez avant, l’acompte de 40 % n’est pas remboursé, car il sert à réserver la date du bateau et du transport. Si nous annulons, nous vous remboursons (sauf annulation le jour même pour mauvais temps).",
+      "pt": "Nos passeios privados, não são aceitos cancelamentos nas 24 horas antes do passeio. Se você cancelar antes disso, o sinal de 40% não é devolvido, porque é usado para reservar a data do barco e do transporte. Se nós cancelarmos, devolvemos o seu dinheiro (exceto cancelamentos no mesmo dia por mau tempo).",
+      "it": "Per le escursioni private, nelle 24 ore prima dell’escursione non si accettano cancellazioni. Se annulli prima, l’acconto del 40% non viene rimborsato, perché serve a riservare la data della barca e del trasporto. Se annulliamo noi, ti rimborsiamo (salvo annullamenti il giorno stesso per maltempo).",
+      "de": "Bei privaten Ausflügen gilt: in den 24 Stunden vor dem Ausflug sind keine Stornierungen möglich. Wenn Sie früher stornieren, wird die Anzahlung von 40 % nicht erstattet, da damit der Termin für Boot und Transport reserviert wird. Wenn wir absagen, erstatten wir Ihr Geld (außer bei Absage am selben Tag wegen schlechten Wetters)."
+    },
+    "Eliges la fecha y pagas el 40 % al reservar; si es para mañana, primero confirmamos la disponibilidad. El 60 % restante se paga justo antes de embarcar.": {
+      "en": "You choose the date and pay 40% when booking; if it is for tomorrow, we confirm availability first. The remaining 60% is paid just before boarding.",
+      "fr": "Vous choisissez la date et payez 40 % à la réservation ; si c’est pour demain, nous confirmons d’abord la disponibilité. Les 60 % restants se paient juste avant l’embarquement.",
+      "pt": "Você escolhe a data e paga 40 % ao reservar; se for para amanhã, primeiro confirmamos a disponibilidade. Os 60 % restantes são pagos pouco antes do embarque.",
+      "it": "Scegli la data e paghi il 40 % alla prenotazione; se è per domani, prima confermiamo la disponibilità. Il restante 60 % si paga subito prima dell’imbarco.",
+      "de": "Sie wählen den Termin und zahlen 40 % bei der Buchung; ist er für morgen, bestätigen wir zuerst die Verfügbarkeit. Die restlichen 60 % werden direkt vor dem Einsteigen bezahlt."
+    },
+    "Solicitas la fecha sin pagar y pagas el 40 % cuando la confirmamos. El 60 % restante se paga justo antes de embarcar.": {
+      "en": "You request the date without paying and pay 40% once we confirm it. The remaining 60% is paid just before boarding.",
+      "fr": "Vous demandez la date sans payer et payez 40 % quand nous la confirmons. Les 60 % restants se paient juste avant l’embarquement.",
+      "pt": "Você pede a data sem pagar e paga 40 % quando a confirmamos. Os 60 % restantes são pagos pouco antes do embarque.",
+      "it": "Richiedi la data senza pagare e paghi il 40 % quando la confermiamo. Il restante 60 % si paga subito prima dell’imbarco.",
+      "de": "Sie fragen den Termin ohne Zahlung an und zahlen 40 %, sobald wir ihn bestätigen. Die restlichen 60 % werden direkt vor dem Einsteigen bezahlt."
+    },
+    "¿Qué edad hay que tener para el jet ski?": {
+      "en": "How old do you have to be for the jet ski?",
+      "fr": "Quel âge faut-il avoir pour le jet ski ?",
+      "pt": "Que idade é preciso ter para o jet ski?",
+      "it": "Che età bisogna avere per la moto d’acqua?",
+      "de": "Wie alt muss man für den Jetski sein?"
+    },
+    "Para participar, 11 años y un adulto responsable; para conducir, 16 años. Los menores de edad necesitan un descargo de responsabilidad firmado por su tutor legal.": {
+      "en": "To take part, 11 with a responsible adult; to drive, 16. Minors need a liability waiver signed by their legal guardian.",
+      "fr": "Pour participer, 11 ans avec un adulte responsable ; pour piloter, 16 ans. Les mineurs doivent présenter une décharge de responsabilité signée par leur tuteur légal.",
+      "pt": "Para participar, 11 anos com um adulto responsável; para pilotar, 16 anos. Menores de idade precisam de um termo de responsabilidade assinado pelo responsável legal.",
+      "it": "Per partecipare, 11 anni con un adulto responsabile; per guidare, 16 anni. I minorenni devono avere una liberatoria firmata dal tutore legale.",
+      "de": "Zur Teilnahme 11 Jahre mit einem verantwortlichen Erwachsenen, zum Fahren 16 Jahre. Minderjährige benötigen eine vom Erziehungsberechtigten unterschriebene Haftungsfreistellung."
+    },
+    "¿Pueden ir dos personas en un jet ski?": {
+      "en": "Can two people ride one jet ski?",
+      "fr": "Peut-on monter à deux sur un jet ski ?",
+      "pt": "Duas pessoas podem ir em um jet ski?",
+      "it": "Si può andare in due su una moto d’acqua?",
+      "de": "Können zwei Personen auf einem Jetski fahren?"
+    },
+    "Sí, en el jet ski doble. El peso máximo es de 125 kg (275 lb) en total por jet ski, vaya una persona o una pareja.": {
+      "en": "Yes, on the double jet ski. The maximum weight is 125 kg (275 lb) in total per jet ski, whether it carries one person or two.",
+      "fr": "Oui, sur le jet ski double. Le poids maximum est de 125 kg (275 lb) au total par jet ski, pour une personne comme pour deux.",
+      "pt": "Sim, no jet ski duplo. O peso máximo é de 125 kg (275 lb) no total por jet ski, seja uma pessoa ou um casal.",
+      "it": "Sì, sulla moto d’acqua doppia. Il peso massimo è di 125 kg (275 lb) in totale per moto d’acqua, sia per una persona sia per due.",
+      "de": "Ja, auf dem Doppel-Jetski. Das Höchstgewicht beträgt insgesamt 125 kg (275 lb) pro Jetski, egal ob eine oder zwei Personen fahren."
+    },
+    "¿La reserva del jet ski se confirma al momento?": {
+      "en": "Is the jet ski booking confirmed right away?",
+      "fr": "La réservation du jet ski est-elle confirmée immédiatement ?",
+      "pt": "A reserva do jet ski é confirmada na hora?",
+      "it": "La prenotazione della moto d’acqua è confermata subito?",
+      "de": "Wird die Jetski-Buchung sofort bestätigt?"
+    },
+    "No. Envías la solicitud sin pagar y primero te confirmamos si está disponible. Después pagas con el enlace que te enviamos o en efectivo el día de la excursión, en la recogida.": {
+      "en": "No. You send the request without paying and we first confirm whether it is available. Then you pay with the link we send you, or in cash on the day of the excursion at pickup.",
+      "fr": "Non. Vous envoyez la demande sans payer et nous vous confirmons d’abord la disponibilité. Ensuite, vous payez avec le lien que nous vous envoyons, ou en espèces le jour de l’excursion, lors de la prise en charge.",
+      "pt": "Não. Você envia o pedido sem pagar e primeiro confirmamos se está disponível. Depois você paga pelo link que enviamos ou em dinheiro no dia do passeio, na hora em que buscamos você.",
+      "it": "No. Invii la richiesta senza pagare e prima ti confermiamo se è disponibile. Poi paghi con il link che ti inviamo o in contanti il giorno dell’escursione, al momento del prelievo.",
+      "de": "Nein. Sie senden die Anfrage ohne Zahlung, und wir bestätigen zuerst die Verfügbarkeit. Danach zahlen Sie über den Link, den wir Ihnen senden, oder bar am Tag des Ausflugs bei der Abholung."
+    },
+    "¿La recogida está incluida en el jet ski?": {
+      "en": "Is pickup included with the jet ski?",
+      "fr": "La prise en charge à l’hôtel est-elle incluse avec le jet ski ?",
+      "pt": "O transporte está incluído no jet ski?",
+      "it": "Il trasporto è incluso con la moto d’acqua?",
+      "de": "Ist die Abholung beim Jetski inbegriffen?"
+    },
+    "Sí, el transporte de ida y vuelta desde los hoteles de Punta Cana está incluido. Si tu hotel está en una zona sin recogida, el formulario te indica el punto de encuentro.": {
+      "en": "Yes, round-trip transport from Punta Cana hotels is included. If your hotel is in an area with no pickup, the form shows you the meeting point.",
+      "fr": "Oui, le transport aller-retour depuis les hôtels de Punta Cana est inclus. Si votre hôtel se trouve dans une zone sans prise en charge, le formulaire vous indique le point de rencontre.",
+      "pt": "Sim, o transporte de ida e volta a partir dos hotéis de Punta Cana está incluído. Se o seu hotel fica em uma zona onde não buscamos, o formulário mostra o ponto de encontro.",
+      "it": "Sì, il trasporto di andata e ritorno dagli hotel di Punta Cana è incluso. Se il tuo hotel è in una zona senza prelievo, il modulo ti indica il punto di incontro.",
+      "de": "Ja, der Hin- und Rücktransport ab den Hotels in Punta Cana ist inbegriffen. Liegt Ihr Hotel in einem Gebiet ohne Abholung, zeigt Ihnen das Formular den Treffpunkt."
+    },
+    "¿Qué llevo al jet ski?": {
+      "en": "What should I bring for the jet ski?",
+      "fr": "Que faut-il apporter pour le jet ski ?",
+      "pt": "O que levo para o jet ski?",
+      "it": "Cosa porto per la moto d’acqua?",
+      "de": "Was soll ich zum Jetski mitbringen?"
+    },
+    "Traje de baño, toalla, protector solar y una muda de ropa.": {
+      "en": "Swimwear, a towel, sunscreen and a change of clothes.",
+      "fr": "Un maillot de bain, une serviette, de la crème solaire et des vêtements de rechange.",
+      "pt": "Roupa de banho, toalha, protetor solar e uma muda de roupa.",
+      "it": "Costume da bagno, asciugamano, crema solare e un cambio di vestiti.",
+      "de": "Badesachen, ein Handtuch, Sonnenschutz und Wechselkleidung."
+    },
+    "¿Qué ropa llevo a Santo Domingo?": {
+      "en": "What should I wear to Santo Domingo?",
+      "fr": "Comment s’habiller pour Santo Domingo ?",
+      "pt": "Que roupa levo para Santo Domingo?",
+      "it": "Come mi vesto per Santo Domingo?",
+      "de": "Was soll ich in Santo Domingo anziehen?"
+    },
+    "Ropa y calzado cómodos, porque se baja del autobús y se camina un poco. Lleva también un bolso para tus pertenencias y algo de efectivo para las tiendas de recuerdos.": {
+      "en": "Comfortable clothes and shoes, because you get off the bus and walk a little. Also bring a bag for your belongings and some cash for the souvenir shops.",
+      "fr": "Des vêtements et des chaussures confortables, car on descend du bus et on marche un peu. Prenez aussi un sac pour vos affaires et un peu d’espèces pour les boutiques de souvenirs.",
+      "pt": "Roupa e calçado confortáveis, porque você desce do ônibus e caminha um pouco. Leve também uma bolsa para os seus pertences e algum dinheiro para as lojas de lembranças.",
+      "it": "Vestiti e scarpe comodi, perché si scende dal bus e si cammina un po’. Porta anche una borsa per le tue cose e un po’ di contanti per i negozi di souvenir.",
+      "de": "Bequeme Kleidung und Schuhe, denn Sie steigen aus dem Bus aus und gehen ein wenig zu Fuß. Nehmen Sie auch eine Tasche für Ihre Sachen und etwas Bargeld für die Souvenirläden mit."
+    },
+    "¿Qué se visita en la excursión en buggy?": {
+      "en": "What do you visit on the buggy excursion?",
+      "fr": "Que visite-t-on pendant l’excursion en buggy ?",
+      "pt": "O que se visita no passeio de buggy?",
+      "it": "Cosa si visita nell’escursione in buggy?",
+      "de": "Was besucht man beim Buggy-Ausflug?"
+    },
+    "El rancho típico, Playa Macao y el Cenote Taíno. Puedes bañarte en la playa y en el cenote.": {
+      "en": "The typical ranch, Macao Beach and Cenote Taíno. You can swim at the beach and in the cenote.",
+      "fr": "Le ranch typique, la plage de Macao et le Cenote Taíno. Vous pouvez vous baigner à la plage et dans le cénote.",
+      "pt": "O rancho típico, a Praia de Macao e o Cenote Taíno. Você pode se banhar na praia e no cenote.",
+      "it": "Il ranch tipico, la spiaggia di Macao e il Cenote Taíno. Puoi fare il bagno in spiaggia e nel cenote.",
+      "de": "Die typische Ranch, den Strand von Macao und die Cenote Taíno. Sie können am Strand und in der Cenote baden."
+    },
+    "No, pagas por vehículo. Hay unidades para 2 y para 4 personas.": {
+      "en": "No, you pay per vehicle. There are units for 2 and for 4 people.",
+      "fr": "Non, vous payez par véhicule. Il y a des modèles pour 2 et pour 4 personnes.",
+      "pt": "Não, você paga por veículo. Há unidades para 2 e para 4 pessoas.",
+      "it": "No, paghi per veicolo. Ci sono mezzi per 2 e per 4 persone.",
+      "de": "Nein, Sie zahlen pro Fahrzeug. Es gibt Fahrzeuge für 2 und für 4 Personen."
+    },
+    "Buggy en Punta Cana: Playa Macao y Cenote Taíno": {
+      "en": "Buggy in Punta Cana: Macao Beach and Cenote Taíno",
+      "fr": "Buggy à Punta Cana : plage de Macao et Cenote Taíno",
+      "pt": "Buggy em Punta Cana: Praia de Macao e Cenote Taíno",
+      "it": "Buggy a Punta Cana: spiaggia di Macao e Cenote Taíno",
+      "de": "Buggy in Punta Cana: Strand von Macao und Cenote Taíno"
+    },
+    "Buggy en Punta Cana: Playa Macao y Cenote Taíno | Beditour": {
+      "en": "Buggy in Punta Cana: Macao Beach and Cenote Taíno | Beditour",
+      "fr": "Buggy à Punta Cana : plage de Macao et Cenote Taíno | Beditour",
+      "pt": "Buggy em Punta Cana: Praia de Macao e Cenote Taíno | Beditour",
+      "it": "Buggy a Punta Cana: spiaggia di Macao e Cenote Taíno | Beditour",
+      "de": "Buggy in Punta Cana: Strand von Macao und Cenote Taíno | Beditour"
+    },
+    "Conduce por caminos de tierra y barro, visita un rancho típico y date un chapuzón en Playa Macao y en el Cenote Taíno.": {
+      "en": "Drive along dirt and mud trails, visit a typical ranch and take a dip at Macao Beach and in Cenote Taíno.",
+      "fr": "Conduisez sur des chemins de terre et de boue, visitez un ranch typique et baignez-vous à la plage de Macao et dans le Cenote Taíno.",
+      "pt": "Dirija por caminhos de terra e lama, visite um rancho típico e dê um mergulho na Praia de Macao e no Cenote Taíno.",
+      "it": "Guida su strade di terra e fango, visita un ranch tipico e fai un tuffo alla spiaggia di Macao e nel Cenote Taíno.",
+      "de": "Fahren Sie über Erd- und Schlammwege, besuchen Sie eine typische Ranch und baden Sie am Strand von Macao und in der Cenote Taíno."
+    },
+    "Buggy o ATV por caminos de barro, con rancho típico, Playa Macao y Cenote Taíno. Tres turnos al día y vehículos de 2 o 4 personas desde US$55.": {
+      "en": "Buggy or ATV on muddy trails, with a typical ranch, Macao Beach and Cenote Taíno. Three time slots a day and vehicles for 2 or 4 people from US$55.",
+      "fr": "Buggy ou quad sur des chemins de boue, avec ranch typique, plage de Macao et Cenote Taíno. Trois créneaux par jour, véhicules pour 2 ou 4 dès US$55.",
+      "pt": "Buggy ou quadriciclo por caminhos de lama, com rancho típico, Praia de Macao e Cenote Taíno. Três turnos por dia e veículos para 2 ou 4 desde US$55.",
+      "it": "Buggy o quad su strade di fango, con ranch tipico, spiaggia di Macao e Cenote Taíno. Tre turni al giorno e mezzi per 2 o 4 persone da US$55.",
+      "de": "Buggy oder Quad auf Schlammwegen, mit typischer Ranch, Strand von Macao und Cenote Taíno. Drei Zeiten täglich, Fahrzeuge für 2 oder 4 ab US$55."
     }
   },
   "dynamic": {

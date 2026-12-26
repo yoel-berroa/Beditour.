@@ -13,7 +13,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `barco-privado.html` — Barco privado desde Bayahíbe para grupos | Beditour
 - `bavaro-adventure-park-punta-cana.html` — Bávaro Adventure Park en Punta Cana · Full Access y precios | Beditour
 - `buggy-vip-punta-cana.html` — Buggy en Punta Cana con cenote y almuerzo · Adventure Park | Beditour
-- `buggy.html` — Excursión Buggy en Punta Cana, Playa Macao y Cenote Taíno | Beditour
+- `buggy.html` — Buggy en Punta Cana: Playa Macao y Cenote Taíno | Beditour
 - `catamaran-privado-punta-cana.html` — Catamarán privado en Punta Cana para grupos con snorkel | Beditour
 - `confirmar.html` — Confirma tu excursión | Beditours
 - `confirmar.js` — título, consultando, pregunta, botón, aviso de datos, guardando, listo, aún no, cerrado, enlace inválido, error, ubicación

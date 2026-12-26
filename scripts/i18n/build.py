@@ -64,11 +64,11 @@ def clean_source(raw):
  return re.sub(r'<!-- bt-i18n-(head|nav):start -->[\s\S]*?<!-- bt-i18n-\1:end -->','',raw)
 def head_block(path,lang):
  return '<!-- bt-i18n-head:start -->'+(alts(path) if path!='/pago' else '')+'<link rel="stylesheet" href="/idiomas.css?v=1"><script defer src="/idiomas.js?v=1"></script><!-- bt-i18n-head:end -->'
-# FAQPage solo con preguntas visibles: sección .bt-faq de cada guía y página de preguntas frecuentes.
+# FAQPage solo con preguntas visibles: sección .bt-faq de cada guía y excursión (.pq-faq en el parque) y página de preguntas frecuentes.
 # Va en el mismo bloque que Article (@graph): growth-cycle exige Article en cada bloque de una guía.
 def add_faq(raw,path):
  doc=html.document_fromstring(raw)
- scope='//article//h3' if path=='/guia-preguntas-frecuentes' else '//section[@class="bt-faq"]/h3'
+ scope='//article//h3' if path=='/guia-preguntas-frecuentes' else '//section[contains(@class,"bt-faq") or contains(@class,"pq-faq")]/h3'
  items=[]
  for h in doc.xpath(scope):
   a=h.getnext()
@@ -76,7 +76,7 @@ def add_faq(raw,path):
  if not items:return raw
  def merge(m):
   data=json.loads(m[2]);nodes=[n for n in data.get('@graph',[data]) if n.get('@type')!='FAQPage']
-  if not any(n.get('@type')=='Article' for n in nodes):return m[0]
+  if not any(n.get('@type') in ('Article','TouristTrip') for n in nodes):return m[0]
   for n in nodes:n.pop('@context',None)
   return m[1]+json.dumps({'@context':'https://schema.org','@graph':[*nodes,{'@type':'FAQPage','mainEntity':items}]},ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+m[3]
  return re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)',merge,raw,flags=re.S)
