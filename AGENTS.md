@@ -13,8 +13,9 @@ Repositorio canónico: yoel-berroa/Beditour. (incluye punto final), rama main; s
 ## Con cada cambio, en el mismo commit
 1. Añade una línea arriba del todo en `.devcore/CHANGELOG.md`: `- AAAA-MM-DD · qué cambió y qué falta`. Una entrada por línea.
 2. Si cambió una tarea, un problema o una prueba, actualiza TASKS.json, KNOWN_ISSUES.json o TEST_STATUS.json. Mapa, solo si cambia.
-3. Ejecuta `python3 scripts/devcore.py refresh`: calcula solo PROJECT_STATE.json (salvo `estado` y `despliegue`), START_HERE.md, HANDOFF.md y METRICS.json. No los escribas a mano.
-4. Guarda y sube a main. El panel y el bot se ponen al día solos (devcore-sync); no hace falta copiar nada a mano.
+3. Si el panel lee una columna nueva de reservas, añade su `grant select (...)` en una migración, aplícala y ejecuta `node tests/panel-permisos.mjs` antes de subir.
+4. Ejecuta `python3 scripts/devcore.py refresh`: calcula solo PROJECT_STATE.json (salvo `estado` y `despliegue`), START_HERE.md, HANDOFF.md y METRICS.json. No los escribas a mano.
+5. Guarda y sube a main. El panel y el bot se ponen al día solos (devcore-sync); no hace falta copiar nada a mano.
 
 Nunca pongas credenciales en archivos ni comandos visibles. No declares despliegue o verificación sin evidencia.
 

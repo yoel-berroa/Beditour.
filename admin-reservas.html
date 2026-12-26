@@ -92,8 +92,28 @@ async function api(path,{method="GET",body=null,token=null,prefer=null}={}){
  if(prefer)headers.Prefer=prefer;
  const response=await fetch(BASE+path,{method,headers,body:body===null?undefined:JSON.stringify(body),cache:"no-store",signal:AbortSignal.timeout(20000)});
  const data=await response.json().catch(()=>null);
- if(!response.ok){const err=new Error(data?.msg||data?.message||data?.error_description||"No se pudo completar la solicitud.");err.status=response.status;throw err}
+ if(!response.ok){const err=new Error(data?.msg||data?.message||data?.error_description||"No se pudo completar la solicitud.");err.status=response.status;err.code=data?.code;throw err}
  return data;
+}
+/* Un permiso que falta en un dato no es una sesión vencida: antes de salir se pregunta al servidor si la cuenta sigue autorizada. */
+async function sessionLost(err){
+ if(err.status===401)return true;
+ if(err.status!==403||!session)return false;
+ try{return await api("/rest/v1/rpc/beditour_admin_access",{method:"POST",token:session,body:{}})!==true}catch(check){return check.status===401}
+}
+/* Si la base de datos rechaza algún dato de la reserva, se localiza cuál es, se omite y se carga el resto. */
+let hiddenCols=[];
+const colDenied=err=>err.code==="42501"||err.code==="42703";
+async function readReservations(params,token){
+ const all=cols.split(","),read=skip=>{params.set("select",all.filter(c=>!skip.includes(c)).join(","));return api("/rest/v1/beditour_reservations?"+params,{token})};
+ try{const rows=await read([]);hiddenCols=[];return rows}
+ catch(err){
+  if(!colDenied(err))throw err;
+  const bad=(await Promise.all(all.map(c=>api("/rest/v1/beditour_reservations?select="+c+"&limit=1",{token}).then(()=>null,x=>colDenied(x)?c:null)))).filter(Boolean);
+  if(bad.length===all.length)throw err;
+  const rows=await read(bad);hiddenCols=bad;
+  return rows.map(row=>({...Object.fromEntries(bad.map(c=>[c,null])),...row}));
+ }
 }
 function showLogin(message=""){session=null;e("df-data").replaceChildren();e("df-stats").open=false;for(const key of ["nt-counters","nt-info","nt-providers"])e(key).replaceChildren();window.clearGrowth?.();window.clearSocial?.();window.clearDevcore?.();window.clearControl?.();window.clearAccess?.();settings=null;clearInvitation();e("rule-summary").textContent=e("rule-blocks").textContent="";offset=0;e("sandbox-admin-list").replaceChildren();e("sandbox-admin").open=false;capacityState=null;capacityVersion++;capacityBusy=false;e("reservation-list").replaceChildren();e("dashboard").hidden=true;e("login").hidden=false;e("login-password").value="";notice("login-status",message,!!message)}
 async function enter(token){
@@ -119,7 +139,7 @@ async function loadCapacity(finalNotice){if(!session||capacityBusy)return;const 
  if(version!==capacityVersion||!session||date!==e("capacity-date").value)return;
  if(typeof state?.configured!=="boolean"||!Number.isInteger(state.occupied))throw new Error("Respuesta inválida");
  capacityState={...state,date};e("capacity-limit").value=state.configured?String(state.capacity):"";e("capacity-open").checked=state.sales_open===true;capacityPreview();notice("capacity-status",holidaySaona()?"Sin salidas por cierre anual. No se puede habilitar la venta para esta fecha.":finalNotice||(!state.configured?"Todavía no hay cupo configurado para esta fecha.":"Fecha "+(state.sales_open?"abierta":"cerrada")+" para nuevas reservas."));
- }catch(err){if(err.status===401||err.status===403){showLogin("No se pudo comprobar tu acceso. Inicia sesión nuevamente.");return}notice("capacity-status","No se pudo consultar la disponibilidad.",true)}
+ }catch(err){if(await sessionLost(err)){showLogin("No se pudo comprobar tu acceso. Inicia sesión nuevamente.");return}notice("capacity-status","No se pudo consultar la disponibilidad.",true)}
  finally{if(version===capacityVersion)setCapacityBusy(false)}}
 e("capacity-date").addEventListener("change",loadCapacity.bind(null,undefined));e("capacity-refresh").addEventListener("click",()=>loadCapacity());e("capacity-limit").addEventListener("input",capacityPreview);
 e("capacity-form").addEventListener("submit",async evt=>{evt.preventDefault();if(!session||capacityBusy||!capacityState||capacityState.date!==e("capacity-date").value||!e("capacity-form").reportValidity())return;
@@ -130,7 +150,7 @@ e("capacity-form").addEventListener("submit",async evt=>{evt.preventDefault();if
  try{const result=capacityState.configured?await api("/rest/v1/beditour_saona_capacity?excursion_date=eq."+encodeURIComponent(date),{method:"PATCH",token:session,prefer:"return=representation",body:{capacity:count,sales_open:open}}):await api("/rest/v1/beditour_saona_capacity",{method:"POST",token:session,prefer:"return=representation",body:{excursion_date:date,capacity:count,sales_open:open}});
  if(!Array.isArray(result)||result.length!==1)throw new Error("No se guardó el cupo");
  setCapacityBusy(false);await loadCapacity("Disponibilidad guardada.");
- }catch(err){if(err.status===401||err.status===403){showLogin("La sesión venció. Inicia sesión nuevamente.");return}notice("capacity-status",err.message.includes("BEDITOUR_CAPACITY_BELOW_BOOKED")?"Hay reservas nuevas: actualiza la fecha antes de reducir el cupo.":"No se pudo guardar. Consulta la fecha e inténtalo de nuevo.",true)}finally{setCapacityBusy(false)}
+ }catch(err){if(await sessionLost(err)){showLogin("La sesión venció. Inicia sesión nuevamente.");return}notice("capacity-status",err.message.includes("BEDITOUR_CAPACITY_BELOW_BOOKED")?"Hay reservas nuevas: actualiza la fecha antes de reducir el cupo.":"No se pudo guardar. Consulta la fecha e inténtalo de nuevo.",true)}finally{setCapacityBusy(false)}
 });
 let loadingSandboxOrders=false;
 const sandboxStates={creating:"Creando orden",created:"Esperando aprobación",capturing:"Verificando pago",pending:"Pendiente de PayPal",paid:"Pagado (Sandbox)",cancelled:"Cancelado",failed:"Fallido"};
@@ -142,7 +162,7 @@ async function loadSandboxOrders(){if(!session||loadingSandboxOrders)return;load
  const list=e("sandbox-admin-list");list.replaceChildren();
  for(const r of rows){const card=mk("article","sandbox-order"),head=mk("div","sandbox-order-head"),left=mk("div",""),right=mk("div","");left.append(mk("div","reference",r.reference),mk("div","sandbox-status"+(r.status==="paid"?" sandbox-paid":""),sandboxStates[r.status]||r.status));right.append(mk("strong","amount","US"+String.fromCharCode(36)+r.total_usd));head.append(left,right);card.append(head,mk("p","small",dateLabel(r.excursion_date)+" · "+r.origin+" · "+(r.adults+r.children+r.infants)+" pasajeros de prueba"));if(r.paypal_order_id)card.append(mk("p","small","Orden PayPal: "+r.paypal_order_id));if(r.paypal_capture_id)card.append(mk("p","small","Captura Sandbox: "+r.paypal_capture_id));list.append(card)}
  notice("sandbox-admin-status",rows.length?rows.length+" operaciones de prueba recientes.":"Todavía no hay pruebas registradas.");
- }catch(err){if(err.status===401||err.status===403){showLogin("La sesión venció. Inicia sesión nuevamente.");return}notice("sandbox-admin-status","No se pudieron cargar los pagos de prueba.",true)}
+ }catch(err){if(await sessionLost(err)){showLogin("La sesión venció. Inicia sesión nuevamente.");return}notice("sandbox-admin-status","No se pudieron cargar los pagos de prueba.",true)}
  finally{loadingSandboxOrders=false;e("sandbox-admin-refresh").disabled=false}}
 e("sandbox-admin").addEventListener("toggle",()=>{if(e("sandbox-admin").open&&session)loadSandboxOrders()});e("sandbox-admin-refresh").addEventListener("click",loadSandboxOrders);
 function mk(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node}
@@ -448,17 +468,17 @@ function card(r){
  article.append(ntRecord(r));return article;
 }
 async function loadReservations(){if(!session||loading)return;loading=true;e("refresh").disabled=true;notice("admin-status","Cargando reservas…");try{
- const params=new URLSearchParams({select:cols,order:"created_at.desc",limit:"51",offset:String(offset)});
+ const params=new URLSearchParams({order:"created_at.desc",limit:"51",offset:String(offset)});
  const paid=e("payment-filter").value;if(paid)params.set("payment_status","eq."+paid);const filter=e("status-filter").value;if(filter==="dolphin")params.set("dolphin","not.is.null");else if(filter==="private")params.set("availability","in.(requested,proposed)");else if(filter==="approved")params.set("availability","eq.approved");else if(filter==="late")params.set("late","eq.true");else if(filter)params.set("reservation_status","eq."+filter);
  e("nt-filter").hidden=!ntRef;if(ntRef){for(const k of ["reservation_status","availability","late","payment_status","dolphin"])params.delete(k);params.set("reference","eq."+ntRef);params.set("offset","0")}
  const owner=session;dfMetrics();
- const rows=await api("/rest/v1/beditour_reservations?"+params,{token:session});if(!Array.isArray(rows))throw new Error("Respuesta inválida");
+ const rows=await readReservations(params,session);if(!Array.isArray(rows))throw new Error("Respuesta inválida");
  if(owner!==session)return;
  const list=e("reservation-list");list.replaceChildren();const page=rows.slice(0,50);
  if(!page.length)list.append(mk("p","empty","No hay reservas en esta vista."));else for(const r of page)list.append(card(r));
  if(ntRef&&page.length)list.scrollIntoView({block:"start"});e("pagination").hidden=offset===0&&rows.length<=50;e("prev").disabled=offset===0;e("next").disabled=rows.length<=50;e("page-count").textContent="Página "+(Math.floor(offset/50)+1);
- notice("admin-status",page.length===1?"1 reserva en esta página.":page.length+" reservas en esta página.");
- }catch(err){e("reservation-list").replaceChildren();if(err.status===401||err.status===403)showLogin("No se pudo comprobar tu acceso. Inicia sesión nuevamente.");else notice("admin-status","No se pudieron cargar las reservas. Inténtalo nuevamente.",true)}finally{loading=false;e("refresh").disabled=false}}
+ notice("admin-status",(page.length===1?"1 reserva en esta página.":page.length+" reservas en esta página.")+(hiddenCols.length?" Falta permiso para leer: "+hiddenCols.join(", ")+". El resto está completo.":""),hiddenCols.length>0);
+ }catch(err){e("reservation-list").replaceChildren();if(await sessionLost(err))showLogin("No se pudo comprobar tu acceso. Inicia sesión nuevamente.");else notice("admin-status","No se pudieron cargar las reservas. Inténtalo nuevamente.",true)}finally{loading=false;e("refresh").disabled=false}}
 e("refresh").addEventListener("click",loadReservations);for(const id of ["payment-filter","status-filter"])e(id).addEventListener("change",()=>{offset=0;loadReservations()});e("prev").addEventListener("click",()=>{offset=Math.max(0,offset-50);loadReservations()});e("next").addEventListener("click",()=>{offset+=50;loadReservations()});
 /* Los enlaces de contraseña y los vencidos los gestiona acceso.js */
 if(location.hash.includes("access_token")&&!location.hash.includes("type=recovery")){history.replaceState(null,"",location.pathname);notice("login-status","Si ya confirmaste tu correo, inicia sesión con tu contraseña.")}

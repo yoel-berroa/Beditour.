@@ -538,6 +538,13 @@
       "resultado": "Correcta",
       "fecha": "2026-12-25T08:45:00-04:00",
       "detalle": "tests/competencia.mjs y tests/competencia.sql revertida (punto de partida, medición, permisos, sin duplicados); 126 páginas validadas y 0 textos sin traducir."
+    },
+    {
+      "id": "PANEL-PERMISOS",
+      "modulo": "control-center",
+      "resultado": "Correcta",
+      "fecha": "2026-12-26T08:15:00-04:00",
+      "detalle": "tests/panel-permisos.mjs; consulta real con el rol del administrador sin error; Chrome con servidor simulado: con permisos ausentes entra y muestra la reserva, sin autorización sale. Falta la entrada real del propietario."
     }
   ],
   "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."
