@@ -10,6 +10,9 @@ Repositorio canónico: yoel-berroa/Beditour. (incluye punto final), rama main; s
 5. No repitas pruebas ajenas al cambio ni reconstruyas módulos operativos. Evidencia de código y servicios prevalece sobre memoria. Consulta DECISIONS.md únicamente para reglas relevantes.
 6. Conserva los cuatro trabajos Cron actuales (el cuarto, `beditours-revision-reservas`, prueba las reservas cada día a las 6:00 RD); DEV CORE no ejecuta un coordinador. No gastes dinero sin autorización. No alteres producción, permisos ni reglas comerciales innecesariamente.
 
+## Si el propietario pregunta un dato del negocio
+Busca primero: `python3 scripts/indice.py palabras de la pregunta` (precios, reglas, horarios, qué incluye; `--temas` lista lo que hay). Contesta directo con ese dato. Pregúntale a él solo si no aparece. Reservas, pagos y visitas: DATABASE_MAP.json dice en qué tabla están.
+
 ## Con cada cambio, en el mismo commit
 1. Añade una línea arriba del todo en `.devcore/CHANGELOG.md`: `- AAAA-MM-DD · qué cambió y qué falta`. Una entrada por línea.
 2. Si cambió una tarea, un problema o una prueba, actualiza TASKS.json, KNOWN_ISSUES.json o TEST_STATUS.json. Mapa, solo si cambia.
