@@ -29,6 +29,13 @@ def presentar(spec,l):
  """Bedi, la cotorra, saluda y dice su nombre al empezar cada video."""
  e=spec['escenas'][0];v=re.sub(r"^(¡Hola!|Hi!|Hello!)\s*",'',e['voz']);v=re.sub(r"^(Soy tu guía de Beditours\.|I'm your (guide from Beditours|Beditours guide)\.)\s*",'',v)
  e['voz']=("¡Hola! Soy Bedi, la cotorra. " if l=='es' else "Hi! I'm Bedi, the parrot. ")+v;spec['saludo']='Soy Bedi' if l=='es' else "I'm Bedi"
+def gancho(spec,g,hoy=None):
+ """Los primeros segundos: tres fotos impactantes del tema y una pregunta. Bedi se presenta justo después."""
+ import datetime
+ J=json.loads((aqui/'ganchos.json').read_text());hoy=hoy or datetime.date.today();temporada=(1,8)<=(hoy.month,hoy.day)<=(3,27)
+ k='ballena' if temporada and any(e['escena']=='ballena' for e in g['escenas']) else g['ruta'] if g['ruta'] in J else '/'
+ T=J[k]['textos'];t=T[(sum(map(ord,g['titulo']))+hoy.toordinal()//7)%len(T)][g['idioma']]
+ spec['escenas'].insert(0,dict(escena='gancho',titulo=t,voz=t,foto=J[k]['fotos'][0],fotos=J[k]['fotos'],fig=['sol','palma']))
 def vestir(spec,g,estilo):
  """Añade a cada escena sus fotos reales y sus figuras."""
  F=json.loads((aqui/'fotos.json').read_text());f=F.get(g['ruta'],F['/']);n={}
@@ -39,4 +46,4 @@ def vestir(spec,g,estilo):
   if a['foto']==b['foto']:
    o=[x for x in f['_'] if x!=a['foto']]
    if o and not b.get('precio'):b['foto']=o[len(b['voz'])%len(o)]
- spec['estilo']=estilo;presentar(spec,g['idioma']);return spec
+ spec['estilo']=estilo;presentar(spec,g['idioma']);gancho(spec,g);return spec

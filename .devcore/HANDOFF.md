@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T11:38:43-04:00
+- Fecha: 2026-12-26T11:50:08-04:00
 - Rama: main
-- Último commit base verificado: `14f045b0b76df2e062d22b7de3ad9cee5fc51e7a` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Rama videos-estilos-nuevos, SIN ACTIVAR (orden del propietario): seis estilos nuevos para los videos (scripts/video/estilos), con fotos reales y elección automática según el tema sin repetir el anterior; la cotorra se llama Bedi y se presenta al empezar. El interruptor es scripts/video/ESTILO (viejo/auto). Prueba comparativa: videos-prueba.yml y publicación «videos-prueba», que no se publica en redes. Falta: aprobación del propietario; al activar, fusionar, poner «auto» y borrar videos-prueba.yml y PRUEBA.
+- Último commit base verificado: `83dfdfdb5533db94c76339e50a7280a70acf1a44` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Rama videos-estilos-nuevos, SIN ACTIVAR (orden del propietario): seis estilos nuevos para los videos (scripts/video/estilos), con fotos reales y elección automática según el tema sin repetir el anterior; cada video abre con un gancho según el tema (ganchos.json: fotos impactantes y una pregunta) y después se presenta la cotorra, que se llama Bedi. El interruptor es scripts/video/ESTILO (viejo/auto). Prueba comparativa: videos-prueba.yml y publicación «videos-prueba», que no se publica en redes. Falta: aprobación del propietario; al activar, fusionar, poner «auto» y borrar videos-prueba.yml y PRUEBA.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .github/workflows/videos.yml, scripts/video/crear.py, scripts/video/voz.py, .github/workflows/videos-prueba.yml, scripts/video/ESTILO, scripts/video/PRUEBA, scripts/video/estilos/
+- Archivos modificados: .devcore/CHANGELOG.md, .github/workflows/videos.yml, scripts/video/PRUEBA, scripts/video/crear.py, scripts/video/estilos/elegir.py, scripts/video/estilos/estilos.js, scripts/video/estilos/ganchos.json
 - Avances anteriores: El aviso de /?no-contar=1 (y =0) desaparece a los 5 segundos, seis idiomas (orden del propietario). La exclusión de estadísticas no cambia. | Revisión de botones y precios (orden del propietario): GitHub recorre cada día la web publicada como un cliente (.github/workflows/revision-botones.yml, script… | Revisión diaria de reservas a las 6:00 RD (orden del propietario): cuarto trabajo Cron, beditours-revision-reservas. 18 reservas de prueba de las 10 excursione…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.

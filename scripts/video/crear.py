@@ -30,7 +30,7 @@ def pagina_nueva(w,spec):
  p.evaluate("async()=>{for(const f of ['800 40px Poppins','40px Anton','40px Comic'])await document.fonts.load(f)}")
  if err:raise SystemExit('Error de dibujo: '+err[0])
  web=aqui.parent.parent;I={}
- for f in {e['foto'] for e in spec['escenas']}:
+ for f in {q for e in spec['escenas'] for q in [e['foto'],*e.get('fotos',[])]}:
   if not re.fullmatch(r'assets/[A-Za-z0-9/_-]+\.(webp|jpe?g)',f):raise SystemExit('Foto no válida: '+f)
   I[f]='data:image/'+('webp' if f.endswith('webp') else 'jpeg')+';base64,'+b64(web/f)
   m=cv2.imread(str(web/f));k=540/max(m.shape[:2]);m=cv2.GaussianBlur(cv2.resize(m,None,fx=k,fy=k,interpolation=cv2.INTER_AREA),(0,0),7);I['b:'+f]='data:image/jpeg;base64,'+base64.b64encode(cv2.imencode('.jpg',m)[1]).decode()
@@ -80,7 +80,7 @@ def main():
  out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True);hoy=datetime.date.today().isoformat();vid=clave+datetime.datetime.now().strftime('-%Y%m%d-%H%M')
  a=0;voces=[]
  for e in spec['escenas']:
-  v=voz.narrar(e['voz'],l);e['dv']=round(len(v)/44100,2);e['dur']=round(max(2.8,.5+len(v)/44100+(1.7 if e['escena']=='cierre' else .55))*FPS)/FPS;voces.append((a+.5,v));a+=e['dur']
+  v=voz.narrar(e['voz'],l);e['dv']=round(len(v)/44100,2);h=e['escena']=='gancho';e['dur']=round(max(2.2 if h else 2.8,(.12 if h else .5)+len(v)/44100+(1.7 if e['escena']=='cierre' else .35 if h else .55))*FPS)/FPS;voces.append((a+(.12 if h else .5),v));a+=e['dur']
  dur=a;pista=np.zeros(int(a*44100)+44100)
  for t,v in voces:i=int(t*44100);pista[i:i+len(v)]+=v
  rms=np.array([np.sqrt(np.mean(pista[i*1470:i*1470+1470]**2)) for i in range(round(a*FPS))]);spec['boca']=[round(float(x),2) for x in np.clip((rms-.025)/.2,0,1)]
