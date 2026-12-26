@@ -11549,6 +11549,489 @@
       "pt": ". E se não sabe de onde sai, veja",
       "it": ". E se non sai da dove si parte, guarda",
       "de": ". Und wenn du nicht weißt, wo es losgeht, lies"
+    },
+    "Qué llevar a Punta Cana: lista para la maleta y cada excursión": {
+      "en": "What to pack for Punta Cana: a list for your suitcase and each excursion",
+      "fr": "Que mettre dans sa valise pour Punta Cana : la liste, excursion par excursion",
+      "pt": "O que levar para Punta Cana: lista para a mala e cada passeio",
+      "it": "Cosa mettere in valigia per Punta Cana: lista per ogni escursione",
+      "de": "Packliste für Punta Cana: was in den Koffer gehört und was zu jedem Ausflug"
+    },
+    "Qué llevar a Punta Cana: maleta y excursiones | Beditour": {
+      "en": "What to pack for Punta Cana and excursions | Beditour",
+      "fr": "Valise pour Punta Cana : quoi emporter | Beditour",
+      "pt": "O que levar para Punta Cana: mala e passeios | Beditour",
+      "it": "Cosa mettere in valigia per Punta Cana | Beditour",
+      "de": "Packliste Punta Cana: Koffer und Ausflüge | Beditour"
+    },
+    "Qué meter en la maleta y en el equipaje de mano, qué ropa y calzado pide cada excursión y qué confirmar la víspera.": {
+      "en": "What to put in your suitcase and carry-on, the clothes and shoes each excursion calls for, and what to confirm the day before.",
+      "fr": "Que mettre en soute et en cabine, quels vêtements et chaussures prévoir pour chaque excursion et que vérifier la veille.",
+      "pt": "O que colocar na mala e na bagagem de mão, que roupa e calçado cada passeio pede e o que confirmar na véspera.",
+      "it": "Cosa mettere in valigia e nel bagaglio a mano, quali vestiti e scarpe servono per ogni escursione e cosa confermare il giorno prima.",
+      "de": "Was in Koffer und Handgepäck gehört, welche Kleidung und Schuhe jeder Ausflug verlangt und was Sie am Vortag klären sollten."
+    },
+    "Para casi todas las excursiones basta con traje de baño, toalla, protector solar y una muda seca.": {
+      "en": "For most excursions, swimwear, a towel, sunscreen and a dry change of clothes are enough.",
+      "fr": "Pour presque toutes les excursions, un maillot de bain, une serviette, de la crème solaire et des vêtements secs suffisent.",
+      "pt": "Para quase todos os passeios bastam roupa de banho, toalha, protetor solar e uma muda de roupa seca.",
+      "it": "Per quasi tutte le escursioni bastano costume, asciugamano, crema solare e un cambio asciutto.",
+      "de": "Für fast alle Ausflüge genügen Badesachen, Handtuch, Sonnencreme und trockene Wechselkleidung."
+    },
+    "El calzado sí cambia: para el agua en Saona, Catalina y Samaná; cerrado en Santo Domingo y el buggy.": {
+      "en": "Shoes are what changes: water shoes for Saona, Catalina and Samaná, closed shoes for Santo Domingo and the buggy.",
+      "fr": "Les chaussures, elles, changent : chaussures d’eau pour Saona, Catalina et Samaná, fermées pour Saint-Domingue et le buggy.",
+      "pt": "O calçado é que muda: para água em Saona, Catalina e Samaná; fechado em Santo Domingo e no buggy.",
+      "it": "A cambiare sono le scarpe: da acqua per Saona, Catalina e Samaná, chiuse per Santo Domingo e il buggy.",
+      "de": "Nur die Schuhe wechseln: Wasserschuhe für Saona, Catalina und Samaná, geschlossene für Santo Domingo und den Buggy."
+    },
+    "Para Santo Domingo, ropa y zapatos cómodos: bajamos del autobús en varias paradas y caminamos un poco.": {
+      "en": "For Santo Domingo, wear comfortable clothes and shoes: we get off the bus at several stops and walk a little.",
+      "fr": "Pour Saint-Domingue, vêtements et chaussures confortables : nous descendons du bus à plusieurs arrêts et marchons un peu.",
+      "pt": "Para Santo Domingo, roupa e sapatos confortáveis: descemos do ônibus em várias paradas e caminhamos um pouco.",
+      "it": "Per Santo Domingo, vestiti e scarpe comodi: scendiamo dal pullman a varie tappe e camminiamo un po’.",
+      "de": "Für Santo Domingo bequeme Kleidung und Schuhe: Wir steigen mehrmals aus dem Bus und gehen ein Stück zu Fuß."
+    },
+    "Si no sabes qué llevar a Punta Cana, piensa primero en tus excursiones y después en la maleta. La ropa de playa sirve para casi todo; lo que se suele olvidar es el calzado adecuado, una muda seca y algo de ropa para la ciudad. Aquí tienes la lista de cada excursión, lo que conviene llevar en el equipaje de mano y lo que debes confirmar la víspera.": {
+      "en": "Not sure what to pack for Punta Cana? Start with your excursions, then fill the suitcase. Beachwear covers almost everything; what people tend to forget is the right shoes, a dry change of clothes and something to wear in the city. Below you will find a list for each excursion, what to keep in your carry-on and what to confirm the day before.",
+      "fr": "Vous ne savez pas quoi emporter à Punta Cana ? Pensez d’abord à vos excursions, ensuite à la valise. Les tenues de plage servent presque partout ; ce qu’on oublie souvent, ce sont les bonnes chaussures, des vêtements secs et une tenue pour la ville. Voici la liste de chaque excursion, ce qu’il vaut mieux garder en cabine et ce qu’il faut vérifier la veille.",
+      "pt": "Se você não sabe o que levar para Punta Cana, pense primeiro nos passeios e depois na mala. A roupa de praia serve para quase tudo; o que se costuma esquecer é o calçado certo, uma muda seca e alguma roupa para a cidade. Aqui estão a lista de cada passeio, o que convém levar na bagagem de mão e o que confirmar na véspera.",
+      "it": "Se non sai cosa portare a Punta Cana, pensa prima alle escursioni e poi alla valigia. L’abbigliamento da spiaggia va bene quasi per tutto; di solito si dimenticano le scarpe giuste, un cambio asciutto e qualcosa da mettere in città. Qui trovi la lista di ogni escursione, cosa tenere nel bagaglio a mano e cosa confermare il giorno prima.",
+      "de": "Sie fragen sich, was Sie nach Punta Cana mitnehmen sollen? Denken Sie zuerst an Ihre Ausflüge und dann an den Koffer. Strandkleidung passt fast immer; vergessen werden meist die richtigen Schuhe, trockene Wechselkleidung und etwas für die Stadt. Hier finden Sie die Liste für jeden Ausflug, was ins Handgepäck gehört und was Sie am Vortag klären sollten."
+    },
+    "¿Qué llevar a cada excursión?": {
+      "en": "What should you bring on each excursion?",
+      "fr": "Que prendre pour chaque excursion ?",
+      "pt": "O que levar em cada passeio?",
+      "it": "Cosa portare a ogni escursione?",
+      "de": "Was nehme ich zu welchem Ausflug mit?"
+    },
+    "Ropa, calzado y bolsa según la excursión": {
+      "en": "Clothes, shoes and bag for each excursion",
+      "fr": "Vêtements, chaussures et sac selon l’excursion",
+      "pt": "Roupa, calçado e bolsa conforme o passeio",
+      "it": "Vestiti, scarpe e borsa per ogni escursione",
+      "de": "Kleidung, Schuhe und Tasche je nach Ausflug"
+    },
+    "Puesto": {
+      "en": "What to wear",
+      "fr": "Sur vous",
+      "pt": "No corpo",
+      "it": "Addosso",
+      "de": "Anziehen"
+    },
+    "En la bolsa": {
+      "en": "In your bag",
+      "fr": "Dans le sac",
+      "pt": "Na bolsa",
+      "it": "Nella borsa",
+      "de": "In die Tasche"
+    },
+    "Traje de baño, ropa cómoda, sombrero, gafas de sol y calzado para el agua": {
+      "en": "Swimwear, comfortable clothes, a hat, sunglasses and water shoes",
+      "fr": "Maillot de bain, vêtements confortables, chapeau, lunettes de soleil et chaussures d’eau",
+      "pt": "Roupa de banho, roupa confortável, chapéu, óculos de sol e sapatilhas aquáticas",
+      "it": "Costume, vestiti comodi, cappello, occhiali da sole e scarpette da mare",
+      "de": "Badesachen, bequeme Kleidung, Hut, Sonnenbrille und Badeschuhe"
+    },
+    "Toalla, protector solar, muda y bolsa impermeable": {
+      "en": "Towel, sunscreen, change of clothes and waterproof bag",
+      "fr": "Serviette, crème solaire, vêtements de rechange et pochette étanche",
+      "pt": "Toalha, protetor solar, muda de roupa e bolsa impermeável",
+      "it": "Asciugamano, crema solare, cambio e borsa impermeabile",
+      "de": "Handtuch, Sonnencreme, frische Kleidung und wasserdichte Tasche"
+    },
+    "Samaná y Salto El Limón": {
+      "en": "Samaná and El Limón waterfall",
+      "fr": "Samaná et cascade El Limón",
+      "pt": "Samaná e cachoeira El Limón",
+      "it": "Samaná e cascata El Limón",
+      "de": "Samaná und Wasserfall El Limón"
+    },
+    "Traje de baño, ropa cómoda, sombrero, gafas de sol y calzado para el agua cómodo para caminar": {
+      "en": "Swimwear, comfortable clothes, a hat, sunglasses and water shoes you can walk in",
+      "fr": "Maillot de bain, vêtements confortables, chapeau, lunettes de soleil et chaussures d’eau adaptées à la marche",
+      "pt": "Roupa de banho, roupa confortável, chapéu, óculos de sol e calçado para água bom para caminhar",
+      "it": "Costume, vestiti comodi, cappello, occhiali da sole e scarpe da acqua comode per camminare",
+      "de": "Badesachen, bequeme Kleidung, Hut, Sonnenbrille und Wasserschuhe, in denen man gut läuft"
+    },
+    "Toalla, protector solar, bolsa impermeable y muda seca para el regreso": {
+      "en": "Towel, sunscreen, waterproof bag and dry clothes for the ride back",
+      "fr": "Serviette, crème solaire, pochette étanche et vêtements secs pour le retour",
+      "pt": "Toalha, protetor solar, bolsa impermeável e roupa seca para a volta",
+      "it": "Asciugamano, crema solare, borsa impermeabile e un cambio asciutto per il ritorno",
+      "de": "Handtuch, Sonnencreme, wasserdichte Tasche und trockene Kleidung für die Rückfahrt"
+    },
+    "Ropa ligera y cómoda, zapatos cerrados y cómodos para caminar, gorra y gafas de sol": {
+      "en": "Light, comfortable clothes, closed shoes that are comfortable for walking, a cap and sunglasses",
+      "fr": "Vêtements légers et confortables, chaussures fermées et confortables pour marcher, casquette et lunettes de soleil",
+      "pt": "Roupa leve e confortável, sapatos fechados e confortáveis para caminhar, boné e óculos de sol",
+      "it": "Abiti leggeri e comodi, scarpe chiuse e comode per camminare, cappellino e occhiali da sole",
+      "de": "Leichte, bequeme Kleidung, geschlossene, bequeme Schuhe zum Laufen, Kappe und Sonnenbrille"
+    },
+    "Agua, protector solar y dinero para recuerdos": {
+      "en": "Water, sunscreen and money for souvenirs",
+      "fr": "Eau, crème solaire et argent pour les souvenirs",
+      "pt": "Água, protetor solar e dinheiro para lembranças",
+      "it": "Acqua, crema solare e soldi per i souvenir",
+      "de": "Wasser, Sonnencreme und Geld für Souvenirs"
+    },
+    "Ropa que se pueda ensuciar, traje de baño debajo, calzado cerrado, gafas y un pañuelo para cubrirte la cara del polvo y del lodo": {
+      "en": "Clothes that can get dirty, swimwear underneath, closed shoes, glasses and a bandana to cover your face from dust and mud",
+      "fr": "Vêtements qui ne craignent rien, maillot dessous, chaussures fermées, lunettes et foulard pour protéger le visage de la poussière et de la boue",
+      "pt": "Roupa que possa sujar, roupa de banho por baixo, calçado fechado, óculos e um lenço para cobrir o rosto da poeira e da lama",
+      "it": "Vestiti che si possono sporcare, costume sotto, scarpe chiuse, occhiali e una bandana per coprire il viso da polvere e fango",
+      "de": "Kleidung, die schmutzig werden darf, Badesachen darunter, geschlossene Schuhe, Brille und ein Tuch, das das Gesicht vor Staub und Schlamm schützt"
+    },
+    "Toalla y muda completa": {
+      "en": "Towel and a full change of clothes",
+      "fr": "Serviette et tenue de rechange complète",
+      "pt": "Toalha e uma muda completa",
+      "it": "Asciugamano e un cambio completo",
+      "de": "Handtuch und frische Kleidung"
+    },
+    "Delfines y jet ski": {
+      "en": "Dolphins and jet ski",
+      "fr": "Dauphins et jet ski",
+      "pt": "Golfinhos e jet ski",
+      "it": "Delfini e jet ski",
+      "de": "Delfine und Jetski"
+    },
+    "Traje de baño y ropa cómoda": {
+      "en": "Swimwear and comfortable clothes",
+      "fr": "Maillot de bain et vêtements confortables",
+      "pt": "Roupa de banho e roupa confortável",
+      "it": "Costume e vestiti comodi",
+      "de": "Badesachen und bequeme Kleidung"
+    },
+    "Toalla, protector solar y muda seca": {
+      "en": "Towel, sunscreen and dry clothes",
+      "fr": "Serviette, crème solaire et vêtements secs",
+      "pt": "Toalha, protetor solar e roupa seca",
+      "it": "Asciugamano, crema solare e un cambio asciutto",
+      "de": "Handtuch, Sonnencreme und trockene Kleidung"
+    },
+    "Lleva siempre un bolso o una mochila pequeña para cargar tus pertenencias durante el día. En las excursiones con barco, guarda el teléfono en la bolsa impermeable.": {
+      "en": "Always bring a small bag or backpack to carry your belongings during the day. On boat excursions, keep your phone in the waterproof bag.",
+      "fr": "Prenez toujours un petit sac ou un sac à dos pour vos affaires de la journée. Lors des excursions en bateau, gardez le téléphone dans la pochette étanche.",
+      "pt": "Leve sempre uma bolsa ou mochila pequena para carregar seus pertences durante o dia. Nos passeios de barco, guarde o celular na bolsa impermeável.",
+      "it": "Porta sempre una borsa o uno zainetto per le tue cose durante la giornata. Nelle escursioni in barca, tieni il telefono nella borsa impermeabile.",
+      "de": "Nehmen Sie immer eine kleine Tasche oder einen Rucksack für Ihre Sachen mit. Bei Bootsausflügen gehört das Handy in die wasserdichte Tasche."
+    },
+    "Lleva también un poco de efectivo: en las excursiones hacemos paradas en tiendas de regalos, por si se te antoja comprar algún recuerdo.": {
+      "en": "Bring a little cash too: our excursions include stops at gift shops, in case a souvenir catches your eye.",
+      "fr": "Prévoyez aussi un peu d’espèces : nos excursions font halte dans des boutiques de souvenirs, au cas où quelque chose vous plairait.",
+      "pt": "Leve também um pouco de dinheiro em espécie: nos passeios fazemos paradas em lojas de lembranças, caso você queira comprar alguma coisa.",
+      "it": "Porta anche un po’ di contanti: durante le escursioni ci fermiamo in negozi di souvenir, nel caso ti venga voglia di comprare un ricordo.",
+      "de": "Nehmen Sie auch etwas Bargeld mit: Bei den Ausflügen halten wir an Souvenirläden, falls Ihnen ein Andenken gefällt."
+    },
+    "¿Por qué cambia el calzado?": {
+      "en": "Why do the shoes change?",
+      "fr": "Pourquoi changer de chaussures ?",
+      "pt": "Por que o calçado muda?",
+      "it": "Perché cambiano le scarpe?",
+      "de": "Warum braucht man verschiedene Schuhe?"
+    },
+    "En Los Tres Ojos, la primera parada de Santo Domingo, se baja a las cuevas por escalones que pueden estar húmedos.": {
+      "en": "At Los Tres Ojos, the first stop in Santo Domingo, you go down into the caves on steps that can be damp.",
+      "fr": "À Los Tres Ojos, premier arrêt à Saint-Domingue, on descend dans les grottes par des marches parfois humides.",
+      "pt": "Em Los Tres Ojos, a primeira parada de Santo Domingo, desce-se às cavernas por degraus que podem estar úmidos.",
+      "it": "A Los Tres Ojos, prima tappa di Santo Domingo, si scende nelle grotte su gradini che possono essere umidi.",
+      "de": "In Los Tres Ojos, dem ersten Halt in Santo Domingo, führen teils feuchte Stufen in die Höhlen hinab."
+    },
+    "En Samaná puedes llegar a la cascada a caballo o a pie, y allí el calzado se moja.": {
+      "en": "In Samaná you can reach the waterfall on horseback or on foot, and your shoes will get wet there.",
+      "fr": "À Samaná, on rejoint la cascade à cheval ou à pied, et les chaussures y prennent l’eau.",
+      "pt": "Em Samaná você chega à cachoeira a cavalo ou a pé, e ali o calçado se molha.",
+      "it": "A Samaná si arriva alla cascata a cavallo o a piedi, e lì le scarpe si bagnano.",
+      "de": "In Samaná geht es zu Pferd oder zu Fuß zum Wasserfall, und dort werden die Schuhe nass."
+    },
+    "El buggy va por caminos de tierra y barro. Después hay dos baños, en Playa Macao y en un cenote: por eso el traje de baño va debajo.": {
+      "en": "The buggy runs on dirt and mud tracks. Then come two swims, at Macao Beach and in a cenote, which is why your swimwear goes underneath.",
+      "fr": "Le buggy emprunte des pistes de terre et de boue. Suivent deux baignades, à Playa Macao et dans un cénote : d’où le maillot dessous.",
+      "pt": "O buggy passa por caminhos de terra e lama. Depois há dois banhos, na Playa Macao e em um cenote: por isso a roupa de banho vai por baixo.",
+      "it": "Il buggy percorre strade di terra e fango. Poi ci sono due bagni, a Playa Macao e in un cenote: per questo il costume va sotto.",
+      "de": "Der Buggy fährt über Erd- und Schlammwege. Danach wird zweimal gebadet, an der Playa Macao und in einer Cenote – deshalb die Badesachen darunter."
+    },
+    "¿Cómo vestirse para Santo Domingo?": {
+      "en": "How should you dress for Santo Domingo?",
+      "fr": "Comment s’habiller à Saint-Domingue ?",
+      "pt": "Como se vestir para Santo Domingo?",
+      "it": "Come vestirsi per Santo Domingo?",
+      "de": "Was zieht man in Santo Domingo an?"
+    },
+    "Es una excursión de ciudad: bajamos del autobús en varias paradas y caminamos un poco, sobre todo por la Zona Colonial. Ve con ropa cómoda y un calzado con el que camines a gusto.": {
+      "en": "This is a city tour: we get off the bus at several stops and walk a little, mostly around the Colonial Zone. Wear comfortable clothes and shoes you enjoy walking in.",
+      "fr": "C’est une excursion en ville : nous descendons du bus à plusieurs arrêts et marchons un peu, surtout dans la zone coloniale. Prévoyez des vêtements confortables et de bonnes chaussures de marche.",
+      "pt": "É um passeio de cidade: descemos do ônibus em várias paradas e caminhamos um pouco, principalmente pela Zona Colonial. Vá com roupa confortável e um calçado bom para caminhar.",
+      "it": "È un’escursione in città: scendiamo dal pullman a varie tappe e camminiamo un po’, soprattutto nella Zona Coloniale. Metti vestiti comodi e scarpe con cui cammini bene.",
+      "de": "Es ist ein Stadtausflug: Wir steigen an mehreren Stopps aus dem Bus und gehen ein Stück zu Fuß, vor allem in der Kolonialzone. Tragen Sie bequeme Kleidung und Schuhe, in denen Sie gut laufen."
+    },
+    "Con ropa cómoda, nuestros viajeros entran sin problema en los lugares que visitamos. Aun así, evita el pantalón corto y la minifalda: Turismo avisa de que en iglesias y en algunos monumentos y museos podrían no dejarte entrar. Cubrir hombros y rodillas en la Catedral y el Panteón es, además, una muestra de respeto.": {
+      "en": "Our travellers enter the places we visit in comfortable clothes without any problem. Even so, avoid shorts and miniskirts: the tourism board warns that churches and some monuments and museums may not let you in. Covering your shoulders and knees at the Cathedral and the Pantheon is also a sign of respect.",
+      "fr": "En tenue confortable, nos voyageurs entrent sans problème dans les lieux que nous visitons. Évitez tout de même le short et la minijupe : l’office du tourisme prévient que l’entrée peut être refusée dans les églises et dans certains monuments et musées. Couvrir épaules et genoux à la cathédrale et au Panthéon est aussi une marque de respect.",
+      "pt": "Com roupa confortável, nossos viajantes entram sem problema nos lugares que visitamos. Mesmo assim, evite shorts e minissaia: o Turismo avisa que igrejas e alguns monumentos e museus podem não permitir a entrada. Cobrir ombros e joelhos na Catedral e no Panteão é também um gesto de respeito.",
+      "it": "Con vestiti comodi i nostri viaggiatori entrano senza problemi nei luoghi che visitiamo. Evita comunque pantaloncini e minigonna: l’ente del turismo avverte che nelle chiese e in alcuni monumenti e musei potrebbero non farti entrare. Coprire spalle e ginocchia nella Cattedrale e nel Pantheon è anche un gesto di rispetto.",
+      "de": "In bequemer Kleidung kommen unsere Gäste problemlos in die Orte, die wir besuchen. Verzichten Sie trotzdem auf Shorts und Minirock: Die Tourismusbehörde weist darauf hin, dass Ihnen damit in Kirchen und einigen Denkmälern und Museen der Zutritt verwehrt werden kann. Schultern und Knie in der Kathedrale und im Pantheon zu bedecken ist außerdem eine Geste des Respekts."
+    },
+    "¿Qué meter en la maleta para toda la semana?": {
+      "en": "What goes in the suitcase for the whole week?",
+      "fr": "Que mettre dans la valise pour toute la semaine ?",
+      "pt": "O que colocar na mala para a semana toda?",
+      "it": "Cosa mettere in valigia per tutta la settimana?",
+      "de": "Was gehört für die ganze Woche in den Koffer?"
+    },
+    "Dos trajes de baño, para no salir a una excursión con el del día anterior todavía mojado.": {
+      "en": "Two swimsuits, so you never set off in one still wet from the day before.",
+      "fr": "Deux maillots de bain, pour ne pas repartir avec celui de la veille encore mouillé.",
+      "pt": "Duas roupas de banho, para não sair em um passeio com a do dia anterior ainda molhada.",
+      "it": "Due costumi, per non partire con quello del giorno prima ancora bagnato.",
+      "de": "Zwei Badeoutfits, damit Sie nicht im noch nassen vom Vortag losfahren."
+    },
+    "Un par de zapatos cerrados y otro que se pueda mojar. Con esos dos cubres todas las excursiones.": {
+      "en": "One pair of closed shoes and one pair that can get wet. Those two cover every excursion.",
+      "fr": "Une paire de chaussures fermées et une autre pouvant être mouillée. Ces deux paires suffisent pour toutes les excursions.",
+      "pt": "Um par de sapatos fechados e outro que possa molhar. Com os dois você cobre todos os passeios.",
+      "it": "Un paio di scarpe chiuse e uno che si può bagnare. Con questi due sei a posto per tutte le escursioni.",
+      "de": "Ein Paar geschlossene Schuhe und ein Paar, das nass werden darf. Damit sind alle Ausflüge abgedeckt."
+    },
+    "Una camiseta de algodón de manga larga para protegerte del sol y una capa ligera: de noviembre a marzo refresca por la mañana y por la noche.": {
+      "en": "A long-sleeved cotton top for sun protection and a light layer: from November to March, mornings and evenings are cooler.",
+      "fr": "Un haut en coton à manches longues contre le soleil et une petite veste : de novembre à mars, il fait plus frais matin et soir.",
+      "pt": "Uma camiseta de algodão de manga comprida para se proteger do sol e um agasalho leve: de novembro a março refresca de manhã e à noite.",
+      "it": "Una maglia di cotone a maniche lunghe per il sole e uno strato leggero: da novembre a marzo la mattina e la sera rinfresca.",
+      "de": "Ein langärmliges Baumwollshirt als Sonnenschutz und eine leichte Jacke: Von November bis März ist es morgens und abends kühler."
+    },
+    "Un conjunto más arreglado para cenar.": {
+      "en": "One smarter outfit for dinner.",
+      "fr": "Une tenue plus habillée pour le dîner.",
+      "pt": "Uma roupa mais arrumada para jantar.",
+      "it": "Un completo più elegante per la cena.",
+      "de": "Ein schickeres Outfit fürs Abendessen."
+    },
+    "Protector solar, gafas de sol, sombrero y repelente de mosquitos.": {
+      "en": "Sunscreen, sunglasses, a hat and mosquito repellent.",
+      "fr": "Crème solaire, lunettes de soleil, chapeau et anti-moustiques.",
+      "pt": "Protetor solar, óculos de sol, chapéu e repelente de mosquitos.",
+      "it": "Crema solare, occhiali da sole, cappello e repellente per zanzare.",
+      "de": "Sonnencreme, Sonnenbrille, Hut und Mückenschutz."
+    },
+    "Si vienes de Europa, un adaptador: la corriente es de 110 voltios. Comprueba en el cargador que admite 110 V.": {
+      "en": "If you are coming from Europe, an adapter: the supply is 110 volts. Check on your charger that it accepts 110 V.",
+      "fr": "Si vous venez d’Europe, un adaptateur : le courant est en 110 volts. Vérifiez que votre chargeur accepte le 110 V.",
+      "pt": "Se você vem da Europa, um adaptador: a corrente é de 110 volts. Confira se o carregador aceita 110 V.",
+      "it": "Se arrivi dall’Europa, un adattatore: la corrente è a 110 volt. Controlla che il caricabatterie accetti 110 V.",
+      "de": "Aus Europa einen Adapter: Die Netzspannung beträgt 110 Volt. Prüfen Sie, ob Ihr Ladegerät 110 V verträgt."
+    },
+    "Los datos de temperatura, corriente y ropa salen de las": {
+      "en": "The details on temperature, power and clothing come from the",
+      "fr": "Les indications sur la température, le courant et les vêtements viennent des",
+      "pt": "Os dados de temperatura, corrente e roupa vêm das",
+      "it": "Le indicazioni su temperatura, corrente e vestiti vengono dai",
+      "de": "Die Angaben zu Temperatur, Strom und Kleidung stammen aus den"
+    },
+    "recomendaciones de viaje de Turismo": {
+      "en": "tourism board’s travel tips",
+      "fr": "conseils de voyage de l’office du tourisme",
+      "pt": "recomendações de viagem do Turismo",
+      "it": "consigli di viaggio dell’ente del turismo",
+      "de": "Reisetipps der Tourismusbehörde"
+    },
+    "y de las": {
+      "en": "and the",
+      "fr": "et des",
+      "pt": "e das",
+      "it": "e dalle",
+      "de": "und den"
+    },
+    "respuestas oficiales a viajeros": {
+      "en": "official answers for travellers",
+      "fr": "réponses officielles aux voyageurs",
+      "pt": "respostas oficiais aos viajantes",
+      "it": "risposte ufficiali ai viaggiatori",
+      "de": "offiziellen Antworten für Reisende"
+    },
+    ". También aconsejan traer el protector solar de casa: allí hay menos variedad y cuesta más en hoteles y tiendas.": {
+      "en": ". They also suggest bringing sunscreen from home: there is less choice locally and it costs more in resorts and shops.",
+      "fr": ". Ils recommandent aussi d’apporter votre crème solaire : le choix sur place est limité et elle coûte plus cher dans les hôtels et les boutiques.",
+      "pt": ". Também aconselham trazer o protetor solar de casa: lá há menos variedade e ele custa mais em hotéis e lojas.",
+      "it": ". Suggeriscono anche di portare la crema solare da casa: sul posto c’è meno scelta e costa di più in hotel e negozi.",
+      "de": ". Dort wird auch geraten, Sonnencreme von zu Hause mitzubringen: Vor Ort ist die Auswahl kleiner und sie kostet in Hotels und Geschäften mehr."
+    },
+    "¿Qué protector solar elegir si vas a nadar entre arrecifes?": {
+      "en": "Which sunscreen should you choose for swimming near reefs?",
+      "fr": "Quelle crème solaire choisir pour nager près des récifs ?",
+      "pt": "Que protetor solar escolher para nadar perto de recifes?",
+      "it": "Quale crema solare scegliere per nuotare vicino alle barriere?",
+      "de": "Welche Sonnencreme passt zum Schwimmen am Riff?"
+    },
+    "En Isla Catalina hay una parada de snorkeling en los arrecifes. La agencia oceánica de Estados Unidos incluye la oxibenzona y el octinoxato entre los": {
+      "en": "Isla Catalina includes a snorkeling stop at the reefs. The US ocean agency lists oxybenzone and octinoxate among the",
+      "fr": "L’excursion à Catalina prévoit un arrêt snorkeling sur les récifs. L’agence océanique américaine cite l’oxybenzone et l’octinoxate parmi les",
+      "pt": "Na Ilha Catalina há uma parada de snorkeling nos recifes. A agência oceânica dos Estados Unidos inclui a oxibenzona e o octinoxato entre os",
+      "it": "All’Isola Catalina è prevista una sosta di snorkeling sulla barriera. L’agenzia oceanica degli Stati Uniti include ossibenzone e octinoxate tra gli",
+      "de": "Zum Ausflug nach Catalina gehört ein Schnorchelstopp am Riff. Die US-Ozeanbehörde zählt Oxybenzon und Octinoxat zu den"
+    },
+    "ingredientes que pueden dañar la vida marina": {
+      "en": "ingredients that can harm marine life",
+      "fr": "ingrédients pouvant nuire à la vie marine",
+      "pt": "ingredientes que podem prejudicar a vida marinha",
+      "it": "ingredienti che possono danneggiare la vita marina",
+      "de": "Inhaltsstoffen, die dem Meeresleben schaden können"
+    },
+    ". Mira la etiqueta antes de comprarlo. Una camiseta de manga larga para el agua también ayuda: cubre más piel y gastas menos crema.": {
+      "en": ". Check the label before you buy. A long-sleeved swim top helps too: it covers more skin and you use less cream.",
+      "fr": ". Lisez l’étiquette avant d’acheter. Un haut de bain à manches longues aide aussi : il couvre davantage la peau et vous utilisez moins de crème.",
+      "pt": ". Leia o rótulo antes de comprar. Uma camiseta de manga comprida para a água também ajuda: cobre mais pele e você gasta menos creme.",
+      "it": ". Leggi l’etichetta prima di comprarla. Aiuta anche una maglia da bagno a maniche lunghe: copre più pelle e usi meno crema.",
+      "de": ". Schauen Sie vor dem Kauf aufs Etikett. Auch ein langärmliges Badeshirt hilft: Es bedeckt mehr Haut und Sie brauchen weniger Creme."
+    },
+    "¿Qué llevar en el equipaje de mano?": {
+      "en": "What should go in your carry-on?",
+      "fr": "Que garder dans le bagage cabine ?",
+      "pt": "O que levar na bagagem de mão?",
+      "it": "Cosa mettere nel bagaglio a mano?",
+      "de": "Was gehört ins Handgepäck?"
+    },
+    "Lo justo para poder salir de excursión aunque la maleta grande llegue más tarde:": {
+      "en": "Just enough to go on an excursion even if your suitcase arrives late:",
+      "fr": "Juste de quoi partir en excursion même si la valise arrive en retard :",
+      "pt": "O suficiente para fazer um passeio mesmo que a mala grande chegue depois:",
+      "it": "Il necessario per partire in escursione anche se la valigia arriva in ritardo:",
+      "de": "Gerade genug, um auch dann einen Ausflug zu machen, wenn der Koffer später ankommt:"
+    },
+    "Un traje de baño y una muda ligera.": {
+      "en": "A swimsuit and a light change of clothes.",
+      "fr": "Un maillot de bain et une tenue légère.",
+      "pt": "Uma roupa de banho e uma muda leve.",
+      "it": "Un costume e un cambio leggero.",
+      "de": "Badesachen und leichte Wechselkleidung."
+    },
+    "Gafas de sol y cargador del teléfono.": {
+      "en": "Sunglasses and your phone charger.",
+      "fr": "Lunettes de soleil et chargeur de téléphone.",
+      "pt": "Óculos de sol e carregador do celular.",
+      "it": "Occhiali da sole e caricabatterie del telefono.",
+      "de": "Sonnenbrille und Handyladegerät."
+    },
+    "La confirmación de tus reservas, guardada también sin conexión.": {
+      "en": "Your booking confirmations, saved offline as well.",
+      "fr": "Les confirmations de vos réservations, enregistrées aussi hors ligne.",
+      "pt": "A confirmação das suas reservas, salva também offline.",
+      "it": "Le conferme delle prenotazioni, salvate anche offline.",
+      "de": "Ihre Buchungsbestätigungen, auch offline gespeichert."
+    },
+    "Protector solar en envase pequeño; el grande va en la maleta facturada. Consulta con tu aerolínea el límite de líquidos en cabina.": {
+      "en": "Sunscreen in a small container; the large one goes in your checked bag. Check your airline’s limit for liquids in the cabin.",
+      "fr": "De la crème solaire en petit format ; le grand flacon va en soute. Vérifiez auprès de votre compagnie la limite de liquides en cabine.",
+      "pt": "Protetor solar em embalagem pequena; a grande vai na mala despachada. Confira com a companhia aérea o limite de líquidos na cabine.",
+      "it": "Crema solare in formato piccolo; il flacone grande va nel bagaglio in stiva. Verifica con la compagnia aerea il limite di liquidi in cabina.",
+      "de": "Sonnencreme in kleiner Packung; die große Flasche kommt in den aufgegebenen Koffer. Fragen Sie Ihre Fluggesellschaft nach der Grenze für Flüssigkeiten im Handgepäck."
+    },
+    "¿Qué confirmar la víspera de la excursión?": {
+      "en": "What should you confirm the day before?",
+      "fr": "Que vérifier la veille de l’excursion ?",
+      "pt": "O que confirmar na véspera do passeio?",
+      "it": "Cosa confermare il giorno prima dell’escursione?",
+      "de": "Was sollten Sie am Vortag klären?"
+    },
+    "La hora exacta de recogida: depende de tu hotel y te la decimos después de reservar.": {
+      "en": "Your exact pickup time: it depends on your hotel and we tell you after you book.",
+      "fr": "L’heure exacte de prise en charge : elle dépend de votre hôtel et nous vous l’indiquons après la réservation.",
+      "pt": "A hora exata de saída do hotel: depende de onde você está hospedado e informamos depois da reserva.",
+      "it": "L’orario esatto di partenza dall’hotel: dipende da dove alloggi e te lo diciamo dopo la prenotazione.",
+      "de": "Die genaue Abholzeit: Sie hängt von Ihrem Hotel ab, und wir teilen sie Ihnen nach der Buchung mit."
+    },
+    "El lugar: lobby, entrada principal del hotel o punto de encuentro.": {
+      "en": "The place: lobby, main hotel entrance or meeting point.",
+      "fr": "Le lieu : lobby, entrée principale de l’hôtel ou point de rendez-vous.",
+      "pt": "O lugar: lobby, entrada principal do hotel ou ponto de encontro.",
+      "it": "Il luogo: lobby, ingresso principale dell’hotel o punto d’incontro.",
+      "de": "Den Ort: Lobby, Haupteingang des Hotels oder Treffpunkt."
+    },
+    "Si queda algo por pagar. Si elegiste efectivo, lleva el importe preparado.": {
+      "en": "Whether anything is left to pay. If you chose cash, have the amount ready.",
+      "fr": "S’il reste quelque chose à payer. Si vous avez choisi les espèces, préparez le montant.",
+      "pt": "Se falta pagar alguma coisa. Se você escolheu dinheiro, leve o valor separado.",
+      "it": "Se resta qualcosa da pagare. Se hai scelto i contanti, tieni pronto l’importo.",
+      "de": "Ob noch etwas zu zahlen ist. Bei Barzahlung halten Sie den Betrag bereit."
+    },
+    "Si todavía estás eligiendo, mira el": {
+      "en": "Still choosing? See our",
+      "fr": "Vous hésitez encore ? Consultez notre",
+      "pt": "Se você ainda está escolhendo, veja o",
+      "it": "Se stai ancora scegliendo, guarda il",
+      "de": "Sie überlegen noch? Hier ist unser"
+    },
+    "plan de excursiones para 3, 5 o 7 días": {
+      "en": "excursion plan for 3, 5 or 7 days",
+      "fr": "programme d’excursions pour 3, 5 ou 7 jours",
+      "pt": "roteiro de passeios para 3, 5 ou 7 dias",
+      "it": "programma di escursioni per 3, 5 o 7 giorni",
+      "de": "Ausflugsplan für 3, 5 oder 7 Tage"
+    },
+    "Qué ver en Santo Domingo": {
+      "en": "What to see in Santo Domingo",
+      "fr": "Que voir à Saint-Domingue",
+      "pt": "O que ver em Santo Domingo",
+      "it": "Cosa vedere a Santo Domingo",
+      "de": "Sehenswertes in Santo Domingo"
+    },
+    "¿Tengo que llevar chaleco salvavidas a Isla Saona?": {
+      "en": "Do I need to bring a life jacket to Saona Island?",
+      "fr": "Dois-je apporter un gilet de sauvetage pour Saona ?",
+      "pt": "Preciso levar colete salva-vidas para a Ilha Saona?",
+      "it": "Devo portare un giubbotto salvagente a Isola Saona?",
+      "de": "Muss ich für die Insel Saona eine Schwimmweste mitbringen?"
+    },
+    "No. Hay chalecos para todos, también para bebés.": {
+      "en": "No. There are life jackets for everyone, babies included.",
+      "fr": "Non. Il y a des gilets pour tout le monde, bébés compris.",
+      "pt": "Não. Há coletes para todos, inclusive para bebês.",
+      "it": "No. Ci sono giubbotti per tutti, anche per i neonati.",
+      "de": "Nein. Es gibt Westen für alle, auch für Babys."
+    },
+    "¿Hace falta llevar comida?": {
+      "en": "Should I bring food?",
+      "fr": "Faut-il apporter à manger ?",
+      "pt": "É preciso levar comida?",
+      "it": "Serve portare da mangiare?",
+      "de": "Muss ich Essen mitbringen?"
+    },
+    "En Saona, Catalina, Santo Domingo y Samaná el almuerzo está incluido, con opciones para vegetarianos; en Samaná, también el desayuno. En el jet ski hay un snack.": {
+      "en": "Lunch is included on Saona, Catalina, Santo Domingo and Samaná, with vegetarian options; Samaná includes breakfast too. The jet ski comes with a snack.",
+      "fr": "Le déjeuner est compris à Saona, Catalina, Saint-Domingue et Samaná, avec des options végétariennes ; à Samaná, le petit-déjeuner aussi. Une collation est prévue pour le jet ski.",
+      "pt": "Em Saona, Catalina, Santo Domingo e Samaná o almoço está incluído, com opções vegetarianas; em Samaná, também o café da manhã. No jet ski há um lanche.",
+      "it": "A Saona, Catalina, Santo Domingo e Samaná il pranzo è incluso, con opzioni vegetariane; a Samaná anche la colazione. Con il jet ski c’è uno snack.",
+      "de": "Bei Saona, Catalina, Santo Domingo und Samaná ist das Mittagessen inklusive, auch vegetarisch; in Samaná zusätzlich das Frühstück. Beim Jetski gibt es einen Snack."
+    },
+    "¿Necesito algo especial para los delfines o el jet ski?": {
+      "en": "Do I need anything special for the dolphins or the jet ski?",
+      "fr": "Faut-il quelque chose de particulier pour les dauphins ou le jet ski ?",
+      "pt": "Preciso de algo especial para os golfinhos ou o jet ski?",
+      "it": "Serve qualcosa di particolare per i delfini o il jet ski?",
+      "de": "Brauche ich für die Delfine oder den Jetski etwas Besonderes?"
+    },
+    "No pedimos nada más que lo de la tabla: traje de baño, toalla, protector solar y una muda seca.": {
+      "en": "Nothing beyond what is in the table: swimwear, a towel, sunscreen and dry clothes.",
+      "fr": "Rien de plus que ce qui figure dans le tableau : maillot de bain, serviette, crème solaire et vêtements secs.",
+      "pt": "Nada além do que está na tabela: roupa de banho, toalha, protetor solar e roupa seca.",
+      "it": "Niente oltre a quanto indicato nella tabella: costume, asciugamano, crema solare e un cambio asciutto.",
+      "de": "Nichts außer dem, was in der Tabelle steht: Badesachen, Handtuch, Sonnencreme und trockene Kleidung."
+    },
+    "¿Puedo ir en traje de baño por la calle?": {
+      "en": "Can I walk around town in my swimwear?",
+      "fr": "Peut-on se promener en ville en maillot de bain ?",
+      "pt": "Posso andar na rua em roupa de banho?",
+      "it": "Posso girare per strada in costume?",
+      "de": "Kann ich in Badesachen durch die Stadt laufen?"
+    },
+    "No es lo habitual. Turismo lo reserva para la playa, la piscina y las zonas exteriores del hotel: lleva algo para ponerte encima.": {
+      "en": "It is not customary. The tourism board says to keep it for the beach, the pool and outdoor hotel areas, so bring something to put on over it.",
+      "fr": "Ce n’est pas l’usage. L’office du tourisme le réserve à la plage, à la piscine et aux espaces extérieurs de l’hôtel : prévoyez de quoi vous couvrir.",
+      "pt": "Não é o costume. O Turismo reserva isso à praia, à piscina e às áreas externas do hotel: leve algo para vestir por cima.",
+      "it": "Non si usa. L’ente del turismo lo riserva a spiaggia, piscina e aree esterne dell’hotel: porta qualcosa da metterti sopra.",
+      "de": "Das ist nicht üblich. Laut Tourismusbehörde gehören sie an Strand, Pool und in die Außenbereiche des Hotels: Nehmen Sie etwas zum Überziehen mit."
     }
   },
   "dynamic": {

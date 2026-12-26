@@ -6,7 +6,7 @@ Uso: la tarea diaria de artículos y cualquier sesión editorial. Solo informaci
 
 Si hay un tema con la fecha de hoy, es el artículo de hoy: va antes que el orden por demanda y que la rotación de destinos. Se mantienen la verificación, la calidad y el máximo de uno al día. Borrar la línea al publicarlo; si ese día no salió, sigue valiendo para el siguiente.
 
-- 2026-12-26 · «Qué llevar a Punta Cana: lista para la maleta y cada excursión» (/guia-que-llevar-a-punta-cana). Ya está escrita, traducida y probada en la rama `guia-que-llevar-a-punta-cana`: no redactar otra, publicar esa (el propietario lo pidió el 25-dic). Si ya está en main, no hay nada que publicar ese día.
+(Ninguno.)
 
 ## Pendientes
 
@@ -14,6 +14,10 @@ Si hay un tema con la fecha de hoy, es el artículo de hoy: va antes que el orde
 
 ## Respondidas
 
+- 2026-12-25 · Delfines y jet ski: no se pide a los clientes que lleven nada más que traje de baño, toalla, protector solar y una muda.
+- 2026-12-25 · En todas las excursiones conviene un bolso para las pertenencias y algo de efectivo: hay paradas en tiendas de regalos.
+- 2026-12-25 · Santo Domingo: ropa y calzado cómodos, se baja del autobús y se camina un poco; se entra sin problema en los lugares visitados.
+- 2026-12-25 · Buggy: pañuelo para cubrirse la cara del polvo y del lodo.
 - 2026-12-22 · Saona: la hora de recogida varía según el hotel; no publicar una hora.
 - 2026-12-22 · Punta Cana–Bayahíbe por carretera: alrededor de 1 hora.
 - 2026-12-22 · Catalina: alrededor de 2 horas en la isla; de regreso en tierra entre 4:00 y 4:30 p. m.
