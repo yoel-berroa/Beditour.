@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T15:05:37-04:00
+- Fecha: 2026-12-26T15:09:33-04:00
 - Rama: main
-- Último commit base verificado: `1048a6b28908956962bc30207cb6ffc41b4f79bc` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Redes: las fotos salen completas, en el marco del estilo de su temática, con Bedi y una franja propia para el texto (publicación, reel e historia). scripts/social/photos.py crea los formatos -p y -v; tema-N.jpg también lleva la foto entera, para la versión activa del publicador.
+- Último commit base verificado: `dd1f2e9448b2eed7d9124b17e1f6db3c5067fef1` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Cola de guías: preparada la del domingo 27 (snorkel en Punta Cana: Catalina o Saona VIP; búsqueda «snorkel in punta cana»). La tarea semanal del lunes prepara las siguientes.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, assets/social/barco-1-p.jpg, assets/social/barco-1-v.jpg, assets/social/barco-1.jpg, assets/social/barco-2-p.jpg, assets/social/barco-2-v.jpg, assets/social/barco-2.jpg, assets/social/barco-3-p.jpg, assets/social/barco-3-v.jpg, assets/social/buggy-1-p.jpg, assets/social/buggy-1-v.jpg, … y 103 más
-- Avances anteriores: Guías por semana (orden del propietario): cola en scripts/guias/cola, publicación diaria sin IA (.github/workflows/guias.yml) con los precios del momento y dat… | Fotos: retoque a medida (scripts/video/estilos/retoque.py): mide cada foto y corrige solo lo que le falta en luz, contraste, color y nitidez, con topes para qu… | Guías por semana (orden del propietario): cola en scripts/guias/cola, publicación diaria sin IA (.github/workflows/guias.yml) con los precios del momento y dat…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/GUIAS_SEMANA.md, .devcore/HANDOFF.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, scripts/guias/cola/
+- Avances anteriores: Redes: las fotos salen completas, en el marco del estilo de su temática, con Bedi y una franja propia para el texto (publicación, reel e historia). scripts/soc… | Guías por semana (orden del propietario): cola en scripts/guias/cola, publicación diaria sin IA (.github/workflows/guias.yml) con los precios del momento y dat… | Fotos: retoque a medida (scripts/video/estilos/retoque.py): mide cada foto y corrige solo lo que le falta en luz, contraste, color y nitidez, con topes para qu…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

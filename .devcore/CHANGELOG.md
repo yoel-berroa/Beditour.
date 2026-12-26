@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-26 · Cola de guías: preparada la del domingo 27 (snorkel en Punta Cana: Catalina o Saona VIP; búsqueda «snorkel in punta cana»). La tarea semanal del lunes prepara las siguientes.
 - 2026-12-26 · Redes: las fotos salen completas, en el marco del estilo de su temática, con Bedi y una franja propia para el texto (publicación, reel e historia). scripts/social/photos.py crea los formatos -p y -v; tema-N.jpg también lleva la foto entera, para la versión activa del publicador.
 - 2026-12-26 · Guías por semana (orden del propietario): cola en scripts/guias/cola, publicación diaria sin IA (.github/workflows/guias.yml) con los precios del momento y datos comprobados; si algo no cuadra, no sale. Lista en GUIAS_SEMANA.md. Prueba: tests/guias_cola.py. Ensayo completo en GitHub Actions correcto (rama temporal). Falta: aplicar scripts/guias/aviso-telegram.sql para el aviso por Telegram (necesita permiso del propietario).
 - 2026-12-26 · Fotos: retoque a medida (scripts/video/estilos/retoque.py): mide cada foto y corrige solo lo que le falta en luz, contraste, color y nitidez, con topes para que se vea natural; no cambia el tono ni los originales. Tarjetas de redes con la foto más grande y una sola frase, activadas con permiso del propietario.

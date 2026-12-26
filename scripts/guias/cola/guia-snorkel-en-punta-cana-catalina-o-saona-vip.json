@@ -1,0 +1,358 @@
+{
+ "titulo": "Snorkel en Punta Cana: dónde hacerlo y qué excursión elegir",
+ "motivo": "Mucha gente busca en Google dónde hacer snorkel en Punta Cana y tu página no lo contestaba: compara Isla Catalina y Saona VIP.",
+ "frase": "snorkel in punta cana",
+ "orden": 1,
+ "tarjeta": {
+  "texto": "Compara las dos excursiones con parada de snorkel, Isla Catalina y Saona VIP: qué se ve, días de salida, precio y cuál te conviene.",
+  "img": "/assets/catalina/snorkeling-pareja.webp",
+  "alt": "Snorkeling en aguas cristalinas",
+  "width": 1500,
+  "height": 1001
+ },
+ "comprobar": [
+  {
+   "pagina": "/isla-catalina",
+   "texto": "De lunes a viernes"
+  },
+  {
+   "pagina": "/isla-catalina",
+   "texto": "Parada para explorar los arrecifes, observar peces tropicales"
+  },
+  {
+   "pagina": "/isla-catalina",
+   "texto": "Embarque en La Romana"
+  },
+  {
+   "pagina": "/isla-catalina",
+   "texto": "Almuerzo buffet"
+  },
+  {
+   "pagina": "/saona-vip-4-playas",
+   "texto": "Lunes, miércoles y viernes"
+  },
+  {
+   "pagina": "/saona-vip-4-playas",
+   "texto": "Primera parada para disfrutar del snorkeling y explorar las aguas de Catuano"
+  },
+  {
+   "pagina": "/saona-vip-4-playas",
+   "texto": "disfrutamos del almuerzo dominicano y visitamos el santuario de las tortugas"
+  },
+  {
+   "pagina": "/saona-vip-4-playas",
+   "texto": "Embarque en Bayahíbe"
+  }
+ ],
+ "externos": [],
+ "textos": {
+  "Snorkel en Punta Cana: ¿Catalina o Saona VIP? | Beditour": {
+   "en": "Snorkeling in Punta Cana: Catalina or Saona VIP? | Beditour",
+   "fr": "Snorkeling à Punta Cana : Catalina ou Saona VIP ? | Beditour",
+   "pt": "Snorkel em Punta Cana: Catalina ou Saona VIP? | Beditour",
+   "it": "Snorkeling a Punta Cana: Catalina o Saona VIP? | Beditour",
+   "de": "Schnorcheln in Punta Cana: Catalina oder Saona VIP? | Beditour"
+  },
+  "Snorkel en Punta Cana: dónde hacerlo y qué excursión elegir": {
+   "en": "Snorkeling in Punta Cana: where to go and which tour to choose",
+   "fr": "Snorkeling à Punta Cana : où aller et quelle excursion choisir",
+   "pt": "Snorkel em Punta Cana: onde fazer e qual passeio escolher",
+   "it": "Snorkeling a Punta Cana: dove farlo e quale escursione scegliere",
+   "de": "Schnorcheln in Punta Cana: wo es sich lohnt und welcher Ausflug passt"
+  },
+  "Compara las dos excursiones con parada de snorkel, Isla Catalina y Saona VIP: qué se ve, días de salida, precio y cuál te conviene.": {
+   "en": "Compare the two tours with a snorkeling stop, Catalina Island and Saona VIP: what you see, departure days, price and which one suits you.",
+   "fr": "Comparez les deux excursions avec arrêt snorkeling, l’île Catalina et Saona VIP : ce que l’on voit, les jours de départ, le prix et laquelle vous convient.",
+   "pt": "Compare os dois passeios com parada para snorkel, Ilha Catalina e Saona VIP: o que se vê, dias de saída, preço e qual combina com você.",
+   "it": "Confronta le due escursioni con sosta snorkeling, Isola Catalina e Saona VIP: cosa si vede, giorni di partenza, prezzo e quale fa per te.",
+   "de": "Vergleiche die zwei Ausflüge mit Schnorchelstopp, Insel Catalina und Saona VIP: was es zu sehen gibt, Abfahrtstage, Preis und was zu dir passt."
+  },
+  "Para ver arrecifes y peces, elige Isla Catalina: el snorkel es su parada principal en el mar.": {
+   "en": "To see reefs and fish, choose Catalina Island: snorkeling is its main stop at sea.",
+   "fr": "Pour voir des récifs et des poissons, choisissez l’île Catalina : le snorkeling est son principal arrêt en mer.",
+   "pt": "Para ver recifes e peixes, escolha a Ilha Catalina: o snorkel é a principal parada no mar.",
+   "it": "Per vedere barriere e pesci scegli Isola Catalina: lo snorkeling è la sosta principale in mare.",
+   "de": "Für Riffe und Fische wähle die Insel Catalina: Schnorcheln ist dort der wichtigste Stopp auf dem Meer."
+  },
+  "Para combinar snorkel con cuatro playas en un día, elige Saona VIP: empieza en Catuano.": {
+   "en": "To combine snorkeling with four beaches in one day, choose Saona VIP: it starts at Catuano.",
+   "fr": "Pour combiner snorkeling et quatre plages en une journée, choisissez Saona VIP : la première halte est Catuano.",
+   "pt": "Para juntar snorkel e quatro praias num só dia, escolha Saona VIP: começa em Catuano.",
+   "it": "Per unire snorkeling e quattro spiagge in un giorno scegli Saona VIP: si comincia da Catuano.",
+   "de": "Für Schnorcheln plus vier Strände an einem Tag wähle Saona VIP: Los geht es in Catuano."
+  },
+  "Catalina cuesta desde {{precio:isla-catalina:Adulto (9+ años)}} por adulto y Saona VIP, desde {{precio:saona-vip-4-playas:Adulto (9+ años)}}.": {
+   "en": "Catalina costs from {{precio:isla-catalina:Adulto (9+ años)}} per adult and Saona VIP from {{precio:saona-vip-4-playas:Adulto (9+ años)}}.",
+   "fr": "Catalina coûte à partir de {{precio:isla-catalina:Adulto (9+ años)}} par adulte et Saona VIP à partir de {{precio:saona-vip-4-playas:Adulto (9+ años)}}.",
+   "pt": "Catalina custa a partir de {{precio:isla-catalina:Adulto (9+ años)}} por adulto e Saona VIP, a partir de {{precio:saona-vip-4-playas:Adulto (9+ años)}}.",
+   "it": "Catalina costa da {{precio:isla-catalina:Adulto (9+ años)}} per adulto e Saona VIP da {{precio:saona-vip-4-playas:Adulto (9+ años)}}.",
+   "de": "Catalina kostet ab {{precio:isla-catalina:Adulto (9+ años)}} pro Erwachsenem, Saona VIP ab {{precio:saona-vip-4-playas:Adulto (9+ años)}}."
+  },
+  "Si buscas dónde hacer snorkel en Punta Cana, la respuesta corta es que conviene ir en barco: nuestras dos excursiones con parada de snorkel van a Isla Catalina y a Catuano, en Isla Saona. En las dos se llega al sitio en la embarcación, dentro de un día completo con playa y almuerzo. Aquí tienes en qué se diferencian y cuál te conviene.": {
+   "en": "If you are looking for where to snorkel in Punta Cana, the short answer is to go by boat: our two tours with a snorkeling stop go to Catalina Island and to Catuano, on Saona Island. On both, the boat takes you to the spot as part of a full day with beach time and lunch. Here is how they differ and which one suits you.",
+   "fr": "Si vous cherchez où faire du snorkeling à Punta Cana, la réponse courte est de partir en bateau : nos deux excursions avec arrêt snorkeling vont à l’île Catalina et à Catuano, sur l’île de Saona. Dans les deux cas, le bateau vous amène sur place au cours d’une journée complète avec plage et déjeuner. Voici ce qui les distingue et laquelle vous convient.",
+   "pt": "Se você procura onde fazer snorkel em Punta Cana, a resposta curta é ir de barco: nossos dois passeios com parada para snorkel vão à Ilha Catalina e a Catuano, na Ilha Saona. Nos dois, o barco leva até o local dentro de um dia completo com praia e almoço. Veja o que muda e qual combina com você.",
+   "it": "Se cerchi dove fare snorkeling a Punta Cana, la risposta breve è andarci in barca: le nostre due escursioni con sosta snorkeling vanno a Isola Catalina e a Catuano, sull’Isola Saona. In entrambe la barca ti porta sul posto durante una giornata intera con spiaggia e pranzo. Ecco cosa cambia e quale fa per te.",
+   "de": "Wer wissen will, wo man in Punta Cana schnorcheln kann: am besten mit dem Boot. Unsere zwei Ausflüge mit Schnorchelstopp führen zur Insel Catalina und nach Catuano auf der Insel Saona. Bei beiden bringt dich das Boot zur Stelle, als Teil eines ganzen Tages mit Strand und Mittagessen. Hier siehst du die Unterschiede und was zu dir passt."
+  },
+  "¿Qué diferencia hay entre las dos?": {
+   "en": "What is the difference between the two?",
+   "fr": "Quelle est la différence entre les deux ?",
+   "pt": "Qual é a diferença entre os dois?",
+   "it": "Che differenza c’è tra le due?",
+   "de": "Worin unterscheiden sich die beiden?"
+  },
+  "Excursión con snorkel": {
+   "en": "Snorkeling tour",
+   "fr": "Excursion snorkeling",
+   "pt": "Passeio com snorkel",
+   "it": "Escursione con snorkeling",
+   "de": "Schnorchelausflug"
+  },
+  "Saona VIP": {
+   "en": "Saona VIP",
+   "fr": "Saona VIP",
+   "pt": "Saona VIP",
+   "it": "Saona VIP",
+   "de": "Saona VIP"
+  },
+  "Dónde se hace": {
+   "en": "Where it takes place",
+   "fr": "Où",
+   "pt": "Onde é feito",
+   "it": "Dove si fa",
+   "de": "Wo geschnorchelt wird"
+  },
+  "En los arrecifes, camino de la isla": {
+   "en": "At the reefs, on the way to the island",
+   "fr": "Sur les récifs, en route vers l’île",
+   "pt": "Nos recifes, a caminho da ilha",
+   "it": "Sulle barriere, lungo la rotta per l’isola",
+   "de": "An den Riffen auf dem Weg zur Insel"
+  },
+  "En Catuano, primera parada del día": {
+   "en": "At Catuano, first stop of the day",
+   "fr": "À Catuano, premier arrêt de la journée",
+   "pt": "Em Catuano, primeira parada do dia",
+   "it": "A Catuano, prima sosta della giornata",
+   "de": "In Catuano, erster Stopp des Tages"
+  },
+  "Después del agua": {
+   "en": "After the water",
+   "fr": "Après la baignade",
+   "pt": "Depois da água",
+   "it": "Dopo l’acqua",
+   "de": "Nach dem Schnorcheln"
+  },
+  "Playa y almuerzo en Isla Catalina": {
+   "en": "Beach and lunch on Catalina Island",
+   "fr": "Plage et déjeuner sur l’île Catalina",
+   "pt": "Praia e almoço na Ilha Catalina",
+   "it": "Spiaggia e pranzo a Isola Catalina",
+   "de": "Strand und Mittagessen auf der Insel Catalina"
+  },
+  "Cuatro playas, almuerzo en Mano Juan, manglares y piscina natural": {
+   "en": "Four beaches, lunch in Mano Juan, mangroves and natural pool",
+   "fr": "Quatre plages, déjeuner à Mano Juan, mangroves et piscine naturelle",
+   "pt": "Quatro praias, almoço em Mano Juan, manguezais e piscina natural",
+   "it": "Quattro spiagge, pranzo a Mano Juan, mangrovie e piscina naturale",
+   "de": "Vier Strände, Mittagessen in Mano Juan, Mangroven und Naturpool"
+  },
+  "Días de salida": {
+   "en": "Departure days",
+   "fr": "Jours de départ",
+   "pt": "Dias de saída",
+   "it": "Giorni di partenza",
+   "de": "Abfahrtstage"
+  },
+  "Puerto de embarque": {
+   "en": "Departure port",
+   "fr": "Port d’embarquement",
+   "pt": "Porto de embarque",
+   "it": "Porto d’imbarco",
+   "de": "Abfahrtshafen"
+  },
+  "La Romana": {
+   "en": "La Romana",
+   "fr": "La Romana",
+   "pt": "La Romana",
+   "it": "La Romana",
+   "de": "La Romana"
+  },
+  "Desde, por adulto": {
+   "en": "From, per adult",
+   "fr": "À partir de, par adulte",
+   "pt": "A partir de, por adulto",
+   "it": "Da, per adulto",
+   "de": "Ab, pro Erwachsenem"
+  },
+  "Las dos excursiones con snorkel, lado a lado": {
+   "en": "The two snorkeling tours side by side",
+   "fr": "Les deux excursions snorkeling côte à côte",
+   "pt": "Os dois passeios com snorkel, lado a lado",
+   "it": "Le due escursioni con snorkeling a confronto",
+   "de": "Die zwei Schnorchelausflüge im Vergleich"
+  },
+  "La excursión clásica a Isla Saona no tiene parada de snorkel: su parada en el agua es la piscina natural, para bañarse. Si ver peces es tu prioridad, no la elijas pensando que lo incluye.": {
+   "en": "The classic Saona Island tour has no snorkeling stop: its stop in the water is the natural pool, for bathing. If seeing fish is your priority, do not book it thinking snorkeling is included.",
+   "fr": "L’excursion classique à l’île de Saona n’a pas d’arrêt snorkeling : sa halte dans l’eau est la piscine naturelle, pour se baigner. Si vous voulez surtout voir des poissons, ne la choisissez pas en pensant que c’est compris.",
+   "pt": "O passeio clássico à Ilha Saona não tem parada para snorkel: a parada na água é a piscina natural, para tomar banho. Se a sua prioridade é ver peixes, não o escolha achando que está incluído.",
+   "it": "L’escursione classica a Isola Saona non prevede snorkeling: la sosta in acqua è la piscina naturale, per fare il bagno. Se vuoi soprattutto vedere i pesci, non sceglierla pensando che sia compreso.",
+   "de": "Der klassische Ausflug zur Insel Saona hat keinen Schnorchelstopp: Im Wasser hält er am Naturpool, zum Baden. Wenn du vor allem Fische sehen willst, buche ihn nicht in der Annahme, Schnorcheln sei dabei."
+  },
+  "¿Cuál te conviene?": {
+   "en": "Which one suits you?",
+   "fr": "Laquelle vous convient ?",
+   "pt": "Qual combina com você?",
+   "it": "Quale fa per te?",
+   "de": "Welcher passt zu dir?"
+  },
+  "Isla Catalina, si el snorkel es el motivo del viaje, quieres un día más tranquilo con una sola isla o prefieres gastar menos.": {
+   "en": "Catalina Island, if snorkeling is the reason for your trip, you want a calmer day on a single island or you prefer to spend less.",
+   "fr": "L’île Catalina, si le snorkeling est le but de la sortie, si vous voulez une journée plus calme sur une seule île ou si vous préférez dépenser moins.",
+   "pt": "Ilha Catalina, se o snorkel é o motivo do passeio, se você quer um dia mais tranquilo numa só ilha ou prefere gastar menos.",
+   "it": "Isola Catalina, se lo snorkeling è il motivo della gita, se vuoi una giornata più tranquilla su una sola isola o preferisci spendere meno.",
+   "de": "Insel Catalina, wenn Schnorcheln der Hauptgrund ist, du einen ruhigeren Tag auf nur einer Insel willst oder weniger ausgeben möchtest."
+  },
+  "Saona VIP, si quieres un poco de todo: snorkel, playas distintas, el pueblo de Mano Juan y el santuario de tortugas.": {
+   "en": "Saona VIP, if you want a bit of everything: snorkeling, different beaches, the village of Mano Juan and the turtle sanctuary.",
+   "fr": "Saona VIP, si vous voulez un peu de tout : snorkeling, plages différentes, le village de Mano Juan et le sanctuaire de tortues.",
+   "pt": "Saona VIP, se você quer um pouco de tudo: snorkel, praias diferentes, a vila de Mano Juan e o santuário de tartarugas.",
+   "it": "Saona VIP, se vuoi un po’ di tutto: snorkeling, spiagge diverse, il villaggio di Mano Juan e il santuario delle tartarughe.",
+   "de": "Saona VIP, wenn du von allem etwas willst: Schnorcheln, verschiedene Strände, das Dorf Mano Juan und die Schildkrötenstation."
+  },
+  "Si alguien del grupo no se va a meter al agua, las dos tienen tiempo de playa; Saona VIP tiene más paradas para verlas sin nadar.": {
+   "en": "If someone in your group will stay out of the water, both have beach time; Saona VIP has more stops to enjoy without swimming.",
+   "fr": "Si quelqu’un du groupe ne se baigne pas, les deux prévoient du temps à la plage ; Saona VIP compte plus d’arrêts à découvrir sans nager.",
+   "pt": "Se alguém do grupo não vai entrar na água, os dois têm tempo de praia; Saona VIP tem mais paradas para aproveitar sem nadar.",
+   "it": "Se qualcuno del gruppo non entra in acqua, entrambe prevedono tempo in spiaggia; Saona VIP ha più soste da godersi senza nuotare.",
+   "de": "Wenn jemand aus der Gruppe nicht ins Wasser geht: Beide haben Strandzeit; Saona VIP bietet mehr Stopps, die man auch ohne Schwimmen genießt."
+  },
+  "¿Qué día reservar?": {
+   "en": "Which day should you book?",
+   "fr": "Quel jour réserver ?",
+   "pt": "Que dia reservar?",
+   "it": "Che giorno prenotare?",
+   "de": "Welchen Tag buchen?"
+  },
+  "Ninguna de las dos sale en fin de semana, así que resérvala entre semana y deja el sábado o el domingo para otra excursión. Si puedes, hazla en los primeros días: el recorrido depende de las condiciones del mar y así te queda margen si hay que cambiar la fecha.": {
+   "en": "Neither runs at the weekend, so book it on a weekday and keep Saturday or Sunday for another tour. If you can, go early in your stay: the route depends on sea conditions, and that leaves you room if the date has to change.",
+   "fr": "Aucune des deux ne part le week-end : réservez en semaine et gardez le samedi ou le dimanche pour une autre excursion. Si possible, faites-la en début de séjour : le parcours dépend de l’état de la mer et il vous restera de la marge si la date doit changer.",
+   "pt": "Nenhum dos dois sai no fim de semana, então reserve num dia útil e deixe o sábado ou o domingo para outro passeio. Se puder, vá nos primeiros dias: o roteiro depende das condições do mar e assim sobra margem se for preciso mudar a data.",
+   "it": "Nessuna delle due parte nel fine settimana: prenotala in un giorno feriale e lascia sabato o domenica per un’altra escursione. Se puoi, falla nei primi giorni: il percorso dipende dalle condizioni del mare e così hai margine se bisogna cambiare data.",
+   "de": "Keiner der beiden fährt am Wochenende: Buche unter der Woche und hebe dir Samstag oder Sonntag für einen anderen Ausflug auf. Am besten gleich in den ersten Tagen: Die Route hängt vom Seegang ab, und so bleibt Spielraum, falls der Termin verschoben werden muss."
+  },
+  "¿Cómo cuidar el arrecife y tu piel?": {
+   "en": "How can you protect the reef and your skin?",
+   "fr": "Comment protéger le récif et votre peau ?",
+   "pt": "Como cuidar do recife e da sua pele?",
+   "it": "Come proteggere la barriera e la tua pelle?",
+   "de": "Wie schützt du das Riff und deine Haut?"
+  },
+  "Flota tranquilo y no apoyes los pies en el coral: así no lo dañas ni remueves el fondo.": {
+   "en": "Float calmly and do not stand on the coral: that way you do not damage it or stir up the bottom.",
+   "fr": "Flottez tranquillement et ne posez pas les pieds sur le corail : vous ne l’abîmez pas et vous ne troublez pas le fond.",
+   "pt": "Flutue com calma e não apoie os pés no coral: assim você não o danifica nem remexe o fundo.",
+   "it": "Galleggia con calma e non appoggiare i piedi sul corallo: così non lo danneggi e non smuovi il fondale.",
+   "de": "Lass dich ruhig treiben und stell dich nicht auf die Korallen: So beschädigst du sie nicht und wirbelst nichts auf."
+  },
+  "Ponte una camiseta de agua: protege la espalda, que es lo que más se quema al flotar boca abajo.": {
+   "en": "Wear a rash guard: it protects your back, which burns most when you float face down.",
+   "fr": "Portez un tee-shirt anti-UV : il protège le dos, la partie qui brûle le plus quand on flotte sur le ventre.",
+   "pt": "Use uma camiseta de água: protege as costas, que é o que mais queima ao flutuar de bruços.",
+   "it": "Indossa una maglietta da mare: protegge la schiena, che si scotta di più galleggiando a pancia in giù.",
+   "de": "Trag ein Badeshirt: Es schützt den Rücken, der beim Schnorcheln am schnellsten verbrennt."
+  },
+  "Mira la etiqueta del protector solar: la agencia oceánica de Estados Unidos avisa de que": {
+   "en": "Check your sunscreen label: the US ocean agency warns that",
+   "fr": "Lisez l’étiquette de votre crème solaire : l’agence océanique des États-Unis signale que",
+   "pt": "Olhe o rótulo do protetor solar: a agência oceânica dos Estados Unidos avisa que",
+   "it": "Leggi l’etichetta della crema solare: l’agenzia oceanica degli Stati Uniti avverte che",
+   "de": "Schau auf das Etikett deiner Sonnencreme: Die US-Ozeanbehörde weist darauf hin, dass"
+  },
+  "algunos ingredientes dañan a los corales": {
+   "en": "some ingredients harm corals",
+   "fr": "certains ingrédients nuisent aux coraux",
+   "pt": "alguns ingredientes prejudicam os corais",
+   "it": "alcuni ingredienti danneggiano i coralli",
+   "de": "manche Inhaltsstoffe Korallen schaden"
+  },
+  "Para el resto de la bolsa, mira": {
+   "en": "For the rest of your bag, see",
+   "fr": "Pour le reste du sac, voyez",
+   "pt": "Para o resto da bolsa, veja",
+   "it": "Per il resto della borsa, guarda",
+   "de": "Was sonst in die Tasche gehört, steht unter"
+  },
+  "qué llevar a cada excursión": {
+   "en": "what to bring on each tour",
+   "fr": "quoi emporter pour chaque excursion",
+   "pt": "o que levar em cada passeio",
+   "it": "cosa portare a ogni escursione",
+   "de": "Packliste für jeden Ausflug"
+  },
+  "Ver Isla Catalina": {
+   "en": "See Catalina Island",
+   "fr": "Voir l’île Catalina",
+   "pt": "Ver Ilha Catalina",
+   "it": "Vedi Isola Catalina",
+   "de": "Insel Catalina ansehen"
+  },
+  "Ver Saona VIP": {
+   "en": "See Saona VIP",
+   "fr": "Voir Saona VIP",
+   "pt": "Ver Saona VIP",
+   "it": "Vedi Saona VIP",
+   "de": "Saona VIP ansehen"
+  },
+  "Comparar Saona clásica y Catalina": {
+   "en": "Compare classic Saona and Catalina",
+   "fr": "Comparer Saona classique et Catalina",
+   "pt": "Comparar Saona clássica e Catalina",
+   "it": "Confronta Saona classica e Catalina",
+   "de": "Klassisches Saona und Catalina vergleichen"
+  },
+  "¿Dónde se hace el mejor snorkel saliendo de Punta Cana?": {
+   "en": "Where is the best snorkeling from Punta Cana?",
+   "fr": "Où faire le meilleur snorkeling au départ de Punta Cana ?",
+   "pt": "Onde fica o melhor snorkel saindo de Punta Cana?",
+   "it": "Dov’è il miglior snorkeling partendo da Punta Cana?",
+   "de": "Wo schnorchelt man ab Punta Cana am besten?"
+  },
+  "De nuestras excursiones, en Isla Catalina: la parada es en los arrecifes, para ver peces tropicales.": {
+   "en": "Of our tours, at Catalina Island: the stop is at the reefs, to see tropical fish.",
+   "fr": "Parmi nos excursions, à l’île Catalina : l’arrêt se fait sur les récifs, pour voir des poissons tropicaux.",
+   "pt": "Dos nossos passeios, na Ilha Catalina: a parada é nos recifes, para ver peixes tropicais.",
+   "it": "Tra le nostre escursioni, a Isola Catalina: la sosta è sulle barriere, per vedere pesci tropicali.",
+   "de": "Bei unseren Ausflügen an der Insel Catalina: Der Stopp ist an den Riffen, wo es tropische Fische gibt."
+  },
+  "¿Cuánto cuesta una excursión de snorkel en Punta Cana?": {
+   "en": "How much does a snorkeling tour in Punta Cana cost?",
+   "fr": "Combien coûte une excursion snorkeling à Punta Cana ?",
+   "pt": "Quanto custa um passeio de snorkel em Punta Cana?",
+   "it": "Quanto costa un’escursione di snorkeling a Punta Cana?",
+   "de": "Was kostet ein Schnorchelausflug in Punta Cana?"
+  },
+  "Isla Catalina, desde {{precio:isla-catalina:Adulto (9+ años)}} por adulto; Saona VIP, desde {{precio:saona-vip-4-playas:Adulto (9+ años)}}. Los dos precios incluyen el almuerzo.": {
+   "en": "Catalina Island, from {{precio:isla-catalina:Adulto (9+ años)}} per adult; Saona VIP, from {{precio:saona-vip-4-playas:Adulto (9+ años)}}. Both prices include lunch.",
+   "fr": "L’île Catalina, à partir de {{precio:isla-catalina:Adulto (9+ años)}} par adulte ; Saona VIP, à partir de {{precio:saona-vip-4-playas:Adulto (9+ años)}}. Les deux prix comprennent le déjeuner.",
+   "pt": "Ilha Catalina, a partir de {{precio:isla-catalina:Adulto (9+ años)}} por adulto; Saona VIP, a partir de {{precio:saona-vip-4-playas:Adulto (9+ años)}}. Os dois preços incluem o almoço.",
+   "it": "Isola Catalina, da {{precio:isla-catalina:Adulto (9+ años)}} per adulto; Saona VIP, da {{precio:saona-vip-4-playas:Adulto (9+ años)}}. Entrambi i prezzi comprendono il pranzo.",
+   "de": "Insel Catalina ab {{precio:isla-catalina:Adulto (9+ años)}} pro Erwachsenem; Saona VIP ab {{precio:saona-vip-4-playas:Adulto (9+ años)}}. In beiden Preisen ist das Mittagessen enthalten."
+  },
+  "¿La excursión clásica a Saona incluye snorkel?": {
+   "en": "Does the classic Saona tour include snorkeling?",
+   "fr": "L’excursion classique à Saona comprend-elle du snorkeling ?",
+   "pt": "O passeio clássico a Saona inclui snorkel?",
+   "it": "L’escursione classica a Saona include lo snorkeling?",
+   "de": "Ist beim klassischen Saona-Ausflug Schnorcheln dabei?"
+  },
+  "No. Para hacer snorkel en Saona, la opción es Saona VIP, que para en Catuano.": {
+   "en": "No. To snorkel at Saona, the option is Saona VIP, which stops at Catuano.",
+   "fr": "Non. Pour faire du snorkeling à Saona, il faut choisir Saona VIP, qui s’arrête à Catuano.",
+   "pt": "Não. Para fazer snorkel em Saona, a opção é Saona VIP, que para em Catuano.",
+   "it": "No. Per fare snorkeling a Saona l’opzione è Saona VIP, che si ferma a Catuano.",
+   "de": "Nein. Zum Schnorcheln bei Saona ist Saona VIP die richtige Wahl, mit Stopp in Catuano."
+  }
+ }
+}
