@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-26 · Guía del día publicada desde la cola: Prueba de cola guia-ensayo-interno (/guia-ensayo-interno). Búsqueda elegida: frase guia-ensayo-interno. Quedan 1 preparadas.
 - 2026-12-26 · Redes: las fotos salen completas, en el marco del estilo de su temática, con Bedi y una franja propia para el texto (publicación, reel e historia). scripts/social/photos.py crea los formatos -p y -v; tema-N.jpg también lleva la foto entera, para la versión activa del publicador. PENDIENTE: publicar la función social-cycle del commit 99ea695 para usar las tarjetas -p y -v (falta el permiso del propietario).
 - 2026-12-26 · Guías por semana (orden del propietario): cola en scripts/guias/cola, publicación diaria sin IA (.github/workflows/guias.yml) con los precios del momento y datos comprobados; si algo no cuadra, no sale. Lista en GUIAS_SEMANA.md. Prueba: tests/guias_cola.py. Falta: la primera tanda de guías y el aviso por Telegram.
 - 2026-12-26 · Redes, sin trabas (autorizado por el propietario): una prueba privada a medias ya no bloquea los videos en Instagram y se repite cada día hasta pasar; si se rechaza un video, su día queda libre para el siguiente.
