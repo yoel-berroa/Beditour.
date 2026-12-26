@@ -12095,6 +12095,20 @@
       "pt": "O tempo de transporte varia conforme a localização do seu hotel e as outras recolhas no caminho.",
       "it": "Il tempo di trasferimento varia in base alla posizione del tuo hotel e agli altri prelievi lungo il percorso.",
       "de": "Die Fahrzeit hängt von der Lage Ihres Hotels und den weiteren Abholungen unterwegs ab."
+    },
+    "Duración: todo el día": {
+      "en": "Duration: full day",
+      "fr": "Durée : toute la journée",
+      "pt": "Duração: o dia todo",
+      "it": "Durata: tutto il giorno",
+      "de": "Dauer: ganztägig"
+    },
+    "Desde la recogida hasta el regreso.": {
+      "en": "From pickup to drop-off.",
+      "fr": "De la prise en charge au retour.",
+      "pt": "Da recolha ao regresso.",
+      "it": "Dal prelievo al rientro.",
+      "de": "Von der Abholung bis zur Rückkehr."
     }
   },
   "dynamic": {

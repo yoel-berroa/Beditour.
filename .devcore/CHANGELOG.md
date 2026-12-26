@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-26 · Duración «todo el día» en Isla Saona, Saona VIP, Catalina y Santo Domingo, seis idiomas.
 - 2026-12-26 · Duración aproximada con el transporte, visible junto al calendario: buggy, delfines, jet ski y Samaná, seis idiomas.
 - 2026-12-26 · Seguridad: análisis a fondo programado cada lunes y aviso de Telegram con turno propio.
 - 2026-12-26 · Seguridad: buscador de llaves en cada cambio y en el historial, auditoría de los lunes ampliada (24 pruebas) y cerrada a quien no sea el servidor.
