@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T15:02:28-04:00
+- Fecha: 2026-12-26T15:05:11-04:00
 - Rama: main
-- Último commit base verificado: `14398b519f78b3fbfc520ccc06179c7dc0d067c1` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `bcac50820d8bbc110a98ef4b9cbf925e742ea49a` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: Redes: las fotos salen completas, en el marco del estilo de su temática, con Bedi y una franja propia para el texto (publicación, reel e historia). scripts/social/photos.py crea los formatos -p y -v; tema-N.jpg también lleva la foto entera, para la versión activa del publicador. PENDIENTE: publicar la función social-cycle del commit 99ea695 para usar las tarjetas -p y -v (falta el permiso del propietario).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/TENDENCIAS_GOOGLE.md, scripts/guias/aviso-telegram.sql
 - Avances anteriores: Guías por semana (orden del propietario): cola en scripts/guias/cola, publicación diaria sin IA (.github/workflows/guias.yml) con los precios del momento y dat… | Redes, sin trabas (autorizado por el propietario): una prueba privada a medias ya no bloquea los videos en Instagram y se repite cada día hasta pasar; si se re… | Videos: las fotos se ven completas en los seis estilos y en el gancho (corrección del propietario); el fondo se llena con la misma foto difuminada. Al rehacer…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
