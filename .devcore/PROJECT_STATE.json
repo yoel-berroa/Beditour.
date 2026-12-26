@@ -1,14 +1,17 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-26T14:21:58-04:00",
+  "updated_at": "2026-12-26T14:23:54-04:00",
   "rama": "main",
-  "baseline_commit": "75f201b02eca20a4cdcb5b9551e84490dddf8f1a",
-  "ultimo_avance": "Redes: el espacio para videos y fotos en espera sube de 38 a 110 MB (autorizado por el propietario); los videos nuevos pesan más y frenaban la creación de fotos. El tope total sigue en 190 MB.",
+  "baseline_commit": "2901cdb1af079a29b667b48f670e7b1ae7c0c6c9",
+  "ultimo_avance": "Videos: las fotos se ven completas en los seis estilos y en el gancho (corrección del propietario); el fondo se llena con la misma foto difuminada. Al rehacer un video, la cola descarta su versión anterior.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
-    "supabase/migrations/20261226182152_beditours_espacio_videos_nuevos.sql"
+    ".github/workflows/videos.yml",
+    "scripts/video/estilos/TENDENCIAS.md",
+    "scripts/video/estilos/estilos.js",
+    "supabase/migrations/PEND_beditours_prueba_instagram_a_medias.sql"
   ],
-  "cambios": "Videos: los de modelos de vehículos usan el estilo con marco para que se vean enteros; el botón final ya no se sale de la pantalla. Rehechos con el estilo nuev… | Videos y fotos de redes: ACTIVADO el estilo nuevo por orden del propietario (scripts/video/ESTILO = auto; «viejo» lo apaga). La temática decide entre seis esti… | El aviso de /?no-contar=1 (y =0) desaparece a los 5 segundos, seis idiomas (orden del propietario). La exclusión de estadísticas no cambia.",
+  "cambios": "Redes: el espacio para videos y fotos en espera sube de 38 a 110 MB (autorizado por el propietario); los videos nuevos pesan más y frenaban la creación de foto… | Videos: los de modelos de vehículos usan el estilo con marco para que se vean enteros; el botón final ya no se sale de la pantalla. Rehechos con el estilo nuev… | Videos y fotos de redes: ACTIVADO el estilo nuevo por orden del propietario (scripts/video/ESTILO = auto; «viejo» lo apaga). La temática decide entre seis esti…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "RES-ORIGEN"

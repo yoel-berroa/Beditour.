@@ -7,6 +7,7 @@ Memoria del «modo inteligente»: una tarea mensual investiga qué estilos funci
 - Fotos reales de Beditours. Cada foto necesita ficha en `catalogo.json` y pasa `tests/videos_fotos.py`.
 - Gancho al principio: la imagen más emocionante y una pregunta. Precios en los videos: sí.
 - La temática decide el estilo, aunque se repita.
+- Las fotos se ven COMPLETAS, sin acercarlas ni recortarlas (el propietario rechazó un video por eso el 26-dic-2026).
 - Solo recursos con licencia que permita uso comercial, anotados en `LICENCIAS.md`. Sin personajes, marcas ni música de otros.
 - Presupuesto: US$0.
 

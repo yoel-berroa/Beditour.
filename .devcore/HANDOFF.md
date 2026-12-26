@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T14:21:58-04:00
+- Fecha: 2026-12-26T14:23:54-04:00
 - Rama: main
-- Último commit base verificado: `75f201b02eca20a4cdcb5b9551e84490dddf8f1a` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Redes: el espacio para videos y fotos en espera sube de 38 a 110 MB (autorizado por el propietario); los videos nuevos pesan más y frenaban la creación de fotos. El tope total sigue en 190 MB.
+- Último commit base verificado: `2901cdb1af079a29b667b48f670e7b1ae7c0c6c9` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Videos: las fotos se ven completas en los seis estilos y en el gancho (corrección del propietario); el fondo se llena con la misma foto difuminada. Al rehacer un video, la cola descarta su versión anterior.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, supabase/migrations/20261226182152_beditours_espacio_videos_nuevos.sql
-- Avances anteriores: Videos: los de modelos de vehículos usan el estilo con marco para que se vean enteros; el botón final ya no se sale de la pantalla. Rehechos con el estilo nuev… | Videos y fotos de redes: ACTIVADO el estilo nuevo por orden del propietario (scripts/video/ESTILO = auto; «viejo» lo apaga). La temática decide entre seis esti… | El aviso de /?no-contar=1 (y =0) desaparece a los 5 segundos, seis idiomas (orden del propietario). La exclusión de estadísticas no cambia.
+- Archivos modificados: .devcore/CHANGELOG.md, .github/workflows/videos.yml, scripts/video/estilos/TENDENCIAS.md, scripts/video/estilos/estilos.js, supabase/migrations/PEND_beditours_prueba_instagram_a_medias.sql
+- Avances anteriores: Redes: el espacio para videos y fotos en espera sube de 38 a 110 MB (autorizado por el propietario); los videos nuevos pesan más y frenaban la creación de foto… | Videos: los de modelos de vehículos usan el estilo con marco para que se vean enteros; el botón final ya no se sale de la pantalla. Rehechos con el estilo nuev… | Videos y fotos de redes: ACTIVADO el estilo nuevo por orden del propietario (scripts/video/ESTILO = auto; «viejo» lo apaga). La temática decide entre seis esti…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
