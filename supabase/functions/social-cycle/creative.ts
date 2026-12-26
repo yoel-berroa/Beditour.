@@ -36,9 +36,12 @@ function write(r:Raster,a:Uint8Array,s:string,x:number,baseline:number,size:numb
  }
 }
 function fitText(r:Raster,a:Uint8Array,s:string,x:number,y:number,maxWidth:number,maxLines:number,sz:number,weight:"regular"|"bold",c:Color){let lines=wrap(s,maxWidth,sz,weight);while((lines.length>maxLines||lines.some(t=>measure(t,sz,weight)>maxWidth))&&sz>18){sz-=2;lines=wrap(s,maxWidth,sz,weight)}if(lines.length>maxLines)throw Error("typography_overflow");let baseline=y+sz;for(const line of lines){write(r,a,line,x,baseline,sz,weight,c);baseline+=Math.round(sz*1.2)}return baseline-sz}
-function photoCrop(r:Raster,photo:Uint8Array,x:number,y:number,w:number,h:number){
+type Photo={width:number;height:number;data:Uint8Array};
+function photoDecode(photo:Uint8Array):Photo{
  if(photo.length>6_000_000)throw Error("photo_too_large_for_transform");
- const d=decode(photo,{useTArray:true,formatAsRGBA:true,maxResolutionInMP:12,maxMemoryUsageInMB:104,tolerantDecoding:false});
+ return decode(photo,{useTArray:true,formatAsRGBA:true,maxResolutionInMP:12,maxMemoryUsageInMB:104,tolerantDecoding:false}) as Photo;
+}
+function photoCrop(r:Raster,d:Photo,x:number,y:number,w:number,h:number){
  const scale=Math.max(w/d.width,h/d.height),ox=(d.width-w/scale)/2,oy=(d.height-h/scale)/2,src=d.data;
  // Interpolación bilineal (2x2 muestras al reducir mucho) para no producir dientes de sierra.
  const n=scale<0.6?2:1,cols=new Int32Array(w*n*2),frac=new Float64Array(w*n);
@@ -56,24 +59,28 @@ function photoCrop(r:Raster,photo:Uint8Array,x:number,y:number,w:number,h:number
 }
 // Degradado oscuro para que el texto se lea sobre la fotografía.
 function shade(r:Raster,from:number,to:number,a0:number,a1:number){for(let y=from;y<to;y++){const k=a0+(a1-a0)*(y-from)/(to-from);for(let x=0,i=y*r.width*4;x<r.width;x++,i+=4)for(let v=0;v<3;v++)r.data[i+v]=Math.round(r.data[i+v]*(1-k)+C.deep[v]*k)}}
-// Publicación con foto real a pantalla completa. Sin precios (decisión del propietario).
+// Tarjetas ya compuestas en scripts/social/photos.py: foto ENTERA en el marco de su estilo, marca, Bedi y franja libre para el texto.
+export const tarjetas=new WeakSet<Uint8Array>();
+// Publicación con foto real completa, sin recortes (decisión del propietario). Sin precios.
 function photoDesign(r:Raster,a:Uint8Array,design:Design,photo:Uint8Array,vertical:boolean,slide:number,story=false){
  const W=r.width,H=r.height,es=design.language==="es";
- // La composición se define a 720 px de ancho y se escala (publicación: 1080 px).
- const k=W/720,z=(v:number)=>Math.round(v*k);
- photoCrop(r,photo,0,0,W,H);
- // En video se deja libre la franja inferior que tapa la interfaz de Instagram y TikTok.
- const bottom=H-z(vertical?240:36),top=bottom-z(465);
- shade(r,0,z(170),0.6,0);shade(r,top-z(90),top+z(90),0,0.72);shade(r,top+z(90),H,0.72,0.92);
- // En la historia, la marca baja para no quedar tapada por el nombre de la cuenta.
- const o=story?z(130):0;
- rect(r,z(40),z(36)+o,z(86),z(7),C.gold);write(r,a,"BEDITOURS",z(40),z(90)+o,z(32),"bold",C.white);
- let y=fitText(r,a,design.title,z(40),top+z(30),W-z(80),2,z(vertical?70:64),"bold",C.white)+z(28);
+ // La composición se define a 720 px de ancho y se escala. La franja del texto empieza en top; en vertical deja libre lo que tapa la interfaz de las redes.
+ const k=W/720,z=(v:number)=>Math.round(v*k),top=z(vertical?693:528),d=photoDecode(photo),lista=tarjetas.has(photo);
+ photoCrop(r,d,0,0,W,H);
+ if(!lista){
+  // Foto del propietario: entera y centrada; la misma foto oscurecida llena el fondo.
+  shade(r,0,H,0.7,0.7);
+  const y0=z(vertical?196:96),mh=top-z(18)-y0,mw=W-z(48),q=Math.min(mw/d.width,mh/d.height),w=Math.round(d.width*q),h=Math.round(d.height*q),x=Math.round((W-w)/2),y=y0+Math.round((mh-h)/2);
+  rounded(r,x-z(7),y-z(7),w+z(14),h+z(14),z(14),C.white);photoCrop(r,d,x,y,w,h);
+  shade(r,top,H,0.85,0.95);const o=vertical?z(100):0;rect(r,z(40),z(30)+o,z(86),z(6),C.gold);write(r,a,"BEDITOURS",z(40),z(74)+o,z(30),"bold",C.white);
+ }
+ let y=fitText(r,a,design.title,z(40),top+z(26),W-z(80),2,z(50),"bold",C.white)+z(18);
+ // Bedi está a la derecha de la franja: el resto del texto no pasa de ahí.
  const line=vertical&&slide>0?design.tips[slide%design.tips.length]:design.tips.join(" · ");
- y=fitText(r,a,line,z(40),y,W-z(80),2,z(31),"regular",C.white)+z(30);
- const cta=story?es?"Toca el enlace y reserva":"Tap the link to book":es?"Reserva en beditours.com":"Book at beditours.com",cw=Math.round(measure(cta,z(30),"bold"))+z(52);
- rounded(r,z(40),y,cw,z(70),z(18),C.gold);write(r,a,cta,z(66),y+z(46),z(30),"bold",C.ink);
- if(!story)write(r,a,"WhatsApp +1 829 977 2410",z(42),y+z(122),z(26),"regular",C.mint);
+ y=fitText(r,a,line,z(40),y,z(470),vertical?3:2,z(28),"regular",C.white)+z(20);
+ const cta=story?es?"Toca el enlace y reserva":"Tap the link to book":es?"Reserva en beditours.com":"Book at beditours.com",cw=Math.round(measure(cta,z(28),"bold"))+z(48);
+ rounded(r,z(40),y,cw,z(62),z(18),C.gold);write(r,a,cta,z(64),y+z(41),z(28),"bold",C.ink);
+ if(!story)write(r,a,"WhatsApp +1 829 977 2410",z(42),y+z(100),z(25),"regular",C.mint);
 }
 export async function renderDesign(design:Design,vertical=false,photo?:Uint8Array,slide=0):Promise<Raster>{
  // El video queda en 720x1280 (H.264 sin compresión); la publicación con foto sale en 1080x1350.

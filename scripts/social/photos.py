@@ -1,6 +1,8 @@
 """Fotos para redes: recorte 3:4 desde las originales de assets/ con el sello de Bedi en el estilo de cada temática.
-La función social-cycle pone encima la marca arriba a la izquierda y el texto en la mitad de abajo;
-por eso Bedi va arriba, dentro de los 810 px centrales que se ven también en reels e historias.
+Las fotos se ven COMPLETAS (decisión del propietario). Tres archivos por foto:
+  tema-N.jpg    la foto entera y limpia (la usa el aviso para la ficha de Google Maps)
+  tema-N-p.jpg  tarjeta 1080x1350 para publicaciones, con la franja de abajo libre para el texto
+  tema-N-v.jpg  tarjeta 1080x1920 para reels e historias, igual
 Uso: python3 scripts/social/photos.py [carpeta]   (sin carpeta, assets/social)"""
 import base64, io, sys
 from pathlib import Path
@@ -30,9 +32,15 @@ ESTILO = {
     "faq": ("pegatinas", "pin sol brujula"), "pickup": ("pegatinas", "bus velero ola"), "private": ("cristal", "lancha coctel sol"),
     "samana": ("trazo", "palma ola camara"), "saona": ("liquido", "sol velero ola"), "vip": ("liquido", "palma tortuga aro"),
 }
-LADO = {"barco-3": True, "delfines-2": True}  # fotos donde Bedi va a la izquierda para no tapar a nadie
 V = Path("scripts/video"); N = V / "estilos"
 b64 = lambda f: base64.b64encode(Path(f).read_bytes()).decode()
+
+
+def guarda(image, f):
+    for q in (90, 86, 82, 78, 74):
+        image.save(f, quality=q, optimize=True, subsampling=0)
+        if f.stat().st_size < 850_000:
+            break
 
 
 def main():
@@ -40,23 +48,22 @@ def main():
     motor = (V / "motor.js").read_text().replace("c=document.getElementById('c'),x=c.getContext", "c=document.getElementById('c');let x=c.getContext")
     with sync_playwright() as w:
         b = w.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]); p = b.new_page()
-        p.set_content('<canvas id="c" width="1080" height="1920"></canvas><script>' + motor + "\n" + (N / "estilos.js").read_text() + "\n" + Path("scripts/social/sello.js").read_text() + "</script>")
+        fuentes = "".join("@font-face{font-family:%s;font-weight:100 900;src:url(data:font/ttf;base64,%s)}" % (n, b64(f)) for n, f in (("Poppins", V / "fuentes/Poppins-Bold.ttf"), ("Anton", N / "fuentes/Anton.ttf"), ("Comic", N / "fuentes/Comic.ttf")))
+        p.set_content('<style>' + fuentes + '</style><canvas id="c" width="1080" height="1920"></canvas><script>' + motor + "\n" + (N / "estilos.js").read_text() + "\n" + Path("scripts/social/sello.js").read_text() + "</script>")
+        p.evaluate("document.fonts.load('800 40px Poppins')")
         p.evaluate("""async f=>{window.IMG={};window.spec={escenas:[]};for(const k in f){const i=new Image();i.src='data:image/png;base64,'+f[k];await i.decode();IMG[k]=i}}""",
-                   {**{"f:" + f: b64(N / "figuras" / (f + ".png")) for f in {q for _, v in ESTILO.values() for q in v.split()}}, "t:diario": b64(N / "texturas/diario.png")})
+                   {**{"f:" + f: b64(N / "figuras" / (f + ".png")) for f in {q for _, v in ESTILO.values() for q in v.split()}}, "t:diario": b64(N / "texturas/diario.png"), "t:kraft": b64(N / "texturas/kraft.jpg")})
         for topic, items in SOURCES.items():
             for n, (path, cx, cy) in enumerate(items, 1):
                 image = ImageOps.exif_transpose(Image.open("assets/" + path)).convert("RGB")
-                image = ImageOps.fit(image, (W, H), Image.LANCZOS, centering=(cx, cy))
-                image = image.filter(ImageFilter.UnsharpMask(radius=1.2, percent=55, threshold=3))
-                est, figs = ESTILO[topic]
-                capa = p.evaluate("([e,f,n,l])=>sello(e,f,n,l)", [est, figs.split()[n - 1], n, LADO.get(f"{topic}-{n}", False)])
-                capa = Image.open(io.BytesIO(base64.b64decode(capa))).convert("RGBA").crop((0, 0, W, H))
-                image.paste(capa, (0, 0), capa)
-                f = out / f"{topic}-{n}.jpg"
-                for q in (88, 84, 80, 76):
-                    image.save(f, quality=q, optimize=True, subsampling=0)
-                    if f.stat().st_size < 850_000:
-                        break
+                image.thumbnail((1600, 1600), Image.LANCZOS)
+                guarda(image, out / f"{topic}-{n}.jpg")
+                est, figs = ESTILO[topic]; figs = figs.split()
+                f = io.BytesIO(); image.save(f, "PNG"); chica = image.copy(); chica.thumbnail((540, 540)); g = io.BytesIO(); chica.filter(ImageFilter.GaussianBlur(7)).save(g, "PNG")
+                p.evaluate("""async([a,b])=>{for(const [k,v] of [['foto',a],['b:foto',b]]){const i=new Image();i.src='data:image/png;base64,'+v;await i.decode();IMG[k]=i}}""", [base64.b64encode(q.getvalue()).decode() for q in (f, g)])
+                for sufijo, vertical in (("-p", False), ("-v", True)):
+                    r = p.evaluate("([e,f,n,v])=>tarjeta(e,f,'foto',n,v)", [est, [figs[n - 1], figs[n % 3]], n, vertical])
+                    guarda(Image.open(io.BytesIO(base64.b64decode(r))).convert("RGB"), out / f"{topic}-{n}{sufijo}.jpg")
         b.close()
 
 

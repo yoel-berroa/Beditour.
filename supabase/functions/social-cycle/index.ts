@@ -1,5 +1,5 @@
 import { qaPhoto, qaVideo } from "./fixtures.ts";
-import { makeGraphic,makeStory,renderDesign } from "./creative.ts";
+import { makeGraphic,makeStory,renderDesign,tarjetas } from "./creative.ts";
 import { makeReel } from "./reel.ts";
 import { videoButtonTests } from "./boton.ts";
 // BEDITOURS SOCIAL AI 1.0: only database-minted tickets, no secrets in responses/logs.
@@ -152,14 +152,14 @@ async function dueQA(ticket:string){
 async function generate(format:string,design:any,photo?:Uint8Array,second?:Uint8Array,track=0){
  return format==="reel"?makeReel([await renderDesign(design,true,photo,0),await renderDesign(design,true,second||photo,1)],3,track):await makeGraphic(design,photo);
 }
-// Fotos propias publicadas en la web (assets/social/<tema>-1..3.jpg). Rotan según el borrador.
-async function sitePhoto(topic:string,key:string,slide:number){
+// Tarjetas propias publicadas en la web (assets/social/<tema>-1..3-p.jpg para publicación y -v.jpg para vertical). Rotan según el borrador.
+async function sitePhoto(topic:string,key:string,slide:number,vertical=false){
  if(!/^[a-z]{3,20}$/.test(topic))return;
  const n=([...key].reduce((t,c)=>t+c.charCodeAt(0),0)+slide)%3+1;
  try{
-  const r=await fetch("https://beditours.com/assets/social/"+topic+"-"+n+".jpg",{signal:AbortSignal.timeout(8000),redirect:"error"});
+  const r=await fetch("https://beditours.com/assets/social/"+topic+"-"+n+(vertical?"-v":"-p")+".jpg",{signal:AbortSignal.timeout(8000),redirect:"error"});
   if(!r.ok||!r.headers.get("content-type")?.startsWith("image/jpeg"))return;
-  const b=new Uint8Array(await r.arrayBuffer());return b.length<=900000?b:undefined;
+  const b=new Uint8Array(await r.arrayBuffer());if(b.length>900000)return;tarjetas.add(b);return b;
  }catch{return}
 }
 async function createNext(ticket:string){
@@ -172,7 +172,7 @@ async function createNext(ticket:string){
    if(r.ok){const b=new Uint8Array(await r.arrayBuffer());if(b.length<=6000000)photo=b}
   }catch{}
   let first=photo,second:Uint8Array|undefined;
-  if(!photo){first=await sitePhoto(j.topic||"",j.key,0);if(j.format==="reel")second=await sitePhoto(j.topic||"",j.key,1)}
+  if(!photo){first=await sitePhoto(j.topic||"",j.key,0,j.format==="reel");if(j.format==="reel")second=await sitePhoto(j.topic||"",j.key,1,true)}
   const track=[...String(j.key)].reduce((t,c)=>t+c.charCodeAt(0),0);
   let bytes:Uint8Array;try{bytes=await generate(j.format,j.design,first,second,track);photoUsed=!!photo;siteUsed=!photo&&!!first}catch{bytes=await generate(j.format,j.design,undefined,undefined,track)}
   if(!/^[0-9a-f-]{36}\.(jpg|mp4)$/.test(j.path)||bytes.length>8000000)throw Error("invalid_asset");
@@ -184,7 +184,7 @@ async function createNext(ticket:string){
   // Anota la entrega para poder borrar el archivo después.
   if(sent)try{await cleanupRPC(ticket,{p_action:"sent",p_path:j.path})}catch{}
   // Una historia por día de fotos, con la misma imagen en vertical.
-  if(j.format==="graphic")await sendStory(j.design,first,String(done.route||""));
+  if(j.format==="graphic")await sendStory(j.design,photo||await sitePhoto(j.topic||"",j.key,0,true),String(done.route||""));
   return {status:"ready",format:j.format,origin:done.origin,bytes:done.bytes,sent};
  }catch{
   try{const r=await editorialRPC(ticket,"fail",{key:j.key,error:"render_or_storage_failed"});if(r?.ok&&uploaded)await storage("/object/"+bucket,"DELETE",JSON.stringify({prefixes:[j.path]}))}catch{}
@@ -219,15 +219,15 @@ async function creativePrivateTests(connections:any[],format:string,sample=false
  const run=async(kind:string)=>{
   const path="qa-"+crypto.randomUUID()+(kind==="reel"?".mp4":".jpg");let url="";
   try{
-   const photo=await sitePhoto("saona","qa",0);
+   const photo=await sitePhoto("saona","qa",0,kind==="reel");
    results.push({test:"creative_site_photo",status:photo?"passed":"failed"});
-   const bytes=await generate(kind,design,photo,kind==="reel"?await sitePhoto("saona","qa",1):undefined);paths.push(path);
+   const bytes=await generate(kind,design,photo,kind==="reel"?await sitePhoto("saona","qa",1,true):undefined);paths.push(path);
    await storage("/object/"+bucket+"/"+path,"POST",bytes,kind==="reel"?"video/mp4":"image/jpeg");
    const sign=await storage("/object/sign/"+bucket+"/"+path,"POST",JSON.stringify({expiresIn:3600}));
    if(typeof sign.signedURL!=="string"||!sign.signedURL.startsWith("/object/sign/"+bucket+"/"))throw Error("sign_failure");
    url=env("SUPABASE_URL")+"/storage/v1"+sign.signedURL;
    if(sample)results.push({test:"creative_telegram_"+kind,status:await sendToOwner(bytes,kind==="reel","Ejemplo de prueba · Isla Saona\nReserva en Beditours.com o escríbenos por WhatsApp: +1 829 977 2410.\n#IslaSaona #PuntaCana #RepublicaDominicana #Beditours")?"passed":"failed"});
-   if(sample&&kind==="graphic")results.push({test:"creative_telegram_story",status:await sendStory({...design,title:"Isla Saona"},photo,"/isla-saona")?"passed":"failed"});
+   if(sample&&kind==="graphic")results.push({test:"creative_telegram_story",status:await sendStory({...design,title:"Isla Saona"},await sitePhoto("saona","qa",0,true),"/isla-saona")?"passed":"failed"});
    results.push({test:"creative_storage_"+kind,status:"passed",bytes:bytes.length});
   }catch(e){results.push({test:"creative_storage_"+kind,status:"failed",failure:safeErr(e)});return}
   if(kind==="graphic"&&connections.some(c=>c.platform==="facebook"&&c.status==="connected")){
