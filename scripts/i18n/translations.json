@@ -833,13 +833,6 @@
       "it": "Tutti i giorni",
       "de": "Täglich"
     },
-    "Sin salidas el 25 de diciembre ni el 1 de enero.": {
-      "en": "No departures on December 25 or January 1.",
-      "fr": "Pas de départ le 25 décembre ni le 1er janvier.",
-      "pt": "Sem saídas em 25 de dezembro e 1º de janeiro.",
-      "it": "Nessuna partenza il 25 dicembre e il 1° gennaio.",
-      "de": "Keine Abfahrten am 25. Dezember oder 1. Januar."
-    },
     "El precio es por unidad, no por persona.": {
       "en": "The price is per vehicle, not per person.",
       "fr": "Le tarif est par véhicule, pas par personne.",
@@ -1028,13 +1021,6 @@
       "pt": "O horário exato é combinado com Beditour. Copiar a cotação não gera reserva.",
       "it": "L'orario esatto si concorda con Beditour. Copiare il preventivo non crea una prenotazione.",
       "de": "Die genaue Uhrzeit wird mit Beditour vereinbart. Das Kopieren des Angebots erstellt keine Buchung."
-    },
-    "Todos los días, excepto el 25 de diciembre y el 1 de enero.": {
-      "en": "Every day except December 25 and January 1.",
-      "fr": "Tous les jours sauf le 25 décembre et le 1er janvier.",
-      "pt": "Todos os dias, exceto 25 de dezembro e 1º de janeiro.",
-      "it": "Tutti i giorni tranne il 25 dicembre e il 1° gennaio.",
-      "de": "Täglich außer am 25. Dezember und 1. Januar."
     },
     "Método de pago": {
       "en": "Payment method",
@@ -2359,13 +2345,6 @@
       "it": "Scopri spiagge di sabbia bianca, acque turchesi e paesaggi caraibici.",
       "de": "Entdecken Sie weiße Sandstrände, türkisfarbenes Wasser und karibische Landschaften."
     },
-    "Excepto el 25 de diciembre y el 1 de enero": {
-      "en": "Except December 25 and January 1",
-      "fr": "Sauf le 25 décembre et le 1er janvier",
-      "pt": "Exceto 25 de dezembro e 1º de janeiro",
-      "it": "Tranne il 25 dicembre e il 1° gennaio",
-      "de": "Außer 25. Dezember und 1. Januar"
-    },
     "/ adulto (9+ años)": {
       "en": "/ adult (age 9+)",
       "fr": "/ adulte (9 ans et +)",
@@ -2624,13 +2603,6 @@
       "pt": "Copiar a cotação não cria reserva.",
       "it": "Copiare il preventivo non crea una prenotazione.",
       "de": "Das Kopieren des Angebots erstellt keine Buchung."
-    },
-    "De lunes a viernes, excepto el 25 de diciembre y el 1 de enero.": {
-      "en": "Monday to Friday, except December 25 and January 1.",
-      "fr": "Du lundi au vendredi, sauf le 25 décembre et le 1er janvier.",
-      "pt": "De segunda a sexta, exceto 25 de dezembro e 1º de janeiro.",
-      "it": "Da lunedì a venerdì, tranne il 25 dicembre e il 1° gennaio.",
-      "de": "Montag bis Freitag außer 25. Dezember und 1. Januar."
     },
     "Itinerario de la excursión": {
       "en": "Excursion itinerary",
@@ -3605,13 +3577,6 @@
       "it": "Due balene nella baia",
       "de": "Zwei Wale in der Bucht"
     },
-    "De lunes a sábado, excepto el 25 de diciembre y el 1 de enero.": {
-      "en": "Monday to Saturday, except December 25 and January 1.",
-      "fr": "Du lundi au samedi, sauf le 25 décembre et le 1er janvier.",
-      "pt": "De segunda a sábado, exceto 25 de dezembro e 1º de janeiro.",
-      "it": "Da lunedì a sabato, tranne il 25 dicembre e il 1° gennaio.",
-      "de": "Montag bis Samstag außer 25. Dezember und 1. Januar."
-    },
     "Experiencias de la excursión": {
       "en": "Excursion experiences",
       "fr": "Expériences de l'excursion",
@@ -4164,13 +4129,6 @@
       "pt": "Bebidas alcoólicas apenas para maiores de 18 anos.",
       "it": "Alcolici solo dai 18 anni.",
       "de": "Alkoholische Getränke nur ab 18 Jahren."
-    },
-    "Lunes, miércoles y viernes, excepto el 25 de diciembre y el 1 de enero.": {
-      "en": "Monday, Wednesday and Friday, except December 25 and January 1.",
-      "fr": "Lundi, mercredi et vendredi, sauf le 25 décembre et le 1er janvier.",
-      "pt": "Segunda, quarta e sexta, exceto 25 de dezembro e 1º de janeiro.",
-      "it": "Lunedì, mercoledì e venerdì, tranne il 25 dicembre e il 1° gennaio.",
-      "de": "Montag, Mittwoch und Freitag außer 25. Dezember und 1. Januar."
     },
     "Te recogemos en tu hotel de Punta Cana o Bayahíbe y nos dirigimos al punto de embarque en Bayahíbe.": {
       "en": "Hotel pickup in Punta Cana or Bayahíbe and transfer to the Bayahíbe boarding point.",
@@ -6678,13 +6636,6 @@
       "it": "Rifiuta e chiudi la richiesta",
       "de": "Ablehnen und Anfrage schließen"
     },
-    "Recogida en Punta Cana. Todos los días excepto el 25 de diciembre y el 1 de enero. Solicita antes de las 11:59 PM del día anterior, hora dominicana.": {
-      "en": "Pickup in Punta Cana daily except December 25 and January 1. Request before 11:59 PM the day before, Dominican time.",
-      "fr": "Prise en charge à Punta Cana tous les jours sauf le 25 décembre et le 1er janvier. Demande avant 11:59 PM la veille, heure dominicaine.",
-      "pt": "Transporte de Punta Cana todos os dias, exceto 25 de dezembro e 1º de janeiro. Solicite antes das 11:59 PM da véspera, hora dominicana.",
-      "it": "Prelievo a Punta Cana tutti i giorni tranne il 25 dicembre e il 1º gennaio. Richiedi entro le 11:59 PM del giorno prima, ora dominicana.",
-      "de": "Abholung in Punta Cana täglich außer am 25. Dezember und 1. Januar. Anfrage vor 11:59 PM am Vortag, dominikanische Zeit."
-    },
     "Restar": {
       "en": "Remove",
       "fr": "Retirer",
@@ -6880,13 +6831,6 @@
       "pt": "Entrada no aviário, transporte de ida e volta, espetáculo de aves e beijo da foca.",
       "it": "Ingresso alla voliera, trasporto andata e ritorno, spettacolo di uccelli e bacio della foca.",
       "de": "Eintritt in die Voliere, Hin- und Rücktransport, Vogelshow und Kuss der Robbe."
-    },
-    "Recogida en Punta Cana y alrededores; Bayahibe solo lunes y jueves con turno único. Cerrado el 25 de diciembre y el 1 de enero. Solicita antes de las 11:59 PM del día anterior, hora dominicana.": {
-      "en": "Pickup in Punta Cana and nearby areas; Bayahibe on Mondays and Thursdays only, one slot. Closed December 25 and January 1. Request before 11:59 PM the day before, Dominican time.",
-      "fr": "Prise en charge à Punta Cana et environs ; Bayahibe uniquement lundi et jeudi, un seul créneau. Fermé le 25 décembre et le 1er janvier. Demandez avant 11:59 PM la veille, heure dominicaine.",
-      "pt": "Recolha em Punta Cana e arredores; Bayahibe apenas às segundas e quintas, turno único. Fechado em 25 de dezembro e 1 de janeiro. Peça até às 11:59 PM do dia anterior, hora dominicana.",
-      "it": "Prelievo a Punta Cana e dintorni; Bayahibe solo lunedì e giovedì, un turno. Chiuso il 25 dicembre e il 1 gennaio. Richiedi entro le 11:59 PM del giorno precedente, ora dominicana.",
-      "de": "Abholung in Punta Cana und Umgebung; Bayahibe nur Montag und Donnerstag, ein Termin. Am 25. Dezember und 1. Januar geschlossen. Anfrage bis 11:59 PM am Vortag, dominikanische Zeit."
     },
     "Desde Bayahibe: US$135 Funtastic y Explorer; US$215 Excellen; US$50 acompañante. Los menores de 1 metro en Funtastic no pagan transporte.": {
       "en": "From Bayahibe: US$135 Funtastic and Explorer; US$215 Excellen; US$50 spectator. Funtastic children under 1 metre do not pay for transport.",
@@ -12088,6 +12032,13 @@
       "pt": "Pode ser meio dia, o dia inteiro ou o tempo que preferirem.",
       "it": "Può essere mezza giornata, una giornata intera o il tempo che preferite.",
       "de": "Ein halber Tag, ein ganzer Tag oder so lange, wie Sie möchten."
+    },
+    "Recogida en Punta Cana y alrededores; Bayahibe solo lunes y jueves con turno único. Solicita antes de las 11:59 PM del día anterior, hora dominicana.": {
+      "en": "Pickup in Punta Cana and nearby areas; Bayahibe on Mondays and Thursdays only, one slot. Request before 11:59 PM the day before, Dominican time.",
+      "fr": "Prise en charge à Punta Cana et environs ; Bayahibe uniquement lundi et jeudi, un seul créneau. Demandez avant 11:59 PM la veille, heure dominicaine.",
+      "pt": "Recolha em Punta Cana e arredores; Bayahibe apenas às segundas e quintas, turno único. Peça até às 11:59 PM do dia anterior, hora dominicana.",
+      "it": "Prelievo a Punta Cana e dintorni; Bayahibe solo lunedì e giovedì, un turno. Richiedi entro le 11:59 PM del giorno precedente, ora dominicana.",
+      "de": "Abholung in Punta Cana und Umgebung; Bayahibe nur Montag und Donnerstag, ein Termin. Anfrage bis 11:59 PM am Vortag, dominikanische Zeit."
     }
   },
   "dynamic": {
