@@ -1169,12 +1169,12 @@
       "it": "Arrivo al ranch e istruzioni di sicurezza",
       "de": "Ankunft auf der Ranch und Sicherheitseinweisung"
     },
-    "El equipo te ofrecerá una charla de seguridad y te explicará cómo manejar el buggy y cómo se desarrollará el recorrido. Para conducir hay que ser mayor de edad y tener licencia de conducir. Los menores pueden ir como pasajeros, a cualquier edad.": {
-      "en": "The team explains buggy handling and safety before the ride. Drivers must be adults with a driving licence. Children can ride as passengers, at any age.",
-      "fr": "L'équipe explique la conduite du buggy et les consignes de sécurité avant le parcours. Pour conduire, il faut être majeur et avoir le permis de conduire. Les enfants peuvent monter comme passagers, à tout âge.",
-      "pt": "A equipe explica como dirigir o buggy e as regras de segurança antes do percurso. Para conduzir é preciso ser maior de idade e ter carta de condução. Crianças podem ir como passageiras, em qualquer idade.",
-      "it": "Il team spiega la guida del buggy e le regole di sicurezza prima del percorso. Per guidare bisogna essere maggiorenni e avere la patente. I bambini possono salire come passeggeri, a qualsiasi età.",
-      "de": "Das Team erklärt Bedienung und Sicherheit vor der Fahrt. Zum Fahren muss man volljährig sein und einen Führerschein haben. Kinder dürfen in jedem Alter mitfahren."
+    "El equipo te ofrecerá una charla de seguridad y te explicará cómo manejar el buggy y cómo se desarrollará el recorrido. Para conducir hay que ser mayor de edad y tener licencia de conducir. Los menores pueden ir como pasajeros, a cualquier edad. Los bebés van en un buggy de 4 asientos, en la parte de atrás y acompañados por un adulto.": {
+      "en": "The team explains buggy handling and safety before the ride. Drivers must be adults with a driving licence. Children can ride as passengers, at any age. Babies ride in a 4-seat buggy, in the back and accompanied by an adult.",
+      "fr": "L'équipe explique la conduite du buggy et les consignes de sécurité avant le parcours. Pour conduire, il faut être majeur et avoir le permis de conduire. Les enfants peuvent monter comme passagers, à tout âge. Les bébés voyagent dans un buggy de 4 places, à l’arrière et accompagnés d’un adulte.",
+      "pt": "A equipe explica como dirigir o buggy e as regras de segurança antes do percurso. Para conduzir é preciso ser maior de idade e ter carta de condução. Crianças podem ir como passageiras, em qualquer idade. Os bebês vão em um buggy de 4 lugares, na parte de trás e acompanhados por um adulto.",
+      "it": "Il team spiega la guida del buggy e le regole di sicurezza prima del percorso. Per guidare bisogna essere maggiorenni e avere la patente. I bambini possono salire come passeggeri, a qualsiasi età. I neonati viaggiano su un buggy a 4 posti, nella parte posteriore e accompagnati da un adulto.",
+      "de": "Das Team erklärt Bedienung und Sicherheit vor der Fahrt. Zum Fahren muss man volljährig sein und einen Führerschein haben. Kinder dürfen in jedem Alter mitfahren. Babys fahren in einem Buggy mit 4 Sitzen mit, hinten und in Begleitung eines Erwachsenen."
     },
     "Recorrido en buggy hacia Playa Macao": {
       "en": "Buggy ride to Macao Beach",
@@ -7525,12 +7525,12 @@
       "it": "Cosa serve per guidare il buggy?",
       "de": "Was brauche ich, um den Buggy zu fahren?"
     },
-    "Para conducir hay que ser mayor de edad y tener licencia de conducir. Los menores pueden ir como pasajeros, a cualquier edad.": {
-      "en": "You must be an adult and have a driving licence to drive. Children can ride as passengers, at any age.",
-      "fr": "Pour conduire, il faut être majeur et avoir le permis de conduire. Les enfants peuvent monter comme passagers, à tout âge.",
-      "pt": "Para conduzir é preciso ser maior de idade e ter carta de condução. Crianças podem ir como passageiras, em qualquer idade.",
-      "it": "Per guidare bisogna essere maggiorenni e avere la patente. I bambini possono salire come passeggeri, a qualsiasi età.",
-      "de": "Zum Fahren muss man volljährig sein und einen Führerschein haben. Kinder dürfen in jedem Alter mitfahren."
+    "Para conducir hay que ser mayor de edad y tener licencia de conducir. Los menores pueden ir como pasajeros.": {
+      "en": "You must be an adult and have a driving licence to drive. Children can ride as passengers.",
+      "fr": "Pour conduire, il faut être majeur et avoir le permis de conduire. Les enfants peuvent monter comme passagers.",
+      "pt": "Para conduzir é preciso ser maior de idade e ter carta de condução. Crianças podem ir como passageiras.",
+      "it": "Per guidare bisogna essere maggiorenni e avere la patente. I bambini possono salire come passeggeri.",
+      "de": "Zum Fahren muss man volljährig sein und einen Führerschein haben. Kinder dürfen mitfahren."
     },
     "¿Pueden ir niños como pasajeros en el buggy?": {
       "en": "Can children ride as passengers in the buggy?",
@@ -7539,12 +7539,12 @@
       "it": "I bambini possono salire come passeggeri sul buggy?",
       "de": "Dürfen Kinder im Buggy mitfahren?"
     },
-    "Sí, como pasajeros pueden ir personas de cualquier edad.": {
-      "en": "Yes, people of any age can ride as passengers.",
-      "fr": "Oui, les passagers peuvent avoir n’importe quel âge.",
-      "pt": "Sim, como passageiros podem ir pessoas de qualquer idade.",
-      "it": "Sì, come passeggeri possono salire persone di qualsiasi età.",
-      "de": "Ja, als Mitfahrer sind Personen jeden Alters erlaubt."
+    "Sí, como pasajeros pueden ir personas de cualquier edad. Los bebés van en un buggy de 4 asientos, en la parte de atrás y acompañados por un adulto.": {
+      "en": "Yes, people of any age can ride as passengers. Babies ride in a 4-seat buggy, in the back and accompanied by an adult.",
+      "fr": "Oui, les passagers peuvent avoir n’importe quel âge. Les bébés voyagent dans un buggy de 4 places, à l’arrière et accompagnés d’un adulte.",
+      "pt": "Sim, como passageiros podem ir pessoas de qualquer idade. Os bebês vão em um buggy de 4 lugares, na parte de trás e acompanhados por um adulto.",
+      "it": "Sì, come passeggeri possono salire persone di qualsiasi età. I neonati viaggiano su un buggy a 4 posti, nella parte posteriore e accompagnati da un adulto.",
+      "de": "Ja, als Mitfahrer sind Personen jeden Alters erlaubt. Babys fahren in einem Buggy mit 4 Sitzen mit, hinten und in Begleitung eines Erwachsenen."
     },
     "¿Pueden ir embarazadas al buggy, a Saona o a Samaná?": {
       "en": "Can pregnant women go on the buggy tour, to Saona or to Samaná?",
