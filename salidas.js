@@ -6,7 +6,6 @@
   const field=root.querySelector('input[type=date]');
   const trigger=root.querySelector('button');
   const notice=root.querySelector('[data-aviso]');
-  const boat=slug==='lancha-privada'||slug==='barco-privado';
   const key='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhnaWl1dGRzdGdxZG9ydmRveXd3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1NjgyOTksImV4cCI6MjExMzE0NDI5OX0.-J0Ci45Z8U0Q6fyJoRl8EfWAQ3srT_QG5S38OkfE9GY';
   const endpoint='https://hgiiutdstgqdorvdoyww.supabase.co/functions/v1/saona-availability';
   const invite=new URLSearchParams(location.hash.slice(1)).get('ultima');
@@ -30,7 +29,7 @@
     if(s<now())return 'La fecha ya pasó. Elige otra fecha.';
     if(policy.blocked.includes(s))return 'Fecha bloqueada. Elige otra fecha.';
     const md=s.slice(5);
-    if(!boat&&(md==='12-25'||md==='01-01'))return 'Sin salidas en esta fecha. Elige otra fecha.';
+    if(md==='12-25'||md==='01-01')return 'Sin salidas en esta fecha. Elige otra fecha.';
     const day=at(s).getUTCDay();
     if(slug==='isla-catalina'&&(day===0||day===6))return 'Isla Catalina sale de lunes a viernes. Elige otro día.';
     if(slug==='saona-vip-4-playas'&&![1,3,5].includes(day))return 'Saona Vip 4 playas sale lunes, miércoles y viernes. Elige otro día.';
