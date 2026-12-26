@@ -10,7 +10,7 @@ CAT=json.loads((aqui/'catalogo.json').read_text())
 TEMAS={
  'desayuno':(r'desayun|breakfast','muelle'),
  'hotel':(r'hotel|recog|pick(ed)?[ -]?(you )?up|hosped|alojamiento|apartament|apartment|staying|transporte (de|terrestre)|transport','hotel'),
- 'carretera':(r'carretera|by road|\bdrive|de viaje\b|de camino|taxi|2 horas de|2 hours (from|away)|on the road','camino'),
+ 'carretera':(r'carretera|by road|(?<!to )(?<!can )(?<!you )\bdrive\b(?! the buggy)|de viaje\b|de camino|taxi|2 horas de|2 hours (from|away)|on the road','camino'),
  'ropa':(r'\bropa\b|clothes|clothing|traje de baño, toalla|swimsuit, towel|¿qué llevo|what (should|do) i (bring|wear)|muda|calzado|shoes',"maleta"),
  'pago':(r'tarjeta|paypal|efectivo|\bcash|\bcard\b|adelanto|deposit|40 ?%|cómo (se )?(pagar|reserv)|entra a beditours|go to beditours|how (do|to) .*(book|pay)','pago'),
  'fecha':(r'\bfecha|\bdates?\b|25 de diciembre|december 25|25 december|departures|what days|qué días|cancel|24 hor|24 hour|mal tiempo|bad weather|lluev|rains|cambio de planes|change of plans|turnos? cada|time slots|shifts','calendario'),
