@@ -1,0 +1,31 @@
+name: Revisión diaria de botones
+# Recorre la web publicada como un cliente. Deja el resultado en la publicación «revision-diaria»;
+# la base lo lee a las 6:00 RD y avisa por Telegram si algo falla. Sin credenciales y sin crear reservas.
+on:
+  schedule:
+    - cron: '17 8 * * *'
+    - cron: '11 9 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/revision_botones.py','.github/workflows/revision-botones.yml']
+permissions:
+  contents: write
+concurrency:
+  group: revision-botones
+jobs:
+  recorrer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install -q playwright==1.66.1 && playwright install --with-deps chromium
+      - run: python scripts/revision_botones.py botones.json
+      - run: |
+          gh release view revision-diaria >/dev/null 2>&1 || gh release create revision-diaria --prerelease --title 'Revisión diaria' --notes 'Resultado del recorrido automático de botones. Solo datos de prueba.' --target main
+          gh release upload revision-diaria botones.json --clobber

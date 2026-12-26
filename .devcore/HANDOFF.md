@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T08:24:36-04:00
+- Fecha: 2026-12-26T08:36:59-04:00
 - Rama: main
-- Último commit base verificado: `afdd4de82d00c7a77af1408130ac4cab7acea020` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Revisión diaria de reservas a las 6:00 RD (orden del propietario): cuarto trabajo Cron, beditours-revision-reservas. 18 reservas de prueba de las 10 excursiones por create-reservation (encabezado x-beditours-prueba; la base inserta y deshace) y las 10 páginas. Si algo falla dos veces, aviso por Telegram vía aviso-tasa; si todo va bien, silencio. Si cambian precios de Delfines, actualizar expected_total en bt_notify.booking_launch. Prueba: tests/revision-reservas.mjs.
+- Último commit base verificado: `6f73cf688b9f69c29452ec7af1ab2dd43b06a56c` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Revisión de botones y precios (orden del propietario): GitHub recorre cada día la web publicada como un cliente (.github/workflows/revision-botones.yml, scripts/revision_botones.py) sin enviar reservas; a las 6:00 RD la base prueba lo que enviaría cada formulario y compara el precio mostrado con el registrado. Ya no hay precios fijos en bt_notify.booking_launch (sustituye la nota anterior sobre Delfines). Portada: «10 experiencias» en seis idiomas (decía 8); la revisión también compara ese número.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Confirmar «¿Cómo nos encontraste?» con la primera reserva real
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/INTEGRATIONS.json, .github/workflows/devcore.yml, AGENTS.md, supabase/functions/create-reservation/index.ts, supabase/migrations/20261226125000_beditours_revision_diaria_reservas.sql, tests/revision-reservas.mjs
-- Avances anteriores: Panel que expulsaba al entrar: faltaba el permiso de lectura de las tres columnas de jet ski (migración 20261226121000, aplicada). El panel ya no cierra la ses… | Guía nueva «Qué llevar a Punta Cana» (/guia-que-llevar-a-punta-cana), seis idiomas, tema fijado por el propietario. Frase: «what to pack for punta cana» (pregu… | Aviso de la tasa del dólar por Telegram (orden del propietario): la ficha de Google Maps lleva los precios en pesos (10 servicios y 10 actividades, tasa de ven…
+- Archivos modificados: .devcore/CHANGELOG.md, de/index.html, en/index.html, fr/index.html, index.html, it/index.html, pt/index.html, scripts/i18n/translations.json, .github/workflows/revision-botones.yml, scripts/revision_botones.py, supabase/migrations/20261226130000_beditours_revision_botones_precios.sql
+- Avances anteriores: Revisión diaria de reservas a las 6:00 RD (orden del propietario): cuarto trabajo Cron, beditours-revision-reservas. 18 reservas de prueba de las 10 excursione… | Panel que expulsaba al entrar: faltaba el permiso de lectura de las tres columnas de jet ski (migración 20261226121000, aplicada). El panel ya no cierra la ses… | Guía nueva «Qué llevar a Punta Cana» (/guia-que-llevar-a-punta-cana), seis idiomas, tema fijado por el propietario. Frase: «what to pack for punta cana» (pregu…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
