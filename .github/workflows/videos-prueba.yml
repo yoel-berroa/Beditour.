@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      matrix: {estilo: [viejo, auto]}
+      matrix: {clave: [samana-es, saona-es, vehiculos-en, ciudad-en, privada-es]}
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -40,12 +40,11 @@ jobs:
         run: |
           gh release view videos-prueba >/dev/null 2>&1 || gh release create videos-prueba --prerelease --title 'Videos de prueba' --notes 'Comparación de estilos. No se publica.' --target videos-estilos-nuevos || true
           gh release download videos-animados -p historial.json
-          CLAVE=$(grep -v '^#' scripts/video/PRUEBA | head -1 | grep -E '^[a-z0-9-]+$')
-          PYTHONDONTWRITEBYTECODE=1 python scripts/video/crear.py salida --historial historial.json --clave "$CLAVE" --estilo ${{ matrix.estilo }}
+          CLAVE=${{ matrix.clave }}
+          PYTHONDONTWRITEBYTECODE=1 python scripts/video/crear.py salida --historial historial.json --clave "$CLAVE" --estilo auto
       - name: Entregar
         if: always()
         run: |
-          L=$(grep -v '^#' scripts/video/PRUEBA | head -1 | sed 's/.*-//')
           cd salida
-          cp ultimo.json "prueba-${{ matrix.estilo }}-$L.json" && gh release upload videos-prueba "prueba-${{ matrix.estilo }}-$L.json" --clobber
-          mv [a-z]*-2*.mp4 "prueba-${{ matrix.estilo }}-$L.mp4" && gh release upload videos-prueba "prueba-${{ matrix.estilo }}-$L.mp4" --clobber
+          cp ultimo.json "prueba-${{ matrix.clave }}.json" && gh release upload videos-prueba "prueba-${{ matrix.clave }}.json" --clobber
+          mv [a-z]*-2*.mp4 "prueba-${{ matrix.clave }}.mp4" && gh release upload videos-prueba "prueba-${{ matrix.clave }}.mp4" --clobber
