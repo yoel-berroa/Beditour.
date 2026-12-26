@@ -29,8 +29,8 @@ with sync_playwright() as pw:
   return respond({})
  page.route('**/*',mock)
  page.goto('https://beditours.com/'+slug)
- assert page.title().startswith('Saona Vip 4 playas')
- assert page.locator('h1').inner_text()=='Saona Vip 4 playas'
+ assert page.title().startswith('Isla Saona VIP: 4 playas')
+ assert page.locator('h1').inner_text()=='Isla Saona VIP: 4 playas, Mano Juan y snorkeling'
  assert page.locator('.cat-itinerary-list li').count()==10
  assert page.locator('.vip-photos img').count()==17
  assert page.locator('#itinerario video source').count()==1
