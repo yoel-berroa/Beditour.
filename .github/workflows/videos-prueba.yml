@@ -45,6 +45,7 @@ jobs:
       - name: Entregar
         if: always()
         run: |
+          L=$(grep -v '^#' scripts/video/PRUEBA | head -1 | sed 's/.*-//')
           cd salida
-          cp ultimo.json prueba-${{ matrix.estilo }}.json && gh release upload videos-prueba prueba-${{ matrix.estilo }}.json --clobber
-          mv [a-z]*-2*.mp4 prueba-${{ matrix.estilo }}.mp4 && gh release upload videos-prueba prueba-${{ matrix.estilo }}.mp4 --clobber
+          cp ultimo.json "prueba-${{ matrix.estilo }}-$L.json" && gh release upload videos-prueba "prueba-${{ matrix.estilo }}-$L.json" --clobber
+          mv [a-z]*-2*.mp4 "prueba-${{ matrix.estilo }}-$L.mp4" && gh release upload videos-prueba "prueba-${{ matrix.estilo }}-$L.mp4" --clobber
