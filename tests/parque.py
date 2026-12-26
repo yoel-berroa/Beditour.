@@ -26,7 +26,7 @@ with sync_playwright() as pw:
  shifts=lambda:p.evaluate("[...document.querySelectorAll('input[name=turno]')].filter(r=>!r.disabled).map(r=>r.value).join('')")
  def book(t,code,hotel,shift,day='2027-01-06'):
   go(t);pick(code)
-  assert p.evaluate("document.querySelector('#pq-alone').selectedIndex")==0
+  assert p.evaluate("document.querySelector('input[name=pq-own]:checked').value")=='no'
   p.click('#bt-start');p.fill('#bt-pickup',hotel);p.wait_for_timeout(100);got=shifts()
   p.fill('[data-salidas] input[type=date]',day);p.wait_for_timeout(200)
   p.locator(f'label:has(input[name=turno][value="{shift}"])').click()
@@ -53,5 +53,14 @@ with sync_playwright() as pw:
   go(t);codes=p.evaluate("[...document.querySelectorAll('input[name=paquete]')].map(x=>x.value)");assert not any(no in c for c in codes),codes
  go('buggy-vip-punta-cana');pick('bz');assert p.locator('#pq-fotos figure:visible').count()==2;pick('bzcs');assert p.locator('#pq-fotos figure:visible').count()==5
  go('bavaro-adventure-park-punta-cana');assert p.evaluate("[...document.querySelectorAll('input[name=paquete]')].map(x=>x.value).join()")=='bzcs,pzcs';assert p.locator('#pq-fotos figure:visible').count()==5
+ # Manejar solo: No = precio normal; Sí = se elige cuántas personas y se suma US$30 en buggy o US$50 en Polaris.
+ yn=lambda v:p.locator(f'label:has(input[name=pq-own][value={v}])').click()
+ assert not p.locator('#pq-alone').is_visible();p.click('.qty-btn[data-delta="1"]');pick('bzcs');yn('si')
+ assert p.evaluate("[...document.querySelectorAll('#pq-alone option')].map(o=>o.value).join()")=='1,3';assert total()=='Total: US$537';assert 'US$30' in p.inner_text('#pq-alone-note')
+ p.select_option('#pq-alone','3');assert total()=='Total: US$597';pick('pzcs');assert total()=='Total: US$747';assert 'US$50' in p.inner_text('#pq-alone-note')
+ p.locator('#pq-solo').scroll_into_view_if_needed();p.screenshot(path='/tmp/solo.png')
+ yn('no');assert not p.locator('#pq-alone').is_visible();assert total()=='Total: US$597'
+ for _ in range(2):p.click('.qty-btn[data-delta="-1"]')
+ assert not p.locator('#pq-ask').is_visible();assert total()=='Total: US$249'
  assert not errors,errors;b.close()
 print('Adventure Park en la página OK')

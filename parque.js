@@ -15,24 +15,27 @@ const zone=()=>{
 };
 function calc(){
  const p=chosen().dataset,solo=Number(p.solo),origin=zone(),usd=Number(p.usd);
- const single=solo?Number(alone.value):0,trip=(fare[origin]||0)*Math.ceil(people/10);
+ const single=solo&&(people===1||own())?Number(alone.value):0,trip=(fare[origin]||0)*Math.ceil(people/10);
  const turno=document.querySelector('input[name="turno"]:checked')?.value||'';
  const total=people*usd+single*solo+trip;
  el('pq-people').textContent=people;
  document.querySelector('.qty-btn[data-delta="-1"]').disabled=people<=low;
  document.querySelector('.qty-btn[data-delta="1"]').disabled=people>=high;
  el('total').textContent='Total: '+money(total);
- el('units').textContent=people+(people===1?' persona':' personas')+' × '+money(usd)+(single?' + '+money(single*solo)+' por ir solo':'')+(trip?' + '+money(trip)+' de transporte':'');
+ el('units').textContent=people+(people===1?' persona':' personas')+' × '+money(usd)+(single?' + '+money(single*solo)+' por manejar solo':'')+(trip?' + '+money(trip)+' de transporte':'');
  return {ok:true,valid:true,name:p.name,label:p.name,total,turno,origin,people,single,code:chosen().value,trip};
 }
+const own=()=>document.querySelector('input[name="pq-own"]:checked').value==='si';
 function vehicles(){
- const p=chosen().dataset,solo=Number(p.solo),kept=alone.value;
+ const p=chosen().dataset,solo=Number(p.solo),kept=Number(alone.value);
  el('pq-solo').hidden=!solo;
+ // Quien viaja sin compañía va solo en su unidad: no hace falta preguntarle.
+ el('pq-ask').hidden=people===1;el('pq-many').hidden=people===1||!own();
  // Quien queda solo tras repartir los vehículos paga el suplemento: por eso no se ofrece dejar a uno suelto.
- const list=[];for(let n=0;n<=people;n++)if(people-n!==1)list.push(n);
- alone.replaceChildren(...list.map(n=>new Option(n===0?'No, vamos juntos':n===1?'1 persona':n+' personas',n)));
- alone.value=list.includes(Number(kept))?String(Number(kept)):String(list[0]);
- el('pq-alone-note').textContent=solo?'Se suman '+money(solo)+' por cada persona que vaya sola.':'';
+ const list=[];for(let n=1;n<=people;n++)if(people-n!==1)list.push(n);
+ alone.replaceChildren(...list.map(n=>new Option(n===1?'1 persona':n+' personas',n)));
+ alone.value=String(list.includes(kept)?kept:list[0]);
+ el('pq-alone-note').textContent=!solo?'':(chosen().value.includes('b')?'Si alguien quiere manejar un buggy solo, esa persona paga ':'Si alguien quiere manejar un Polaris solo, esa persona paga ')+money(solo)+' más. El precio normal es compartiendo la unidad entre 2, 3 o 4 personas.';
 }
 // Fotos de cada actividad del paquete elegido (solo en combos y Full Access).
 function photos(){
@@ -59,7 +62,7 @@ function shifts(){
 }
 function refresh(){vehicles();photos();shifts();calc()}
 document.querySelectorAll('.qty-btn').forEach(b=>b.addEventListener('click',()=>{people=Math.min(high,Math.max(low,people+Number(b.dataset.delta)));refresh()}));
-document.querySelectorAll('input[name="paquete"],input[name="turno"]').forEach(r=>r.addEventListener('change',refresh));
+document.querySelectorAll('input[name="paquete"],input[name="turno"],input[name="pq-own"]').forEach(r=>r.addEventListener('change',refresh));
 alone.addEventListener('change',calc);
 for(const type of ['input','change'])el('bt-pickup').addEventListener(type,refresh);
 // La hora del parque para ese hotel queda en la reserva, para el propietario.

@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T19:11:37-04:00
+- Fecha: 2026-12-26T19:15:58-04:00
 - Rama: main
-- Último commit base verificado: `08a1096f7eaf66f7f24d149a65e15a1dc712689d` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: SEO, guías, redes, videos y ficha de Google conocen el Adventure Park: diez temas nuevos en redes (con jet ski), 18 guiones de video y 43 fotos más en el catálogo; ciclo SEO hasta 100 consultas.
+- Último commit base verificado: `c14cff090ddc51d0f091531aa3f6ae93e2073569` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Adventure Park: el formulario pregunta con Sí o No si alguien quiere manejar su propia unidad solo; con Sí se elige la cantidad y se explica el suplemento (US$30 buggy, US$50 Polaris).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/PREGUNTAS_GUIA.md, .github/beditours-notifications/busquedas.ts, .github/beditours-notifications/maps.ts, scripts/social/photos.py, scripts/video/SOLICITUD, scripts/video/estilos/catalogo.json, scripts/video/estilos/elegir.py, scripts/video/estilos/fotos.py, scripts/video/estilos/ganchos.json, scripts/video/excursiones.json, supabase/GROWTH.md, supabase/functions/growth-cycle/controller.ts, supabase/functions/growth-cycle/optimizer.ts, tests/growth-controller.ts, … y 94 más
-- Avances anteriores: Página «Bávaro Adventure Park en Punta Cana» con el Full Access (buggy o Polaris). Catamarán privado con la política de cancelación de las otras privadas. | Prueba de avisos al día con los nombres del Adventure Park. | Adventure Park publicado: reservas, calendario, pagos y avisos desplegados. Falta desplegar growth-cycle con las páginas nuevas.
+- Archivos modificados: .devcore/CHANGELOG.md, assets/i18n/de/parque.js, assets/i18n/en/parque.js, assets/i18n/fr/parque.js, assets/i18n/it/parque.js, assets/i18n/pt/parque.js, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, catamaran-privado-punta-cana.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/catamaran-privado-punta-cana.html, de/paseo-a-caballo-punta-cana.html, de/polaris-de-noche-punta-cana.html, de/polaris-punta-cana.html, … y 52 más
+- Avances anteriores: SEO, guías, redes, videos y ficha de Google conocen el Adventure Park: diez temas nuevos en redes (con jet ski), 18 guiones de video y 43 fotos más en el catál… | Página «Bávaro Adventure Park en Punta Cana» con el Full Access (buggy o Polaris). Catamarán privado con la política de cancelación de las otras privadas. | Prueba de avisos al día con los nombres del Adventure Park.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

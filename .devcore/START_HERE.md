@@ -2,16 +2,16 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-26T19:11:37-04:00
-- Último avance: SEO, guías, redes, videos y ficha de Google conocen el Adventure Park: diez temas nuevos en redes (con jet ski), 18 guiones de video y 43 fotos más en el catálogo; ciclo SEO hasta 100 consultas.
+- Memoria: 2026-12-26T19:15:58-04:00
+- Último avance: Adventure Park: el formulario pregunta con Sí o No si alguien quiere manejar su propia unidad solo; con Sí se elige la cantidad y se explica el suplemento (US$30 buggy, US$50 Polaris).
 - Avances anteriores (detalle en CHANGELOG.md):
+  - 2026-12-26 · SEO, guías, redes, videos y ficha de Google conocen el Adventure Park: diez temas nuevos en redes (con jet sk…
   - 2026-12-26 · Página «Bávaro Adventure Park en Punta Cana» con el Full Access (buggy o Polaris). Catamarán privado con la p…
   - 2026-12-26 · Prueba de avisos al día con los nombres del Adventure Park.
   - 2026-12-26 · Adventure Park publicado: reservas, calendario, pagos y avisos desplegados. Falta desplegar growth-cycle con…
   - 2026-12-26 · Adventure Park: migración aplicada en producción. Falta desplegar las funciones y publicar en main.
   - 2026-12-26 · Catamarán privado del Adventure Park: reserva directa con anticipo del 40 % y saldo del 60 % con tarjeta, Pay…
-  - 2026-12-26 · Adventure Park: peso máximo en kilos y libras en los seis idiomas. Falta publicar.
-- Base Git comprobada: `08a1096f7eaf66f7f24d149a65e15a1dc712689d` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `c14cff090ddc51d0f091531aa3f6ae93e2073569` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00 y desplegar growth-cycle.

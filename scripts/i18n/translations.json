@@ -12474,20 +12474,6 @@
       "it": "La passeggiata a cavallo",
       "de": "Der Ausritt"
     },
-    "El precio de buggy y Polaris es con 2, 3 o 4 personas por vehículo. Para ir solo se suman US$30 en buggy o US$50 en Polaris.": {
-      "en": "Buggy and Polaris prices are for 2, 3 or 4 people per vehicle. To ride alone, add US$30 for a buggy or US$50 for a Polaris.",
-      "fr": "Les prix buggy et Polaris s’entendent à 2, 3 ou 4 personnes par véhicule. Pour rouler seul, ajoutez US$30 en buggy ou US$50 en Polaris.",
-      "pt": "O preço de buggy e Polaris é com 2, 3 ou 4 pessoas por veículo. Para ir sozinho, somam-se US$30 no buggy ou US$50 no Polaris.",
-      "it": "Il prezzo di buggy e Polaris è con 2, 3 o 4 persone per veicolo. Per andare da soli si aggiungono US$30 in buggy o US$50 in Polaris.",
-      "de": "Die Preise für Buggy und Polaris gelten bei 2, 3 oder 4 Personen pro Fahrzeug. Wer allein fährt, zahlt US$30 (Buggy) oder US$50 (Polaris) mehr."
-    },
-    "El precio es con 2, 3 o 4 personas por vehículo. Para ir solo se suman US$50.": {
-      "en": "The price is for 2, 3 or 4 people per vehicle. To ride alone, add US$50.",
-      "fr": "Le prix s’entend à 2, 3 ou 4 personnes par véhicule. Pour rouler seul, ajoutez US$50.",
-      "pt": "O preço é com 2, 3 ou 4 pessoas por veículo. Para ir sozinho, somam-se US$50.",
-      "it": "Il prezzo è con 2, 3 o 4 persone per veicolo. Per andare da soli si aggiungono US$50.",
-      "de": "Der Preis gilt bei 2, 3 oder 4 Personen pro Fahrzeug. Wer allein fährt, zahlt US$50 mehr."
-    },
     "El precio es por persona. Al lado ves cuánto se suma por cada combo.": {
       "en": "Prices are per person. Next to each combo you see how much it adds.",
       "fr": "Le prix est par personne. À côté, vous voyez le supplément de chaque combo.",
@@ -13580,13 +13566,6 @@
       "it": "a persona",
       "de": "pro Person"
     },
-    "¿Alguien quiere ir solo en su vehículo?": {
-      "en": "Does anyone want to ride alone in their vehicle?",
-      "fr": "Quelqu’un veut-il rouler seul dans son véhicule ?",
-      "pt": "Alguém quer ir sozinho no veículo?",
-      "it": "Qualcuno vuole andare da solo nel veicolo?",
-      "de": "Möchte jemand allein im Fahrzeug fahren?"
-    },
     "¿Buggy o Polaris?": {
       "en": "Buggy or Polaris?",
       "fr": "Buggy ou Polaris ?",
@@ -13936,6 +13915,48 @@
       "pt": "Buggy ou Polaris",
       "it": "Buggy o Polaris",
       "de": "Buggy oder Polaris"
+    },
+    "El precio normal es compartiendo el buggy o el Polaris entre 2, 3 o 4 personas. Si alguien quiere manejar un buggy solo, esa persona paga US$30 más; si quiere manejar un Polaris solo, paga US$50 más.": {
+      "en": "The regular price is for 2, 3 or 4 people sharing the buggy or Polaris. If someone wants to drive a buggy alone, that person pays US$30 more; to drive a Polaris alone, US$50 more.",
+      "fr": "Le prix normal s’entend pour 2, 3 ou 4 personnes partageant le buggy ou le Polaris. Si quelqu’un veut conduire un buggy seul, cette personne paie US$30 de plus ; pour un Polaris seul, US$50 de plus.",
+      "pt": "O preço normal é compartilhando o buggy ou o Polaris entre 2, 3 ou 4 pessoas. Se alguém quiser dirigir um buggy sozinho, essa pessoa paga US$30 a mais; para dirigir um Polaris sozinho, US$50 a mais.",
+      "it": "Il prezzo normale è condividendo il buggy o il Polaris tra 2, 3 o 4 persone. Se qualcuno vuole guidare un buggy da solo, quella persona paga US$30 in più; per guidare un Polaris da solo, US$50 in più.",
+      "de": "Der normale Preis gilt, wenn sich 2, 3 oder 4 Personen den Buggy oder Polaris teilen. Wer einen Buggy allein fahren möchte, zahlt US$30 mehr; wer einen Polaris allein fahren möchte, US$50 mehr."
+    },
+    "El precio normal es compartiendo el Polaris entre 2, 3 o 4 personas. Si alguien quiere manejar un Polaris solo, esa persona paga US$50 más.": {
+      "en": "The regular price is for 2, 3 or 4 people sharing the Polaris. If someone wants to drive a Polaris alone, that person pays US$50 more.",
+      "fr": "Le prix normal s’entend pour 2, 3 ou 4 personnes partageant le Polaris. Si quelqu’un veut conduire un Polaris seul, cette personne paie US$50 de plus.",
+      "pt": "O preço normal é compartilhando o Polaris entre 2, 3 ou 4 pessoas. Se alguém quiser dirigir um Polaris sozinho, essa pessoa paga US$50 a mais.",
+      "it": "Il prezzo normale è condividendo il Polaris tra 2, 3 o 4 persone. Se qualcuno vuole guidare un Polaris da solo, quella persona paga US$50 in più.",
+      "de": "Der normale Preis gilt, wenn sich 2, 3 oder 4 Personen den Polaris teilen. Wer einen Polaris allein fahren möchte, zahlt US$50 mehr."
+    },
+    "¿Alguien en el grupo quiere manejar su propia unidad solo?": {
+      "en": "Does anyone in the group want to drive their own vehicle alone?",
+      "fr": "Quelqu’un dans le groupe veut-il conduire son propre véhicule, seul ?",
+      "pt": "Alguém do grupo quer dirigir o próprio veículo sozinho?",
+      "it": "Qualcuno nel gruppo vuole guidare il proprio veicolo da solo?",
+      "de": "Möchte jemand aus der Gruppe allein ein eigenes Fahrzeug fahren?"
+    },
+    "¿Cuántas personas quieren manejar solas?": {
+      "en": "How many people want to drive alone?",
+      "fr": "Combien de personnes veulent conduire seules ?",
+      "pt": "Quantas pessoas querem dirigir sozinhas?",
+      "it": "Quante persone vogliono guidare da sole?",
+      "de": "Wie viele Personen möchten allein fahren?"
+    },
+    "No": {
+      "en": "No",
+      "fr": "Non",
+      "pt": "Não",
+      "it": "No",
+      "de": "Nein"
+    },
+    "Sí": {
+      "en": "Yes",
+      "fr": "Oui",
+      "pt": "Sim",
+      "it": "Sì",
+      "de": "Ja"
     }
   },
   "dynamic": {
@@ -16718,13 +16739,6 @@
       "it": "Contiamo le visite in forma anonima. Per non contare due volte la stessa persona, salviamo su questo dispositivo un contrassegno valido un solo giorno, che indica che ci hai già visitato oggi, quali moduli di prenotazione sono stati aperti o inviati e fino a che punto sono stati compilati, mai ciò che scrivi. Non contiene il tuo nome, i tuoi dati né un identificatore e, in Europa, viene salvato solo se lo accetti. Possiamo migliorare il sito? Con il tuo consenso misuriamo visualizzazioni, origine (anche post social), lingua, prestazioni e prenotazione. Identificatore di sessione e associazione della prenotazione fino a 181 giorni. Modifica la scelta in fondo alla pagina. Se scegli “Non ora”, anche il conteggio anonimo esclude questo dispositivo.",
       "de": "Wir zählen Besuche anonym. Um dieselbe Person nicht doppelt zu zählen, speichern wir auf diesem Gerät eine nur einen Tag gültige Markierung, die angibt, dass du heute schon hier warst, welche Buchungsformulare geöffnet oder gesendet und wie weit sie ausgefüllt wurden, nie deine Eingaben. Sie enthält weder deinen Namen noch deine Daten oder eine Kennung und wird in Europa nur mit deiner Zustimmung gespeichert. Dürfen wir die Website verbessern? Mit Zustimmung messen wir Seitenaufrufe, Herkunft (einschließlich Social-Beitrag), Sprache, Leistung und Buchungsfortschritt. Sitzungskennung und Zuordnung der Buchung bis zu 181 Tage. Auswahl unten ändern. Bei „Jetzt nicht“ wird dieses Gerät auch nicht anonym gezählt."
     },
-    " por ir solo": {
-      "en": " to ride alone",
-      "fr": " pour rouler seul",
-      "pt": " por ir sozinho",
-      "it": " per andare da soli",
-      "de": " für Einzelfahrt"
-    },
     " de transporte": {
       "en": " for transport",
       "fr": " de transport",
@@ -16732,33 +16746,12 @@
       "it": " di trasporto",
       "de": " Transfer"
     },
-    "No, vamos juntos": {
-      "en": "No, we ride together",
-      "fr": "Non, nous roulons ensemble",
-      "pt": "Não, vamos juntos",
-      "it": "No, andiamo insieme",
-      "de": "Nein, wir fahren zusammen"
-    },
     "1 persona": {
       "en": "1 person",
       "fr": "1 personne",
       "pt": "1 pessoa",
       "it": "1 persona",
       "de": "1 Person"
-    },
-    "Se suman ": {
-      "en": "Adds ",
-      "fr": "Supplément de ",
-      "pt": "Somam-se ",
-      "it": "Si aggiungono ",
-      "de": "Aufpreis: "
-    },
-    " por cada persona que vaya sola.": {
-      "en": " for each person riding alone.",
-      "fr": " par personne seule.",
-      "pt": " por pessoa que for sozinha.",
-      "it": " per ogni persona che va da sola.",
-      "de": " je Person, die allein fährt."
     },
     "Recogida en tu hotel: ": {
       "en": "Pickup at your hotel: ",
@@ -16822,6 +16815,34 @@
       "pt": "Não foi possível carregar o pagamento online. Tente novamente ou fale conosco pelo WhatsApp.",
       "it": "Impossibile caricare il pagamento online. Riprova o scrivici su WhatsApp.",
       "de": "Die Online-Zahlung konnte nicht geladen werden. Versuchen Sie es erneut oder schreiben Sie uns auf WhatsApp."
+    },
+    " por manejar solo": {
+      "en": " to drive alone",
+      "fr": " pour conduire seul",
+      "pt": " por dirigir sozinho",
+      "it": " per guidare da soli",
+      "de": " fürs Alleinfahren"
+    },
+    "Si alguien quiere manejar un buggy solo, esa persona paga ": {
+      "en": "If someone wants to drive a buggy alone, that person pays ",
+      "fr": "Si quelqu’un veut conduire un buggy seul, cette personne paie ",
+      "pt": "Se alguém quiser dirigir um buggy sozinho, essa pessoa paga ",
+      "it": "Se qualcuno vuole guidare un buggy da solo, quella persona paga ",
+      "de": "Wer einen Buggy allein fahren möchte, zahlt "
+    },
+    "Si alguien quiere manejar un Polaris solo, esa persona paga ": {
+      "en": "If someone wants to drive a Polaris alone, that person pays ",
+      "fr": "Si quelqu’un veut conduire un Polaris seul, cette personne paie ",
+      "pt": "Se alguém quiser dirigir um Polaris sozinho, essa pessoa paga ",
+      "it": "Se qualcuno vuole guidare un Polaris da solo, quella persona paga ",
+      "de": "Wer einen Polaris allein fahren möchte, zahlt "
+    },
+    " más. El precio normal es compartiendo la unidad entre 2, 3 o 4 personas.": {
+      "en": " more. The regular price is for 2, 3 or 4 people sharing the vehicle.",
+      "fr": " de plus. Le prix normal s’entend pour 2, 3 ou 4 personnes partageant le véhicule.",
+      "pt": " a mais. O preço normal é compartilhando o veículo entre 2, 3 ou 4 pessoas.",
+      "it": " in più. Il prezzo normale è condividendo il veicolo tra 2, 3 o 4 persone.",
+      "de": " mehr. Der normale Preis gilt, wenn sich 2, 3 oder 4 Personen das Fahrzeug teilen."
     }
   }
 }
