@@ -72,6 +72,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `sacred-river-punta-cana.html` — Sacred River en Punta Cana y Jungle River · Bávaro | Beditours
 - `salidas.css` — Estilo de salida y calendario
 - `salidas.js` — Lugar de salida y calendario del formulario
+- `samana-desde-bayahibe.html` — Samaná desde Bayahíbe: Cayo Levantado y El Limón | Beditours
 - `samana.html` — Samaná desde Punta Cana: Cayo Levantado y El Limón | Beditours
 - `santo-domingo-desde-bayahibe.html` — Santo Domingo desde Bayahíbe: Zona Colonial y Los Tres Ojos | Beditours
 - `santo-domingo.html` — Santo Domingo desde Punta Cana: Zona Colonial y Los Tres Ojos | Beditours

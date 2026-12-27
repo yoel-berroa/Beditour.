@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-27T12:47:37-04:00
+- Fecha: 2026-12-27T13:22:13-04:00
 - Rama: main
-- Último commit base verificado: `d63e809128031a1bc6fa5d38cebff45b25bedfd3` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Arreglos de la revisión: aviso de cupos de Isla Saona, mensajes de WhatsApp y nombres de actividades en el idioma del cliente; fechas en inglés con el mes en letras (web, correos y WhatsApp al cliente); icono del sitio; fuente de las normas de ballenas sustituida por elDinero porque el enlace anterior dejó de existir; pruebas internas al día.
+- Último commit base verificado: `f5c6aa5e6d7c5bacf3078129201b2a3702a7404a` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Samaná desde Bayahíbe con su propia página (`/samana-desde-bayahibe`) y como opción en la misma tarjeta del inicio: mismo precio más transporte de US$160 por cada 10 pasajeros de pago, sin mínimo, sumado solo y avisado en el formulario, el correo y el WhatsApp; enlaces cruzados entre las dos páginas. También se suma en `/samana` si el hotel es de Bayahíbe.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .github/beditours-notifications/test.mjs
-- Avances anteriores: Santo Domingo desde Bayahíbe con su propia página (`/santo-domingo-desde-bayahibe`) y como opción en la misma tarjeta del inicio; precio y taxi sin cambios. | Redes: al actualizar un video, la versión vieja se borra siempre (almacén y descargas de GitHub); tope de material creado de 45 a 150 MB. | Redes: aviso por Telegram cuando una publicación de Facebook o Instagram no sale, con cuál, cuándo y el motivo; el menú de redes del bot y el panel muestran la…
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/embudo.ts, .github/beditours-notifications/ia.ts, .github/beditours-notifications/jetski.ts, .github/beditours-notifications/operations.ts, .github/beditours-notifications/test.mjs, .github/beditours-notifications/visitas.ts, control.js, de/index.html, de/isla-catalina-desde-bayahibe.html, de/isla-catalina-desde-santo-domingo.html, de/isla-catalina.html, de/isla-saona-desde-bayahibe.html, de/isla-saona-desde-santo-domingo.html, de/isla-saona.html, … y 92 más
+- Avances anteriores: Arreglos de la revisión: aviso de cupos de Isla Saona, mensajes de WhatsApp y nombres de actividades en el idioma del cliente; fechas en inglés con el mes en l… | Santo Domingo desde Bayahíbe con su propia página (`/santo-domingo-desde-bayahibe`) y como opción en la misma tarjeta del inicio; precio y taxi sin cambios. | Redes: al actualizar un video, la versión vieja se borra siempre (almacén y descargas de GitHub); tope de material creado de 45 a 150 MB.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
