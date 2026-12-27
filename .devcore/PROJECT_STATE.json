@@ -1,14 +1,20 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-27T09:25:44-04:00",
+  "updated_at": "2026-12-27T10:07:54-04:00",
   "rama": "main",
-  "baseline_commit": "d47be927ce1a7875bf7fa6b7a622b738f6e0effe",
-  "ultimo_avance": "tests/catalog.py vuelve a funcionar sin lxml (validación incremental en verde).",
+  "baseline_commit": "492ffd62fe21e9df2e9edc0956aa848158cd129b",
+  "ultimo_avance": "Inicio (aprobado por el propietario con muestra): Isla Saona y Catalina en una tarjeta cada una, con «Elige desde dónde sales» y «+ taxi» en Bayahíbe; delfines justo después del buggy. Las páginas por salida siguen con sus enlaces. Seis idiomas. Faltan por decidir: reseñas arriba, portada con foto, idiomas en un botón, incluye antes del precio, barra en delfines, nombre único, fotos livianas y salto de idioma.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
-    "scripts/guias/publicar.py"
+    "de/index.html",
+    "en/index.html",
+    "fr/index.html",
+    "index.html",
+    "it/index.html",
+    "pt/index.html",
+    "scripts/i18n/translations.json"
   ],
-  "cambios": "Guías y videos (orden del propietario): los precios de las guías publicadas se actualizan solos al cambiar una ficha (precios-guias.yml, seis idiomas); videos… | Videos sin precios (orden del propietario): ni en la voz, ni en pantalla, ni en la descripción; guiones completados con datos publicados, preguntas sobre preci… | Guía del día publicada desde la cola: Snorkel en Punta Cana: dónde hacerlo y qué excursión elegir (/guia-snorkel-en-punta-cana-catalina-o-saona-vip). Búsqueda…",
+  "cambios": "tests/catalog.py vuelve a funcionar sin lxml (validación incremental en verde). | Guías y videos (orden del propietario): los precios de las guías publicadas se actualizan solos al cambiar una ficha (precios-guias.yml, seis idiomas); videos… | Videos sin precios (orden del propietario): ni en la voz, ni en pantalla, ni en la descripción; guiones completados con datos publicados, preguntas sobre preci…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"

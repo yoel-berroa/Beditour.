@@ -15287,6 +15287,76 @@
       "pt": "A praia da Ilha Catalina",
       "it": "La spiaggia di Isola Catalina",
       "de": "Der Strand der Insel Catalina"
+    },
+    "Excursión a Isla Saona": {
+      "en": "Saona Island excursion",
+      "fr": "Excursion à l’île Saona",
+      "pt": "Passeio à Ilha Saona",
+      "it": "Escursione all’isola Saona",
+      "de": "Ausflug zur Insel Saona"
+    },
+    "Isla Catalina con snorkeling": {
+      "en": "Catalina Island with snorkeling",
+      "fr": "Île Catalina avec snorkeling",
+      "pt": "Ilha Catalina com snorkeling",
+      "it": "Isola Catalina con snorkeling",
+      "de": "Insel Catalina mit Schnorcheln"
+    },
+    "Navegación, piscina natural, playa y almuerzo. Sales desde Punta Cana, Bayahíbe o Santo Domingo.": {
+      "en": "Sailing, natural pool, beach and lunch. Leave from Punta Cana, Bayahíbe or Santo Domingo.",
+      "fr": "Navigation, piscine naturelle, plage et déjeuner. Départ de Punta Cana, Bayahíbe ou Saint-Domingue.",
+      "pt": "Navegação, piscina natural, praia e almoço. Saída de Punta Cana, Bayahíbe ou Santo Domingo.",
+      "it": "Navigazione, piscina naturale, spiaggia e pranzo. Partenza da Punta Cana, Bayahíbe o Santo Domingo.",
+      "de": "Bootsfahrt, Naturpool, Strand und Mittagessen. Start in Punta Cana, Bayahíbe oder Santo Domingo."
+    },
+    "Snorkeling en los arrecifes, playa y almuerzo. Sales desde Punta Cana o Bayahíbe.": {
+      "en": "Snorkeling at the reefs, beach and lunch. Leave from Punta Cana or Bayahíbe.",
+      "fr": "Snorkeling sur les récifs, plage et déjeuner. Départ de Punta Cana ou Bayahíbe.",
+      "pt": "Snorkeling nos recifes, praia e almoço. Saída de Punta Cana ou Bayahíbe.",
+      "it": "Snorkeling sulla barriera, spiaggia e pranzo. Partenza da Punta Cana o Bayahíbe.",
+      "de": "Schnorcheln an den Riffen, Strand und Mittagessen. Start in Punta Cana oder Bayahíbe."
+    },
+    "Elige desde dónde sales": {
+      "en": "Choose where you leave from",
+      "fr": "Choisissez votre lieu de départ",
+      "pt": "Escolha de onde você sai",
+      "it": "Scegli da dove parti",
+      "de": "Startort wählen"
+    },
+    "Saona desde Punta Cana": {
+      "en": "Saona from Punta Cana",
+      "fr": "Saona depuis Punta Cana",
+      "pt": "Saona saindo de Punta Cana",
+      "it": "Saona da Punta Cana",
+      "de": "Saona ab Punta Cana"
+    },
+    "Saona desde Bayahíbe": {
+      "en": "Saona from Bayahíbe",
+      "fr": "Saona depuis Bayahíbe",
+      "pt": "Saona saindo de Bayahíbe",
+      "it": "Saona da Bayahíbe",
+      "de": "Saona ab Bayahíbe"
+    },
+    "Saona desde Santo Domingo": {
+      "en": "Saona from Santo Domingo",
+      "fr": "Saona depuis Saint-Domingue",
+      "pt": "Saona saindo de Santo Domingo",
+      "it": "Saona da Santo Domingo",
+      "de": "Saona ab Santo Domingo"
+    },
+    "Catalina desde Punta Cana": {
+      "en": "Catalina from Punta Cana",
+      "fr": "Catalina depuis Punta Cana",
+      "pt": "Catalina saindo de Punta Cana",
+      "it": "Catalina da Punta Cana",
+      "de": "Catalina ab Punta Cana"
+    },
+    "Catalina desde Bayahíbe": {
+      "en": "Catalina from Bayahíbe",
+      "fr": "Catalina depuis Bayahíbe",
+      "pt": "Catalina saindo de Bayahíbe",
+      "it": "Catalina da Bayahíbe",
+      "de": "Catalina ab Bayahíbe"
     }
   },
   "dynamic": {
