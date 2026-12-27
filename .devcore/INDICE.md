@@ -9,12 +9,12 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 
 - `_headers` — Cabeceras y seguridad de Cloudflare
 - `acceso.js` — Verificación en dos pasos del panel (TOTP de Supabase Auth)
-- `admin-reservas.html` — Reservas | Beditour
-- `barco-privado.html` — Barco privado a Isla Saona o Catalina para grupos | Beditour
-- `bavaro-adventure-park-punta-cana.html` — Bávaro Adventure Park en Punta Cana · Full Access y precios | Beditour
-- `buggy-vip-punta-cana.html` — Buggy VIP en Punta Cana con cenote y almuerzo | Beditour
-- `buggy.html` — Buggy en Punta Cana: Playa Macao y Cenote Taíno | Beditour
-- `catamaran-privado-punta-cana.html` — Catamarán privado en Punta Cana para grupos con snorkel | Beditour
+- `admin-reservas.html` — Reservas | Beditours
+- `barco-privado.html` — Barco privado a Isla Saona o Catalina para grupos | Beditours
+- `bavaro-adventure-park-punta-cana.html` — Bávaro Adventure Park en Punta Cana · Full Access y precios | Beditours
+- `buggy-vip-punta-cana.html` — Buggy VIP en Punta Cana con cenote y almuerzo | Beditours
+- `buggy.html` — Buggy en Punta Cana: Playa Macao y Cenote Taíno | Beditours
+- `catamaran-privado-punta-cana.html` — Catamarán privado en Punta Cana para grupos con snorkel | Beditours
 - `confirmar.html` — Confirma tu excursión | Beditours
 - `confirmar.js` — título, consultando, pregunta, botón, aviso de datos, guardando, listo, aún no, cerrado, enlace inválido, error, ubicación
 - `contacto.css` — Estilo del bloque de contacto
@@ -29,51 +29,51 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `encuentro.js` — Cap Cana
 - `formulario.css` — Formulario de reserva por pasos
 - `formulario.js` — Primer paso del formulario
-- `guia-ballenas-samana-desde-punta-cana.html` — Ballenas en Samaná desde Punta Cana: fechas y plan | Beditour
-- `guia-excursion-isla-saona-clasica-vip-o-privada.html` — Excursión a Isla Saona: clásica, VIP o privada | Beditour
-- `guia-excursiones-punta-cana-en-familia.html` — Cómo elegir excursiones desde Punta Cana en familia | Beditour
-- `guia-preguntas-frecuentes.html` — Preguntas frecuentes sobre excursiones | Beditour
-- `guia-que-hacer-en-punta-cana.html` — Qué hacer en Punta Cana: playas, excursiones y plan | Beditour
-- `guia-que-llevar-a-punta-cana.html` — Qué llevar a Punta Cana: maleta y excursiones | Beditour
-- `guia-que-ver-en-santo-domingo.html` — Qué ver en Santo Domingo durante un City Tour | Beditour
-- `guia-recogida-punta-cana-bayahibe.html` — ¿Desde dónde se sale para ir a Saona y Catalina? | Beditour
-- `guia-samana-o-santo-domingo.html` — Samaná o Santo Domingo desde Punta Cana | Beditour
-- `guia-saona-o-catalina.html` — Isla Saona o Isla Catalina: ¿cuál excursión elegir? | Beditour
-- `guia-snorkel-en-punta-cana-catalina-o-saona-vip.html` — Snorkel en Punta Cana: ¿Catalina o Saona VIP? | Beditour
+- `guia-ballenas-samana-desde-punta-cana.html` — Ballenas en Samaná desde Punta Cana: fechas y plan | Beditours
+- `guia-excursion-isla-saona-clasica-vip-o-privada.html` — Excursión a Isla Saona: clásica, VIP o privada | Beditours
+- `guia-excursiones-punta-cana-en-familia.html` — Cómo elegir excursiones desde Punta Cana en familia | Beditours
+- `guia-preguntas-frecuentes.html` — Preguntas frecuentes sobre excursiones | Beditours
+- `guia-que-hacer-en-punta-cana.html` — Qué hacer en Punta Cana: playas, excursiones y plan | Beditours
+- `guia-que-llevar-a-punta-cana.html` — Qué llevar a Punta Cana: maleta y excursiones | Beditours
+- `guia-que-ver-en-santo-domingo.html` — Qué ver en Santo Domingo durante un City Tour | Beditours
+- `guia-recogida-punta-cana-bayahibe.html` — ¿Desde dónde se sale para ir a Saona y Catalina? | Beditours
+- `guia-samana-o-santo-domingo.html` — Samaná o Santo Domingo desde Punta Cana | Beditours
+- `guia-saona-o-catalina.html` — Isla Saona o Isla Catalina: ¿cuál excursión elegir? | Beditours
+- `guia-snorkel-en-punta-cana-catalina-o-saona-vip.html` — Snorkel en Punta Cana: ¿Catalina o Saona VIP? | Beditours
 - `guias.css` — Las dimensiones HTML describen el archivo
-- `guias.html` — Guías de viaje y excursiones en República Dominicana | Beditour
+- `guias.html` — Guías de viaje y excursiones en República Dominicana | Beditours
 - `hotel-autocomplete.js` — Sugerencias de hotel para el formulario de reserva general.
 - `idiomas.css` — Estilo del selector de idioma
 - `idiomas.js` — Cambio de idioma
-- `index.html` — Excursiones en República Dominicana desde Punta Cana | Beditour
-- `isla-catalina-desde-bayahibe.html` — Isla Catalina desde Bayahíbe con snorkeling | Beditour
-- `isla-catalina.html` — Isla Catalina desde Punta Cana con snorkeling | Beditour
-- `isla-saona-desde-bayahibe.html` — Excursión a Isla Saona desde Bayahíbe | Beditour
-- `isla-saona-desde-santo-domingo.html` — Excursión a Isla Saona desde Santo Domingo | Beditour
-- `isla-saona.html` — Excursión a Isla Saona desde Punta Cana | Beditour
-- `jet-ski-punta-cana.html` — Jet ski en Cañitas desde Punta Cana, 2 horas en mar abierto | Beditour
-- `lancha-privada.html` — Lancha privada a Isla Saona o Catalina | Beditour
+- `index.html` — Excursiones en República Dominicana desde Punta Cana | Beditours
+- `isla-catalina-desde-bayahibe.html` — Isla Catalina desde Bayahíbe con snorkeling | Beditours
+- `isla-catalina.html` — Isla Catalina desde Punta Cana con snorkeling | Beditours
+- `isla-saona-desde-bayahibe.html` — Excursión a Isla Saona desde Bayahíbe | Beditours
+- `isla-saona-desde-santo-domingo.html` — Excursión a Isla Saona desde Santo Domingo | Beditours
+- `isla-saona.html` — Excursión a Isla Saona desde Punta Cana | Beditours
+- `jet-ski-punta-cana.html` — Jet ski en Cañitas desde Punta Cana, 2 horas en mar abierto | Beditours
+- `lancha-privada.html` — Lancha privada a Isla Saona o Catalina | Beditours
 - `medicion.js` — Estadísticas propias de visitas
 - `opciones-pago.css` — Payment choices in regular booking forms
-- `pago.html` — Pago de tu reserva | Beditour
+- `pago.html` — Pago de tu reserva | Beditours
 - `pago.js` — Página de pago
 - `parque.js` — Bávaro Adventure Park
-- `paseo-a-caballo-punta-cana.html` — Paseo a caballo en Punta Cana con cenote y almuerzo | Beditour
-- `polaris-de-noche-punta-cana.html` — Polaris de noche en Punta Cana con cena y barra libre | Beditour
-- `polaris-punta-cana.html` — Polaris en Punta Cana por la selva, con cenote y almuerzo | Beditour
+- `paseo-a-caballo-punta-cana.html` — Paseo a caballo en Punta Cana con cenote y almuerzo | Beditours
+- `polaris-de-noche-punta-cana.html` — Polaris de noche en Punta Cana con cena y barra libre | Beditours
+- `polaris-punta-cana.html` — Polaris en Punta Cana por la selva, con cenote y almuerzo | Beditours
 - `reloj.js` — Cuenta regresiva hasta la fecha límite, con la hora del servidor para no depender del reloj del teléfono.
 - `resenas.css` — Estilo de las reseñas
 - `resenas.js` — Reseñas de 5 estrellas elegidas por el propietario en Google Maps
 - `reservar.css` — saona #bt-start,.bt-panel .bt-action{display:block;width:100%;padding:14px;background:#075c57;color:white;border:1px solid #075c57;font-size:16px;font-weight:750;border-r
 - `reservar.js` — Formulario de reserva de las excursiones
 - `robots.txt` — Permisos para buscadores e IAs
-- `sacred-river-de-noche-punta-cana.html` — Sacred River de noche en Punta Cana con cena incluida | Beditour
-- `sacred-river-punta-cana.html` — Sacred River en Punta Cana y Jungle River · Bávaro | Beditour
+- `sacred-river-de-noche-punta-cana.html` — Sacred River de noche en Punta Cana con cena incluida | Beditours
+- `sacred-river-punta-cana.html` — Sacred River en Punta Cana y Jungle River · Bávaro | Beditours
 - `salidas.css` — Estilo de salida y calendario
 - `salidas.js` — Lugar de salida y calendario del formulario
-- `samana.html` — Samaná desde Punta Cana: Cayo Levantado y El Limón | Beditour
-- `santo-domingo.html` — Santo Domingo desde Punta Cana: Zona Colonial y Los Tres Ojos | Beditour
-- `saona-vip-4-playas.html` — Isla Saona VIP: 4 playas, Mano Juan y snorkeling | Beditour
+- `samana.html` — Samaná desde Punta Cana: Cayo Levantado y El Limón | Beditours
+- `santo-domingo.html` — Santo Domingo desde Punta Cana: Zona Colonial y Los Tres Ojos | Beditours
+- `saona-vip-4-playas.html` — Isla Saona VIP: 4 playas, Mano Juan y snorkeling | Beditours
 - `sitemap.xml` — Mapa del sitio para buscadores
 - `social.css` — social summary{font-weight:800;color:#095e57;cursor:pointer}#social h3{margin:1.5rem 0 .65rem;color:#17413e}#social h4{font-size:1rem;margin:0 0 .45rem}#social textarea,#
 - `social.js` — Panel: redes sociales
@@ -81,7 +81,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `telefono.js` — Prefix and numbering patterns adapted from Google libphonenumber, PhoneNumberMetadata.xml
 - `verificar.html` — Confirma tu identidad | Beditours
 - `verificar.js` — t título, l cargando, h retenido, n sin retener, k consejos, p elegir, q cambiar, s enviar, w aviso, g enviando, d recibida, r repetir, a aprobada, c cobrada, x rechazada
-- `zip-line-punta-cana.html` — Zip line en Punta Cana con caída al agua · Mega Splash | Beditour
+- `zip-line-punta-cana.html` — Zip line en Punta Cana con caída al agua · Mega Splash | Beditours
 
 ## Bot de Telegram y avisos
 
@@ -167,11 +167,13 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 ## Guías, idiomas y herramientas
 
 - `scripts/devcore.py` — Contexto incremental, validación y publicación de un snapshot DEV CORE. Solo stdlib.
+- `scripts/fotos.py` — Fotos livianas para el celular (orden del propietario, 27-dic-2026)
 - `scripts/guias/README.md` — Cola de guías
 - `scripts/guias/precios.json`
 - `scripts/guias/precios.py` — Las guías publicadas siguen los precios de las fichas (orden del propietario, 27-dic-2026).
 - `scripts/guias/publicar.py` — Cola de guías
 - `scripts/i18n/build.py` — Build reviewed static localized pages and UI scripts from the Spanish source.
+- `scripts/i18n/fotos.json`
 - `scripts/i18n/publicaciones.json` — Fecha en que salió cada guía
 - `scripts/i18n/translations.json` — Todas las traducciones, por texto en español
 - `scripts/indice.py` — Índice de datos del negocio

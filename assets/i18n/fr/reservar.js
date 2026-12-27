@@ -164,7 +164,7 @@
           if(saved.payment_status!=='paid')$('bt-detail').textContent+="\nVous pouvez payer maintenant. En cas d'interruption, revenez à ce lien.";
         }
       }
-      $('bt-contact').href='https://wa.me/18299772410?text='+encodeURIComponent('Hola, Beditour. Quiero dar seguimiento a mi reserva '+saved.reference+' de '+tourName+'.');
+      $('bt-contact').href='https://wa.me/18299772410?text='+encodeURIComponent('Hola, Beditours. Quiero dar seguimiento a mi reserva '+saved.reference+' de '+tourName+'.');
       form.hidden=true;$('bt-receipt').hidden=false;start.textContent=boat||jet?"Voir ma demande":"Voir ma réservation";
       show();
       if(direct)location.assign('/fr/pago?paso=anticipo#'+saved.paypal_link);

@@ -10,6 +10,19 @@ from xml.etree import ElementTree as XML
 ROOT=Path(__file__).resolve().parents[2]; D=Path(__file__).parent
 SITE='https://beditours.com'; LANGS=['es','en','fr','pt','it','de']
 NAMES=['Español','English','Français','Português','Italiano','Deutsch']
+# Medidas de cada foto (scripts/fotos.py): con ellas cada celular baja una foto de su tamaño y no la grande.
+FOTOS=json.loads((D/'fotos.json').read_text()) if (D/'fotos.json').exists() else {}
+# Reseñas reales de Google debajo del título (orden del propietario, 27-dic-2026). Mismo texto que resenas.js; «[…]» marca un recorte.
+RESENAS={'alex':('Alex','El tour a la Isla Saona estuvo muy bonito, la pasamos genial con mis amigos. El tiempo se pasa volando, es muy buena experiencia.','es'),
+'carmen':('Carmen','Genial¡¡ tripulación magnifica....se pasa muy bien.. Muy bien precio...he ido a Saona con ellos 3 veces...','es'),
+'aguacate':('Aguacate verde','Hemos hecho una excursión a Isla Catalina con Bedi Tour y ha sido fantástico en sus atenciones y trato del personal. […]','es'),
+'wilma':('Wilma','Hoy hice una excursión a Samana me encantó el personal muy amable','es'),
+'nestor':('Nestor','Muy buena experiencia, buena planificación escogiendo los sitios turísticos, ya que son los más relevantes de la ciudad','es'),
+'eunice':('Eunice','Excelente servicio, la persona que atiende para coordinar las excursiones es sumamente amable […] y responde rápido. […]','es'),
+'alberto':('Alberto','Muy buen servicio. Amables y puntuales. […]','es'),
+'agencia':('EtHiOgTz','Es una agencia de viajes muy profesionales, puntuales y atentos a todos las.dudas que tuvimos, los recomiendo mucho […]','es'),
+'collin':('Collin',"It's definitely a 5 stars excursion. The sea is so beautiful and the staffs are caring. […]",'en')}
+RESENA={'/':'eunice','/isla-saona':'alex','/isla-saona-desde-bayahibe':'alex','/isla-saona-desde-santo-domingo':'alex','/saona-vip-4-playas':'carmen','/isla-catalina':'aguacate','/isla-catalina-desde-bayahibe':'aguacate','/samana':'wilma','/santo-domingo':'nestor','/lancha-privada':'eunice','/barco-privado':'eunice','/catamaran-privado-punta-cana':'agencia','/buggy':'agencia','/bavaro-adventure-park-punta-cana':'agencia'}
 LANG_LABEL={'es':'Idioma','en':'Language','fr':'Langue','pt':'Idioma','it':'Lingua','de':'Sprache'}
 SCRIPTS=['delfines.js','reservar.js','salidas.js','telefono.js','pago.js','medicion.js','parque.js']
 TR=json.loads((D/'translations.json').read_text())
@@ -57,13 +70,37 @@ def local_href(href,lang,link=True):
  return href
 def nav(path,lang):
  links=''.join(f'<a href="{localized(path,l)}" hreflang="{l}" lang="{l}" data-bt-language="{l}"'+(' aria-current="page"' if l==lang else '')+'>'+n+'</a>' for l,n in zip(LANGS,NAMES))
- return '<nav class="bt-language" aria-label="'+LANG_LABEL[lang]+'">'+links+'</nav>'
+ # Un solo botón; los enlaces siguen en la página para Google y para quien navega sin JavaScript.
+ return '<details class="bt-language"><summary aria-label="'+LANG_LABEL[lang]+': '+NAMES[LANGS.index(lang)]+'"><span aria-hidden="true">🌐</span> '+lang.upper()+'</summary><nav aria-label="'+LANG_LABEL[lang]+'">'+links+'</nav></details>'
+def review(raw,path,lang):
+ # Solo la portada y las excursiones: las que ya llevan la sección completa de reseñas abajo.
+ if 'id="resenas"' not in raw or path.startswith('/guia'):return raw
+ k='collin' if path=='/' and lang!='es' else RESENA.get(path,'alberto')
+ name,text,rl=RESENAS[k]
+ card='<!-- bt-i18n-review:start --><figure class="bt-top-review"><div><span class="bt-stars" role="img" aria-label="'+TEXT['5 de 5 estrellas'][lang]+'">★★★★★</span><a href="#resenas">'+TEXT['Reseña de Google'][lang]+'</a></div><blockquote lang="'+rl+'">'+esc.escape(text,quote=False)+'</blockquote><figcaption>'+name+'</figcaption></figure><!-- bt-i18n-review:end -->'
+ if path=='/':a,b='</section>','</section>'+card
+ elif path=='/delfines-punta-cana':a='<section class="bt-inc"';b=card+a
+ else:a,b='</h1>','</h1>'+card
+ return raw.replace(a,b,1)
+def photos(raw,path):
+ sizes=FOTOS.get('index' if path=='/' else path[1:],{})
+ def one(m):
+  t=re.sub(r'\s(?:srcset|sizes)="[^"]*"','',m[0])
+  q=re.search(r'\ssrc="(/?)(assets/[^"]+)"',t)
+  if not q or q[2] not in FOTOS.get('_',{}):return t
+  full,small=FOTOS['_'][q[2]];vw,px=sizes.get(q[2],[100,800])
+  base=q[1]+'assets/m/'+re.sub(r'\.\w+$','',q[2][7:]).replace('/','_')
+  srcset=', '.join([f'{base}-{w}.webp {w}w' for w in small]+[f'{q[1]}{q[2]} {full}w'])
+  # Pantallas muy densas: con el 70 % de los puntos se ve igual y pesa la mitad.
+  s=f'(max-width:760px) and (min-resolution:2.5dppx) {round(vw*.7)}vw, (max-width:760px) {vw}vw, {px}px'
+  return t.replace(q[0],q[0]+f' srcset="{srcset}" sizes="{s}"',1)
+ return re.sub(r'<img\b[^>]*>',one,raw)
 def alts(path):
  return ''.join(f'<link rel="alternate" hreflang="{l}" href="{url(path,l)}">' for l in LANGS)+f'<link rel="alternate" hreflang="x-default" href="{url(path,"es")}">'
 def clean_source(raw):
- return re.sub(r'<!-- bt-i18n-(head|nav):start -->[\s\S]*?<!-- bt-i18n-\1:end -->','',raw)
+ return re.sub(r'<!-- bt-i18n-(head|nav|review):start -->[\s\S]*?<!-- bt-i18n-\1:end -->','',raw)
 def head_block(path,lang):
- return '<!-- bt-i18n-head:start -->'+(alts(path) if path!='/pago' else '')+'<link rel="stylesheet" href="/idiomas.css?v=1"><script defer src="/idiomas.js?v=1"></script><!-- bt-i18n-head:end -->'
+ return '<!-- bt-i18n-head:start -->'+(alts(path) if path!='/pago' else '')+'<link rel="stylesheet" href="/idiomas.css?v=2"><script defer src="/idiomas.js?v=2"></script><!-- bt-i18n-head:end -->'
 # FAQPage solo con preguntas visibles: sección .bt-faq de cada guía y excursión (.pq-faq en el parque) y página de preguntas frecuentes.
 # Va en el mismo bloque que Article (@graph): growth-cycle exige Article en cada bloque de una guía.
 def add_faq(raw,path):
@@ -81,7 +118,7 @@ def add_faq(raw,path):
   return m[1]+json.dumps({'@context':'https://schema.org','@graph':[*nodes,{'@type':'FAQPage','mainEntity':items}]},ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+m[3]
  return re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)',merge,raw,flags=re.S)
 def add_chrome(raw,path,lang):
- raw=add_faq(raw,path)
+ raw=photos(review(add_faq(raw,path),path,lang),path)
  raw=raw.replace('</head>',head_block(path,lang)+'</head>',1)
  block='<!-- bt-i18n-nav:start -->'+nav(path,lang)+'<!-- bt-i18n-nav:end -->'
  # Payment includes a header; if any future page has none, put the selector before main.

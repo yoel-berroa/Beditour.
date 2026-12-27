@@ -58,7 +58,7 @@ P={ # página: actividad, título, h1, entrada, precio, fotos, pasos propios, co
  paso=('El Sacred River de noche','Te deslizas por el río subterráneo iluminado con antorchas, con chaleco salvavidas.','noche-pareja'),
  mas=('¿Desde qué edad se puede ir?','Desde los 3 años. Los niños de 3 a 12 años van siempre acompañados por un adulto.')),
 'bavaro-adventure-park-punta-cana':dict(a='bzcs',titulo='Bávaro Adventure Park en Punta Cana · Full Access y precios',h1='Bávaro Adventure Park en Punta Cana',desc='Reserva Bávaro Adventure Park en Punta Cana con Full Access: buggy o Polaris, zip line, paseo a caballo y Sacred River en un día. Recogida y almuerzo, US$169.',
- intro='Todo el parque en un solo día con Full Access: buggy o Polaris, zip line, paseo a caballo, Sacred River y Jungle River. Reserva con Beditour y te recogemos en tu hotel.',fotos=['cenote-aereo','buggy-lodo','polaris-lodo','zipline-splash','caballos-pareja','sacred-river-canon','jungle-river-cascada','zipline-puente','caballo-dinosaurio','sacred-river-rostro','piscina-cascada','pueblo-tienda','laberinto'],
+ intro='Todo el parque en un solo día con Full Access: buggy o Polaris, zip line, paseo a caballo, Sacred River y Jungle River. Reserva con Beditours y te recogemos en tu hotel.',fotos=['cenote-aereo','buggy-lodo','polaris-lodo','zipline-splash','caballos-pareja','sacred-river-canon','jungle-river-cascada','zipline-puente','caballo-dinosaurio','sacred-river-rostro','piscina-cascada','pueblo-tienda','laberinto'],
  paso=('El recorrido en buggy o Polaris','Conduces por la ruta privada entre la selva y por la pista todoterreno. En cada vehículo caben hasta 4 personas.','buggy-lodo'),
  mas=('¿Qué es el Full Access?','Es el paquete más completo del parque. En un mismo día haces buggy o Polaris, zip line, paseo a caballo, y Sacred River con Jungle River. También incluye el cenote Blue Lagoon, la piscina con cascada, el pueblo dominicano, el laberinto y el almuerzo.')),
 'catamaran-privado-punta-cana':dict(a='mr',titulo='Catamarán privado en Punta Cana para grupos con snorkel',h1='Catamarán privado en Punta Cana',desc='Catamarán privado en Punta Cana para grupos de 15 a 70 personas: snorkel, playa semivirgen, barra libre, animación y transporte. Desde US$89 por persona.',
@@ -108,15 +108,15 @@ def pagina(slug,p):
  a=p['a'];n,u,solo,t=PAQUETES[a];night=t==4;mar=a=='mr';full=a=='bzcs';veh=a in('b','p','pn','bzcs');url='https://beditours.com/'+slug;cover=p['fotos'][0]
  s=base
  head=s[:s.index('</head>')]
- head=re.sub(r'<title>.*?</title>',f'<title>{p["titulo"]} | Beditour</title>',head,count=1)
- head=head.replace(re.search(r'name="description" content="([^"]+)"',head)[1],p['desc']).replace(re.search(r'property="og:title" content="([^"]+)"',head)[1],p['titulo']+' | Beditour')
+ head=re.sub(r'<title>.*?</title>',f'<title>{p["titulo"]} | Beditours</title>',head,count=1)
+ head=head.replace(re.search(r'name="description" content="([^"]+)"',head)[1],p['desc']).replace(re.search(r'property="og:title" content="([^"]+)"',head)[1],p['titulo']+' | Beditours')
  head=re.sub(r'<script type="application/ld\+json">.*?</script>','@@LD@@',head,flags=re.S).replace('jet-ski-punta-cana',slug)
  usados=[c for c in PAQUETES if f'value="{c}"' in paquetes(a)];org={'@id':'https://beditours.com/#organization'};foto=f'https://beditours.com/assets/parque/{cover}.webp'
- g=[{'@type':'TravelAgency','@id':'https://beditours.com/#organization','name':'Beditour','alternateName':'Beditours','url':'https://beditours.com/','areaServed':{'@type':'Country','name':'República Dominicana'}},
-  {'@type':'WebSite','@id':'https://beditours.com/#website','url':'https://beditours.com/','name':'Beditour','inLanguage':'es-DO','publisher':org},
-  {'@type':'WebPage','@id':url+'#webpage','name':p['titulo']+' | Beditour','description':p['desc'],'url':url,'isPartOf':{'@id':'https://beditours.com/#website'},'inLanguage':'es-DO','primaryImageOfPage':{'@type':'ImageObject','url':foto}},
+ g=[{'@type':'TravelAgency','@id':'https://beditours.com/#organization','name':'Beditours','alternateName':'Beditours','url':'https://beditours.com/','areaServed':{'@type':'Country','name':'República Dominicana'}},
+  {'@type':'WebSite','@id':'https://beditours.com/#website','url':'https://beditours.com/','name':'Beditours','inLanguage':'es-DO','publisher':org},
+  {'@type':'WebPage','@id':url+'#webpage','name':p['titulo']+' | Beditours','description':p['desc'],'url':url,'isPartOf':{'@id':'https://beditours.com/#website'},'inLanguage':'es-DO','primaryImageOfPage':{'@type':'ImageObject','url':foto}},
   {'@type':'TouristTrip','name':p['h1'],'description':p['desc'],'url':url,'provider':org,'image':foto,'offers':[{'@type':'Offer','name':PAQUETES[c][0],'price':PAQUETES[c][1],'priceCurrency':'USD','url':url} for c in usados]},
-  {'@type':'Product','@id':url+'#product','name':p['h1'],'description':p['desc'],'image':foto,'url':url,'brand':{'@type':'Brand','name':'Beditour'},'offers':{'@type':'AggregateOffer','lowPrice':min(PAQUETES[c][1] for c in usados),'highPrice':max(PAQUETES[c][1] for c in usados),'offerCount':len(usados),'priceCurrency':'USD','url':url}}]
+  {'@type':'Product','@id':url+'#product','name':p['h1'],'description':p['desc'],'image':foto,'url':url,'brand':{'@type':'Brand','name':'Beditours'},'offers':{'@type':'AggregateOffer','lowPrice':min(PAQUETES[c][1] for c in usados),'highPrice':max(PAQUETES[c][1] for c in usados),'offerCount':len(usados),'priceCurrency':'USD','url':url}}]
  head=head.replace('@@LD@@','<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':g},ensure_ascii=False,separators=(',',':'))+'</script>').replace('/hotel-autocomplete.js?v=2','/hotel-autocomplete.js?v=3')+CSS+'</head>'
  fotos=p['fotos']+([] if night or mar or full else [f for f in('cenote-blue-lagoon','piscina-cascada','pueblo-casa','laberinto') if f not in p['fotos']])+([] if night or mar or full or a=='c' else ['catamaran','catamaran-grupo'])
  fotos=[f for f in fotos if f in FOTO]
@@ -195,7 +195,7 @@ def pagina(slug,p):
  tail=re.sub(r'</footer><script>.*?</script>','</footer><script src="/parque.js?v=5"></script>',tail,count=1,flags=re.S)
  tail=tail.replace('/salidas.js?v=10','/salidas.js?v=11').replace('/reservar.js?v=29','/reservar.js?v=30')
  from urllib.parse import quote
- tail=re.sub(r'text=Hola[^"]+',lambda m:'text='+quote('Hola, Beditour. Me gustaría saber más sobre: '+p['h1']+'.'),tail,count=1)
+ tail=re.sub(r'text=Hola[^"]+',lambda m:'text='+quote('Hola, Beditours. Me gustaría saber más sobre: '+p['h1']+'.'),tail,count=1)
  (R/(slug+'.html')).write_text(head+b+tail)
 if __name__=='__main__':
  for k,v in P.items():pagina(k,v)

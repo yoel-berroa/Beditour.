@@ -69,3 +69,7 @@ button:not(:disabled):hover,.btn:hover{background:#074943;color:white}
 #reserva .bf-card>label>input,#reserva .bf-card>.bf-found>input{border:1px solid #adc9c2;border-radius:10px;width:100%;min-height:46px;font:400 16px system-ui;padding:10px;color:#143b40;background:white;margin-top:5px}
 #reserva .bf-card>label:not(.bf-found)>input{display:block}#df-rest>h2{margin:18px 0 12px}
 #reserva .bf-note{font-size:15px}#slots label{border-width:2px}
+
+/* Barra fija de reservar, igual que en las demás excursiones; no sale al seguir una solicitud ya hecha. */
+.tour-fixed{display:none}
+@media(max-width:760px){body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}.tour-fixed{position:fixed;z-index:15;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #dce8e5;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -3px 16px #143b4010}.tour-fixed .fixed-price{display:flex;flex-direction:column;line-height:1.25;color:#526b6b;font-size:12px}.tour-fixed .fixed-price strong{font-size:20px;color:#075c57}.tour-fixed a{display:block;text-align:center;text-decoration:none;background:#075c57;color:#fff;padding:13px 16px;border-radius:12px;font-weight:750;white-space:nowrap}.tour-fixed a:focus-visible{outline:2px solid #08786f;outline-offset:3px}body:has(#shop[hidden]) .tour-fixed{display:none}}

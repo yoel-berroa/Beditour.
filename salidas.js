@@ -25,7 +25,7 @@
   root.append(deadline,wa);
   function reason(s){
     if(!s)return '';
-    if(!policy)return 'Esperando el calendario de Beditour. Vuelve a intentarlo en unos segundos.';
+    if(!policy)return 'Esperando el calendario de Beditours. Vuelve a intentarlo en unos segundos.';
     if(s<now())return 'La fecha ya pasó. Elige otra fecha.';
     if(policy.blocked.includes(s))return 'Fecha bloqueada. Elige otra fecha.';
     const md=s.slice(5);
@@ -70,7 +70,7 @@
   }
   function validate(){
     field.min=now();
-    wa.href='https://wa.me/18299772410?text='+encodeURIComponent('Hola, Beditour. ¿Hay disponibilidad de última hora para '+document.querySelector('main h1').textContent.trim()+(field.value?' el '+field.value.split('-').reverse().join('/'):'')+'?');
+    wa.href='https://wa.me/18299772410?text='+encodeURIComponent('Hola, Beditours. ¿Hay disponibilidad de última hora para '+document.querySelector('main h1').textContent.trim()+(field.value?' el '+field.value.split('-').reverse().join('/'):'')+'?');
     const problem=reason(field.value);
     field.setCustomValidity(problem);
     if(problem)field.setAttribute('aria-invalid','true');else field.removeAttribute('aria-invalid');

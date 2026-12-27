@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-27T10:07:54-04:00
+- Fecha: 2026-12-27T10:38:30-04:00
 - Rama: main
-- Último commit base verificado: `492ffd62fe21e9df2e9edc0956aa848158cd129b` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Inicio (aprobado por el propietario con muestra): Isla Saona y Catalina en una tarjeta cada una, con «Elige desde dónde sales» y «+ taxi» en Bayahíbe; delfines justo después del buggy. Las páginas por salida siguen con sus enlaces. Seis idiomas. Faltan por decidir: reseñas arriba, portada con foto, idiomas en un botón, incluye antes del precio, barra en delfines, nombre único, fotos livianas y salto de idioma.
+- Último commit base verificado: `015c0c550706de5f50addf0809a1b0113e7dcc4b` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Rediseño aprobado por el propietario en todas las páginas y los seis idiomas: portada con foto y promesas, idiomas en un solo botón, reseña real bajo el título, «Todo esto está incluido» antes del precio, barra de reservar en delfines, nombre único Beditours y fotos livianas para el celular (`scripts/fotos.py`, `assets/m`, `srcset` desde `scripts/i18n/build.py`).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, de/index.html, en/index.html, fr/index.html, index.html, it/index.html, pt/index.html, scripts/i18n/translations.json
-- Avances anteriores: tests/catalog.py vuelve a funcionar sin lxml (validación incremental en verde). | Guías y videos (orden del propietario): los precios de las guías publicadas se actualizan solos al cambiar una ficha (precios-guias.yml, seis idiomas); videos… | Videos sin precios (orden del propietario): ni en la voz, ni en pantalla, ni en la descripción; guiones completados con datos publicados, preguntas sobre preci…
+- Archivos modificados: .devcore/CHANGELOG.md, admin-reservas.html, assets/i18n/de/pago.js, assets/i18n/de/reservar.js, assets/i18n/de/salidas.js, assets/i18n/en/pago.js, assets/i18n/en/reservar.js, assets/i18n/en/salidas.js, assets/i18n/fr/pago.js, assets/i18n/fr/reservar.js, assets/i18n/fr/salidas.js, assets/i18n/it/pago.js, assets/i18n/it/reservar.js, assets/i18n/it/salidas.js, assets/i18n/pt/pago.js, … y 230 más
+- Avances anteriores: Inicio (aprobado por el propietario con muestra): Isla Saona y Catalina en una tarjeta cada una, con «Elige desde dónde sales» y «+ taxi» en Bayahíbe; delfines… | tests/catalog.py vuelve a funcionar sin lxml (validación incremental en verde). | Guías y videos (orden del propietario): los precios de las guías publicadas se actualizan solos al cambiar una ficha (precios-guias.yml, seis idiomas); videos…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

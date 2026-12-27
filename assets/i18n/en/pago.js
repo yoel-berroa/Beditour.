@@ -90,7 +90,7 @@
         if(d.availability==='approved'&&valid(d.link)){reloadPayment(d.link);return}
         if(['secured','rejected'].includes(d.availability)){clearInterval(watch);byId('payment-help').textContent="Keep your request code."}
         tell(d.reference+' · '+date(d.date)+' · '+labels[d.availability]);
-        if(wa)wa.href='https://wa.me/18299772410?text='+encodeURIComponent('Hola, Beditour. Sobre mi solicitud '+d.reference+(d.proposal?', quiero responder a la propuesta para el '+date(d.proposal):', quisiera consultar la disponibilidad.'));
+        if(wa)wa.href='https://wa.me/18299772410?text='+encodeURIComponent('Hola, Beditours. Sobre mi solicitud '+d.reference+(d.proposal?', quiero responder a la propuesta para el '+date(d.proposal):', quisiera consultar la disponibilidad.'));
       }catch{tell("Unable to check your request. Keep your reference and try again.")}
       finally{update.disabled=false}
     }
@@ -100,7 +100,7 @@
     check();return;
   }
   if(!link){
-    tell("Open the private booking link. If you already went through PayPal, ask Beditour before another payment.");
+    tell("Open the private booking link. If you already went through PayPal, ask Beditours before another payment.");
     update.hidden=true;return;
   }
   const card=byId("live-card"), cardContainer=byId("live-card-container"), cardButton=byId("live-card-button"), cardMessage=byId("live-card-message");
@@ -233,7 +233,7 @@
     byId("receipt").hidden=!d.received;
     byId("received").textContent=money(d.received);
     const wa=document.querySelector(".bt-whatsapp");
-    if(wa)wa.href="https://wa.me/18299772410?text="+encodeURIComponent("Hola, Beditour. Quiero consultar el pago de mi reserva "+d.reference+".");
+    if(wa)wa.href="https://wa.me/18299772410?text="+encodeURIComponent("Hola, Beditours. Quiero consultar el pago de mi reserva "+d.reference+".");
     const complete=d.payment==="paid"||d.received>0;
     const unresolved=["capturing","pending","review"].includes(d.state);
     const payable=d.can_pay&&!complete&&!unresolved;
@@ -259,16 +259,16 @@
     enableCard(!card.hidden&&cardReady&&!working);
     if(!card.hidden&&!cardReady)initializeCard();
     if(preferCard&&!card.hidden)card.dataset.preferred="true";
-    if(d.reservation==="cancelled")return tell("Booking canceled. If you made a payment, contact Beditour with your reference.");
-    if(d.payment==="paid"&&d.turn&&d.turn!=="confirmed")return tell("Payment received. Beditour will confirm your slot or suggest another. Go back to your request to check it.");
+    if(d.reservation==="cancelled")return tell("Booking canceled. If you made a payment, contact Beditours with your reference.");
+    if(d.payment==="paid"&&d.turn&&d.turn!=="confirmed")return tell("Payment received. Beditours will confirm your slot or suggest another. Go back to your request to check it.");
     if(d.payment==="paid")return tell("Booking confirmed and paid. Keep your booking code.");
     if(d.received)return tell("Booking confirmed. Deposit received. Balance due: "+money(d.total-d.received)+". Keep your code.");
     if(d.balance_payment&&!unresolved)return tell(d.can_pay?"Pay the remaining 60% here before boarding. Choose card or PayPal, as available.":"This payment is no longer available. Message us on WhatsApp.");
     const limit=d.hold?.state==="waiting"&&d.hold.until?" "+(d.hold.held?"If it is not verified in time, the money is returned and the excursion cannot take place.":"If it is not verified in time, nothing is charged and the excursion cannot take place."):"";
     if(d.hold)return tell((d.hold.state==="waiting"?d.hold.friend?holds.friend:(d.hold.held?holds.held:holds.open):holds[d.hold.state]||holds.held)+limit);
-    if(unresolved)return tell("We are verifying payment. Do not pay again. Check status or contact Beditour.");
-    if(d.availability==="approved")return tell(d.can_pay?"Pay the 40% deposit to confirm your booking. Choose card or PayPal, as available.":"Payment unavailable. Ask Beditour about the deadline on WhatsApp.");
-    if(d.deposit&&d.reservation==="pending")return tell("Awaiting availability confirmation. Keep this link to pay once Beditour confirms.");
+    if(unresolved)return tell("We are verifying payment. Do not pay again. Check status or contact Beditours.");
+    if(d.availability==="approved")return tell(d.can_pay?"Pay the 40% deposit to confirm your booking. Choose card or PayPal, as available.":"Payment unavailable. Ask Beditours about the deadline on WhatsApp.");
+    if(d.deposit&&d.reservation==="pending")return tell("Awaiting availability confirmation. Keep this link to pay once Beditours confirms.");
     if(!d.can_pay)return tell("Payment unavailable. Check the date and refresh status before retrying.");
     if(d.excursion==="Delfines en Punta Cana")return tell(d.turn==="requested"?"Pay the total to complete your request. We will confirm your slot or suggest another. If there is no availability or you decline the change, we will refund you.":"Time slot confirmed. Pay in full by card or PayPal.");
     tell((returning==="cancelado"?"You left PayPal. Your booking remains registered. ":"")+"You can pay the full amount now without Beditours approval. Choose card or PayPal.");

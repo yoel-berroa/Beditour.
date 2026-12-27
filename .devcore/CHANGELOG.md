@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-27 · Rediseño aprobado por el propietario en todas las páginas y los seis idiomas: portada con foto y promesas, idiomas en un solo botón, reseña real bajo el título, «Todo esto está incluido» antes del precio, barra de reservar en delfines, nombre único Beditours y fotos livianas para el celular (`scripts/fotos.py`, `assets/m`, `srcset` desde `scripts/i18n/build.py`).
 - 2026-12-27 · Inicio (aprobado por el propietario con muestra): Isla Saona y Catalina en una tarjeta cada una, con «Elige desde dónde sales» y «+ taxi» en Bayahíbe; delfines justo después del buggy. Las páginas por salida siguen con sus enlaces. Seis idiomas. Faltan por decidir: reseñas arriba, portada con foto, idiomas en un botón, incluye antes del precio, barra en delfines, nombre único, fotos livianas y salto de idioma.
 - 2026-12-27 · tests/catalog.py vuelve a funcionar sin lxml (validación incremental en verde).
 - 2026-12-27 · Guías y videos (orden del propietario): los precios de las guías publicadas se actualizan solos al cambiar una ficha (precios-guias.yml, seis idiomas); videos nuevos de jet ski, barco privado y uno por guía (20 guiones), con lo investigado; guías «Saona o Catalina» y «En familia» ampliadas con tablas y fuentes oficiales (Turismo, Unesco). Pruebas: tests/guias_precios.py, guias_cola.py, videos_fotos.py.
