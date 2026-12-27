@@ -1,0 +1,173 @@
+{
+ "guia-ballenas-samana-desde-punta-cana": {
+  "precios": [
+   "samana:Adulto con avistamiento de ballenas (15 de enero al 30 de marzo)",
+   "samana:Niño de 4 a 8 años con avistamiento de ballenas (15 de enero al 30 de marzo)",
+   "samana:Adulto (9+ años)",
+   "samana:Niño de 4 a 8 años",
+   "samana:Adulto con avistamiento de ballenas (15 de enero al 30 de marzo)",
+   "samana:Niño de 4 a 8 años con avistamiento de ballenas (15 de enero al 30 de marzo)",
+   "samana:Adulto (9+ años)",
+   "samana:Niño de 4 a 8 años",
+   "samana:Adulto con avistamiento de ballenas (15 de enero al 30 de marzo)",
+   "samana:Adulto (9+ años)",
+   "samana:Niño de 4 a 8 años con avistamiento de ballenas (15 de enero al 30 de marzo)",
+   "samana:Niño de 4 a 8 años",
+   "samana:Adulto con avistamiento de ballenas (15 de enero al 30 de marzo)*2 {+} samana:Niño de 4 a 8 años con avistamiento de ballenas (15 de enero al 30 de marzo)",
+   "samana:Adulto (9+ años)*2 {+} samana:Niño de 4 a 8 años",
+   "samana:Adulto (9+ años)",
+   "samana:Niño de 4 a 8 años"
+  ]
+ },
+ "guia-excursion-isla-saona-clasica-vip-o-privada": {
+  "precios": [
+   "isla-saona:Adulto (9+ años)",
+   "saona-vip-4-playas:Adulto (9+ años)",
+   "lancha-privada:Grupo de 2 a 4 personas",
+   "isla-saona:Adulto (9+ años)",
+   "isla-saona:Niño de 4 a 8 años",
+   "saona-vip-4-playas:Adulto (9+ años)",
+   "saona-vip-4-playas:Niño de 4 a 8 años",
+   "lancha-privada:Grupo de 2 a 4 personas",
+   "suplemento:isla-saona-desde-bayahibe",
+   "isla-saona-desde-santo-domingo:Adulto (9+ años)",
+   "isla-saona:Adulto (9+ años)*2",
+   "saona-vip-4-playas:Adulto (9+ años)*2",
+   "lancha-privada:Grupo de 2 a 4 personas",
+   "isla-saona:Adulto (9+ años)*2 {+} isla-saona:Niño de 4 a 8 años",
+   "saona-vip-4-playas:Adulto (9+ años)*2 {+} saona-vip-4-playas:Niño de 4 a 8 años",
+   "lancha-privada:Grupo de 2 a 4 personas",
+   "isla-saona:Adulto (9+ años)*4",
+   "saona-vip-4-playas:Adulto (9+ años)*4",
+   "lancha-privada:Grupo de 2 a 4 personas",
+   "isla-saona:Adulto (9+ años)*8",
+   "saona-vip-4-playas:Adulto (9+ años)*8",
+   "lancha-privada:Grupo de 5 a 8 personas",
+   "isla-saona:Adulto (9+ años)*20",
+   "saona-vip-4-playas:Adulto (9+ años)*20",
+   "barco-privado:Grupo de 11 a 20 personas",
+   "lancha-privada:Grupo de 2 a 4 personas/4",
+   "barco-privado:Grupo de 11 a 20 personas/20"
+  ]
+ },
+ "guia-excursiones-punta-cana-en-familia": {
+  "precios": [
+   "min(buggy:ATV para 2 personas | buggy:Buggy clásico de tubos, 2 asientos | buggy:Buggy Kayo, 2 asientos | buggy:Buggy familiar de tubos, 4 asientos | buggy:Buggy Kayo familiar, 4 asientos)"
+  ]
+ },
+ "guia-preguntas-frecuentes": {
+  "precios": [
+   "delfines-punta-cana:Funtastic",
+   "delfines-punta-cana:Explorer",
+   "delfines-punta-cana:Excellen",
+   "delfines-punta-cana:Acompañante",
+   "delfines-punta-cana:Funtastic · Bayahibe",
+   "delfines-punta-cana:Explorer · Bayahibe",
+   "delfines-punta-cana:Excellen · Bayahibe",
+   "delfines-punta-cana:Acompañante {+} delfines-punta-cana:Funtastic · Bayahibe {-} delfines-punta-cana:Funtastic",
+   "isla-saona:Adulto (9+ años)",
+   "isla-saona:Niño de 4 a 8 años",
+   "saona-vip-4-playas:Adulto (9+ años)",
+   "saona-vip-4-playas:Niño de 4 a 8 años",
+   "isla-catalina:Adulto (9+ años)",
+   "isla-catalina:Niño de 4 a 8 años",
+   "santo-domingo:Adulto (9+ años)",
+   "santo-domingo:Niño de 4 a 8 años",
+   "samana:Adulto con avistamiento de ballenas (15 de enero al 30 de marzo)",
+   "samana:Niño de 4 a 8 años con avistamiento de ballenas (15 de enero al 30 de marzo)",
+   "samana:Adulto (9+ años)",
+   "samana:Niño de 4 a 8 años",
+   "samana:Adulto (9+ años)",
+   "samana:Niño de 4 a 8 años",
+   "buggy:ATV para 2 personas",
+   "buggy:Buggy clásico de tubos, 2 asientos",
+   "buggy:Buggy Kayo, 2 asientos",
+   "buggy:Buggy familiar de tubos, 4 asientos",
+   "buggy:Buggy Kayo familiar, 4 asientos",
+   "buggy:ATV para 2 personas",
+   "lancha-privada:Grupo de 2 a 4 personas",
+   "lancha-privada:Grupo de 5 a 8 personas",
+   "lancha-privada:Grupo de 9 a 12 personas",
+   "lancha-privada:Grupo de 13 a 16 personas",
+   "barco-privado:Grupo de 1 a 10 personas",
+   "barco-privado:Grupo de 11 a 20 personas",
+   "barco-privado:Grupo de 21 a 30 personas",
+   "barco-privado:Grupo de 31 a 40 personas",
+   "barco-privado:Grupo de 41 a 50 personas",
+   "barco-privado:Grupo de 51 a 60 personas"
+  ]
+ },
+ "guia-que-hacer-en-punta-cana": {
+  "precios": [
+   "min(isla-saona:Adulto (9+ años) | isla-catalina:Adulto (9+ años) | santo-domingo:Adulto (9+ años) | samana:Adulto (9+ años))",
+   "min(buggy:ATV para 2 personas | buggy:Buggy clásico de tubos, 2 asientos | buggy:Buggy Kayo, 2 asientos | buggy:Buggy familiar de tubos, 4 asientos | buggy:Buggy Kayo familiar, 4 asientos)",
+   "min(delfines-punta-cana:Funtastic | delfines-punta-cana:Explorer | delfines-punta-cana:Excellen)",
+   "isla-saona:Adulto (9+ años)",
+   "saona-vip-4-playas:Adulto (9+ años)",
+   "isla-catalina:Adulto (9+ años)",
+   "santo-domingo:Adulto (9+ años)",
+   "samana:Adulto (9+ años)",
+   "lancha-privada:Grupo de 2 a 4 personas",
+   "samana:Adulto con avistamiento de ballenas (15 de enero al 30 de marzo)",
+   "isla-saona:Adulto (9+ años)*2",
+   "santo-domingo:Adulto (9+ años)*2",
+   "buggy:Buggy clásico de tubos, 2 asientos",
+   "isla-saona:Adulto (9+ años)*2 {+} santo-domingo:Adulto (9+ años)*2 {+} buggy:Buggy clásico de tubos, 2 asientos"
+  ]
+ },
+ "guia-que-ver-en-santo-domingo": {
+  "precios": [
+   "santo-domingo:Adulto (9+ años)",
+   "santo-domingo:Adulto (9+ años)*2 {+} santo-domingo:Niño de 4 a 8 años",
+   "santo-domingo:Adulto (9+ años)",
+   "santo-domingo:Niño de 4 a 8 años",
+   "santo-domingo:Adulto (9+ años)",
+   "santo-domingo:Niño de 4 a 8 años"
+  ]
+ },
+ "guia-samana-o-santo-domingo": {
+  "precios": [
+   "samana:Adulto con avistamiento de ballenas (15 de enero al 30 de marzo)",
+   "samana:Adulto (9+ años)",
+   "santo-domingo:Adulto (9+ años)",
+   "samana:Adulto con avistamiento de ballenas (15 de enero al 30 de marzo)",
+   "samana:Niño de 4 a 8 años con avistamiento de ballenas (15 de enero al 30 de marzo)",
+   "samana:Adulto (9+ años)",
+   "samana:Niño de 4 a 8 años",
+   "santo-domingo:Adulto (9+ años)",
+   "santo-domingo:Niño de 4 a 8 años"
+  ]
+ },
+ "guia-saona-o-catalina": {
+  "precios": [
+   "isla-saona:Adulto (9+ años)",
+   "isla-saona:Niño de 4 a 8 años",
+   "suplemento:isla-saona-desde-bayahibe",
+   "suplemento:isla-catalina-desde-bayahibe",
+   "isla-saona:Adulto (9+ años)",
+   "isla-saona:Niño de 4 a 8 años",
+   "isla-catalina:Adulto (9+ años)",
+   "isla-catalina:Niño de 4 a 8 años"
+  ],
+  "iguales": [
+   [
+    "isla-saona:Adulto (9+ años)",
+    "isla-catalina:Adulto (9+ años)"
+   ],
+   [
+    "isla-saona:Niño de 4 a 8 años",
+    "isla-catalina:Niño de 4 a 8 años"
+   ]
+  ]
+ },
+ "guia-snorkel-en-punta-cana-catalina-o-saona-vip": {
+  "precios": [
+   "isla-catalina:Adulto (9+ años)",
+   "saona-vip-4-playas:Adulto (9+ años)",
+   "isla-catalina:Adulto (9+ años)",
+   "saona-vip-4-playas:Adulto (9+ años)",
+   "isla-catalina:Adulto (9+ años)",
+   "saona-vip-4-playas:Adulto (9+ años)"
+  ]
+ }
+}

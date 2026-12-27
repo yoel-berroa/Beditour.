@@ -518,5 +518,67 @@
    {"escena": "cierre", "titulo": "15 to 70 people", "precio": "Book today", "voz": "There is also snorkeling, and a stop at a semi-virgin beach. Bring your group. Book at Beditours.com."}
   ]
  }
+},
+"jetski":{
+ "tour":"Jet ski en Cañitas",
+ "ruta":"/jet-ski-punta-cana",
+ "tags":"#JetSki #PuntaCana #Canitas #RepublicaDominicana",
+ "es":{
+  "verifica":["2 horas en el agua", "11 años para participar", "16 años para conducir", "125 kg", "1 hora y 20 minutos"],
+  "caption":"Dos horas en jet ski por mar abierto 🌊 Cayo de los Pájaros, La Bocaina y un baño en la piscina natural. Transporte desde hoteles de Punta Cana y snack incluidos. Desde 11 años con un adulto responsable; para conducir, 16. Máximo 125 kg por jet ski.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "Jet ski en mar abierto", "voz": "¡Hola! ¿Listo para sentir la velocidad? Hoy vamos en jet ski por mar abierto."},
+   {"escena": "hotel", "titulo": "Te llevamos a Cañitas", "texto": "Transporte incluido", "voz": "Te recogemos en tu hotel de Punta Cana. Las Cañitas queda a una hora y veinte minutos, más o menos."},
+   {"escena": "motomaran", "titulo": "Dos horas en el agua", "texto": "Cayo de los Pájaros y La Bocaina", "voz": "En jet ski recorres el Cayo de los Pájaros y La Bocaina, siempre con guías. Son dos horas en el agua."},
+   {"escena": "piscina", "titulo": "Parada para un baño", "texto": "Y un snack incluido", "voz": "A mitad del paseo dejas el jet ski un rato y te refrescas en la piscina natural."},
+   {"escena": "motomaran", "titulo": "Solo o en pareja", "texto": "Máximo 125 kg por jet ski", "voz": "Hay jet ski para una persona y para dos. El peso máximo es de 125 kilos en total."},
+   {"escena": "motomaran", "titulo": "¿Desde qué edad?", "texto": "11 años con adulto · 16 para conducir", "voz": "Para participar hay que tener 11 años e ir con un adulto responsable. Para conducir el jet ski, 16 años."},
+   {"escena": "cierre", "titulo": "Cupos limitados", "precio": "Reserva hoy", "voz": "Pide tu fecha sin pagar, y te confirmamos si está disponible. Entra a Beditours.com."}
+  ]
+ },
+ "en":{
+  "verifica":["2 hours on the water", "125 kg"],
+  "caption":"Two hours of jet skiing on the open sea 🌊 Cayo de los Pájaros, La Bocaina and a swim in the natural pool. Transport from Punta Cana hotels and a snack included. From age 11 with a responsible adult; 16 to drive. Maximum 125 kg per jet ski.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "Jet ski on the open sea", "voz": "Hi! Ready to feel the speed? Today we ride a jet ski on the open sea."},
+   {"escena": "hotel", "titulo": "We take you to Cañitas", "texto": "Transport included", "voz": "We pick you up at your hotel in Punta Cana. Las Cañitas is about an hour and twenty minutes away."},
+   {"escena": "motomaran", "titulo": "Two hours on the water", "texto": "Always with guides", "voz": "By jet ski you visit Cayo de los Pájaros and La Bocaina, always with guides. It is two hours on the water."},
+   {"escena": "piscina", "titulo": "Time for a swim", "texto": "And a snack included", "voz": "Halfway through, you leave the jet ski for a while and cool off in the natural pool."},
+   {"escena": "motomaran", "titulo": "Solo or as a couple", "texto": "Maximum 125 kg per jet ski", "voz": "There is a jet ski for one person and a jet ski for two. The maximum weight is 125 kilos in total."},
+   {"escena": "motomaran", "titulo": "From what age?", "texto": "11 with an adult · 16 to drive", "voz": "To join you must be 11 and come with a responsible adult. To drive the jet ski, 16."},
+   {"escena": "cierre", "titulo": "Limited places", "precio": "Book today", "voz": "Request your date without paying, and we confirm if it is available. Go to Beditours.com."}
+  ]
+ }
+},
+"barco":{
+ "tour":"Barco privado",
+ "ruta":"/barco-privado",
+ "tags":"#BarcoPrivado #IslaSaona #ViajesEnGrupo #RepublicaDominicana",
+ "es":{
+  "verifica":["51 a 60 personas", "adelanto del 40%", "justo antes de embarcar", "almuerzo bufé privado"],
+  "caption":"Un barco entero para tu grupo 🛥️ Hasta 60 personas, a Isla Saona o Isla Catalina, con transporte privado, guía, almuerzo, bebidas y frutas. La fecha se aparta con el 40 %, que no se devuelve si cancelas.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "Un barco solo para tu grupo", "voz": "¡Hola! ¿Cumpleaños, familia grande o viaje de empresa? Este barco privado puede ser solo para ustedes."},
+   {"escena": "lancha", "titulo": "Hasta 60 personas", "texto": "Contando a los bebés", "voz": "En el barco privado caben hasta sesenta personas, contando a los bebés."},
+   {"escena": "lancha", "titulo": "Tú decides el plan", "texto": "Saona o Catalina", "voz": "Con el barco privado eliges Isla Saona o Isla Catalina, y cuánto tiempo pasar en cada lugar."},
+   {"escena": "lancha", "titulo": "Almuerzo y bebidas", "texto": "Frutas y guía incluidos", "voz": "El barco privado incluye almuerzo bufé, bebidas, frutas y guía. También va un fotógrafo, y comprar las fotos es opcional."},
+   {"escena": "hotel", "titulo": "Transporte privado", "texto": "Embarque en Bayahíbe", "voz": "Los recogemos en su hotel, con transporte privado, y embarcan en Bayahíbe."},
+   {"escena": "pago", "titulo": "Primero confirmamos", "texto": "Aparta con el 40 %", "voz": "Pides la fecha sin pagar. Cuando la confirmamos, la apartas con un adelanto del 40 %, que no se devuelve si cancelas."},
+   {"escena": "cierre", "titulo": "¿Cuántos son?", "precio": "Reserva hoy", "voz": "Dinos cuántos son y qué isla prefieren. Entra a Beditours.com."}
+  ]
+ },
+ "en":{
+  "verifica":["51–60 people"],
+  "caption":"A whole boat for your group 🛥️ Up to 60 people, to Saona or Catalina Island, with private transport, guide, lunch, drinks and fruit. The date is held with a 40% deposit, which is not refunded if you cancel.",
+  "escenas":[
+   {"escena": "inicio", "titulo": "A boat just for your group", "voz": "Hi! A birthday, a big family or a company trip? This private boat can be just for you."},
+   {"escena": "lancha", "titulo": "Up to 60 people", "texto": "Babies included", "voz": "The private boat takes up to sixty people, counting babies."},
+   {"escena": "lancha", "titulo": "You make the plan", "texto": "Saona or Catalina", "voz": "With the private boat you choose Saona or Catalina Island, and how long to stay at each place."},
+   {"escena": "lancha", "titulo": "Lunch and drinks", "texto": "Fruit and guide included", "voz": "The private boat includes a buffet lunch, drinks, fruit and a guide. A photographer comes too, and buying the photos is optional."},
+   {"escena": "hotel", "titulo": "Private transport", "texto": "Boarding in Bayahíbe", "voz": "We pick you up at your hotel, with private transport, and you board in Bayahíbe."},
+   {"escena": "pago", "titulo": "We confirm first", "texto": "Hold it with 40%", "voz": "You request the date without paying. Once we confirm it, you hold it with a 40% deposit, which is not refunded if you cancel."},
+   {"escena": "cierre", "titulo": "How many are you?", "precio": "Book today", "voz": "Tell us how many you are and which island you prefer. Go to Beditours.com."}
+  ]
+ }
 }
 }

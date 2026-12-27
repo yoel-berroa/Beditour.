@@ -1,0 +1,49 @@
+name: Precios de las guías
+# Cuando cambia el precio de una ficha, lo cambia solo en las guías que lo dicen, en los seis idiomas. Sin IA ni credenciales.
+# También lo comprueba cada mañana, antes de la guía del día.
+on:
+  push:
+    branches: [main]
+    paths: ['*.html', '!guia-*.html', '!guias.html', 'scripts/guias/precios.*']
+  schedule:
+    - cron: '7 10 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: precios-guias
+jobs:
+  precios:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PYTHONDONTWRITEBYTECODE: 1
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install -q lxml
+      - name: Poner los precios al día
+        run: |
+          git config user.name 'Beditours guias'; git config user.email 'beditours-guias@users.noreply.github.com'
+          # La web tarda unos minutos en mostrar una ficha nueva: se espera a que diga lo mismo que el repositorio.
+          for i in $(seq 1 40); do
+            git fetch -q origin main; git reset -q --hard origin/main; rm -f precios-estado.json
+            if python scripts/guias/precios.py actualizar && ! grep -q 'todavía tiene otros precios' precios-estado.json; then
+              if [ "$(jq '.guias|length' precios-estado.json)" = 0 ]; then break; fi
+              E=$(mktemp); mv precios-estado.json "$E"
+              python scripts/devcore.py refresh; python scripts/devcore.py check
+              git add -A
+              MAL=$(git diff --cached --name-only | grep -vE '^((en|fr|pt|it|de)/)?guia-[a-z0-9-]+\.html$|^sitemap\.xml$|^scripts/i18n/translations\.json$|^\.devcore/' || true)
+              [ -z "$MAL" ] || { echo "::error::Cambios imprevistos: $MAL"; exit 1; }
+              git commit -qm "Precios de las guías al día"
+              if git push -q origin HEAD:main; then mv "$E" precios-estado.json; gh workflow run devcore-sync.yml --ref main || true; break; fi
+            fi
+            sleep 20
+          done
+          cat precios-estado.json
+          [ "$(jq '.avisos|length' precios-estado.json)" = 0 ] || { echo "::error::$(jq -r '.avisos|join(" · ")' precios-estado.json)"; exit 1; }

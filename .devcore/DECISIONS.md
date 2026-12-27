@@ -86,3 +86,6 @@ Primero se pide solo lo que decide el precio (salida, versión, grupo, unidades 
 ## SEO por etapas (orden del propietario, 25/12/2026)
 
 Primero se entra por los huecos (búsquedas concretas) y solo se compite de frente por las generales cuando la web tenga fuerza en Google. Umbrales y reglas en supabase/GROWTH.md, «Competencia y aprendizaje». Investigación de competencia: una vez por semana, los martes.
+
+## Guías y videos, una sola biblioteca (propietario, 27/12/2026)
+La web es la biblioteca de guías y videos; si una guía necesita más contenido, se investiga en fuentes oficiales. Los videos no dicen precios. Las guías publicadas siguen solas los precios de las fichas (`scripts/guias/precios.json`, `precios-guias.yml`). Cada guía tiene su video (`scripts/video/guias.json`); las nuevas lo traen en la cola.

@@ -108,3 +108,6 @@ print(len(pages),'public pages validated; no private routes in sitemap')
 from collections import Counter
 for f in [*Path('.').glob('*.html'),*Path('.').glob('??/*.html')]:
  body=re.sub(r'<script[\s\S]*?</script>','',f.read_text());dup=[k for k,n in Counter(re.findall(r'\sid="([^"]+)"',body)).items() if n>1];assert not dup,(f.name,dup)
+# Cada precio escrito en una guía dice de qué ficha sale (scripts/guias/precios.json), para que se actualice solo.
+import sys;sys.path.insert(0,'scripts/guias')
+import precios;falta=precios.estructura(precios.P.ROOT);assert not falta,'\n'.join(falta)

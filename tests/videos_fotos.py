@@ -5,13 +5,13 @@ import guiones,elegir,fotos,json
 mal=[f'no existe {f}' for f in fotos.CAT if not (R/f).exists()];n=0
 for g in json.loads((R/'scripts/video/estilos/ganchos.json').read_text()).values():
  for t in g['textos']:mal+=[f'gancho sin catalogar: {f}' for f in t['fotos'] if f not in fotos.CAT]
-crudo=json.loads((R/'scripts/video/excursiones.json').read_text())
+crudo={**json.loads((R/'scripts/video/excursiones.json').read_text()),**json.loads((R/'scripts/video/guias.json').read_text())}
 for k,v in crudo.items():
  for l in ('es','en') if k!='_' else ():
   if guiones.con_precio(dict(v[l],titulo='')):mal.append(f'{k}-{l}: el guion dice un precio')
 for g in json.loads((R/'scripts/video/estilos/ganchos.json').read_text()).values():
  if guiones.PRECIO.search(json.dumps(g,ensure_ascii=False)):mal.append('gancho con precio')
-G=guiones.todos()
+G=guiones.todos(cola=True)
 for k,g in G.items():
  sp={'escenas':[dict(e) for e in g['escenas']]};elegir.vestir(sp,g,elegir.elegir(k,G))
  for e in sp['escenas'][1:]:

@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-27T07:49:57-04:00
+- Fecha: 2026-12-27T08:40:47-04:00
 - Rama: main
-- Último commit base verificado: `8cb4702d244c76a81c8354f0f3da047331a6d108` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Videos sin precios (orden del propietario): ni en la voz, ni en pantalla, ni en la descripción; guiones completados con datos publicados, preguntas sobre precios fuera de la lista y prueba que lo impide. Se rehacen los dos programados que lo decían (vehículos y Saona VIP en inglés).
+- Último commit base verificado: `d751d8929e129fbcd81b194d6c5190032dcaf295` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Guías y videos (orden del propietario): los precios de las guías publicadas se actualizan solos al cambiar una ficha (precios-guias.yml, seis idiomas); videos nuevos de jet ski, barco privado y uno por guía (20 guiones), con lo investigado; guías «Saona o Catalina» y «En familia» ampliadas con tablas y fuentes oficiales (Turismo, Unesco). Pruebas: tests/guias_precios.py, guias_cola.py, videos_fotos.py.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, scripts/video/SOLICITUD, scripts/video/estilos/TENDENCIAS.md, scripts/video/excursiones.json, scripts/video/guiones.py, tests/videos_fotos.py
-- Avances anteriores: Guía del día publicada desde la cola: Snorkel en Punta Cana: dónde hacerlo y qué excursión elegir (/guia-snorkel-en-punta-cana-catalina-o-saona-vip). Búsqueda… | Delfines: el WhatsApp al cliente dice la hora de recogida del turno confirmado, pedido o propuesto (el correo ya la decía). | Adventure Park: el correo y el WhatsApp al cliente dicen la hora exacta de recogida cuando el hotel está en la hoja del parque.
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, .github/workflows/guias.yml, de/guia-excursiones-punta-cana-en-familia.html, de/guia-saona-o-catalina.html, en/guia-excursiones-punta-cana-en-familia.html, en/guia-saona-o-catalina.html, fr/guia-excursiones-punta-cana-en-familia.html, fr/guia-saona-o-catalina.html, guia-excursiones-punta-cana-en-familia.html, guia-saona-o-catalina.html, it/guia-excursiones-punta-cana-en-familia.html, it/guia-saona-o-catalina.html, pt/guia-excursiones-punta-cana-en-familia.html, pt/guia-saona-o-catalina.html, … y 13 más
+- Avances anteriores: Videos sin precios (orden del propietario): ni en la voz, ni en pantalla, ni en la descripción; guiones completados con datos publicados, preguntas sobre preci… | Guía del día publicada desde la cola: Snorkel en Punta Cana: dónde hacerlo y qué excursión elegir (/guia-snorkel-en-punta-cana-catalina-o-saona-vip). Búsqueda… | Delfines: el WhatsApp al cliente dice la hora de recogida del turno confirmado, pedido o propuesto (el correo ya la decía).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

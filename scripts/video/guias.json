@@ -1,0 +1,719 @@
+{
+ "_": "Videos que resumen una guía publicada, con lo investigado en fuentes oficiales. Mismas reglas que excursiones.json: sin precios, frases completas y con lógica. «verifica»: textos que la guía en español debe seguir diciendo; si cambian, el video no se hace. «ruta» elige las fotos; el cierre y el enlace a la guía los pone guiones.py. Las guías nuevas traen el suyo en el campo «video» de la cola.",
+ "guia-ballenas-samana-desde-punta-cana": {
+  "tour": "Samaná",
+  "ruta": "/samana",
+  "tags": "#Samana #BallenasJorobadas #PuntaCana #RepublicaDominicana",
+  "es": {
+   "verifica": [
+    "Del 15 de enero al 30 de marzo",
+    "Atlántico Norte",
+    "es nuestra primera fecha con ballenas",
+    "primeros días del viaje"
+   ],
+   "caption": "¿Cuándo se ven ballenas en Samaná? 🐋 Salimos a buscarlas del 15 de enero al 30 de marzo, de lunes a sábado. Verlas no se puede garantizar: depende del mar y de los animales.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Ballenas en Samaná: ¿cuándo?",
+     "voz": "¡Hola! ¿Quieres ver ballenas en Samaná? Te cuento cuándo ir y cómo es el día."
+    },
+    {
+     "escena": "ballena",
+     "titulo": "¿Por qué vienen?",
+     "texto": "Aguas cálidas del Caribe",
+     "voz": "Las ballenas jorobadas llegan cada año desde el Atlántico Norte, buscando aguas cálidas para tener a sus crías."
+    },
+    {
+     "escena": "ballena",
+     "titulo": "15 de enero al 30 de marzo",
+     "texto": "De lunes a sábado",
+     "voz": "Salimos a buscar ballenas del 15 de enero al 30 de marzo, de lunes a sábado."
+    },
+    {
+     "escena": "ballena",
+     "titulo": "El barco guarda distancia",
+     "texto": "Es la norma",
+     "voz": "El barco no se pega a las ballenas porque la observación está regulada, para no molestarlas."
+    },
+    {
+     "escena": "cascada",
+     "titulo": "El día trae más",
+     "texto": "Salto El Limón y Cayo Levantado",
+     "voz": "Verlas depende del mar y de los animales. Por suerte el día trae más: el Salto El Limón y la playa de Cayo Levantado."
+    },
+    {
+     "escena": "calendario",
+     "titulo": "Ponla al principio",
+     "texto": "Los primeros días del viaje",
+     "voz": "Un consejo: resérvala para los primeros días del viaje. Si el mal tiempo obliga a cancelar, te queda margen para otra fecha."
+    }
+   ]
+  },
+  "en": {
+   "verifica": [],
+   "caption": "When can you see whales in Samaná? 🐋 We go looking for them from January 15 to March 30, Monday to Saturday. Sightings cannot be guaranteed: it depends on the sea and the animals.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Whales in Samaná: when?",
+     "voz": "Hi! Do you want to see whales in Samaná? Here is when to go and what the day is like."
+    },
+    {
+     "escena": "ballena",
+     "titulo": "Why do they come?",
+     "texto": "Warm Caribbean waters",
+     "voz": "Humpback whales arrive every year from the North Atlantic, looking for warm waters to have their calves."
+    },
+    {
+     "escena": "ballena",
+     "titulo": "January 15 to March 30",
+     "texto": "Monday to Saturday",
+     "voz": "We go looking for whales from January 15 to March 30, Monday to Saturday."
+    },
+    {
+     "escena": "ballena",
+     "titulo": "The boat keeps its distance",
+     "texto": "It is the rule",
+     "voz": "The boat does not get too close to the whales, because watching them is regulated, so they are not disturbed."
+    },
+    {
+     "escena": "cascada",
+     "titulo": "There is more to the day",
+     "texto": "El Limón and Cayo Levantado",
+     "voz": "Seeing them depends on the sea and the animals. Luckily the day has more: El Limón waterfall and the beach at Cayo Levantado."
+    },
+    {
+     "escena": "calendario",
+     "titulo": "Book it early",
+     "texto": "The first days of your trip",
+     "voz": "A tip: book it for the first days of your trip. If bad weather forces us to cancel, you still have time for another date."
+    }
+   ]
+  }
+ },
+ "guia-excursion-isla-saona-clasica-vip-o-privada": {
+  "tour": "Isla Saona",
+  "ruta": "/isla-saona",
+  "tags": "#IslaSaona #SaonaVIP #PuntaCana #RepublicaDominicana",
+  "es": {
+   "verifica": [
+    "sale todos los días",
+    "lunes, miércoles y viernes",
+    "tú decides los horarios"
+   ],
+   "caption": "Clásica, VIP o privada: tres formas de ir a Isla Saona 🏝️ Te cuento para quién es cada una.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Isla Saona: ¿cuál te conviene?",
+     "voz": "¡Hola! A Isla Saona puedes ir de tres maneras. Te ayudo a elegir la tuya."
+    },
+    {
+     "escena": "piscina",
+     "titulo": "La clásica",
+     "texto": "Todos los días",
+     "voz": "La clásica sale todos los días. Tiene navegación, piscina natural, playa y almuerzo: es ideal para tu primera vez."
+    },
+    {
+     "escena": "arrecife",
+     "titulo": "La VIP",
+     "texto": "Lunes, miércoles y viernes",
+     "voz": "La Saona VIP añade snorkel, el pueblo de Mano Juan y los manglares. Sale los lunes, miércoles y viernes."
+    },
+    {
+     "escena": "lancha",
+     "titulo": "La privada",
+     "texto": "Solo para tu grupo",
+     "voz": "La privada es una lancha solo para tu grupo. Tú decides cuánto tiempo pasar en cada parada."
+    },
+    {
+     "escena": "playa",
+     "titulo": "¿Todavía dudas?",
+     "texto": "Piensa en tu grupo",
+     "voz": "Si van en pareja o en familia, empieza por la clásica. Si quieren ver más playas, la VIP. Y si celebran algo, la privada."
+    }
+   ]
+  },
+  "en": {
+   "verifica": [],
+   "caption": "Classic, VIP or private: three ways to visit Saona Island 🏝️ Here is who each one is for.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Saona Island: which one?",
+     "voz": "Hi! There are three ways to visit Saona Island. Let me help you choose yours."
+    },
+    {
+     "escena": "piscina",
+     "titulo": "The classic",
+     "texto": "Every day",
+     "voz": "The classic runs every day. You sail, swim in the natural pool, enjoy the beach and have lunch: ideal for your first time."
+    },
+    {
+     "escena": "arrecife",
+     "titulo": "The VIP",
+     "texto": "Mon, Wed and Fri",
+     "voz": "Saona VIP adds snorkeling, the village of Mano Juan and the mangroves. It runs on Mondays, Wednesdays and Fridays."
+    },
+    {
+     "escena": "lancha",
+     "titulo": "The private one",
+     "texto": "Just for your group",
+     "voz": "The private trip is a speedboat just for your group. You decide how long to stay at each stop."
+    },
+    {
+     "escena": "playa",
+     "titulo": "Still not sure?",
+     "texto": "Think about your group",
+     "voz": "As a couple or a family, start with the classic. If you want more beaches, the VIP. And to celebrate something, the private one."
+    }
+   ]
+  }
+ },
+ "guia-excursiones-punta-cana-en-familia": {
+  "tour": "General",
+  "ruta": "/",
+  "tags": "#ViajesEnFamilia #PuntaCana #ConNinos #RepublicaDominicana",
+  "es": {
+   "verifica": [
+    "chalecos salvavidas para todos",
+    "también para bebés",
+    "buggy de 4 asientos"
+   ],
+   "caption": "¿Viajas con niños a Punta Cana? 👨‍👩‍👧 Qué excursión va mejor según su edad.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Punta Cana con niños",
+     "voz": "¡Hola! ¿Vienes a Punta Cana con niños? Te digo qué excursión va mejor según su edad."
+    },
+    {
+     "escena": "piscina",
+     "titulo": "Con bebés",
+     "texto": "Chalecos para todos",
+     "voz": "Con bebés, Isla Saona: hay chalecos salvavidas para todos, también para ellos."
+    },
+    {
+     "escena": "buggy",
+     "titulo": "¿Y en buggy?",
+     "texto": "Bebés, atrás y con un adulto",
+     "voz": "En el buggy también pueden ir de pasajeros. Los bebés van en uno de cuatro asientos, atrás y con un adulto."
+    },
+    {
+     "escena": "delfin",
+     "titulo": "Si no saben nadar",
+     "texto": "Funtastic",
+     "voz": "Si no saben nadar, el programa Funtastic les deja interactuar con un delfín."
+    },
+    {
+     "escena": "ciudad",
+     "titulo": "Si son curiosos",
+     "texto": "Cuevas y castillos",
+     "voz": "Y si son curiosos, en Santo Domingo bajan a las cuevas de Los Tres Ojos y entran al Alcázar de Colón."
+    }
+   ]
+  },
+  "en": {
+   "verifica": [],
+   "caption": "Traveling to Punta Cana with kids? 👨‍👩‍👧 Which excursion works best for their age.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Punta Cana with kids",
+     "voz": "Hi! Coming to Punta Cana with kids? Here is which excursion works best for their age."
+    },
+    {
+     "escena": "piscina",
+     "titulo": "With babies",
+     "texto": "Life jackets for all",
+     "voz": "With babies, Saona Island: there are life jackets for everyone, babies too."
+    },
+    {
+     "escena": "buggy",
+     "titulo": "What about the buggy?",
+     "texto": "Babies in the back, with an adult",
+     "voz": "They can ride in the buggy as passengers too. Babies go in a four-seater, in the back and with an adult."
+    },
+    {
+     "escena": "delfin",
+     "titulo": "If they cannot swim",
+     "texto": "Funtastic",
+     "voz": "If they cannot swim, the Funtastic program lets them interact with a dolphin."
+    },
+    {
+     "escena": "ciudad",
+     "titulo": "If they are curious",
+     "texto": "Caves and palaces",
+     "voz": "And if they are curious, in Santo Domingo they go down into the caves of Los Tres Ojos and visit the Alcázar."
+    }
+   ]
+  }
+ },
+ "guia-que-hacer-en-punta-cana": {
+  "tour": "General",
+  "ruta": "/",
+  "tags": "#PuntaCana #QueHacer #ConsejosDeViaje #RepublicaDominicana",
+  "es": {
+   "verifica": [
+    "3 días: playa cerca del hotel, Isla Saona y un turno de buggy",
+    "de 4 a 7 días",
+    "No pongas dos días largos seguidos"
+   ],
+   "caption": "Un plan para 3, 5 o 7 días en Punta Cana 🗓️ Según el portal oficial de Turismo, lo ideal son de 4 a 7 días.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "¿Cuántos días en Punta Cana?",
+     "voz": "¡Hola! ¿Cuántos días necesitas en Punta Cana? Turismo recomienda de cuatro a siete. Mira este plan."
+    },
+    {
+     "escena": "playa",
+     "titulo": "Con 3 días",
+     "texto": "Playa, Saona y buggy",
+     "voz": "Con tres días: playa cerca del hotel, Isla Saona y una mañana de buggy."
+    },
+    {
+     "escena": "ciudad",
+     "titulo": "Con 5 días",
+     "texto": "Añade Santo Domingo",
+     "voz": "Con cinco, añade Santo Domingo, y deja un día libre para Playa Macao."
+    },
+    {
+     "escena": "cascada",
+     "titulo": "Con 7 días",
+     "texto": "Añade Samaná",
+     "voz": "Con siete, súmale Samaná, con su cascada, y otro día para descansar."
+    },
+    {
+     "escena": "calendario",
+     "titulo": "Descansa entre medio",
+     "texto": "Alterna los días largos",
+     "voz": "Un consejo: no pongas dos excursiones largas seguidas. Alterna con un día de playa."
+    }
+   ]
+  },
+  "en": {
+   "verifica": [],
+   "caption": "A plan for 3, 5 or 7 days in Punta Cana 🗓️ The official tourism site recommends 4 to 7 days.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "How many days in Punta Cana?",
+     "voz": "Hi! How many days do you need in Punta Cana? The tourism office recommends four to seven. Look at this plan."
+    },
+    {
+     "escena": "playa",
+     "titulo": "With 3 days",
+     "texto": "Beach, Saona and buggy",
+     "voz": "With three days: the beach near your hotel, Saona Island and a morning in a buggy."
+    },
+    {
+     "escena": "ciudad",
+     "titulo": "With 5 days",
+     "texto": "Add Santo Domingo",
+     "voz": "With five, add Santo Domingo, and keep a free day for Macao Beach."
+    },
+    {
+     "escena": "cascada",
+     "titulo": "With 7 days",
+     "texto": "Add Samaná",
+     "voz": "With seven, add Samaná, with its waterfall, and one more day to rest."
+    },
+    {
+     "escena": "calendario",
+     "titulo": "Rest in between",
+     "texto": "Alternate the long days",
+     "voz": "A tip: do not put two long excursions back to back. Take a beach day in between."
+    }
+   ]
+  }
+ },
+ "guia-que-llevar-a-punta-cana": {
+  "tour": "General",
+  "ruta": "/",
+  "tags": "#PuntaCana #QueLlevar #Maleta #ConsejosDeViaje",
+  "es": {
+   "verifica": [
+    "Dos trajes de baño",
+    "110 voltios",
+    "de noviembre a marzo refresca"
+   ],
+   "caption": "La maleta para Punta Cana, sin olvidos 🧳 Con los consejos oficiales de Turismo.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "¿Qué llevo a Punta Cana?",
+     "voz": "¡Hola! ¿Haciendo la maleta para Punta Cana? Esto es lo que casi todos olvidan."
+    },
+    {
+     "escena": "maleta",
+     "titulo": "Dos trajes de baño",
+     "texto": "Uno siempre seco",
+     "voz": "Lleva dos trajes de baño. Así no sales de excursión con la ropa mojada de ayer.",
+     "foto": "assets/saona/originales/playa-tumbonas.webp"
+    },
+    {
+     "escena": "maleta",
+     "titulo": "Dos pares de zapatos",
+     "texto": "Uno cerrado y otro para el agua",
+     "voz": "Y dos pares de zapatos: unos cerrados, y otros que se puedan mojar. Con ese calzado cubres todas las excursiones.",
+     "foto": "assets/samana/cascada-piscina.webp"
+    },
+    {
+     "escena": "maleta",
+     "titulo": "Una capa ligera",
+     "texto": "De noviembre a marzo",
+     "voz": "De noviembre a marzo refresca un poco por la mañana y por la noche. Lleva algo de ropa ligera para cubrirte."
+    },
+    {
+     "escena": "maleta",
+     "titulo": "Revisa el enchufe",
+     "texto": "La corriente es de 110 voltios",
+     "voz": "La corriente es de 110 voltios. Si vienes de Europa, mete un adaptador junto con la ropa."
+    }
+   ]
+  },
+  "en": {
+   "verifica": [],
+   "caption": "Packing for Punta Cana without forgetting a thing 🧳 With official tourism advice.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "What to pack for Punta Cana",
+     "voz": "Hi! Packing for Punta Cana? This is what almost everyone forgets."
+    },
+    {
+     "escena": "maleta",
+     "titulo": "Two swimsuits",
+     "texto": "One always dry",
+     "voz": "Bring two swimsuits, so you never leave on an excursion in yesterday's wet clothes.",
+     "foto": "assets/saona/originales/playa-tumbonas.webp"
+    },
+    {
+     "escena": "maleta",
+     "titulo": "Two pairs of shoes",
+     "texto": "One closed, one for water",
+     "voz": "And two pairs of shoes: closed ones, and a pair that can get wet. They cover every excursion.",
+     "foto": "assets/samana/cascada-piscina.webp"
+    },
+    {
+     "escena": "maleta",
+     "titulo": "A light layer",
+     "texto": "November to March",
+     "voz": "From November to March, mornings and evenings are a little cooler. Pack some light clothes to cover up."
+    },
+    {
+     "escena": "maleta",
+     "titulo": "Check your plug",
+     "texto": "The current is 110 volts",
+     "voz": "The current is 110 volts. If you come from Europe, pack an adapter with your clothes."
+    }
+   ]
+  }
+ },
+ "guia-que-ver-en-santo-domingo": {
+  "tour": "Santo Domingo",
+  "ruta": "/santo-domingo",
+  "tags": "#SantoDomingo #ZonaColonial #PatrimonioMundial #RepublicaDominicana",
+  "es": {
+   "verifica": [
+    "se fundó en 1498",
+    "Patrimonio Mundial desde 1990",
+    "la más antigua de América",
+    "La calle se abrió en 1502"
+   ],
+   "caption": "Santo Domingo se fundó en 1498 y su Zona Colonial es Patrimonio Mundial, según la Unesco 🏛️ Esto es lo que verás en un día.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Santo Domingo: 5 siglos en un día",
+     "voz": "¡Hola! Santo Domingo se fundó en 1498. ¿Damos un paseo por su historia?"
+    },
+    {
+     "escena": "cueva",
+     "titulo": "Los Tres Ojos",
+     "texto": "Lagunas dentro de cuevas",
+     "voz": "Empezamos en Los Tres Ojos, bajando a unas cuevas con lagunas de colores."
+    },
+    {
+     "escena": "ciudad",
+     "titulo": "Zona Colonial",
+     "texto": "Patrimonio Mundial desde 1990",
+     "voz": "Después caminamos por la Zona Colonial, que es Patrimonio Mundial de la Unesco desde 1990."
+    },
+    {
+     "escena": "ciudad",
+     "titulo": "La primera catedral",
+     "texto": "La más antigua de América",
+     "voz": "Aquí está la Catedral más antigua de América. Al entrar, levanta la vista y mira sus bóvedas."
+    },
+    {
+     "escena": "ciudad",
+     "titulo": "Alcázar de Colón",
+     "texto": "La casa de Diego Colón",
+     "voz": "Y entramos al Alcázar de Colón, donde vivió Diego, el hijo de Cristóbal Colón."
+    }
+   ]
+  },
+  "en": {
+   "verifica": [],
+   "caption": "Santo Domingo was founded in 1498 and its Colonial City is a UNESCO World Heritage site 🏛️ This is what you see in one day.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Santo Domingo: 5 centuries in a day",
+     "voz": "Hi! Santo Domingo was founded in 1498. Shall we take a walk through its history?"
+    },
+    {
+     "escena": "cueva",
+     "titulo": "Los Tres Ojos",
+     "texto": "Lagoons inside caves",
+     "voz": "We start at Los Tres Ojos, going down into caves with colorful lagoons."
+    },
+    {
+     "escena": "ciudad",
+     "titulo": "Colonial Zone",
+     "texto": "World Heritage since 1990",
+     "voz": "Then we walk through the Colonial Zone, a UNESCO World Heritage site since 1990."
+    },
+    {
+     "escena": "ciudad",
+     "titulo": "The first cathedral",
+     "texto": "The oldest in the Americas",
+     "voz": "Here is the oldest Cathedral in the Americas. When you go in, look up at its vaulted ceiling."
+    },
+    {
+     "escena": "ciudad",
+     "titulo": "Alcázar de Colón",
+     "texto": "The home of Diego Columbus",
+     "voz": "And we visit the Alcázar, the home of Diego, the son of Christopher Columbus."
+    }
+   ]
+  }
+ },
+ "guia-samana-o-santo-domingo": {
+  "tour": "General",
+  "ruta": "/",
+  "tags": "#Samana #SantoDomingo #PuntaCana #RepublicaDominicana",
+  "es": {
+   "verifica": [
+    "de lunes a sábado",
+    "sale todos los días"
+   ],
+   "caption": "¿Naturaleza o historia? 🌴🏛️ Dos días muy distintos saliendo de Punta Cana.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "¿Samaná o Santo Domingo?",
+     "voz": "¡Hola! Tienes un día libre. ¿Naturaleza o historia? Te ayudo a decidir."
+    },
+    {
+     "escena": "cascada",
+     "titulo": "Samaná",
+     "texto": "Cascada, pueblo y playa",
+     "voz": "Samaná es naturaleza: el Salto El Limón, el pueblo y la playa de Cayo Levantado."
+    },
+    {
+     "escena": "ciudad",
+     "titulo": "Santo Domingo",
+     "texto": "Historia y ciudad",
+     "voz": "Santo Domingo es historia: Los Tres Ojos y la Zona Colonial, con la Catedral y el Alcázar de Colón."
+    },
+    {
+     "escena": "camino",
+     "titulo": "¿Cuál cansa más?",
+     "texto": "Samaná es el día más largo",
+     "voz": "Samaná es el día más largo: sales temprano y vuelves de noche. A Santo Domingo son unas 2 horas de carretera."
+    },
+    {
+     "escena": "calendario",
+     "titulo": "¿Qué día salen?",
+     "texto": "Domingo: solo Santo Domingo",
+     "voz": "Y mira la fecha: el domingo solo sale Santo Domingo."
+    }
+   ]
+  },
+  "en": {
+   "verifica": [],
+   "caption": "Nature or history? 🌴🏛️ Two very different days out from Punta Cana.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Samaná or Santo Domingo?",
+     "voz": "Hi! You have a free day. Nature or history? Let me help you decide."
+    },
+    {
+     "escena": "cascada",
+     "titulo": "Samaná",
+     "texto": "Waterfall, town and beach",
+     "voz": "Samaná is nature: El Limón waterfall, the town, and the beach at Cayo Levantado."
+    },
+    {
+     "escena": "ciudad",
+     "titulo": "Santo Domingo",
+     "texto": "History and city",
+     "voz": "Santo Domingo is history: Los Tres Ojos and the Colonial Zone, with the Cathedral and the Alcázar."
+    },
+    {
+     "escena": "camino",
+     "titulo": "Which day is longer?",
+     "texto": "Samaná is the longest",
+     "voz": "Samaná is the longest day: you leave early and come back in the evening. Santo Domingo is about 2 hours away by road."
+    },
+    {
+     "escena": "calendario",
+     "titulo": "Which days?",
+     "texto": "Sunday: only Santo Domingo",
+     "voz": "And check the date: on Sundays, only Santo Domingo runs."
+    }
+   ]
+  }
+ },
+ "guia-saona-o-catalina": {
+  "tour": "General",
+  "ruta": "/",
+  "tags": "#IslaSaona #IslaCatalina #PuntaCana #RepublicaDominicana",
+  "es": {
+   "verifica": [
+    "Parque Nacional Cotubanamá",
+    "110 km²",
+    "sale de lunes a viernes"
+   ],
+   "caption": "Isla Saona o Isla Catalina 🏝️ Una es playa y piscina natural; la otra, arrecifes. ¿Cuál es la tuya?",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "¿Saona o Catalina?",
+     "voz": "¡Hola! Dos islas, un solo día libre. ¿Isla Saona o Isla Catalina?"
+    },
+    {
+     "escena": "playa",
+     "titulo": "Isla Saona",
+     "texto": "Playa y piscina natural",
+     "voz": "Isla Saona es playa de palmeras y piscina natural. Es la grande: 110 kilómetros cuadrados, dentro de un parque nacional."
+    },
+    {
+     "escena": "arrecife",
+     "titulo": "Isla Catalina",
+     "texto": "Arrecifes y peces",
+     "voz": "Isla Catalina es más pequeña, y se elige por sus arrecifes. Si quieres ver peces, es la tuya."
+    },
+    {
+     "escena": "calendario",
+     "titulo": "¿Qué día vas?",
+     "texto": "Catalina, de lunes a viernes",
+     "voz": "Mira también la fecha: Saona sale todos los días, y Catalina, de lunes a viernes."
+    }
+   ]
+  },
+  "en": {
+   "verifica": [],
+   "caption": "Saona Island or Catalina Island 🏝️ One is beach and natural pool; the other, reefs. Which one is yours?",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Saona or Catalina?",
+     "voz": "Hi! Two islands and just one free day. Saona Island or Catalina Island?"
+    },
+    {
+     "escena": "playa",
+     "titulo": "Saona Island",
+     "texto": "Beach and natural pool",
+     "voz": "Saona Island is palm beaches and a natural pool. It is the big one: 110 square kilometers, inside a national park."
+    },
+    {
+     "escena": "arrecife",
+     "titulo": "Catalina Island",
+     "texto": "Reefs and fish",
+     "voz": "Catalina Island is smaller, and people choose it for its reefs. If you want to see fish, this is yours."
+    },
+    {
+     "escena": "calendario",
+     "titulo": "Which day?",
+     "texto": "Catalina: Monday to Friday",
+     "voz": "Check the date too: Saona runs every day, and Catalina, Monday to Friday."
+    }
+   ]
+  }
+ },
+ "guia-snorkel-en-punta-cana-catalina-o-saona-vip": {
+  "tour": "General",
+  "ruta": "/",
+  "tags": "#Snorkel #IslaCatalina #SaonaVIP #PuntaCana",
+  "es": {
+   "verifica": [
+    "empieza en Catuano",
+    "no apoyes los pies en el coral",
+    "algunos ingredientes dañan a los corales"
+   ],
+   "caption": "¿Dónde hacer snorkel saliendo de Punta Cana? 🤿 Isla Catalina o Saona VIP: en qué se diferencian.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "¿Dónde hacer snorkel?",
+     "voz": "¡Hola! ¿Buscas dónde hacer snorkel cerca de Punta Cana? Tienes dos buenas opciones."
+    },
+    {
+     "escena": "arrecife",
+     "titulo": "Isla Catalina",
+     "texto": "Arrecifes y peces",
+     "voz": "En Isla Catalina, la parada es en los arrecifes. Elígela si lo que quieres es ver peces."
+    },
+    {
+     "escena": "arrecife",
+     "titulo": "Saona VIP",
+     "texto": "Snorkel y cuatro playas",
+     "voz": "En Saona VIP empiezas con snorkel en Catuano, y después visitas cuatro playas."
+    },
+    {
+     "escena": "arrecife",
+     "titulo": "Cuida el arrecife",
+     "texto": "No pises el coral",
+     "voz": "En el agua, flota tranquilo y no apoyes los pies en el coral: está vivo, y se daña."
+    },
+    {
+     "escena": "arrecife",
+     "titulo": "Mira tu protector solar",
+     "texto": "Algunos dañan el coral",
+     "voz": "Y mira la etiqueta de tu protector solar: algunos ingredientes dañan los arrecifes."
+    }
+   ]
+  },
+  "en": {
+   "verifica": [],
+   "caption": "Where can you snorkel from Punta Cana? 🤿 Catalina Island or Saona VIP: how they differ.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Where to snorkel?",
+     "voz": "Hi! Looking for a place to snorkel near Punta Cana? You have two good options."
+    },
+    {
+     "escena": "arrecife",
+     "titulo": "Catalina Island",
+     "texto": "Reefs and fish",
+     "voz": "At Catalina Island, the stop is at the reefs. Choose it if you want to see fish."
+    },
+    {
+     "escena": "arrecife",
+     "titulo": "Saona VIP",
+     "texto": "Snorkeling and four beaches",
+     "voz": "On Saona VIP you start by snorkeling at Catuano, and then you visit four beaches."
+    },
+    {
+     "escena": "arrecife",
+     "titulo": "Look after the reef",
+     "texto": "Do not step on the coral",
+     "voz": "In the water, float calmly and do not stand on the coral: it is alive, and it gets damaged."
+    },
+    {
+     "escena": "arrecife",
+     "titulo": "Check your sunscreen",
+     "texto": "Some harm the coral",
+     "voz": "And check the label of your sunscreen: some ingredients harm the reefs."
+    }
+   ]
+  }
+ }
+}

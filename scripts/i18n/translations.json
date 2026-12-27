@@ -15000,6 +15000,293 @@
       "pt": "Não. Para fazer snorkel em Saona, a opção é Saona VIP, que para em Catuano.",
       "it": "No. Per fare snorkeling a Saona l’opzione è Saona VIP, che si ferma a Catuano.",
       "de": "Nein. Zum Schnorcheln bei Saona ist Saona VIP die richtige Wahl, mit Stopp in Catuano."
+    },
+    "Saona y Catalina, lado a lado": {
+      "en": "Saona and Catalina side by side",
+      "fr": "Saona et Catalina côte à côte",
+      "pt": "Saona e Catalina lado a lado",
+      "it": "Saona e Catalina a confronto",
+      "de": "Saona und Catalina im Vergleich"
+    },
+    "Qué cambia entre las dos excursiones": {
+      "en": "What changes between the two excursions",
+      "fr": "Ce qui change entre les deux excursions",
+      "pt": "O que muda entre os dois passeios",
+      "it": "Che cosa cambia tra le due escursioni",
+      "de": "Was die beiden Ausflüge unterscheidet"
+    },
+    "Dónde se embarca": {
+      "en": "Where you board",
+      "fr": "Lieu d’embarquement",
+      "pt": "Onde se embarca",
+      "it": "Dove ci si imbarca",
+      "de": "Abfahrtshafen"
+    },
+    "Parada en el agua": {
+      "en": "Stop in the water",
+      "fr": "Arrêt dans l’eau",
+      "pt": "Parada na água",
+      "it": "Sosta in acqua",
+      "de": "Badestopp"
+    },
+    "Piscina natural, para bañarse": {
+      "en": "Natural pool, for a swim",
+      "fr": "Piscine naturelle, pour se baigner",
+      "pt": "Piscina natural, para tomar banho",
+      "it": "Piscina naturale, per fare il bagno",
+      "de": "Naturpool zum Baden"
+    },
+    "Arrecifes, para hacer snorkeling": {
+      "en": "Reefs, for snorkelling",
+      "fr": "Récifs, pour le snorkeling",
+      "pt": "Recifes, para fazer snorkel",
+      "it": "Barriera corallina, per lo snorkeling",
+      "de": "Riffe zum Schnorcheln"
+    },
+    "De regreso en tierra": {
+      "en": "Back on land",
+      "fr": "Retour à terre",
+      "pt": "De volta à terra",
+      "it": "Rientro a terra",
+      "de": "Zurück an Land"
+    },
+    "Entre las 4:30 y las 5:30 p. m.": {
+      "en": "Between 4:30 and 5:30 p.m.",
+      "fr": "Entre 16 h 30 et 17 h 30",
+      "pt": "Entre 16h30 e 17h30",
+      "it": "Tra le 16:30 e le 17:30",
+      "de": "Zwischen 16:30 und 17:30 Uhr"
+    },
+    "Entre las 4:00 y las 4:30 p. m.": {
+      "en": "Between 4:00 and 4:30 p.m.",
+      "fr": "Entre 16 h et 16 h 30",
+      "pt": "Entre 16h e 16h30",
+      "it": "Tra le 16:00 e le 16:30",
+      "de": "Zwischen 16:00 und 16:30 Uhr"
+    },
+    "¿Cómo es cada isla?": {
+      "en": "What is each island like?",
+      "fr": "À quoi ressemble chaque île ?",
+      "pt": "Como é cada ilha?",
+      "it": "Com’è ciascuna isola?",
+      "de": "Wie ist jede Insel?"
+    },
+    "Isla Saona es la más grande: 110 km² dentro del Parque Nacional Cotubanamá. Tiene arena blanca, cocoteros y un solo pueblo, Mano Juan. También es el lugar más importante del país para el anidamiento de tortugas marinas, según el": {
+      "en": "Saona is the bigger one: 110 km² inside Cotubanamá National Park. It has white sand, coconut palms and a single village, Mano Juan. It is also the country’s most important nesting site for sea turtles, according to the",
+      "fr": "Saona est la plus grande : 110 km² au sein du parc national Cotubanamá. On y trouve du sable blanc, des cocotiers et un seul village, Mano Juan. C’est aussi le site de ponte de tortues marines le plus important du pays, selon le",
+      "pt": "Saona é a maior: 110 km² dentro do Parque Nacional Cotubanamá. Tem areia branca, coqueiros e um único povoado, Mano Juan. É também o lugar mais importante do país para a desova de tartarugas marinhas, segundo o",
+      "it": "Saona è la più grande: 110 km² all’interno del Parco Nazionale Cotubanamá. Ha sabbia bianca, palme da cocco e un solo villaggio, Mano Juan. È anche il sito di nidificazione delle tartarughe marine più importante del Paese, secondo il",
+      "de": "Saona ist die größere Insel: 110 km² im Nationalpark Cotubanamá. Es gibt weißen Sand, Kokospalmen und ein einziges Dorf, Mano Juan. Laut dem"
+    },
+    ". La excursión clásica va a la playa y a la piscina natural; el pueblo se visita en": {
+      "en": ". The classic excursion goes to the beach and the natural pool; the village is part of",
+      "fr": ". L’excursion classique va à la plage et à la piscine naturelle ; le village se visite avec",
+      "pt": ". O passeio clássico vai à praia e à piscina natural; o povoado é visitado na",
+      "it": ". L’escursione classica va in spiaggia e alla piscina naturale; il villaggio si visita con",
+      "de": " ist sie auch der wichtigste Nistplatz des Landes für Meeresschildkröten. Der klassische Ausflug führt zum Strand und zum Naturpool; das Dorf besuchen Sie mit"
+    },
+    "Isla Catalina está frente a La Romana. Turismo la describe con arena blanca muy fina y aguas tranquilas, y la recomienda para bucear y hacer snorkeling: allí están La Pared, un lugar de buceo que pasa de los 30 metros de profundidad, y El Acuario. Nuestra parada es de snorkeling, no de buceo. Más información en la": {
+      "en": "Catalina lies off La Romana. The tourism office describes it as having powder-fine white sand and calm water, and recommends it for diving and snorkelling: this is where you find The Wall, a dive site more than 30 metres deep, and The Aquarium. Our stop is for snorkelling, not diving. More information on the",
+      "fr": "Catalina se trouve face à La Romana. L’office du tourisme évoque un sable blanc très fin et des eaux calmes, et la conseille pour la plongée et le snorkeling : c’est là que se trouvent The Wall, un site de plongée de plus de 30 mètres de profondeur, et The Aquarium. Notre arrêt est prévu pour le snorkeling, pas pour la plongée. Plus d’informations sur la",
+      "pt": "Catalina fica em frente a La Romana. O Turismo a descreve com areia branca muito fina e águas calmas, e a recomenda para mergulho e snorkel: ali estão The Wall, um ponto de mergulho com mais de 30 metros de profundidade, e The Aquarium. A nossa parada é de snorkel, não de mergulho com cilindro. Mais informações na",
+      "it": "Catalina si trova di fronte a La Romana. L’ente del turismo la descrive con sabbia bianca finissima e acque calme, e la consiglia per immersioni e snorkeling: qui si trovano The Wall, un sito d’immersione profondo più di 30 metri, e The Aquarium. La nostra sosta è per lo snorkeling, non per le immersioni. Maggiori informazioni sulla",
+      "de": "Catalina liegt vor La Romana. Das Tourismusamt beschreibt feinen weißen Sand und ruhiges Wasser und empfiehlt die Insel zum Tauchen und Schnorcheln: Hier liegen The Wall, ein über 30 Meter tiefer Tauchplatz, und The Aquarium. Unser Stopp ist zum Schnorcheln, nicht zum Tauchen. Mehr dazu auf der"
+    },
+    "página oficial de Isla Catalina": {
+      "en": "official Catalina Island page",
+      "fr": "page officielle de l’île Catalina",
+      "pt": "página oficial da Ilha Catalina",
+      "it": "pagina ufficiale di Isola Catalina",
+      "de": "offiziellen Seite der Insel Catalina"
+    },
+    "¿Se pueden visitar las dos islas en el mismo viaje?": {
+      "en": "Can you visit both islands on the same trip?",
+      "fr": "Peut-on visiter les deux îles pendant le même séjour ?",
+      "pt": "Dá para visitar as duas ilhas na mesma viagem?",
+      "it": "Si possono visitare entrambe le isole nello stesso viaggio?",
+      "de": "Kann man beide Inseln auf derselben Reise besuchen?"
+    },
+    "Sí, en días distintos, porque cada una ocupa el día completo. Pon Catalina entre semana, que es cuando sale, y deja Saona para cualquier otro día.": {
+      "en": "Yes, on different days, because each one takes the whole day. Do Catalina on a weekday, which is when it runs, and leave Saona for any other day.",
+      "fr": "Oui, sur des jours différents, car chacune prend la journée entière. Prévoyez Catalina en semaine, quand elle est proposée, et gardez Saona pour un autre jour.",
+      "pt": "Sim, em dias diferentes, porque cada uma ocupa o dia inteiro. Deixe Catalina para um dia de semana, que é quando sai, e Saona para qualquer outro dia.",
+      "it": "Sì, in giorni diversi, perché ognuna occupa l’intera giornata. Scegli Catalina in un giorno feriale, quando parte, e lascia Saona per un altro giorno.",
+      "de": "Ja, an verschiedenen Tagen, denn jeder Ausflug dauert den ganzen Tag. Planen Sie Catalina unter der Woche ein, dann findet der Ausflug statt, und Saona an einem beliebigen anderen Tag."
+    },
+    "¿Qué excursión va mejor según la edad?": {
+      "en": "Which excursion suits each age?",
+      "fr": "Quelle excursion selon l’âge ?",
+      "pt": "Qual passeio combina com cada idade?",
+      "it": "Quale escursione in base all’età?",
+      "de": "Welcher Ausflug passt zu welchem Alter?"
+    },
+    "Todas, también bebés": {
+      "en": "All ages, babies too",
+      "fr": "Tous, bébés compris",
+      "pt": "Todas, também bebês",
+      "it": "Tutte, anche neonati",
+      "de": "Jedes Alter, auch Babys"
+    },
+    "Hay chalecos salvavidas para todos y una parada en la piscina natural.": {
+      "en": "There are life jackets for everyone and a stop at the natural pool.",
+      "fr": "Il y a des gilets de sauvetage pour tous et un arrêt à la piscine naturelle.",
+      "pt": "Há coletes salva-vidas para todos e uma parada na piscina natural.",
+      "it": "Ci sono giubbotti di salvataggio per tutti e una sosta alla piscina naturale.",
+      "de": "Es gibt Schwimmwesten für alle und einen Stopp am Naturpool."
+    },
+    "Niños que ya caminan bien": {
+      "en": "Children who walk well",
+      "fr": "Enfants qui marchent bien",
+      "pt": "Crianças que já caminham bem",
+      "it": "Bambini che camminano bene",
+      "de": "Kinder, die gut zu Fuß sind"
+    },
+    "Hay escaleras en Los Tres Ojos y un paseo a pie por la Zona Colonial.": {
+      "en": "There are stairs at Los Tres Ojos and a walk through the Colonial Zone.",
+      "fr": "Il y a des escaliers à Los Tres Ojos et une balade à pied dans la zone coloniale.",
+      "pt": "Há escadas em Los Tres Ojos e um passeio a pé pela Zona Colonial.",
+      "it": "Ci sono scale a Los Tres Ojos e una passeggiata nella Zona Coloniale.",
+      "de": "Es gibt Treppen in Los Tres Ojos und einen Spaziergang durch die Kolonialzone."
+    },
+    "Niños que aguantan un día largo": {
+      "en": "Children who can handle a long day",
+      "fr": "Enfants qui supportent une longue journée",
+      "pt": "Crianças que aguentam um dia longo",
+      "it": "Bambini che reggono una giornata lunga",
+      "de": "Kinder, die einen langen Tag durchhalten"
+    },
+    "Se sale alrededor de las 6:30 a. m. y se vuelve entre las 6:30 y las 7:30 p. m.": {
+      "en": "You leave around 6:30 a.m. and return between 6:30 and 7:30 p.m.",
+      "fr": "Départ vers 6 h 30 et retour entre 18 h 30 et 19 h 30.",
+      "pt": "A saída é por volta das 6h30 e a volta, entre 18h30 e 19h30.",
+      "it": "Si parte verso le 6:30 e si torna tra le 18:30 e le 19:30.",
+      "de": "Abfahrt gegen 6:30 Uhr, Rückkehr zwischen 18:30 und 19:30 Uhr."
+    },
+    "Todas, como pasajeros": {
+      "en": "All ages, as passengers",
+      "fr": "Tous, comme passagers",
+      "pt": "Todas, como passageiros",
+      "it": "Tutte, come passeggeri",
+      "de": "Jedes Alter, als Mitfahrer"
+    },
+    "Los bebés van en un buggy de 4 asientos, atrás y con un adulto.": {
+      "en": "Babies ride in a 4-seat buggy, in the back and with an adult.",
+      "fr": "Les bébés voyagent dans un buggy à 4 places, à l’arrière et avec un adulte.",
+      "pt": "Os bebês vão em um buggy de 4 lugares, atrás e com um adulto.",
+      "it": "I neonati viaggiano su un buggy a 4 posti, dietro e con un adulto.",
+      "de": "Babys fahren in einem 4-Sitzer-Buggy mit, hinten und mit einem Erwachsenen."
+    },
+    "Desde 11 años": {
+      "en": "From age 11",
+      "fr": "À partir de 11 ans",
+      "pt": "A partir de 11 anos",
+      "it": "Da 11 anni",
+      "de": "Ab 11 Jahren"
+    },
+    "Con un adulto responsable; para conducir, 16 años.": {
+      "en": "With a responsible adult; to drive, age 16.",
+      "fr": "Avec un adulte responsable ; pour conduire, 16 ans.",
+      "pt": "Com um adulto responsável; para pilotar, 16 anos.",
+      "it": "Con un adulto responsabile; per guidare, 16 anni.",
+      "de": "Mit einem verantwortlichen Erwachsenen; zum Fahren ab 16 Jahren."
+    },
+    "Desde 1.30 m de estatura": {
+      "en": "From 1.30 m tall",
+      "fr": "À partir de 1,30 m",
+      "pt": "A partir de 1,30 m de altura",
+      "it": "Da 1,30 m di altezza",
+      "de": "Ab 1,30 m Körpergröße"
+    },
+    "Seis líneas; la última termina en el agua.": {
+      "en": "Six lines; the last one ends in the water.",
+      "fr": "Six tyroliennes ; la dernière se termine dans l’eau.",
+      "pt": "Seis linhas; a última termina na água.",
+      "it": "Sei linee; l’ultima finisce in acqua.",
+      "de": "Sechs Seilrutschen; die letzte endet im Wasser."
+    },
+    "Edades y lo que conviene saber": {
+      "en": "Ages and what to know",
+      "fr": "Âges et informations utiles",
+      "pt": "Idades e o que convém saber",
+      "it": "Età e cose da sapere",
+      "de": "Alter und Wissenswertes"
+    },
+    "Edad": {
+      "en": "Age",
+      "fr": "Âge",
+      "pt": "Idade",
+      "it": "Età",
+      "de": "Alter"
+    },
+    "Ten en cuenta": {
+      "en": "Good to know",
+      "fr": "À savoir",
+      "pt": "Tenha em conta",
+      "it": "Da sapere",
+      "de": "Gut zu wissen"
+    },
+    "¿Qué lugares recomiendan las fuentes oficiales?": {
+      "en": "What do official sources recommend?",
+      "fr": "Que recommandent les sources officielles ?",
+      "pt": "O que recomendam as fontes oficiais?",
+      "it": "Che cosa consigliano le fonti ufficiali?",
+      "de": "Was empfehlen offizielle Quellen?"
+    },
+    "Cabeza de Toro": {
+      "en": "Cabeza de Toro",
+      "fr": "Cabeza de Toro",
+      "pt": "Cabeza de Toro",
+      "it": "Cabeza de Toro",
+      "de": "Cabeza de Toro"
+    },
+    ", en Punta Cana, es la playa que Turismo señala para familias. Puedes ir por tu cuenta un día sin excursión.": {
+      "en": ", in Punta Cana, is the beach the tourism office points to for families. You can go on your own on a day without an excursion.",
+      "fr": ", à Punta Cana, est la plage que l’office du tourisme conseille aux familles. Vous pouvez y aller par vos propres moyens un jour sans excursion.",
+      "pt": ", em Punta Cana, é a praia que o Turismo indica para famílias. Você pode ir por conta própria em um dia sem passeio.",
+      "it": ", a Punta Cana, è la spiaggia che l’ente del turismo indica per le famiglie. Puoi andarci per conto tuo in un giorno senza escursioni.",
+      "de": " in Punta Cana ist der Strand, den das Tourismusamt Familien empfiehlt. Sie können ihn an einem Tag ohne Ausflug auf eigene Faust besuchen."
+    },
+    "La Zona Colonial de Santo Domingo": {
+      "en": "The Colonial City of Santo Domingo",
+      "fr": "La zone coloniale de Saint-Domingue",
+      "pt": "A Zona Colonial de Santo Domingo",
+      "it": "La Zona Coloniale di Santo Domingo",
+      "de": "Die Kolonialzone von Santo Domingo"
+    },
+    "figura en el portal de Turismo entre las actividades para familias, con aguas tranquilas y arena muy fina.": {
+      "en": "is listed on the tourism website among its family-friendly activities, with calm water and very fine sand.",
+      "fr": "figure sur le portail du tourisme parmi les activités pour les familles, avec des eaux calmes et un sable très fin.",
+      "pt": "aparece no portal do Turismo entre as atividades para famílias, com águas calmas e areia muito fina.",
+      "it": "compare sul portale del turismo tra le attività per famiglie, con acque calme e sabbia finissima.",
+      "de": "steht auf dem Tourismusportal unter den Aktivitäten für Familien, mit ruhigem Wasser und sehr feinem Sand."
+    },
+    "es Patrimonio Mundial de la Unesco: una buena excursión para niños que ya estudian historia.": {
+      "en": "is a UNESCO World Heritage site: a good outing for children who are already learning history.",
+      "fr": "est inscrite au patrimoine mondial de l’Unesco : une belle sortie pour les enfants qui étudient déjà l’histoire.",
+      "pt": "é Patrimônio Mundial da Unesco: um bom passeio para crianças que já estudam história.",
+      "it": "è Patrimonio Mondiale dell’Unesco: una bella gita per i bambini che già studiano storia.",
+      "de": "ist Unesco-Welterbe: ein guter Ausflug für Kinder, die schon Geschichte in der Schule haben."
+    },
+    "Jet ski": {
+      "en": "Jet ski",
+      "fr": "Jet-ski",
+      "pt": "Jet ski",
+      "it": "Moto d’acqua",
+      "de": "Jetski"
+    },
+    "portal oficial de Turismo dominicano": {
+      "en": "official Dominican tourism website",
+      "fr": "portail officiel du tourisme dominicain",
+      "pt": "portal oficial do Turismo dominicano",
+      "it": "portale ufficiale del turismo dominicano",
+      "de": "offiziellen dominikanischen Tourismusportal"
+    },
+    "La playa de Isla Catalina": {
+      "en": "The beach on Catalina Island",
+      "fr": "La plage de l’île Catalina",
+      "pt": "A praia da Ilha Catalina",
+      "it": "La spiaggia di Isola Catalina",
+      "de": "Der Strand der Insel Catalina"
     }
   },
   "dynamic": {

@@ -38,7 +38,7 @@ jobs:
             python3 scripts/devcore.py refresh; python3 scripts/devcore.py check
             git add -A
             # Solo puede tocar guías, traducciones, sitemap, cola y la memoria del proyecto.
-            MAL=$(git diff --cached --name-only | grep -vE '^((en|fr|pt|it|de)/)?gui(a-[a-z0-9-]+|as)\.html$|^sitemap\.xml$|^scripts/(guias/cola/|i18n/(translations|publicaciones)\.json$)|^\.devcore/' || true)
+            MAL=$(git diff --cached --name-only | grep -vE '^((en|fr|pt|it|de)/)?gui(a-[a-z0-9-]+|as)\.html$|^sitemap\.xml$|^scripts/(guias/(cola/|precios\.json$)|video/guias\.json$|i18n/(translations|publicaciones)\.json$)|^\.devcore/' || true)
             [ -z "$MAL" ] || { echo "::error::Cambios imprevistos: $MAL"; jq '.estado="error"|.ruta=null|.titulo="Hoy no salió ninguna guía"|.motivo="La comprobación encontró cambios imprevistos en otras páginas y se detuvo."' estado.json > e && mv e estado.json; exit 0; }
             git commit -qm "Guía del día: $(jq -r .titulo estado.json)"
             if git push -q origin "HEAD:$GITHUB_REF_NAME"; then echo "SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"; exit 0; fi

@@ -158,6 +158,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/estilos/ganchos.json` — Ganchos de los videos por excursión: pregunta y fotos
 - `scripts/video/estilos/retoque.py` — Retoque a medida de cada foto
 - `scripts/video/excursiones.json` — Textos de los videos de excursiones
+- `scripts/video/guias.json`
 - `scripts/video/guiones.py` — Guiones de los videos: excursiones y preguntas frecuentes
 - `scripts/video/motor.js` — Dibujos animados y la cotorra Bedi
 - `scripts/video/musica.py` — Música y efectos originales, sintetizados aquí
@@ -167,6 +168,8 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 
 - `scripts/devcore.py` — Contexto incremental, validación y publicación de un snapshot DEV CORE. Solo stdlib.
 - `scripts/guias/README.md` — Cola de guías
+- `scripts/guias/precios.json`
+- `scripts/guias/precios.py` — Las guías publicadas siguen los precios de las fichas (orden del propietario, 27-dic-2026).
 - `scripts/guias/publicar.py` — Cola de guías
 - `scripts/i18n/build.py` — Build reviewed static localized pages and UI scripts from the Spanish source.
 - `scripts/i18n/publicaciones.json` — Fecha en que salió cada guía
@@ -183,6 +186,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `.github/workflows/devcore-sync.yml` — DEV CORE · copia al panel: Tras cada cambio en main, el servidor lee GitHub y pone al día la copia del panel y del bot.
 - `.github/workflows/devcore.yml` — DEV CORE · validación incremental
 - `.github/workflows/guias.yml` — Guía del día: Cada mañana publica la siguiente guía de la cola (scripts/guias/cola), sin IA ni credenciales: pone los precios
+- `.github/workflows/precios-guias.yml` — Precios de las guías: Cuando cambia el precio de una ficha, lo cambia solo en las guías que lo dicen, en los seis idiomas. Sin IA ni credenciales.
 - `.github/workflows/revision-botones.yml` — Revisión diaria de botones: Recorre la web publicada como un cliente. Deja el resultado en la publicación «revision-diaria»;
 - `.github/workflows/seguridad.yml` — Seguridad · llaves a la vista: El repositorio es público: en cada cambio y cada lunes se busca si se coló alguna llave o contraseña.
 - `.github/workflows/videos.yml` — Videos animados: Crea un video los lunes, miércoles y viernes y lo deja en la publicación «videos-animados».
@@ -230,7 +234,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 
 ## Pruebas
 
-avisos-rafaga.mjs · busquedas.mjs · canales.mjs · catalog.py · chofer.mjs · como-nos-encontro.mjs · competencia.mjs · competencia.sql · control-browser.py · control-telegram.mjs · control-ui.mjs · deno-shim.mjs · devcore-sync.mjs · devcore-telegram.mjs · devcore-ui.mjs · devcore.py · dolphin-ui.py · dolphin.mjs · dolphin.sql · embudo.mjs · facebook-boton-video.sql · formulario.py · growth-controller.ts · growth-optimizer.ts · growth.sql · growth_ui.py · guia.mjs · guias_cola.py · hotel-autocomplete.mjs · ia.mjs · indice.py · jetski.mjs · jetski.sql · llaves.py · maps.mjs · panel-permisos.mjs · parque.mjs · parque.py · parque.sql · partes-formulario.sql · payments.mjs · privadas-telegram.mjs · recibo.mjs · recibo.sql · resenas.mjs · reservas.sql · revision-reservas.mjs · saldo.mjs · salidas.py · saona-seo.py · saona-vip-payment-e2e.mjs · saona-vip-quote.mjs · saona-vip.py · seguridad-audit.mjs · seguridad-fuzz.mjs · seo-ai-branding.py · social-boton.mjs · social-creative.mjs · social-delivery.mjs · social-telegram.mjs · social-video.mjs · social.mjs · studio-panel.mjs · studio-ui.py · titular-bot.mjs · titular.mjs · titular.sql · ui.py · unicas.mjs · verificacion.mjs · verificacion.sql · videos_fotos.py · visitas.py
+avisos-rafaga.mjs · busquedas.mjs · canales.mjs · catalog.py · chofer.mjs · como-nos-encontro.mjs · competencia.mjs · competencia.sql · control-browser.py · control-telegram.mjs · control-ui.mjs · deno-shim.mjs · devcore-sync.mjs · devcore-telegram.mjs · devcore-ui.mjs · devcore.py · dolphin-ui.py · dolphin.mjs · dolphin.sql · embudo.mjs · facebook-boton-video.sql · formulario.py · growth-controller.ts · growth-optimizer.ts · growth.sql · growth_ui.py · guia.mjs · guias_cola.py · guias_precios.py · hotel-autocomplete.mjs · ia.mjs · indice.py · jetski.mjs · jetski.sql · llaves.py · maps.mjs · panel-permisos.mjs · parque.mjs · parque.py · parque.sql · partes-formulario.sql · payments.mjs · privadas-telegram.mjs · recibo.mjs · recibo.sql · resenas.mjs · reservas.sql · revision-reservas.mjs · saldo.mjs · salidas.py · saona-seo.py · saona-vip-payment-e2e.mjs · saona-vip-quote.mjs · saona-vip.py · seguridad-audit.mjs · seguridad-fuzz.mjs · seo-ai-branding.py · social-boton.mjs · social-creative.mjs · social-delivery.mjs · social-telegram.mjs · social-video.mjs · social.mjs · studio-panel.mjs · studio-ui.py · titular-bot.mjs · titular.mjs · titular.sql · ui.py · unicas.mjs · verificacion.mjs · verificacion.sql · videos_fotos.py · visitas.py
 
 ## Tablas de la base de datos
 

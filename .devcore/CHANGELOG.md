@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-27 · Guías y videos (orden del propietario): los precios de las guías publicadas se actualizan solos al cambiar una ficha (precios-guias.yml, seis idiomas); videos nuevos de jet ski, barco privado y uno por guía (20 guiones), con lo investigado; guías «Saona o Catalina» y «En familia» ampliadas con tablas y fuentes oficiales (Turismo, Unesco). Pruebas: tests/guias_precios.py, guias_cola.py, videos_fotos.py.
 - 2026-12-27 · Videos sin precios (orden del propietario): ni en la voz, ni en pantalla, ni en la descripción; guiones completados con datos publicados, preguntas sobre precios fuera de la lista y prueba que lo impide. Se rehacen los dos programados que lo decían (vehículos y Saona VIP en inglés).
 - 2026-12-27 · Guía del día publicada desde la cola: Snorkel en Punta Cana: dónde hacerlo y qué excursión elegir (/guia-snorkel-en-punta-cana-catalina-o-saona-vip). Búsqueda elegida: snorkel in punta cana. Quedan 0 preparadas.
 - 2026-12-27 · Delfines: el WhatsApp al cliente dice la hora de recogida del turno confirmado, pedido o propuesto (el correo ya la decía).

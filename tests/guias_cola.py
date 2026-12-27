@@ -43,6 +43,10 @@ def sin(d,g):g['textos'].pop(next(iter(g['textos'])));(d/'scripts/guias/cola/gui
 mala('traducción que falta: no sale','faltan traducciones',sin)
 d=base();mete(d,frase='misma');mete(d,'guia-prueba-dos',frase='Misma');e=corre(d);caso('tema repetido: no sale',e['estado']=='retenida' and 'repetido' in e['avisos'][0]);shutil.rmtree(d)
 d=base();mete(d,'guia-prueba-a',extra=' US$9',orden=1);mete(d,orden=2);e=corre(d);caso('si una falla, sale la siguiente y avisa',e['ruta']=='/guia-prueba-cola' and len(e['avisos'])==1);shutil.rmtree(d)
+ESC=[dict(escena='inicio',titulo='a',voz='Hola.')]+[dict(escena='playa',titulo='b',voz='Una playa.')]*3
+VID=dict(tour='General',ruta='/',tags='#a',es=dict(caption='c',verifica=['Prueba de cola'],escenas=ESC),en=dict(caption='c',verifica=[],escenas=ESC))
+d=base();(d/'scripts/video').mkdir(parents=True,exist_ok=True);(d/'scripts/video/guias.json').write_text('{}');mete(d,video=VID);e=corre(d);caso('la guía publicada deja su video y el origen de sus precios',e['estado']=='publicada' and 'guia-prueba-cola' in json.loads((d/'scripts/video/guias.json').read_text()) and json.loads((d/'scripts/guias/precios.json').read_text())['guia-prueba-cola']['precios']==['isla-saona:Adulto (9+ años)','lancha-privada:Grupo de 2 a 4 personas*2'] and not e['avisos']);shutil.rmtree(d)
+mala('video con precio: no sale','no puede decir precios',video={**VID,'en':{**VID['en'],'caption':'From US$9'}})
 d=base();mete(d);(d/'scripts/guias/PAUSA').write_text('');caso('en pausa no publica',corre(d)['estado']=='pausa');shutil.rmtree(d)
 # Web publicada distinta o revisión de reservas con fallo.
 d=base();real=(d/'isla-saona.html').read_text();ahora=P.datetime.datetime.now(P.datetime.timezone.utc).isoformat()

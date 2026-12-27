@@ -1,4 +1,4 @@
-"""Lista de videos: excursiones.json + las preguntas frecuentes publicadas en la web (así los datos siempre son los de la página)."""
+"""Lista de videos: excursiones.json, guias.json (un resumen de cada guía) y las preguntas frecuentes publicadas en la web (así los datos siempre son los de la página)."""
 import json,re,html,random
 from pathlib import Path
 aqui=Path(__file__).resolve().parent;web=aqui.parent.parent
@@ -47,7 +47,7 @@ def trozos(s,m=150):
   if r and len(r[-1])+len(f)<m*.62 and r[-1][-1] in '.!?':r[-1]+=' '+f
   else:r.append(f)
  return [f.rstrip(';,') for f in r]
-def todos():
+def todos(cola=False):
  """{clave: guion}. Clave estable para el historial."""
  G={};E=json.loads((aqui/'excursiones.json').read_text());faq={l:preguntas(l) for l in ('es','en')}
  plano={l:' '.join(a+' '+b for a,b in faq[l]) for l in faq}
@@ -64,6 +64,22 @@ def todos():
     if e['escena'] not in ('inicio','cierre'):n+=1;e['n']=n
     esc.append(e)
    G[f'{k}-{l}']=dict(tipo='excursion',idioma=l,tour=v['tour'],ruta=v['ruta'],titulo=g['escenas'][0]['titulo'],caption=g['caption'],tags=v['tags'],escenas=esc)
+ # Un video por guía publicada, con lo que se investigó para escribirla.
+ L=[(k,v,web/(k+'.html')) for k,v in json.loads((aqui/'guias.json').read_text()).items() if k!='_']
+ # cola=True: también las guías que esperan su día (para probarlas antes).
+ if cola:L+=[(f.stem,json.loads(f.read_text())['video'],f.with_suffix('.html')) for f in sorted((web/'scripts/guias/cola').glob('*.json')) if 'video' in json.loads(f.read_text())]
+ for k,v,pag in L:
+  if not pag.exists():continue
+  dice=texto(re.sub(r'<(script|style)\b.*?</\1>',' ',pag.read_text(),flags=re.S))
+  if any(d not in dice for l in ('es','en') for d in v[l]['verifica']):continue
+  for l in ('es','en'):
+   g=v[l];n=0;esc=[]
+   for e in g['escenas']:
+    e=dict(e)
+    if e['escena']!='inicio':n+=1;e['n']=n
+    esc.append(e)
+   esc.append(dict(escena='cierre',titulo='¿Quieres saber más?' if l=='es' else 'Want to know more?',precio='Lee la guía' if l=='es' else 'Read the guide',voz='La guía completa está en Beditours.com. Si tienes dudas, escríbenos por WhatsApp.' if l=='es' else 'The full guide is at Beditours.com. If you have questions, message us on WhatsApp.'))
+   G['g-'+k.removeprefix('guia-')[:70]+'-'+l]=dict(tipo='guia',idioma=l,tour=v['tour'],ruta=v['ruta'],titulo=g['escenas'][0]['titulo'],caption=g['caption']+('\n📖 Guía completa: beditours.com/' if l=='es' else '\n📖 Full guide: beditours.com/en/')+k,tags=v['tags'],escenas=esc)
  if len(faq['es'])!=len(faq['en']):faq['en']=[]
  et={v['tour']:v['tags'] for k,v in E.items() if k!='_'}
  for i,(q,a) in enumerate(faq['es']):
@@ -82,16 +98,17 @@ def todos():
     escenas=[dict(escena='pregunta',titulo=Q,tema=chip,voz=voz)]+[dict(escena=tema[1],parrafo=t,voz=t,horas=0) for t in trozos(A)]+[dict(escena='cierre',titulo='¿Tienes otra pregunta?' if l=='es' else 'Any other questions?',precio='Escríbenos' if l=='es' else 'Message us',voz='Si tienes otra pregunta, escríbenos por WhatsApp. O reserva en Beditours.com.' if l=='es' else 'If you have another question, message us on WhatsApp. Or book at Beditours.com.')])
  return {k:g for k,g in G.items() if not con_precio(g)}
 def orden(G):
- """Una excursión y dos preguntas, alternando español e inglés. El mismo tema no sale seguido en los dos idiomas."""
- cola={}
+ """Excursión, guía, pregunta, alternando español e inglés. El mismo tema no sale seguido en los dos idiomas."""
+ T=('excursion','guia','pregunta');cola={}
  for l in ('es','en'):
-  ex=[k for k,g in G.items() if g['tipo']=='excursion' and g['idioma']==l];ex=ex if l=='es' else ex[4:]+ex[:4]
-  pr=sorted(k for k,g in G.items() if g['tipo']=='pregunta' and g['idioma']==l);random.Random(11 if l=='es' else 29).shuffle(pr);cola[l]={'excursion':ex,'pregunta':pr}
+  c={t:[k for k,g in G.items() if g['tipo']==t and g['idioma']==l] for t in T}
+  if l=='en':c['excursion']=c['excursion'][4:]+c['excursion'][:4];c['guia']=c['guia'][4:]+c['guia'][:4]
+  c['pregunta'].sort();random.Random(11 if l=='es' else 29).shuffle(c['pregunta']);cola[l]=c
  r=[];n=0
  while any(v for c in cola.values() for v in c.values()):
-  l=('es','en')[n%2];t='excursion' if n%3==0 else 'pregunta';n+=1
-  for a in ((l,t),(l,'pregunta'),(l,'excursion')):
-   if cola[a[0]][a[1]]:r.append(cola[a[0]][a[1]].pop(0));break
+  l=('es','en')[n%2];t=T[n%3];n+=1
+  for q in (t,*T):
+   if cola[l][q]:r.append(cola[l][q].pop(0));break
  return r
 def siguiente(usados):
  G=todos();o=orden(G);libres=[k for k in o if k not in usados]

@@ -74,6 +74,13 @@ def revisa(root,g):
  for c in C:
   p=c['pagina'].strip('/') or 'index';f=root/(p+'.html');paginas.setdefault(p,visible(f.read_text()) if f.exists() else '')
   pide(c['texto'] in paginas[p],f"la web ya no dice «{c['texto']}» en /{p}")
+ v=g.get('video')
+ if v:
+  pide(all(v.get(k) for k in('tour','ruta','tags','es','en')),'el video no está completo')
+  for l in('es','en'):
+   E=v[l].get('escenas',[]);pide(v[l].get('caption') and isinstance(v[l].get('verifica'),list) and 4<=len(E)<=7 and E[0]['escena']=='inicio' and all(x.get('voz') and x.get('titulo') for x in E),'el video necesita de 4 a 7 escenas con título y voz, empezando por «inicio»')
+  pide('{{' not in json.dumps(v) and not re.search(r'US\$|d[óo]lares|dollars',json.dumps(v,ensure_ascii=False)),'el video no puede decir precios')
+  pide(all(x in visible(g['html']) for x in v['es']['verifica']),'el video comprueba un texto que la guía no dice')
  base=' '.join([c['texto'] for c in C]+g.get('externos',[]))
  for m in re.finditer(r'\d{1,2}:\d\d|\d+ (?:horas?|minutos?)\b',visible(g['html'])):pide(m[0] in base,f'«{m[0]}» no está en la lista de datos que hay que comprobar')
 def pon(root,g,dia,d):
@@ -86,6 +93,14 @@ def pon(root,g,dia,d):
  tit=e(d.pon(g['titulo'],'es'));card=f'<article class="guide-card"><a href="{ruta}"><img src="{t["img"]}" alt="{e(t["alt"])}" loading="lazy" decoding="async" width="{t["width"]}" height="{t["height"]}"></a><h2><a href="{ruta}">{tit}</a></h2><p>{e(d.pon(t["texto"],"es"))}</p><a href="{ruta}">Leer guía</a></article>'
  (root/(s+'.html')).write_text(pagina);G.write_text(h.replace(fin,'</article>'+card+fin[len('</article>'):]))
  T.write_text(json.dumps(tr,ensure_ascii=False,indent=2));P.write_text(json.dumps([*reg,{'date':dia,'path':ruta}],ensure_ascii=False,separators=(',',':'))+'\n')
+ # De dónde sale cada precio, para que la guía los siga cuando cambien (precios.py).
+ M=root/'scripts/guias/precios.json';mapa=json.loads(M.read_text());cuerpo=re.sub(r'<script type="application/ld\+json">.*?</script>','',g['html'],flags=re.S)
+ lista=[f'{a}:{b}'+(f'*{n}' if n else '') for a,b,n in MARCA.findall(cuerpo)]
+ if lista:mapa[s]={'precios':lista}
+ M.write_text(json.dumps(mapa,ensure_ascii=False,indent=1)+'\n')
+ V=root/'scripts/video/guias.json'
+ if g.get('video') and V.exists():
+  q=json.loads(V.read_text());q[s]=g['video'];V.write_text(json.dumps(q,ensure_ascii=False,indent=1)+'\n')
  for x in('.html','.json'):(root/'scripts/guias/cola'/(s+x)).unlink()
 def construye(root):
  r=subprocess.run([sys.executable,'scripts/i18n/build.py'],cwd=root,capture_output=True,text=True);pide(r.returncode==0,'no se pudo construir la web: '+r.stderr[-200:])
@@ -115,7 +130,7 @@ def validar():
  d=copia(ROOT);D=Datos(d,'--sin-web' not in sys.argv);f=datetime.date.fromisoformat(hoy())+datetime.timedelta(days=400);mal=0
  try:
   for g in L:
-   try:pon(d,g,f.isoformat(),D);print('ok   ',g['slug']);f+=datetime.timedelta(days=1)
+   try:pide(g.get('video'),'falta el guion del video (campo «video», README.md)');pon(d,g,f.isoformat(),D);print('ok   ',g['slug']);f+=datetime.timedelta(days=1)
    except Retenida as e:mal+=1;print('FALLA',g['slug'],'·',e)
   try:construye(d);print('web y catálogo correctos')
   except Retenida as e:mal+=1;print('FALLA',e)
@@ -135,6 +150,9 @@ def publicar():
    finally:shutil.rmtree(c)
    pon(ROOT,g,dia,D);construye(ROOT);e.update(estado='publicada',titulo=D.pon(g['titulo'],'es'),ruta='/'+g['slug'],motivo=g['motivo'],frase=g['frase']);break
  e['quedan']=len(cola(ROOT))
+ try:
+  import precios;e['avisos']+=['Precios de '+x for x in precios.cambios(ROOT,precios.Precios(ROOT,False))[1]]
+ except Exception as x:e['avisos'].append('No se pudieron revisar los precios de las guías ('+type(x).__name__+')')
  if e['estado']=='publicada':
   p=ROOT/'.devcore/CHANGELOG.md';s=p.read_text();i=s.index('\n- ')+1
   p.write_text(s[:i]+f"- {dia} · Guía del día publicada desde la cola: {e['titulo']} ({e['ruta']}). Búsqueda elegida: {e['frase']}. Quedan {e['quedan']} preparadas.\n"+s[i:]);lista(ROOT,dia)
