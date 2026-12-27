@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-27T07:06:59-04:00
+- Fecha: 2026-12-27T07:49:57-04:00
 - Rama: main
-- Último commit base verificado: `175f7d3500b3105c476a505918fd68b57be94b73` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Guía del día publicada desde la cola: Snorkel en Punta Cana: dónde hacerlo y qué excursión elegir (/guia-snorkel-en-punta-cana-catalina-o-saona-vip). Búsqueda elegida: snorkel in punta cana. Quedan 0 preparadas.
+- Último commit base verificado: `8cb4702d244c76a81c8354f0f3da047331a6d108` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Videos sin precios (orden del propietario): ni en la voz, ni en pantalla, ni en la descripción; guiones completados con datos publicados, preguntas sobre precios fuera de la lista y prueba que lo impide. Se rehacen los dos programados que lo decían (vehículos y Saona VIP en inglés).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/GUIAS_SEMANA.md, de/guias.html, en/guias.html, fr/guias.html, guias.html, it/guias.html, pt/guias.html, scripts/guias/cola/guia-snorkel-en-punta-cana-catalina-o-saona-vip.html, scripts/guias/cola/guia-snorkel-en-punta-cana-catalina-o-saona-vip.json, scripts/i18n/publicaciones.json, scripts/i18n/translations.json, sitemap.xml, de/guia-snorkel-en-punta-cana-catalina-o-saona-vip.html, en/guia-snorkel-en-punta-cana-catalina-o-saona-vip.html, … y 4 más
-- Avances anteriores: Delfines: el WhatsApp al cliente dice la hora de recogida del turno confirmado, pedido o propuesto (el correo ya la decía). | Adventure Park: el correo y el WhatsApp al cliente dicen la hora exacta de recogida cuando el hotel está en la hoja del parque. | Adventure Park: la lista de hoteles solo tiene los 96 de la hoja del parque, por orden del propietario (se quitaron 10 de Bayahibe sin hora). Las demás excursi…
+- Archivos modificados: .devcore/CHANGELOG.md, scripts/video/SOLICITUD, scripts/video/estilos/TENDENCIAS.md, scripts/video/excursiones.json, scripts/video/guiones.py, tests/videos_fotos.py
+- Avances anteriores: Guía del día publicada desde la cola: Snorkel en Punta Cana: dónde hacerlo y qué excursión elegir (/guia-snorkel-en-punta-cana-catalina-o-saona-vip). Búsqueda… | Delfines: el WhatsApp al cliente dice la hora de recogida del turno confirmado, pedido o propuesto (el correo ya la decía). | Adventure Park: el correo y el WhatsApp al cliente dicen la hora exacta de recogida cuando el hotel está en la hoja del parque.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

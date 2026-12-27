@@ -1,10 +1,16 @@
-"""Comprueba que ningún guion de video enseña una foto de otra cosa.  python3 tests/videos_fotos.py [-v]"""
+"""Comprueba que ningún guion de video enseña una foto de otra cosa ni dice un precio.  python3 tests/videos_fotos.py [-v]"""
 import sys;from pathlib import Path
 R=Path(__file__).resolve().parent.parent;sys.path[:0]=[str(R/'scripts/video'),str(R/'scripts/video/estilos')]
 import guiones,elegir,fotos,json
 mal=[f'no existe {f}' for f in fotos.CAT if not (R/f).exists()];n=0
 for g in json.loads((R/'scripts/video/estilos/ganchos.json').read_text()).values():
  for t in g['textos']:mal+=[f'gancho sin catalogar: {f}' for f in t['fotos'] if f not in fotos.CAT]
+crudo=json.loads((R/'scripts/video/excursiones.json').read_text())
+for k,v in crudo.items():
+ for l in ('es','en') if k!='_' else ():
+  if guiones.con_precio(dict(v[l],titulo='')):mal.append(f'{k}-{l}: el guion dice un precio')
+for g in json.loads((R/'scripts/video/estilos/ganchos.json').read_text()).values():
+ if guiones.PRECIO.search(json.dumps(g,ensure_ascii=False)):mal.append('gancho con precio')
 G=guiones.todos()
 for k,g in G.items():
  sp={'escenas':[dict(e) for e in g['escenas']]};elegir.vestir(sp,g,elegir.elegir(k,G))

@@ -29,6 +29,13 @@ def texto(s):return re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>','',s))).str
 def preguntas(l):
  s=(web/('en/' if l=='en' else '')/'guia-preguntas-frecuentes.html').read_text()
  return [(texto(a),texto(b)) for a,b in re.findall(r'<h3>(.*?)</h3>\s*<p>(.*?)</p>',s,re.S)]
+PRECIO=re.compile(r'US\$|RD\$|\$\s*\d|\d\s*(?:d[oó]lares|dollars|pesos|USD|DOP)\b',re.I)
+def sin_precios(q,a):
+ """Los videos no dicen precios (propietario, 27-dic-2026). Quita las frases con un importe; None si la pregunta es sobre el precio."""
+ if PRECIO.search(q) or re.search(r'cu[aá]nto cuesta|precio|how much|price',q,re.I):return None
+ return ' '.join(f for f in re.split(r'(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡0-9])',a) if not PRECIO.search(f))
+def con_precio(g):
+ return bool(PRECIO.search(' '.join([g['titulo'],g['caption'],*(str(v) for e in g['escenas'] for v in e.values())])))
 def trozos(s,m=150):
  """Frases completas; junta las cortas y parte las largas en un punto y coma o en una coma."""
  fr=re.split(r'(?<=[.!?;])\s+(?=[A-ZÁÉÍÓÚÑ¿¡0-9])',s.replace('p. m.','p.m.').replace('a. m.','a.m.'));r=[]
@@ -50,7 +57,7 @@ def todos():
    g=v[l]
    ficha=web/('en/' if l=='en' else '')/(v['ruta'].strip('/')+'.html')
    datos=plano[l]+(' '+texto(re.sub(r'<(script|style)\b.*?</\1>',' ',ficha.read_text(),flags=re.S)) if ficha.exists() else '')
-   if any(d not in datos for d in g['verifica']):continue
+   if any(d not in datos for d in g['verifica']) or l=='en' and k+'-es' not in G:continue
    n=0;esc=[]
    for e in g['escenas']:
     e=dict(e)
@@ -65,14 +72,15 @@ def todos():
   for l in ('es','en'):
    if i>=len(faq[l]):continue
    Q,A=faq[l][i]
-   if not 34<=len(A)<=470:continue
+   A=sin_precios(Q,A)
+   if A is None or not 34<=len(A)<=470:continue
    chip=tema[4 if l=='es' else 5];voz=Q
    if tema[2]=='/delfines-punta-cana' and not re.search('delf|dolphin',Q,re.I):voz=chip+'. '+Q
    # clave por el texto en español: si la pregunta cambia de sitio, el historial sigue valiendo
    k='p-'+re.sub('[^a-z0-9]+','-',q.lower().translate(str.maketrans('áéíóúñ','aeioun'))).strip('-')[:60]+'-'+l
    G[k]=dict(tipo='pregunta',idioma=l,tour=tema[3],ruta=tema[2],titulo=Q,caption='❓ '+Q+'\n'+A,tags=et.get(tema[3],TAGS['General'] if l=='es' else '#PuntaCana #TravelTips #DominicanRepublic'),
     escenas=[dict(escena='pregunta',titulo=Q,tema=chip,voz=voz)]+[dict(escena=tema[1],parrafo=t,voz=t,horas=0) for t in trozos(A)]+[dict(escena='cierre',titulo='¿Tienes otra pregunta?' if l=='es' else 'Any other questions?',precio='Escríbenos' if l=='es' else 'Message us',voz='Si tienes otra pregunta, escríbenos por WhatsApp. O reserva en Beditours.com.' if l=='es' else 'If you have another question, message us on WhatsApp. Or book at Beditours.com.')])
- return G
+ return {k:g for k,g in G.items() if not con_precio(g)}
 def orden(G):
  """Una excursión y dos preguntas, alternando español e inglés. El mismo tema no sale seguido en los dos idiomas."""
  cola={}
