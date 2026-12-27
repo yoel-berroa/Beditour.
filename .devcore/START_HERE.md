@@ -2,7 +2,7 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-27T12:46:07-04:00
+- Memoria: 2026-12-27T12:47:37-04:00
 - Último avance: Arreglos de la revisión: aviso de cupos de Isla Saona, mensajes de WhatsApp y nombres de actividades en el idioma del cliente; fechas en inglés con el mes en letras (web, correos y WhatsApp al cliente); icono del sitio; fuente de las normas de ballenas sustituida por elDinero porque el enlace anterior dejó de existir;…
 - Avances anteriores (detalle en CHANGELOG.md):
   - 2026-12-27 · Santo Domingo desde Bayahíbe con su propia página (`/santo-domingo-desde-bayahibe`) y como opción en la misma…
@@ -11,7 +11,7 @@ Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español 
   - 2026-12-27 · Isla Saona VIP por lugar de salida: `/saona-vip-4-playas` (Punta Cana), `/saona-vip-desde-bayahibe` y `/saona…
   - 2026-12-27 · Nueva salida: Isla Catalina desde Santo Domingo (`/isla-catalina-desde-santo-domingo`), con las reglas de Sao…
   - 2026-12-27 · Nombre Beditours también en la pantalla de PayPal y en los avisos de reserva y pago del servidor; correos, Te…
-- Base Git comprobada: `5a34396908aeb93ea6c90f46b593742879da9b35` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `d63e809128031a1bc6fa5d38cebff45b25bedfd3` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.

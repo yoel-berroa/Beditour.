@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import {stripTypeScriptTypes} from "node:module";
-const {jetMeeting,taxiStop}=await import("data:text/javascript,"+encodeURIComponent(stripTypeScriptTypes(fs.readFileSync("jetski.ts","utf8"))));
+import {jetMeeting,taxiStop} from './jetski.ts';
+import {day} from './fecha.ts';
 import {parkName,parkRows,parkPickup,waHello} from './parque.ts';
 const live=fs.readFileSync('dispatcher.ts','utf8');
 const t=live.slice(live.indexOf('const site='),live.indexOf('async function sendOne'));
-const {whatsapp,details,envelope,buttons,dictionaries}=new Function('jetMeeting','taxiStop','parkName','parkRows','parkPickup','waHello','const sender="test@example.com";'+t+';return {whatsapp,details,envelope,buttons,dictionaries}')(jetMeeting,taxiStop,parkName,parkRows,parkPickup,waHello);
+const {whatsapp,details,envelope,buttons,dictionaries}=new Function('jetMeeting','taxiStop','parkName','parkRows','parkPickup','waHello','day','const sender="test@example.com";'+t+';return {whatsapp,details,envelope,buttons,dictionaries}')(jetMeeting,taxiStop,parkName,parkRows,parkPickup,waHello,day);
 for(const lang of Object.keys(dictionaries)){
  for(const tour of ['Isla Saona','Isla Catalina','Santo Domingo','Samaná','Buggy','Lancha privada','Barco privado','Adventure Park · Polaris de noche']){
   const x={lang,tour,reference:'BED-AAAAAAAAAAAA',customer:'Juan <script>',consent:true,phone:'+18095550127',email:'test@example.com',date:'2026-12-28',method:'cash',status:'confirmed',total:175,received:0,paid:'pending',created:new Date(),people:3,origin:'Punta Cana',adults:2,children:1,infants:0,pickup:'Hotel & Spa',notes:'<img src=a>',deposit:0};
@@ -13,7 +13,7 @@ for(const lang of Object.keys(dictionaries)){
   if(tour.includes('privad'))Object.assign(x,{size:3,method:'online',status:'pending',availability:'requested'});
   const url=new URL(whatsapp(x)),all=buttons(x).inline_keyboard,markup=x.availability?all.slice(2):all;
   if(x.availability)assert.deepEqual(all[0].map(b=>b.callback_data),['pv:BED-AAAAAAAAAAAA:approve','pv:BED-AAAAAAAAAAAA:reject']);else assert(!JSON.stringify(all).includes('pv:'));
-  assert.equal(url.hostname,'wa.me');assert.equal(url.pathname,'/18095550127');assert.match(url.searchParams.get('text'),/Juan <script>/);assert.match(url.searchParams.get('text'),/28\/12\/2026/);
+  assert.equal(url.hostname,'wa.me');assert.equal(url.pathname,'/18095550127');assert.match(url.searchParams.get('text'),/Juan <script>/);assert.match(url.searchParams.get('text'),lang==='en'?/Dec 28, 2026/:/28\/12\/2026/);
   assert.equal(markup[0][0].url,url.href);assert.equal(new URL(markup[1][0].url).searchParams.get('reserva'),x.reference);
   const msg=envelope(x,false,x.email),admin=envelope(x,true,'admin@example.com');
   assert(!msg.html.includes('<script>'));assert(!admin.html.includes('<img'));assert(!msg.text.includes('undefined'));assert(msg.text.includes(dictionaries[lang][19]));
@@ -57,7 +57,7 @@ for(const lang of Object.keys(dictionaries)){
 }
 for(const lang of Object.keys(dictionaries)){
  const x={lang,reference:'BED-AAAAAAAAAAAA',tour:'Delfines en Punta Cana',pickup:'Viva',date:'2090-04-10',phone:'+18095550101',consent:true,email:'t@example.invalid',customer:'QA',people:2,total:270,track:'t',paid:'pending',dolphin:{state:'proposed',requested:'B',offer:'B',offer_date:'2090-04-13',rev:1,cost:1,qty:[0,2,0,0,0],route:{meeting:'Lobby',slots:{B:['08:45']}},method:'card'}};
- const msg=envelope(x,false,x.email).text;assert(msg.includes('13/04/2090')&&msg.includes('10/04/2090')&&msg.includes('8:45 AM')&&!msg.includes('undefined'));assert(JSON.stringify(buttons(x)).includes('list.1'));
+ const msg=envelope(x,false,x.email).text;assert(msg.includes(day('2090-04-13',lang))&&msg.includes(day('2090-04-10',lang))&&msg.includes('8:45 AM')&&!msg.includes('undefined'));assert(JSON.stringify(buttons(x)).includes('list.1'));
 }
 console.log('Delfines · 30 pares de plantillas, separación de importes y botones OK');
 
@@ -96,7 +96,7 @@ for(const lang of ['es','en','fr','pt','it','de']){
  const x=(state,more={})=>({lang,reference:'BED-AAAAAAAAAAAA',tour:'Delfines en Punta Cana',pickup:'Majestic Mirage',date:'2027-01-10',phone:'+18095550101',consent:true,email:'t@example.invalid',customer:'Juan',people:2,total:240,track:'t',paid:'pending',dolphin:{state,requested:'1',offer:null,final:null,rev:0,cost:1,qty:[2,0,0,0,0],route:{meeting:'Recepción',slots:{1:['07:50'],3:['09:50'],5:['12:20']}},method:'cash',...more}});
  const text=y=>new URL(whatsapp(y)).searchParams.get('text');
  for(const [y,h] of [[x('requested'),'7:50 AM'],[x('confirmed',{final:'5'}),'12:20 PM'],[x('proposed',{offer:'3',offer_date:'2027-01-12'}),'9:50 AM']]){
-  const t=text(y);assert(t.includes(h)&&t.includes('Majestic Mirage, Recepción')&&!/[{}]|undefined|null/.test(t),t);assert(envelope(y,false,y.email).text.includes(h));if(y.dolphin.state==='proposed')assert(t.includes('12/01/2027'));if(lang==='es')console.log(t+'\n');
+  const t=text(y);assert(t.includes(h)&&t.includes('Majestic Mirage, Recepción')&&!/[{}]|undefined|null/.test(t),t);assert(envelope(y,false,y.email).text.includes(h));if(y.dolphin.state==='proposed')assert(t.includes(day('2027-01-12',lang)));if(lang==='es')console.log(t+'\n');
  }
  assert(!/\d (AM|PM)/.test(text(x('rejected'))));
 }

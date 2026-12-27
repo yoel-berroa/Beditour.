@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-27T12:46:07-04:00
+- Fecha: 2026-12-27T12:47:37-04:00
 - Rama: main
-- Último commit base verificado: `5a34396908aeb93ea6c90f46b593742879da9b35` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `d63e809128031a1bc6fa5d38cebff45b25bedfd3` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: Arreglos de la revisión: aviso de cupos de Isla Saona, mensajes de WhatsApp y nombres de actividades en el idioma del cliente; fechas en inglés con el mes en letras (web, correos y WhatsApp al cliente); icono del sitio; fuente de las normas de ballenas sustituida por elDinero porque el enlace anterior dejó de existir; pruebas internas al día.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/INDICE.md, .devcore/METRICS.json, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/jetski.ts, .github/beditours-notifications/privadas.ts, .github/beditours-notifications/recibo.ts, .github/beditours-notifications/saldo.ts, .github/beditours-notifications/titular.ts, .github/beditours-notifications/verificacion.ts, admin-reservas.html, assets/i18n/de/pago.js, assets/i18n/de/reservar.js, assets/i18n/de/salidas.js, assets/i18n/en/delfines.js, … y 270 más
+- Archivos modificados: .github/beditours-notifications/test.mjs
 - Avances anteriores: Santo Domingo desde Bayahíbe con su propia página (`/santo-domingo-desde-bayahibe`) y como opción en la misma tarjeta del inicio; precio y taxi sin cambios. | Redes: al actualizar un video, la versión vieja se borra siempre (almacén y descargas de GitHub); tope de material creado de 45 a 150 MB. | Redes: aviso por Telegram cuando una publicación de Facebook o Instagram no sale, con cuál, cuándo y el motivo; el menú de redes del bot y el panel muestran la…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
