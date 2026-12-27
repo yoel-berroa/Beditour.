@@ -16045,6 +16045,188 @@
       "pt": "Quanto custa o transporte de Bayahibe a Samaná?",
       "it": "Quanto costa il trasporto da Bayahibe a Samaná?",
       "de": "Was kostet der Transfer von Bayahibe nach Samaná?"
+    },
+    "Barco en aguas turquesas": {
+      "en": "Boat on turquoise water",
+      "fr": "Bateau sur une eau turquoise",
+      "pt": "Barco em águas turquesa",
+      "it": "Barca in acque turchesi",
+      "de": "Boot auf türkisfarbenem Wasser"
+    },
+    "Ver foto completa: Barco en aguas turquesas": {
+      "en": "Enlarge photo: Boat on turquoise water",
+      "fr": "Agrandir la photo : Bateau sur une eau turquoise",
+      "pt": "Ampliar foto: Barco em águas turquesa",
+      "it": "Ingrandisci foto: Barca in acque turchesi",
+      "de": "Foto vergrößern: Boot auf türkisfarbenem Wasser"
+    },
+    "Snorkeling entre peces tropicales": {
+      "en": "Snorkeling among tropical fish",
+      "fr": "Snorkeling parmi les poissons tropicaux",
+      "pt": "Snorkeling entre peixes tropicais",
+      "it": "Snorkeling tra i pesci tropicali",
+      "de": "Schnorcheln zwischen tropischen Fischen"
+    },
+    "Ver foto completa: Snorkeling entre peces tropicales": {
+      "en": "Enlarge photo: Snorkeling among tropical fish",
+      "fr": "Agrandir la photo : Snorkeling parmi les poissons tropicaux",
+      "pt": "Ampliar foto: Snorkeling entre peixes tropicais",
+      "it": "Ingrandisci foto: Snorkeling tra i pesci tropicali",
+      "de": "Foto vergrößern: Schnorcheln zwischen tropischen Fischen"
+    },
+    "Palmeras a la orilla del mar": {
+      "en": "Palm trees along the shore",
+      "fr": "Palmiers au bord de la mer",
+      "pt": "Palmeiras à beira do mar",
+      "it": "Palme in riva al mare",
+      "de": "Palmen am Meeresufer"
+    },
+    "Ver foto completa: Palmeras a la orilla del mar": {
+      "en": "Enlarge photo: Palm trees along the shore",
+      "fr": "Agrandir la photo : Palmiers au bord de la mer",
+      "pt": "Ampliar foto: Palmeiras à beira do mar",
+      "it": "Ingrandisci foto: Palme in riva al mare",
+      "de": "Foto vergrößern: Palmen am Meeresufer"
+    },
+    "Tortuga marina": {
+      "en": "Sea turtle",
+      "fr": "Tortue marine",
+      "pt": "Tartaruga marinha",
+      "it": "Tartaruga marina",
+      "de": "Meeresschildkröte"
+    },
+    "Ver foto completa: Tortuga marina": {
+      "en": "Enlarge photo: Sea turtle",
+      "fr": "Agrandir la photo : Tortue marine",
+      "pt": "Ampliar foto: Tartaruga marinha",
+      "it": "Ingrandisci foto: Tartaruga marina",
+      "de": "Foto vergrößern: Meeresschildkröte"
+    },
+    "Buffet con frutas y ensaladas": {
+      "en": "Buffet with fruit and salads",
+      "fr": "Buffet de fruits et de salades",
+      "pt": "Buffet com frutas e saladas",
+      "it": "Buffet con frutta e insalate",
+      "de": "Buffet mit Obst und Salaten"
+    },
+    "Ver foto completa: Buffet con frutas y ensaladas": {
+      "en": "Enlarge photo: Buffet with fruit and salads",
+      "fr": "Agrandir la photo : Buffet de fruits et de salades",
+      "pt": "Ampliar foto: Buffet com frutas e saladas",
+      "it": "Ingrandisci foto: Buffet con frutta e insalate",
+      "de": "Foto vergrößern: Buffet mit Obst und Salaten"
+    },
+    "Casitas de colores en la playa": {
+      "en": "Colorful cottages on the beach",
+      "fr": "Maisonnettes colorées sur la plage",
+      "pt": "Casinhas coloridas na praia",
+      "it": "Casette colorate sulla spiaggia",
+      "de": "Bunte Häuschen am Strand"
+    },
+    "Ver foto completa: Casitas de colores en la playa": {
+      "en": "Enlarge photo: Colorful cottages on the beach",
+      "fr": "Agrandir la photo : Maisonnettes colorées sur la plage",
+      "pt": "Ampliar foto: Casinhas coloridas na praia",
+      "it": "Ingrandisci foto: Casette colorate sulla spiaggia",
+      "de": "Foto vergrößern: Bunte Häuschen am Strand"
+    },
+    "Visitantes preparándose para el snorkeling": {
+      "en": "Visitors getting ready to snorkel",
+      "fr": "Visiteurs se préparant pour le snorkeling",
+      "pt": "Visitantes se preparando para o snorkeling",
+      "it": "Visitatori che si preparano per lo snorkeling",
+      "de": "Besucher bereiten sich aufs Schnorcheln vor"
+    },
+    "Ver foto completa: Visitantes preparándose para el snorkeling": {
+      "en": "Enlarge photo: Visitors getting ready to snorkel",
+      "fr": "Agrandir la photo : Visiteurs se préparant pour le snorkeling",
+      "pt": "Ampliar foto: Visitantes se preparando para o snorkeling",
+      "it": "Ingrandisci foto: Visitatori che si preparano per lo snorkeling",
+      "de": "Foto vergrößern: Besucher bereiten sich aufs Schnorcheln vor"
+    },
+    "Corales y peces del arrecife": {
+      "en": "Corals and reef fish",
+      "fr": "Coraux et poissons du récif",
+      "pt": "Corais e peixes do recife",
+      "it": "Coralli e pesci della barriera",
+      "de": "Korallen und Fische am Riff"
+    },
+    "Ver foto completa: Corales y peces del arrecife": {
+      "en": "Enlarge photo: Corals and reef fish",
+      "fr": "Agrandir la photo : Coraux et poissons du récif",
+      "pt": "Ampliar foto: Corais e peixes do recife",
+      "it": "Ingrandisci foto: Coralli e pesci della barriera",
+      "de": "Foto vergrößern: Korallen und Fische am Riff"
+    },
+    "Tumbonas a la sombra": {
+      "en": "Loungers in the shade",
+      "fr": "Transats à l’ombre",
+      "pt": "Espreguiçadeiras na sombra",
+      "it": "Lettini all’ombra",
+      "de": "Liegen im Schatten"
+    },
+    "Ver foto completa: Tumbonas a la sombra": {
+      "en": "Enlarge photo: Loungers in the shade",
+      "fr": "Agrandir la photo : Transats à l’ombre",
+      "pt": "Ampliar foto: Espreguiçadeiras na sombra",
+      "it": "Ingrandisci foto: Lettini all’ombra",
+      "de": "Foto vergrößern: Liegen im Schatten"
+    },
+    "Barcos frente a la playa": {
+      "en": "Boats off the beach",
+      "fr": "Bateaux au large de la plage",
+      "pt": "Barcos em frente à praia",
+      "it": "Barche davanti alla spiaggia",
+      "de": "Boote vor dem Strand"
+    },
+    "Ver foto completa: Barcos frente a la playa": {
+      "en": "Enlarge photo: Boats off the beach",
+      "fr": "Agrandir la photo : Bateaux au large de la plage",
+      "pt": "Ampliar foto: Barcos em frente à praia",
+      "it": "Ingrandisci foto: Barche davanti alla spiaggia",
+      "de": "Foto vergrößern: Boote vor dem Strand"
+    },
+    "Almuerzo buffet junto a la playa": {
+      "en": "Buffet lunch by the beach",
+      "fr": "Déjeuner buffet près de la plage",
+      "pt": "Almoço buffet junto à praia",
+      "it": "Pranzo a buffet vicino alla spiaggia",
+      "de": "Mittagsbuffet am Strand"
+    },
+    "Ver foto completa: Almuerzo buffet junto a la playa": {
+      "en": "Enlarge photo: Buffet lunch by the beach",
+      "fr": "Agrandir la photo : Déjeuner buffet près de la plage",
+      "pt": "Ampliar foto: Almoço buffet junto à praia",
+      "it": "Ingrandisci foto: Pranzo a buffet vicino alla spiaggia",
+      "de": "Foto vergrößern: Mittagsbuffet am Strand"
+    },
+    "Ranchón con vista al mar": {
+      "en": "Thatched pavilion with sea view",
+      "fr": "Pavillon de palme avec vue sur la mer",
+      "pt": "Quiosque de palha com vista para o mar",
+      "it": "Padiglione di paglia con vista mare",
+      "de": "Palmdach-Pavillon mit Meerblick"
+    },
+    "Ver foto completa: Ranchón con vista al mar": {
+      "en": "Enlarge photo: Thatched pavilion with sea view",
+      "fr": "Agrandir la photo : Pavillon de palme avec vue sur la mer",
+      "pt": "Ampliar foto: Quiosque de palha com vista para o mar",
+      "it": "Ingrandisci foto: Padiglione di paglia con vista mare",
+      "de": "Foto vergrößern: Palmdach-Pavillon mit Meerblick"
+    },
+    "Playa y muelle de Isla Catalina": {
+      "en": "Beach and pier on Catalina Island",
+      "fr": "Plage et ponton de l’île Catalina",
+      "pt": "Praia e píer da Ilha Catalina",
+      "it": "Spiaggia e pontile dell’Isola Catalina",
+      "de": "Strand und Steg auf der Insel Catalina"
+    },
+    "Ver foto completa: Playa y muelle de Isla Catalina": {
+      "en": "Enlarge photo: Beach and pier on Catalina Island",
+      "fr": "Agrandir la photo : Plage et ponton de l’île Catalina",
+      "pt": "Ampliar foto: Praia e píer da Ilha Catalina",
+      "it": "Ingrandisci foto: Spiaggia e pontile dell’Isola Catalina",
+      "de": "Foto vergrößern: Strand und Steg auf der Insel Catalina"
     }
   },
   "dynamic": {

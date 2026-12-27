@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-27 · Isla Catalina: galería nueva de 15 fotos en las tres páginas por salida y los seis idiomas (12 entregadas hoy por el propietario, con color y nitidez retocados en `assets/catalina/`, y 3 de antes), y portada nueva en la página desde Punta Cana, también en la imagen de compartir. Salen de la galería cinco fotos viejas, que siguen en el repositorio porque las usan guías, itinerario y videos. Falta: nada.
 - 2026-12-27 · Samaná desde Bayahíbe con su propia página (`/samana-desde-bayahibe`) y como opción en la misma tarjeta del inicio: mismo precio más transporte de US$160 por cada 10 pasajeros de pago, sin mínimo, sumado solo y avisado en el formulario, el correo y el WhatsApp; enlaces cruzados entre las dos páginas. También se suma en `/samana` si el hotel es de Bayahíbe.
 - 2026-12-27 · Arreglos de la revisión: aviso de cupos de Isla Saona, mensajes de WhatsApp y nombres de actividades en el idioma del cliente; fechas en inglés con el mes en letras (web, correos y WhatsApp al cliente); icono del sitio; fuente de las normas de ballenas sustituida por elDinero porque el enlace anterior dejó de existir; pruebas internas al día.
 - 2026-12-27 · Santo Domingo desde Bayahíbe con su propia página (`/santo-domingo-desde-bayahibe`) y como opción en la misma tarjeta del inicio; precio y taxi sin cambios.
