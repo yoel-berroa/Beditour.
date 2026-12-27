@@ -1,29 +1,44 @@
-name: Voz de muestra (temporal)
+name: Medir velocidad (temporal)
 on:
   push:
     branches: [medir-velocidad]
 permissions:
-  contents: write
+  contents: read
 jobs:
-  voz:
+  medir:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
-        with: {python-version: '3.12'}
       - run: |
-          mkdir k; B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
-          curl -sfL -o k/m.onnx $B/kokoro-v1.0.onnx; curl -sfL -o k/v.bin $B/voices-v1.0.bin
-          echo '7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5  k/m.onnx
-          bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  k/v.bin' | sha256sum -c -
-          sudo apt-get update -qq && sudo apt-get install -yqq espeak-ng ffmpeg
-          pip install -q numpy==2.5.5 scipy==1.18.1 onnxruntime==1.32.0
+          M='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
+          t(){ echo "$1 => $(curl -s -o /dev/null -w '%{http_code} %{redirect_url} %{time_total}s' "${@:2}")"; }
+          H=https://beditours.com
+          t espanol -A "$M" -H 'Accept-Language: es-DO,es;q=0.9,en;q=0.8' $H/
+          for l in en-US fr-FR pt-BR it-IT de-DE; do t $l -A "$M" -H "Accept-Language: $l,${l%-*};q=0.9" "$H/?utm_source=x"; done
+          t ruso -A "$M" -H 'Accept-Language: ru-RU,ru;q=0.9' $H/
+          t ingles-eligio-es -A "$M" -H 'Accept-Language: en-US' -b 'bt_lang=es' $H/
+          t googlebot -A 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' -H 'Accept-Language: en' $H/
+          t sin-idioma -A "$M" $H/
+          t ficha-ingles -A "$M" -H 'Accept-Language: en-US' $H/isla-saona
+          t www -A "$M" -H 'Accept-Language: en-US' https://www.beditours.com/
+          curl -s $H/ | grep -c bt-top-review || true
+      - run: npm i -g lighthouse@12 >/dev/null 2>&1; lighthouse --version
       - run: |
-          mkdir o; KOKORO=$PWD/k python - <<'P'
-          import sys,json,numpy as np;sys.path.insert(0,'scripts/video');import voz;from scipy.io import wavfile
-          for i,t in enumerate(json.load(open('guion.json'))):
-            a=voz.decir(voz.fonemas(voz.hablado(t,'es'),'es'),'ef_dora',.92,(1,1));wavfile.write(f'o/{i:02}.wav',44100,(a*28000).astype(np.int16));print('DUR',i,round(len(a)/44100,2))
-          P
-          for f in o/*.wav; do ffmpeg -loglevel error -i $f -c:a aac -b:a 96k ${f%.wav}.m4a; done; rm o/*.wav
-      - run: git config user.name voz; git config user.email voz@users.noreply.github.com; git add o; git commit -qm 'Voz temporal'; git push -q
+          B="--blocked-url-patterns=*medicion.js*"
+          for p in / /isla-saona /buggy /delfines-punta-cana /bavaro-adventure-park-punta-cana /guia-saona-o-catalina; do
+            for i in 1 2 3; do n=$(echo "$p" | tr '/' '_'); lighthouse "https://beditours.com$p" $B --quiet --only-categories=performance --chrome-flags="--headless=new --no-sandbox" --output=json --output-path="m$n-$i.json" || true; done
+          done
+          lighthouse "https://beditours.com/" $B --quiet --preset=desktop --only-categories=performance --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=d_-1.json || true
+      - run: |
+          cat > r.js <<'J'
+          const fs=require('fs');const G={};
+          for(const f of fs.readdirSync('.').filter(f=>/^[md]_.*\.json$/.test(f))){const j=JSON.parse(fs.readFileSync(f));if(j.runtimeError){console.log('ERR',f,j.runtimeError.message);continue}(G[f.replace(/-\d\.json$/,'')]??=[]).push(j)}
+          for(const [k,L] of Object.entries(G)){L.sort((a,b)=>a.categories.performance.score-b.categories.performance.score);const j=L[L.length>>1],a=j.audits,n=x=>a[x]?.numericValue;
+          console.log('##',k,'notas',L.map(x=>Math.round(x.categories.performance.score*100)).join('/'),'FCP',Math.round(n('first-contentful-paint')),'LCP',Math.round(n('largest-contentful-paint')),'SI',Math.round(n('speed-index')),'TBT',Math.round(n('total-blocking-time')),'CLS',n('cumulative-layout-shift')?.toFixed(3),'KB',Math.round(n('total-byte-weight')/1024),'TTFB',Math.round(n('server-response-time')));
+          console.log('  LCP el:',JSON.stringify(a['largest-contentful-paint-element']?.details?.items?.[0]?.items?.[0]?.node?.snippet)?.slice(0,250));
+          for(const r of a['resource-summary']?.details?.items||[])if(r.transferSize)console.log('   ',r.resourceType,r.requestCount,Math.round(r.transferSize/1024)+'KB');
+          for(const x of Object.values(a))if(x.details?.overallSavingsMs>50||x.details?.overallSavingsBytes>20000)console.log('  *',x.id,x.displayValue||'',Math.round(x.details.overallSavingsMs||0)+'ms',Math.round((x.details.overallSavingsBytes||0)/1024)+'KB',(x.details.items||[]).slice(0,4).map(i=>(i.url||'').replace('https://','').slice(0,80)+':'+Math.round((i.wastedBytes||i.totalBytes||0)/1024)).join(' | '));
+          for(const i of (a['network-requests']?.details?.items||[]).sort((x,y)=>y.transferSize-x.transferSize).slice(0,8))console.log('   -',Math.round(i.transferSize/1024)+'KB',i.url.replace('https://','').slice(0,100));
+          for(const i of (a['layout-shifts']?.details?.items||[]).slice(0,3))console.log('   salto',i.score?.toFixed(3),i.node?.snippet?.slice(0,120))}
+          J
+          node r.js
