@@ -143,7 +143,7 @@ def pagina(slug,p):
  i=f.index('<div class="bf-card"><h3 class="bf-step"><b>4.</b>');j=f.index('<div class="bf-card"><h3 class="bf-step"><b>5.</b>')
  turno=lambda v,t,r:f'<label class="bf-opt"><input type="radio" name="turno" value="{v}" required><span class="turno-txt"><strong>{t}</strong><span data-hora="{v}">{r}</span></span></label>'
  T=[('4','Experiencia de noche','Recogida 5:30 PM')] if night else [('1','Por la mañana','Recogida 7:00 – 8:25 AM')] if mar else [('1','Primer turno','Recogida 7:00 – 8:25 AM'),('2','Segundo turno','Recogida 10:00 – 11:25 AM'),('3','Tercer turno','Recogida 12:00 – 1:25 PM')]
- f=f[:i]+'<div class="bf-card"><h3 class="bf-step"><b>5.</b> ¿Qué turno prefieres?</h3><fieldset class="bf-turno" id="turnos" aria-label="¿Qué turno prefieres?">'+''.join(turno(*x) for x in T)+'<p class="bf-hint" id="pq-turno" role="status"></p><p class="bf-note bf-later">Te confirmamos la hora de recogida por WhatsApp.</p></fieldset></div>'+f[j:]
+ f=f[:i]+'<div class="bf-card"><h3 class="bf-step"><b>5.</b> ¿Qué turno prefieres?</h3><fieldset class="bf-turno" id="turnos" aria-label="¿Qué turno prefieres?">'+''.join(turno(*x) for x in T)+'<p class="bf-hint" id="pq-turno" role="status"></p><p class="bf-note bf-later" id="pq-recogida" role="status">Te confirmamos la hora de recogida por WhatsApp.</p></fieldset></div>'+f[j:]
  f=f.replace('<b>6.</b> ¿Cómo quieres pagar si hay disponibilidad?','<b>7.</b> ¿Cómo quieres pagar?').replace('<b>5.</b> Tus datos','<b>6.</b> Tus datos').replace('<b>3.</b> ¿Qué día','<b>4.</b> ¿Qué día').replace('<b>2.</b> ¿Dónde','<b>3.</b> ¿Dónde')
  f=f.replace('Te enviamos el enlace de pago cuando aceptemos tu reserva.','Paga con tu tarjeta de crédito o débito sin iniciar sesión en PayPal.',1).replace('Te enviamos el enlace de pago cuando aceptemos tu reserva.','Paga el total en línea con tu cuenta PayPal.',1)
  f=re.sub(r'<p class="bf-note bf-pay bf-pay-(cash|link)".*?</p>','',f);f=re.sub(r'<label class="jet-policy">.*?</label>','',f,flags=re.S)
@@ -192,7 +192,7 @@ def pagina(slug,p):
  b+='<section class="jet-list pq-faq"><h2>Preguntas frecuentes</h2>'+''.join(f'<h3>{x}</h3><p>{y}</p>' for x,y in q)+'</section>'
  tail=s[s.index('<section class="bt-reviews"'):]
  tail=re.sub(r'<strong>US\$190</strong><span>por jet ski</span>',f'<strong>{usd(u)}</strong><span>por persona</span>',tail)
- tail=re.sub(r'</footer><script>.*?</script>','</footer><script src="/parque.js?v=3"></script>',tail,count=1,flags=re.S)
+ tail=re.sub(r'</footer><script>.*?</script>','</footer><script src="/parque.js?v=4"></script>',tail,count=1,flags=re.S)
  tail=tail.replace('/salidas.js?v=10','/salidas.js?v=11').replace('/reservar.js?v=29','/reservar.js?v=30')
  from urllib.parse import quote
  tail=re.sub(r'text=Hola[^"]+',lambda m:'text='+quote('Hola, Beditour. Me gustaría saber más sobre: '+p['h1']+'.'),tail,count=1)

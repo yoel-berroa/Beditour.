@@ -52,15 +52,20 @@ function photos(){
 }
 function shifts(){
  const max=Number(chosen().dataset.turnos),far=zone()!=='Punta Cana',times=window.beditoursHotel?.(el('bt-pickup').value)?.turnos;
- let open=0;
+ let open=0,exact='';
  document.querySelectorAll('input[name="turno"]').forEach(r=>{
   const n=Number(r.value),ok=max===4?!far:n<=(far?1:max);
   r.closest('label').hidden=!ok;r.disabled=!ok;if(!ok)r.checked=false;else open++;
   const text=r.closest('label').querySelector('[data-hora]');
   text.dataset.rango??=text.textContent;
   const t=times?.[n-1],[h,m]=(t||'').split(':');
-  text.textContent=t?"Saída do seu hotel: "+(h%12||12)+':'+m+(h<12?' AM':' PM'):text.dataset.rango;
+  const hour=t?(h%12||12)+':'+m+(h<12?' AM':' PM'):'';
+  text.textContent=t?"Saída do seu hotel: "+hour:text.dataset.rango;
+  if(r.checked)exact=hour;
  });
+ // Hotel en la lista del parque: la hora ya se sabe y se dice, igual que en delfines. Si no, se confirma por WhatsApp.
+ const later=el('pq-recogida');later.dataset.aviso??=later.textContent;
+ later.textContent=exact?"Buscamos você às "+exact+' · '+el('bt-pickup').value.trim():later.dataset.aviso;
  el('pq-turno').textContent=max===4?'':far?"Do seu hotel só há transporte no primeiro turno.":max===1?"O catamarã sai somente no primeiro turno.":max===2?"O Full Access precisa de mais tempo: só primeiro ou segundo turno.":'';
  const note=el('pq-zona'),trip=(fare[zone()]||0)*Math.ceil(people/10);
  note.hidden=!far;

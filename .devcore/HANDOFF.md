@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T23:41:12-04:00
+- Fecha: 2026-12-26T23:49:32-04:00
 - Rama: main
-- Último commit base verificado: `240478b02ed087ed4daebe932a02af6edd808c04` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Buggy directo al rancho: el enlace es un punto en el mapa (coordenadas), sin la ficha ni el nombre de ninguna empresa, por orden del propietario.
+- Último commit base verificado: `4632966a123935a82375d472264e90aa85c9079b` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Adventure Park: al elegir hotel de la lista y turno, el formulario dice «Te recogemos a las …» con la hora del horario del parque, igual que delfines. Sin hora en la lista se mantiene el aviso de WhatsApp.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/jetski.ts, .github/beditours-notifications/test.mjs, assets/i18n/de/reservar.js, assets/i18n/en/reservar.js, assets/i18n/fr/reservar.js, assets/i18n/it/reservar.js, assets/i18n/pt/reservar.js, buggy.html, de/buggy.html, en/buggy.html, fr/buggy.html, it/buggy.html, pt/buggy.html, reservar.js, … y 3 más
-- Avances anteriores: Buggy directo al rancho: el cliente recibe la ubicación en Google Maps al reservar (web, correo y WhatsApp). Llegada por turno: 8:30 AM, 11:30 AM y 2:30 PM. | Buggy (Macao y Cenote Taíno): el cliente elige recogida en el hotel o ir directo al rancho, al mismo precio. La ubicación y la hora las envía el propietario. | Páginas por lugar de salida: Saona desde Santo Domingo y desde Bayahíbe, y Catalina desde Bayahíbe, con las reglas que ya tenían (scripts/salidas/crear.py). La…
+- Archivos modificados: .devcore/CHANGELOG.md, assets/i18n/de/parque.js, assets/i18n/en/parque.js, assets/i18n/fr/parque.js, assets/i18n/it/parque.js, assets/i18n/pt/parque.js, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, catamaran-privado-punta-cana.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/catamaran-privado-punta-cana.html, de/paseo-a-caballo-punta-cana.html, de/polaris-de-noche-punta-cana.html, de/polaris-punta-cana.html, … y 48 más
+- Avances anteriores: Buggy directo al rancho: el enlace es un punto en el mapa (coordenadas), sin la ficha ni el nombre de ninguna empresa, por orden del propietario. | Buggy directo al rancho: el cliente recibe la ubicación en Google Maps al reservar (web, correo y WhatsApp). Llegada por turno: 8:30 AM, 11:30 AM y 2:30 PM. | Buggy (Macao y Cenote Taíno): el cliente elige recogida en el hotel o ir directo al rancho, al mismo precio. La ubicación y la hora las envía el propietario.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

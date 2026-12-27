@@ -23,6 +23,7 @@ with sync_playwright() as pw:
   p.goto('https://beditours.com/'+t);p.wait_for_function("document.body.innerText.length>500 && !!window.beditoursHotelZone?.('Sunscape Dominicus')")
  total=lambda:p.inner_text('#total')
  pick=lambda c:p.locator(f'label:has(input[name=paquete][value={c}])').click()
+ note=[]
  shifts=lambda:p.evaluate("[...document.querySelectorAll('input[name=turno]')].filter(r=>!r.disabled).map(r=>r.value).join('')")
  def book(t,code,hotel,shift,day='2027-01-06'):
   go(t);pick(code)
@@ -30,6 +31,7 @@ with sync_playwright() as pw:
   p.click('#bt-start');p.fill('#bt-pickup',hotel);p.wait_for_timeout(100);got=shifts()
   p.fill('[data-salidas] input[type=date]',day);p.wait_for_timeout(200)
   p.locator(f'label:has(input[name=turno][value="{shift}"])').click()
+  note.append(p.inner_text('#pq-recogida'))
   p.fill('#bt-name','Prueba Interna');p.fill('#bt-phone','+18095550123');p.fill('#bt-email','qa@example.invalid')
   pay={'p':'cash','mr':'request','s':'card'}.get(code,'paypal')
   if code!='mr':p.locator(f'#bt-panel label:has(input[value={pay}])').click()
@@ -47,6 +49,10 @@ with sync_playwright() as pw:
   ('catamaran-privado-punta-cana','mr','Barceló Bávaro Palace',1,'1',1335,'Punta Cana')]:
   got,tt,c=book(t,code,hotel,s);assert got==want,(t,code,got);assert tt==f'Total: US${usd:,}',(t,tt)
   assert (c['tour'],c['park_code'],c['park_shift'],c['park_solo'],c['origin'])==('adventure-park',code,s,0,origin),c
+  # Con hotel de la lista se dice la hora exacta, la misma que queda en la reserva; si no, se confirma por WhatsApp.
+  hour=c['notes'].split('parque: ')[1].strip() if 'parque: ' in c['notes'] else ''
+  h,m=(hour or '0:0').split(':');want=f'Te recogemos a las {int(h)%12 or 12}:{m} {"AM" if int(h)<12 else "PM"} · {hotel}' if hour else 'Te confirmamos la hora de recogida por WhatsApp.'
+  assert note[-1]==want,(t,note[-1],want);print('  ',note[-1])
   print(t,code,'ok',c['notes'].split('\n')[-1] if c.get('notes') else '')
  # Buggy y Polaris nunca se ofrecen en la misma página, y las fotos siguen al paquete.
  for t,no in [('buggy-vip-punta-cana','p'),('polaris-punta-cana','b')]:
