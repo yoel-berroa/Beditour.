@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-27 · Guía del día publicada desde la cola: Snorkel en Punta Cana: dónde hacerlo y qué excursión elegir (/guia-snorkel-en-punta-cana-catalina-o-saona-vip). Búsqueda elegida: snorkel in punta cana. Quedan 0 preparadas.
 - 2026-12-27 · Delfines: el WhatsApp al cliente dice la hora de recogida del turno confirmado, pedido o propuesto (el correo ya la decía).
 - 2026-12-26 · Adventure Park: el correo y el WhatsApp al cliente dicen la hora exacta de recogida cuando el hotel está en la hoja del parque.
 - 2026-12-26 · Adventure Park: la lista de hoteles solo tiene los 96 de la hoja del parque, por orden del propietario (se quitaron 10 de Bayahibe sin hora). Las demás excursiones no cambian.

@@ -39,6 +39,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `guia-recogida-punta-cana-bayahibe.html` — ¿Desde dónde se sale para ir a Saona y Catalina? | Beditour
 - `guia-samana-o-santo-domingo.html` — Samaná o Santo Domingo desde Punta Cana | Beditour
 - `guia-saona-o-catalina.html` — Isla Saona o Isla Catalina: ¿cuál excursión elegir? | Beditour
+- `guia-snorkel-en-punta-cana-catalina-o-saona-vip.html` — Snorkel en Punta Cana: ¿Catalina o Saona VIP? | Beditour
 - `guias.css` — Las dimensiones HTML describen el archivo
 - `guias.html` — Guías de viaje y excursiones en República Dominicana | Beditour
 - `hotel-autocomplete.js` — Sugerencias de hotel para el formulario de reserva general.
