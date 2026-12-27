@@ -142,7 +142,7 @@ async function buttonTests(connections:any[]){
 // Creative rendering and insights share the existing hourly job ticket.
 async function editorialRPC(ticket:string,action:string,result:object={}){
  const r=await fetch(env("SUPABASE_URL")+"/rest/v1/rpc/beditour_social_editorial",{method:"POST",headers:{...serviceHeaders(),"Content-Type":"application/json"},body:JSON.stringify({p_ticket:ticket,p_action:action,p_result:result}),signal:AbortSignal.timeout(10000)});
- if(!r.ok)throw Error("editorial_db");return r.json();
+ if(!r.ok)throw Error(/Cuota creativa/.test(await r.text().catch(()=>""))?"quota_full":"editorial_db");return r.json();
 }
 async function dueQA(ticket:string){
  try{const r=await fetch(env("SUPABASE_URL")+"/rest/v1/rpc/beditour_social_qa_due",{method:"POST",headers:{...serviceHeaders(),"Content-Type":"application/json"},body:JSON.stringify({p_ticket:ticket}),signal:AbortSignal.timeout(10000)});
@@ -186,8 +186,10 @@ async function createNext(ticket:string){
   // Una historia por día de fotos, con la misma imagen en vertical.
   if(j.format==="graphic")await sendStory(j.design,photo||await sitePhoto(j.topic||"",j.key,0,true),String(done.route||""));
   return {status:"ready",format:j.format,origin:done.origin,bytes:done.bytes,sent};
- }catch{
-  try{const r=await editorialRPC(ticket,"fail",{key:j.key,error:"render_or_storage_failed"});if(r?.ok&&uploaded)await storage("/object/"+bucket,"DELETE",JSON.stringify({prefixes:[j.path]}))}catch{}
+ }catch(e){
+  // El motivo llega al propietario por Telegram (bt_social.failure_reason).
+  const why=e instanceof Error&&e.message==="quota_full"?"quota_full":"render_or_storage_failed";
+  try{const r=await editorialRPC(ticket,"fail",{key:j.key,error:why});if(r?.ok&&uploaded)await storage("/object/"+bucket,"DELETE",JSON.stringify({prefixes:[j.path]}))}catch{}
   return {status:"review",format:j.format};
  }
 }
@@ -321,7 +323,7 @@ async function publishDue(ticket:string){
    if(providerID(v.id)!==knownId)throw Error("verify");
    await save("published",{provider_id:knownId});result.push({platform:d.platform,status:"published"});
   }catch(e){
-   try{await save("review",{provider_id:knownId,error:"Resultado no confirmado; revisar antes de reintentar"})}catch{}
+   try{await save("review",{provider_id:knownId,error:"Resultado no confirmado; revisar antes de reintentar ["+(e instanceof GraphError?e.http+"/"+e.code:e instanceof Error&&/^[a-z_]{3,30}$/.test(e.message)?e.message:"sin respuesta")+"]"})}catch{}
    result.push({platform:d.platform,status:"review",failure:safeErr(e)});
   }
  }

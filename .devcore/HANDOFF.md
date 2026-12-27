@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-27T11:46:44-04:00
+- Fecha: 2026-12-27T12:08:37-04:00
 - Rama: main
-- Último commit base verificado: `85e56188a8a2e674ee7b6d112d807b5e4dcf4d8a` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Isla Saona VIP por lugar de salida: `/saona-vip-4-playas` (Punta Cana), `/saona-vip-desde-bayahibe` y `/saona-vip-desde-santo-domingo` (US$145/US$70, mínimo 6 con recogida; precio normal por su cuenta), con enlaces cruzados, tarjeta del inicio, base de datos, revisión diaria y estadísticas.
+- Último commit base verificado: `ac21d1839ae4d9f5d628009571c8fce293e04a97` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Redes: aviso por Telegram cuando una publicación de Facebook o Instagram no sale, con cuál, cuándo y el motivo; el menú de redes del bot y el panel muestran la misma lista (`bt_social.failures`, revisada desde el Cron de avisos). Prueba: `tests/aviso-redes.py`.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/embudo.ts, .github/beditours-notifications/ia.ts, .github/beditours-notifications/operations.ts, .github/beditours-notifications/visitas.ts, assets/i18n/de/reservar.js, assets/i18n/en/reservar.js, assets/i18n/fr/reservar.js, assets/i18n/it/reservar.js, assets/i18n/pt/reservar.js, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, … y 177 más
-- Avances anteriores: Nueva salida: Isla Catalina desde Santo Domingo (`/isla-catalina-desde-santo-domingo`), con las reglas de Saona desde Santo Domingo; enlaces cruzados entre las… | Nombre Beditours también en la pantalla de PayPal y en los avisos de reserva y pago del servidor; correos, Telegram y WhatsApp ya lo usaban. | Foto intermedia de 700 px para el celular y regla de Cloudflare «Portada en el idioma del cliente» (302 en `/` según el navegador; respeta la elección guardada…
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/operations.ts, social.js, supabase/functions/social-cycle/index.ts, tests/social-telegram.mjs, supabase/migrations/20261227170000_beditours_aviso_publicacion_fallida.sql, tests/aviso-redes.py, tests/aviso-redes.sql
+- Avances anteriores: Isla Saona VIP por lugar de salida: `/saona-vip-4-playas` (Punta Cana), `/saona-vip-desde-bayahibe` y `/saona-vip-desde-santo-domingo` (US$145/US$70, mínimo 6… | Nueva salida: Isla Catalina desde Santo Domingo (`/isla-catalina-desde-santo-domingo`), con las reglas de Saona desde Santo Domingo; enlaces cruzados entre las… | Nombre Beditours también en la pantalla de PayPal y en los avisos de reserva y pago del servidor; correos, Telegram y WhatsApp ya lo usaban.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

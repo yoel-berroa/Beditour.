@@ -128,12 +128,14 @@ async function creativeExport(id){
  // Sin protección y como código: se copia entera con un toque.
  return tg("sendMessage",{chat_id:chat,parse_mode:"HTML",text:"📋 Descripción para TikTok. Toca el texto y se copia completo:\n\n<code>"+esc(d.caption.trim().slice(0,3000))+"</code>",link_preview_options:{is_disabled:true},protect_content:false,reply_markup:{inline_keyboard:[[cb("Registrar publicación manual","stmanual:"+id)],stBack]}});
 }
+// Publicaciones que no salieron, con su motivo (bt_social.failures).
+const stFailed=s=>(s.failures||[]).slice(0,4).map(f=>"⚠️ No salió: "+f.title+" ("+f.networks.join(" e ")+", "+time(f.target)+"). Motivo: "+f.reason);
 async function socialMenu(){
  const s=await social({action:"status"}),c=s.config;
  const p=s.drafts.filter(d=>["pending","revision","approved"].includes(d.state));
  const m=s.media.filter(x=>x.state==="ready");
  const lines=s.connections.map(x=>stName(x.platform)+": "+stName(x.result.status)+" · seguidores "+(x.result.followers??"sin datos"));
- return say(["BEDITOURS SOCIAL AI","Modo: "+stName(c.mode)+" · "+(c.paused?"Pausado":"Activo"),c.authorized?"Publicación pública AUTORIZADA":"Publicación automática no autorizada",...lines,"Pendientes: "+p.length+" · Archivos: "+m.length,"Material sin derechos confirmados: "+m.filter(x=>!x.rights).length,"Envía fotos o videos originales aquí (hasta 20 MB por archivo)."].join("\n"),
+ return say(["BEDITOURS SOCIAL AI","Modo: "+stName(c.mode)+" · "+(c.paused?"Pausado":"Activo"),c.authorized?"Publicación pública AUTORIZADA":"Publicación automática no autorizada",...lines,"Pendientes: "+p.length+" · Archivos: "+m.length,...stFailed(s),"Material sin derechos confirmados: "+m.filter(x=>!x.rights).length,"Envía fotos o videos originales aquí (hasta 20 MB por archivo)."].join("\n"),
  [[cb("📷 Biblioteca y permisos","stmedia:0"),cb("📝 Publicaciones","stdrafts:0")],
   [cb("✨ Crear contenido propio","stcreative")],
   [cb("⚙️ Modo y autorización","stsettings"),cb("📊 Estadísticas","ststats")],
@@ -206,7 +208,7 @@ async function socialPreview(id){
 }
 async function draftMenu(offset=0){
  const s=await social({action:"status"}),rows=s.drafts;
- const keys=rows.slice(offset,offset+6).map(d=>[cb(stName(d.platform)+" · "+stName(d.state)+" · "+d.tour.slice(0,20),"stdraft:"+d.id)]);
+ const keys=rows.slice(offset,offset+6).map(d=>[cb(((s.failures||[]).some(f=>f.ids.includes(d.id))?"⚠️ ":"")+stName(d.platform)+" · "+stName(d.state)+" · "+d.tour.slice(0,20),"stdraft:"+d.id)]);
  const nav=[];if(offset>0)nav.push(cb("Anterior","stdrafts:"+Math.max(0,offset-6)));if(rows.length>offset+6)nav.push(cb("Siguiente","stdrafts:"+(offset+6)));if(nav.length)keys.push(nav);
  return say("PUBLICACIONES Y CALENDARIO\n"+rows.length+" borradores y publicaciones. Selecciona uno para editar, aprobar, programar o revisar. Crea contenido propio o elige un archivo de la biblioteca.",[...keys,[cb("Crear desde biblioteca","stmedia:0"),cb("Crear contenido propio","stcreative")],stBack]);
 }
@@ -221,7 +223,7 @@ async function draftDetails(id){
  }
  if(m)buttons.push([cb("Ver archivo vinculado","stfile:"+m.id)]);
  buttons.push([cb("Volver a publicaciones","stdrafts:0")],stBack);
- return say([stName(d.platform)+" · "+d.tour+" · "+stName(d.state),"Idioma: "+d.language.toUpperCase(),"Fecha: "+time(d.target_at),"Material: "+(m?m.filename+" · "+(m.rights?"autorizado":"sin derechos"):"sin archivo"),d.caption,d.last_error?"Aviso: "+d.last_error:"",d.provider_id?"ID registrado: "+d.provider_id:""].filter(Boolean).join("\n\n"),buttons);
+ return say([stName(d.platform)+" · "+d.tour+" · "+stName(d.state),"Idioma: "+d.language.toUpperCase(),"Fecha: "+time(d.target_at),"Material: "+(m?m.filename+" · "+(m.rights?"autorizado":"sin derechos"):"sin archivo"),(f=>f?"⚠️ No salió. Motivo: "+f.reason:"")((s.failures||[]).find(f=>f.ids.includes(id))),d.caption,d.last_error?"Aviso: "+d.last_error:"",d.provider_id?"ID registrado: "+d.provider_id:""].filter(Boolean).join("\n\n"),buttons);
 }
 async function chooseMedia(id,offset){
  const s=await social({action:"status"}),rows=s.media.filter(m=>m.state==="ready"&&m.rights);

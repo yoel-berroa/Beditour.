@@ -19,7 +19,7 @@ globalThis.fetch=async(u,o={})=>{
  }
  if(url.endsWith("/rpc/beditour_social_bot")){
    if(b.p_cmd.action==="approve"){draft.state="approved";return Response.json({ok:true})}
-   return Response.json({config:{mode,paused:false,authorized,fb:true,ig:true,tt:false},connections:[],media:[media],drafts:[draft],bytes:100,attribution:{social_sessions:0,social_bookings:0},runs:[]});
+   return Response.json({config:{mode,paused:false,authorized,fb:true,ig:true,tt:false},connections:[],media:[media],drafts:[draft],failures:[{key:"x",title:"Video de prueba",networks:["Facebook"],target:"2026-12-26T20:00:00Z",reason:"El espacio estaba lleno.",ids:[draftId]}],bytes:100,attribution:{social_sessions:0,social_bookings:0},runs:[]});
  }
  if(url.endsWith("/rpc/beditour_social_telegram")||url.endsWith("/rpc/beditour_social_set_config")){
   const p=b.p_cmd;
@@ -52,7 +52,8 @@ const cb=(data,id=123456789)=>req({callback_query:{id:"cb",data,from:{id,is_bot:
 const lastText=()=>events.filter(([u])=>u.endsWith("/sendMessage")).at(-1)?.[1].text;
 const press=async(data)=>assert.equal((await handler(cb(data))).status,204);
 assert.equal((await handler(cb("stconfirm:"+intent,999999999))).status,204);assert.equal(events.length,0);
-await handler(msg("/social"));assert.ok(lastText().includes("Publicación automática no autorizada"));
+await handler(msg("/social"));assert.ok(lastText().includes("Publicación automática no autorizada"));assert.ok(lastText().includes("⚠️ No salió: Video de prueba")&&lastText().includes("Motivo: El espacio estaba lleno."));
+await press("stdraft:"+draftId);assert.ok(lastText().includes("⚠️ No salió. Motivo: El espacio estaba lleno."));
 await press("stcreative");assert.ok(lastText().includes("Generación activa"));
 await press("stcreatetopic:saona");assert.ok(lastText().includes("Selecciona el idioma"));
 await press("stcreate:saona:es");assert.ok(lastText().includes("3 borradores guardados"));
