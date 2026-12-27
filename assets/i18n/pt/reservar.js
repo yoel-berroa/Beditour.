@@ -84,8 +84,8 @@
     if(buggy)return "Escolha pelo menos um veículo.";
     if(boat)return form.elements.destino.value?"Escolha o tamanho do seu grupo.":"Escolha a ilha.";
     if(tour==='samana'&&!document.querySelector('input[name="sam-version"]:checked'))return "Escolha quando você vem.";
-    // Salida con mínimo de personas (Catalina desde Santo Domingo): dice cuántas faltan.
-    return (tour==='isla-catalina'&&$('minimum').textContent)||"Informe quantas pessoas vão.";
+    // Salida con mínimo de personas (Catalina y Saona VIP desde Santo Domingo): dice cuántas faltan.
+    return (['isla-catalina','saona-vip-4-playas'].includes(tour)&&$('minimum').textContent)||"Informe quantas pessoas vão.";
   }
   function show(){
     if(!done&&!quote().valid){$('bf-need').textContent=need();return}

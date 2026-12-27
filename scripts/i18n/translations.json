@@ -3885,13 +3885,6 @@
       "it": "Saona VIP da Punta Cana e Bayahíbe | Beditours",
       "de": "Saona VIP ab Punta Cana und Bayahíbe | Beditours"
     },
-    "Una experiencia de día completo desde Punta Cana y Bayahíbe: snorkeling, playas de Saona, Mano Juan, manglares y piscina natural, con almuerzo y bebidas ilimitadas.": {
-      "en": "A full-day experience from Punta Cana and Bayahíbe: snorkeling, Saona beaches, Mano Juan, mangroves and natural pool, with lunch and unlimited drinks.",
-      "fr": "Une journée depuis Punta Cana et Bayahíbe : snorkeling, plages de Saona, Mano Juan, mangroves et piscine naturelle, déjeuner et boissons à volonté.",
-      "pt": "Dia inteiro de Punta Cana e Bayahíbe: snorkeling, praias de Saona, Mano Juan, manguezais e piscina natural, almoço e bebidas ilimitadas.",
-      "it": "Intera giornata da Punta Cana e Bayahíbe: snorkeling, spiagge di Saona, Mano Juan, mangrovie e piscina naturale, pranzo e bevande illimitate.",
-      "de": "Ganztag ab Punta Cana und Bayahíbe: Schnorcheln, Strände von Saona, Mano Juan, Mangroven und Naturpool, mit Mittagessen und unbegrenzten Getränken."
-    },
     "Qué incluye": {
       "en": "What's included",
       "fr": "Prestations incluses",
@@ -11214,13 +11207,6 @@
       "it": "Le tre escursioni all’Isola Saona, con prelievo a Punta Cana",
       "de": "Die drei Isla-Saona-Touren mit Abholung in Punta Cana"
     },
-    "En la clásica y en la VIP, los niños de 0 a 3 años no pagan. Si te alojas en Bayahíbe, se añaden US$30 por el taxi al muelle por cada grupo de hasta 10 pasajeros de pago. La clásica también sale desde Santo Domingo: US$95 por adulto con recogida y mínimo 6 pasajeros de pago.": {
-      "en": "On the classic and VIP tours, children aged 0 to 3 go free. If you are staying in Bayahíbe, a US$30 taxi to the pier is added for each group of up to 10 paying passengers. The classic tour also leaves from Santo Domingo: US$95 per adult with pickup, with a minimum of 6 paying passengers.",
-      "fr": "Pour la classique et la VIP, les enfants de 0 à 3 ans ne paient pas. Si vous logez à Bayahíbe, un taxi jusqu’au quai s’ajoute : 30 US$ par groupe de 10 passagers payants maximum. La classique part aussi de Saint-Domingue : 95 US$ par adulte avec prise en charge et minimum 6 passagers payants.",
-      "pt": "No clássico e no VIP, crianças de 0 a 3 anos não pagam. Se você se hospeda em Bayahíbe, somam-se US$30 pelo táxi até o píer para cada grupo de até 10 passageiros pagantes. O clássico também sai de Santo Domingo: US$95 por adulto com busca e mínimo de 6 passageiros pagantes.",
-      "it": "Nella classica e nella VIP i bambini da 0 a 3 anni non pagano. Se alloggi a Bayahíbe, si aggiungono US$30 per il taxi fino al molo per ogni gruppo di massimo 10 passeggeri paganti. La classica parte anche da Santo Domingo: US$95 per adulto con prelievo e minimo 6 passeggeri paganti.",
-      "de": "Bei der klassischen und der VIP-Tour fahren Kinder von 0 bis 3 Jahren gratis mit. Wohnst du in Bayahíbe, kommen 30 US$ für das Taxi zum Anleger je Gruppe von bis zu 10 zahlenden Gästen dazu. Die klassische Tour startet auch in Santo Domingo: 95 US$ pro Erwachsenem mit Abholung, ab 6 zahlenden Gästen."
-    },
     "¿Cuál te conviene?": {
       "en": "Which one suits you?",
       "fr": "Laquelle vous convient ?",
@@ -15647,12 +15633,180 @@
       "it": "Isola Catalina da Santo Domingo con snorkeling | Beditours",
       "de": "Insel Catalina ab Santo Domingo mit Schnorcheln | Beditours"
     },
-    "REPÚBLICA DOMINICANA · 23 EXPERIENCIAS": {
-      "en": "DOMINICAN REPUBLIC · 23 EXPERIENCES",
-      "fr": "RÉPUBLIQUE DOMINICAINE · 23 EXPÉRIENCES",
-      "pt": "REPÚBLICA DOMINICANA · 23 EXPERIÊNCIAS",
-      "it": "REPUBBLICA DOMINICANA · 23 ESPERIENZE",
-      "de": "DOMINIKANISCHE REPUBLIK · 23 ERLEBNISSE"
+    "Isla Saona VIP desde Punta Cana: 4 playas y snorkeling": {
+      "en": "Saona Island VIP from Punta Cana: 4 beaches and snorkeling",
+      "fr": "Île Saona VIP depuis Punta Cana : 4 plages et snorkeling",
+      "pt": "Ilha Saona VIP saindo de Punta Cana: 4 praias e snorkel",
+      "it": "Isola Saona VIP da Punta Cana: 4 spiagge e snorkeling",
+      "de": "Insel Saona VIP ab Punta Cana: 4 Strände und Schnorcheln"
+    },
+    "Isla Saona VIP desde Punta Cana: 4 playas y snorkeling | Beditours": {
+      "en": "Saona Island VIP from Punta Cana: 4 beaches and snorkeling | Beditours",
+      "fr": "Île Saona VIP depuis Punta Cana : 4 plages et snorkeling | Beditours",
+      "pt": "Ilha Saona VIP saindo de Punta Cana: 4 praias e snorkel | Beditours",
+      "it": "Isola Saona VIP da Punta Cana: 4 spiagge e snorkeling | Beditours",
+      "de": "Insel Saona VIP ab Punta Cana: 4 Strände und Schnorcheln | Beditours"
+    },
+    "Saona VIP desde Punta Cana": {
+      "en": "Saona VIP from Punta Cana",
+      "fr": "Saona VIP depuis Punta Cana",
+      "pt": "Saona VIP saindo de Punta Cana",
+      "it": "Saona VIP da Punta Cana",
+      "de": "Saona VIP ab Punta Cana"
+    },
+    "Isla Saona VIP desde Bayahíbe: 4 playas y snorkeling": {
+      "en": "Saona Island VIP from Bayahíbe: 4 beaches and snorkeling",
+      "fr": "Île Saona VIP depuis Bayahíbe : 4 plages et snorkeling",
+      "pt": "Ilha Saona VIP saindo de Bayahíbe: 4 praias e snorkel",
+      "it": "Isola Saona VIP da Bayahíbe: 4 spiagge e snorkeling",
+      "de": "Insel Saona VIP ab Bayahíbe: 4 Strände und Schnorcheln"
+    },
+    "Isla Saona VIP desde Bayahíbe: 4 playas y snorkeling | Beditours": {
+      "en": "Saona Island VIP from Bayahíbe: 4 beaches and snorkeling | Beditours",
+      "fr": "Île Saona VIP depuis Bayahíbe : 4 plages et snorkeling | Beditours",
+      "pt": "Ilha Saona VIP saindo de Bayahíbe: 4 praias e snorkel | Beditours",
+      "it": "Isola Saona VIP da Bayahíbe: 4 spiagge e snorkeling | Beditours",
+      "de": "Insel Saona VIP ab Bayahíbe: 4 Strände und Schnorcheln | Beditours"
+    },
+    "Saona VIP desde Bayahíbe": {
+      "en": "Saona VIP from Bayahíbe",
+      "fr": "Saona VIP depuis Bayahíbe",
+      "pt": "Saona VIP saindo de Bayahíbe",
+      "it": "Saona VIP da Bayahíbe",
+      "de": "Saona VIP ab Bayahíbe"
+    },
+    "Isla Saona VIP desde Santo Domingo: 4 playas y snorkeling": {
+      "en": "Saona Island VIP from Santo Domingo: 4 beaches and snorkeling",
+      "fr": "Île Saona VIP depuis Saint-Domingue : 4 plages et snorkeling",
+      "pt": "Ilha Saona VIP saindo de Santo Domingo: 4 praias e snorkel",
+      "it": "Isola Saona VIP da Santo Domingo: 4 spiagge e snorkeling",
+      "de": "Insel Saona VIP ab Santo Domingo: 4 Strände und Schnorcheln"
+    },
+    "Isla Saona VIP desde Santo Domingo: 4 playas y snorkeling | Beditours": {
+      "en": "Saona Island VIP from Santo Domingo: 4 beaches and snorkeling | Beditours",
+      "fr": "Île Saona VIP depuis Saint-Domingue : 4 plages et snorkeling | Beditours",
+      "pt": "Ilha Saona VIP saindo de Santo Domingo: 4 praias e snorkel | Beditours",
+      "it": "Isola Saona VIP da Santo Domingo: 4 spiagge e snorkeling | Beditours",
+      "de": "Insel Saona VIP ab Santo Domingo: 4 Strände und Schnorcheln | Beditours"
+    },
+    "Saona VIP desde Santo Domingo": {
+      "en": "Saona VIP from Santo Domingo",
+      "fr": "Saona VIP depuis Saint-Domingue",
+      "pt": "Saona VIP saindo de Santo Domingo",
+      "it": "Saona VIP da Santo Domingo",
+      "de": "Saona VIP ab Santo Domingo"
+    },
+    "Una experiencia de día completo desde Punta Cana: snorkeling, playas de Saona, Mano Juan, manglares y piscina natural, con almuerzo y bebidas ilimitadas.": {
+      "en": "A full-day experience from Punta Cana: snorkeling, Saona beaches, Mano Juan, mangroves and natural pool, with lunch and unlimited drinks.",
+      "fr": "Une journée depuis Punta Cana : snorkeling, plages de Saona, Mano Juan, mangroves et piscine naturelle, déjeuner et boissons à volonté.",
+      "pt": "Dia inteiro de Punta Cana: snorkeling, praias de Saona, Mano Juan, manguezais e piscina natural, almoço e bebidas ilimitadas.",
+      "it": "Intera giornata da Punta Cana: snorkeling, spiagge di Saona, Mano Juan, mangrovie e piscina naturale, pranzo e bevande illimitate.",
+      "de": "Ganztag ab Punta Cana: Schnorcheln, Strände von Saona, Mano Juan, Mangroven und Naturpool, mit Mittagessen und unbegrenzten Getränken."
+    },
+    "Isla Saona VIP desde Punta Cana: 4 playas, snorkeling en Catuano, Mano Juan, manglares, piscina natural, almuerzo y bebidas ilimitadas. Desde US$105 por adulto.": {
+      "en": "Saona Island VIP from Punta Cana: 4 beaches, snorkeling in Catuano, Mano Juan, mangroves, natural pool, lunch and unlimited drinks. From US$105 per adult.",
+      "fr": "Île Saona VIP depuis Punta Cana : 4 plages, snorkeling à Catuano, Mano Juan, mangroves, piscine naturelle, déjeuner et boissons à volonté. Dès US$105 par adulte.",
+      "pt": "Ilha Saona VIP saindo de Punta Cana: 4 praias, snorkel em Catuano, Mano Juan, manguezais, piscina natural, almoço e bebidas ilimitadas. A partir de US$105 por adulto.",
+      "it": "Isola Saona VIP da Punta Cana: 4 spiagge, snorkeling a Catuano, Mano Juan, mangrovie, piscina naturale, pranzo e bevande illimitate. Da US$105 per adulto.",
+      "de": "Insel Saona VIP ab Punta Cana: 4 Strände, Schnorcheln in Catuano, Mano Juan, Mangroven, Naturpool, Mittagessen und unbegrenzte Getränke. Ab US$105 pro Erwachsenem."
+    },
+    "Te recogemos en tu hotel de Punta Cana y nos dirigimos al punto de embarque en Bayahíbe.": {
+      "en": "We pick you up at your Punta Cana hotel and head to the boarding point in Bayahíbe.",
+      "fr": "Nous venons vous chercher à votre hôtel de Punta Cana et rejoignons le point d’embarquement à Bayahíbe.",
+      "pt": "Buscamos você no seu hotel em Punta Cana e seguimos para o ponto de embarque em Bayahíbe.",
+      "it": "Ti veniamo a prendere nel tuo hotel di Punta Cana e andiamo al punto d’imbarco a Bayahíbe.",
+      "de": "Wir holen Sie an Ihrem Hotel in Punta Cana ab und fahren zum Einstiegspunkt in Bayahíbe."
+    },
+    "Isla Saona VIP desde Santo Domingo: 4 playas, snorkeling, Mano Juan, almuerzo y bebidas. US$145 por adulto con recogida desde 6 personas, o US$105 si vas por tu cuenta al muelle.": {
+      "en": "Saona Island VIP from Santo Domingo: 4 beaches, snorkeling, Mano Juan, lunch and drinks. US$145 per adult with pickup from 6 people, or US$105 if you get to the dock on your own.",
+      "fr": "Île Saona VIP depuis Saint-Domingue : 4 plages, snorkeling, Mano Juan, déjeuner et boissons. US$145 par adulte avec prise en charge dès 6 personnes, ou US$105 si vous venez au quai par vos propres moyens.",
+      "pt": "Ilha Saona VIP saindo de Santo Domingo: 4 praias, snorkel, Mano Juan, almoço e bebidas. US$145 por adulto com transporte a partir de 6 pessoas, ou US$105 se você for ao cais por conta própria.",
+      "it": "Isola Saona VIP da Santo Domingo: 4 spiagge, snorkeling, Mano Juan, pranzo e bevande. US$145 per adulto con prelievo da 6 persone, o US$105 se raggiungi il molo per conto tuo.",
+      "de": "Insel Saona VIP ab Santo Domingo: 4 Strände, Schnorcheln, Mano Juan, Mittagessen und Getränke. US$145 pro Erwachsenem mit Abholung ab 6 Personen oder US$105, wenn Sie selbst zum Anleger kommen."
+    },
+    "Sal desde la capital y recorre cuatro playas de Saona, con snorkeling, Mano Juan, manglares y piscina natural, almuerzo y bebidas ilimitadas.": {
+      "en": "Leave from the capital and visit four Saona beaches, with snorkeling, Mano Juan, mangroves and natural pool, lunch and unlimited drinks.",
+      "fr": "Partez de la capitale et découvrez quatre plages de Saona, avec snorkeling, Mano Juan, mangroves et piscine naturelle, déjeuner et boissons à volonté.",
+      "pt": "Saia da capital e conheça quatro praias de Saona, com snorkel, Mano Juan, manguezais e piscina natural, almoço e bebidas ilimitadas.",
+      "it": "Parti dalla capitale e scopri quattro spiagge di Saona, con snorkeling, Mano Juan, mangrovie e piscina naturale, pranzo e bevande illimitate.",
+      "de": "Starten Sie in der Hauptstadt und besuchen Sie vier Strände auf Saona, mit Schnorcheln, Mano Juan, Mangroven und Naturpool, Mittagessen und unbegrenzten Getränken."
+    },
+    "Con recogida: US$145 por adulto y US$70 de 4 a 8 años, con un mínimo de 6 pasajeros de pago.": {
+      "en": "With pickup: US$145 per adult and US$70 for ages 4 to 8, with a minimum of 6 paying passengers.",
+      "fr": "Avec prise en charge : US$145 par adulte et US$70 de 4 à 8 ans, avec un minimum de 6 passagers payants.",
+      "pt": "Com embarque no hotel: US$145 por adulto e US$70 de 4 a 8 anos, com um mínimo de 6 passageiros pagantes.",
+      "it": "Con prelievo: US$145 per adulto e US$70 da 4 a 8 anni, con un minimo di 6 passeggeri paganti.",
+      "de": "Mit Abholung: US$145 pro Erwachsenem und US$70 von 4 bis 8 Jahren, ab 6 zahlenden Personen."
+    },
+    "Si vas por tu cuenta al muelle de Bayahíbe: US$105 por adulto y US$70 de 4 a 8 años, desde 1 persona.": {
+      "en": "If you get to the Bayahíbe dock on your own: US$105 per adult and US$70 for ages 4 to 8, from 1 person.",
+      "fr": "Si vous venez au quai de Bayahíbe par vos propres moyens : US$105 par adulte et US$70 de 4 à 8 ans, dès 1 personne.",
+      "pt": "Se você for por conta própria ao cais de Bayahíbe: US$105 por adulto e US$70 de 4 a 8 anos, a partir de 1 pessoa.",
+      "it": "Se vai per conto tuo al molo di Bayahíbe: US$105 per adulto e US$70 da 4 a 8 anni, da 1 persona.",
+      "de": "Bei eigener Anreise zum Anleger in Bayahíbe: US$105 pro Erwachsenem und US$70 von 4 bis 8 Jahren, ab 1 Person."
+    },
+    "Puedes ir por tu cuenta al muelle de Bayahíbe. Ahí no hay mínimo: reservas desde 1 persona y pagas US$105 por adulto y US$70 de 4 a 8 años.": {
+      "en": "You can get to the Bayahíbe dock on your own. There is no minimum there: you can book from 1 person and pay US$105 per adult and US$70 for ages 4 to 8.",
+      "fr": "Vous pouvez rejoindre le quai de Bayahíbe par vos propres moyens. Là, il n’y a pas de minimum : vous réservez dès 1 personne et payez US$105 par adulte et US$70 de 4 à 8 ans.",
+      "pt": "Você pode ir por conta própria ao cais de Bayahíbe. Ali não há mínimo: você reserva a partir de 1 pessoa e paga US$105 por adulto e US$70 de 4 a 8 anos.",
+      "it": "Puoi andare per conto tuo al molo di Bayahíbe. Lì non c’è un minimo: prenoti da 1 persona e paghi US$105 per adulto e US$70 da 4 a 8 anni.",
+      "de": "Sie können selbst zum Anleger in Bayahíbe kommen. Dort gibt es kein Minimum: Sie buchen ab 1 Person und zahlen US$105 pro Erwachsenem und US$70 von 4 bis 8 Jahren."
+    },
+    "US$105 por adulto y US$70 de 4 a 8 años. De 0 a 3 años no pagan.": {
+      "en": "US$105 per adult and US$70 for ages 4 to 8. Ages 0 to 3 go free.",
+      "fr": "US$105 par adulte et US$70 de 4 à 8 ans. Gratuit de 0 à 3 ans.",
+      "pt": "US$105 por adulto e US$70 de 4 a 8 anos. De 0 a 3 anos não pagam.",
+      "it": "US$105 per adulto e US$70 da 4 a 8 anni. Da 0 a 3 anni non pagano.",
+      "de": "US$105 pro Erwachsenem und US$70 von 4 bis 8 Jahren. Kinder von 0 bis 3 Jahren zahlen nichts."
+    },
+    "Salimos los lunes, miércoles y viernes.": {
+      "en": "We leave on Mondays, Wednesdays and Fridays.",
+      "fr": "Départs les lundis, mercredis et vendredis.",
+      "pt": "Saímos às segundas, quartas e sextas.",
+      "it": "Partiamo il lunedì, il mercoledì e il venerdì.",
+      "de": "Abfahrt montags, mittwochs und freitags."
+    },
+    "Isla Saona VIP desde Bayahíbe: 4 playas, snorkeling, Mano Juan, almuerzo y bebidas ilimitadas. Taxi de tu hotel al muelle, o llega por tu cuenta. Desde US$105 por adulto.": {
+      "en": "Saona Island VIP from Bayahíbe: 4 beaches, snorkeling, Mano Juan, lunch and unlimited drinks. Taxi from your hotel to the dock, or get there on your own. From US$105 per adult.",
+      "fr": "Île Saona VIP depuis Bayahíbe : 4 plages, snorkeling, Mano Juan, déjeuner et boissons à volonté. Taxi de votre hôtel au quai, ou venez par vos propres moyens. Dès US$105 par adulte.",
+      "pt": "Ilha Saona VIP saindo de Bayahíbe: 4 praias, snorkel, Mano Juan, almoço e bebidas ilimitadas. Táxi do hotel ao cais, ou vá por conta própria. A partir de US$105 por adulto.",
+      "it": "Isola Saona VIP da Bayahíbe: 4 spiagge, snorkeling, Mano Juan, pranzo e bevande illimitate. Taxi dal tuo hotel al molo, o arrivi per conto tuo. Da US$105 per adulto.",
+      "de": "Insel Saona VIP ab Bayahíbe: 4 Strände, Schnorcheln, Mano Juan, Mittagessen und unbegrenzte Getränke. Taxi vom Hotel zum Anleger oder eigene Anreise. Ab US$105 pro Erwachsenem."
+    },
+    "Si te hospedas en Bayahíbe, el muelle te queda cerca. Recorre cuatro playas de Saona, con snorkeling, Mano Juan, manglares y piscina natural, almuerzo y bebidas ilimitadas.": {
+      "en": "If you are staying in Bayahíbe, the dock is close by. Visit four Saona beaches, with snorkeling, Mano Juan, mangroves and natural pool, lunch and unlimited drinks.",
+      "fr": "Si vous logez à Bayahíbe, le quai est tout près. Découvrez quatre plages de Saona, avec snorkeling, Mano Juan, mangroves et piscine naturelle, déjeuner et boissons à volonté.",
+      "pt": "Se você se hospeda em Bayahíbe, o cais fica perto. Conheça quatro praias de Saona, com snorkel, Mano Juan, manguezais e piscina natural, almoço e bebidas ilimitadas.",
+      "it": "Se alloggi a Bayahíbe, il molo è vicino. Scopri quattro spiagge di Saona, con snorkeling, Mano Juan, mangrovie e piscina naturale, pranzo e bevande illimitate.",
+      "de": "Wenn Sie in Bayahíbe wohnen, ist der Anleger ganz in der Nähe. Besuchen Sie vier Strände auf Saona, mit Schnorcheln, Mano Juan, Mangroven und Naturpool, Mittagessen und unbegrenzten Getränken."
+    },
+    "Paseo en embarcación. El taxi entre tu hotel y el muelle se suma al total.": {
+      "en": "Boat ride. The taxi between your hotel and the dock is added to the total.",
+      "fr": "Balade en bateau. Le taxi entre votre hôtel et le quai s’ajoute au total.",
+      "pt": "Passeio de barco. O táxi entre o hotel e o cais é somado ao total.",
+      "it": "Giro in barca. Il taxi tra il tuo hotel e il molo si aggiunge al totale.",
+      "de": "Bootsfahrt. Das Taxi zwischen Hotel und Anleger kommt zum Gesamtpreis hinzu."
+    },
+    "Cuatro playas, snorkeling, Mano Juan, manglares y piscina natural. Sales desde Punta Cana, Bayahíbe o Santo Domingo.": {
+      "en": "Four beaches, snorkeling, Mano Juan, mangroves and natural pool. Departures from Punta Cana, Bayahíbe or Santo Domingo.",
+      "fr": "Quatre plages, snorkeling, Mano Juan, mangroves et piscine naturelle. Départs de Punta Cana, Bayahíbe ou Saint-Domingue.",
+      "pt": "Quatro praias, snorkel, Mano Juan, manguezais e piscina natural. Saídas de Punta Cana, Bayahíbe ou Santo Domingo.",
+      "it": "Quattro spiagge, snorkeling, Mano Juan, mangrovie e piscina naturale. Partenze da Punta Cana, Bayahíbe o Santo Domingo.",
+      "de": "Vier Strände, Schnorcheln, Mano Juan, Mangroven und Naturpool. Abfahrt ab Punta Cana, Bayahíbe oder Santo Domingo."
+    },
+    "En la clásica y en la VIP, los niños de 0 a 3 años no pagan. Si te alojas en Bayahíbe, se añaden US$30 por el taxi al muelle por cada grupo de hasta 10 pasajeros de pago. También salen desde Santo Domingo, con recogida y un mínimo de 6 pasajeros de pago: US$95 por adulto en la clásica y US$145 en la VIP.": {
+      "en": "On the classic and VIP tours, children aged 0 to 3 go free. If you are staying in Bayahíbe, a US$30 taxi to the pier is added for each group of up to 10 paying passengers. They also leave from Santo Domingo, with pickup and a minimum of 6 paying passengers: US$95 per adult on the classic tour and US$145 on the VIP.",
+      "fr": "Pour la classique et la VIP, les enfants de 0 à 3 ans ne paient pas. Si vous logez à Bayahíbe, un taxi jusqu’au quai s’ajoute : 30 US$ par groupe de 10 passagers payants maximum. Elles partent aussi de Saint-Domingue, avec prise en charge et un minimum de 6 passagers payants : 95 US$ par adulte pour la classique et 145 US$ pour la VIP.",
+      "pt": "No clássico e no VIP, crianças de 0 a 3 anos não pagam. Se você se hospeda em Bayahíbe, somam-se US$30 pelo táxi até o píer para cada grupo de até 10 passageiros pagantes. Também saem de Santo Domingo, com busca e um mínimo de 6 passageiros pagantes: US$95 por adulto no clássico e US$145 no VIP.",
+      "it": "Nella classica e nella VIP i bambini da 0 a 3 anni non pagano. Se alloggi a Bayahíbe, si aggiungono US$30 per il taxi fino al molo per ogni gruppo di massimo 10 passeggeri paganti. Partono anche da Santo Domingo, con prelievo e un minimo di 6 passeggeri paganti: US$95 per adulto nella classica e US$145 nella VIP.",
+      "de": "Bei der klassischen und der VIP-Tour fahren Kinder von 0 bis 3 Jahren gratis mit. Wohnst du in Bayahíbe, kommen 30 US$ für das Taxi zum Anleger je Gruppe von bis zu 10 zahlenden Gästen dazu. Beide Touren starten auch in Santo Domingo, mit Abholung und ab 6 zahlenden Gästen: 95 US$ pro Erwachsenem bei der klassischen und 145 US$ bei der VIP-Tour."
+    },
+    "REPÚBLICA DOMINICANA · 25 EXPERIENCIAS": {
+      "en": "DOMINICAN REPUBLIC · 25 EXPERIENCES",
+      "fr": "RÉPUBLIQUE DOMINICAINE · 25 EXPÉRIENCES",
+      "pt": "REPÚBLICA DOMINICANA · 25 EXPERIÊNCIAS",
+      "it": "REPUBBLICA DOMINICANA · 25 ESPERIENZE",
+      "de": "DOMINIKANISCHE REPUBLIK · 25 ERLEBNISSE"
     }
   },
   "dynamic": {

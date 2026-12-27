@@ -1,6 +1,6 @@
 """Crea las páginas por lugar de salida a partir de la ficha principal (español).
 Uso: python3 scripts/salidas/crear.py && python3 scripts/i18n/build.py
-Si cambias isla-saona.html o isla-catalina.html, vuelve a ejecutarlo. Las reglas (precio, taxi, mínimo) son las del
+Si cambias isla-saona.html, isla-catalina.html o saona-vip-4-playas.html, vuelve a ejecutarlo. Las reglas (precio, taxi, mínimo) son las del
 cotizador de la ficha y las comprueba el servidor: aquí solo se explican. La reserva se guarda como la misma excursión."""
 import re,json,html
 from pathlib import Path
@@ -15,14 +15,14 @@ P={
  intro='Sal desde la capital y pasa el día en Isla Saona, con navegación, piscina natural, playa y almuerzo buffet.',
  reglas=['Te recogemos en tu hotel o dirección de Santo Domingo y al final te llevamos de regreso.','Con recogida: US$95 por adulto y US$65 de 4 a 8 años, con un mínimo de 6 pasajeros de pago.','Si vas por tu cuenta al muelle de Bayahíbe: US$65 por adulto y US$45 de 4 a 8 años, desde 1 persona.','De 0 a 3 años no pagan.'],
  ida=('Recogida en Santo Domingo','Te recogemos en tu hotel o dirección de Santo Domingo y vamos por carretera a Bayahíbe.'),vuelta=('Regreso a Santo Domingo','Al llegar a Bayahíbe te llevamos por carretera a Santo Domingo.'),
- faq=[['¿Cuántas personas hacen falta para salir desde Santo Domingo?','Con recogida en Santo Domingo, un mínimo de 6 pasajeros de pago. Los niños de 0 a 3 años no cuentan, porque no pagan.'],['¿Y si somos menos de 6?','Puedes ir por tu cuenta al muelle de Bayahíbe. Ahí no hay mínimo: reservas desde 1 persona y pagas US$65 por adulto y US$45 de 4 a 8 años.']],quita=['¿Qué diferencia tiene Isla Saona VIP?']),
+ faq=[['¿Cuántas personas hacen falta para salir desde Santo Domingo?','Con recogida en Santo Domingo, un mínimo de 6 pasajeros de pago. Los niños de 0 a 3 años no cuentan, porque no pagan.'],['¿Y si somos menos de 6?','Puedes ir por tu cuenta al muelle de Bayahíbe. Ahí no hay mínimo: reservas desde 1 persona y pagas US$65 por adulto y US$45 de 4 a 8 años.']],quita=['¿Qué diferencia tiene Isla Saona VIP?'],cambios=[('<a href="/saona-vip-4-playas">','<a href="/saona-vip-desde-santo-domingo">')]),
 'isla-saona-desde-bayahibe':dict(base='isla-saona',origen='Bayahibe',ver='Bayahíbe',otras=[('isla-saona','Punta Cana'),('isla-saona-desde-santo-domingo','Santo Domingo')],
  h1='Excursión a Isla Saona desde Bayahíbe',adulto=65,nino=45,cuantos=2,foto='saona/originales/catamaran-costa',alt='Catamarán en el Caribe',
  desc='Excursión a Isla Saona desde Bayahíbe con piscina natural, playa y almuerzo. Taxi de tu hotel al muelle, o llega por tu cuenta. Desde US$65 por adulto.',
  intro='Si te hospedas en Bayahíbe, el muelle te queda cerca: un taxi te lleva desde tu hotel, o llegas por tu cuenta.',
  reglas=[NINOS,'Un taxi de ida y vuelta te lleva de tu hotel al muelle. Se suman US$30 por cada grupo de hasta 10 pasajeros de pago.','Si vas por tu cuenta al muelle, no pagas taxi.'],
  ida=('Taxi al muelle de Bayahíbe','Un taxi te recoge en tu hotel de Bayahíbe y te lleva al muelle. Si lo prefieres, puedes llegar por tu cuenta.'),vuelta=('Regreso a tu hotel','Al llegar al muelle, el taxi te lleva de vuelta a tu hotel.'),
- faq=[['¿Cómo llego de mi hotel en Bayahíbe al muelle?','Se agrega un taxi de ida y vuelta. Cuesta US$30 por cada grupo de hasta 10 pasajeros de pago y ya sale sumado en el total.'],OWN],quita=['¿Qué diferencia tiene Isla Saona VIP?'],transporte='Taxi de ida y vuelta entre tu hotel y el muelle, que se suma al total'),
+ faq=[['¿Cómo llego de mi hotel en Bayahíbe al muelle?','Se agrega un taxi de ida y vuelta. Cuesta US$30 por cada grupo de hasta 10 pasajeros de pago y ya sale sumado en el total.'],OWN],quita=['¿Qué diferencia tiene Isla Saona VIP?'],transporte='Taxi de ida y vuelta entre tu hotel y el muelle, que se suma al total',cambios=[('<a href="/saona-vip-4-playas">','<a href="/saona-vip-desde-bayahibe">')]),
 'isla-catalina-desde-bayahibe':dict(base='isla-catalina',origen='Bayahibe',ver='Bayahíbe',otras=[('isla-catalina','Punta Cana'),('isla-catalina-desde-santo-domingo','Santo Domingo')],
  h1='Isla Catalina desde Bayahíbe con snorkeling',adulto=65,nino=45,cuantos=2,foto='catalina/playa-lancha',alt='Arena blanca y aguas turquesas',
  desc='Isla Catalina desde Bayahíbe con snorkeling, playa y almuerzo. Taxi de tu hotel al punto de encuentro y embarque en La Romana. Desde US$65 por adulto.',
@@ -37,6 +37,22 @@ P={
  reglas=['Te recogemos en tu hotel o dirección de Santo Domingo y al final te llevamos de regreso.','Con recogida: US$95 por adulto y US$65 de 4 a 8 años, con un mínimo de 6 pasajeros de pago.','Si vas por tu cuenta al muelle de La Romana: US$65 por adulto y US$45 de 4 a 8 años, desde 1 persona.','De 0 a 3 años no pagan.','Embarcamos en La Romana, de lunes a viernes.'],
  ida=('Recogida en Santo Domingo','Te recogemos en tu hotel o dirección de Santo Domingo y vamos por carretera al puerto de La Romana.'),vuelta=('Regreso a Santo Domingo','Volvemos en embarcación a La Romana y te llevamos por carretera a Santo Domingo.'),
  faq=[['¿Cuántas personas hacen falta para salir desde Santo Domingo?','Con recogida en Santo Domingo, un mínimo de 6 pasajeros de pago. Los niños de 0 a 3 años no cuentan, porque no pagan.'],['¿Y si somos menos de 6?','Puedes ir por tu cuenta al muelle de La Romana. Ahí no hay mínimo: reservas desde 1 persona y pagas US$65 por adulto y US$45 de 4 a 8 años.']],quita=['¿Los niños pagan?']),
+'saona-vip-desde-santo-domingo':dict(base='saona-vip-4-playas',origen='Santo Domingo',ver='Santo Domingo',otras=[('saona-vip-4-playas','Punta Cana'),('saona-vip-desde-bayahibe','Bayahíbe')],
+ h1='Isla Saona VIP desde Santo Domingo: 4 playas y snorkeling',adulto=145,nino=70,cuantos=6,foto='saona-vip/1430656',alt='Aguas turquesas de Canto de la Playa',
+ desc='Isla Saona VIP desde Santo Domingo: 4 playas, snorkeling, Mano Juan, almuerzo y bebidas. US$145 por adulto con recogida desde 6 personas, o US$105 si vas por tu cuenta al muelle.',
+ intro='Sal desde la capital y recorre cuatro playas de Saona, con snorkeling, Mano Juan, manglares y piscina natural, almuerzo y bebidas ilimitadas.',
+ reglas=['Te recogemos en tu hotel o dirección de Santo Domingo y al final te llevamos de regreso.','Con recogida: US$145 por adulto y US$70 de 4 a 8 años, con un mínimo de 6 pasajeros de pago.','Si vas por tu cuenta al muelle de Bayahíbe: US$105 por adulto y US$70 de 4 a 8 años, desde 1 persona.','De 0 a 3 años no pagan.','Salimos los lunes, miércoles y viernes.'],
+ ida=('Recogida en Santo Domingo','Te recogemos en tu hotel o dirección de Santo Domingo y vamos por carretera a Bayahíbe.'),vuelta=('Regreso a Santo Domingo','Al llegar a Bayahíbe te llevamos por carretera a Santo Domingo.'),
+ faq=[['¿Cuántas personas hacen falta para salir desde Santo Domingo?','Con recogida en Santo Domingo, un mínimo de 6 pasajeros de pago. Los niños de 0 a 3 años no cuentan, porque no pagan.'],['¿Y si somos menos de 6?','Puedes ir por tu cuenta al muelle de Bayahíbe. Ahí no hay mínimo: reservas desde 1 persona y pagas US$105 por adulto y US$70 de 4 a 8 años.']],quita=['¿Los niños pagan?','¿Cuánto dura el viaje por carretera de Punta Cana a Bayahíbe?'],
+ cambios=[('<a href="/isla-saona">','<a href="/isla-saona-desde-santo-domingo">')]),
+'saona-vip-desde-bayahibe':dict(base='saona-vip-4-playas',origen='Bayahibe',ver='Bayahíbe',otras=[('saona-vip-4-playas','Punta Cana'),('saona-vip-desde-santo-domingo','Santo Domingo')],
+ h1='Isla Saona VIP desde Bayahíbe: 4 playas y snorkeling',adulto=105,nino=70,cuantos=2,foto='saona-vip/1430655',alt='Vista aérea de Canto de la Playa',
+ desc='Isla Saona VIP desde Bayahíbe: 4 playas, snorkeling, Mano Juan, almuerzo y bebidas ilimitadas. Taxi de tu hotel al muelle, o llega por tu cuenta. Desde US$105 por adulto.',
+ intro='Si te hospedas en Bayahíbe, el muelle te queda cerca. Recorre cuatro playas de Saona, con snorkeling, Mano Juan, manglares y piscina natural, almuerzo y bebidas ilimitadas.',
+ reglas=['US$105 por adulto y US$70 de 4 a 8 años. De 0 a 3 años no pagan.','Un taxi de ida y vuelta te lleva de tu hotel al muelle. Se suman US$30 por cada grupo de hasta 10 pasajeros de pago.','Si vas por tu cuenta al muelle, no pagas taxi.','Salimos los lunes, miércoles y viernes.'],
+ ida=('Taxi al muelle de Bayahíbe','Un taxi te recoge en tu hotel de Bayahíbe y te lleva al muelle. Si lo prefieres, puedes llegar por tu cuenta.'),vuelta=('Regreso a tu hotel','Al llegar al muelle, el taxi te lleva de vuelta a tu hotel.'),
+ faq=[['¿Cómo llego de mi hotel en Bayahíbe al muelle?','Se agrega un taxi de ida y vuelta. Cuesta US$30 por cada grupo de hasta 10 pasajeros de pago y ya sale sumado en el total.'],OWN],quita=['¿Los niños pagan?','¿Cuánto dura el viaje por carretera de Punta Cana a Bayahíbe?'],
+ cambios=[('<a href="/isla-saona">','<a href="/isla-saona-desde-bayahibe">'),('<li>Traslado de ida y vuelta al hotel y paseo en embarcación.</li>','<li>Paseo en embarcación. El taxi entre tu hotel y el muelle se suma al total.</li>')]),
 }
 def uno(t,a,b,f):
  assert t.count(a)==1,(f,t.count(a),a[:90]);return t.replace(a,b)
@@ -47,11 +63,14 @@ for slug,p in P.items():
  viejo=re.search(r'<h1[^>]*>(.*?)</h1>',t)[1];desc=re.search(r'<meta name="description" content="([^"]*)"',t)[1]
  # Portada: se intercambia con la de la ficha principal, que pasa a la galería.
  fig=re.search(r'<main[^>]*>(<figure.*?</figure>)',t,re.S)[1];w,h=Image.open(R/foto).size
- nueva=fig.replace(cover,foto);nueva=re.sub(r'aria-label="([^":]*: )[^"]*"',lambda m:f'aria-label="{m[1]}{p["alt"]}"',nueva);nueva=re.sub(r' alt="[^"]*"',f' alt="{p["alt"]}"',nueva);nueva=re.sub(r'width="\d+" height="\d+"',f'width="{w}" height="{h}"',nueva)
- item=re.search(r'<figure class="(?:gallery-item|cat-photo)"><a href="'+re.escape(foto)+r'".*?</figure>',t,re.S)[0]
- alt0=re.search(r'aria-label="[^":]*: ([^"]*)"',fig)[1];cw,ch=Image.open(R/cover).size
- cambio=re.sub(r'width="\d+" height="\d+"',f'width="{cw}" height="{ch}"',item.replace(foto,cover).replace(p['alt'],alt0))
- t=uno(t,item,'@@ITEM@@',slug);t=uno(t,fig,nueva,slug)
+ nueva=fig.replace(cover,foto);nueva=re.sub(r'aria-label="[^"]*"',f'aria-label="Ver foto completa: {p["alt"]}"',nueva);nueva=re.sub(r' alt="[^"]*"',f' alt="{p["alt"]}"',nueva);nueva=re.sub(r'width="\d+" height="\d+"',f'width="{w}" height="{h}"',nueva)
+ if t.replace(fig,'').count(cover+'" target')<1:   # si la galería ya tiene todas las fotos (Saona VIP), no hay nada que intercambiar
+  item=re.search(r'<figure class="(?:gallery-item|cat-photo)"><a href="'+re.escape(foto)+r'".*?</figure>',t,re.S)[0]
+  alt0=re.search(r'aria-label="[^":]*: ([^"]*)"',fig)[1];cw,ch=Image.open(R/cover).size
+  cambio=re.sub(r'width="\d+" height="\d+"',f'width="{cw}" height="{ch}"',item.replace(foto,cover).replace(p['alt'],alt0))
+  t=uno(t,item,'@@ITEM@@',slug)
+ else:cambio=''
+ t=uno(t,fig,nueva,slug)
  head,body=t.split('<main',1)
  head=head.replace(cover,foto).replace(f'assets/compartir/{f}.jpg',f'assets/compartir/{slug}.jpg');body=body.replace('@@ITEM@@',cambio);t=head+'<main'+body
  t=t.replace(viejo,p['h1']).replace(desc,p['desc'])
@@ -62,8 +81,9 @@ for slug,p in P.items():
  if p['origen']=='Bayahibe':t=uno(t,'<li><span aria-hidden="true">🚐</span> <span>Transporte ida y vuelta</span></li>','',slug)
  # Reglas de esta salida, antes del precio.
  lista='<section class="salida-reglas" id="salida"><h2>Salida desde '+p['ver']+'</h2><ul>'+''.join(f'<li>{x}</li>' for x in p['reglas'])+'</ul></section>'
- t=uno(t,'<div class="tour-lead"><span>Desde</span><strong>US$65</strong>',lista+f'<div class="tour-lead"><span>Desde</span><strong>US${p["adulto"]}</strong>',slug)
- t=uno(t,'<div class="fixed-price">Desde <strong>US$65</strong>',f'<div class="fixed-price">Desde <strong>US${p["adulto"]}</strong>',slug)
+ base0=re.search(r'<div class="tour-lead"><span>Desde</span><strong>US\$(\d+)</strong>',t)[1]
+ t=uno(t,f'<div class="tour-lead"><span>Desde</span><strong>US${base0}</strong>',lista+f'<div class="tour-lead"><span>Desde</span><strong>US${p["adulto"]}</strong>',slug)
+ t=uno(t,f'<div class="fixed-price">Desde <strong>US${base0}</strong>',f'<div class="fixed-price">Desde <strong>US${p["adulto"]}</strong>',slug)
  # Paso 1: la salida ya viene elegida; el hotel escrito puede corregirla, como en la ficha principal.
  t,n=re.subn(r'<b>1\.</b> Salida desde [^<]*</h3><p class="bf-hint bf-salidas">.*?</p>',lambda m:paso(p['ver'],p['otras']),t);assert n==1
  t=uno(t,'value="Punta Cana" checked><span>Punta Cana','value="Punta Cana"><span>Punta Cana',slug)
@@ -76,6 +96,7 @@ for slug,p in P.items():
  pasos=re.findall(r'<h3>([^<]*)</h3><p>([^<]*)</p>',t[t.index('id="itinerario"'):t.index('class="bt-faq"')])
  for (a,b),(c,d) in((pasos[0],p['ida']),(pasos[-1],p['vuelta'])):t=uno(t,f'<h3>{a}</h3><p>{b}</p>',f'<h3>{c}</h3><p>{d}</p>',slug)
  if p.get('transporte'):t=uno(t,'</span>Transporte de ida y vuelta</li>','</span>'+p['transporte']+'</li>',slug)
+ for a,b in p.get('cambios',[]):t=uno(t,a,b,slug)
  def faq(m):
   s=m[0]
   for q in p['quita']:s,n=re.subn('<h3>'+re.escape(html.escape(q))+'</h3><p>.*?</p>','',s);assert n==1,(slug,q)

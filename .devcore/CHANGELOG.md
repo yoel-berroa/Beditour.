@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-27 · Isla Saona VIP por lugar de salida: `/saona-vip-4-playas` (Punta Cana), `/saona-vip-desde-bayahibe` y `/saona-vip-desde-santo-domingo` (US$145/US$70, mínimo 6 con recogida; precio normal por su cuenta), con enlaces cruzados, tarjeta del inicio, base de datos, revisión diaria y estadísticas.
 - 2026-12-27 · Nueva salida: Isla Catalina desde Santo Domingo (`/isla-catalina-desde-santo-domingo`), con las reglas de Saona desde Santo Domingo; enlaces cruzados entre las tres salidas, tarjeta del inicio, base de datos, revisión diaria y estadísticas.
 - 2026-12-27 · Nombre Beditours también en la pantalla de PayPal y en los avisos de reserva y pago del servidor; correos, Telegram y WhatsApp ya lo usaban.
 - 2026-12-27 · Foto intermedia de 700 px para el celular y regla de Cloudflare «Portada en el idioma del cliente» (302 en `/` según el navegador; respeta la elección guardada en `bt_lang` y no toca a los buscadores).

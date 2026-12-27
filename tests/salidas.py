@@ -28,25 +28,28 @@ with sync_playwright() as pw:
   ('isla-catalina',0,0,PC,'130','Punta Cana'),('isla-catalina-desde-bayahibe',0,0,BAY,'170','Bayahibe'),('isla-catalina-desde-bayahibe',0,1,BAY,'130','Bayahibe'),
   ('isla-catalina-desde-santo-domingo',0,0,'Hotel Embajador','570','Santo Domingo'),('isla-catalina-desde-santo-domingo',1,0,'Hotel Embajador','665','Santo Domingo'),
   ('isla-catalina-desde-santo-domingo',-5,1,'Hotel Embajador','65','Santo Domingo'),('isla-catalina-desde-santo-domingo',0,0,BAY,'430','Bayahibe'),('pt/isla-catalina-desde-santo-domingo',0,0,'Hotel Embajador','570','Santo Domingo'),
+  ('saona-vip-4-playas',0,0,PC,'210','Punta Cana'),('saona-vip-desde-santo-domingo',0,0,'Hotel Embajador','870','Santo Domingo'),('saona-vip-desde-santo-domingo',1,0,'Hotel Embajador','1,015','Santo Domingo'),('saona-vip-desde-santo-domingo',-5,1,'Hotel Embajador','105','Santo Domingo'),
+  ('saona-vip-desde-bayahibe',0,0,BAY,'240','Bayahibe'),('saona-vip-desde-bayahibe',0,1,BAY,'210','Bayahibe'),('it/saona-vip-desde-santo-domingo',0,0,'Hotel Embajador','870','Santo Domingo'),
   ('en/isla-saona-desde-santo-domingo',0,0,'Hotel Embajador','570','Santo Domingo'),('de/isla-catalina-desde-bayahibe',0,0,BAY,'170','Bayahibe')]:
-  sa='saona' in slug;hot,name,tel,mail='#customer-pickup #customer-name #customer-whatsapp #customer-email'.split() if sa else '#bt-pickup #bt-name #bt-phone #bt-email'.split()
+  sa='isla-saona' in slug;vip='saona-vip' in slug;hot,name,tel,mail='#customer-pickup #customer-name #customer-whatsapp #customer-email'.split() if sa else '#bt-pickup #bt-name #bt-phone #bt-email'.split()
   p.goto('https://beditours.com/'+slug);p.wait_for_function("!!window.beditoursHotelZone?.('Sunscape Dominicus')")
   assert not p.locator('input[name="bf-origin"]').first.is_visible() and p.locator('.bf-salidas a').count()>=1
   if own:p.check('#bf-own')
   for _ in range(abs(delta)):p.click(f'.qty-btn[data-group=adult][data-delta="{1 if delta>0 else -1}"]')
   p.click('#reserve' if sa else '#bt-start');p.fill(hot,hotel);p.wait_for_timeout(150);assert total()==want,(slug,delta,own,hotel,total(),want)
   aviso=p.locator('#taxi-aviso');assert aviso.is_visible()==(origin=='Bayahibe' and not own),slug
-  if aviso.is_visible():assert ('Benerito' in aviso.inner_text())==(not sa),slug
+  if aviso.is_visible():assert ('Benerito' in aviso.inner_text())==(not sa and not vip),slug
   p.fill('[data-salidas] input[type=date]','2027-01-06');p.wait_for_timeout(250);p.fill(name,'Prueba Interna');p.fill(tel,'+18095550123');p.fill(mail,'qa@example.invalid')
   p.locator('label:has(input[name=payment_method][value=cash])').first.click()
   if sa:p.wait_for_function("!document.querySelector('#booking-submit').disabled")
   n=len(calls);p.click('#booking-submit' if sa else '#bt-submit');p.wait_for_timeout(400);assert len(calls)==n+1,(slug,p.inner_text('#booking-status' if sa else '#bt-status'))
-  c=calls[-1];assert c.get('tour','isla-saona')==('isla-saona' if sa else 'isla-catalina') and c['origin']==origin and c['transport']==('own' if own else 'pickup'),c;print(slug,'ok',want)
+  c=calls[-1];assert c.get('tour','isla-saona')==('isla-saona' if sa else 'saona-vip-4-playas' if vip else 'isla-catalina') and c['origin']==origin and c['transport']==('own' if own else 'pickup'),c;print(slug,'ok',want)
  # Con recogida en Santo Domingo no se puede reservar con menos de 6.
  p.goto('https://beditours.com/isla-saona-desde-santo-domingo');p.click('.qty-btn[data-group=adult][data-delta="-1"]');assert 'Falta 1 pasajero' in p.inner_text('#minimum')
  p.click('#reserve');assert p.inner_text('#bf-need') or not p.is_visible('#booking')
- p.goto('https://beditours.com/isla-catalina-desde-santo-domingo');p.click('.qty-btn[data-group=adult][data-delta="-1"]');assert 'Falta 1 pasajero' in p.inner_text('#minimum')
- p.click('#bt-start');assert 'Falta 1 pasajero' in p.inner_text('#bf-need') and not p.is_visible('#bt-panel')
+ for s in('isla-catalina-desde-santo-domingo','saona-vip-desde-santo-domingo'):
+  p.goto('https://beditours.com/'+s);p.click('.qty-btn[data-group=adult][data-delta="-1"]');assert 'Falta 1 pasajero' in p.inner_text('#minimum')
+  p.click('#bt-start');assert 'Falta 1 pasajero' in p.inner_text('#bf-need') and not p.is_visible('#bt-panel')
  for i,s in enumerate(['isla-saona-desde-santo-domingo','isla-saona-desde-bayahibe','isla-catalina-desde-bayahibe','isla-catalina-desde-santo-domingo']):
   p.goto('https://beditours.com/'+s);p.wait_for_timeout(300);p.screenshot(path=f'/tmp/s{i}a.png');p.locator('#salida').evaluate('e=>e.scrollIntoView()');p.wait_for_timeout(300);p.screenshot(path=f'/tmp/s{i}b.png')
  assert not errors,errors;b.close()

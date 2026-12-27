@@ -29,8 +29,8 @@ with sync_playwright() as pw:
   return respond({})
  page.route('**/*',mock)
  page.goto('https://beditours.com/'+slug)
- assert page.title().startswith('Isla Saona VIP: 4 playas')
- assert page.locator('h1').inner_text()=='Isla Saona VIP: 4 playas, Mano Juan y snorkeling'
+ assert page.title().startswith('Isla Saona VIP desde Punta Cana')
+ assert page.locator('h1').inner_text()=='Isla Saona VIP desde Punta Cana: 4 playas y snorkeling'
  assert page.locator('.cat-itinerary-list li').count()==10
  assert page.locator('.vip-photos img').count()==17
  assert page.locator('#itinerario video source').count()==1
@@ -43,7 +43,7 @@ with sync_playwright() as pw:
  assert gallery.evaluate('(g)=>g.scrollLeft>0')
  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
  assert page.locator('#total').inner_text()=='Total: US$210'
- page.check('input[name="bf-origin"][value=Bayahibe]')
+ page.eval_on_selector('input[name="bf-origin"][value=Bayahibe]','r=>r.click()')
  page.click('[data-group=adult][data-delta="-1"]')
  page.click('[data-group=child][data-delta="1"]')
  page.click('[data-group=baby][data-delta="1"]')

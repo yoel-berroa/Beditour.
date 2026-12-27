@@ -78,10 +78,10 @@ function quote(b:any){
  const {adults:a,children:c,infants:i}=b;
  const saona=slug==="isla-saona", catalina=slug==="isla-catalina", sd=origin==="Santo Domingo", sam=slug==="samana", vip=slug==="saona-vip-4-playas", sdPickup=sd&&b.transport!=="own";
  if(![a,c,i].every(validInt)||a+c<1||a+c+i>(saona?1000:999)||!["Punta Cana","Bayahibe","Santo Domingo"].includes(origin))return null;
- if((sd&&(!(saona||catalina)||(b.transport!=="own"&&a+c<6)))||(sam&&origin!=="Punta Cana"))return null;
+ if((sd&&(!(saona||catalina||vip)||(b.transport!=="own"&&a+c<6)))||(sam&&origin!=="Punta Cana"))return null;
  // Samaná: versión con ballenas del 15/1 al 30/3 según la fecha de la actividad.
  const md=text(b.excursion_date).slice(5), whales=md>="01-15"&&md<="03-30";
- return {...fields,adults:a,children:c,infants:i,adult_rate_usd:vip?105:sam?(whales?125:105):sdPickup?95:65,child_rate_usd:vip?70:sam?(whales?70:65):sdPickup?65:45,extra_usd:origin==="Bayahibe"&&!((saona||vip||catalina)&&b.transport==="own")?Math.ceil((a+c)/10)*((saona||vip)?30:40):0};
+ return {...fields,adults:a,children:c,infants:i,adult_rate_usd:vip?(sdPickup?145:105):sam?(whales?125:105):sdPickup?95:65,child_rate_usd:vip?70:sam?(whales?70:65):sdPickup?65:45,extra_usd:origin==="Bayahibe"&&!((saona||vip||catalina)&&b.transport==="own")?Math.ceil((a+c)/10)*((saona||vip)?30:40):0};
 }
 const result=(r:any)=>({ok:true,tracking:r.tracking_key||null,availability:r.availability,paypal_link:r.availability&&r.availability!=="approved"?null:r.paypal_link||null,reference:r.reference,total_usd:r.total_usd,passenger_count:r.passenger_count,reservation_status:r.reservation_status,payment_status:r.payment_status,email_notice:r.email_notice,whatsapp_notice:r.whatsapp_notice});
 Deno.serve(async(req:Request)=>{
