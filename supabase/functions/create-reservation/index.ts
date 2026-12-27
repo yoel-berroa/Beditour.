@@ -148,8 +148,9 @@ Deno.serve(async(req:Request)=>{
      if(!r.ok||!d?.row)throw {status:409,code:d?.code,issue:d?.message};
      return [d.row];
    };
-   const ownPier=!boat&&b.transport==="own";
-   const pickupFinal=ownPier?"Muelle · punto de encuentro (hora exacta por confirmar)":pickup;
+   // Buggy: quien va por su cuenta llega directo al rancho, no al muelle.
+   const ownRanch=price.excursion==="Buggy"&&b.transport==="own",ownPier=!boat&&!ownRanch&&b.transport==="own";
+   const pickupFinal=ownRanch?"Rancho de los buggies · punto de encuentro":ownPier?"Muelle · punto de encuentro (hora exacta por confirmar)":pickup;
    const notesFinal=ownPier?((notes?notes+" · ":"")+"Hotel indicado por el cliente: "+pickup):notes;
    const info={...price,late_token,excursion_date,customer_name,email,whatsapp,pickup:pickupFinal,notes:notesFinal,payment_method};
    const replay=async()=>{

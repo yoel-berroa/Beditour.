@@ -51,7 +51,7 @@ def calendar(p,trigger):
   if ok:p.click(f'[data-day="{ok[0]}"]');return
   p.click('.salidas-modal .sal-month button:last-child')
  raise AssertionError('el calendario no ofrece fechas')
-def tour(p,slug,pay='cash',origin=None,lang='',pack=None):
+def tour(p,slug,pay='cash',origin=None,lang='',pack=None,own=False):
  p.goto('https://beditours.com'+lang+'/'+slug);p.wait_for_function("document.body.innerText.length>500")
  saona,boat,park=slug.startswith('isla-saona'),slug in('lancha-privada','barco-privado'),slug in PARK
  need(p.locator('a[href*="wa.me/"],a[href*="whatsapp"]').count(),'falta el botón de WhatsApp')
@@ -67,7 +67,8 @@ def tour(p,slug,pay='cash',origin=None,lang='',pack=None):
  p.click('#reserve' if saona else '#bt-start')
  hotel='#hotel' if boat else '#customer-pickup' if saona else '#bt-pickup'
  need(p.is_visible(hotel),'el botón «Reservar» no abre el formulario')
- p.fill(hotel,'Sunscape Dominicus' if origin=='Bayahibe' else 'Majestic Mirage')
+ if own:p.check('input[name=transport][value=own]')
+ else:p.fill(hotel,'Sunscape Dominicus' if origin=='Bayahibe' else 'Majestic Mirage')
  if boat:p.select_option('#bt-count','2')
  if slug=='buggy':p.select_option('#bt-count','2')
  calendar(p,'[data-salidas] button')
@@ -109,7 +110,7 @@ PARK=[t for t in TOURS if t.endswith('-punta-cana') and t not in('jet-ski-punta-
 CASES=[(n,lambda p,s=s:tour(p,s)) for s,n in TOURS.items()]+[
  ('Isla Saona con PayPal',lambda p:tour(p,'isla-saona','paypal')),
  ('Full Access con buggy',lambda p:tour(p,'buggy-vip-punta-cana','card',pack='bzcs')),('Polaris con catamarán',lambda p:tour(p,'polaris-punta-cana','paypal',pack='pm')),
- ('Santo Domingo con tarjeta',lambda p:tour(p,'santo-domingo','card')),
+ ('Buggy directo al rancho',lambda p:tour(p,'buggy',own=True)),('Santo Domingo con tarjeta',lambda p:tour(p,'santo-domingo','card')),
  ('Delfines con tarjeta',lambda p:tour(p,'delfines-punta-cana','card')),('Delfines desde Bayahibe',lambda p:tour(p,'delfines-punta-cana',origin='Bayahibe'))]+[
  ('Isla Catalina en '+l,lambda p,l=l:tour(p,'isla-catalina',lang='/'+l)) for l in ('en','fr','pt','it','de')]+[('Saona desde Santo Domingo en inglés',lambda p:tour(p,'isla-saona-desde-santo-domingo',lang='/en'))]+[('Portada',home),('Página de pago',pay)]
 def main(out):

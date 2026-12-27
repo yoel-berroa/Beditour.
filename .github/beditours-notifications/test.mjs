@@ -75,3 +75,9 @@ assert.deepEqual(chatCommands.map(c=>c.command),['menu','visitas','especial']);
 chatCommands=[];assert(await owner());assert(chatCommands.some(c=>c.command==='hoy'));
 assert.equal(await installShortcut(async op=>{assert.equal(op,'getMyCommands');return {ok:false}},'owner')(),false);
 console.log('Atajo /visitas solo en el chat titular, registro idempotente y conservación de comandos OK');
+// Buggy directo al rancho: sin hotel ni horario de recogida para el cliente y sin botón de mapa vacío.
+for(const lang of ['es','en','fr','pt','it','de']){
+ const x={lang,tour:'Buggy',reference:'BED-AAAAAAAAAAAA',customer:'QA',consent:true,phone:'+18095550127',email:'t@example.invalid',date:'2026-12-28',method:'cash',status:'confirmed',total:55,received:0,paid:'pending',created:new Date(),people:2,size:2,origin:'Punta Cana',adults:0,children:0,infants:0,pickup:'Rancho de los buggies · punto de encuentro',notes:'',deposit:0,shift:1,atv:1},m=envelope(x,false,x.email),w=new URL(whatsapp(x)).searchParams.get('text');
+ assert(!/h[oô]tel/i.test(m.text+w)&&!m.text.includes('7:10')&&!/undefined|null/.test(m.html+m.text+w)&&m.text.includes(jetMeeting(x).place)&&w.includes(jetMeeting(x).later));
+ assert(envelope(x,true,x.email).text.includes('Rancho de los buggies'));
+}

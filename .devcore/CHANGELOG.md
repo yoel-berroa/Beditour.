@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-26 · Buggy (Macao y Cenote Taíno): el cliente elige recogida en el hotel o ir directo al rancho, al mismo precio. La ubicación y la hora las envía el propietario.
 - 2026-12-26 · Páginas por lugar de salida: Saona desde Santo Domingo y desde Bayahíbe, y Catalina desde Bayahíbe, con las reglas que ya tenían (scripts/salidas/crear.py). Las fichas principales quedan para Punta Cana. Portada: 22 experiencias.
 - 2026-12-26 · Guías, botones y preguntas usan los nombres nuevos (Isla Saona VIP, excursión a Santo Domingo). El nombre interno «Saona Vip 4 playas» no cambia: lo usan la base y el panel.
 - 2026-12-26 · Nombres visibles nuevos, aprobados por el propietario, en Saona, Saona VIP, Catalina, Santo Domingo, Samaná, lancha y barco (título, encabezado y tarjeta) y título de Buggy VIP. Los nombres internos de la base no cambian.

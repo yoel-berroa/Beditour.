@@ -53,7 +53,7 @@
       valid=q.ok;fillPeople(q.count||1,q.seats||1);
       $('bt-range').textContent=q.ok?"Up to "+q.seats+" people in the vehicles you chose.":'';
       Object.assign(info,{group_size:Number(people.value),buggy_shift:Number(q.turno),buggy_double:q.vehicles.double,buggy_family:q.vehicles.family,buggy_kayo:q.vehicles.kayo,buggy_kayo_family:q.vehicles.kayo_family,buggy_atv:q.vehicles.atv});
-      detail=(q.turno?"Slot "+q.turno+' · '+q.range+' · ':'')+(q.list||'0');
+      detail=(q.turno?"Slot "+q.turno+' · '+(window.btTransport?.()==='own'?'':q.range+' · '):'')+(q.list||'0');
     }else if(jet){
       valid=q.ok;
       Object.assign(info,{jetski_shift:Number(q.turno),jetski_single:q.units.single,jetski_double:q.units.double});
@@ -106,7 +106,7 @@
     const tourName=title+(label?' · '+label:'');
     if(!valid){update();return}
     const data=new FormData(form);
-    const body={...info,invite:window.bookingInvite(),customer_name:$('bt-name').value.trim(),excursion_date:date.value,pickup:pickup.value.trim(),
+    const body={...info,invite:window.bookingInvite(),customer_name:$('bt-name').value.trim(),excursion_date:date.value,pickup:buggy&&window.btTransport?.()==='own'?'Rancho':pickup.value.trim(),
       email:$('bt-email').value.trim(),whatsapp:window.beditoursPhone ? window.beditoursPhone() : $('bt-phone').value.replace(/[\s().-]/g,''),
       notes:'Idioma: '+data.get('notice_lang')+(window.btTransportNote?window.btTransportNote():''),transport:window.btTransport?window.btTransport():undefined,whatsapp_opt_in:true,contact:'whatsapp', payment_method:boat||deposit?'request':data.get('payment_method'),website:data.get('website')};
     // Zonas sin recogida: el cliente recibe el punto de encuentro como lugar y su hotel queda en las observaciones.
@@ -154,7 +154,8 @@
         if(jet)$('bt-detail').textContent+="\nYou have not paid anything. We check availability and get back to you.";
         if(meeting)$('bt-detail').textContent+="\nMeeting point: "+meeting+"\nWe will give you the exact meeting time later.";
         if(taxi)$('bt-detail').textContent+='\n'+taxi.text;
-        if(body.transport==='own')$('bt-detail').textContent+="\nYou chose to go to the dock on your own. Meeting point: the dock (we’ll confirm the exact time).";
+        if(buggy&&body.transport==='own')$('bt-detail').textContent+="\nYou are going straight to the ranch. We will send you the location and the exact arrival time.";
+        else if(body.transport==='own')$('bt-detail').textContent+="\nYou chose to go to the dock on your own. Meeting point: the dock (we’ll confirm the exact time).";
         const pp=$('bt-pay-online');
         pp.hidden=!saved.paypal_link;
         if(saved.paypal_link){

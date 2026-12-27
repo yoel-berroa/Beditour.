@@ -105,11 +105,11 @@ function details(x,admin){
  const status=x.jet&&x.status==="pending"?14:x.status==="cancelled"||x.availability==="rejected"?17:x.status==="completed"?18:
  x.availability&&["requested","proposed"].includes(x.availability)?14:x.method==="online"&&x.paid!=="paid"&&!x.received?15:x.status==="confirmed"?16:28;
  const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email,254)],["Idioma",x.lang],["Contacto",x.consent?"Por WhatsApp":"Solo por correo (no usa WhatsApp)"]]:[]),
- [l[2],tour(x,l)],[l[22],x.origin],[l[3],day(x.date)],[!admin&&jetMeeting(x)?.label||l[4],clean(x.pickup)],...roomRow(x,admin),...(admin&&x.zone?[["Zona",clean(x.zone)]]:[]),
+ [l[2],tour(x,l)],[l[22],x.origin],[l[3],day(x.date)],[!admin&&jetMeeting(x)?.label||l[4],!admin&&jetMeeting(x)?.place||clean(x.pickup)],...roomRow(x,admin),...(admin&&x.zone?[["Zona",clean(x.zone)]]:[]),
  [l[5],x.size||x.people],...(admin&&!x.size?[["Adultos y niños de 9+",x.adults],["Niños 4–8",x.children],["Niños 0–3",x.infants]]:[]),
  ...(x.jet?[...jetUnits(x.jet,admin?"es":x.lang),[l[6],jetShift[x.jet.shift]+" · Las Cañitas"]]:[]),
  ...parkRows(x.park,admin||!dictionaries[x.lang]?"es":x.lang),
- ...(x.shift?[...buggyUnits(x,admin),[l[6],x.shift+" · "+(buggyPickup[x.shift]||"")]]:[]),
+ ...(x.shift?[...buggyUnits(x,admin),[l[6],jetMeeting(x)?.own?x.shift:x.shift+" · "+(buggyPickup[x.shift]||"")]]:[]),
  [l[7],money(x.total)],[l[8],money(x.availability?x.deposit:0)],[l[9],money(Math.max(0,x.total-x.received))],
  [l[10],x.method==="online"?"PayPal":x.method==="card"?l[13]:l[12]],...(admin&&!x.park&&["approved","secured"].includes(x.availability)?[["Embarcación",x.vessel||"⚠️ Sin asignar"]]:[]),[l[23],x.paid==="paid"?l[24]:l[25]],[l[11],l[status]],
  ...foundRow(x,admin),...(admin?[["Observaciones",clean(x.notes,500)||"—"],["Registro (RD)",rd(x.created)]]:[])];
@@ -140,7 +140,7 @@ function envelope(x,admin,to){
  const intro=admin?"Beditours":l[0]+", "+clean(x.customer)+".";
  const note=admin?x.consent?"WhatsApp abre un borrador que envías tú.":"Este cliente no usa WhatsApp. Escríbele a su correo: "+clean(x.email,254):x.dolphin?"Dolphin Explorer · Punta Cana":x.jet&&x.status==="pending"?jetNote[x.lang]||jetNote.es:x.consent?jetMeeting(x)?.text(l[19])||l[19]:byEmail[x.lang]||byEmail.es,cab=!admin&&taxiStop(x),later=cab?cab.line:!admin&&jetMeeting(x)?.mail;
  const actions=admin?[["Contactar por WhatsApp",whatsapp(x)],["Ver reserva completa",link(x.reference)]]:[["WhatsApp · +1 829 977 2410","https://wa.me/18299772410"],["beditours.com",site]];
- const parts=actions.filter(a=>a[1]&&(!admin||x.consent||a[0]!=="Contactar por WhatsApp"));if(x.dolphin&&!admin)parts.unshift(report.action);if(!admin&&jetMeeting(x))parts.unshift(jetMeeting(x).button);if(cab?.button)parts.unshift(cab.button);if(direct)parts.unshift([direct[1],site+(["en","fr","pt","it","de"].includes(x.lang)?"/"+x.lang:"")+"/pago#"+x.link]);
+ const parts=actions.filter(a=>a[1]&&(!admin||x.consent||a[0]!=="Contactar por WhatsApp"));if(x.dolphin&&!admin)parts.unshift(report.action);if(!admin&&jetMeeting(x)?.button)parts.unshift(jetMeeting(x).button);if(cab?.button)parts.unshift(cab.button);if(direct)parts.unshift([direct[1],site+(["en","fr","pt","it","de"].includes(x.lang)?"/"+x.lang:"")+"/pago#"+x.link]);
  const html='<div style="background:#eff8f6;padding:14px;font:16px/1.5 Arial,sans-serif;color:#143c42"><div style="max-width:560px;margin:auto;background:white;border-radius:16px;overflow:hidden"><div style="background:#064e52;color:white;padding:20px;font-weight:bold;font-size:25px"><span style="color:#f6ce76">☀</span> Beditours</div><div style="padding:20px"><h2>'+esc(title)+'</h2><p>'+esc(intro)+'</p><table style="border-collapse:collapse;width:100%;font-size:15px">'+rows.map(([k,v])=>'<tr><td style="padding:7px 4px;border-bottom:1px solid #deeeea">'+esc(k)+'</td><td style="padding:7px 4px;border-bottom:1px solid #deeeea;overflow-wrap:anywhere"><b>'+esc(v)+'</b></td></tr>').join("")+'</table><p>'+esc(note)+'</p>'+(later?'<p><b>'+esc(later)+'</b></p>':'')+parts.map(([k,v])=>'<a style="text-decoration:none;display:inline-block;color:white;background:#087567;border-radius:10px;padding:12px;margin:4px" href="'+esc(v)+'">'+esc(k)+'</a>').join("")+'</div></div></div>';
  return {from:sender,to:[to],subject:(x.customer==="Prueba Controlada"?"[PRUEBA] ":"")+"Beditours · "+title+" · "+x.reference,html,text:[title,intro,plain(rows),note,...(later?[later]:[]),...parts.map(a=>a.join(" "))].join("\n\n")};
 }

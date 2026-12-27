@@ -14601,6 +14601,83 @@
       "pt": "embarque em La Romana. Cada saída tem sua própria página: escolha a da zona onde você se hospeda, mesmo que o barco saia de outra localidade.",
       "it": "imbarcati a La Romana. Ogni partenza ha la sua pagina: scegli quella della zona in cui alloggi, anche se la barca parte da un’altra località.",
       "de": "erfolgt die Einschiffung in La Romana. Jeder Abfahrtsort hat eine eigene Seite: Wählen Sie die für Ihre Unterkunft, auch wenn das Boot woanders startet."
+    },
+    "Te recogemos en tu hotel o, si lo prefieres, vas directo al rancho. El precio es el mismo.": {
+      "en": "We pick you up at your hotel or, if you prefer, you go straight to the ranch. The price is the same.",
+      "fr": "Nous venons vous chercher à votre hôtel ou, si vous préférez, vous allez directement au ranch. Le prix est le même.",
+      "pt": "Buscamos você no hotel ou, se preferir, você vai direto ao rancho. O preço é o mesmo.",
+      "it": "Ti veniamo a prendere in hotel oppure, se preferisci, vai direttamente al ranch. Il prezzo è lo stesso.",
+      "de": "Wir holen Sie am Hotel ab, oder Sie kommen direkt zur Ranch. Der Preis ist derselbe."
+    },
+    "¿Cómo llegas al rancho?": {
+      "en": "How will you get to the ranch?",
+      "fr": "Comment venez-vous au ranch ?",
+      "pt": "Como você chega ao rancho?",
+      "it": "Come arrivi al ranch?",
+      "de": "Wie kommen Sie zur Ranch?"
+    },
+    "Recógeme en mi hotel": {
+      "en": "Pick me up at my hotel",
+      "fr": "Venez me chercher à mon hôtel",
+      "pt": "Quero que me busquem no hotel",
+      "it": "Venite a prendermi in hotel",
+      "de": "Abholung am Hotel"
+    },
+    "Voy directo al rancho": {
+      "en": "I’ll go straight to the ranch",
+      "fr": "Je vais directement au ranch",
+      "pt": "Vou direto ao rancho",
+      "it": "Vado direttamente al ranch",
+      "de": "Ich komme direkt zur Ranch"
+    },
+    "Te enviaremos la ubicación del rancho y la hora exacta de llegada.": {
+      "en": "We will send you the ranch location and the exact arrival time.",
+      "fr": "Nous vous enverrons l’adresse du ranch et l’heure exacte d’arrivée.",
+      "pt": "Enviaremos a localização do rancho e o horário exato de chegada.",
+      "it": "Ti invieremo la posizione del ranch e l’orario esatto di arrivo.",
+      "de": "Wir schicken Ihnen den Standort der Ranch und die genaue Ankunftszeit."
+    },
+    "Los horarios de arriba son los de recogida en los hoteles. Te diremos la hora exacta para llegar al rancho.": {
+      "en": "The times above are for hotel pickups. We will tell you the exact time to arrive at the ranch.",
+      "fr": "Les horaires ci-dessus sont ceux de la prise en charge à l’hôtel. Nous vous indiquerons l’heure exacte d’arrivée au ranch.",
+      "pt": "Os horários acima são os de busca nos hotéis. Informaremos o horário exato para chegar ao rancho.",
+      "it": "Gli orari qui sopra sono quelli del prelievo negli hotel. Ti diremo l’orario esatto per arrivare al ranch.",
+      "de": "Die Zeiten oben gelten für die Abholung an den Hotels. Wir teilen Ihnen die genaue Ankunftszeit an der Ranch mit."
+    },
+    "Paga el día de la excursión, al llegar al rancho.": {
+      "en": "Pay on the day of the tour, when you arrive at the ranch.",
+      "fr": "Payez le jour de l’excursion, à votre arrivée au ranch.",
+      "pt": "Pague no dia do passeio, ao chegar ao rancho.",
+      "it": "Paga il giorno dell’escursione, all’arrivo al ranch.",
+      "de": "Zahlen Sie am Tag des Ausflugs bei der Ankunft an der Ranch."
+    },
+    "¿Puedo ir directo al rancho?": {
+      "en": "Can I go straight to the ranch?",
+      "fr": "Puis-je aller directement au ranch ?",
+      "pt": "Posso ir direto ao rancho?",
+      "it": "Posso andare direttamente al ranch?",
+      "de": "Kann ich direkt zur Ranch kommen?"
+    },
+    "Sí. En la reserva elige «Voy directo al rancho». El precio es el mismo, y te enviaremos la ubicación y la hora exacta de llegada.": {
+      "en": "Yes. When booking, choose “I’ll go straight to the ranch”. The price is the same, and we will send you the location and the exact arrival time.",
+      "fr": "Oui. Lors de la réservation, choisissez « Je vais directement au ranch ». Le prix est le même, et nous vous enverrons l’adresse et l’heure exacte d’arrivée.",
+      "pt": "Sim. Na reserva, escolha «Vou direto ao rancho». O preço é o mesmo, e enviaremos a localização e o horário exato de chegada.",
+      "it": "Sì. Nella prenotazione scegli «Vado direttamente al ranch». Il prezzo è lo stesso e ti invieremo la posizione e l’orario esatto di arrivo.",
+      "de": "Ja. Wählen Sie bei der Buchung „Ich komme direkt zur Ranch“. Der Preis ist derselbe, und wir schicken Ihnen den Standort und die genaue Ankunftszeit."
+    },
+    "Pasamos por tu hotel en Punta Cana y nos dirigimos al rancho donde comienza la aventura. Si lo prefieres, puedes ir directo al rancho por tu cuenta.": {
+      "en": "We pick you up at your Punta Cana hotel and head to the ranch. If you prefer, you can go straight to the ranch on your own.",
+      "fr": "Nous vous prenons à votre hôtel de Punta Cana et rejoignons le ranch. Si vous préférez, vous pouvez aller directement au ranch par vos propres moyens.",
+      "pt": "Buscamos você no hotel em Punta Cana e seguimos ao rancho. Se preferir, você pode ir direto ao rancho por conta própria.",
+      "it": "Ti preleviamo dall'hotel a Punta Cana e andiamo al ranch. Se preferisci, puoi andare direttamente al ranch per conto tuo.",
+      "de": "Wir holen Sie im Hotel in Punta Cana ab und fahren zur Ranch. Wenn Sie möchten, können Sie auch selbst direkt zur Ranch kommen."
+    },
+    "Con tarjeta o PayPal pagas el total en línea al reservar, y te devolvemos el dinero si avisas al menos 24 horas antes de la excursión. En efectivo pagas el mismo día, al momento de la recogida o al llegar al rancho.": {
+      "en": "By card or PayPal, you pay the full amount online when booking, and we refund you if you let us know at least 24 hours before the excursion. In cash, you pay on the day, at pickup or on arrival at the ranch.",
+      "fr": "Par carte ou PayPal, vous payez la totalité en ligne à la réservation, et nous vous remboursons si vous prévenez au moins 24 heures avant l’excursion. En espèces, vous payez le jour même, lors de la prise en charge ou à votre arrivée au ranch.",
+      "pt": "Com cartão ou PayPal, você paga o total online ao reservar, e devolvemos o dinheiro se avisar pelo menos 24 horas antes da excursão. Em dinheiro, você paga no mesmo dia, na hora em que buscamos você ou ao chegar ao rancho.",
+      "it": "Con carta o PayPal paghi il totale online al momento della prenotazione, e ti rimborsiamo se avvisi almeno 24 ore prima dell’escursione. In contanti paghi il giorno stesso, al momento del prelievo o all’arrivo al ranch.",
+      "de": "Mit Karte oder PayPal zahlen Sie den Gesamtbetrag online bei der Buchung; bei Absage mindestens 24 Stunden vorher erstatten wir ihn. Bar zahlen Sie am selben Tag bei der Abholung oder bei der Ankunft an der Ranch."
     }
   },
   "dynamic": {
@@ -17508,6 +17585,13 @@
       "pt": " pessoas.",
       "it": " persone.",
       "de": " Personen."
+    },
+    "\\nVas directo al rancho. Te enviaremos la ubicación y la hora exacta de llegada.": {
+      "en": "\\nYou are going straight to the ranch. We will send you the location and the exact arrival time.",
+      "fr": "\\nVous allez directement au ranch. Nous vous enverrons l’adresse et l’heure exacte d’arrivée.",
+      "pt": "\\nVocê vai direto ao rancho. Enviaremos a localização e o horário exato de chegada.",
+      "it": "\\nVai direttamente al ranch. Ti invieremo la posizione e l’orario esatto di arrivo.",
+      "de": "\\nSie kommen direkt zur Ranch. Wir schicken Ihnen den Standort und die genaue Ankunftszeit."
     }
   }
 }

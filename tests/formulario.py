@@ -57,6 +57,16 @@ with sync_playwright() as pw:
  p.check('#bt-policy');x=send('jet',None);assert (x['jetski_shift'],x['jetski_single'],x['jetski_double'])==(2,3,2) and 'Sunix' in x['pickup'],x
  go('buggy');p.click('[data-vehicle=kayo_family][data-delta="1"]');p.click('#bt-start');p.select_option('#bt-count','4');p.click('[data-vehicle=kayo_family][data-delta="-1"]');p.click('[data-vehicle=kayo][data-delta="1"]');assert p.input_value('#bt-count')==''
  p.select_option('#bt-count','2');p.check('input[name=turno][value="3"]');x=send('buggy','Majestic Mirage');assert (x['group_size'],x['buggy_shift'],x['buggy_kayo'],x['buggy_kayo_family'])==(2,3,1,0),x
+ # Directo al rancho: sin hotel ni habitación, mismo precio y sin horarios de recogida en el resumen. Al volver, se pide el hotel.
+ for l in ('','/en','/de'):
+  go('buggy',l);p.click('[data-vehicle=kayo][data-delta="1"]');before=total();p.click('#bt-start');p.select_option('#bt-count','2')
+  p.check('input[name=transport][value=own]');assert not p.is_visible('#bt-pickup') and not p.is_visible('#bt-room') and p.is_visible('#bg-own') and p.is_visible('#bg-cash-own') and total()==before
+  p.check('input[name=turno][value="1"]');assert p.is_visible('#bg-turno-own') and not p.is_visible('#bf-later') and '7:10' not in p.inner_text('#bt-summary')
+  p.check('input[name=transport][value=pickup]');assert p.is_visible('#bt-pickup') and p.is_visible('#bf-later') and p.get_attribute('#bt-pickup','required') is not None
+  p.check('input[name=transport][value=own]')
+  if not l:p.locator('#bt-panel').screenshot(path='/tmp/rancho.png')
+  x=send('buggy',None);assert x['transport']=='own' and x['pickup']=='Rancho' and 'directo al rancho' in x['notes'] and x['buggy_shift']==1,x
+  assert {'':'directo al rancho','/en':'straight to the ranch','/de':'direkt zur Ranch'}[l] in p.inner_text('#bt-detail')
  for lang in ['/en','/fr','/pt','/it','/de']:
   go('isla-catalina',lang);origin('Bayahibe');p.click('#bt-start');x=send(lang,'Sunscape Dominicus');assert x['origin']=='Bayahibe' and 'Idioma: '+lang[1:] in x['notes'],x
  assert not errors,errors;b.close();print('Formulario por pasos OK')
