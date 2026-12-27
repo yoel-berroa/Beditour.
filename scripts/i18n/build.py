@@ -4,7 +4,7 @@ Run from any directory: python scripts/i18n/build.py
 """
 from pathlib import Path
 import re,json,html as esc
-from urllib.parse import urlsplit,urlunsplit
+from urllib.parse import quote,unquote,urlsplit,urlunsplit
 from lxml import html
 from xml.etree import ElementTree as XML
 ROOT=Path(__file__).resolve().parents[2]; D=Path(__file__).parent
@@ -55,6 +55,22 @@ def tr_attr(v,lang,missing):
    if q in TEXT:return TEXT[prefix][lang]+TEXT[q][lang]
    if q in KEEP:return TEXT[prefix][lang]+q
  return translate(v,lang,missing)
+# Mensajes de WhatsApp ya escritos: se traducen enteros o por su plantilla con el nombre de la excursión.
+WA={'Hola, Beditours. Me gustaría saber más sobre la excursión en jet ski.':{'en':'Hello, Beditours. I would like to know more about the jet ski tour.','fr':'Bonjour, Beditours. J’aimerais en savoir plus sur l’excursion en jet ski.','pt':'Olá, Beditours. Gostaria de saber mais sobre o passeio de jet ski.','it':'Salve, Beditours. Vorrei saperne di più sull’escursione in moto d’acqua.','de':'Hallo, Beditours. Ich möchte mehr über den Jetski-Ausflug erfahren.'},
+'Hola, Beditours. Me gustaría recibir información sobre sus excursiones.':{'en':'Hello, Beditours. I would like information about your tours.','fr':'Bonjour, Beditours. J’aimerais recevoir des informations sur vos excursions.','pt':'Olá, Beditours. Gostaria de receber informações sobre seus passeios.','it':'Salve, Beditours. Vorrei ricevere informazioni sulle vostre escursioni.','de':'Hallo, Beditours. Ich hätte gern Informationen über Ihre Ausflüge.'},
+'Hola, Beditours. Necesito ayuda con el pago de mi reserva.':{'en':'Hello, Beditours. I need help with the payment for my booking.','fr':'Bonjour, Beditours. J’ai besoin d’aide pour le paiement de ma réservation.','pt':'Olá, Beditours. Preciso de ajuda com o pagamento da minha reserva.','it':'Salve, Beditours. Ho bisogno di aiuto con il pagamento della mia prenotazione.','de':'Hallo, Beditours. Ich brauche Hilfe bei der Zahlung meiner Buchung.'}}
+MAS={'en':'Hello, Beditours. I would like to know more about: ','fr':'Bonjour, Beditours. J’aimerais en savoir plus sur : ','pt':'Olá, Beditours. Gostaria de saber mais sobre: ','it':'Salve, Beditours. Vorrei saperne di più su: ','de':'Hallo, Beditours. Ich möchte mehr erfahren über: '}
+def whatsapp(href,lang,missing):
+ base,_,text=href.partition('?text=');text=unquote(text)
+ if text in WA:new=WA[text][lang]
+ else:
+  m=re.fullmatch(r'Hola, Beditours\. Me gustaría saber más sobre(?: la excursión|:) (.+)\.',text)
+  if not m:missing.add(text);return href
+  new=MAS[lang]+activity(m[1],lang,missing)+'.'
+ return base+'?text='+quote(new,safe='')
+def activity(name,lang,missing):
+ # «Buggy VIP + Paseo a caballo»: cada actividad por separado; los nombres propios quedan igual.
+ return name if name in KEEP else translate(name,lang,missing) if name in TEXT else ' + '.join(translate(x,lang,missing) for x in name.split(' + '))
 def local_href(href,lang,link=True):
  # Absolute assets fix relative references in nested language directories.
  if href.startswith('assets/'):return '/'+href
@@ -99,8 +115,9 @@ def alts(path):
  return ''.join(f'<link rel="alternate" hreflang="{l}" href="{url(path,l)}">' for l in LANGS)+f'<link rel="alternate" hreflang="x-default" href="{url(path,"es")}">'
 def clean_source(raw):
  return re.sub(r'<!-- bt-i18n-(head|nav|review):start -->[\s\S]*?<!-- bt-i18n-\1:end -->','',raw)
+ICONS='<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/icono.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">'
 def head_block(path,lang):
- return '<!-- bt-i18n-head:start -->'+(alts(path) if path!='/pago' else '')+'<link rel="stylesheet" href="/idiomas.css?v=2"><script defer src="/idiomas.js?v=2"></script><!-- bt-i18n-head:end -->'
+ return '<!-- bt-i18n-head:start -->'+ICONS+(alts(path) if path!='/pago' else '')+'<link rel="stylesheet" href="/idiomas.css?v=2"><script defer src="/idiomas.js?v=2"></script><!-- bt-i18n-head:end -->'
 # FAQPage solo con preguntas visibles: sección .bt-faq de cada guía y excursión (.pq-faq en el parque) y página de preguntas frecuentes.
 # Va en el mismo bloque que Article (@graph): growth-cycle exige Article en cada bloque de una guía.
 def add_faq(raw,path):
@@ -159,6 +176,9 @@ def local_script(src,lang,filename):
   src=src.replace("const name = plans[selected][1];","const name = localizedNames?.of(selected)||plans[selected][1];")
   src=src.replace("result ? plans[result.iso][1] +","result ? (localizedNames?.of(result.iso)||plans[result.iso][1]) +")
   src=src.replace("localeCompare(b.name,'es')","localeCompare(b.name,"+json.dumps(lang)+")")
+ if lang=='en':
+  # 02/01/2027 se lee al revés en Estados Unidos: en inglés, el mes en letras.
+  src=re.sub(r'''([\w.]+)\.split\((['"])-\2\)\.reverse\(\)\.join\((['"])/\3\)''',r"new Date(\1+'T12:00').toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})",src)
  if filename=='medicion.js':
   # DB's analytics keeps original route identifiers; actual website language is captured separately.
   src=src.replace("location.pathname.replace(/\\.html$/,'')","location.pathname.replace(/^\\/(en|fr|pt|it|de)(?=\\/|$)/,'').replace(/\\.html$/,'')")
@@ -213,7 +233,8 @@ def build_page(raw,path,lang):
    elif k=='og:locale':e.set('content',{'en':'en_US','fr':'fr_FR','pt':'pt_BR','it':'it_IT','de':'de_DE'}[lang])
    elif k=='og:url':e.set('content',url(path,lang))
   if e.tag=='link' and e.get('rel')=='canonical':e.set('href',url(path,lang))
-  elif e.tag=='a' and e.get('href'):e.set('href',local_href(e.get('href'),lang))
+  elif e.tag=='a' and e.get('href'):e.set('href',whatsapp(e.get('href'),lang,missing) if e.get('href').startswith('https://wa.me/') and '?text=' in e.get('href') else local_href(e.get('href'),lang))
+  if e.tag=='input' and e.get('data-name'):e.set('data-name',activity(e.get('data-name'),lang,missing))
   for a in ('src','poster','href'):
    if e.get(a,'').startswith('assets/'):e.set(a,'/'+e.get(a))
   if e.tag=='script':

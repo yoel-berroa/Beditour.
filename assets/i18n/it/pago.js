@@ -90,7 +90,7 @@
         if(d.availability==='approved'&&valid(d.link)){reloadPayment(d.link);return}
         if(['secured','rejected'].includes(d.availability)){clearInterval(watch);byId('payment-help').textContent="Conserva il codice della richiesta."}
         tell(d.reference+' · '+date(d.date)+' · '+labels[d.availability]);
-        if(wa)wa.href='https://wa.me/18299772410?text='+encodeURIComponent('Hola, Beditours. Sobre mi solicitud '+d.reference+(d.proposal?', quiero responder a la propuesta para el '+date(d.proposal):', quisiera consultar la disponibilidad.'));
+        if(wa)wa.href='https://wa.me/18299772410?text='+encodeURIComponent("Salve, Beditours. Riguardo alla mia richiesta "+d.reference+(d.proposal?", vorrei rispondere alla proposta per il "+date(d.proposal):", vorrei verificare la disponibilità."));
       }catch{tell("Impossibile consultare la richiesta. Conserva il riferimento e riprova.")}
       finally{update.disabled=false}
     }
@@ -233,7 +233,7 @@
     byId("receipt").hidden=!d.received;
     byId("received").textContent=money(d.received);
     const wa=document.querySelector(".bt-whatsapp");
-    if(wa)wa.href="https://wa.me/18299772410?text="+encodeURIComponent("Hola, Beditours. Quiero consultar el pago de mi reserva "+d.reference+".");
+    if(wa)wa.href="https://wa.me/18299772410?text="+encodeURIComponent("Salve, Beditours. Ho una domanda sul pagamento della mia prenotazione "+d.reference+".");
     const complete=d.payment==="paid"||d.received>0;
     const unresolved=["capturing","pending","review"].includes(d.state);
     const payable=d.can_pay&&!complete&&!unresolved;

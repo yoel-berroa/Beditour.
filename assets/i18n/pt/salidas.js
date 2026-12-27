@@ -70,7 +70,7 @@
   }
   function validate(){
     field.min=now();
-    wa.href='https://wa.me/18299772410?text='+encodeURIComponent('Hola, Beditours. ¿Hay disponibilidad de última hora para '+document.querySelector('main h1').textContent.trim()+(field.value?' el '+field.value.split('-').reverse().join('/'):'')+'?');
+    wa.href='https://wa.me/18299772410?text='+encodeURIComponent("Olá, Beditours. Há vagas de última hora para "+document.querySelector('main h1').textContent.trim()+(field.value?" em "+field.value.split('-').reverse().join('/'):'')+'?');
     const problem=reason(field.value);
     field.setCustomValidity(problem);
     if(problem)field.setAttribute('aria-invalid','true');else field.removeAttribute('aria-invalid');

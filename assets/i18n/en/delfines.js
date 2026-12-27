@@ -37,8 +37,8 @@
    const r=await api({action,track,rev:offer?.rev,slot:offer?.offer}),d=r.details;
    const turn=n=>slotName(n)+' · '+pickupTime(d.route.slots[n]);
    $('df-state').textContent=r.reference+' · '+(d.state==='proposed'&&d.offer_date?(r.paid?paidDay:newDay):r.paid?paidLabels[d.state]:d.method==='cash'?cashLabels[d.state]:d.state==='requested'?unpaid:labels[d.state]);
-   $('df-details').textContent=[r.date.split('-').reverse().join('/'),r.hotel+' · '+d.route.meeting,
-    turn(d.final||d.requested),d.route.schedule_review&&d.state!=='confirmed'&&"Previous pickup time awaiting comparison with the new schedule; it will be confirmed before payment.",d.offer&&[alt,d.offer_date&&d.offer_date.split('-').reverse().join('/'),turn(d.offer)].filter(Boolean).join(' · '),
+   $('df-details').textContent=[new Date(r.date+'T12:00').toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}),r.hotel+' · '+d.route.meeting,
+    turn(d.final||d.requested),d.route.schedule_review&&d.state!=='confirmed'&&"Previous pickup time awaiting comparison with the new schedule; it will be confirmed before payment.",d.offer&&[alt,d.offer_date&&new Date(d.offer_date+'T12:00').toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}),turn(d.offer)].filter(Boolean).join(' · '),
     ...d.qty.map((n,i)=>n&&names[i]+' × '+n),methods[d.method]+' · '+money(r.total)].filter(Boolean).join('\n');
    if(d.state==='proposed'){
     $('yes').hidden=$('no').hidden=false;$('yes').textContent=d.offer_date?yesDay:yesTurn;

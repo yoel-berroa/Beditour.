@@ -1,3 +1,4 @@
+import {day} from "./fecha.ts";
 import {isPark} from "./parque.ts";
 // Aprobar o rechazar reservas privadas desde el chat del titular. Las reglas viven en la base (manage_core); aquí solo hay pantallas.
 import {balanceButtons,balanceLink,balanceWhatsapp,methods,usd as money} from "./saldo.ts";
@@ -25,7 +26,6 @@ export function parseTime(text){
  return String(h).padStart(2,"0")+":"+String(min).padStart(2,"0");
 }
 export const weekday=s=>new Date(s+"T00:00:00Z").toLocaleDateString("es-DO",{weekday:"short",timeZone:"UTC"}).replace(".","");
-const day=s=>String(s||"").split("-").reverse().join("/");
 const usd=n=>"US$"+Number(n).toLocaleString("en-US");
 const clean=s=>String(s??"").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g," ").trim().slice(0,200);
 const states={requested:"Pendiente de tu respuesta",proposed:"Otra fecha propuesta al cliente",approved:"Aprobada · falta el anticipo",secured:"Confirmada",rejected:"Rechazada"};
@@ -50,7 +50,7 @@ const boats={"Lancha privada":{es:"lancha privada",en:"private speedboat",fr:"ba
 export const payLink=x=>x.link?"https://beditours.com"+(["en","fr","pt","it","de"].includes(x.lang)?"/"+x.lang:"")+"/pago#"+x.link:null;
 export function clientWhatsapp(x){
  const url=payLink(x),proposal=x.state==="proposed";if(x.consent===false||!url&&!proposal||!/^\+[1-9]\d{6,14}$/.test(x.phone||""))return null;
- const lang=approvedText[x.lang]?x.lang:"es",values={n:clean(x.customer),o:day(x.asked),t:boats[x.tour]?.[lang]||clean(x.tour),d:day(x.date),a:usd(x.deposit)};
+ const lang=approvedText[x.lang]?x.lang:"es",values={n:clean(x.customer),o:day(x.asked,lang),t:boats[x.tour]?.[lang]||clean(x.tour),d:day(x.date,lang),a:usd(x.deposit)};
  return "https://wa.me/"+x.phone.slice(1)+"?text="+encodeURIComponent((proposal?proposedText:approvedText)[lang].replace(/\{([ntdao])\}/g,(_,k)=>values[k])+(proposal?"":"\n"+url));
 }
 const debt=x=>({...x,amount:x.balance?.amount,link:x.balance?.link});

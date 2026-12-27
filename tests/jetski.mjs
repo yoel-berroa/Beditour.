@@ -5,6 +5,7 @@ writeFileSync(join(dir,"q.mjs"),stripTypeScriptTypes(src.slice(0,src.indexOf("co
 const {quote}=await import(join(dir,"q.mjs")),b=(s,a,c,o="Punta Cana")=>quote({tour:"jet-ski-punta-cana",origin:o,jetski_shift:s,jetski_single:a,jetski_double:c});
 assert.equal(b(1,1,0).extra_usd,190);assert.equal(b(2,0,1).extra_usd,220);assert.deepEqual([b(1,0,5).extra_usd,b(1,0,5).group_size],[1100,10]);assert.deepEqual([b(1,2,3).extra_usd,b(1,2,3).group_size],[1040,8]);
 for(const bad of [b(1,3,3),b(1,0,0),b(3,1,0),b(1,6,0),b(1,-1,2),b(1,1,0,"Bayahibe"),b(1,1.5,0)])assert.equal(bad,null);
+writeFileSync(join(dir,"fecha.ts"),readFileSync(".github/beditours-notifications/fecha.ts","utf8"));
 writeFileSync(join(dir,"j.mjs"),stripTypeScriptTypes(readFileSync(".github/beditours-notifications/jetski.ts","utf8")));
 const {jetMeeting,jetAction,jetMail,jetWhatsapp,jetNote,jetName}=await import(join(dir,"j.mjs"));
 const x={reference:"BED-0123456789AB",customer:"Ana Pérez",date:"2027-02-10",shift:1,single:1,double:2,people:5,phone:"+18095550100",email:"a@example.com",lang:"es",consent:true,total:630,method:"online",link:"11111111-1111-4111-8111-111111111111",state:"pending",free:5};

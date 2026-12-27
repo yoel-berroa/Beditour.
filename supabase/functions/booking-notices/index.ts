@@ -1,3 +1,4 @@
+import {day as fecha} from "../../../.github/beditours-notifications/fecha.ts";
 // The database posts an opaque one-use ticket after commit. Only the worker can resolve it.
 const env=(k:string)=>Deno.env.get(k)?.trim()||"";
 async function rpc(name:string,body:object){
@@ -23,7 +24,7 @@ const choice:Record<string,string[]>={"es": ["Elegir cómo pagar el resto", " Di
 const events=["requested","proposed","approved","rejected","secured"];
 const esc=(s:string)=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]!));
 export function compose(n:any){
- const lang=Object.hasOwn(words,n.lang||"")?n.lang:"es",w=words[lang],day=String(n.date).split("-").reverse().join("/");
+ const lang=Object.hasOwn(words,n.lang||"")?n.lang:"es",w=words[lang],day=fecha(n.date,n.event==="requested"?"es":lang);
  if(n.event==="requested")return {summary:[n.tour,day,n.reference].join(" · "),message:"Nueva solicitud de disponibilidad. Revisa los datos y asigna una embarcación en el panel.",link:"https://beditours.com/admin-reservas",button:"Abrir panel",hello:""};
  const pay=n.event==="approved"&&n.link,choose=n.event==="secured"&&n.link;
  return {summary:[w.tours[n.tour]||n.tour,day,n.reference].join(" · "),message:(w as any)[n.event].replace("{a}",()=>"US$"+n.deposit)+(choose?choice[lang][1]:""),

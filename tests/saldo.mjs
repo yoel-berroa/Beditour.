@@ -48,7 +48,7 @@ reset();trip.reservation_status='cancelled';assert.equal((await post({action:'cr
 const {balanceMail,balanceTelegram,balanceWhatsapp}=await import('../.github/beditours-notifications/saldo.ts');
 for(const lang of ['es','en','fr','pt','it','de'])for(const kind of ['balance_link','balance_paid']){
  const x={kind,lang,reference:'BED-AAAAAAAAAAAA',customer:'Ana <b>',tour:'Lancha privada',date:'2027-01-22',amount:630,total:1050,email:'a@example.com',phone:'+18095550101',consent:true,link:kind==='balance_link'?link:null};
- const m=balanceMail(x,'f');assert(!/undefined|\{[nad]\}|<b>Ana|null/.test(m.html+m.text)&&m.text.includes('US$630')&&m.text.includes('22/01/2027'));
+ const m=balanceMail(x,'f');assert(!/undefined|\{[nad]\}|<b>Ana|null/.test(m.html+m.text)&&m.text.includes('US$630')&&m.text.includes(x.lang==='en'?'Jan 22, 2027':'22/01/2027'));
  assert.equal(m.text.includes('/pago#'+link),kind==='balance_link');if(lang!=='es'&&kind==='balance_link')assert(balanceWhatsapp(x).includes(encodeURIComponent('/'+lang+'/pago#')));
 }
 const x={kind:'balance_choice',reference:'BED-AAAAAAAAAAAA',customer:'Ana',tour:'Lancha privada',date:'2027-01-22',amount:630,total:1050};

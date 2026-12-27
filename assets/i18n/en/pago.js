@@ -82,7 +82,7 @@
         const res=await fetch(endpoint.replace('paypal-live','saona-availability'),{method:'POST',headers:{apikey:key,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({track}),signal:AbortSignal.timeout(12000)});
         const d=await res.json();
         if(!res.ok||!d?.ok)throw Error();
-        const date=v=>v.split('-').reverse().join('/');
+        const date=v=>new Date(v+'T12:00').toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});
         const labels={requested:"We are checking vessel availability. You do not need to pay yet.",
           proposed:"We propose "+(d.proposal?date(d.proposal):'')+'. Responde por WhatsApp para acordar el cambio. No se ha cobrado nada.',
           rejected:"Request closed without charge. Ask us about other dates.",
@@ -90,7 +90,7 @@
         if(d.availability==='approved'&&valid(d.link)){reloadPayment(d.link);return}
         if(['secured','rejected'].includes(d.availability)){clearInterval(watch);byId('payment-help').textContent="Keep your request code."}
         tell(d.reference+' · '+date(d.date)+' · '+labels[d.availability]);
-        if(wa)wa.href='https://wa.me/18299772410?text='+encodeURIComponent('Hola, Beditours. Sobre mi solicitud '+d.reference+(d.proposal?', quiero responder a la propuesta para el '+date(d.proposal):', quisiera consultar la disponibilidad.'));
+        if(wa)wa.href='https://wa.me/18299772410?text='+encodeURIComponent("Hello, Beditours. About my request "+d.reference+(d.proposal?", I would like to reply to the proposal for "+date(d.proposal):", I would like to check availability."));
       }catch{tell("Unable to check your request. Keep your reference and try again.")}
       finally{update.disabled=false}
     }
@@ -224,7 +224,7 @@
     byId("booking-info").hidden=false;
     byId("reference").textContent=d.reference;
     byId("tour").textContent=d.excursion;
-    byId("date").textContent=d.date.split("-").reverse().join("/");
+    byId("date").textContent=new Date(d.date+'T12:00').toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});
     byId("total").textContent=money(d.total);
     byId("payment-label").textContent=d.balance_payment?"Remaining 60%":d.deposit?"40% deposit":"Excursion payment";
     byId("amount").textContent=money(d.amount);
@@ -233,7 +233,7 @@
     byId("receipt").hidden=!d.received;
     byId("received").textContent=money(d.received);
     const wa=document.querySelector(".bt-whatsapp");
-    if(wa)wa.href="https://wa.me/18299772410?text="+encodeURIComponent("Hola, Beditours. Quiero consultar el pago de mi reserva "+d.reference+".");
+    if(wa)wa.href="https://wa.me/18299772410?text="+encodeURIComponent("Hello, Beditours. I have a question about the payment for my booking "+d.reference+".");
     const complete=d.payment==="paid"||d.received>0;
     const unresolved=["capturing","pending","review"].includes(d.state);
     const payable=d.can_pay&&!complete&&!unresolved;

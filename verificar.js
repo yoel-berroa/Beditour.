@@ -39,7 +39,7 @@
   if(!d){$("form").hidden=true;return tell(w.b)}
   info=d;words(asked?"":d.lang);
   $("document").hidden=$("tips").hidden=$("pick").hidden=!d.photo;$("send").hidden=d.photo&&!image;
-  $("trip").hidden=false;$("tour").textContent=d.tour;$("detail").textContent=d.date.split("-").reverse().join("/")+" · "+d.reference;
+  $("trip").hidden=false;$("tour").textContent=d.tour;$("detail").textContent=(lang==="en"?new Date(d.date+"T12:00").toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"}):d.date.split("-").reverse().join("/"))+" · "+d.reference;
   $("help").href="https://wa.me/18299772410?text="+encodeURIComponent("Beditours · "+d.reference);
   $("form").hidden=!d.open||d.sent&&!d.photo;
   // Con la respuesta enviada ya no corre prisa; al llegar a cero se consulta el estado.

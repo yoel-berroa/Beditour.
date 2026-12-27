@@ -1,9 +1,10 @@
 // Recibo de pago para el cliente (seis idiomas) y aviso de pago para el propietario.
+import {day} from "./fecha.ts";
 import {parkName} from "./parque.ts";
 import {jetMeeting} from "./jetski.ts";
 const clean=(s,n=120)=>String(s??"").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g," ").trim().slice(0,n);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const usd=n=>"US$"+Number(n).toLocaleString("en-US"),day=s=>String(s||"").slice(0,10).split("-").reverse().join("/");
+const usd=n=>"US$"+Number(n).toLocaleString("en-US");
 const boats={"Jet ski en Cañitas":{es:"Jet ski en Cañitas",en:"Jet ski in Cañitas",fr:"Jet ski à Cañitas",pt:"Jet ski em Cañitas",it:"Moto d’acqua a Cañitas",de:"Jetski in Cañitas"},"Lancha privada":{en:"Private speedboat",fr:"Bateau rapide privé",pt:"Lancha privativa",it:"Motoscafo privato",de:"Privates Schnellboot"},"Barco privado":{en:"Private boat",fr:"Bateau privé",pt:"Barco privativo",it:"Barca privata",de:"Privates Boot"}};
 // [título, saludo, código, excursión, fecha, personas, recogida, pagado, método, fecha del pago, total, pendiente, transacción, nota, efectivo, tarjeta]
 const T={
@@ -24,7 +25,7 @@ const left=x=>Math.max(0,Number(x.total)-Number(x.amount)-Number(x.prior||0));
 const title=x=>x.part==="deposit"?P[lang(x)][0]:x.part==="full"?P[lang(x)][1]:T[lang(x)][0];
 function rows(x){
  const w=T[lang(x)];
- return [[N[lang(x)],receiptNumber(x)],[w[2],x.reference],[w[3],(parkName(x.tour,lang(x))||boats[x.tour]?.[lang(x)])||clean(x.tour)],[w[4],day(x.date)],...(x.people?[[w[5],x.people]]:[]),...(x.pickup?[[jetMeeting(x)?.label||w[6],jetMeeting(x)?.place||clean(x.pickup,200)]]:[]),
+ return [[N[lang(x)],receiptNumber(x)],[w[2],x.reference],[w[3],(parkName(x.tour,lang(x))||boats[x.tour]?.[lang(x)])||clean(x.tour)],[w[4],day(x.date,lang(x))],...(x.people?[[w[5],x.people]]:[]),...(x.pickup?[[jetMeeting(x)?.label||w[6],jetMeeting(x)?.place||clean(x.pickup,200)]]:[]),
   [w[7],usd(x.amount)],[w[8],x.method==="cash"?w[14]:x.method==="card"?w[15]:"PayPal"],[w[9],paidDay(x.at)],...(x.prior?[[P[lang(x)][2],usd(x.prior)]]:[]),[w[10],usd(x.total)],[w[11],usd(left(x))],...(x.capture?[[w[12],clean(x.capture,40)]]:[])];
 }
 const hello=x=>T[lang(x)][1].replace("{n}",()=>clean(x.customer,80));

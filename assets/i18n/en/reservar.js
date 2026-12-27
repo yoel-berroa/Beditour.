@@ -135,10 +135,10 @@
       const status=saved.paypal_link&&saved.payment_status!=='paid'?"Payment pending":({pending:"Awaiting confirmation",confirmed:"Confirmed",cancelled:"Canceled",completed:"Completed"})[saved.reservation_status];
       const method=body.payment_method==='card'?"Card":body.payment_method==='paypal'?'PayPal':"Cash";
       $('bt-code').textContent=saved.reference;
-      $('bt-detail').textContent=[tourName+' · '+body.excursion_date.split('-').reverse().join('/'), "People: "+saved.passenger_count+' · '+usd(saved.total_usd),"Booking: "+status,"Payment: "+method+' · '+(saved.payment_status==='paid'?"Paid":"Pending")].join('\n');
+      $('bt-detail').textContent=[tourName+' · '+new Date(body.excursion_date+'T12:00').toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}), "People: "+saved.passenger_count+' · '+usd(saved.total_usd),"Booking: "+status,"Payment: "+method+' · '+(saved.payment_status==='paid'?"Paid":"Pending")].join('\n');
       const direct=(boat||deposit)&&saved.availability==='approved'&&saved.paypal_link;
       if(boat||deposit){
-        $('bt-detail').textContent=[tourName+' · '+body.excursion_date.split('-').reverse().join('/'),"People: "+saved.passenger_count+' · '+usd(saved.total_usd),
+        $('bt-detail').textContent=[tourName+' · '+new Date(body.excursion_date+'T12:00').toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}),"People: "+saved.passenger_count+' · '+usd(saved.total_usd),
           (direct?"Deposit (40%): ":"Deposit after date approval (40%): ")+usd(Math.floor(saved.total_usd*2/5)),"Balance after deposit (60%): "+usd(saved.total_usd-Math.floor(saved.total_usd*2/5))].join('\n')+(boat?'\n'+data.get('destino'):'');
         if(saved.tracking){
           const track=$('bt-track'),copy=$('bt-copy-track');
@@ -165,7 +165,7 @@
           if(saved.payment_status!=='paid')$('bt-detail').textContent+="\nYou can pay now. If interrupted, return to this link to continue.";
         }
       }
-      $('bt-contact').href='https://wa.me/18299772410?text='+encodeURIComponent('Hola, Beditours. Quiero dar seguimiento a mi reserva '+saved.reference+' de '+tourName+'.');
+      $('bt-contact').href='https://wa.me/18299772410?text='+encodeURIComponent("Hello, Beditours. I am writing about my booking "+saved.reference+' · '+tourName+'.');
       form.hidden=true;$('bt-receipt').hidden=false;start.textContent=boat||jet?"View my request":"View my booking";
       show();
       if(direct)location.assign('/en/pago?paso=anticipo#'+saved.paypal_link);

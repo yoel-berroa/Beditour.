@@ -1,7 +1,8 @@
 // Jet ski: el cliente solicita sin pagar; el propietario consulta el cupo y acepta o responde que no hay.
 const clean=(s,n=120)=>String(s??"").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g," ").trim().slice(0,n);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const usd=n=>"US$"+Number(n).toLocaleString("en-US"),day=s=>String(s||"").split("-").reverse().join("/");
+import {day} from "./fecha.ts";
+const usd=n=>"US$"+Number(n).toLocaleString("en-US");
 export const jetName={es:"Jet ski en Cañitas",en:"Jet ski in Cañitas",fr:"Jet ski à Cañitas",pt:"Jet ski em Cañitas",it:"Moto d’acqua a Cañitas",de:"Jetski in Cañitas"};
 // Hora de la actividad en Cañitas. La recogida se comunica después, según el hotel.
 export const jetShift={1:"8:00 AM",2:"12:00 PM"};
@@ -57,7 +58,7 @@ export const taxiStop=x=>{
  return meets?{line,url:taxiSpot,button:[M[l][2],taxiSpot]}:{line};
 };
 const lang=x=>Object.hasOwn(T,x.lang||"")?x.lang:"es";
-const fill=(s,x)=>s.replace(/\{([ndha])\}/g,(_,k)=>({n:clean(x.customer,80),d:day(x.date),h:jetShift[x.shift],a:usd(x.total)})[k]);
+const fill=(s,x)=>s.replace(/\{([ndha])\}/g,(_,k)=>({n:clean(x.customer,80),d:day(x.date,lang(x)),h:jetShift[x.shift],a:usd(x.total)})[k]);
 const link=x=>x.method==="online"&&x.link?"https://beditours.com"+(lang(x)==="es"?"":"/"+lang(x))+"/pago#"+x.link:"";
 const parts=(x,ok)=>{const w=T[lang(x)],url=ok?link(x):"",meet=jetMeeting(x);return ok?[fill(w[1],x),url?fill(w[2],x):fill(w[3],x),url,...(meet?[meet.line,meet.later]:[w[4]])].filter(Boolean):[fill(w[7],x)]};
 export function jetWhatsapp(x,ok){
@@ -66,7 +67,7 @@ export function jetWhatsapp(x,ok){
 }
 export function jetMail(x,from){
  const ok=x.kind==="jet_ok",w=T[lang(x)],title=w[ok?0:6],lines=parts(x,ok),url=ok?link(x):"",contact="https://wa.me/18299772410";
- const summary=[jetName[lang(x)],day(x.date)+" · "+jetShift[x.shift],jetUnits(x,lang(x)).map(([k,n])=>n+" × "+k).join(", "),x.reference].join(" · ");
+ const summary=[jetName[lang(x)],day(x.date,lang(x))+" · "+jetShift[x.shift],jetUnits(x,lang(x)).map(([k,n])=>n+" × "+k).join(", "),x.reference].join(" · ");
  return {from,to:[x.email],subject:"Beditours · "+title+" · "+x.reference,text:[title,summary,...lines,contact].join("\n\n"),
   html:'<div style="font:16px/1.5 Arial,sans-serif;color:#143c42;max-width:560px;margin:auto"><h2>Beditours</h2><h3>'+esc(title)+"</h3><p><b>"+esc(summary)+"</b></p>"+
    lines.map(s=>s===url&&url?'<p><a href="'+esc(url)+'" style="display:inline-block;background:#087567;color:white;border-radius:10px;padding:14px 20px;text-decoration:none">'+esc(fill(w[5],x))+"</a></p>":"<p>"+esc(s)+"</p>").join("")+'<p><a href="'+contact+'">WhatsApp · +1 829 977 2410</a></p></div>'};

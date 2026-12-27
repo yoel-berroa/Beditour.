@@ -8904,20 +8904,6 @@
       "it": "Perché la barca non si avvicina di più?",
       "de": "Warum fährt das Boot nicht näher heran?"
     },
-    "Porque la observación está regulada. Las normas difundidas para la temporada 2021, por ejemplo, fijaban 80 metros de distancia con las madres y sus crías y 50 metros con las demás, un máximo de tres barcos observando a la vez y 30 minutos por observación (20 con una cría). En la bahía tampoco se permitía nadar con ellas. Puedes leerlas en": {
-      "en": "Because whale watching is regulated. The rules published for the 2021 season, for example, set a distance of 80 metres from mothers with calves and 50 metres from other whales, a maximum of three boats watching at once and 30 minutes per sighting (20 with a calf). Swimming with them in the bay was not allowed either. You can read them in",
-      "fr": "Parce que l’observation est réglementée. Les règles diffusées pour la saison 2021, par exemple, fixaient une distance de 80 mètres avec les mères et leurs petits et de 50 mètres avec les autres, un maximum de trois bateaux en même temps et 30 minutes par observation (20 avec un baleineau). Il n’était pas non plus permis de nager avec elles dans la baie. Vous pouvez les lire dans",
-      "pt": "Porque a observação é regulamentada. As normas divulgadas para a temporada de 2021, por exemplo, fixavam 80 metros de distância das mães com filhotes e 50 metros das demais, no máximo três barcos observando ao mesmo tempo e 30 minutos por observação (20 com filhote). Na baía também não era permitido nadar com elas. Você pode lê-las no",
-      "it": "Perché l’osservazione è regolamentata. Le norme diffuse per la stagione 2021, per esempio, fissavano 80 metri di distanza dalle madri con i piccoli e 50 metri dalle altre, un massimo di tre barche in osservazione contemporanea e 30 minuti per osservazione (20 con un piccolo). Nella baia non era permesso nemmeno nuotare con loro. Puoi leggerle su",
-      "de": "Weil die Walbeobachtung geregelt ist. Die für die Saison 2021 veröffentlichten Regeln sahen zum Beispiel 80 Meter Abstand zu Müttern mit Kälbern und 50 Meter zu den übrigen Walen vor, höchstens drei Boote gleichzeitig und 30 Minuten pro Beobachtung (20 bei einem Kalb). Auch das Schwimmen mit ihnen war in der Bucht nicht erlaubt. Nachzulesen bei"
-    },
-    "Dominican Today": {
-      "en": "Dominican Today",
-      "fr": "Dominican Today",
-      "pt": "Dominican Today",
-      "it": "Dominican Today",
-      "de": "Dominican Today"
-    },
     "Las autoridades pueden actualizarlas cada temporada. Para la de 2026, el Ministerio de Medio Ambiente anunció 46 permisos, según": {
       "en": "The authorities may update them each season. For 2026, the Ministry of Environment announced 46 permits, according to",
       "fr": "Les autorités peuvent les actualiser à chaque saison. Pour 2026, le ministère de l’Environnement a annoncé 46 permis, selon",
@@ -15898,6 +15884,27 @@
       "pt": "REPÚBLICA DOMINICANA · 26 EXPERIÊNCIAS",
       "it": "REPUBBLICA DOMINICANA · 26 ESPERIENZE",
       "de": "DOMINIKANISCHE REPUBLIK · 26 ERLEBNISSE"
+    },
+    "elDinero": {
+      "en": "elDinero",
+      "fr": "elDinero",
+      "pt": "elDinero",
+      "it": "elDinero",
+      "de": "elDinero"
+    },
+    "Porque la observación está regulada. Las normas que recogía la prensa dominicana en 2016, por ejemplo, fijaban 80 metros de distancia con las madres y sus crías y 50 metros con las demás, un máximo de tres barcos por grupo de ballenas y 30 minutos por salida de observación. En la bahía tampoco se permite nadar con ellas. Puedes leerlas en": {
+      "en": "Because whale watching is regulated. The rules reported by the Dominican press in 2016, for example, set a distance of 80 metres from mothers with calves and 50 metres from other whales, a maximum of three boats per group of whales and 30 minutes per outing. Swimming with them in the bay is not allowed either. You can read them in",
+      "fr": "Parce que l’observation est réglementée. Les règles rapportées par la presse dominicaine en 2016, par exemple, fixaient une distance de 80 mètres avec les mères et leurs petits et de 50 mètres avec les autres, un maximum de trois bateaux par groupe de baleines et 30 minutes par sortie d’observation. Il n’est pas non plus permis de nager avec elles dans la baie. Vous pouvez les lire dans",
+      "pt": "Porque a observação é regulamentada. As normas divulgadas pela imprensa dominicana em 2016, por exemplo, fixavam 80 metros de distância das mães com filhotes e 50 metros das demais, no máximo três barcos por grupo de baleias e 30 minutos por saída de observação. Na baía também não é permitido nadar com elas. Você pode lê-las no",
+      "it": "Perché l’osservazione è regolamentata. Le norme riportate dalla stampa dominicana nel 2016, per esempio, fissavano 80 metri di distanza dalle madri con i piccoli e 50 metri dalle altre, un massimo di tre barche per gruppo di balene e 30 minuti per uscita di osservazione. Nella baia non è permesso nemmeno nuotare con loro. Puoi leggerle su",
+      "de": "Weil die Walbeobachtung geregelt ist. Die 2016 in der dominikanischen Presse genannten Regeln sahen zum Beispiel 80 Meter Abstand zu Müttern mit Kälbern und 50 Meter zu den übrigen Walen vor, höchstens drei Boote pro Walgruppe und 30 Minuten pro Beobachtungsfahrt. Auch das Schwimmen mit ihnen ist in der Bucht nicht erlaubt. Nachzulesen bei"
+    },
+    "Catamarán privado premium": {
+      "en": "Premium private catamaran",
+      "fr": "Catamaran privé premium",
+      "pt": "Catamarã privado premium",
+      "it": "Catamarano privato premium",
+      "de": "Privater Premium-Katamaran"
     }
   },
   "dynamic": {
@@ -18819,6 +18826,69 @@
       "pt": "\\nLocalização: ",
       "it": "\\nPosizione: ",
       "de": "\\nStandort: "
+    },
+    "Comprobamos los cupos al reservar. Si eliges efectivo, tu reserva se confirma en cuanto haya cupos y pagarás al recogerte.": {
+      "en": "We check capacity when booking. Cash bookings are confirmed if spaces are available; pay at pickup.",
+      "fr": "Nous vérifions les places à la réservation. En espèces, confirmation si places disponibles ; paiement au ramassage.",
+      "pt": "Verificamos vagas ao reservar. Em dinheiro, confirmamos se houver vagas; pague na retirada.",
+      "it": "Verifichiamo i posti alla prenotazione. In contanti, conferma se disponibili; paga al prelievo.",
+      "de": "Plätze werden bei Buchung geprüft. Barbuchung bei freien Plätzen bestätigt; Zahlung bei Abholung."
+    },
+    "Hola, Beditours. Sobre mi solicitud ": {
+      "en": "Hello, Beditours. About my request ",
+      "fr": "Bonjour, Beditours. Au sujet de ma demande ",
+      "pt": "Olá, Beditours. Sobre minha solicitação ",
+      "it": "Salve, Beditours. Riguardo alla mia richiesta ",
+      "de": "Hallo, Beditours. Zu meiner Anfrage "
+    },
+    ", quiero responder a la propuesta para el ": {
+      "en": ", I would like to reply to the proposal for ",
+      "fr": ", je souhaite répondre à la proposition pour le ",
+      "pt": ", quero responder à proposta para ",
+      "it": ", vorrei rispondere alla proposta per il ",
+      "de": ": Ich möchte auf den Vorschlag antworten für den "
+    },
+    ", quisiera consultar la disponibilidad.": {
+      "en": ", I would like to check availability.",
+      "fr": ", je souhaite vérifier la disponibilité.",
+      "pt": ", gostaria de consultar a disponibilidade.",
+      "it": ", vorrei verificare la disponibilità.",
+      "de": ": Ich möchte die Verfügbarkeit erfragen."
+    },
+    "Hola, Beditours. Quiero consultar el pago de mi reserva ": {
+      "en": "Hello, Beditours. I have a question about the payment for my booking ",
+      "fr": "Bonjour, Beditours. J’ai une question sur le paiement de ma réservation ",
+      "pt": "Olá, Beditours. Quero consultar o pagamento da minha reserva ",
+      "it": "Salve, Beditours. Ho una domanda sul pagamento della mia prenotazione ",
+      "de": "Hallo, Beditours. Ich habe eine Frage zur Zahlung meiner Buchung "
+    },
+    "Hola, Beditours. Quiero dar seguimiento a mi reserva ": {
+      "en": "Hello, Beditours. I am writing about my booking ",
+      "fr": "Bonjour, Beditours. Je vous écris au sujet de ma réservation ",
+      "pt": "Olá, Beditours. Escrevo sobre a minha reserva ",
+      "it": "Salve, Beditours. Scrivo per la mia prenotazione ",
+      "de": "Hallo, Beditours. Ich schreibe wegen meiner Buchung "
+    },
+    "Hola, Beditours. ¿Hay disponibilidad de última hora para ": {
+      "en": "Hello, Beditours. Is there last-minute availability for ",
+      "fr": "Bonjour, Beditours. Y a-t-il des places de dernière minute pour ",
+      "pt": "Olá, Beditours. Há vagas de última hora para ",
+      "it": "Salve, Beditours. C’è disponibilità all’ultimo minuto per ",
+      "de": "Hallo, Beditours. Gibt es kurzfristig noch Plätze für "
+    },
+    " el ": {
+      "en": " on ",
+      "fr": " le ",
+      "pt": " em ",
+      "it": " il ",
+      "de": " am "
+    },
+    " de Isla Saona.": {
+      "en": " · Isla Saona.",
+      "fr": " · Isla Saona.",
+      "pt": " · Isla Saona.",
+      "it": " · Isla Saona.",
+      "de": " · Isla Saona."
     }
   }
 }

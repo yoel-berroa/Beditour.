@@ -1,4 +1,5 @@
 import {parkName,parkRows,parkPickup,waHello} from "./parque.ts";
+import {day} from "./fecha.ts";
 import {question} from "./reviews.ts";
 import {bookingReport} from "./embudo.ts";
 import {aiLines} from "./ia.ts";
@@ -48,7 +49,6 @@ const site="https://beditours.com",panel=site+"/admin-reservas", link=ref=>panel
 const money=x=>"US$"+Number(x).toLocaleString("en-US");
 const clean=(s,len=250)=>String(s??"").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g," ").trim().slice(0,len);
 const esc=s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
-const day=s=>s.split("-").reverse().join("/");
 const rd=s=>new Date(s).toLocaleString("es-DO",{timeZone:"America/Santo_Domingo",hour12:false});
 const dictionaries={
 es:["Hola","Código","Excursión","Fecha","Hotel o punto de encuentro","Pasajeros","Turno","Total","Anticipo recibido","Saldo pendiente","Método de pago","Estado de la reserva","Efectivo","Tarjeta","Disponibilidad pendiente","Pago pendiente","Confirmada","Cancelada","Completada","Nuestro equipo se pondrá en contacto contigo personalmente a través de WhatsApp para comunicarte la hora exacta de recogida desde tu hotel o punto de encuentro.","Hola, {n}. Te contactamos de Beditours con relación a tu reserva para {t} del día {d}. Queremos coordinar la hora exacta de recogida desde tu hotel o punto de encuentro.","Recibimos tu solicitud","Salida","Pago","Pagado","Pendiente","Dobles","Familiares","Pendiente de confirmación","Lancha privada","Barco privado"],
@@ -72,12 +72,12 @@ function dolphinPickup(x){
  const d=x.dolphin,at=d&&["confirmed","requested","proposed"].includes(d.state)&&d.route?.slots?.[d.state==="confirmed"?d.final||d.requested:d.state==="proposed"?d.offer||d.requested:d.requested]?.[0];
  if(!at)return null;
  const line=(dolphinWa[x.lang]||dolphinWa.es)[d.state==="confirmed"?0:d.state==="requested"?1:2];
- return {hello:waHello(x.lang),line:line.replace(/\{([hpo])\}/g,(_,k)=>({h:clock(at),p:[clean(x.pickup),clean(d.route.meeting)].filter(Boolean).join(", "),o:day(d.offer_date||x.date)})[k])};
+ return {hello:waHello(x.lang),line:line.replace(/\{([hpo])\}/g,(_,k)=>({h:clock(at),p:[clean(x.pickup),clean(d.route.meeting)].filter(Boolean).join(", "),o:day(d.offer_date||x.date,x.lang)})[k])};
 }
 function whatsapp(x){
  const l=dictionaries[x.lang]||dictionaries.es;
  if(!/^\+[1-9]\d{6,14}$/.test(x.phone))return null;
- const meet=jetMeeting(x),cab=taxiStop(x),park=parkPickup(x)||dolphinPickup(x),msg=(park?park.hello:meet?meet.text(l[20]):l[20]).replace(/\{([ntd])\}/g,(_,k)=>({n:clean(x.customer),t:tour(x,l),d:day(x.date)})[k])+(park?"\n"+park.line:"")+(meet?"\n"+meet.line+"\n"+meet.later:"")+(cab?"\n"+cab.line+(cab.url?" "+cab.url:""):"");
+ const meet=jetMeeting(x),cab=taxiStop(x),park=parkPickup(x)||dolphinPickup(x),msg=(park?park.hello:meet?meet.text(l[20]):l[20]).replace(/\{([ntd])\}/g,(_,k)=>({n:clean(x.customer),t:tour(x,l),d:day(x.date,x.lang)})[k])+(park?"\n"+park.line:"")+(meet?"\n"+meet.line+"\n"+meet.later:"")+(cab?"\n"+cab.line+(cab.url?" "+cab.url:""):"");
  return "https://wa.me/"+x.phone.slice(1)+"?text="+encodeURIComponent(msg);
 }
 const dolphinText={
@@ -100,8 +100,8 @@ function dolphinDetails(x,admin,l){
  const paid=x.paid==="paid",title=d.state==="proposed"&&d.offer_date?newDay[admin?"es":x.lang]||newDay.es:w[d.state==="rejected"?(paid?14:5):d.state==="requested"?(paid?13:d.method==="cash"?15:0):d.state==="proposed"?1:paid?4:d.method==="cash"?3:2];
  const current=d.final||d.offer||d.requested,slot=d.route.slots[current];
  const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email)],["Contacto",x.consent?"Por WhatsApp":"Solo por correo (no usa WhatsApp)"]]:[]),...foundRow(x,admin),
- [l[2],"Dolphin Explorer · Punta Cana"],[l[3],day(x.date)],[l[4],x.pickup+" · "+d.route.meeting],...roomRow(x,admin),[w[10],d.requested==="B"?w[7]:d.requested],
- ...(d.offer?[[w[11],[d.offer_date?day(d.offer_date):"",d.offer==="B"?clock(slot[0]):d.offer].filter(Boolean).join(" · ")]]:d.final?[[w[12],d.final==='B'?w[7]:d.final]]:[]),[w[7],clock(slot[0])],
+ [l[2],"Dolphin Explorer · Punta Cana"],[l[3],day(x.date,admin?"es":x.lang)],[l[4],x.pickup+" · "+d.route.meeting],...roomRow(x,admin),[w[10],d.requested==="B"?w[7]:d.requested],
+ ...(d.offer?[[w[11],[d.offer_date?day(d.offer_date,admin?"es":x.lang):"",d.offer==="B"?clock(slot[0]):d.offer].filter(Boolean).join(" · ")]]:d.final?[[w[12],d.final==='B'?w[7]:d.final]]:[]),[w[7],clock(slot[0])],
  ...["Funtastic","Explorer","Excellen",w[8],w[9]].map((k,i)=>[k,d.qty[i]]),[l[5],x.people],
  [l[10],d.method==="cash"?l[12]:d.method==="card"?l[13]:"PayPal"],[l[7],money(x.total)],[l[11],title],
  ...(admin?[["Costo del proveedor",money(d.cost)],...(d.transport_supplement?[["Suplemento de transporte",money(d.transport_supplement)]]:[]),[d.transport_supplement?"Margen de programas (sin transporte)":"Beneficio bruto",money(x.total-d.cost-(d.transport_supplement||0))],...(d.route.schedule_review?[["Horario","Confirmar recogida con el operador antes de aprobar"]]:[])]:[])];
@@ -120,7 +120,7 @@ function details(x,admin){
  const status=x.jet&&x.status==="pending"?14:x.status==="cancelled"||x.availability==="rejected"?17:x.status==="completed"?18:
  x.availability&&["requested","proposed"].includes(x.availability)?14:x.method==="online"&&x.paid!=="paid"&&!x.received?15:x.status==="confirmed"?16:28;
  const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email,254)],["Idioma",x.lang],["Contacto",x.consent?"Por WhatsApp":"Solo por correo (no usa WhatsApp)"]]:[]),
- [l[2],tour(x,l)],[l[22],x.origin],[l[3],day(x.date)],[!admin&&jetMeeting(x)?.label||l[4],!admin&&jetMeeting(x)?.place||clean(x.pickup)],...roomRow(x,admin),...(admin&&x.zone?[["Zona",clean(x.zone)]]:[]),
+ [l[2],tour(x,l)],[l[22],x.origin],[l[3],day(x.date,admin?"es":x.lang)],[!admin&&jetMeeting(x)?.label||l[4],!admin&&jetMeeting(x)?.place||clean(x.pickup)],...roomRow(x,admin),...(admin&&x.zone?[["Zona",clean(x.zone)]]:[]),
  [l[5],x.size||x.people],...(admin&&!x.size?[["Adultos y niños de 9+",x.adults],["Niños 4–8",x.children],["Niños 0–3",x.infants]]:[]),
  ...(x.jet?[...jetUnits(x.jet,admin?"es":x.lang),[l[6],jetShift[x.jet.shift]+" · Las Cañitas"]]:[]),
  ...parkRows(x.park,admin||!dictionaries[x.lang]?"es":x.lang),

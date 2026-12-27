@@ -58,7 +58,7 @@ r=await send({data:"pvd:"+R+":2027-01-13"});assert.match(r.text,/Nueva fecha: mi
 r=await send({data:"pv:"+R+":write"});assert.equal(prompt.key,"newdate");
 r=await send({text:"15/01/2027",reply:prompt.id});assert.match(r.text,/15\/01\/2027/);
 r=await send({text:"mañana",reply:prompt.id});assert.match(r.text,/No entendí la fecha/);assert.deepEqual(r.ops,[]);
-mode="propose";r=await send({data:"pvgo:"+I});assert.match(r.text,/Propuesta enviada/);assert.match(new URL(r.m.reply_markup.inline_keyboard[0][0].url).searchParams.get("text"),/on 12\/01\/2027, but we can take you on 13\/01\/2027/);
+mode="propose";r=await send({data:"pvgo:"+I});assert.match(r.text,/Propuesta enviada/);assert.match(new URL(r.m.reply_markup.inline_keyboard[0][0].url).searchParams.get("text"),/on Jan 12, 2027, but we can take you on Jan 13, 2027/);
 const {parseDate}=await import('../.github/beditours-notifications/privadas.ts'),now=new Date("2026-12-23T02:00:00Z");
 assert.deepEqual(["5/1","31/12","22/12","30-2-2027","2027-1-5","x"].map(t=>parseDate(t,now)),["2027-01-05","2026-12-31","2026-12-22",null,"2027-01-05",null]);
 for(const bad of ["pvgo:x","pv:BED-1:approve","pv:"+R+":borrar","pvu:"+R+":a b"]){r=await send({data:bad});assert.deepEqual(r.ops,[])}

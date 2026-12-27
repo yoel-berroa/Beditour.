@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-27 · Arreglos de la revisión: aviso de cupos de Isla Saona, mensajes de WhatsApp y nombres de actividades en el idioma del cliente; fechas en inglés con el mes en letras (web, correos y WhatsApp al cliente); icono del sitio; fuente de las normas de ballenas sustituida por elDinero porque el enlace anterior dejó de existir; pruebas internas al día.
 - 2026-12-27 · Santo Domingo desde Bayahíbe con su propia página (`/santo-domingo-desde-bayahibe`) y como opción en la misma tarjeta del inicio; precio y taxi sin cambios.
 - 2026-12-27 · Redes: al actualizar un video, la versión vieja se borra siempre (almacén y descargas de GitHub); tope de material creado de 45 a 150 MB.
 - 2026-12-27 · Redes: aviso por Telegram cuando una publicación de Facebook o Instagram no sale, con cuál, cuándo y el motivo; el menú de redes del bot y el panel muestran la misma lista (`bt_social.failures`, revisada desde el Cron de avisos). Prueba: `tests/aviso-redes.py`.

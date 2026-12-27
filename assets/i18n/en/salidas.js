@@ -53,7 +53,7 @@
       initial=false;
       const [h,m]=policy.cutoff.split(':').map(Number);
       deadline.textContent="Booking closes the day before at "+(h%12||12)+':'+String(m).padStart(2,'0')+(h>=12?" p.m.":" a.m.")+" (Dominican time)."+
-        (invite?(waiver()?" Last-minute invitation for "+policy.special.split('-').reverse().join('/')+'.':" The invitation is unavailable."):'');
+        (invite?(waiver()?" Last-minute invitation for "+new Date(policy.special+'T12:00').toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})+'.':" The invitation is unavailable."):'');
     }catch{
       policy=null;
       deadline.textContent="Unable to check the cutoff. Reopen the calendar or ask on WhatsApp.";
@@ -70,7 +70,7 @@
   }
   function validate(){
     field.min=now();
-    wa.href='https://wa.me/18299772410?text='+encodeURIComponent('Hola, Beditours. ¿Hay disponibilidad de última hora para '+document.querySelector('main h1').textContent.trim()+(field.value?' el '+field.value.split('-').reverse().join('/'):'')+'?');
+    wa.href='https://wa.me/18299772410?text='+encodeURIComponent("Hello, Beditours. Is there last-minute availability for "+document.querySelector('main h1').textContent.trim()+(field.value?" on "+new Date(field.value+'T12:00').toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}):'')+'?');
     const problem=reason(field.value);
     field.setCustomValidity(problem);
     if(problem)field.setAttribute('aria-invalid','true');else field.removeAttribute('aria-invalid');

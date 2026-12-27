@@ -1,8 +1,8 @@
+import {day} from "./fecha.ts";
 import {parkName} from "./parque.ts";
 // Saldo del 60 % de las privadas: textos para el titular y para el cliente.
 const clean=(s,n=120)=>String(s??"").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g," ").trim().slice(0,n);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const day=s=>String(s||"").split("-").reverse().join("/");
 export const usd=n=>"US$"+Number(n).toLocaleString("en-US");
 export const methods={cash:"💵 Efectivo",card:"💳 Tarjeta",paypal:"🅿️ PayPal"};
 const boats={"Lancha privada":{es:"Lancha privada",en:"Private speedboat",fr:"Bateau rapide privé",pt:"Lancha privativa",it:"Motoscafo privato",de:"Privates Schnellboot"},"Barco privado":{es:"Barco privado",en:"Private boat",fr:"Bateau privé",pt:"Barco privativo",it:"Barca privata",de:"Privates Boot"}};
@@ -14,14 +14,14 @@ const T={
  it:["Paga il restante 60%","Ciao {n}, ecco il link per pagare il restante 60% ({a}) della tua escursione del {d}. Puoi pagare con carta o PayPal prima dell’imbarco.","Paga {a}","Pagamento completo","Ciao {n}, abbiamo ricevuto il restante 60% ({a}). La tua escursione del {d} è interamente pagata. Buon viaggio!"],
  de:["Restliche 60 % zahlen","Hallo {n}, hier ist der Link für die restlichen 60 % ({a}) Ihres Ausflugs am {d}. Sie können vor dem Einsteigen mit Karte oder PayPal zahlen.","{a} zahlen","Vollständig bezahlt","Hallo {n}, wir haben die restlichen 60 % ({a}) erhalten. Ihr Ausflug am {d} ist vollständig bezahlt. Gute Fahrt!"]};
 const lang=x=>T[x.lang]?x.lang:"es";
-const fill=(s,x)=>s.replace(/\{([nad])\}/g,(_,k)=>({n:clean(x.customer),a:usd(x.amount),d:day(x.date)})[k]);
+const fill=(s,x)=>s.replace(/\{([nad])\}/g,(_,k)=>({n:clean(x.customer),a:usd(x.amount),d:day(x.date,lang(x))})[k]);
 export const balanceLink=x=>"https://beditours.com"+(lang(x)==="es"?"":"/"+lang(x))+"/pago#"+x.link;
 export function balanceWhatsapp(x){
  if(x.consent===false||!x.link||!/^\+[1-9]\d{6,14}$/.test(x.phone||""))return null;
  return "https://wa.me/"+x.phone.slice(1)+"?text="+encodeURIComponent(fill(T[lang(x)][1],x)+"\n"+balanceLink(x));
 }
 export function balanceMail(x,from){
- const w=T[lang(x)],due=x.kind==="balance_link",title=w[due?0:3],body=fill(w[due?1:4],x),summary=[(parkName(x.tour,lang(x))||boats[x.tour]?.[lang(x)])||clean(x.tour),day(x.date),x.reference].join(" · ");
+ const w=T[lang(x)],due=x.kind==="balance_link",title=w[due?0:3],body=fill(w[due?1:4],x),summary=[(parkName(x.tour,lang(x))||boats[x.tour]?.[lang(x)])||clean(x.tour),day(x.date,lang(x)),x.reference].join(" · ");
  return {from,to:[x.email],subject:"Beditours · "+title+" · "+x.reference,text:[title,summary,body,due?balanceLink(x):""].filter(Boolean).join("\n\n"),
   html:'<div style="font:16px/1.5 Arial,sans-serif;color:#143c42;max-width:560px;margin:auto"><h2>Beditours</h2><h3>'+esc(title)+"</h3><p><b>"+esc(summary)+"</b></p><p>"+esc(body)+"</p>"+(due?'<p><a href="'+esc(balanceLink(x))+'" style="display:inline-block;background:#087567;color:white;border-radius:10px;padding:14px 20px;text-decoration:none">'+esc(fill(w[2],x))+"</a></p>":"")+"</div>"};
 }

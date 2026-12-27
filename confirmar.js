@@ -22,7 +22,7 @@
  function show(d){
   if(!d){tell(w[9]);button.hidden=$("note").hidden=true;return}
   if(!asked)words(d.lang);
-  $("trip").hidden=false;$("tour").textContent=d.tour;$("detail").textContent=[d.customer,d.date.split("-").reverse().join("/"),d.reference].join(" · ");
+  $("trip").hidden=false;$("tour").textContent=d.tour;$("detail").textContent=[d.customer,(lang==="en"?new Date(d.date+"T12:00").toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"}):d.date.split("-").reverse().join("/")),d.reference].join(" · ");
   $("help").href="https://wa.me/18299772410?text="+encodeURIComponent("Beditours · "+d.reference);
   button.hidden=$("note").hidden=!d.open;
   tell(d.confirmed?w[6].replace("{h}",()=>new Date(d.confirmed).toLocaleTimeString(lang,{timeZone:"America/Santo_Domingo",hour:"numeric",minute:"2-digit"})):d.open?w[2]:d.early?w[7]:w[8]);

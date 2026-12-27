@@ -1,8 +1,8 @@
+import {day} from "./fecha.ts";
 import {parkName} from "./parque.ts";
 // Confirmación del cliente el día de la excursión: correo, borrador de WhatsApp, avisos y prueba para una reclamación.
 const clean=(s,n=120)=>String(s??"").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g," ").trim().slice(0,n);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const day=s=>String(s||"").split("-").reverse().join("/");
 const when=(s,o={hour:"numeric",minute:"2-digit",hour12:true})=>new Date(s).toLocaleString("es-DO",{timeZone:"America/Santo_Domingo",...o});
 const boats={"Jet ski en Cañitas":{es:"Jet ski en Cañitas",en:"Jet ski in Cañitas",fr:"Jet ski à Cañitas",pt:"Jet ski em Cañitas",it:"Moto d’acqua a Cañitas",de:"Jetski in Cañitas"},"Lancha privada":{en:"Private speedboat",fr:"Bateau rapide privé",pt:"Lancha privativa",it:"Motoscafo privato",de:"Privates Schnellboot"},"Barco privado":{en:"Private boat",fr:"Bateau privé",pt:"Barco privativo",it:"Barca privata",de:"Privates Boot"},"Delfines en Punta Cana":{en:"Dolphin Explorer · Punta Cana",fr:"Dolphin Explorer · Punta Cana",pt:"Dolphin Explorer · Punta Cana",it:"Dolphin Explorer · Punta Cana",de:"Dolphin Explorer · Punta Cana"}};
 const T={
@@ -21,7 +21,7 @@ export function checkinWhatsapp(x){
  return x.consent&&phone.length>=8&&phone.length<=15?"https://wa.me/"+phone+"?text="+encodeURIComponent(body(x)+"\n"+checkinLink(x)):null;
 }
 export function checkinMail(x,from){
- const w=T[lang(x)],summary=[tour(x),day(x.date),x.reference].join(" · "),link=checkinLink(x);
+ const w=T[lang(x)],summary=[tour(x),day(x.date,lang(x)),x.reference].join(" · "),link=checkinLink(x);
  return {from,to:[x.email],subject:"Beditours · "+w[0]+" · "+x.reference,text:[w[0],summary,body(x),link].join("\n\n"),
   html:'<div style="font:16px/1.5 Arial,sans-serif;color:#143c42;max-width:560px;margin:auto"><h2>Beditours</h2><h3>'+esc(w[0])+"</h3><p><b>"+esc(summary)+"</b></p><p>"+esc(body(x))+'</p><p><a href="'+esc(link)+'" style="display:inline-block;background:#087567;color:white;border-radius:10px;padding:14px 20px;text-decoration:none">'+esc(w[2])+"</a></p></div>"};
 }

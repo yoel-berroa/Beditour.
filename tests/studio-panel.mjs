@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
+import {priorityPages} from '../supabase/functions/growth-cycle/optimizer.ts';
 import {cycle} from '../supabase/functions/growth-cycle/controller.ts';
 globalThis.Deno={env:{get:()=>undefined}};
 const metrics={windows:[{n:30,visits:0,bookings:0,converted:0,forms:0,received:0}],pages:[]};
@@ -24,7 +25,7 @@ await e('growth-refresh').onclick();assert.equal(requests,0);
 ctx.session='fixture';await e('growth-refresh').onclick();assert.equal(requests,1);
 const flatten=n=>[n,...n.children.flatMap(flatten)];
 const nodes=flatten(e('growth-body')),labels=nodes.map(n=>n.textContent).join(' ');
-assert.match(labels,/Plan editorial/);assert.match(labels,/SEO comercial · Beditours AI 4.0/);assert.match(labels,/Sin lectura API del día/);assert.match(labels,/Embudo por ficha/);assert.equal(latest.optimization.checks.length,54);assert.ok(labels.includes(latest.studio.draft.title));assert.equal(draws,1);
+assert.match(labels,/Plan editorial/);assert.match(labels,/SEO comercial · Beditours AI 4.0/);assert.match(labels,/Sin lectura API del día/);assert.match(labels,/Embudo por ficha/);assert.equal(latest.optimization.checks.length,priorityPages.length);assert.ok(labels.includes(latest.studio.draft.title));assert.equal(draws,1);
 assert.equal(nodes.filter(n=>n.tag==='a'&&n.href.endsWith('/isla-saona')).length>=7,true);
 assert.ok(nodes.some(n=>n.textContent==='Descargar portada PNG'&&!n.disabled));
 ctx.window.clearGrowth();assert.equal(e('growth-body').children.length,0);
