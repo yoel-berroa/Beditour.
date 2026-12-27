@@ -43,10 +43,35 @@
   }
   return null;
  };
+ // Excursiones con una página por lugar de salida (tienen .bf-salidas): solo se sugieren los hoteles de esa salida.
+ // Santo Domingo no tiene hoteles en la lista, así que ahí se escribe el hotel o la dirección. Quien va por su cuenta ve todos.
+ const place = zone => zone === 'Bayahibe' ? 'Bayahibe' : 'Punta Cana';
+ const page = document.querySelector('.bf-salidas') ? { bayahibe: 'Bayahibe', 'santo-domingo': 'Santo Domingo' }[(location.pathname.match(/-desde-(bayahibe|santo-domingo)(?:\.html)?$/) || [])[1]] || 'Punta Cana' : '';
+ const own = () => document.querySelector('input[name="transport"]:checked')?.value === 'own';
+ const offered = h => !page || own() || place(routes[h].zone) === page;
+ const hits = q => Object.keys(routes).filter(h => {
+  const hay = clean(h + ' ' + routes[h].zone + ' ' + (routes[h].aliases || []).join(' '));
+  return q.split(' ').every(k => hay.includes(k));
+ });
+ window.beditoursPage = page;
+ // Lugar de salida que le toca al hotel escrito cuando no es el de esta página; '' si coincide o no se sabe.
+ window.beditoursElsewhere = value => {
+  const q = clean(value || '');
+  if (!page || !q || own()) return '';
+  const known = window.beditoursHotel(value);
+  let to = known ? place(known.zone) : /santo domingo/.test(q) ? 'Santo Domingo' : /bayahibe|dominicus|la romana/.test(q) ? 'Bayahibe' :
+   /bavaro|punta ?cana|cap ?cana|uvero alto|macao|cabeza de toro/.test(q) ? 'Punta Cana' : '';
+  // Nombre a medias («majestic»): solo si ningún hotel de esta salida coincide. En Santo Domingo no, porque puede ser uno de allí.
+  if (!to && page !== 'Santo Domingo' && q.length > 3) {
+   const places = new Set(hits(q).map(h => place(routes[h].zone)));
+   if (places.size === 1) to = [...places][0];
+  }
+  return to === page ? '' : to;
+ };
  window.beditoursHotelZone = value => window.beditoursHotel(value)?.zone ?? null;
  fetch(byId('bt-panel')?.dataset.hoteles || '/assets/hoteles.json?v=1', { cache: 'no-store' })
   .then(r => r.json())
-  .then(data => { routes = data; fields.forEach(attach); })
+  .then(data => { routes = data; fields.forEach(attach); window.dispatchEvent(new Event('bt-hoteles')); })
   .catch(() => {});
 
  function attach(input) {
@@ -73,10 +98,7 @@
    const all = names();
    const exact = all.find(h => [h, ...(routes[h].aliases || [])].some(a => clean(a) === q));
    if (exact) { hide(); return; }
-   const matches = all.filter(h => {
-    const hay = clean(h + ' ' + routes[h].zone + ' ' + (routes[h].aliases || []).join(' '));
-    return q.split(' ').every(k => hay.includes(k));
-   }).slice(0, 8);
+   const matches = hits(q).filter(offered).slice(0, 8);
    if (!matches.length) { hide(); return; }
    for (const h of matches) {
     const b = document.createElement('button');

@@ -45,7 +45,79 @@
  return box;
  };
  const cap = notice('cap-cana-aviso', text[1], link), taxi = notice('taxi-aviso', taxiText, meets ? taxiStop : '');
- const refresh = () => { cap.hidden = !applies(); taxi.hidden = !byTaxi(); };
+ // Hotel de otra salida: recomienda elegir uno de esta o pasar a la página que le toca, con los datos ya puestos. No bloquea la reserva.
+ // [aviso, recomendación, botón]; {a} es la salida de esta página y {b} la del hotel.
+ const zoneWords = {
+  es: ['Elegiste la salida desde {a}. Elige un hotel de {a}.', 'Para tu hotel te recomendamos la salida desde {b}.', 'Ir a la salida desde {b}'],
+  en: ['You chose the departure from {a}. Please choose a hotel in {a}.', 'For your hotel, we recommend the departure from {b}.', 'Go to the departure from {b}'],
+  fr: ['Vous avez choisi le départ de {a}. Choisissez un hôtel de {a}.', 'Pour votre hôtel, nous vous recommandons le départ de {b}.', 'Voir le départ de {b}'],
+  pt: ['Você escolheu a saída de {a}. Escolha um hotel de {a}.', 'Para o seu hotel, recomendamos a saída de {b}.', 'Ir para a saída de {b}'],
+  it: ['Hai scelto la partenza da {a}. Scegli un hotel di {a}.', 'Per il tuo hotel ti consigliamo la partenza da {b}.', 'Vai alla partenza da {b}'],
+  de: ['Sie haben die Abfahrt ab {a} gewählt. Bitte wählen Sie ein Hotel in {a}.', 'Für Ihr Hotel empfehlen wir die Abfahrt ab {b}.', 'Zur Abfahrt ab {b}']
+ }[document.documentElement.lang] || null;
+ const KEY = 'bt-cambio-salida', form = input.form;
+ const zoneBox = notice('zona-aviso', '', ''), zoneText = document.createElement('span'), zoneGo = document.createElement('a');
+ zoneGo.style.cssText = 'display:block;width:fit-content;margin-top:10px;padding:12px 18px;border-radius:12px;background:#075c57;color:#fff;font-weight:650;text-decoration:none';
+ zoneBox.replaceChildren(zoneText, zoneGo);
+ const named = x => x.replace('Bayahibe', 'Bayahíbe');
+ const target = to => Array.from(document.querySelectorAll('.bf-salidas a')).find(a => {
+  const m = a.pathname.match(/-desde-(bayahibe|santo-domingo)$/);
+  return (m ? m[1] === 'bayahibe' ? 'Bayahibe' : 'Santo Domingo' : 'Punta Cana') === to;
+ });
+ const zoneCheck = () => {
+  const to = zoneWords && window.beditoursElsewhere?.(input.value) || '';
+  zoneBox.hidden = !to;
+  if (!to) return;
+  const link = target(to), put = t => t.replaceAll('{a}', named(window.beditoursPage)).replaceAll('{b}', named(to));
+  zoneText.textContent = put(zoneWords[0]) + (link ? ' ' + put(zoneWords[1]) : '');
+  zoneGo.hidden = !link; zoneGo.style.display = link ? 'block' : 'none';
+  if (link) { zoneGo.href = link.href; zoneGo.textContent = put(zoneWords[2]); }
+  // Este aviso ya explica el cambio: no se repite el de «actualizamos la salida».
+  document.querySelectorAll('[data-bf-zone]').forEach(n => { n.hidden = true; });
+ };
+ // Los datos pasan a la otra página solo en esta pestaña y se borran al leerlos.
+ const fields = () => Array.from(form.elements).filter(e => (e.id || e.name) && e.name !== 'website' && !/^(button|submit)$/.test(e.type));
+ zoneGo.addEventListener('click', () => {
+  const data = { at: Date.now(), to: zoneGo.pathname, own: own(), sam: document.querySelector('input[name="sam-version"]:checked')?.value || '', counts: {}, values: {}, pay: '' };
+  for (const id of ['adult', 'child', 'baby']) data.counts[id] = Number(document.getElementById(id)?.textContent) || 0;
+  for (const e of fields()) {
+   if (e.type === 'radio') { if (e.checked && e.name === 'payment_method') data.pay = e.value; }
+   else data.values[e.id || e.name] = e.type === 'tel' ? window.beditoursPhone?.() || e.value : e.value;
+  }
+  try { sessionStorage.setItem(KEY, JSON.stringify(data)); } catch {}
+ });
+ const fire = (el, ...types) => types.forEach(t => el.dispatchEvent(new Event(t, { bubbles: true })));
+ function restore() {
+  let data = null;
+  try { data = JSON.parse(sessionStorage.getItem(KEY)); sessionStorage.removeItem(KEY); } catch {}
+  if (!data || data.to !== location.pathname.replace(/\.html$/, '') || Date.now() - data.at > 300000) return;
+  const mine = document.getElementById('bf-own');
+  if (data.own && mine) { mine.checked = true; fire(mine, 'change'); }
+  const sam = data.sam && document.querySelector('input[name="sam-version"][value="' + data.sam + '"]');
+  if (sam) { sam.checked = true; fire(sam, 'change'); }
+  for (const id in data.counts) {
+   const now = () => Number(document.getElementById(id)?.textContent) || 0;
+   for (let i = 0; i < 200 && now() !== data.counts[id]; i++) document.querySelector('.qty-btn[data-group="' + id + '"][data-delta="' + (now() < data.counts[id] ? 1 : -1) + '"]')?.click();
+  }
+  for (const e of fields()) {
+   const v = data.values[e.id || e.name];
+   if (e.type === 'radio' || !v) continue;
+   e.value = v; fire(e, 'input', 'change');
+  }
+  // Tarjeta y PayPal se activan cuando carga el pago: se espera un poco, salvo que el cliente ya haya elegido.
+  let tries = 0;
+  const pay = () => {
+   const r = data.pay && form.querySelector('input[name="payment_method"][value="' + data.pay + '"]');
+   if (!r || form.querySelector('input[name="payment_method"]:checked')) return;
+   if (r.disabled) { if (tries++ < 20) setTimeout(pay, 500); return; }
+   r.checked = true; fire(r, 'change');
+  };
+  pay();
+  (document.getElementById('bt-start') || document.getElementById('reserve'))?.click();
+ }
+ const refresh = () => { cap.hidden = !applies(); taxi.hidden = !byTaxi(); zoneCheck(); };
+ window.addEventListener('bt-hoteles', refresh);
+ if (document.readyState === 'complete') restore(); else window.addEventListener('load', restore);
  for (const type of ['input', 'change']) input.addEventListener(type, refresh);
  document.querySelectorAll('input[name="transport"],#origin').forEach(r => r.addEventListener('change', refresh));
  refresh();
