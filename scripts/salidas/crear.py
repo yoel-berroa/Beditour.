@@ -23,20 +23,27 @@ P={
  reglas=[NINOS,'Un taxi de ida y vuelta te lleva de tu hotel al muelle. Se suman US$30 por cada grupo de hasta 10 pasajeros de pago.','Si vas por tu cuenta al muelle, no pagas taxi.'],
  ida=('Taxi al muelle de Bayahíbe','Un taxi te recoge en tu hotel de Bayahíbe y te lleva al muelle. Si lo prefieres, puedes llegar por tu cuenta.'),vuelta=('Regreso a tu hotel','Al llegar al muelle, el taxi te lleva de vuelta a tu hotel.'),
  faq=[['¿Cómo llego de mi hotel en Bayahíbe al muelle?','Se agrega un taxi de ida y vuelta. Cuesta US$30 por cada grupo de hasta 10 pasajeros de pago y ya sale sumado en el total.'],OWN],quita=['¿Qué diferencia tiene Isla Saona VIP?'],transporte='Taxi de ida y vuelta entre tu hotel y el muelle, que se suma al total'),
-'isla-catalina-desde-bayahibe':dict(base='isla-catalina',origen='Bayahibe',ver='Bayahíbe',otras=[('isla-catalina','Punta Cana')],
+'isla-catalina-desde-bayahibe':dict(base='isla-catalina',origen='Bayahibe',ver='Bayahíbe',otras=[('isla-catalina','Punta Cana'),('isla-catalina-desde-santo-domingo','Santo Domingo')],
  h1='Isla Catalina desde Bayahíbe con snorkeling',adulto=65,nino=45,cuantos=2,foto='catalina/playa-lancha',alt='Arena blanca y aguas turquesas',
  desc='Isla Catalina desde Bayahíbe con snorkeling, playa y almuerzo. Taxi de tu hotel al punto de encuentro y embarque en La Romana. Desde US$65 por adulto.',
  intro='Sal desde tu hotel de Bayahíbe, haz snorkeling en los arrecifes y descansa en la playa de Isla Catalina.',
  reglas=[NINOS,'Un taxi de ida y vuelta te lleva de tu hotel al cruce de Benerito, donde te reúnes con nosotros. Se suman US$40 por cada grupo de hasta 10 pasajeros de pago.','Si vas por tu cuenta al muelle, no pagas taxi.','Embarcamos en La Romana, de lunes a viernes.'],
  ida=('Taxi al punto de encuentro','Un taxi te recoge en tu hotel de Bayahíbe y te lleva al cruce de Benerito, donde te reúnes con nosotros para ir al puerto de La Romana.'),vuelta=('Regreso a tu hotel','Volvemos en embarcación a La Romana y, desde el punto de encuentro, el taxi te lleva a tu hotel de Bayahíbe.'),
  faq=[['¿Cómo llego de mi hotel en Bayahíbe a la excursión a Catalina?','Se agrega un taxi de ida y vuelta hasta el cruce de Benerito, donde te reúnes con nosotros para ir a La Romana. Cuesta US$40 por cada grupo de hasta 10 pasajeros de pago y ya sale sumado en el total.'],OWN],quita=['¿Los niños pagan?']),
+'isla-catalina-desde-santo-domingo':dict(base='isla-catalina',origen='Santo Domingo',ver='Santo Domingo',otras=[('isla-catalina','Punta Cana'),('isla-catalina-desde-bayahibe','Bayahíbe')],
+ h1='Isla Catalina desde Santo Domingo con snorkeling',adulto=95,nino=65,cuantos=6,foto='catalina/snorkeling-pareja',alt='Snorkeling en aguas cristalinas',
+ desc='Isla Catalina desde Santo Domingo con recogida, snorkeling, playa y almuerzo. US$95 por adulto desde 6 personas, o US$65 si vas por tu cuenta al muelle.',
+ intro='Sal desde la capital, haz snorkeling en los arrecifes y descansa en la playa de Isla Catalina.',
+ reglas=['Te recogemos en tu hotel o dirección de Santo Domingo y al final te llevamos de regreso.','Con recogida: US$95 por adulto y US$65 de 4 a 8 años, con un mínimo de 6 pasajeros de pago.','Si vas por tu cuenta al muelle de La Romana: US$65 por adulto y US$45 de 4 a 8 años, desde 1 persona.','De 0 a 3 años no pagan.','Embarcamos en La Romana, de lunes a viernes.'],
+ ida=('Recogida en Santo Domingo','Te recogemos en tu hotel o dirección de Santo Domingo y vamos por carretera al puerto de La Romana.'),vuelta=('Regreso a Santo Domingo','Volvemos en embarcación a La Romana y te llevamos por carretera a Santo Domingo.'),
+ faq=[['¿Cuántas personas hacen falta para salir desde Santo Domingo?','Con recogida en Santo Domingo, un mínimo de 6 pasajeros de pago. Los niños de 0 a 3 años no cuentan, porque no pagan.'],['¿Y si somos menos de 6?','Puedes ir por tu cuenta al muelle de La Romana. Ahí no hay mínimo: reservas desde 1 persona y pagas US$65 por adulto y US$45 de 4 a 8 años.']],quita=['¿Los niños pagan?']),
 }
 def uno(t,a,b,f):
  assert t.count(a)==1,(f,t.count(a),a[:90]);return t.replace(a,b)
 def paso(ver,otras):
  return f'<b>1.</b> Salida desde {ver}</h3><p class="bf-hint bf-salidas">¿Sales desde otro lugar? '+' · '.join(f'<a href="/{s}">{n}</a>' for s,n in otras)+'</p>'
 for slug,p in P.items():
- f=p['base'];t=(R/(f+'.html')).read_text();cover=re.search(r'"primaryImageOfPage":\{"@type":"ImageObject","url":"https://beditours.com/([^"]+)"',t)[1];foto='assets/'+p['foto']+'.webp'
+ f=p['base'];t=re.sub(r'<!-- bt-i18n-(head|nav|review):start -->[\s\S]*?<!-- bt-i18n-\1:end -->','',(R/(f+'.html')).read_text());t=re.sub(r' (?:srcset|sizes)="[^"]*"','',t);cover=re.search(r'"primaryImageOfPage":\{"@type":"ImageObject","url":"https://beditours.com/([^"]+)"',t)[1];foto='assets/'+p['foto']+'.webp'
  viejo=re.search(r'<h1[^>]*>(.*?)</h1>',t)[1];desc=re.search(r'<meta name="description" content="([^"]*)"',t)[1]
  # Portada: se intercambia con la de la ficha principal, que pasa a la galería.
  fig=re.search(r'<main[^>]*>(<figure.*?</figure>)',t,re.S)[1];w,h=Image.open(R/foto).size
@@ -51,6 +58,8 @@ for slug,p in P.items():
  t=re.sub(re.escape(S+'/'+f)+r'(?![\w-])',S+'/'+slug,t).replace(f'href="/{f}?nueva=1',f'href="/{slug}?nueva=1')
  t=re.sub(r'("name":"Adulto \(9\+ años\)","price":)\d+',rf'\g<1>{p["adulto"]}',t);t=re.sub(r'("name":"Niño de 4 a 8 años","price":)\d+',rf'\g<1>{p["nino"]}',t);t=re.sub(r'("availability":"https://schema.org/InStock","price":)\d+',rf'\g<1>{p["adulto"]}',t)
  t=re.sub(r'(</h1><p>).*?(</p>)',lambda m:m[1]+p['intro']+m[2],t,count=1)
+ # En Bayahíbe el transporte es un taxi que se suma: no va en «Todo esto está incluido».
+ if p['origen']=='Bayahibe':t=uno(t,'<li><span aria-hidden="true">🚐</span> <span>Transporte ida y vuelta</span></li>','',slug)
  # Reglas de esta salida, antes del precio.
  lista='<section class="salida-reglas" id="salida"><h2>Salida desde '+p['ver']+'</h2><ul>'+''.join(f'<li>{x}</li>' for x in p['reglas'])+'</ul></section>'
  t=uno(t,'<div class="tour-lead"><span>Desde</span><strong>US$65</strong>',lista+f'<div class="tour-lead"><span>Desde</span><strong>US${p["adulto"]}</strong>',slug)

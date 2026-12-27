@@ -22,7 +22,7 @@ RESENAS={'alex':('Alex','El tour a la Isla Saona estuvo muy bonito, la pasamos g
 'alberto':('Alberto','Muy buen servicio. Amables y puntuales. […]','es'),
 'agencia':('EtHiOgTz','Es una agencia de viajes muy profesionales, puntuales y atentos a todos las.dudas que tuvimos, los recomiendo mucho […]','es'),
 'collin':('Collin',"It's definitely a 5 stars excursion. The sea is so beautiful and the staffs are caring. […]",'en')}
-RESENA={'/':'eunice','/isla-saona':'alex','/isla-saona-desde-bayahibe':'alex','/isla-saona-desde-santo-domingo':'alex','/saona-vip-4-playas':'carmen','/isla-catalina':'aguacate','/isla-catalina-desde-bayahibe':'aguacate','/samana':'wilma','/santo-domingo':'nestor','/lancha-privada':'eunice','/barco-privado':'eunice','/catamaran-privado-punta-cana':'agencia','/buggy':'agencia','/bavaro-adventure-park-punta-cana':'agencia'}
+RESENA={'/':'eunice','/isla-saona':'alex','/isla-saona-desde-bayahibe':'alex','/isla-saona-desde-santo-domingo':'alex','/saona-vip-4-playas':'carmen','/isla-catalina':'aguacate','/isla-catalina-desde-bayahibe':'aguacate','/isla-catalina-desde-santo-domingo':'aguacate','/samana':'wilma','/santo-domingo':'nestor','/lancha-privada':'eunice','/barco-privado':'eunice','/catamaran-privado-punta-cana':'agencia','/buggy':'agencia','/bavaro-adventure-park-punta-cana':'agencia'}
 LANG_LABEL={'es':'Idioma','en':'Language','fr':'Langue','pt':'Idioma','it':'Lingua','de':'Sprache'}
 SCRIPTS=['delfines.js','reservar.js','salidas.js','telefono.js','pago.js','medicion.js','parque.js']
 TR=json.loads((D/'translations.json').read_text())

@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-27 · Nueva salida: Isla Catalina desde Santo Domingo (`/isla-catalina-desde-santo-domingo`), con las reglas de Saona desde Santo Domingo; enlaces cruzados entre las tres salidas, tarjeta del inicio, base de datos, revisión diaria y estadísticas.
 - 2026-12-27 · Nombre Beditours también en la pantalla de PayPal y en los avisos de reserva y pago del servidor; correos, Telegram y WhatsApp ya lo usaban.
 - 2026-12-27 · Foto intermedia de 700 px para el celular y regla de Cloudflare «Portada en el idioma del cliente» (302 en `/` según el navegador; respeta la elección guardada en `bt_lang` y no toca a los buscadores).
 - 2026-12-27 · Rediseño aprobado por el propietario en todas las páginas y los seis idiomas: portada con foto y promesas, idiomas en un solo botón, reseña real bajo el título, «Todo esto está incluido» antes del precio, barra de reservar en delfines, nombre único Beditours y fotos livianas para el celular (`scripts/fotos.py`, `assets/m`, `srcset` desde `scripts/i18n/build.py`).

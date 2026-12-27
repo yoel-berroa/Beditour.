@@ -14224,13 +14224,6 @@
       "it": "Isola Saona VIP",
       "de": "Insel Saona VIP"
     },
-    "REPÚBLICA DOMINICANA · 22 EXPERIENCIAS": {
-      "en": "DOMINICAN REPUBLIC · 22 EXPERIENCES",
-      "fr": "RÉPUBLIQUE DOMINICAINE · 22 EXPÉRIENCES",
-      "pt": "REPÚBLICA DOMINICANA · 22 EXPERIÊNCIAS",
-      "it": "REPUBBLICA DOMINICANA · 22 ESPERIENZE",
-      "de": "DOMINIKANISCHE REPUBLIK · 22 ERLEBNISSE"
-    },
     "Excursión a Isla Saona desde Bayahíbe": {
       "en": "Saona Island excursion from Bayahíbe",
       "fr": "Excursion à l’île Saona depuis Bayahíbe",
@@ -15583,6 +15576,83 @@
       "it": "5 stelle su 5",
       "de": "5 von 5 Sternen",
       "es": "5 de 5 estrellas"
+    },
+    "Catalina desde Santo Domingo": {
+      "en": "Catalina from Santo Domingo",
+      "fr": "Catalina depuis Saint-Domingue",
+      "pt": "Catalina saindo de Santo Domingo",
+      "it": "Catalina da Santo Domingo",
+      "de": "Catalina ab Santo Domingo"
+    },
+    "Isla Catalina desde Santo Domingo con snorkeling": {
+      "en": "Catalina Island from Santo Domingo with snorkeling",
+      "fr": "Île Catalina depuis Saint-Domingue avec snorkeling",
+      "pt": "Ilha Catalina saindo de Santo Domingo com snorkel",
+      "it": "Isola Catalina da Santo Domingo con snorkeling",
+      "de": "Insel Catalina ab Santo Domingo mit Schnorcheln"
+    },
+    "Isla Catalina desde Santo Domingo con recogida, snorkeling, playa y almuerzo. US$95 por adulto desde 6 personas, o US$65 si vas por tu cuenta al muelle.": {
+      "en": "Catalina Island from Santo Domingo with pickup, snorkeling, beach and lunch. US$95 per adult from 6 people, or US$65 if you get to the dock on your own.",
+      "fr": "Île Catalina depuis Saint-Domingue avec prise en charge, snorkeling, plage et déjeuner. US$95 par adulte dès 6 personnes, ou US$65 si vous venez au quai par vos propres moyens.",
+      "pt": "Ilha Catalina saindo de Santo Domingo com transporte, snorkel, praia e almoço. US$95 por adulto a partir de 6 pessoas, ou US$65 se você for ao cais por conta própria.",
+      "it": "Isola Catalina da Santo Domingo con prelievo, snorkeling, spiaggia e pranzo. US$95 per adulto da 6 persone, o US$65 se raggiungi il molo per conto tuo.",
+      "de": "Insel Catalina ab Santo Domingo mit Abholung, Schnorcheln, Strand und Mittagessen. US$95 pro Erwachsenem ab 6 Personen oder US$65, wenn du selbst zum Anleger kommst."
+    },
+    "Sal desde la capital, haz snorkeling en los arrecifes y descansa en la playa de Isla Catalina.": {
+      "en": "Leave from the capital, snorkel over the reefs and relax on the beach at Catalina Island.",
+      "fr": "Partez de la capitale, faites du snorkeling sur les récifs et détendez-vous sur la plage de l’île Catalina.",
+      "pt": "Saia da capital, faça snorkel nos recifes e descanse na praia da Ilha Catalina.",
+      "it": "Parti dalla capitale, fai snorkeling sulle barriere coralline e rilassati sulla spiaggia dell’Isola Catalina.",
+      "de": "Starte in der Hauptstadt, schnorchle an den Riffen und entspanne am Strand der Insel Catalina."
+    },
+    "Si vas por tu cuenta al muelle de La Romana: US$65 por adulto y US$45 de 4 a 8 años, desde 1 persona.": {
+      "en": "If you get to the dock in La Romana on your own: US$65 per adult and US$45 for ages 4 to 8, from 1 person.",
+      "fr": "Si vous venez par vos propres moyens au quai de La Romana : US$65 par adulte et US$45 de 4 à 8 ans, dès 1 personne.",
+      "pt": "Se você for por conta própria ao cais de La Romana: US$65 por adulto e US$45 de 4 a 8 anos, a partir de 1 pessoa.",
+      "it": "Se raggiungi per conto tuo il molo di La Romana: US$65 per adulto e US$45 da 4 a 8 anni, da 1 persona.",
+      "de": "Wenn du selbst zum Anleger in La Romana kommst: US$65 pro Erwachsenem und US$45 für Kinder von 4 bis 8 Jahren, ab 1 Person."
+    },
+    "Te recogemos en tu hotel o dirección de Santo Domingo y vamos por carretera al puerto de La Romana.": {
+      "en": "We pick you up at your hotel or address in Santo Domingo and drive to the port of La Romana.",
+      "fr": "Nous venons vous chercher à votre hôtel ou adresse à Saint-Domingue et nous allons par la route au port de La Romana.",
+      "pt": "Buscamos você no hotel ou endereço em Santo Domingo e vamos por estrada ao porto de La Romana.",
+      "it": "Ti veniamo a prendere in hotel o al tuo indirizzo a Santo Domingo e andiamo su strada al porto di La Romana.",
+      "de": "Wir holen dich an deinem Hotel oder deiner Adresse in Santo Domingo ab und fahren zum Hafen von La Romana."
+    },
+    "Volvemos en embarcación a La Romana y te llevamos por carretera a Santo Domingo.": {
+      "en": "We return by boat to La Romana and drive you back to Santo Domingo.",
+      "fr": "Nous rentrons en bateau à La Romana et vous ramenons par la route à Saint-Domingue.",
+      "pt": "Voltamos de barco a La Romana e levamos você por estrada a Santo Domingo.",
+      "it": "Torniamo in barca a La Romana e ti riportiamo su strada a Santo Domingo.",
+      "de": "Wir kehren mit dem Boot nach La Romana zurück und fahren dich nach Santo Domingo."
+    },
+    "Puedes ir por tu cuenta al muelle de La Romana. Ahí no hay mínimo: reservas desde 1 persona y pagas US$65 por adulto y US$45 de 4 a 8 años.": {
+      "en": "You can get to the dock in La Romana on your own. There is no minimum there: you book from 1 person and pay US$65 per adult and US$45 for ages 4 to 8.",
+      "fr": "Vous pouvez venir par vos propres moyens au quai de La Romana. Il n’y a alors pas de minimum : vous réservez dès 1 personne et payez US$65 par adulte et US$45 de 4 à 8 ans.",
+      "pt": "Você pode ir por conta própria ao cais de La Romana. Assim não há mínimo: reserva a partir de 1 pessoa e paga US$65 por adulto e US$45 de 4 a 8 anos.",
+      "it": "Puoi raggiungere per conto tuo il molo di La Romana. In questo caso non c’è un minimo: prenoti da 1 persona e paghi US$65 per adulto e US$45 da 4 a 8 anni.",
+      "de": "Du kannst selbst zum Anleger in La Romana kommen. Dann gibt es keine Mindestzahl: Du buchst ab 1 Person und zahlst US$65 pro Erwachsenem und US$45 für Kinder von 4 bis 8 Jahren."
+    },
+    "Snorkeling en los arrecifes, playa y almuerzo. Sales desde Punta Cana, Bayahíbe o Santo Domingo.": {
+      "en": "Snorkeling over the reefs, beach and lunch. Departures from Punta Cana, Bayahíbe or Santo Domingo.",
+      "fr": "Snorkeling sur les récifs, plage et déjeuner. Départs de Punta Cana, Bayahíbe ou Saint-Domingue.",
+      "pt": "Snorkel nos recifes, praia e almoço. Saídas de Punta Cana, Bayahíbe ou Santo Domingo.",
+      "it": "Snorkeling sulle barriere coralline, spiaggia e pranzo. Partenze da Punta Cana, Bayahíbe o Santo Domingo.",
+      "de": "Schnorcheln an den Riffen, Strand und Mittagessen. Abfahrt ab Punta Cana, Bayahíbe oder Santo Domingo."
+    },
+    "Isla Catalina desde Santo Domingo con snorkeling | Beditours": {
+      "en": "Catalina Island from Santo Domingo with snorkeling | Beditours",
+      "fr": "Île Catalina depuis Saint-Domingue avec snorkeling | Beditours",
+      "pt": "Ilha Catalina saindo de Santo Domingo com snorkel | Beditours",
+      "it": "Isola Catalina da Santo Domingo con snorkeling | Beditours",
+      "de": "Insel Catalina ab Santo Domingo mit Schnorcheln | Beditours"
+    },
+    "REPÚBLICA DOMINICANA · 23 EXPERIENCIAS": {
+      "en": "DOMINICAN REPUBLIC · 23 EXPERIENCES",
+      "fr": "RÉPUBLIQUE DOMINICAINE · 23 EXPÉRIENCES",
+      "pt": "REPÚBLICA DOMINICANA · 23 EXPERIÊNCIAS",
+      "it": "REPUBBLICA DOMINICANA · 23 ESPERIENZE",
+      "de": "DOMINIKANISCHE REPUBLIK · 23 ERLEBNISSE"
     }
   },
   "dynamic": {

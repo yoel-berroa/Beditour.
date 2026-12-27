@@ -84,7 +84,8 @@
     if(buggy)return 'Elige al menos una unidad.';
     if(boat)return form.elements.destino.value?'Elige el tamaño de tu grupo.':'Elige la isla.';
     if(tour==='samana'&&!document.querySelector('input[name="sam-version"]:checked'))return 'Elige cuándo vienes.';
-    return 'Indica cuántos van.';
+    // Salida con mínimo de personas (Catalina desde Santo Domingo): dice cuántas faltan.
+    return (tour==='isla-catalina'&&$('minimum').textContent)||'Indica cuántos van.';
   }
   function show(){
     if(!done&&!quote().valid){$('bf-need').textContent=need();return}

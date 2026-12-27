@@ -47,6 +47,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `idiomas.js` — Cambio de idioma
 - `index.html` — Excursiones en República Dominicana desde Punta Cana | Beditours
 - `isla-catalina-desde-bayahibe.html` — Isla Catalina desde Bayahíbe con snorkeling | Beditours
+- `isla-catalina-desde-santo-domingo.html` — Isla Catalina desde Santo Domingo con snorkeling | Beditours
 - `isla-catalina.html` — Isla Catalina desde Punta Cana con snorkeling | Beditours
 - `isla-saona-desde-bayahibe.html` — Excursión a Isla Saona desde Bayahíbe | Beditours
 - `isla-saona-desde-santo-domingo.html` — Excursión a Isla Saona desde Santo Domingo | Beditours
