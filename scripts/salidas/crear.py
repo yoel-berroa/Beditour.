@@ -1,6 +1,6 @@
 """Crea las páginas por lugar de salida a partir de la ficha principal (español).
 Uso: python3 scripts/salidas/crear.py && python3 scripts/i18n/build.py
-Si cambias isla-saona.html, isla-catalina.html, saona-vip-4-playas.html o santo-domingo.html, vuelve a ejecutarlo. Las reglas (precio, taxi, mínimo) son las del
+Si cambias isla-saona.html, isla-catalina.html, saona-vip-4-playas.html, santo-domingo.html o samana.html, vuelve a ejecutarlo. Las reglas (precio, taxi, mínimo) son las del
 cotizador de la ficha y las comprueba el servidor: aquí solo se explican. La reserva se guarda como la misma excursión."""
 import re,json,html
 from pathlib import Path
@@ -60,6 +60,14 @@ P={
  reglas=[NINOS,'Un taxi de ida y vuelta te lleva de tu hotel al cruce de Benerito, donde te reúnes con nosotros. Se suman US$40 por cada grupo de hasta 10 pasajeros de pago.','Salimos todos los días.'],
  ida=('Taxi al punto de encuentro','Un taxi te recoge en tu hotel de Bayahíbe y te lleva al cruce de Benerito, donde te reúnes con nosotros para ir a Santo Domingo.'),vuelta=('Regreso a tu hotel','Al terminar las compras volvemos por carretera al punto de encuentro y, desde allí, el taxi te lleva a tu hotel de Bayahíbe.'),
  faq=[['¿Cómo llego de mi hotel en Bayahíbe a la excursión a Santo Domingo?','Se agrega un taxi de ida y vuelta hasta el cruce de Benerito, donde te reúnes con nosotros para ir a Santo Domingo. Cuesta US$40 por cada grupo de hasta 10 pasajeros de pago y ya sale sumado en el total.']],quita=['¿Cuánto dura el viaje de Punta Cana a Santo Domingo?']),
+'samana-desde-bayahibe':dict(base='samana',origen='Bayahibe',ver='Bayahíbe',otras=[('samana','Punta Cana')],
+ h1='Samaná desde Bayahíbe: Cayo Levantado y El Limón',adulto=105,nino=65,cuantos=2,foto='samana/casitas-coloridas',alt='Casas de colores en Samaná',
+ desc='Samaná desde Bayahíbe en un día: cascada El Limón, Cayo Levantado y ballenas del 15 de enero al 30 de marzo. Desde US$105 por adulto, más el transporte del grupo.',
+ intro='Sal desde tu hotel de Bayahíbe y descubre la bahía de Samaná, sus playas y cascadas. Del 15 de enero al 30 de marzo incluye avistamiento de ballenas, sujeto a las condiciones; el resto del año se realiza sin ballenas.',
+ reglas=['Sin ballenas: US$105 por adulto y US$65 de 4 a 8 años. Con ballenas, del 15 de enero al 30 de marzo: US$125 y US$70. De 0 a 3 años no pagan.','El transporte de ida y vuelta desde Bayahíbe se suma al total: US$160 por cada grupo de hasta 10 pasajeros de pago.','No hay mínimo: puedes reservar desde 1 persona.','Salimos de lunes a sábado.'],
+ ida=('1. Recogida en Bayahíbe','Te recogemos en tu hotel de Bayahíbe. La hora exacta se confirma al reservar.'),vuelta=('10. Regreso a tu hotel','Volvemos al muelle de Cañitas y desde allí regresamos a tu hotel en Bayahíbe.'),
+ faq=[['¿Cuánto cuesta el transporte desde Bayahíbe a Samaná?','US$160 por cada grupo de hasta 10 pasajeros de pago, ida y vuelta. Por ejemplo, de 1 a 10 personas son US$160 y de 11 a 20 son US$320. Los niños de 0 a 3 años no cuentan. Ya sale sumado en el total.'],['¿A qué hora me recogen en Bayahíbe?','La hora exacta de recogida te la damos cuando sepamos tu hotel.']],quita=['¿A qué hora se sale y se regresa de Samaná?'],
+ cambios=[('Salida alrededor de las 6:30 a 6:45 a. m. y regreso entre las 6:30 y las 7:30 p. m., según tu hotel.','Desde la recogida hasta el regreso.')]),
 }
 def uno(t,a,b,f):
  assert t.count(a)==1,(f,t.count(a),a[:90]);return t.replace(a,b)
@@ -72,7 +80,7 @@ for slug,p in P.items():
  fig=re.search(r'<main[^>]*>(<figure.*?</figure>)',t,re.S)[1];w,h=Image.open(R/foto).size
  nueva=fig.replace(cover,foto);nueva=re.sub(r'aria-label="[^"]*"',f'aria-label="Ver foto completa: {p["alt"]}"',nueva);nueva=re.sub(r' alt="[^"]*"',f' alt="{p["alt"]}"',nueva);nueva=re.sub(r'width="\d+" height="\d+"',f'width="{w}" height="{h}"',nueva)
  if t.replace(fig,'').count(cover+'" target')<1:   # si la galería ya tiene todas las fotos (Saona VIP), no hay nada que intercambiar
-  item=re.search(r'<figure class="(?:gallery-item|cat-photo)"><a href="'+re.escape(foto)+r'".*?</figure>',t,re.S)[0]
+  item=re.search(r'<figure class="(?:gallery-item|cat-photo|samana-photo)"><a href="'+re.escape(foto)+r'".*?</figure>',t,re.S)[0]
   alt0=re.search(r'aria-label="[^":]*: ([^"]*)"',fig)[1];cw,ch=Image.open(R/cover).size
   cambio=re.sub(r'width="\d+" height="\d+"',f'width="{cw}" height="{ch}"',item.replace(foto,cover).replace(p['alt'],alt0))
   t=uno(t,item,'@@ITEM@@',slug)

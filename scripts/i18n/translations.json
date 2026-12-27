@@ -15878,13 +15878,6 @@
       "it": "Come arrivo dal mio hotel di Bayahíbe all’escursione a Santo Domingo?",
       "de": "Wie komme ich von meinem Hotel in Bayahíbe zum Ausflug nach Santo Domingo?"
     },
-    "REPÚBLICA DOMINICANA · 26 EXPERIENCIAS": {
-      "en": "DOMINICAN REPUBLIC · 26 EXPERIENCES",
-      "fr": "RÉPUBLIQUE DOMINICAINE · 26 EXPÉRIENCES",
-      "pt": "REPÚBLICA DOMINICANA · 26 EXPERIÊNCIAS",
-      "it": "REPUBBLICA DOMINICANA · 26 ESPERIENZE",
-      "de": "DOMINIKANISCHE REPUBLIK · 26 ERLEBNISSE"
-    },
     "elDinero": {
       "en": "elDinero",
       "fr": "elDinero",
@@ -15905,6 +15898,153 @@
       "pt": "Catamarã privado premium",
       "it": "Catamarano privato premium",
       "de": "Privater Premium-Katamaran"
+    },
+    "No hay mínimo: puedes reservar desde 1 persona.": {
+      "en": "There is no minimum: you can book from 1 person.",
+      "fr": "Pas de minimum : vous pouvez réserver dès 1 personne.",
+      "pt": "Não há mínimo: você pode reservar a partir de 1 pessoa.",
+      "it": "Nessun minimo: puoi prenotare da 1 persona.",
+      "de": "Keine Mindestzahl: Sie können ab 1 Person buchen."
+    },
+    "1. Recogida en Bayahíbe": {
+      "en": "1. Pickup in Bayahibe",
+      "fr": "1. Prise en charge à Bayahibe",
+      "pt": "1. Busca em Bayahibe",
+      "it": "1. Prelievo a Bayahibe",
+      "de": "1. Abholung in Bayahibe"
+    },
+    "Descubre la bahía de Samaná, sus playas y cascadas. Avistamiento de ballenas sujeto a temporada y condiciones. Sales desde Punta Cana o Bayahíbe.": {
+      "en": "Discover Samaná Bay, its beaches and waterfalls. Whale watching depends on the season and conditions. Departures from Punta Cana or Bayahibe.",
+      "fr": "Découvrez la baie de Samaná, ses plages et ses cascades. Observation des baleines selon la saison et les conditions. Départ de Punta Cana ou de Bayahibe.",
+      "pt": "Descubra a baía de Samaná, suas praias e cachoeiras. Observação de baleias conforme a temporada e as condições. Saída de Punta Cana ou Bayahibe.",
+      "it": "Scopri la baia di Samaná, le sue spiagge e cascate. Avvistamento delle balene soggetto a stagione e condizioni. Partenza da Punta Cana o Bayahibe.",
+      "de": "Entdecken Sie die Bucht von Samaná, ihre Strände und Wasserfälle. Walbeobachtung je nach Saison und Bedingungen. Abfahrt ab Punta Cana oder Bayahibe."
+    },
+    "El transporte de ida y vuelta desde Bayahíbe se suma al total: US$160 por cada grupo de hasta 10 pasajeros de pago.": {
+      "en": "Round-trip transport from Bayahibe is added to the total: US$160 for each group of up to 10 paying passengers.",
+      "fr": "Le transport aller-retour depuis Bayahibe s’ajoute au total : US$160 par groupe de 10 passagers payants maximum.",
+      "pt": "O transporte de ida e volta desde Bayahibe é somado ao total: US$160 para cada grupo de até 10 passageiros pagantes.",
+      "it": "Il trasporto di andata e ritorno da Bayahibe si aggiunge al totale: US$160 per ogni gruppo fino a 10 passeggeri paganti.",
+      "de": "Der Hin- und Rücktransfer ab Bayahibe kommt zum Gesamtpreis hinzu: US$160 je Gruppe von bis zu 10 zahlenden Personen."
+    },
+    "La hora exacta de recogida te la damos cuando sepamos tu hotel.": {
+      "en": "We give you the exact pickup time once we know your hotel.",
+      "fr": "Nous vous donnons l’heure exacte de prise en charge dès que nous connaissons votre hôtel.",
+      "pt": "Informamos o horário exato da busca quando soubermos o seu hotel.",
+      "it": "Ti comunichiamo l’orario esatto del prelievo quando conosciamo il tuo hotel.",
+      "de": "Die genaue Abholzeit teilen wir Ihnen mit, sobald wir Ihr Hotel kennen."
+    },
+    "REPÚBLICA DOMINICANA · 27 EXPERIENCIAS": {
+      "en": "DOMINICAN REPUBLIC · 27 EXPERIENCES",
+      "fr": "RÉPUBLIQUE DOMINICAINE · 27 EXPÉRIENCES",
+      "pt": "REPÚBLICA DOMINICANA · 27 EXPERIÊNCIAS",
+      "it": "REPUBBLICA DOMINICANA · 27 ESPERIENZE",
+      "de": "DOMINIKANISCHE REPUBLIK · 27 ERLEBNISSE"
+    },
+    "Sal desde tu hotel de Bayahíbe y descubre la bahía de Samaná, sus playas y cascadas. Del 15 de enero al 30 de marzo incluye avistamiento de ballenas, sujeto a las condiciones; el resto del año se realiza sin ballenas.": {
+      "en": "Leave from your Bayahibe hotel and discover Samaná Bay, its beaches and waterfalls. From January 15 to March 30 it includes whale watching, subject to conditions; the rest of the year it runs without whales.",
+      "fr": "Partez de votre hôtel à Bayahibe et découvrez la baie de Samaná, ses plages et ses cascades. Du 15 janvier au 30 mars, l’observation des baleines est incluse, selon les conditions ; le reste de l’année, l’excursion se fait sans baleines.",
+      "pt": "Saia do seu hotel em Bayahibe e descubra a baía de Samaná, suas praias e cachoeiras. De 15 de janeiro a 30 de março inclui observação de baleias, conforme as condições; no resto do ano, o passeio é feito sem baleias.",
+      "it": "Parti dal tuo hotel di Bayahibe e scopri la baia di Samaná, le sue spiagge e cascate. Dal 15 gennaio al 30 marzo include l’avvistamento delle balene, secondo le condizioni; il resto dell’anno si svolge senza balene.",
+      "de": "Starten Sie an Ihrem Hotel in Bayahibe und entdecken Sie die Bucht von Samaná, ihre Strände und Wasserfälle. Vom 15. Januar bis 30. März ist die Walbeobachtung je nach Bedingungen enthalten; im übrigen Jahr findet der Ausflug ohne Wale statt."
+    },
+    "Salimos de lunes a sábado.": {
+      "en": "Departures Monday to Saturday.",
+      "fr": "Départs du lundi au samedi.",
+      "pt": "Saídas de segunda a sábado.",
+      "it": "Partenze dal lunedì al sabato.",
+      "de": "Abfahrten von Montag bis Samstag."
+    },
+    "Samaná desde Bayahíbe": {
+      "en": "Samaná from Bayahibe",
+      "fr": "Samaná depuis Bayahibe",
+      "pt": "Samaná saindo de Bayahibe",
+      "it": "Samaná da Bayahibe",
+      "de": "Samaná ab Bayahibe"
+    },
+    "Samaná desde Bayahíbe: Cayo Levantado y El Limón": {
+      "en": "Samaná from Bayahibe: Cayo Levantado and El Limón",
+      "fr": "Samaná depuis Bayahibe : Cayo Levantado et El Limón",
+      "pt": "Samaná saindo de Bayahibe: Cayo Levantado e El Limón",
+      "it": "Samaná da Bayahibe: Cayo Levantado ed El Limón",
+      "de": "Samaná ab Bayahibe: Cayo Levantado und El Limón"
+    },
+    "Samaná desde Bayahíbe: Cayo Levantado y El Limón | Beditours": {
+      "en": "Samaná from Bayahibe: Cayo Levantado and El Limón | Beditours",
+      "fr": "Samaná depuis Bayahibe : Cayo Levantado et El Limón | Beditours",
+      "pt": "Samaná saindo de Bayahibe: Cayo Levantado e El Limón | Beditours",
+      "it": "Samaná da Bayahibe: Cayo Levantado ed El Limón | Beditours",
+      "de": "Samaná ab Bayahibe: Cayo Levantado und El Limón | Beditours"
+    },
+    "Samaná: Cayo Levantado y El Limón": {
+      "en": "Samaná: Cayo Levantado and El Limón",
+      "fr": "Samaná : Cayo Levantado et El Limón",
+      "pt": "Samaná: Cayo Levantado e El Limón",
+      "it": "Samaná: Cayo Levantado ed El Limón",
+      "de": "Samaná: Cayo Levantado und El Limón"
+    },
+    "Samaná desde Punta Cana": {
+      "en": "Samaná from Punta Cana",
+      "fr": "Samaná depuis Punta Cana",
+      "pt": "Samaná saindo de Punta Cana",
+      "it": "Samaná da Punta Cana",
+      "de": "Samaná ab Punta Cana"
+    },
+    "Samaná desde Bayahíbe en un día: cascada El Limón, Cayo Levantado y ballenas del 15 de enero al 30 de marzo. Desde US$105 por adulto, más el transporte del grupo.": {
+      "en": "Samaná day trip from Bayahibe: El Limón waterfall, Cayo Levantado and whales from January 15 to March 30. From US$105 per adult, plus group transport.",
+      "fr": "Samaná en une journée depuis Bayahibe : cascade El Limón, Cayo Levantado et baleines du 15 janvier au 30 mars. Dès US$105 par adulte, plus le transport du groupe.",
+      "pt": "Samaná em um dia saindo de Bayahibe: cachoeira El Limón, Cayo Levantado e baleias de 15 de janeiro a 30 de março. A partir de US$105 por adulto, mais o transporte do grupo.",
+      "it": "Samaná in un giorno da Bayahibe: cascata El Limón, Cayo Levantado e balene dal 15 gennaio al 30 marzo. Da US$105 per adulto, più il trasporto del gruppo.",
+      "de": "Samaná-Tagesausflug ab Bayahibe: Wasserfall El Limón, Cayo Levantado und Wale vom 15. Januar bis 30. März. Ab US$105 pro Erwachsenem, zzgl. Gruppentransfer."
+    },
+    "Sin ballenas: US$105 por adulto y US$65 de 4 a 8 años. Con ballenas, del 15 de enero al 30 de marzo: US$125 y US$70. De 0 a 3 años no pagan.": {
+      "en": "Without whales: US$105 per adult and US$65 for ages 4 to 8. With whales, January 15 to March 30: US$125 and US$70. Ages 0 to 3 are free.",
+      "fr": "Sans baleines : US$105 par adulte et US$65 de 4 à 8 ans. Avec baleines, du 15 janvier au 30 mars : US$125 et US$70. Gratuit de 0 à 3 ans.",
+      "pt": "Sem baleias: US$105 por adulto e US$65 de 4 a 8 anos. Com baleias, de 15 de janeiro a 30 de março: US$125 e US$70. De 0 a 3 anos não pagam.",
+      "it": "Senza balene: US$105 per adulto e US$65 da 4 a 8 anni. Con le balene, dal 15 gennaio al 30 marzo: US$125 e US$70. Da 0 a 3 anni gratis.",
+      "de": "Ohne Wale: US$105 pro Erwachsenem und US$65 von 4 bis 8 Jahren. Mit Walen, 15. Januar bis 30. März: US$125 und US$70. Von 0 bis 3 Jahren kostenlos."
+    },
+    "Te recogemos en tu hotel de Bayahíbe. La hora exacta se confirma al reservar.": {
+      "en": "We pick you up at your hotel in Bayahibe. The exact time is confirmed when you book.",
+      "fr": "Nous venons vous chercher à votre hôtel à Bayahibe. L’heure exacte est confirmée à la réservation.",
+      "pt": "Buscamos você no seu hotel em Bayahibe. O horário exato é confirmado na reserva.",
+      "it": "Ti veniamo a prendere al tuo hotel di Bayahibe. L’orario esatto si conferma alla prenotazione.",
+      "de": "Wir holen Sie an Ihrem Hotel in Bayahibe ab. Die genaue Uhrzeit wird bei der Buchung bestätigt."
+    },
+    "US$160 por cada grupo de hasta 10 pasajeros de pago, ida y vuelta. Por ejemplo, de 1 a 10 personas son US$160 y de 11 a 20 son US$320. Los niños de 0 a 3 años no cuentan. Ya sale sumado en el total.": {
+      "en": "US$160 for each group of up to 10 paying passengers, round trip. For example, 1 to 10 people cost US$160 and 11 to 20 cost US$320. Children aged 0 to 3 do not count. It is already added to the total.",
+      "fr": "US$160 par groupe de 10 passagers payants maximum, aller-retour. Par exemple, de 1 à 10 personnes : US$160 ; de 11 à 20 : US$320. Les enfants de 0 à 3 ans ne comptent pas. C’est déjà ajouté au total.",
+      "pt": "US$160 para cada grupo de até 10 passageiros pagantes, ida e volta. Por exemplo, de 1 a 10 pessoas são US$160 e de 11 a 20 são US$320. Crianças de 0 a 3 anos não contam. Já aparece somado no total.",
+      "it": "US$160 per ogni gruppo fino a 10 passeggeri paganti, andata e ritorno. Per esempio, da 1 a 10 persone sono US$160 e da 11 a 20 sono US$320. I bambini da 0 a 3 anni non contano. È già sommato nel totale.",
+      "de": "US$160 je Gruppe von bis zu 10 zahlenden Personen, hin und zurück. Beispiel: 1 bis 10 Personen US$160, 11 bis 20 Personen US$320. Kinder von 0 bis 3 Jahren zählen nicht. Der Betrag ist im Gesamtpreis bereits enthalten."
+    },
+    "Volvemos al muelle de Cañitas y desde allí regresamos a tu hotel en Bayahíbe.": {
+      "en": "We return to the Cañitas pier and from there take you back to your hotel in Bayahibe.",
+      "fr": "Nous revenons à l’embarcadère de Cañitas et, de là, nous vous ramenons à votre hôtel à Bayahibe.",
+      "pt": "Voltamos ao píer de Cañitas e de lá retornamos ao seu hotel em Bayahibe.",
+      "it": "Torniamo al molo di Cañitas e da lì ti riportiamo al tuo hotel di Bayahibe.",
+      "de": "Wir kehren zum Anleger Cañitas zurück und bringen Sie von dort zu Ihrem Hotel in Bayahibe."
+    },
+    "transporte": {
+      "en": "transport",
+      "fr": "transport",
+      "pt": "transporte",
+      "it": "trasporto",
+      "de": "Transfer"
+    },
+    "¿A qué hora me recogen en Bayahíbe?": {
+      "en": "What time do you pick me up in Bayahibe?",
+      "fr": "À quelle heure venez-vous me chercher à Bayahibe ?",
+      "pt": "A que horas me buscam em Bayahibe?",
+      "it": "A che ora mi venite a prendere a Bayahibe?",
+      "de": "Wann werde ich in Bayahibe abgeholt?"
+    },
+    "¿Cuánto cuesta el transporte desde Bayahíbe a Samaná?": {
+      "en": "How much is transport from Bayahibe to Samaná?",
+      "fr": "Combien coûte le transport de Bayahibe à Samaná ?",
+      "pt": "Quanto custa o transporte de Bayahibe a Samaná?",
+      "it": "Quanto costa il trasporto da Bayahibe a Samaná?",
+      "de": "Was kostet der Transfer von Bayahibe nach Samaná?"
     }
   },
   "dynamic": {
@@ -18889,6 +19029,20 @@
       "pt": " · Isla Saona.",
       "it": " · Isla Saona.",
       "de": " · Isla Saona."
+    },
+    "Transporte desde Bayahíbe: ": {
+      "en": "Transport from Bayahibe: ",
+      "fr": "Transport depuis Bayahibe : ",
+      "pt": "Transporte desde Bayahibe: ",
+      "it": "Trasporto da Bayahibe: ",
+      "de": "Transfer ab Bayahibe: "
+    },
+    " | Transporte ": {
+      "en": " | Transport ",
+      "fr": " | Transport ",
+      "pt": " | Transporte ",
+      "it": " | Trasporto ",
+      "de": " | Transfer "
     }
   }
 }

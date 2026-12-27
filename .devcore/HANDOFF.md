@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-27T13:22:13-04:00
+- Fecha: 2026-12-27T13:22:43-04:00
 - Rama: main
-- Último commit base verificado: `f5c6aa5e6d7c5bacf3078129201b2a3702a7404a` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `9cfa42fd7df2d50232bf8c8a5b34704fdec164eb` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: Samaná desde Bayahíbe con su propia página (`/samana-desde-bayahibe`) y como opción en la misma tarjeta del inicio: mismo precio más transporte de US$160 por cada 10 pasajeros de pago, sin mínimo, sumado solo y avisado en el formulario, el correo y el WhatsApp; enlaces cruzados entre las dos páginas. También se suma en `/samana` si el hotel es de Bayahíbe.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/embudo.ts, .github/beditours-notifications/ia.ts, .github/beditours-notifications/jetski.ts, .github/beditours-notifications/operations.ts, .github/beditours-notifications/test.mjs, .github/beditours-notifications/visitas.ts, control.js, de/index.html, de/isla-catalina-desde-bayahibe.html, de/isla-catalina-desde-santo-domingo.html, de/isla-catalina.html, de/isla-saona-desde-bayahibe.html, de/isla-saona-desde-santo-domingo.html, de/isla-saona.html, … y 92 más
+- Archivos modificados: control.js, de/index.html, de/isla-catalina-desde-bayahibe.html, de/isla-catalina-desde-santo-domingo.html, de/isla-catalina.html, de/isla-saona-desde-bayahibe.html, de/isla-saona-desde-santo-domingo.html, de/isla-saona.html, de/samana.html, de/santo-domingo-desde-bayahibe.html, de/santo-domingo.html, de/saona-vip-4-playas.html, de/saona-vip-desde-bayahibe.html, de/saona-vip-desde-santo-domingo.html, en/index.html, … y 82 más
 - Avances anteriores: Arreglos de la revisión: aviso de cupos de Isla Saona, mensajes de WhatsApp y nombres de actividades en el idioma del cliente; fechas en inglés con el mes en l… | Santo Domingo desde Bayahíbe con su propia página (`/santo-domingo-desde-bayahibe`) y como opción en la misma tarjeta del inicio; precio y taxi sin cambios. | Redes: al actualizar un video, la versión vieja se borra siempre (almacén y descargas de GitHub); tope de material creado de 45 a 150 MB.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
