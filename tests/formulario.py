@@ -22,7 +22,7 @@ with sync_playwright() as pw:
  total=lambda:p.inner_text('#total')
  def go(t,lang=''):
   p.goto('https://beditours.com'+lang+'/'+t);p.wait_for_function("document.body.innerText.length>500 && !!window.beditoursHotelZone?.('Sunscape Dominicus')")
- origin=lambda v:p.check(f'input[name="bf-origin"][value="{v}"]')
+ origin=lambda v:p.eval_on_selector(f'input[name="bf-origin"][value="{v}"]','r=>r.click()')
  chosen=lambda:p.locator('input[name="bf-origin"]:checked').get_attribute('value')
  def send(t,hotel,saona=False):
   if hotel:p.fill('#customer-pickup' if saona else '#bt-pickup',hotel)

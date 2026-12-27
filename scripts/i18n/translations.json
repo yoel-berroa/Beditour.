@@ -14594,6 +14594,13 @@
       "pt": "E se formos menos de 6?",
       "it": "E se siamo meno di 6?",
       "de": "Und wenn wir weniger als 6 sind?"
+    },
+    "embarcas en La Romana. Cada salida tiene su propia página: elige la de la zona donde te hospedas, aunque el barco salga de otra localidad.": {
+      "en": "board in La Romana. Each departure has its own page: choose the one for the area where you are staying, even if the boat leaves from another town.",
+      "fr": "embarquez à La Romana. Chaque départ a sa propre page : choisissez celle de la zone où vous logez, même si le bateau part d’une autre localité.",
+      "pt": "embarque em La Romana. Cada saída tem sua própria página: escolha a da zona onde você se hospeda, mesmo que o barco saia de outra localidade.",
+      "it": "imbarcati a La Romana. Ogni partenza ha la sua pagina: scegli quella della zona in cui alloggi, anche se la barca parte da un’altra località.",
+      "de": "erfolgt die Einschiffung in La Romana. Jeder Abfahrtsort hat eine eigene Seite: Wählen Sie die für Ihre Unterkunft, auch wenn das Boot woanders startet."
     }
   },
   "dynamic": {
