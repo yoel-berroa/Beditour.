@@ -1,44 +1,55 @@
-name: Medir velocidad (temporal)
+name: Revisión de la web publicada (temporal)
 on:
   push:
     branches: [medir-velocidad]
 permissions:
   contents: read
 jobs:
-  medir:
+  web:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - run: |
-          M='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
-          t(){ echo "$1 => $(curl -s -o /dev/null -w '%{http_code} %{redirect_url} %{time_total}s' "${@:2}")"; }
-          H=https://beditours.com
-          t espanol -A "$M" -H 'Accept-Language: es-DO,es;q=0.9,en;q=0.8' $H/
-          for l in en-US fr-FR pt-BR it-IT de-DE; do t $l -A "$M" -H "Accept-Language: $l,${l%-*};q=0.9" "$H/?utm_source=x"; done
-          t ruso -A "$M" -H 'Accept-Language: ru-RU,ru;q=0.9' $H/
-          t ingles-eligio-es -A "$M" -H 'Accept-Language: en-US' -b 'bt_lang=es' $H/
-          t googlebot -A 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' -H 'Accept-Language: en' $H/
-          t sin-idioma -A "$M" $H/
-          t ficha-ingles -A "$M" -H 'Accept-Language: en-US' $H/isla-saona
-          t www -A "$M" -H 'Accept-Language: en-US' https://www.beditours.com/
-          curl -s $H/ | grep -c bt-top-review || true
-      - run: npm i -g lighthouse@12 >/dev/null 2>&1; lighthouse --version
+          cat > w.py <<'P'
+          import urllib.request as R,re,json,concurrent.futures as C,time,ssl
+          UA='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile Safari/604.1'
+          class N(R.HTTPRedirectHandler):
+           def redirect_request(s,*a):return None
+          def g(u,follow=True,h={}):
+           t=time.time();o=R.build_opener() if follow else R.build_opener(N)
+           try:r=o.open(R.Request(u,headers={'User-Agent':UA,'Accept-Language':'es-DO',**h}),timeout=25);return r.status,dict(r.headers),r.read(),time.time()-t
+           except R.HTTPError as e:return e.code,dict(e.headers),b'',time.time()-t
+           except Exception as e:return 0,{'e':str(e)},b'',time.time()-t
+          S='https://beditours.com'
+          m=g(S+'/sitemap.xml')[2].decode();L=re.findall('<loc>(.*?)</loc>',m);print('sitemap',len(L))
+          with C.ThreadPoolExecutor(12) as x:X=dict(zip(L,x.map(g,L)))
+          print('paginas mal',[(u,r[0]) for u,r in X.items() if r[0]!=200]);print('mas lentas',sorted([(round(r[3],2),u) for u,r in X.items()])[-4:])
+          bad=[]
+          for u,r in X.items():
+           h=r[2].decode();c=re.search(r'rel="canonical" href="([^"]+)"',h)
+           if not c or c[1].rstrip('/')!=u.rstrip('/'):bad.append((u,c and c[1]))
+           if re.search(r'name="robots" content="[^"]*noindex',h):bad.append((u,'noindex'))
+          print('canonical',bad[:5])
+          A=set()
+          for u,r in X.items():
+           h=r[2].decode()
+           for a in re.findall(r'(?:src|href|poster)="([^"]+\.(?:js|css|webp|jpg|jpeg|png|svg|mp4|ico|json|webmanifest)(?:\?[^"]*)?)"',h)+[y.strip().split()[0] for z in re.findall(r'srcset="([^"]+)"',h) for y in z.split(', ')]:
+            if a.startswith('http') and 'beditours.com' not in a:continue
+            A.add(a if a.startswith('http') else S+'/'+a.lstrip('/'))
+          def hd(u):
+           try:return R.urlopen(R.Request(u,method='HEAD',headers={'User-Agent':UA}),timeout=25).status
+           except R.HTTPError as e:return e.code
+           except Exception as e:return str(e)
+          with C.ThreadPoolExecutor(16) as x:Z=dict(zip(A,x.map(hd,A)))
+          print('archivos',len(A),'mal',[(k,v) for k,v in Z.items() if v!=200][:20])
+          for u in ('/no-existe','/pago','/admin-reservas','/robots.txt','/confirmar','/verificar','/404','/.devcore/START_HERE.md','/AGENTS.md','/scripts/fotos.py','/supabase/README.md','/tests/ui.py','/.github/workflows/videos.yml','/en/pago','/favicon.ico','/llms.txt','/isla-saona.html','/isla-saona/'):
+           r=g(S+u,False);print(u,r[0],{k:v for k,v in r[1].items() if k.lower() in('location','x-robots-tag','cache-control','content-security-policy','x-frame-options','strict-transport-security','x-content-type-options','referrer-policy')})
+          for u in json.loads('''["https://chm.cbd.int/api/v2013/documents/4CAD6958-68E8-A0AB-E856-852720AD7CF8/attachments/205526/Plan-Manejo-SMM-Bancos-de-la-Plata-y-la-Navidad-web.pdf", "https://diariolibre.com/planeta/medioambiente/2026/01/16/inicia-la-temporada-de-avistamiento-de-ballenas-jorobadas-2026/3406638", "https://dominicantoday.com/?p=139831", "https://es.godominicanrepublic.com/destinos/bayahibe", "https://es.godominicanrepublic.com/destinos/punta-cana", "https://es.godominicanrepublic.com/destinos/samana", "https://es.godominicanrepublic.com/destinos/santo-domingo", "https://maps.app.goo.gl/54g4tqFVX9oWde3s6", "https://maps.app.goo.gl/hbzVThdJgLcX7adG8", "https://mirex.gob.do/wp-content/uploads/2024/01/Un-Paseo-por-la-Ciudad-Colonial.pdf", "https://oceanservice.noaa.gov/news/sunscreen-corals.html", "https://search.google.com/local/writereview?placeid=ChIJG_21FvOTqI4RLLQpUzdIixo", "https://t.me/BeditoursReservasBot", "https://whc.unesco.org/en/list/526", "https://www.godominicanrepublic.com/destinations/punta-cana", "https://www.godominicanrepublic.com/things-to-do/isla-catalina", "https://www.godominicanrepublic.com/things-to-do/isla-saona", "https://www.godominicanrepublic.com/travel/faqs", "https://www.godominicanrepublic.com/travel/travel-tips"]'''):print('ext',hd(u) if 'maps.app' not in u else g(u)[0],u[:100])
+          P
+          python3 w.py
+      - run: npm i -g lighthouse@12 >/dev/null 2>&1
       - run: |
-          B="--blocked-url-patterns=*medicion.js*"
-          for p in / /isla-saona /buggy /delfines-punta-cana /bavaro-adventure-park-punta-cana /guia-saona-o-catalina; do
-            for i in 1 2 3; do n=$(echo "$p" | tr '/' '_'); lighthouse "https://beditours.com$p" $B --quiet --only-categories=performance --chrome-flags="--headless=new --no-sandbox" --output=json --output-path="m$n-$i.json" || true; done
+          for p in / /isla-saona /saona-vip-desde-santo-domingo /isla-catalina-desde-santo-domingo /samana /delfines-punta-cana /buggy /lancha-privada /guias /guia-snorkel-en-punta-cana-catalina-o-saona-vip /pago /en/isla-saona; do
+            lighthouse "https://beditours.com$p" "--blocked-url-patterns=*medicion.js*" --quiet --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=l.json || true
+            node -e 'const j=require("./l.json");console.log("##",process.argv[1],Object.values(j.categories).map(c=>c.id+" "+Math.round(c.score*100)).join(" · "),"LCP",Math.round(j.audits["largest-contentful-paint"].numericValue));for(const c of ["accessibility","best-practices","seo"])for(const r of j.categories[c].auditRefs){const a=j.audits[r.id];if(r.weight&&a.score===0)console.log("   ",c,a.id,"-",a.title,(a.details?.items||[]).slice(0,3).map(i=>(i.node?.snippet||i.description||i.url||"").slice(0,140)).join(" | "))}' "$p"
           done
-          lighthouse "https://beditours.com/" $B --quiet --preset=desktop --only-categories=performance --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=d_-1.json || true
-      - run: |
-          cat > r.js <<'J'
-          const fs=require('fs');const G={};
-          for(const f of fs.readdirSync('.').filter(f=>/^[md]_.*\.json$/.test(f))){const j=JSON.parse(fs.readFileSync(f));if(j.runtimeError){console.log('ERR',f,j.runtimeError.message);continue}(G[f.replace(/-\d\.json$/,'')]??=[]).push(j)}
-          for(const [k,L] of Object.entries(G)){L.sort((a,b)=>a.categories.performance.score-b.categories.performance.score);const j=L[L.length>>1],a=j.audits,n=x=>a[x]?.numericValue;
-          console.log('##',k,'notas',L.map(x=>Math.round(x.categories.performance.score*100)).join('/'),'FCP',Math.round(n('first-contentful-paint')),'LCP',Math.round(n('largest-contentful-paint')),'SI',Math.round(n('speed-index')),'TBT',Math.round(n('total-blocking-time')),'CLS',n('cumulative-layout-shift')?.toFixed(3),'KB',Math.round(n('total-byte-weight')/1024),'TTFB',Math.round(n('server-response-time')));
-          console.log('  LCP el:',JSON.stringify(a['largest-contentful-paint-element']?.details?.items?.[0]?.items?.[0]?.node?.snippet)?.slice(0,250));
-          for(const r of a['resource-summary']?.details?.items||[])if(r.transferSize)console.log('   ',r.resourceType,r.requestCount,Math.round(r.transferSize/1024)+'KB');
-          for(const x of Object.values(a))if(x.details?.overallSavingsMs>50||x.details?.overallSavingsBytes>20000)console.log('  *',x.id,x.displayValue||'',Math.round(x.details.overallSavingsMs||0)+'ms',Math.round((x.details.overallSavingsBytes||0)/1024)+'KB',(x.details.items||[]).slice(0,4).map(i=>(i.url||'').replace('https://','').slice(0,80)+':'+Math.round((i.wastedBytes||i.totalBytes||0)/1024)).join(' | '));
-          for(const i of (a['network-requests']?.details?.items||[]).sort((x,y)=>y.transferSize-x.transferSize).slice(0,8))console.log('   -',Math.round(i.transferSize/1024)+'KB',i.url.replace('https://','').slice(0,100));
-          for(const i of (a['layout-shifts']?.details?.items||[]).slice(0,3))console.log('   salto',i.score?.toFixed(3),i.node?.snippet?.slice(0,120))}
-          J
-          node r.js
