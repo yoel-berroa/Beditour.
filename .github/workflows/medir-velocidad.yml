@@ -3,7 +3,7 @@ on:
   push:
     branches: [medir-velocidad]
 permissions:
-  contents: read
+  contents: write
 jobs:
   voz:
     runs-on: ubuntu-24.04
@@ -26,5 +26,4 @@ jobs:
             a=voz.decir(voz.fonemas(voz.hablado(t,'es'),'es'),'ef_dora',.92,(1,1));wavfile.write(f'o/{i:02}.wav',44100,(a*28000).astype(np.int16));print('DUR',i,round(len(a)/44100,2))
           P
           for f in o/*.wav; do ffmpeg -loglevel error -i $f -c:a aac -b:a 96k ${f%.wav}.m4a; done; rm o/*.wav
-      - uses: actions/upload-artifact@v4
-        with: {name: voz, path: o, retention-days: 1}
+      - run: git config user.name voz; git config user.email voz@users.noreply.github.com; git add o; git commit -qm 'Voz temporal'; git push -q
