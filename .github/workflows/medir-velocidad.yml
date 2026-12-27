@@ -1,4 +1,4 @@
-name: Revisión de la web publicada (temporal)
+name: Comprobar enlace (temporal)
 on:
   push:
     branches: [medir-velocidad]
@@ -7,49 +7,7 @@ permissions:
 jobs:
   web:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
     steps:
       - run: |
-          cat > w.py <<'P'
-          import urllib.request as R,re,json,concurrent.futures as C,time,ssl
-          UA='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile Safari/604.1'
-          class N(R.HTTPRedirectHandler):
-           def redirect_request(s,*a):return None
-          def g(u,follow=True,h={}):
-           t=time.time();o=R.build_opener() if follow else R.build_opener(N)
-           try:r=o.open(R.Request(u,headers={'User-Agent':UA,'Accept-Language':'es-DO',**h}),timeout=25);return r.status,dict(r.headers),r.read(),time.time()-t
-           except R.HTTPError as e:return e.code,dict(e.headers),b'',time.time()-t
-           except Exception as e:return 0,{'e':str(e)},b'',time.time()-t
-          S='https://beditours.com'
-          m=g(S+'/sitemap.xml')[2].decode();L=re.findall('<loc>(.*?)</loc>',m);print('sitemap',len(L))
-          with C.ThreadPoolExecutor(12) as x:X=dict(zip(L,x.map(g,L)))
-          print('paginas mal',[(u,r[0]) for u,r in X.items() if r[0]!=200]);print('mas lentas',sorted([(round(r[3],2),u) for u,r in X.items()])[-4:])
-          bad=[]
-          for u,r in X.items():
-           h=r[2].decode();c=re.search(r'rel="canonical" href="([^"]+)"',h)
-           if not c or c[1].rstrip('/')!=u.rstrip('/'):bad.append((u,c and c[1]))
-           if re.search(r'name="robots" content="[^"]*noindex',h):bad.append((u,'noindex'))
-          print('canonical',bad[:5])
-          A=set()
-          for u,r in X.items():
-           h=r[2].decode()
-           for a in re.findall(r'(?:src|href|poster)="([^"]+\.(?:js|css|webp|jpg|jpeg|png|svg|mp4|ico|json|webmanifest)(?:\?[^"]*)?)"',h)+[y.strip().split()[0] for z in re.findall(r'srcset="([^"]+)"',h) for y in z.split(', ')]:
-            if a.startswith('http') and 'beditours.com' not in a:continue
-            A.add(a if a.startswith('http') else S+'/'+a.lstrip('/'))
-          def hd(u):
-           try:return R.urlopen(R.Request(u,method='HEAD',headers={'User-Agent':UA}),timeout=25).status
-           except R.HTTPError as e:return e.code
-           except Exception as e:return str(e)
-          with C.ThreadPoolExecutor(16) as x:Z=dict(zip(A,x.map(hd,A)))
-          print('archivos',len(A),'mal',[(k,v) for k,v in Z.items() if v!=200][:20])
-          for u in ('/no-existe','/pago','/admin-reservas','/robots.txt','/confirmar','/verificar','/404','/.devcore/START_HERE.md','/AGENTS.md','/scripts/fotos.py','/supabase/README.md','/tests/ui.py','/.github/workflows/videos.yml','/en/pago','/favicon.ico','/llms.txt','/isla-saona.html','/isla-saona/'):
-           r=g(S+u,False);print(u,r[0],{k:v for k,v in r[1].items() if k.lower() in('location','x-robots-tag','cache-control','content-security-policy','x-frame-options','strict-transport-security','x-content-type-options','referrer-policy')})
-          for u in json.loads('''["https://chm.cbd.int/api/v2013/documents/4CAD6958-68E8-A0AB-E856-852720AD7CF8/attachments/205526/Plan-Manejo-SMM-Bancos-de-la-Plata-y-la-Navidad-web.pdf", "https://diariolibre.com/planeta/medioambiente/2026/01/16/inicia-la-temporada-de-avistamiento-de-ballenas-jorobadas-2026/3406638", "https://dominicantoday.com/?p=139831", "https://es.godominicanrepublic.com/destinos/bayahibe", "https://es.godominicanrepublic.com/destinos/punta-cana", "https://es.godominicanrepublic.com/destinos/samana", "https://es.godominicanrepublic.com/destinos/santo-domingo", "https://maps.app.goo.gl/54g4tqFVX9oWde3s6", "https://maps.app.goo.gl/hbzVThdJgLcX7adG8", "https://mirex.gob.do/wp-content/uploads/2024/01/Un-Paseo-por-la-Ciudad-Colonial.pdf", "https://oceanservice.noaa.gov/news/sunscreen-corals.html", "https://search.google.com/local/writereview?placeid=ChIJG_21FvOTqI4RLLQpUzdIixo", "https://t.me/BeditoursReservasBot", "https://whc.unesco.org/en/list/526", "https://www.godominicanrepublic.com/destinations/punta-cana", "https://www.godominicanrepublic.com/things-to-do/isla-catalina", "https://www.godominicanrepublic.com/things-to-do/isla-saona", "https://www.godominicanrepublic.com/travel/faqs", "https://www.godominicanrepublic.com/travel/travel-tips"]'''):print('ext',hd(u) if 'maps.app' not in u else g(u)[0],u[:100])
-          P
-          python3 w.py
-      - run: npm i -g lighthouse@12 >/dev/null 2>&1
-      - run: |
-          for p in / /isla-saona /saona-vip-desde-santo-domingo /isla-catalina-desde-santo-domingo /samana /delfines-punta-cana /buggy /lancha-privada /guias /guia-snorkel-en-punta-cana-catalina-o-saona-vip /pago /en/isla-saona; do
-            lighthouse "https://beditours.com$p" "--blocked-url-patterns=*medicion.js*" --quiet --chrome-flags="--headless=new --no-sandbox" --output=json --output-path=l.json || true
-            node -e 'const j=require("./l.json");console.log("##",process.argv[1],Object.values(j.categories).map(c=>c.id+" "+Math.round(c.score*100)).join(" · "),"LCP",Math.round(j.audits["largest-contentful-paint"].numericValue));for(const c of ["accessibility","best-practices","seo"])for(const r of j.categories[c].auditRefs){const a=j.audits[r.id];if(r.weight&&a.score===0)console.log("   ",c,a.id,"-",a.title,(a.details?.items||[]).slice(0,3).map(i=>(i.node?.snippet||i.description||i.url||"").slice(0,140)).join(" | "))}' "$p"
-          done
+          for u in 'https://dominicantoday.com/?p=139831' 'https://dominicantoday.com/?p=139776' 'https://dominicantoday.com/?p=252131' 'https://dominicantoday.com/dr/local/2021/01/15/know-date-and-time-for-whale-watching-but-with-sanitary-protocols/' 'https://dominicantoday.com/'; do
+            curl -sL -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36' -H 'Accept: text/html' -o p.html -w "RES %{http_code} %{url_effective}\n" "$u"; grep -o '<title>[^<]*' p.html | head -1; done
