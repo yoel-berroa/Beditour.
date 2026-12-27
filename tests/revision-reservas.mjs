@@ -18,5 +18,5 @@ reply={code:'23514',message:'beditour_pricing'};[s]=await send(crypto.randomUUID
 [s,b]=await send();assert.equal(s,201);assert.equal(b.reference,'REAL');assert(wrote());
 // Buggy directo al rancho: no se guarda «Muelle».
 {calls=[];const r=await handler(new Request('https://x/',{method:'POST',body:JSON.stringify({tour:'buggy',origin:'Punta Cana',transport:'own',buggy_shift:1,buggy_atv:1,group_size:2,excursion_date:new Date(Date.now()+30*864e5).toISOString().slice(0,10),customer_name:'Prueba Interna',whatsapp:'+18095550100',email:'qa@example.invalid',pickup:'Rancho',notes:'Idioma: es',payment_method:'cash',whatsapp_opt_in:true,request_id:crypto.randomUUID()})})),row=JSON.parse(calls.find(c=>c[0]==='POST'&&c[1].includes('/beditour_reservations'))[2]);
-assert.equal(r.status,201);assert.equal(row.pickup,'Rancho de los buggies · punto de encuentro');assert.equal(row.notes,'Idioma: es');assert.equal(row.transport,'own');assert.equal(row.extra_usd,55)}
+assert.equal(r.status,201);assert.equal(row.pickup,'Rancho de los buggies · https://maps.app.goo.gl/SaBp4UihNhnWnDhH9');assert.equal(row.notes,'Idioma: es');assert.equal(row.transport,'own');assert.equal(row.extra_usd,55)}
 console.log('Revisión diaria: nunca guarda, detecta fallos y no altera las reservas reales OK');

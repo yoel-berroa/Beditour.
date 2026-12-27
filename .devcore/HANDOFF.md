@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T23:23:28-04:00
+- Fecha: 2026-12-26T23:34:52-04:00
 - Rama: main
-- Último commit base verificado: `9cf17c89f6c40f3968a5e0cc9d2bec65020af23c` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Buggy (Macao y Cenote Taíno): el cliente elige recogida en el hotel o ir directo al rancho, al mismo precio. La ubicación y la hora las envía el propietario.
+- Último commit base verificado: `00cb03549b913dcfdb3f2cc07a02039f2269fc3d` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Buggy directo al rancho: el cliente recibe la ubicación en Google Maps al reservar (web, correo y WhatsApp). Llegada por turno: 8:30 AM, 11:30 AM y 2:30 PM.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/jetski.ts, .github/beditours-notifications/recibo.ts, .github/beditours-notifications/test.mjs, assets/i18n/de/reservar.js, assets/i18n/en/reservar.js, assets/i18n/fr/reservar.js, assets/i18n/it/reservar.js, assets/i18n/pt/reservar.js, buggy.html, de/buggy.html, en/buggy.html, fr/buggy.html, it/buggy.html, … y 7 más
-- Avances anteriores: Páginas por lugar de salida: Saona desde Santo Domingo y desde Bayahíbe, y Catalina desde Bayahíbe, con las reglas que ya tenían (scripts/salidas/crear.py). La… | Guías, botones y preguntas usan los nombres nuevos (Isla Saona VIP, excursión a Santo Domingo). El nombre interno «Saona Vip 4 playas» no cambia: lo usan la ba… | Nombres visibles nuevos, aprobados por el propietario, en Saona, Saona VIP, Catalina, Santo Domingo, Samaná, lancha y barco (título, encabezado y tarjeta) y tí…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/jetski.ts, .github/beditours-notifications/test.mjs, assets/i18n/de/reservar.js, assets/i18n/en/reservar.js, assets/i18n/fr/reservar.js, assets/i18n/it/reservar.js, assets/i18n/pt/reservar.js, buggy.html, de/buggy.html, … y 9 más
+- Avances anteriores: Buggy (Macao y Cenote Taíno): el cliente elige recogida en el hotel o ir directo al rancho, al mismo precio. La ubicación y la hora las envía el propietario. | Páginas por lugar de salida: Saona desde Santo Domingo y desde Bayahíbe, y Catalina desde Bayahíbe, con las reglas que ya tenían (scripts/salidas/crear.py). La… | Guías, botones y preguntas usan los nombres nuevos (Isla Saona VIP, excursión a Santo Domingo). El nombre interno «Saona Vip 4 playas» no cambia: lo usan la ba…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

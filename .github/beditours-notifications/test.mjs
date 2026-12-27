@@ -75,9 +75,10 @@ assert.deepEqual(chatCommands.map(c=>c.command),['menu','visitas','especial']);
 chatCommands=[];assert(await owner());assert(chatCommands.some(c=>c.command==='hoy'));
 assert.equal(await installShortcut(async op=>{assert.equal(op,'getMyCommands');return {ok:false}},'owner')(),false);
 console.log('Atajo /visitas solo en el chat titular, registro idempotente y conservación de comandos OK');
-// Buggy directo al rancho: sin hotel ni horario de recogida para el cliente y sin botón de mapa vacío.
+// Buggy directo al rancho: sin hotel ni horario de recogida para el cliente y con el mapa del rancho.
 for(const lang of ['es','en','fr','pt','it','de']){
- const x={lang,tour:'Buggy',reference:'BED-AAAAAAAAAAAA',customer:'QA',consent:true,phone:'+18095550127',email:'t@example.invalid',date:'2026-12-28',method:'cash',status:'confirmed',total:55,received:0,paid:'pending',created:new Date(),people:2,size:2,origin:'Punta Cana',adults:0,children:0,infants:0,pickup:'Rancho de los buggies · punto de encuentro',notes:'',deposit:0,shift:1,atv:1},m=envelope(x,false,x.email),w=new URL(whatsapp(x)).searchParams.get('text');
- assert(!/h[oô]tel/i.test(m.text+w)&&!m.text.includes('7:10')&&!/undefined|null/.test(m.html+m.text+w)&&m.text.includes(jetMeeting(x).place)&&w.includes(jetMeeting(x).later));
- assert(envelope(x,true,x.email).text.includes('Rancho de los buggies'));
+ const x={lang,tour:'Buggy',reference:'BED-AAAAAAAAAAAA',customer:'QA',consent:true,phone:'+18095550127',email:'t@example.invalid',date:'2026-12-28',method:'cash',status:'confirmed',total:55,received:0,paid:'pending',created:new Date(),people:2,size:2,origin:'Punta Cana',adults:0,children:0,infants:0,pickup:'Rancho de los buggies · https://maps.app.goo.gl/SaBp4UihNhnWnDhH9',notes:'',deposit:0,shift:1,atv:1},m=envelope(x,false,x.email),w=new URL(whatsapp(x)).searchParams.get('text');
+ assert(!/h[oô]tel/i.test(m.text+w)&&!m.text.includes('7:10')&&!/undefined|null/.test(m.html+m.text+w)&&m.text.includes(jetMeeting(x).place)&&w.includes(jetMeeting(x).later)&&w.includes('https://maps.app.goo.gl/SaBp4UihNhnWnDhH9')&&m.html.includes('href="https://maps.app.goo.gl/SaBp4UihNhnWnDhH9"'));
+ for(const [s,h] of [[1,'8:30 AM'],[2,'11:30 AM'],[3,'2:30 PM']]){const y={...x,shift:s},a=envelope(y,true,x.email).text;assert(envelope(y,false,x.email).text.includes(h)&&decodeURIComponent(whatsapp(y)).includes(h)&&a.includes('Rancho de los buggies')&&a.includes(h))}
+ assert(envelope({...x,consent:false},false,x.email).text.includes('8:30 AM'));if(lang==='es')console.log(w+'\n---\n'+m.text);
 }

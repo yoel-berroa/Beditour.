@@ -53,7 +53,7 @@
       valid=q.ok;fillPeople(q.count||1,q.seats||1);
       $('bt-range').textContent=q.ok?"Jusqu’à "+q.seats+" personnes dans les véhicules choisis.":'';
       Object.assign(info,{group_size:Number(people.value),buggy_shift:Number(q.turno),buggy_double:q.vehicles.double,buggy_family:q.vehicles.family,buggy_kayo:q.vehicles.kayo,buggy_kayo_family:q.vehicles.kayo_family,buggy_atv:q.vehicles.atv});
-      detail=(q.turno?"Créneau "+q.turno+' · '+(window.btTransport?.()==='own'?'':q.range+' · '):'')+(q.list||'0');
+      detail=(q.turno?"Créneau "+q.turno+' · '+q.range+' · ':'')+(q.list||'0');
     }else if(jet){
       valid=q.ok;
       Object.assign(info,{jetski_shift:Number(q.turno),jetski_single:q.units.single,jetski_double:q.units.double});
@@ -154,7 +154,7 @@
         if(jet)$('bt-detail').textContent+="\nVous n’avez rien payé. Nous vérifions la disponibilité et vous répondons.";
         if(meeting)$('bt-detail').textContent+="\nPoint de rencontre : "+meeting+"\nNous vous donnerons plus tard l’heure exacte du rendez-vous.";
         if(taxi)$('bt-detail').textContent+='\n'+taxi.text;
-        if(buggy&&body.transport==='own')$('bt-detail').textContent+="\nVous allez directement au ranch. Nous vous enverrons l’adresse et l’heure exacte d’arrivée.";
+        if(buggy&&body.transport==='own')$('bt-detail').textContent+="\nVous allez directement au ranch. Heure d’arrivée : "+calc().range+"\nAdresse : "+'https://maps.app.goo.gl/SaBp4UihNhnWnDhH9';
         else if(body.transport==='own')$('bt-detail').textContent+="\nVous avez choisi de vous rendre au quai par vos propres moyens. Point de rencontre : le quai (nous vous confirmerons l’heure exacte).";
         const pp=$('bt-pay-online');
         pp.hidden=!saved.paypal_link;

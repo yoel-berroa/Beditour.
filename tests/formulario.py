@@ -61,12 +61,12 @@ with sync_playwright() as pw:
  for l in ('','/en','/de'):
   go('buggy',l);p.click('[data-vehicle=kayo][data-delta="1"]');before=total();p.click('#bt-start');p.select_option('#bt-count','2')
   p.check('input[name=transport][value=own]');assert not p.is_visible('#bt-pickup') and not p.is_visible('#bt-room') and p.is_visible('#bg-own') and p.is_visible('#bg-cash-own') and total()==before
-  p.check('input[name=turno][value="1"]');assert p.is_visible('#bg-turno-own') and not p.is_visible('#bf-later') and '7:10' not in p.inner_text('#bt-summary')
+  p.check('input[name=turno][value="1"]');assert p.locator('#turnos [data-way=own]:visible').count()==3 and not p.locator('#turnos [data-way=pickup]:visible').count() and not p.is_visible('#bf-later') and '8:30 AM' in p.inner_text('#bt-summary') and '7:10' not in p.inner_text('#bt-summary')
   p.check('input[name=transport][value=pickup]');assert p.is_visible('#bt-pickup') and p.is_visible('#bf-later') and p.get_attribute('#bt-pickup','required') is not None
   p.check('input[name=transport][value=own]')
   if not l:p.locator('#bt-panel').screenshot(path='/tmp/rancho.png')
-  x=send('buggy',None);assert x['transport']=='own' and x['pickup']=='Rancho' and 'directo al rancho' in x['notes'] and x['buggy_shift']==1,x
-  assert {'':'directo al rancho','/en':'straight to the ranch','/de':'direkt zur Ranch'}[l] in p.inner_text('#bt-detail')
+  x=send('buggy',None);assert '8:30 AM' in x['notes'] and '8:30 AM' in p.inner_text('#bt-detail') and x['transport']=='own' and x['pickup']=='Rancho' and 'directo al rancho' in x['notes'] and x['buggy_shift']==1,x
+  assert {'':'directo al rancho','/en':'straight to the ranch','/de':'direkt zur Ranch'}[l] in p.inner_text('#bt-detail') and 'https://maps.app.goo.gl/SaBp4UihNhnWnDhH9' in p.inner_text('#bt-detail')
  for lang in ['/en','/fr','/pt','/it','/de']:
   go('isla-catalina',lang);origin('Bayahibe');p.click('#bt-start');x=send(lang,'Sunscape Dominicus');assert x['origin']=='Bayahibe' and 'Idioma: '+lang[1:] in x['notes'],x
  assert not errors,errors;b.close();print('Formulario por pasos OK')
