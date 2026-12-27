@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-27 · Redes: al actualizar un video, la versión vieja se borra siempre (almacén y descargas de GitHub); tope de material creado de 45 a 150 MB.
 - 2026-12-27 · Redes: aviso por Telegram cuando una publicación de Facebook o Instagram no sale, con cuál, cuándo y el motivo; el menú de redes del bot y el panel muestran la misma lista (`bt_social.failures`, revisada desde el Cron de avisos). Prueba: `tests/aviso-redes.py`.
 - 2026-12-27 · Isla Saona VIP por lugar de salida: `/saona-vip-4-playas` (Punta Cana), `/saona-vip-desde-bayahibe` y `/saona-vip-desde-santo-domingo` (US$145/US$70, mínimo 6 con recogida; precio normal por su cuenta), con enlaces cruzados, tarjeta del inicio, base de datos, revisión diaria y estadísticas.
 - 2026-12-27 · Nueva salida: Isla Catalina desde Santo Domingo (`/isla-catalina-desde-santo-domingo`), con las reglas de Saona desde Santo Domingo; enlaces cruzados entre las tres salidas, tarjeta del inicio, base de datos, revisión diaria y estadísticas.

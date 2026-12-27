@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-27T12:08:37-04:00
+- Fecha: 2026-12-27T12:19:28-04:00
 - Rama: main
-- Último commit base verificado: `ac21d1839ae4d9f5d628009571c8fce293e04a97` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Redes: aviso por Telegram cuando una publicación de Facebook o Instagram no sale, con cuál, cuándo y el motivo; el menú de redes del bot y el panel muestran la misma lista (`bt_social.failures`, revisada desde el Cron de avisos). Prueba: `tests/aviso-redes.py`.
+- Último commit base verificado: `c5230d46c1d83382ed8122b3245222f44c1638c4` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Redes: al actualizar un video, la versión vieja se borra siempre (almacén y descargas de GitHub); tope de material creado de 45 a 150 MB.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/operations.ts, social.js, supabase/functions/social-cycle/index.ts, tests/social-telegram.mjs, supabase/migrations/20261227170000_beditours_aviso_publicacion_fallida.sql, tests/aviso-redes.py, tests/aviso-redes.sql
-- Avances anteriores: Isla Saona VIP por lugar de salida: `/saona-vip-4-playas` (Punta Cana), `/saona-vip-desde-bayahibe` y `/saona-vip-desde-santo-domingo` (US$145/US$70, mínimo 6… | Nueva salida: Isla Catalina desde Santo Domingo (`/isla-catalina-desde-santo-domingo`), con las reglas de Saona desde Santo Domingo; enlaces cruzados entre las… | Nombre Beditours también en la pantalla de PayPal y en los avisos de reserva y pago del servidor; correos, Telegram y WhatsApp ya lo usaban.
+- Archivos modificados: .devcore/CHANGELOG.md, .github/workflows/videos.yml, supabase/SOCIAL.md, supabase/migrations/20261227180000_beditours_redes_borrar_reemplazados.sql
+- Avances anteriores: Redes: aviso por Telegram cuando una publicación de Facebook o Instagram no sale, con cuál, cuándo y el motivo; el menú de redes del bot y el panel muestran la… | Isla Saona VIP por lugar de salida: `/saona-vip-4-playas` (Punta Cana), `/saona-vip-desde-bayahibe` y `/saona-vip-desde-santo-domingo` (US$145/US$70, mínimo 6… | Nueva salida: Isla Catalina desde Santo Domingo (`/isla-catalina-desde-santo-domingo`), con las reglas de Saona desde Santo Domingo; enlaces cruzados entre las…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

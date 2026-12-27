@@ -56,6 +56,8 @@ jobs:
           gh release download videos-animados -p cola.json -O antes.json 2>/dev/null || gh release download videos-animados -p ultimo.json -O antes.json 2>/dev/null || echo '[]' > antes.json
           jq -s '.[1].clave as $c|((.[0]|if type=="array" then . else [.] end|map(select(.clave!=$c)))+[.[1]|del(.dice,.oido)])|.[-6:]' antes.json ultimo.json > cola.json
           gh release upload videos-animados ultimo.json historial.json cola.json --clobber
+          # Orden del propietario: al actualizar un video, la versión vieja se borra siempre (mismo guion, otra fecha).
+          for n in *.mp4; do k=$(echo "$n" | sed -E 's/-[0-9]{8}-[0-9]{4}\.mp4$//'); gh release view videos-animados --json assets --jq '.assets[].name' | grep -E "^$k-[0-9]{8}-[0-9]{4}\.mp4$" | grep -vxF "$n" | while read -r f; do gh release delete-asset videos-animados "$f" -y; done; done
           gh release view videos-animados --json assets --jq '[.assets[]|select(.name|endswith(".mp4"))]|sort_by(.createdAt)|reverse|.[9:][].name' | while read -r f; do gh release delete-asset videos-animados "$f" -y; done
       - name: Diagnóstico
         if: failure()
