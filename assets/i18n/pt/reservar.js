@@ -154,7 +154,7 @@
         if(jet)$('bt-detail').textContent+="\nVocê não pagou nada. Verificamos a disponibilidade e respondemos.";
         if(meeting)$('bt-detail').textContent+="\nPonto de encontro: "+meeting+"\nMais adiante informaremos o horário exato do encontro.";
         if(taxi)$('bt-detail').textContent+='\n'+taxi.text;
-        if(buggy&&body.transport==='own')$('bt-detail').textContent+="\nVocê vai direto ao rancho. Horário de chegada: "+calc().range+"\nLocalização: "+'https://maps.app.goo.gl/SaBp4UihNhnWnDhH9';
+        if(buggy&&body.transport==='own')$('bt-detail').textContent+="\nVocê vai direto ao rancho. Horário de chegada: "+calc().range+"\nLocalização: "+'https://maps.google.com/?q=18.735775,-68.547382';
         else if(body.transport==='own')$('bt-detail').textContent+="\nVocê escolheu ir ao cais por conta própria. Ponto de encontro: o cais (confirmaremos a hora exata).";
         const pp=$('bt-pay-online');
         pp.hidden=!saved.paypal_link;

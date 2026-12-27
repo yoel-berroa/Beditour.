@@ -154,7 +154,7 @@
         if(jet)$('bt-detail').textContent+='\nNo has pagado nada. Comprobamos la disponibilidad y te respondemos.';
         if(meeting)$('bt-detail').textContent+='\nPunto de encuentro: '+meeting+'\nMás adelante te daremos la hora exacta de encuentro.';
         if(taxi)$('bt-detail').textContent+='\n'+taxi.text;
-        if(buggy&&body.transport==='own')$('bt-detail').textContent+='\nVas directo al rancho. Hora de llegada: '+calc().range+'\nUbicación: '+'https://maps.app.goo.gl/SaBp4UihNhnWnDhH9';
+        if(buggy&&body.transport==='own')$('bt-detail').textContent+='\nVas directo al rancho. Hora de llegada: '+calc().range+'\nUbicación: '+'https://maps.google.com/?q=18.735775,-68.547382';
         else if(body.transport==='own')$('bt-detail').textContent+='\nElegiste ir por tu cuenta al muelle. Punto de encuentro: el muelle (te confirmamos la hora exacta).';
         const pp=$('bt-pay-online');
         pp.hidden=!saved.paypal_link;

@@ -1,16 +1,11 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-26T23:34:52-04:00",
+  "updated_at": "2026-12-26T23:41:12-04:00",
   "rama": "main",
-  "baseline_commit": "00cb03549b913dcfdb3f2cc07a02039f2269fc3d",
-  "ultimo_avance": "Buggy directo al rancho: el cliente recibe la ubicación en Google Maps al reservar (web, correo y WhatsApp). Llegada por turno: 8:30 AM, 11:30 AM y 2:30 PM.",
+  "baseline_commit": "240478b02ed087ed4daebe932a02af6edd808c04",
+  "ultimo_avance": "Buggy directo al rancho: el enlace es un punto en el mapa (coordenadas), sin la ficha ni el nombre de ninguna empresa, por orden del propietario.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
-    ".devcore/HANDOFF.md",
-    ".devcore/METRICS.json",
-    ".devcore/PROJECT_STATE.json",
-    ".devcore/START_HERE.md",
-    ".github/beditours-notifications/dispatcher.ts",
     ".github/beditours-notifications/jetski.ts",
     ".github/beditours-notifications/test.mjs",
     "assets/i18n/de/reservar.js",
@@ -20,9 +15,14 @@
     "assets/i18n/pt/reservar.js",
     "buggy.html",
     "de/buggy.html",
-    "… y 9 más"
+    "en/buggy.html",
+    "fr/buggy.html",
+    "it/buggy.html",
+    "pt/buggy.html",
+    "reservar.js",
+    "… y 3 más"
   ],
-  "cambios": "Buggy (Macao y Cenote Taíno): el cliente elige recogida en el hotel o ir directo al rancho, al mismo precio. La ubicación y la hora las envía el propietario. | Páginas por lugar de salida: Saona desde Santo Domingo y desde Bayahíbe, y Catalina desde Bayahíbe, con las reglas que ya tenían (scripts/salidas/crear.py). La… | Guías, botones y preguntas usan los nombres nuevos (Isla Saona VIP, excursión a Santo Domingo). El nombre interno «Saona Vip 4 playas» no cambia: lo usan la ba…",
+  "cambios": "Buggy directo al rancho: el cliente recibe la ubicación en Google Maps al reservar (web, correo y WhatsApp). Llegada por turno: 8:30 AM, 11:30 AM y 2:30 PM. | Buggy (Macao y Cenote Taíno): el cliente elige recogida en el hotel o ir directo al rancho, al mismo precio. La ubicación y la hora las envía el propietario. | Páginas por lugar de salida: Saona desde Santo Domingo y desde Bayahíbe, y Catalina desde Bayahíbe, con las reglas que ya tenían (scripts/salidas/crear.py). La…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"

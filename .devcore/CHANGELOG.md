@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-26 · Buggy directo al rancho: el enlace es un punto en el mapa (coordenadas), sin la ficha ni el nombre de ninguna empresa, por orden del propietario.
 - 2026-12-26 · Buggy directo al rancho: el cliente recibe la ubicación en Google Maps al reservar (web, correo y WhatsApp). Llegada por turno: 8:30 AM, 11:30 AM y 2:30 PM.
 - 2026-12-26 · Buggy (Macao y Cenote Taíno): el cliente elige recogida en el hotel o ir directo al rancho, al mismo precio. La ubicación y la hora las envía el propietario.
 - 2026-12-26 · Páginas por lugar de salida: Saona desde Santo Domingo y desde Bayahíbe, y Catalina desde Bayahíbe, con las reglas que ya tenían (scripts/salidas/crear.py). Las fichas principales quedan para Punta Cana. Portada: 22 experiencias.

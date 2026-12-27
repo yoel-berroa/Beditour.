@@ -32,7 +32,7 @@ const noHotel={es:["desde tu hotel o punto de encuentro","desde el punto de encu
 const mailLater={es:"Te vamos a suministrar la hora exacta de recogida en el punto de encuentro.",en:"We will provide you with the exact pickup time at the meeting point.",fr:"Nous vous communiquerons l’heure exacte de prise en charge au point de rencontre.",pt:"Vamos informar o horário exato de saída do ponto de encontro.",it:"Ti forniremo l’orario esatto del prelievo al punto di incontro.",de:"Wir teilen dir die genaue Abholzeit am Treffpunkt mit."};
 // Buggy por cuenta propia: el punto de encuentro es el rancho y la hora de llegada depende del turno.
 // [lugar, WhatsApp, llegada]
-const ranchSpot="https://maps.app.goo.gl/SaBp4UihNhnWnDhH9",ranchTime={1:"8:30 AM",2:"11:30 AM",3:"2:30 PM"},ranch={
+const ranchSpot="https://maps.google.com/?q=18.735775,-68.547382",ranchTime={1:"8:30 AM",2:"11:30 AM",3:"2:30 PM"},ranch={
  es:["Rancho de los buggies","Hola, {n}. Te contactamos de Beditours con relación a tu reserva para {t} del día {d}.","Tienes que llegar al rancho a las {h}."],
  en:["Buggy ranch","Hello, {n}. This is Beditours regarding your booking for {t} on {d}.","Please arrive at the ranch at {h}."],
  fr:["Ranch des buggies","Bonjour, {n}. Beditours vous contacte au sujet de votre réservation pour {t} du {d}.","Vous devez arriver au ranch à {h}."],

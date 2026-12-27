@@ -66,7 +66,7 @@ with sync_playwright() as pw:
   p.check('input[name=transport][value=own]')
   if not l:p.locator('#bt-panel').screenshot(path='/tmp/rancho.png')
   x=send('buggy',None);assert '8:30 AM' in x['notes'] and '8:30 AM' in p.inner_text('#bt-detail') and x['transport']=='own' and x['pickup']=='Rancho' and 'directo al rancho' in x['notes'] and x['buggy_shift']==1,x
-  assert {'':'directo al rancho','/en':'straight to the ranch','/de':'direkt zur Ranch'}[l] in p.inner_text('#bt-detail') and 'https://maps.app.goo.gl/SaBp4UihNhnWnDhH9' in p.inner_text('#bt-detail')
+  assert {'':'directo al rancho','/en':'straight to the ranch','/de':'direkt zur Ranch'}[l] in p.inner_text('#bt-detail') and 'https://maps.google.com/?q=18.735775,-68.547382' in p.inner_text('#bt-detail')
  for lang in ['/en','/fr','/pt','/it','/de']:
   go('isla-catalina',lang);origin('Bayahibe');p.click('#bt-start');x=send(lang,'Sunscape Dominicus');assert x['origin']=='Bayahibe' and 'Idioma: '+lang[1:] in x['notes'],x
  assert not errors,errors;b.close();print('Formulario por pasos OK')
