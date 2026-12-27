@@ -1,4 +1,4 @@
-name: Comprobar enlace (temporal)
+name: Comprobar icono (temporal)
 on:
   push:
     branches: [medir-velocidad]
@@ -9,5 +9,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - run: |
-          for u in 'https://eldinero.com.do/20440/ballenas-jorobadas-valor-agregado-al-ecoturismo-dominicano/' 'https://diariolibre.com/planeta/medioambiente/2026/03/30/ballenas-heridas-y-redes-ilegales-en-samana-evidencian-retos/3484352' 'https://diariolibre.com/planeta/medioambiente/2026/01/16/inicia-la-temporada-de-avistamiento-de-ballenas-jorobadas-2026/3406638'; do
-            curl -sL -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36' -H 'Accept: text/html' -o p.html -w "RES %{http_code} %{url_effective}\n" "$u"; grep -oiE "<title[^>]*>[^<]*|80 metros|30 minutos|prohibida en esta zona" p.html | sort -u ; done
+          for u in favicon.ico icono.svg apple-touch-icon.png; do curl -s -o /dev/null -w "RES $u %{http_code} %{content_type}\n" "https://beditours.com/$u"; done
+          for p in '' en/isla-saona confirmar verificar; do echo "RES /$p iconos $(curl -s "https://beditours.com/$p" | grep -o 'href="/icono.svg"' | wc -l)"; done
+          echo "RES aviso $(curl -s https://beditours.com/en/isla-saona | grep -c 'textContent=.*We check capacity when booking')"
+          for f in beditours-operations beditours-dispatch booking-notices; do curl -s -o /dev/null -w "RES $f %{http_code}\n" -X POST "https://hgiiutdstgqdorvdoyww.supabase.co/functions/v1/$f"; done
