@@ -95,7 +95,7 @@ Deno.serve(async(req:Request)=>{
    if(!Number.isInteger(total)||total<=0)throw new Failure("Importe inválido.",503);
    const base={intent:"CAPTURE",purchase_units:[{reference_id:row.reference,description:"PRUEBA SANDBOX - Isla Saona (sin reserva real)",amount:{currency_code:"USD",value:total.toFixed(2)}}]};
    // The guest card SDK supplies payment data via PayPal's hosted form. Do not preselect PayPal wallet.
-   const orderBody=card?{...base,application_context:{shipping_preference:"NO_SHIPPING",brand_name:"Beditour - PRUEBA",user_action:"PAY_NOW"}}:{...base,payment_source:{paypal:{experience_context:{brand_name:"Beditour - PRUEBA",shipping_preference:"NO_SHIPPING",user_action:"PAY_NOW",return_url:ORIGIN+"/isla-saona?paypal_sandbox=return",cancel_url:ORIGIN+"/isla-saona?paypal_sandbox=cancel"}}}};
+   const orderBody=card?{...base,application_context:{shipping_preference:"NO_SHIPPING",brand_name:"Beditours - PRUEBA",user_action:"PAY_NOW"}}:{...base,payment_source:{paypal:{experience_context:{brand_name:"Beditours - PRUEBA",shipping_preference:"NO_SHIPPING",user_action:"PAY_NOW",return_url:ORIGIN+"/isla-saona?paypal_sandbox=return",cancel_url:ORIGIN+"/isla-saona?paypal_sandbox=cancel"}}}};
    const created=await pp("/v2/checkout/orders","POST",orderBody,request_id);
    if(!created.ok){
     const retry=await get();if(retry?.paypal_order_id&&(card||checkoutUrl(retry.approval_url)))return json({...receipt(retry),approval_url:retry.approval_url,order_id:retry.paypal_order_id});

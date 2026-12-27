@@ -124,7 +124,7 @@ Deno.serve(async(req:Request)=>{
    const late_token=b.invite||null;
    if(late_token&&!uuid.test(late_token))return json({ok:false,message:"Invitación inválida."},400);
    const payment_method=boat?"online":isPayPal?"online":b.payment_method==="pickup"?"cash":text(b.payment_method);
-   if((!boat&&!isPayPal&&payment_method!=="cash")||Object.hasOwn(b,"payment_status")||Object.hasOwn(b,"reservation_status"))return json({ok:false,message:"Elige un método de pago disponible. El estado del pago lo registra Beditour."},400);
+   if((!boat&&!isPayPal&&payment_method!=="cash")||Object.hasOwn(b,"payment_status")||Object.hasOwn(b,"reservation_status"))return json({ok:false,message:"Elige un método de pago disponible. El estado del pago lo registra Beditours."},400);
    if(customer_name.length>100||customer_name.split(" ").filter(x=>/\p{L}/u.test(x)).length<2)return json({ok:false,message:"Escribe tu nombre completo con apellido."},400);
    if(!/^\+[1-9][0-9]{6,14}$/.test(whatsapp)||email.length>254||!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)||pickup.length<2||pickup.length>200|| (notes&&notes.length>500))return json({ok:false,message:"Revisa el correo, el WhatsApp con código de país y el hotel o dirección."},400);
    const consent=b.whatsapp_opt_in===true;
@@ -172,7 +172,7 @@ Deno.serve(async(req:Request)=>{
    const since=new Date(Date.now()-15*60*1000).toISOString();
    const limits:[string,string,number][]=[["whatsapp",whatsapp,5],["email",email,5],["rate_key",rate_key,20]];
    const exceeded=await Promise.all(limits.map(async([k,v,limit])=>(await db({select:"id",[k]:"eq."+v,created_at:"gte."+since,limit:String(limit)})).length>=limit));
-   if(trial===null&&exceeded.some(Boolean))return json({ok:false,message:"Hay varias solicitudes recientes. Espera unos minutos o contacta con Beditour."},429);
+   if(trial===null&&exceeded.some(Boolean))return json({ok:false,message:"Hay varias solicitudes recientes. Espera unos minutos o contacta con Beditours."},429);
    const row={...info,...found(b),room:roomOf(b),transport:["own","pickup"].includes(b.transport)?b.transport:null,...(boat?{policy_accepted_at:new Date().toISOString(),policy_version:"privadas-2026-12-22"}:jet?{policy_accepted_at:new Date().toISOString(),policy_version:"jetski-2026-12-24"}:{}),request_id,rate_key,...(isPayPal&&!dolphin&&!jet?{paypal_link:crypto.randomUUID()}:{}),reservation_status:boat||dolphin||jet?"pending":"confirmed",payment_status:"pending",
     whatsapp_opt_in_at:consent?new Date().toISOString():null,email_notice:"unconfigured",whatsapp_notice:consent?"unconfigured":"declined"};
    let saved;

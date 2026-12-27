@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-27T10:45:08-04:00
+- Fecha: 2026-12-27T10:57:18-04:00
 - Rama: main
-- Último commit base verificado: `75be3c795c9d5514acb368c98caa5a7aa2ceb931` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Foto intermedia de 700 px para el celular y regla de Cloudflare «Portada en el idioma del cliente» (302 en `/` según el navegador; respeta la elección guardada en `bt_lang` y no toca a los buscadores).
+- Último commit base verificado: `f7258181c981a950de3bf3caf1f337f2542f5a5f` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Nombre Beditours también en la pantalla de PayPal y en los avisos de reserva y pago del servidor; correos, Telegram y WhatsApp ya lo usaban.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, … y 389 más
-- Avances anteriores: Rediseño aprobado por el propietario en todas las páginas y los seis idiomas: portada con foto y promesas, idiomas en un solo botón, reseña real bajo el título… | Inicio (aprobado por el propietario con muestra): Isla Saona y Catalina en una tarjeta cada una, con «Elige desde dónde sales» y «+ taxi» en Bayahíbe; delfines… | tests/catalog.py vuelve a funcionar sin lxml (validación incremental en verde).
+- Archivos modificados: .devcore/CHANGELOG.md, supabase/functions/create-reservation/index.ts, supabase/functions/paypal-live/index.ts, supabase/functions/paypal-sandbox-checkout/index.ts
+- Avances anteriores: Foto intermedia de 700 px para el celular y regla de Cloudflare «Portada en el idioma del cliente» (302 en `/` según el navegador; respeta la elección guardada… | Rediseño aprobado por el propietario en todas las páginas y los seis idiomas: portada con foto y promesas, idiomas en un solo botón, reseña real bajo el título… | Inicio (aprobado por el propietario con muestra): Isla Saona y Catalina en una tarjeta cada una, con «Elige desde dónde sales» y «+ taxi» en Bayahíbe; delfines…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

@@ -100,11 +100,11 @@ Deno.serve(async(req:Request)=>{
   };
   let row=await db();
   if(!row&&act!=="balance"){balance=true;row=await db()}
-  if(!row)return fail("Enlace no válido. Solicita el enlace de tu reserva a Beditour.",404);
+  if(!row)return fail("Enlace no válido. Solicita el enlace de tu reserva a Beditours.",404);
   const privateTour=!balance&&(["Barco privado","Lancha privada"].includes(row.excursion)||row.excursion.startsWith("Adventure Park · Catamarán privado"));
   const dolphin=row.excursion==="Delfines en Punta Cana";
   const amount=balance?row.amount:privateTour?Math.floor(row.total_usd*2/5):row.total_usd;
-  if(!Number.isSafeInteger(amount)||amount<=0)return fail("Consulta el importe con Beditour.",409);
+  if(!Number.isSafeInteger(amount)||amount<=0)return fail("Consulta el importe con Beditours.",409);
   const allowed=async()=>{
    const r=await fetch(dbRoot.replace(/beditour_reservations$/,"rpc/beditour_payable"),{method:"POST",headers:{apikey:dbKey,Authorization:"Bearer "+dbKey,"Content-Type":"application/json"},body:JSON.stringify({p_link:b.link}),signal:AbortSignal.timeout(6000)});
    if(!r.ok)throw Error("calendar");
@@ -220,8 +220,8 @@ Deno.serve(async(req:Request)=>{
    return result();
   }
   if(!ready()&&act==="capture"&&["capturing","pending"].includes(row.paypal_state)&&b.order===row.paypal_order_id&&idOK(b.order)){const o=await paypal("/"+b.order),s=await settle(o);if(s)return s;await reconcile(o);return result()}
-  if(!ready())return fail("No se puede pagar esta reserva. Verifica la disponibilidad y el horario con Beditour.",409);
-  if(!await credential())return fail("PayPal aún no está disponible. Contacta con Beditour.",503);
+  if(!ready())return fail("No se puede pagar esta reserva. Verifica la disponibilidad y el horario con Beditours.",409);
+  if(!await credential())return fail("PayPal aún no está disponible. Contacta con Beditours.",503);
   if(act==="create"||act==="create_card"){
    const method=act==="create_card"?"card":"paypal";
    if(!checkout())return result();
@@ -240,7 +240,7 @@ Deno.serve(async(req:Request)=>{
      if(method==="card")return result({order:existing.id});
      if(approval(existing))return result({url:approval(existing),order:existing.id});
     }
-    if(!stopped&&existing.status!=="VOIDED")return fail("La orden requiere revisión. Contacta con Beditour.",409);
+    if(!stopped&&existing.status!=="VOIDED")return fail("La orden requiere revisión. Contacta con Beditours.",409);
     if(!await change({paypal_state:"creating",paypal_order_id:null,paypal_attempt:crypto.randomUUID(),paypal_checkout_method:method},true))return result();
    }
    if(!row.paypal_state&&!await change({paypal_state:"creating",paypal_attempt:crypto.randomUUID(),paypal_checkout_method:method},true))return result();
@@ -249,7 +249,7 @@ Deno.serve(async(req:Request)=>{
    const order=await paypal("",{intent:"CAPTURE",purchase_units:[{reference_id:row.reference,custom_id:row.reference,invoice_id:row.reference+"-"+row.paypal_attempt,
      description:(balance?"Saldo del 60% · ":privateTour?"Anticipo del 40% · ":"")+row.excursion+" · "+row.excursion_date,
      amount:{currency_code:"USD",value:amount.toFixed(2)}}],
-     ...(method==="card"?{application_context:{brand_name:"Beditour",shipping_preference:"NO_SHIPPING",user_action:"PAY_NOW"}}:{payment_source:{paypal:{experience_context:{brand_name:"Beditour",shipping_preference:"NO_SHIPPING",user_action:"PAY_NOW",return_url:site+"/pago?paypal=regreso",cancel_url:site+"/pago?paypal=cancelado"}}}})},"o-"+row.paypal_attempt);
+     ...(method==="card"?{application_context:{brand_name:"Beditours",shipping_preference:"NO_SHIPPING",user_action:"PAY_NOW"}}:{payment_source:{paypal:{experience_context:{brand_name:"Beditours",shipping_preference:"NO_SHIPPING",user_action:"PAY_NOW",return_url:site+"/pago?paypal=regreso",cancel_url:site+"/pago?paypal=cancelado"}}}})},"o-"+row.paypal_attempt);
    const url=approval(order);
    if(!idOK(order.id)||(method==="paypal"&&!url))throw Error("No approval link");
    if(!await change({paypal_state:"created",paypal_order_id:order.id},true)&&row.paypal_order_id!==order.id)return result();
@@ -263,7 +263,7 @@ Deno.serve(async(req:Request)=>{
   if(approved.purchase_units[0].payments?.captures?.length||approved.status==="COMPLETED"){await reconcile(approved);return result()}
   if(row.paypal_state==="pending")return result();
   if(approved.status!=="APPROVED")return fail("PayPal todavía no ha aprobado la operación.",409);
-  if(!await allowed())return fail("El plazo ha terminado. Consulta con Beditour.",409);
+  if(!await allowed())return fail("El plazo ha terminado. Consulta con Beditours.",409);
   if(row.paypal_state==="created"){
    const c=await payerCheck(approved);if(!c.allow)return await stop(approved,c);
    if(approved.intent==="AUTHORIZE")await intent(approved.id,"CAPTURE");
