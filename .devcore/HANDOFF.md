@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-27T10:38:30-04:00
+- Fecha: 2026-12-27T10:45:08-04:00
 - Rama: main
-- Último commit base verificado: `015c0c550706de5f50addf0809a1b0113e7dcc4b` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Rediseño aprobado por el propietario en todas las páginas y los seis idiomas: portada con foto y promesas, idiomas en un solo botón, reseña real bajo el título, «Todo esto está incluido» antes del precio, barra de reservar en delfines, nombre único Beditours y fotos livianas para el celular (`scripts/fotos.py`, `assets/m`, `srcset` desde `scripts/i18n/build.py`).
+- Último commit base verificado: `75be3c795c9d5514acb368c98caa5a7aa2ceb931` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Foto intermedia de 700 px para el celular y regla de Cloudflare «Portada en el idioma del cliente» (302 en `/` según el navegador; respeta la elección guardada en `bt_lang` y no toca a los buscadores).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, admin-reservas.html, assets/i18n/de/pago.js, assets/i18n/de/reservar.js, assets/i18n/de/salidas.js, assets/i18n/en/pago.js, assets/i18n/en/reservar.js, assets/i18n/en/salidas.js, assets/i18n/fr/pago.js, assets/i18n/fr/reservar.js, assets/i18n/fr/salidas.js, assets/i18n/it/pago.js, assets/i18n/it/reservar.js, assets/i18n/it/salidas.js, assets/i18n/pt/pago.js, … y 230 más
-- Avances anteriores: Inicio (aprobado por el propietario con muestra): Isla Saona y Catalina en una tarjeta cada una, con «Elige desde dónde sales» y «+ taxi» en Bayahíbe; delfines… | tests/catalog.py vuelve a funcionar sin lxml (validación incremental en verde). | Guías y videos (orden del propietario): los precios de las guías publicadas se actualizan solos al cambiar una ficha (precios-guias.yml, seis idiomas); videos…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, … y 389 más
+- Avances anteriores: Rediseño aprobado por el propietario en todas las páginas y los seis idiomas: portada con foto y promesas, idiomas en un solo botón, reseña real bajo el título… | Inicio (aprobado por el propietario con muestra): Isla Saona y Catalina en una tarjeta cada una, con «Elige desde dónde sales» y «+ taxi» en Bayahíbe; delfines… | tests/catalog.py vuelve a funcionar sin lxml (validación incremental en verde).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

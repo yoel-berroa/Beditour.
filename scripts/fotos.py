@@ -1,10 +1,10 @@
 """Fotos livianas para el celular (orden del propietario, 27-dic-2026). La foto original no cambia: es la que se abre al ampliar.
-  python scripts/fotos.py            crea en assets/m las versiones de 480 y 900 px que falten de las fotos usadas en la web
+  python scripts/fotos.py            crea en assets/m las versiones de 480, 700 y 900 px que falten de las fotos usadas en la web
   python scripts/fotos.py medir      además mide con qué ancho se ve cada foto en celular y en computadora (scripts/i18n/fotos.json)
 scripts/i18n/build.py pone solo el srcset de cada foto que tenga versiones. Después de añadir fotos nuevas: este programa y el build."""
 import re,sys,json,glob
 from pathlib import Path
-R=Path(__file__).resolve().parents[1];J=R/'scripts/i18n/fotos.json';ANCHOS=(480,900)
+R=Path(__file__).resolve().parents[1];J=R/'scripts/i18n/fotos.json';ANCHOS=(480,700,900)
 def nombre(src,w):return 'assets/m/'+re.sub(r'\.\w+$','',src.removeprefix('assets/')).replace('/','_')+f'-{w}.webp'
 def paginas():return [f for f in sorted(R.glob('*.html')) if f.stem not in('admin-reservas','confirmar','verificar','pago')]
 def usadas():
@@ -24,7 +24,7 @@ def crear():
    if d.exists():continue
    if im is None:im=ImageOps.exif_transpose(Image.open(R/src)).convert('RGB')
    if im.width<w*1.1:continue
-   im.resize((w,round(im.height*w/im.width)),Image.LANCZOS).save(d,'WEBP',quality=78,method=6);n+=1
+   im.resize((w,round(im.height*w/im.width)),Image.LANCZOS).save(d,'WEBP',quality=74 if w==700 else 78,method=6);n+=1
    if d.stat().st_size>(R/src).stat().st_size*.9:d.unlink();n-=1
  print(n,'fotos livianas nuevas')
 def escribe(M):
