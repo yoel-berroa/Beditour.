@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {stripTypeScriptTypes} from "node:module";
 const {jetMeeting,taxiStop}=await import("data:text/javascript,"+encodeURIComponent(stripTypeScriptTypes(fs.readFileSync("jetski.ts","utf8"))));
-import {parkName,parkRows} from './parque.ts';
+import {parkName,parkRows,parkPickup} from './parque.ts';
 const live=fs.readFileSync('dispatcher.ts','utf8');
 const t=live.slice(live.indexOf('const site='),live.indexOf('async function sendOne'));
-const {whatsapp,details,envelope,buttons,dictionaries}=new Function('jetMeeting','taxiStop','parkName','parkRows','const sender="test@example.com";'+t+';return {whatsapp,details,envelope,buttons,dictionaries}')(jetMeeting,taxiStop,parkName,parkRows);
+const {whatsapp,details,envelope,buttons,dictionaries}=new Function('jetMeeting','taxiStop','parkName','parkRows','parkPickup','const sender="test@example.com";'+t+';return {whatsapp,details,envelope,buttons,dictionaries}')(jetMeeting,taxiStop,parkName,parkRows,parkPickup);
 for(const lang of Object.keys(dictionaries)){
  for(const tour of ['Isla Saona','Isla Catalina','Santo Domingo','Samaná','Buggy','Lancha privada','Barco privado','Adventure Park · Polaris de noche']){
   const x={lang,tour,reference:'BED-AAAAAAAAAAAA',customer:'Juan <script>',consent:true,phone:'+18095550127',email:'test@example.com',date:'2026-12-28',method:'cash',status:'confirmed',total:175,received:0,paid:'pending',created:new Date(),people:3,origin:'Punta Cana',adults:2,children:1,infants:0,pickup:'Hotel & Spa',notes:'<img src=a>',deposit:0};
@@ -81,4 +81,13 @@ for(const lang of ['es','en','fr','pt','it','de']){
  assert(!/h[oô]tel/i.test(m.text+w)&&!m.text.includes('7:10')&&!/undefined|null/.test(m.html+m.text+w)&&m.text.includes(jetMeeting(x).place)&&w.includes(jetMeeting(x).later)&&w.includes('https://maps.google.com/?q=18.735775,-68.547382')&&m.html.includes('href="https://maps.google.com/?q=18.735775,-68.547382"'));
  for(const [s,h] of [[1,'8:30 AM'],[2,'11:30 AM'],[3,'2:30 PM']]){const y={...x,shift:s},a=envelope(y,true,x.email).text;assert(envelope(y,false,x.email).text.includes(h)&&decodeURIComponent(whatsapp(y)).includes(h)&&a.includes('Rancho de los buggies')&&a.includes(h))}
  assert(envelope({...x,consent:false},false,x.email).text.includes('8:30 AM'));if(lang==='es')console.log(w+'\n---\n'+m.text);
+}
+// Adventure Park con hora de la hoja: correo y WhatsApp la dicen y no prometen darla después. Sin hora, todo sigue igual.
+for(const lang of ['es','en','fr','pt','it','de'])for(const [h,want] of [['8:10','8:10 AM'],['12:10','12:10 PM'],['13:10','1:10 PM'],['17:30','5:30 PM']]){
+ const x={lang,tour:'Adventure Park · Zip Line',reference:'BED-AAAAAAAAAAAA',customer:'QA',consent:true,phone:'+18095550127',email:'t@example.invalid',date:'2026-12-28',method:'cash',status:'confirmed',total:198,received:0,paid:'pending',created:new Date(),people:2,size:2,origin:'Punta Cana',adults:0,children:0,infants:0,pickup:'Barceló Bávaro Palace',notes:'Idioma: '+lang+'\nHora de recogida según el parque: '+h,deposit:0,park:{shift:1,solo:0}};
+ const text=y=>new URL(whatsapp(y)).searchParams.get('text'),line=parkPickup(x).line,m=envelope(x,false,x.email);
+ assert(line.includes(want)&&line.includes('Barceló Bávaro Palace')&&m.text.includes(line)&&m.html.includes(line)&&text(x).includes(line)&&!/[{}]|undefined/.test(text(x)));
+ assert(!m.text.includes(dictionaries[lang][19])&&envelope({...x,consent:false},false,x.email).text.includes(line));
+ for(const y of [{...x,notes:'Hora de recogida: hotel fuera de la lista del parque, hay que consultarla.'},{...x,tour:'Buggy'}])assert(parkPickup(y)===null&&envelope(y,false,y.email).text.includes(dictionaries[lang][19])&&!text(y).includes(line));
+ if(h==='8:10')console.log(text(x));
 }
