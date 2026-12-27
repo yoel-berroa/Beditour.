@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T19:48:59-04:00
+- Fecha: 2026-12-26T20:00:59-04:00
 - Rama: main
-- Último commit base verificado: `777b0e214b1af869b5e62478a0e911bba0b29024` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Guías, botones y preguntas usan los nombres nuevos (Isla Saona VIP, excursión a Santo Domingo). El nombre interno «Saona Vip 4 playas» no cambia: lo usan la base y el panel.
+- Último commit base verificado: `7ddc88abe5b5f9c569dc1d3fc35b7f236a2331e7` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Páginas por lugar de salida: Saona desde Santo Domingo y desde Bayahíbe, y Catalina desde Bayahíbe, con las reglas que ya tenían (scripts/salidas/crear.py). Las fichas principales quedan para Punta Cana. Portada: 22 experiencias.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, assets/i18n/de/salidas.js, assets/i18n/en/salidas.js, assets/i18n/fr/salidas.js, assets/i18n/it/salidas.js, assets/i18n/pt/salidas.js, de/guia-excursion-isla-saona-clasica-vip-o-privada.html, de/guia-preguntas-frecuentes.html, de/guia-que-hacer-en-punta-cana.html, de/guia-samana-o-santo-domingo.html, de/index.html, de/isla-saona.html, de/santo-domingo.html, de/saona-vip-4-playas.html, en/guia-excursion-isla-saona-clasica-vip-o-privada.html, … y 41 más
-- Avances anteriores: Nombres visibles nuevos, aprobados por el propietario, en Saona, Saona VIP, Catalina, Santo Domingo, Samaná, lancha y barco (título, encabezado y tarjeta) y tí… | Preguntas frecuentes en las 19 excursiones (faltaban nueve), también en datos para buscadores e IA. El buggy de Macao pasa a llamarse «Buggy en Punta Cana: Pla… | Adventure Park: el formulario pregunta con Sí o No si alguien quiere manejar su propia unidad solo; con Sí se elige la cantidad, quien queda sin compañía paga…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/INDICE.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, .github/beditours-notifications/embudo.ts, .github/beditours-notifications/ia.ts, .github/beditours-notifications/operations.ts, .github/beditours-notifications/visitas.ts, assets/compartir/isla-catalina-desde-bayahibe.jpg, assets/compartir/isla-saona-desde-bayahibe.jpg, assets/compartir/isla-saona-desde-santo-domingo.jpg, barco-privado.html, bavaro-adventure-park-punta-cana.html, … y 149 más
+- Avances anteriores: Guías, botones y preguntas usan los nombres nuevos (Isla Saona VIP, excursión a Santo Domingo). El nombre interno «Saona Vip 4 playas» no cambia: lo usan la ba… | Nombres visibles nuevos, aprobados por el propietario, en Saona, Saona VIP, Catalina, Santo Domingo, Samaná, lancha y barco (título, encabezado y tarjeta) y tí… | Preguntas frecuentes en las 19 excursiones (faltaban nueve), también en datos para buscadores e IA. El buggy de Macao pasa a llamarse «Buggy en Punta Cana: Pla…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

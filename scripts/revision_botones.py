@@ -53,11 +53,12 @@ def calendar(p,trigger):
  raise AssertionError('el calendario no ofrece fechas')
 def tour(p,slug,pay='cash',origin=None,lang='',pack=None):
  p.goto('https://beditours.com'+lang+'/'+slug);p.wait_for_function("document.body.innerText.length>500")
- saona,boat,park=slug=='isla-saona',slug in('lancha-privada','barco-privado'),slug in PARK
+ saona,boat,park=slug.startswith('isla-saona'),slug in('lancha-privada','barco-privado'),slug in PARK
  need(p.locator('a[href*="wa.me/"],a[href*="whatsapp"]').count(),'falta el botón de WhatsApp')
  if slug=='delfines-punta-cana':return dolphin(p,pay,origin)
  p.wait_for_function("!!document.querySelector('[data-salidas].sal-ready')||!!document.querySelector('[data-salidas] button:not([hidden])')")
- if origin:p.check(f'input[name="bf-origin"][value="{origin}"]')
+ if slug.endswith('-desde-bayahibe'):origin='Bayahibe'
+ elif origin:p.check(f'input[name="bf-origin"][value="{origin}"]')
  if boat:p.check('input[name=destino][value="Isla Catalina"]');p.check('input[name="group-size"][value="0"]')
  if slug=='buggy':p.click('[data-vehicle=double][data-delta="1"]')
  if slug=='jet-ski-punta-cana':p.click('[data-vehicle=single][data-delta="1"]')
@@ -103,14 +104,14 @@ def home(p):
 def pay(p):
  p.goto('https://beditours.com/pago#'+LINK);p.wait_for_selector('#pay-now')
  need(p.is_enabled('#pay-now'),'el botón de pagar está desactivado')
-TOURS={'isla-saona':'Isla Saona','saona-vip-4-playas':'Saona VIP','isla-catalina':'Isla Catalina','santo-domingo':'Santo Domingo','samana':'Samaná','buggy':'Buggy','jet-ski-punta-cana':'Jet ski','buggy-vip-punta-cana':'Buggy VIP','polaris-punta-cana':'Polaris','zip-line-punta-cana':'Zip line','paseo-a-caballo-punta-cana':'Paseo a caballo','sacred-river-punta-cana':'Sacred River','polaris-de-noche-punta-cana':'Polaris de noche','sacred-river-de-noche-punta-cana':'Sacred River de noche','catamaran-privado-punta-cana':'Catamarán privado','bavaro-adventure-park-punta-cana':'Adventure Park','lancha-privada':'Lancha privada','barco-privado':'Barco privado','delfines-punta-cana':'Delfines'}
+TOURS={'isla-saona':'Isla Saona','saona-vip-4-playas':'Saona VIP','isla-catalina':'Isla Catalina','santo-domingo':'Santo Domingo','samana':'Samaná','buggy':'Buggy','jet-ski-punta-cana':'Jet ski','buggy-vip-punta-cana':'Buggy VIP','polaris-punta-cana':'Polaris','zip-line-punta-cana':'Zip line','paseo-a-caballo-punta-cana':'Paseo a caballo','sacred-river-punta-cana':'Sacred River','polaris-de-noche-punta-cana':'Polaris de noche','sacred-river-de-noche-punta-cana':'Sacred River de noche','catamaran-privado-punta-cana':'Catamarán privado','bavaro-adventure-park-punta-cana':'Adventure Park','isla-saona-desde-santo-domingo':'Saona desde Santo Domingo','isla-saona-desde-bayahibe':'Saona desde Bayahíbe','isla-catalina-desde-bayahibe':'Catalina desde Bayahíbe','lancha-privada':'Lancha privada','barco-privado':'Barco privado','delfines-punta-cana':'Delfines'}
 PARK=[t for t in TOURS if t.endswith('-punta-cana') and t not in('jet-ski-punta-cana','delfines-punta-cana')]
 CASES=[(n,lambda p,s=s:tour(p,s)) for s,n in TOURS.items()]+[
- ('Isla Saona con PayPal',lambda p:tour(p,'isla-saona','paypal')),('Isla Saona desde Bayahibe',lambda p:tour(p,'isla-saona',origin='Bayahibe')),
+ ('Isla Saona con PayPal',lambda p:tour(p,'isla-saona','paypal')),
  ('Full Access con buggy',lambda p:tour(p,'buggy-vip-punta-cana','card',pack='bzcs')),('Polaris con catamarán',lambda p:tour(p,'polaris-punta-cana','paypal',pack='pm')),
  ('Santo Domingo con tarjeta',lambda p:tour(p,'santo-domingo','card')),
  ('Delfines con tarjeta',lambda p:tour(p,'delfines-punta-cana','card')),('Delfines desde Bayahibe',lambda p:tour(p,'delfines-punta-cana',origin='Bayahibe'))]+[
- ('Isla Catalina en '+l,lambda p,l=l:tour(p,'isla-catalina',lang='/'+l)) for l in ('en','fr','pt','it','de')]+[('Portada',home),('Página de pago',pay)]
+ ('Isla Catalina en '+l,lambda p,l=l:tour(p,'isla-catalina',lang='/'+l)) for l in ('en','fr','pt','it','de')]+[('Saona desde Santo Domingo en inglés',lambda p:tour(p,'isla-saona-desde-santo-domingo',lang='/en'))]+[('Portada',home),('Página de pago',pay)]
 def main(out):
  items=[]
  with sync_playwright() as pw:

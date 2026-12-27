@@ -45,7 +45,10 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `idiomas.css` — Estilo del selector de idioma
 - `idiomas.js` — Cambio de idioma
 - `index.html` — Excursiones en República Dominicana desde Punta Cana | Beditour
+- `isla-catalina-desde-bayahibe.html` — Isla Catalina desde Bayahíbe con snorkeling | Beditour
 - `isla-catalina.html` — Isla Catalina desde Punta Cana con snorkeling | Beditour
+- `isla-saona-desde-bayahibe.html` — Excursión a Isla Saona desde Bayahíbe | Beditour
+- `isla-saona-desde-santo-domingo.html` — Excursión a Isla Saona desde Santo Domingo | Beditour
 - `isla-saona.html` — Excursión a Isla Saona desde Punta Cana | Beditour
 - `jet-ski-punta-cana.html` — Jet ski en Cañitas desde Punta Cana, 2 horas en mar abierto | Beditour
 - `lancha-privada.html` — Lancha privada a Isla Saona o Catalina | Beditour
@@ -172,6 +175,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/parque/crear.py` — Crea las nueve páginas de Bávaro Adventure Park (español) a partir de la ficha del jet ski.
 - `scripts/parque/fotos.json`
 - `scripts/revision_botones.py` — Revisión diaria de botones
+- `scripts/salidas/crear.py` — Crea las páginas por lugar de salida a partir de la ficha principal (español).
 
 ## Tareas automáticas de GitHub
 
@@ -225,7 +229,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 
 ## Pruebas
 
-avisos-rafaga.mjs · busquedas.mjs · canales.mjs · catalog.py · chofer.mjs · como-nos-encontro.mjs · competencia.mjs · competencia.sql · control-browser.py · control-telegram.mjs · control-ui.mjs · deno-shim.mjs · devcore-sync.mjs · devcore-telegram.mjs · devcore-ui.mjs · devcore.py · dolphin-ui.py · dolphin.mjs · dolphin.sql · embudo.mjs · facebook-boton-video.sql · formulario.py · growth-controller.ts · growth-optimizer.ts · growth.sql · growth_ui.py · guia.mjs · guias_cola.py · hotel-autocomplete.mjs · ia.mjs · indice.py · jetski.mjs · jetski.sql · llaves.py · maps.mjs · panel-permisos.mjs · parque.mjs · parque.py · parque.sql · partes-formulario.sql · payments.mjs · privadas-telegram.mjs · recibo.mjs · recibo.sql · resenas.mjs · reservas.sql · revision-reservas.mjs · saldo.mjs · saona-seo.py · saona-vip-payment-e2e.mjs · saona-vip-quote.mjs · saona-vip.py · seguridad-audit.mjs · seguridad-fuzz.mjs · seo-ai-branding.py · social-boton.mjs · social-creative.mjs · social-delivery.mjs · social-telegram.mjs · social-video.mjs · social.mjs · studio-panel.mjs · studio-ui.py · titular-bot.mjs · titular.mjs · titular.sql · ui.py · unicas.mjs · verificacion.mjs · verificacion.sql · videos_fotos.py · visitas.py
+avisos-rafaga.mjs · busquedas.mjs · canales.mjs · catalog.py · chofer.mjs · como-nos-encontro.mjs · competencia.mjs · competencia.sql · control-browser.py · control-telegram.mjs · control-ui.mjs · deno-shim.mjs · devcore-sync.mjs · devcore-telegram.mjs · devcore-ui.mjs · devcore.py · dolphin-ui.py · dolphin.mjs · dolphin.sql · embudo.mjs · facebook-boton-video.sql · formulario.py · growth-controller.ts · growth-optimizer.ts · growth.sql · growth_ui.py · guia.mjs · guias_cola.py · hotel-autocomplete.mjs · ia.mjs · indice.py · jetski.mjs · jetski.sql · llaves.py · maps.mjs · panel-permisos.mjs · parque.mjs · parque.py · parque.sql · partes-formulario.sql · payments.mjs · privadas-telegram.mjs · recibo.mjs · recibo.sql · resenas.mjs · reservas.sql · revision-reservas.mjs · saldo.mjs · salidas.py · saona-seo.py · saona-vip-payment-e2e.mjs · saona-vip-quote.mjs · saona-vip.py · seguridad-audit.mjs · seguridad-fuzz.mjs · seo-ai-branding.py · social-boton.mjs · social-creative.mjs · social-delivery.mjs · social-telegram.mjs · social-video.mjs · social.mjs · studio-panel.mjs · studio-ui.py · titular-bot.mjs · titular.mjs · titular.sql · ui.py · unicas.mjs · verificacion.mjs · verificacion.sql · videos_fotos.py · visitas.py
 
 ## Tablas de la base de datos
 

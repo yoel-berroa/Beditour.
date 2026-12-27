@@ -13762,13 +13762,6 @@
       "it": "Manca il pagamento dell’acconto",
       "de": "Anzahlung noch offen"
     },
-    "REPÚBLICA DOMINICANA · 19 EXPERIENCIAS": {
-      "en": "DOMINICAN REPUBLIC · 19 EXPERIENCES",
-      "fr": "RÉPUBLIQUE DOMINICAINE · 19 EXPÉRIENCES",
-      "pt": "REPÚBLICA DOMINICANA · 19 EXPERIÊNCIAS",
-      "it": "REPUBBLICA DOMINICANA · 19 ESPERIENZE",
-      "de": "DOMINIKANISCHE REPUBLIK · 19 ERLEBNISSE"
-    },
     "Bávaro Adventure Park en Punta Cana": {
       "en": "Bávaro Adventure Park in Punta Cana",
       "fr": "Bávaro Adventure Park à Punta Cana",
@@ -14230,6 +14223,377 @@
       "pt": "Ilha Saona VIP",
       "it": "Isola Saona VIP",
       "de": "Insel Saona VIP"
+    },
+    "REPÚBLICA DOMINICANA · 22 EXPERIENCIAS": {
+      "en": "DOMINICAN REPUBLIC · 22 EXPERIENCES",
+      "fr": "RÉPUBLIQUE DOMINICAINE · 22 EXPÉRIENCES",
+      "pt": "REPÚBLICA DOMINICANA · 22 EXPERIÊNCIAS",
+      "it": "REPUBBLICA DOMINICANA · 22 ESPERIENZE",
+      "de": "DOMINIKANISCHE REPUBLIK · 22 ERLEBNISSE"
+    },
+    "Excursión a Isla Saona desde Bayahíbe": {
+      "en": "Saona Island excursion from Bayahíbe",
+      "fr": "Excursion à l’île Saona depuis Bayahíbe",
+      "pt": "Passeio à Ilha Saona saindo de Bayahíbe",
+      "it": "Escursione all’isola Saona da Bayahíbe",
+      "de": "Ausflug zur Insel Saona ab Bayahíbe"
+    },
+    "Excursión a Isla Saona desde Bayahíbe | Beditour": {
+      "en": "Saona Island excursion from Bayahíbe | Beditour",
+      "fr": "Excursion à l’île Saona depuis Bayahíbe | Beditour",
+      "pt": "Passeio à Ilha Saona saindo de Bayahíbe | Beditour",
+      "it": "Escursione all’isola Saona da Bayahíbe | Beditour",
+      "de": "Ausflug zur Insel Saona ab Bayahíbe | Beditour"
+    },
+    "Excursión a Isla Saona desde Santo Domingo": {
+      "en": "Saona Island excursion from Santo Domingo",
+      "fr": "Excursion à l’île Saona depuis Santo Domingo",
+      "pt": "Passeio à Ilha Saona saindo de Santo Domingo",
+      "it": "Escursione all’isola Saona da Santo Domingo",
+      "de": "Ausflug zur Insel Saona ab Santo Domingo"
+    },
+    "Excursión a Isla Saona desde Santo Domingo | Beditour": {
+      "en": "Saona Island excursion from Santo Domingo | Beditour",
+      "fr": "Excursion à l’île Saona depuis Santo Domingo | Beditour",
+      "pt": "Passeio à Ilha Saona saindo de Santo Domingo | Beditour",
+      "it": "Escursione all’isola Saona da Santo Domingo | Beditour",
+      "de": "Ausflug zur Insel Saona ab Santo Domingo | Beditour"
+    },
+    "Isla Catalina desde Bayahíbe con snorkeling": {
+      "en": "Catalina Island from Bayahíbe with snorkeling",
+      "fr": "Île Catalina depuis Bayahíbe avec snorkeling",
+      "pt": "Ilha Catalina saindo de Bayahíbe com snorkeling",
+      "it": "Isola Catalina da Bayahíbe con snorkeling",
+      "de": "Insel Catalina ab Bayahíbe mit Schnorcheln"
+    },
+    "Isla Catalina desde Bayahíbe con snorkeling | Beditour": {
+      "en": "Catalina Island from Bayahíbe with snorkeling | Beditour",
+      "fr": "Île Catalina depuis Bayahíbe avec snorkeling | Beditour",
+      "pt": "Ilha Catalina saindo de Bayahíbe com snorkeling | Beditour",
+      "it": "Isola Catalina da Bayahíbe con snorkeling | Beditour",
+      "de": "Insel Catalina ab Bayahíbe mit Schnorcheln | Beditour"
+    },
+    "Al llegar a Bayahíbe te llevamos por carretera a Santo Domingo.": {
+      "en": "Back in Bayahíbe, we drive you to Santo Domingo.",
+      "fr": "À l’arrivée à Bayahíbe, nous vous ramenons par la route à Santo Domingo.",
+      "pt": "Ao chegar a Bayahíbe, levamos você por estrada a Santo Domingo.",
+      "it": "All’arrivo a Bayahíbe ti riportiamo via terra a Santo Domingo.",
+      "de": "Nach der Ankunft in Bayahíbe fahren wir Sie zurück nach Santo Domingo."
+    },
+    "Al llegar al muelle, el taxi te lleva de vuelta a tu hotel.": {
+      "en": "Back at the dock, the taxi takes you to your hotel.",
+      "fr": "À l’arrivée au quai, le taxi vous ramène à votre hôtel.",
+      "pt": "Ao chegar ao cais, o táxi leva você de volta ao hotel.",
+      "it": "All’arrivo al molo, il taxi ti riporta in hotel.",
+      "de": "Am Anleger angekommen, bringt Sie das Taxi zurück zum Hotel."
+    },
+    "Con recogida en Santo Domingo, un mínimo de 6 pasajeros de pago. Los niños de 0 a 3 años no cuentan, porque no pagan.": {
+      "en": "With pickup in Santo Domingo, a minimum of 6 paying passengers. Children aged 0 to 3 do not count, because they do not pay.",
+      "fr": "Avec prise en charge à Santo Domingo, un minimum de 6 passagers payants. Les enfants de 0 à 3 ans ne comptent pas, car ils ne paient pas.",
+      "pt": "Com embarque em Santo Domingo, um mínimo de 6 passageiros pagantes. As crianças de 0 a 3 anos não contam, porque não pagam.",
+      "it": "Con prelievo a Santo Domingo, un minimo di 6 passeggeri paganti. I bambini da 0 a 3 anni non contano, perché non pagano.",
+      "de": "Bei Abholung in Santo Domingo mindestens 6 zahlende Personen. Kinder von 0 bis 3 Jahren zählen nicht mit, weil sie nichts zahlen."
+    },
+    "Con recogida: US$95 por adulto y US$65 de 4 a 8 años, con un mínimo de 6 pasajeros de pago.": {
+      "en": "With pickup: US$95 per adult and US$65 for ages 4 to 8, with a minimum of 6 paying passengers.",
+      "fr": "Avec prise en charge : US$95 par adulte et US$65 de 4 à 8 ans, avec un minimum de 6 passagers payants.",
+      "pt": "Com embarque no hotel: US$95 por adulto e US$65 de 4 a 8 anos, com um mínimo de 6 passageiros pagantes.",
+      "it": "Con prelievo: US$95 per adulto e US$65 da 4 a 8 anni, con un minimo di 6 passeggeri paganti.",
+      "de": "Mit Abholung: US$95 pro Erwachsenem und US$65 von 4 bis 8 Jahren, ab 6 zahlenden Personen."
+    },
+    "De 0 a 3 años no pagan.": {
+      "en": "Ages 0 to 3 go free.",
+      "fr": "De 0 à 3 ans, c’est gratuit.",
+      "pt": "De 0 a 3 anos não pagam.",
+      "it": "Da 0 a 3 anni non pagano.",
+      "de": "Kinder von 0 bis 3 Jahren zahlen nichts."
+    },
+    "Embarcamos en La Romana, de lunes a viernes.": {
+      "en": "We board in La Romana, Monday to Friday.",
+      "fr": "Embarquement à La Romana, du lundi au vendredi.",
+      "pt": "Embarcamos em La Romana, de segunda a sexta.",
+      "it": "Ci imbarchiamo a La Romana, dal lunedì al venerdì.",
+      "de": "Abfahrt des Bootes in La Romana, Montag bis Freitag."
+    },
+    "Excursión a Isla Saona desde Bayahíbe con piscina natural, playa y almuerzo. Taxi de tu hotel al muelle, o llega por tu cuenta. Desde US$65 por adulto.": {
+      "en": "Saona Island excursion from Bayahíbe with natural pool, beach and lunch. Taxi from your hotel to the dock, or get there on your own. From US$65 per adult.",
+      "fr": "Excursion à l’île Saona depuis Bayahíbe : piscine naturelle, plage et déjeuner. Taxi de votre hôtel au quai, ou venez par vos propres moyens. Dès US$65 par adulte.",
+      "pt": "Passeio à Ilha Saona saindo de Bayahíbe com piscina natural, praia e almoço. Táxi do hotel ao cais, ou vá por conta própria. Desde US$65 por adulto.",
+      "it": "Escursione all’isola Saona da Bayahíbe con piscina naturale, spiaggia e pranzo. Taxi dall’hotel al molo, o arrivi per conto tuo. Da US$65 per adulto.",
+      "de": "Ausflug zur Insel Saona ab Bayahíbe mit Naturpool, Strand und Mittagessen. Taxi vom Hotel zum Anleger oder eigene Anreise. Ab US$65 pro Erwachsenem."
+    },
+    "Excursión a Isla Saona desde Santo Domingo con recogida, piscina natural y almuerzo. US$95 por adulto desde 6 personas, o US$65 si vas por tu cuenta al muelle.": {
+      "en": "Saona Island excursion from Santo Domingo with pickup, natural pool and lunch. US$95 per adult from 6 people, or US$65 if you get to the dock on your own.",
+      "fr": "Excursion à l’île Saona depuis Santo Domingo avec prise en charge, piscine naturelle et déjeuner. US$95 par adulte dès 6 personnes, ou US$65 si vous venez au quai.",
+      "pt": "Passeio à Ilha Saona saindo de Santo Domingo com transporte, piscina natural e almoço. US$95 por adulto a partir de 6 pessoas, ou US$65 indo por conta própria ao cais.",
+      "it": "Escursione all’isola Saona da Santo Domingo con prelievo, piscina naturale e pranzo. US$95 per adulto da 6 persone, o US$65 se vai al molo per conto tuo.",
+      "de": "Ausflug zur Insel Saona ab Santo Domingo mit Abholung, Naturpool und Mittagessen. US$95 pro Erwachsenem ab 6 Personen oder US$65 bei eigener Anreise zum Anleger."
+    },
+    "Isla Catalina desde Bayahíbe con snorkeling, playa y almuerzo. Taxi de tu hotel al punto de encuentro y embarque en La Romana. Desde US$65 por adulto.": {
+      "en": "Catalina Island from Bayahíbe with snorkeling, beach and lunch. Taxi from your hotel to the meeting point and boarding in La Romana. From US$65 per adult.",
+      "fr": "Île Catalina depuis Bayahíbe avec snorkeling, plage et déjeuner. Taxi de votre hôtel au point de rencontre et embarquement à La Romana. Dès US$65 par adulte.",
+      "pt": "Ilha Catalina saindo de Bayahíbe com snorkeling, praia e almoço. Táxi do hotel ao ponto de encontro e embarque em La Romana. Desde US$65 por adulto.",
+      "it": "Isola Catalina da Bayahíbe con snorkeling, spiaggia e pranzo. Taxi dall’hotel al punto di incontro e imbarco a La Romana. Da US$65 per adulto.",
+      "de": "Insel Catalina ab Bayahíbe mit Schnorcheln, Strand und Mittagessen. Taxi vom Hotel zum Treffpunkt und Abfahrt in La Romana. Ab US$65 pro Erwachsenem."
+    },
+    "Normalmente estamos de regreso en tierra, en Bayahíbe, entre las 4:30 y las 5:30 p. m.": {
+      "en": "We are usually back on land in Bayahíbe between 4:30 and 5:30 p.m.",
+      "fr": "Nous sommes généralement de retour à terre, à Bayahíbe, entre 16 h 30 et 17 h 30.",
+      "pt": "Normalmente estamos de volta em terra, em Bayahíbe, entre 16h30 e 17h30.",
+      "it": "Di solito siamo di nuovo a terra, a Bayahíbe, tra le 16:30 e le 17:30.",
+      "de": "Normalerweise sind wir zwischen 16:30 und 17:30 Uhr wieder an Land in Bayahíbe."
+    },
+    "Puedes ir por tu cuenta al muelle de Bayahíbe. Ahí no hay mínimo: reservas desde 1 persona y pagas US$65 por adulto y US$45 de 4 a 8 años.": {
+      "en": "You can get to the Bayahíbe dock on your own. There is no minimum there: you can book from 1 person and pay US$65 per adult and US$45 for ages 4 to 8.",
+      "fr": "Vous pouvez rejoindre le quai de Bayahíbe par vos propres moyens. Là, il n’y a pas de minimum : vous réservez dès 1 personne et payez US$65 par adulte et US$45 de 4 à 8 ans.",
+      "pt": "Você pode ir por conta própria ao cais de Bayahíbe. Ali não há mínimo: você reserva a partir de 1 pessoa e paga US$65 por adulto e US$45 de 4 a 8 anos.",
+      "it": "Puoi andare per conto tuo al molo di Bayahíbe. Lì non c’è un minimo: prenoti da 1 persona e paghi US$65 per adulto e US$45 da 4 a 8 anni.",
+      "de": "Sie können selbst zum Anleger in Bayahíbe kommen. Dort gibt es kein Minimum: Sie buchen ab 1 Person und zahlen US$65 pro Erwachsenem und US$45 von 4 bis 8 Jahren."
+    },
+    "Recogida en Santo Domingo": {
+      "en": "Pickup in Santo Domingo",
+      "fr": "Prise en charge à Santo Domingo",
+      "pt": "Embarque em Santo Domingo",
+      "it": "Prelievo a Santo Domingo",
+      "de": "Abholung in Santo Domingo"
+    },
+    "Recogida en la capital desde 6 personas, piscina natural, playa y almuerzo.": {
+      "en": "Pickup in the capital from 6 people, natural pool, beach and lunch.",
+      "fr": "Prise en charge dans la capitale dès 6 personnes, piscine naturelle, plage et déjeuner.",
+      "pt": "Embarque na capital a partir de 6 pessoas, piscina natural, praia e almoço.",
+      "it": "Prelievo nella capitale da 6 persone, piscina naturale, spiaggia e pranzo.",
+      "de": "Abholung in der Hauptstadt ab 6 Personen, Naturpool, Strand und Mittagessen."
+    },
+    "Regreso a Santo Domingo": {
+      "en": "Return to Santo Domingo",
+      "fr": "Retour à Santo Domingo",
+      "pt": "Retorno a Santo Domingo",
+      "it": "Ritorno a Santo Domingo",
+      "de": "Rückfahrt nach Santo Domingo"
+    },
+    "Regreso a tu hotel": {
+      "en": "Return to your hotel",
+      "fr": "Retour à votre hôtel",
+      "pt": "Retorno ao seu hotel",
+      "it": "Ritorno al tuo hotel",
+      "de": "Rückfahrt zu Ihrem Hotel"
+    },
+    "Sal desde la capital y pasa el día en Isla Saona, con navegación, piscina natural, playa y almuerzo buffet.": {
+      "en": "Leave from the capital and spend the day on Saona Island, with sailing, a natural pool, the beach and a buffet lunch.",
+      "fr": "Partez de la capitale et passez la journée sur l’île Saona, avec navigation, piscine naturelle, plage et déjeuner buffet.",
+      "pt": "Saia da capital e passe o dia na Ilha Saona, com navegação, piscina natural, praia e almoço buffet.",
+      "it": "Parti dalla capitale e trascorri la giornata sull’isola Saona, con navigazione, piscina naturale, spiaggia e pranzo a buffet.",
+      "de": "Starten Sie in der Hauptstadt und verbringen Sie den Tag auf der Insel Saona, mit Bootsfahrt, Naturpool, Strand und Mittagsbuffet."
+    },
+    "Sal desde tu hotel de Bayahíbe, haz snorkeling en los arrecifes y descansa en la playa de Isla Catalina.": {
+      "en": "Leave from your Bayahíbe hotel, snorkel over the reefs and relax on the beach at Catalina Island.",
+      "fr": "Partez de votre hôtel de Bayahíbe, faites du snorkeling sur les récifs et détendez-vous sur la plage de l’île Catalina.",
+      "pt": "Saia do seu hotel em Bayahíbe, faça snorkeling nos recifes e descanse na praia da Ilha Catalina.",
+      "it": "Parti dal tuo hotel di Bayahíbe, fai snorkeling sui reef e rilassati sulla spiaggia dell’isola Catalina.",
+      "de": "Starten Sie an Ihrem Hotel in Bayahíbe, schnorcheln Sie an den Riffen und entspannen Sie am Strand der Insel Catalina."
+    },
+    "Salida desde Bayahíbe": {
+      "en": "Departure from Bayahíbe",
+      "fr": "Départ de Bayahíbe",
+      "pt": "Saída de Bayahíbe",
+      "it": "Partenza da Bayahíbe",
+      "de": "Abfahrt ab Bayahíbe"
+    },
+    "Salida desde Punta Cana": {
+      "en": "Departure from Punta Cana",
+      "fr": "Départ de Punta Cana",
+      "pt": "Saída de Punta Cana",
+      "it": "Partenza da Punta Cana",
+      "de": "Abfahrt ab Punta Cana"
+    },
+    "Salida desde Santo Domingo": {
+      "en": "Departure from Santo Domingo",
+      "fr": "Départ de Santo Domingo",
+      "pt": "Saída de Santo Domingo",
+      "it": "Partenza da Santo Domingo",
+      "de": "Abfahrt ab Santo Domingo"
+    },
+    "Se agrega un taxi de ida y vuelta hasta el cruce de Benerito, donde te reúnes con nosotros para ir a La Romana. Cuesta US$40 por cada grupo de hasta 10 pasajeros de pago y ya sale sumado en el total.": {
+      "en": "A round-trip taxi is added to the Benerito junction, where you join us to go to La Romana. It costs US$40 per group of up to 10 paying passengers and is already included in the total.",
+      "fr": "Un taxi aller-retour est ajouté jusqu’au carrefour de Benerito, où vous nous rejoignez pour aller à La Romana. Il coûte US$40 par groupe de 10 passagers payants maximum et est déjà compris dans le total.",
+      "pt": "Acrescenta-se um táxi de ida e volta até o cruzamento de Benerito, onde você se reúne conosco para ir a La Romana. Custa US$40 por grupo de até 10 passageiros pagantes e já aparece somado no total.",
+      "it": "Si aggiunge un taxi andata e ritorno fino all’incrocio di Benerito, dove ti unisci a noi per andare a La Romana. Costa US$40 per ogni gruppo fino a 10 passeggeri paganti ed è già incluso nel totale.",
+      "de": "Hinzu kommt ein Taxi hin und zurück zur Kreuzung von Benerito, wo Sie uns für die Fahrt nach La Romana treffen. Es kostet US$40 je Gruppe bis 10 zahlende Personen und ist bereits im Gesamtpreis enthalten."
+    },
+    "Se agrega un taxi de ida y vuelta. Cuesta US$30 por cada grupo de hasta 10 pasajeros de pago y ya sale sumado en el total.": {
+      "en": "A round-trip taxi is added. It costs US$30 per group of up to 10 paying passengers and is already included in the total.",
+      "fr": "Un taxi aller-retour est ajouté. Il coûte US$30 par groupe de 10 passagers payants maximum et est déjà compris dans le total.",
+      "pt": "Acrescenta-se um táxi de ida e volta. Custa US$30 por grupo de até 10 passageiros pagantes e já aparece somado no total.",
+      "it": "Si aggiunge un taxi andata e ritorno. Costa US$30 per ogni gruppo fino a 10 passeggeri paganti ed è già incluso nel totale.",
+      "de": "Hinzu kommt ein Taxi hin und zurück. Es kostet US$30 je Gruppe bis 10 zahlende Personen und ist bereits im Gesamtpreis enthalten."
+    },
+    "Si te hospedas en Bayahíbe, el muelle te queda cerca: un taxi te lleva desde tu hotel, o llegas por tu cuenta.": {
+      "en": "If you are staying in Bayahíbe, the dock is close by: a taxi takes you from your hotel, or you get there on your own.",
+      "fr": "Si vous logez à Bayahíbe, le quai est tout près : un taxi vous y conduit depuis votre hôtel, ou vous venez par vos propres moyens.",
+      "pt": "Se você se hospeda em Bayahíbe, o cais fica perto: um táxi leva você do hotel, ou você vai por conta própria.",
+      "it": "Se alloggi a Bayahíbe, il molo è vicino: un taxi ti porta dall’hotel, oppure arrivi per conto tuo.",
+      "de": "Wenn Sie in Bayahíbe wohnen, ist der Anleger ganz in der Nähe: Ein Taxi bringt Sie vom Hotel hin, oder Sie kommen selbst."
+    },
+    "Si vas por tu cuenta al muelle de Bayahíbe: US$65 por adulto y US$45 de 4 a 8 años, desde 1 persona.": {
+      "en": "If you get to the Bayahíbe dock on your own: US$65 per adult and US$45 for ages 4 to 8, from 1 person.",
+      "fr": "Si vous venez au quai de Bayahíbe par vos propres moyens : US$65 par adulte et US$45 de 4 à 8 ans, dès 1 personne.",
+      "pt": "Se você for por conta própria ao cais de Bayahíbe: US$65 por adulto e US$45 de 4 a 8 anos, a partir de 1 pessoa.",
+      "it": "Se vai per conto tuo al molo di Bayahíbe: US$65 per adulto e US$45 da 4 a 8 anni, da 1 persona.",
+      "de": "Bei eigener Anreise zum Anleger in Bayahíbe: US$65 pro Erwachsenem und US$45 von 4 bis 8 Jahren, ab 1 Person."
+    },
+    "Si vas por tu cuenta al muelle, no pagas taxi.": {
+      "en": "If you get to the dock on your own, you do not pay for the taxi.",
+      "fr": "Si vous venez au quai par vos propres moyens, vous ne payez pas le taxi.",
+      "pt": "Se você for por conta própria ao cais, não paga táxi.",
+      "it": "Se vai al molo per conto tuo, non paghi il taxi.",
+      "de": "Bei eigener Anreise zum Anleger zahlen Sie kein Taxi."
+    },
+    "Sí. Marca «Prefiero ir por mi cuenta al muelle» y no se cobra el taxi. Te daremos el punto y la hora de encuentro.": {
+      "en": "Yes. Tick “I prefer to get to the dock on my own” and the taxi is not charged. We will give you the meeting point and time.",
+      "fr": "Oui. Cochez « Je préfère me rendre au quai par mes propres moyens » et le taxi n’est pas facturé. Nous vous donnerons le lieu et l’heure de rendez-vous.",
+      "pt": "Sim. Marque «Prefiro ir por conta própria até o cais» e o táxi não é cobrado. Informaremos o ponto e o horário de encontro.",
+      "it": "Sì. Seleziona «Preferisco raggiungere il molo per conto mio» e il taxi non viene addebitato. Ti daremo il punto e l’orario di incontro.",
+      "de": "Ja. Wählen Sie „Ich komme lieber selbst zum Anleger“, dann wird kein Taxi berechnet. Treffpunkt und Uhrzeit teilen wir Ihnen mit."
+    },
+    "Taxi al muelle de Bayahíbe": {
+      "en": "Taxi to the Bayahíbe dock",
+      "fr": "Taxi vers le quai de Bayahíbe",
+      "pt": "Táxi ao cais de Bayahíbe",
+      "it": "Taxi per il molo di Bayahíbe",
+      "de": "Taxi zum Anleger in Bayahíbe"
+    },
+    "Taxi al punto de encuentro": {
+      "en": "Taxi to the meeting point",
+      "fr": "Taxi vers le point de rencontre",
+      "pt": "Táxi ao ponto de encontro",
+      "it": "Taxi per il punto di incontro",
+      "de": "Taxi zum Treffpunkt"
+    },
+    "Taxi de ida y vuelta entre tu hotel y el muelle, que se suma al total": {
+      "en": "Round-trip taxi between your hotel and the dock, added to the total",
+      "fr": "Taxi aller-retour entre votre hôtel et le quai, ajouté au total",
+      "pt": "Táxi de ida e volta entre o hotel e o cais, somado ao total",
+      "it": "Taxi andata e ritorno tra hotel e molo, aggiunto al totale",
+      "de": "Taxi hin und zurück zwischen Hotel und Anleger, wird zum Gesamtpreis addiert"
+    },
+    "Taxi de tu hotel al muelle o llega por tu cuenta. Con piscina natural y almuerzo.": {
+      "en": "Taxi from your hotel to the dock, or get there on your own. With natural pool and lunch.",
+      "fr": "Taxi de votre hôtel au quai, ou venez par vos propres moyens. Avec piscine naturelle et déjeuner.",
+      "pt": "Táxi do hotel ao cais ou vá por conta própria. Com piscina natural e almoço.",
+      "it": "Taxi dall’hotel al molo o arrivi per conto tuo. Con piscina naturale e pranzo.",
+      "de": "Taxi vom Hotel zum Anleger oder eigene Anreise. Mit Naturpool und Mittagessen."
+    },
+    "Taxi de tu hotel al punto de encuentro, arrecifes, playa y almuerzo.": {
+      "en": "Taxi from your hotel to the meeting point, reefs, beach and lunch.",
+      "fr": "Taxi de votre hôtel au point de rencontre, récifs, plage et déjeuner.",
+      "pt": "Táxi do hotel ao ponto de encontro, recifes, praia e almoço.",
+      "it": "Taxi dall’hotel al punto di incontro, reef, spiaggia e pranzo.",
+      "de": "Taxi vom Hotel zum Treffpunkt, Riffe, Strand und Mittagessen."
+    },
+    "Te recogemos en tu hotel o dirección de Santo Domingo y al final te llevamos de regreso.": {
+      "en": "We pick you up at your hotel or address in Santo Domingo and take you back at the end.",
+      "fr": "Nous venons vous chercher à votre hôtel ou adresse à Santo Domingo et vous ramenons à la fin.",
+      "pt": "Buscamos você no hotel ou endereço em Santo Domingo e, no final, levamos de volta.",
+      "it": "Ti veniamo a prendere in hotel o al tuo indirizzo a Santo Domingo e alla fine ti riportiamo.",
+      "de": "Wir holen Sie an Ihrem Hotel oder Ihrer Adresse in Santo Domingo ab und bringen Sie am Ende zurück."
+    },
+    "Te recogemos en tu hotel o dirección de Santo Domingo y vamos por carretera a Bayahíbe.": {
+      "en": "We pick you up at your hotel or address in Santo Domingo and drive to Bayahíbe.",
+      "fr": "Nous venons vous chercher à votre hôtel ou adresse à Santo Domingo et rejoignons Bayahíbe par la route.",
+      "pt": "Buscamos você no hotel ou endereço em Santo Domingo e vamos por estrada a Bayahíbe.",
+      "it": "Ti veniamo a prendere in hotel o al tuo indirizzo a Santo Domingo e andiamo via terra a Bayahíbe.",
+      "de": "Wir holen Sie an Ihrem Hotel oder Ihrer Adresse in Santo Domingo ab und fahren nach Bayahíbe."
+    },
+    "Total: US$570": {
+      "en": "Total: US$570",
+      "fr": "Total : US$570",
+      "pt": "Total: US$570",
+      "it": "Totale: US$570",
+      "de": "Gesamt: US$570"
+    },
+    "US$65 por adulto y US$45 de 4 a 8 años. De 0 a 3 años no pagan.": {
+      "en": "US$65 per adult and US$45 for ages 4 to 8. Ages 0 to 3 go free.",
+      "fr": "US$65 par adulte et US$45 de 4 à 8 ans. Gratuit de 0 à 3 ans.",
+      "pt": "US$65 por adulto e US$45 de 4 a 8 anos. De 0 a 3 anos não pagam.",
+      "it": "US$65 per adulto e US$45 da 4 a 8 anni. Da 0 a 3 anni non pagano.",
+      "de": "US$65 pro Erwachsenem und US$45 von 4 bis 8 Jahren. Kinder von 0 bis 3 Jahren zahlen nichts."
+    },
+    "Un taxi de ida y vuelta te lleva de tu hotel al cruce de Benerito, donde te reúnes con nosotros. Se suman US$40 por cada grupo de hasta 10 pasajeros de pago.": {
+      "en": "A round-trip taxi takes you from your hotel to the Benerito junction, where you join us. US$40 is added per group of up to 10 paying passengers.",
+      "fr": "Un taxi aller-retour vous conduit de votre hôtel au carrefour de Benerito, où vous nous rejoignez. US$40 sont ajoutés par groupe de 10 passagers payants maximum.",
+      "pt": "Um táxi de ida e volta leva você do hotel ao cruzamento de Benerito, onde se reúne conosco. Somam-se US$40 por grupo de até 10 passageiros pagantes.",
+      "it": "Un taxi andata e ritorno ti porta dall’hotel all’incrocio di Benerito, dove ti unisci a noi. Si aggiungono US$40 per ogni gruppo fino a 10 passeggeri paganti.",
+      "de": "Ein Taxi bringt Sie hin und zurück vom Hotel zur Kreuzung von Benerito, wo Sie uns treffen. Je Gruppe bis 10 zahlende Personen kommen US$40 hinzu."
+    },
+    "Un taxi de ida y vuelta te lleva de tu hotel al muelle. Se suman US$30 por cada grupo de hasta 10 pasajeros de pago.": {
+      "en": "A round-trip taxi takes you from your hotel to the dock. US$30 is added per group of up to 10 paying passengers.",
+      "fr": "Un taxi aller-retour vous conduit de votre hôtel au quai. US$30 sont ajoutés par groupe de 10 passagers payants maximum.",
+      "pt": "Um táxi de ida e volta leva você do hotel ao cais. Somam-se US$30 por grupo de até 10 passageiros pagantes.",
+      "it": "Un taxi andata e ritorno ti porta dall’hotel al molo. Si aggiungono US$30 per ogni gruppo fino a 10 passeggeri paganti.",
+      "de": "Ein Taxi bringt Sie hin und zurück vom Hotel zum Anleger. Je Gruppe bis 10 zahlende Personen kommen US$30 hinzu."
+    },
+    "Un taxi te recoge en tu hotel de Bayahíbe y te lleva al cruce de Benerito, donde te reúnes con nosotros para ir al puerto de La Romana.": {
+      "en": "A taxi picks you up at your Bayahíbe hotel and takes you to the Benerito junction, where you join us to go to the port of La Romana.",
+      "fr": "Un taxi vient vous chercher à votre hôtel de Bayahíbe et vous conduit au carrefour de Benerito, où vous nous rejoignez pour aller au port de La Romana.",
+      "pt": "Um táxi busca você no hotel em Bayahíbe e leva ao cruzamento de Benerito, onde você se reúne conosco para ir ao porto de La Romana.",
+      "it": "Un taxi ti viene a prendere nel tuo hotel di Bayahíbe e ti porta all’incrocio di Benerito, dove ti unisci a noi per andare al porto di La Romana.",
+      "de": "Ein Taxi holt Sie an Ihrem Hotel in Bayahíbe ab und bringt Sie zur Kreuzung von Benerito, wo Sie uns für die Fahrt zum Hafen von La Romana treffen."
+    },
+    "Un taxi te recoge en tu hotel de Bayahíbe y te lleva al muelle. Si lo prefieres, puedes llegar por tu cuenta.": {
+      "en": "A taxi picks you up at your Bayahíbe hotel and takes you to the dock. If you prefer, you can get there on your own.",
+      "fr": "Un taxi vient vous chercher à votre hôtel de Bayahíbe et vous conduit au quai. Si vous préférez, vous pouvez venir par vos propres moyens.",
+      "pt": "Um táxi busca você no hotel em Bayahíbe e leva ao cais. Se preferir, você pode ir por conta própria.",
+      "it": "Un taxi ti viene a prendere nel tuo hotel di Bayahíbe e ti porta al molo. Se preferisci, puoi arrivare per conto tuo.",
+      "de": "Ein Taxi holt Sie an Ihrem Hotel in Bayahíbe ab und bringt Sie zum Anleger. Wenn Sie möchten, können Sie auch selbst kommen."
+    },
+    "Volvemos en embarcación a La Romana y, desde el punto de encuentro, el taxi te lleva a tu hotel de Bayahíbe.": {
+      "en": "We return by boat to La Romana and, from the meeting point, the taxi takes you to your Bayahíbe hotel.",
+      "fr": "Nous rentrons en bateau à La Romana et, depuis le point de rencontre, le taxi vous ramène à votre hôtel de Bayahíbe.",
+      "pt": "Voltamos de barco a La Romana e, do ponto de encontro, o táxi leva você ao seu hotel em Bayahíbe.",
+      "it": "Torniamo in barca a La Romana e, dal punto di incontro, il taxi ti porta al tuo hotel di Bayahíbe.",
+      "de": "Wir fahren mit dem Boot zurück nach La Romana, und vom Treffpunkt bringt Sie das Taxi zu Ihrem Hotel in Bayahíbe."
+    },
+    "¿Cuántas personas hacen falta para salir desde Santo Domingo?": {
+      "en": "How many people are needed to leave from Santo Domingo?",
+      "fr": "Combien de personnes faut-il pour partir de Santo Domingo ?",
+      "pt": "Quantas pessoas são necessárias para sair de Santo Domingo?",
+      "it": "Quante persone servono per partire da Santo Domingo?",
+      "de": "Wie viele Personen braucht es für die Abfahrt ab Santo Domingo?"
+    },
+    "¿Cómo llego de mi hotel en Bayahíbe a la excursión a Catalina?": {
+      "en": "How do I get from my Bayahíbe hotel to the Catalina excursion?",
+      "fr": "Comment aller de mon hôtel de Bayahíbe à l’excursion à Catalina ?",
+      "pt": "Como vou do meu hotel em Bayahíbe ao passeio a Catalina?",
+      "it": "Come arrivo dal mio hotel di Bayahíbe all’escursione a Catalina?",
+      "de": "Wie komme ich von meinem Hotel in Bayahíbe zum Catalina-Ausflug?"
+    },
+    "¿Cómo llego de mi hotel en Bayahíbe al muelle?": {
+      "en": "How do I get from my Bayahíbe hotel to the dock?",
+      "fr": "Comment aller de mon hôtel de Bayahíbe au quai ?",
+      "pt": "Como vou do meu hotel em Bayahíbe ao cais?",
+      "it": "Come arrivo dal mio hotel di Bayahíbe al molo?",
+      "de": "Wie komme ich von meinem Hotel in Bayahíbe zum Anleger?"
+    },
+    "¿Puedo ir por mi cuenta al muelle?": {
+      "en": "Can I get to the dock on my own?",
+      "fr": "Puis-je venir au quai par mes propres moyens ?",
+      "pt": "Posso ir por conta própria ao cais?",
+      "it": "Posso andare al molo per conto mio?",
+      "de": "Kann ich selbst zum Anleger kommen?"
+    },
+    "¿Sales desde otro lugar?": {
+      "en": "Leaving from somewhere else?",
+      "fr": "Vous partez d’un autre endroit ?",
+      "pt": "Vai sair de outro lugar?",
+      "it": "Parti da un altro posto?",
+      "de": "Starten Sie von einem anderen Ort?"
+    },
+    "¿Y si somos menos de 6?": {
+      "en": "What if we are fewer than 6?",
+      "fr": "Et si nous sommes moins de 6 ?",
+      "pt": "E se formos menos de 6?",
+      "it": "E se siamo meno di 6?",
+      "de": "Und wenn wir weniger als 6 sind?"
     }
   },
   "dynamic": {
