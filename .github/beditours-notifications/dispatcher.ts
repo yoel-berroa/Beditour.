@@ -1,4 +1,4 @@
-import {parkName,parkRows,parkPickup} from "./parque.ts";
+import {parkName,parkRows,parkPickup,waHello} from "./parque.ts";
 import {question} from "./reviews.ts";
 import {bookingReport} from "./embudo.ts";
 import {aiLines} from "./ia.ts";
@@ -59,10 +59,25 @@ it:["Ciao","Codice","Escursione","Data","Hotel o punto di incontro","Passeggeri"
 de:["Hallo","Code","Ausflug","Datum","Hotel oder Treffpunkt","Gäste","Zeitfenster","Gesamt","Anzahlung erhalten","Restbetrag","Zahlungsart","Buchungsstatus","Bar","Karte","Verfügbarkeit wird geprüft","Zahlung ausstehend","Bestätigt","Storniert","Abgeschlossen","Unser Team wird dich persönlich per WhatsApp kontaktieren, um dir die genaue Abholzeit am Hotel oder Treffpunkt mitzuteilen.","Hallo, {n}. Hier ist Beditours. Zu deiner Buchung für {t} am {d} möchten wir die genaue Abholzeit am Hotel oder Treffpunkt vereinbaren.","Wir haben deine Anfrage erhalten","Abfahrt","Zahlung","Bezahlt","Ausstehend","Doppelsitzer","Familienfahrzeuge","Bestätigung ausstehend","Privates Schnellboot","Privates Boot"]
 };
 const tour=(x,l)=>x.jet?(l===dictionaries.es?jetName.es:jetName[x.lang]||jetName.es):x.tour==="Lancha privada"?l[29]:x.tour==="Barco privado"?l[30]:parkName(x.tour,l===dictionaries.es?"es":x.lang)||x.tour;
+// Delfines: la hora sale de la hoja de Dolphin Explorer. Mientras el turno no esté confirmado se dice que es la del turno pedido.
+// [confirmado, pedido, propuesto]
+const dolphinWa={
+ es:["Te recogemos a las {h} en {p}.","La recogida del turno que pediste es a las {h} en {p}. Te avisaremos cuando el turno quede confirmado.","Te proponemos otro turno para el día {o}, con recogida a las {h} en {p}. Dinos si te sirve."],
+ en:["We will pick you up at {h} at {p}.","Pickup for the time slot you requested is at {h} at {p}. We will let you know once the slot is confirmed.","We can offer you another time slot on {o}, with pickup at {h} at {p}. Let us know if it works for you."],
+ fr:["Nous venons vous chercher à {h}. Lieu : {p}.","La prise en charge pour le créneau demandé est à {h}. Lieu : {p}. Nous vous préviendrons dès que le créneau sera confirmé.","Nous vous proposons un autre créneau le {o}, avec prise en charge à {h}. Lieu : {p}. Dites-nous si cela vous convient."],
+ pt:["Buscamos você às {h}. Local: {p}.","No turno que você pediu, buscamos você às {h}. Local: {p}. Avisaremos quando o turno estiver confirmado.","Propomos outro turno no dia {o}, e buscamos você às {h}. Local: {p}. Diga se serve para você."],
+ it:["Ti veniamo a prendere alle {h}. Luogo: {p}.","Il prelievo per il turno che hai richiesto è alle {h}. Luogo: {p}. Ti avviseremo quando il turno sarà confermato.","Ti proponiamo un altro turno per il {o}, con prelievo alle {h}. Luogo: {p}. Facci sapere se ti va bene."],
+ de:["Wir holen dich um {h} ab. Ort: {p}.","Die Abholung für deinen gewünschten Termin ist um {h}. Ort: {p}. Wir melden uns, sobald der Termin bestätigt ist.","Wir schlagen dir einen anderen Termin am {o} vor, mit Abholung um {h}. Ort: {p}. Sag uns, ob er dir passt."]};
+function dolphinPickup(x){
+ const d=x.dolphin,at=d&&["confirmed","requested","proposed"].includes(d.state)&&d.route?.slots?.[d.state==="confirmed"?d.final||d.requested:d.state==="proposed"?d.offer||d.requested:d.requested]?.[0];
+ if(!at)return null;
+ const line=(dolphinWa[x.lang]||dolphinWa.es)[d.state==="confirmed"?0:d.state==="requested"?1:2];
+ return {hello:waHello(x.lang),line:line.replace(/\{([hpo])\}/g,(_,k)=>({h:clock(at),p:[clean(x.pickup),clean(d.route.meeting)].filter(Boolean).join(", "),o:day(d.offer_date||x.date)})[k])};
+}
 function whatsapp(x){
  const l=dictionaries[x.lang]||dictionaries.es;
  if(!/^\+[1-9]\d{6,14}$/.test(x.phone))return null;
- const meet=jetMeeting(x),cab=taxiStop(x),park=parkPickup(x),msg=(park?park.hello:meet?meet.text(l[20]):l[20]).replace(/\{([ntd])\}/g,(_,k)=>({n:clean(x.customer),t:tour(x,l),d:day(x.date)})[k])+(park?"\n"+park.line:"")+(meet?"\n"+meet.line+"\n"+meet.later:"")+(cab?"\n"+cab.line+(cab.url?" "+cab.url:""):"");
+ const meet=jetMeeting(x),cab=taxiStop(x),park=parkPickup(x)||dolphinPickup(x),msg=(park?park.hello:meet?meet.text(l[20]):l[20]).replace(/\{([ntd])\}/g,(_,k)=>({n:clean(x.customer),t:tour(x,l),d:day(x.date)})[k])+(park?"\n"+park.line:"")+(meet?"\n"+meet.line+"\n"+meet.later:"")+(cab?"\n"+cab.line+(cab.url?" "+cab.url:""):"");
  return "https://wa.me/"+x.phone.slice(1)+"?text="+encodeURIComponent(msg);
 }
 const dolphinText={

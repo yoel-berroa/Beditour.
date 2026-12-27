@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {stripTypeScriptTypes} from "node:module";
 const {jetMeeting,taxiStop}=await import("data:text/javascript,"+encodeURIComponent(stripTypeScriptTypes(fs.readFileSync("jetski.ts","utf8"))));
-import {parkName,parkRows,parkPickup} from './parque.ts';
+import {parkName,parkRows,parkPickup,waHello} from './parque.ts';
 const live=fs.readFileSync('dispatcher.ts','utf8');
 const t=live.slice(live.indexOf('const site='),live.indexOf('async function sendOne'));
-const {whatsapp,details,envelope,buttons,dictionaries}=new Function('jetMeeting','taxiStop','parkName','parkRows','parkPickup','const sender="test@example.com";'+t+';return {whatsapp,details,envelope,buttons,dictionaries}')(jetMeeting,taxiStop,parkName,parkRows,parkPickup);
+const {whatsapp,details,envelope,buttons,dictionaries}=new Function('jetMeeting','taxiStop','parkName','parkRows','parkPickup','waHello','const sender="test@example.com";'+t+';return {whatsapp,details,envelope,buttons,dictionaries}')(jetMeeting,taxiStop,parkName,parkRows,parkPickup,waHello);
 for(const lang of Object.keys(dictionaries)){
  for(const tour of ['Isla Saona','Isla Catalina','Santo Domingo','Samaná','Buggy','Lancha privada','Barco privado','Adventure Park · Polaris de noche']){
   const x={lang,tour,reference:'BED-AAAAAAAAAAAA',customer:'Juan <script>',consent:true,phone:'+18095550127',email:'test@example.com',date:'2026-12-28',method:'cash',status:'confirmed',total:175,received:0,paid:'pending',created:new Date(),people:3,origin:'Punta Cana',adults:2,children:1,infants:0,pickup:'Hotel & Spa',notes:'<img src=a>',deposit:0};
@@ -90,4 +90,13 @@ for(const lang of ['es','en','fr','pt','it','de'])for(const [h,want] of [['8:10'
  assert(!m.text.includes(dictionaries[lang][19])&&envelope({...x,consent:false},false,x.email).text.includes(line));
  for(const y of [{...x,notes:'Hora de recogida: hotel fuera de la lista del parque, hay que consultarla.'},{...x,tour:'Buggy'}])assert(parkPickup(y)===null&&envelope(y,false,y.email).text.includes(dictionaries[lang][19])&&!text(y).includes(line));
  if(h==='8:10')console.log(text(x));
+}
+// Delfines: el WhatsApp dice la hora del turno confirmado, pedido o propuesto; cerrado, no promete ninguna.
+for(const lang of ['es','en','fr','pt','it','de']){
+ const x=(state,more={})=>({lang,reference:'BED-AAAAAAAAAAAA',tour:'Delfines en Punta Cana',pickup:'Majestic Mirage',date:'2027-01-10',phone:'+18095550101',consent:true,email:'t@example.invalid',customer:'Juan',people:2,total:240,track:'t',paid:'pending',dolphin:{state,requested:'1',offer:null,final:null,rev:0,cost:1,qty:[2,0,0,0,0],route:{meeting:'Recepción',slots:{1:['07:50'],3:['09:50'],5:['12:20']}},method:'cash',...more}});
+ const text=y=>new URL(whatsapp(y)).searchParams.get('text');
+ for(const [y,h] of [[x('requested'),'7:50 AM'],[x('confirmed',{final:'5'}),'12:20 PM'],[x('proposed',{offer:'3',offer_date:'2027-01-12'}),'9:50 AM']]){
+  const t=text(y);assert(t.includes(h)&&t.includes('Majestic Mirage, Recepción')&&!/[{}]|undefined|null/.test(t),t);assert(envelope(y,false,y.email).text.includes(h));if(y.dolphin.state==='proposed')assert(t.includes('12/01/2027'));if(lang==='es')console.log(t+'\n');
+ }
+ assert(!/\d (AM|PM)/.test(text(x('rejected'))));
 }

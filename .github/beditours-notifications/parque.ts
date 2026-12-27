@@ -19,6 +19,8 @@ const pick={
  pt:["Olá, {n}. Aqui é a Beditours. Escrevemos sobre sua reserva para {t} no dia {d}.","Buscamos você às {h}. Local: {p}."],
  it:["Ciao, {n}. Ti scriviamo da Beditours per la tua prenotazione per {t} del {d}.","Ti veniamo a prendere alle {h}. Luogo: {p}."],
  de:["Hallo, {n}. Hier ist Beditours zu deiner Buchung für {t} am {d}.","Wir holen dich um {h} ab. Ort: {p}."]};
+// Saludo de WhatsApp sin prometer una hora: también lo usa delfines.
+export const waHello=lang=>pick[Object.hasOwn(pick,lang||"")?lang:"es"][0];
 export const parkPickup=x=>{
  const m=isPark(x.tour)&&String(x.notes||"").match(/Hora de recogida según el parque: ([01]?\d|2[0-3]):([0-5]\d)(?!\d)/);if(!m)return null;
  const h=Number(m[1]),time=(h%12||12)+":"+m[2]+(h<12?" AM":" PM"),w=pick[Object.hasOwn(pick,x.lang||"")?x.lang:"es"];

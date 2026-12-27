@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-26T23:58:01-04:00
+- Fecha: 2026-12-27T00:02:28-04:00
 - Rama: main
-- Último commit base verificado: `7821fb195f5c1f15f3d79b96076e3fa13b142340` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Adventure Park: el correo y el WhatsApp al cliente dicen la hora exacta de recogida cuando el hotel está en la hoja del parque.
+- Último commit base verificado: `72119f4553acea1d2ba4b5fb22f545868674af3e` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Delfines: el WhatsApp al cliente dice la hora de recogida del turno confirmado, pedido o propuesto (el correo ya la decía).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
 - Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/parque.ts, .github/beditours-notifications/test.mjs
-- Avances anteriores: Adventure Park: la lista de hoteles solo tiene los 96 de la hoja del parque, por orden del propietario (se quitaron 10 de Bayahibe sin hora). Las demás excursi… | Adventure Park: al elegir hotel de la lista y turno, el formulario dice «Te recogemos a las …» con la hora del horario del parque, igual que delfines. Sin hora… | Buggy directo al rancho: el enlace es un punto en el mapa (coordenadas), sin la ficha ni el nombre de ninguna empresa, por orden del propietario.
+- Avances anteriores: Adventure Park: el correo y el WhatsApp al cliente dicen la hora exacta de recogida cuando el hotel está en la hoja del parque. | Adventure Park: la lista de hoteles solo tiene los 96 de la hoja del parque, por orden del propietario (se quitaron 10 de Bayahibe sin hora). Las demás excursi… | Adventure Park: al elegir hotel de la lista y turno, el formulario dice «Te recogemos a las …» con la hora del horario del parque, igual que delfines. Sin hora…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
