@@ -6,7 +6,6 @@ Opciones: --fecha AAAA-MM-DD   --sin-web (no consulta la web publicada; solo par
 Cada guía son dos archivos en scripts/guias/cola: <ruta>.html (español) y <ruta>.json. Formato en scripts/guias/README.md."""
 import sys,re,json,subprocess,shutil,tempfile,datetime,urllib.request
 from pathlib import Path
-from lxml import html as H
 ROOT=Path(__file__).resolve().parents[2];LANGS=['en','fr','pt','it','de'];SITE='https://beditours.com'
 arg=lambda n:sys.argv[sys.argv.index(n)+1] if n in sys.argv else None
 TOURS={'isla-saona':'Isla Saona','saona-vip-4-playas':'Saona VIP','isla-catalina':'Isla Catalina','santo-domingo':'Santo Domingo','samana':'Samaná','buggy':'Buggy','jet-ski-punta-cana':'Jet ski','buggy-vip-punta-cana':'Buggy VIP','polaris-punta-cana':'Polaris','zip-line-punta-cana':'Zip line','paseo-a-caballo-punta-cana':'Paseo a caballo','sacred-river-punta-cana':'Sacred River','polaris-de-noche-punta-cana':'Polaris de noche','sacred-river-de-noche-punta-cana':'Sacred River de noche','catamaran-privado-punta-cana':'Catamarán privado','bavaro-adventure-park-punta-cana':'Adventure Park','isla-saona-desde-santo-domingo':'Saona desde Santo Domingo','isla-saona-desde-bayahibe':'Saona desde Bayahíbe','isla-catalina-desde-bayahibe':'Catalina desde Bayahíbe','lancha-privada':'Lancha privada','barco-privado':'Barco privado','delfines-punta-cana':'Delfines'}
@@ -23,6 +22,7 @@ def ofertas(s):
    if x.get('@type')=='TouristTrip':return {o['name']:o['price'] for o in x['offers']}
  return {}
 def visible(s):
+ from lxml import html as H
  d=H.document_fromstring(s)
  for e in d.xpath('//script|//style'):e.drop_tree()
  return re.sub(r'\s+',' ',' '.join(d.itertext()))

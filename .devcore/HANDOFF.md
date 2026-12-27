@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-27T08:40:47-04:00
+- Fecha: 2026-12-27T09:25:44-04:00
 - Rama: main
-- Último commit base verificado: `d751d8929e129fbcd81b194d6c5190032dcaf295` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Guías y videos (orden del propietario): los precios de las guías publicadas se actualizan solos al cambiar una ficha (precios-guias.yml, seis idiomas); videos nuevos de jet ski, barco privado y uno por guía (20 guiones), con lo investigado; guías «Saona o Catalina» y «En familia» ampliadas con tablas y fuentes oficiales (Turismo, Unesco). Pruebas: tests/guias_precios.py, guias_cola.py, videos_fotos.py.
+- Último commit base verificado: `d47be927ce1a7875bf7fa6b7a622b738f6e0effe` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: tests/catalog.py vuelve a funcionar sin lxml (validación incremental en verde).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, .github/workflows/guias.yml, de/guia-excursiones-punta-cana-en-familia.html, de/guia-saona-o-catalina.html, en/guia-excursiones-punta-cana-en-familia.html, en/guia-saona-o-catalina.html, fr/guia-excursiones-punta-cana-en-familia.html, fr/guia-saona-o-catalina.html, guia-excursiones-punta-cana-en-familia.html, guia-saona-o-catalina.html, it/guia-excursiones-punta-cana-en-familia.html, it/guia-saona-o-catalina.html, pt/guia-excursiones-punta-cana-en-familia.html, pt/guia-saona-o-catalina.html, … y 13 más
-- Avances anteriores: Videos sin precios (orden del propietario): ni en la voz, ni en pantalla, ni en la descripción; guiones completados con datos publicados, preguntas sobre preci… | Guía del día publicada desde la cola: Snorkel en Punta Cana: dónde hacerlo y qué excursión elegir (/guia-snorkel-en-punta-cana-catalina-o-saona-vip). Búsqueda… | Delfines: el WhatsApp al cliente dice la hora de recogida del turno confirmado, pedido o propuesto (el correo ya la decía).
+- Archivos modificados: .devcore/CHANGELOG.md, scripts/guias/publicar.py
+- Avances anteriores: Guías y videos (orden del propietario): los precios de las guías publicadas se actualizan solos al cambiar una ficha (precios-guias.yml, seis idiomas); videos… | Videos sin precios (orden del propietario): ni en la voz, ni en pantalla, ni en la descripción; guiones completados con datos publicados, preguntas sobre preci… | Guía del día publicada desde la cola: Snorkel en Punta Cana: dónde hacerlo y qué excursión elegir (/guia-snorkel-en-punta-cana-catalina-o-saona-vip). Búsqueda…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
