@@ -11,7 +11,7 @@ const fare={Bayahibe:100,Miches:180};
 const zone=()=>{
  const v=el('bt-pickup').value,known=window.beditoursHotelZone?.(v);
  if(known)return fare[known]?known:'Punta Cana';
- return /miches|esmeralda/i.test(v)&&!/leyend|pr[ií]ncipe/i.test(v)?'Miches':/bayah[ií]be|dominicus|la romana/i.test(v)?'Bayahibe':'Punta Cana';
+ return /miches|esmeralda/i.test(v)&&!/leyend|pr[ií]ncipe/i.test(v)?'Miches':/bayah[ií]be|dominicus|la romana|viva (palace|beach)|iberostar hacienda/i.test(v)?'Bayahibe':'Punta Cana';
 };
 function calc(){
  const p=chosen().dataset,solo=Number(p.solo),origin=zone(),usd=Number(p.usd);

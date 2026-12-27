@@ -20,7 +20,7 @@ with sync_playwright() as pw:
  b=pw.chromium.launch();p=b.new_page(viewport={'width':390,'height':800},locale='es-DO');p.set_default_timeout(5000);errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)));p.route('**/*',mock);p.clock.set_fixed_time('2026-12-26T10:30:00-04:00')
  def go(t):
-  p.goto('https://beditours.com/'+t);p.wait_for_function("document.body.innerText.length>500 && !!window.beditoursHotelZone?.('Sunscape Dominicus')")
+  p.goto('https://beditours.com/'+t);p.wait_for_function("document.body.innerText.length>500 && !!window.beditoursHotelZone?.('Be Live Canoa')")
  total=lambda:p.inner_text('#total')
  pick=lambda c:p.locator(f'label:has(input[name=paquete][value={c}])').click()
  note=[]
@@ -54,6 +54,12 @@ with sync_playwright() as pw:
   h,m=(hour or '0:0').split(':');want=f'Te recogemos a las {int(h)%12 or 12}:{m} {"AM" if int(h)<12 else "PM"} · {hotel}' if hour else 'Te confirmamos la hora de recogida por WhatsApp.'
   assert note[-1]==want,(t,note[-1],want);print('  ',note[-1])
   print(t,code,'ok',c['notes'].split('\n')[-1] if c.get('notes') else '')
+ # En la lista solo hay hoteles de la hoja del parque, todos con hora. Uno de Bayahibe escrito a mano conserva su suplemento.
+ import json
+ hotels=json.loads(next(root.glob('assets/parque/hoteles.json')).read_text());hotels=hotels.get('routes',hotels);assert len(hotels)==96 and all(any(v['turnos']) for v in hotels.values())
+ for h in ('Viva Palace','Viva Beach','Iberostar Hacienda','Dreams Dominicus','Secrets La Romana','Alma Bayahibe','Dreams La Romana','Catalonia Royal La Romana','Palmera Bayahibe','Sunscape Dominicus'):
+  assert h not in hotels;go('zip-line-punta-cana');p.click('#bt-start');p.fill('#bt-pickup',h);assert total()=='Total: US$298',(h,total());assert shifts()=='1'
+ p.fill('#bt-pickup','Be Live Canoa');p.locator('label:has(input[name=turno][value="1"])').click();assert p.inner_text('#pq-recogida')=='Te recogemos a las 7:05 AM · Be Live Canoa'
  # Buggy y Polaris nunca se ofrecen en la misma página, y las fotos siguen al paquete.
  for t,no in [('buggy-vip-punta-cana','p'),('polaris-punta-cana','b')]:
   go(t);codes=p.evaluate("[...document.querySelectorAll('input[name=paquete]')].map(x=>x.value)");assert not any(no in c for c in codes),codes

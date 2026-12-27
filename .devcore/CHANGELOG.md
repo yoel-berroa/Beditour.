@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-26 · Adventure Park: la lista de hoteles solo tiene los 96 de la hoja del parque, por orden del propietario (se quitaron 10 de Bayahibe sin hora). Las demás excursiones no cambian.
 - 2026-12-26 · Adventure Park: al elegir hotel de la lista y turno, el formulario dice «Te recogemos a las …» con la hora del horario del parque, igual que delfines. Sin hora en la lista se mantiene el aviso de WhatsApp.
 - 2026-12-26 · Buggy directo al rancho: el enlace es un punto en el mapa (coordenadas), sin la ficha ni el nombre de ninguna empresa, por orden del propietario.
 - 2026-12-26 · Buggy directo al rancho: el cliente recibe la ubicación en Google Maps al reservar (web, correo y WhatsApp). Llegada por turno: 8:30 AM, 11:30 AM y 2:30 PM.
