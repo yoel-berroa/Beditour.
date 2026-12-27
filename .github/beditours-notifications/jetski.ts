@@ -54,7 +54,7 @@ const taxiSpot="https://maps.app.goo.gl/n15cuyjeB4AtaDiGA",taxiText={"es": ["No 
 // Samaná: transporte de ida y vuelta desde el hotel de Bayahibe (US$160 por cada 10 de pago).
 const rideText={"es": "Desde los hoteles de Bayahibe se agrega un transporte de ida y vuelta, ya incluido en el total. Te recoge en tu hotel y al final te lleva de regreso.", "en": "From Bayahibe hotels, a round-trip transfer is added, already included in the total. It picks you up at your hotel and takes you back at the end.", "fr": "Depuis les hôtels de Bayahibe, un transport aller-retour est ajouté, déjà inclus dans le total. Il vous prend à votre hôtel et vous y ramène à la fin.", "pt": "Dos hotéis de Bayahibe, é adicionado um transporte de ida e volta, já incluído no total. Ele busca você no hotel e leva de volta no final.", "it": "Dagli hotel di Bayahibe si aggiunge un trasporto di andata e ritorno, già incluso nel totale. Ti viene a prendere in hotel e alla fine ti riporta indietro.", "de": "Ab den Hotels in Bayahibe kommt ein Hin- und Rücktransfer hinzu, der bereits im Gesamtbetrag enthalten ist. Er holt Sie am Hotel ab und bringt Sie am Ende zurück."};
 export const taxiStop=x=>{
- if(x.tour==="Samaná"&&x.origin==="Bayahibe"&&!jetMeeting(x))return {line:rideText[x.lang]||rideText.es};
+ if(x.tour==="Samaná"&&x.origin==="Bayahibe"&&!jetMeeting(x)&&!String(x.pickup||"").startsWith("Muelle"))return {line:rideText[x.lang]||rideText.es};
  const meets=["Isla Catalina","Santo Domingo"].includes(x.tour);
  if(!meets&&!["Isla Saona","Saona Vip 4 playas"].includes(x.tour)||x.origin!=="Bayahibe"||String(x.pickup||"").startsWith("Muelle"))return null;
  const l=Object.hasOwn(taxiText,x.lang||"")?x.lang:"es",line=taxiText[l][meets?0:1];
