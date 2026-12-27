@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-27T12:19:28-04:00
+- Fecha: 2026-12-27T12:27:06-04:00
 - Rama: main
-- Último commit base verificado: `c5230d46c1d83382ed8122b3245222f44c1638c4` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Redes: al actualizar un video, la versión vieja se borra siempre (almacén y descargas de GitHub); tope de material creado de 45 a 150 MB.
+- Último commit base verificado: `abcb998638c3d99d89a8a7357428d8e66e0dfd9f` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Santo Domingo desde Bayahíbe con su propia página (`/santo-domingo-desde-bayahibe`) y como opción en la misma tarjeta del inicio; precio y taxi sin cambios.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/workflows/videos.yml, supabase/SOCIAL.md, supabase/migrations/20261227180000_beditours_redes_borrar_reemplazados.sql
-- Avances anteriores: Redes: aviso por Telegram cuando una publicación de Facebook o Instagram no sale, con cuál, cuándo y el motivo; el menú de redes del bot y el panel muestran la… | Isla Saona VIP por lugar de salida: `/saona-vip-4-playas` (Punta Cana), `/saona-vip-desde-bayahibe` y `/saona-vip-desde-santo-domingo` (US$145/US$70, mínimo 6… | Nueva salida: Isla Catalina desde Santo Domingo (`/isla-catalina-desde-santo-domingo`), con las reglas de Saona desde Santo Domingo; enlaces cruzados entre las…
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/embudo.ts, .github/beditours-notifications/ia.ts, .github/beditours-notifications/operations.ts, .github/beditours-notifications/visitas.ts, control.js, de/guia-que-ver-en-santo-domingo.html, de/index.html, de/santo-domingo.html, en/guia-que-ver-en-santo-domingo.html, en/index.html, en/santo-domingo.html, fr/guia-que-ver-en-santo-domingo.html, fr/index.html, fr/santo-domingo.html, … y 28 más
+- Avances anteriores: Redes: al actualizar un video, la versión vieja se borra siempre (almacén y descargas de GitHub); tope de material creado de 45 a 150 MB. | Redes: aviso por Telegram cuando una publicación de Facebook o Instagram no sale, con cuál, cuándo y el motivo; el menú de redes del bot y el panel muestran la… | Isla Saona VIP por lugar de salida: `/saona-vip-4-playas` (Punta Cana), `/saona-vip-desde-bayahibe` y `/saona-vip-desde-santo-domingo` (US$145/US$70, mínimo 6…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

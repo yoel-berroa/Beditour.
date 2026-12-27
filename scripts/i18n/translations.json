@@ -6041,13 +6041,6 @@
       "it": "Dopo gli acquisti risaliremo a bordo per il viaggio di ritorno agli hotel di Punta Cana.",
       "de": "Nach dem Einkaufsbummel steigen wir wieder ein und fahren zu den Hotels in Punta Cana zurück."
     },
-    "Santo Domingo desde Punta Cana o Bayahibe. Descubre Los Tres Ojos, el Malecón y la Zona Colonial en 17 etapas. Consulta fotos, precios y disponibilidad.": {
-      "en": "Explore Santo Domingo from Punta Cana or Bayahibe. See Los Tres Ojos, the waterfront and the Colonial Zone in 17 stages. View photos, prices and availability.",
-      "fr": "Découvrez Saint-Domingue en 17 étapes depuis Punta Cana ou Bayahibe, de Los Tres Ojos à la zone coloniale via le Malecón. Photos, tarifs et disponibilités.",
-      "pt": "Santo Domingo em 17 etapas saindo de Punta Cana ou Bayahibe. Conheça Los Tres Ojos, o Malecón e a Zona Colonial. Veja fotos, preços e disponibilidade.",
-      "it": "Santo Domingo in 17 tappe da Punta Cana o Bayahibe. Scopri Los Tres Ojos, il lungomare e la Zona Coloniale. Consulta foto, prezzi e disponibilità.",
-      "de": "Santo Domingo in 17 Etappen ab Punta Cana oder Bayahibe. Entdecke Los Tres Ojos, die Uferpromenade und das Kolonialviertel. Fotos, Preise und Termine."
-    },
     "Parque Nacional Los Tres Ojos · 1/6": {
       "en": "Los Tres Ojos National Park · 1/6",
       "fr": "Parc national Los Tres Ojos · 1/6",
@@ -15801,12 +15794,110 @@
       "it": "Nella classica e nella VIP i bambini da 0 a 3 anni non pagano. Se alloggi a Bayahíbe, si aggiungono US$30 per il taxi fino al molo per ogni gruppo di massimo 10 passeggeri paganti. Partono anche da Santo Domingo, con prelievo e un minimo di 6 passeggeri paganti: US$95 per adulto nella classica e US$145 nella VIP.",
       "de": "Bei der klassischen und der VIP-Tour fahren Kinder von 0 bis 3 Jahren gratis mit. Wohnst du in Bayahíbe, kommen 30 US$ für das Taxi zum Anleger je Gruppe von bis zu 10 zahlenden Gästen dazu. Beide Touren starten auch in Santo Domingo, mit Abholung und ab 6 zahlenden Gästen: 95 US$ pro Erwachsenem bei der klassischen und 145 US$ bei der VIP-Tour."
     },
-    "REPÚBLICA DOMINICANA · 25 EXPERIENCIAS": {
-      "en": "DOMINICAN REPUBLIC · 25 EXPERIENCES",
-      "fr": "RÉPUBLIQUE DOMINICAINE · 25 EXPÉRIENCES",
-      "pt": "REPÚBLICA DOMINICANA · 25 EXPERIÊNCIAS",
-      "it": "REPUBBLICA DOMINICANA · 25 ESPERIENZE",
-      "de": "DOMINIKANISCHE REPUBLIK · 25 ERLEBNISSE"
+    "Santo Domingo desde Bayahíbe: Zona Colonial y Los Tres Ojos": {
+      "en": "Santo Domingo from Bayahíbe: Colonial Zone and Los Tres Ojos",
+      "fr": "Santo Domingo depuis Bayahíbe : zone coloniale et Los Tres Ojos",
+      "pt": "Santo Domingo saindo de Bayahíbe: Zona Colonial e Los Tres Ojos",
+      "it": "Santo Domingo da Bayahíbe: Zona Coloniale e Los Tres Ojos",
+      "de": "Santo Domingo ab Bayahíbe: Kolonialzone und Los Tres Ojos"
+    },
+    "Santo Domingo desde Bayahíbe: Zona Colonial y Los Tres Ojos | Beditours": {
+      "en": "Santo Domingo from Bayahíbe: Colonial Zone and Los Tres Ojos | Beditours",
+      "fr": "Santo Domingo depuis Bayahíbe : zone coloniale et Los Tres Ojos | Beditours",
+      "pt": "Santo Domingo saindo de Bayahíbe: Zona Colonial e Los Tres Ojos | Beditours",
+      "it": "Santo Domingo da Bayahíbe: Zona Coloniale e Los Tres Ojos | Beditours",
+      "de": "Santo Domingo ab Bayahíbe: Kolonialzone und Los Tres Ojos | Beditours"
+    },
+    "Santo Domingo: Zona Colonial y Los Tres Ojos": {
+      "en": "Santo Domingo: Colonial Zone and Los Tres Ojos",
+      "fr": "Santo Domingo : zone coloniale et Los Tres Ojos",
+      "pt": "Santo Domingo: Zona Colonial e Los Tres Ojos",
+      "it": "Santo Domingo: Zona Coloniale e Los Tres Ojos",
+      "de": "Santo Domingo: Kolonialzone und Los Tres Ojos"
+    },
+    "Santo Domingo desde Punta Cana. Descubre Los Tres Ojos, el Malecón y la Zona Colonial en 17 etapas. Consulta fotos, precios y disponibilidad.": {
+      "en": "Explore Santo Domingo from Punta Cana. See Los Tres Ojos, the waterfront and the Colonial Zone in 17 stages. View photos, prices and availability.",
+      "fr": "Découvrez Saint-Domingue en 17 étapes depuis Punta Cana, de Los Tres Ojos à la zone coloniale via le Malecón. Photos, tarifs et disponibilités.",
+      "pt": "Santo Domingo em 17 etapas saindo de Punta Cana. Conheça Los Tres Ojos, o Malecón e a Zona Colonial. Veja fotos, preços e disponibilidade.",
+      "it": "Santo Domingo in 17 tappe da Punta Cana. Scopri Los Tres Ojos, il lungomare e la Zona Coloniale. Consulta foto, prezzi e disponibilità.",
+      "de": "Santo Domingo in 17 Etappen ab Punta Cana. Entdecke Los Tres Ojos, die Uferpromenade und das Kolonialviertel. Fotos, Preise und Termine."
+    },
+    "Santo Domingo desde Punta Cana": {
+      "en": "Santo Domingo from Punta Cana",
+      "fr": "Saint-Domingue depuis Punta Cana",
+      "pt": "Santo Domingo saindo de Punta Cana",
+      "it": "Santo Domingo da Punta Cana",
+      "de": "Santo Domingo ab Punta Cana"
+    },
+    "Santo Domingo desde Bayahíbe": {
+      "en": "Santo Domingo from Bayahíbe",
+      "fr": "Saint-Domingue depuis Bayahíbe",
+      "pt": "Santo Domingo saindo de Bayahíbe",
+      "it": "Santo Domingo da Bayahíbe",
+      "de": "Santo Domingo ab Bayahíbe"
+    },
+    "Explora la historia, la arquitectura y el patrimonio de la capital. Sales desde Punta Cana o Bayahíbe.": {
+      "en": "Explore the history, architecture and heritage of the capital. Departures from Punta Cana or Bayahíbe.",
+      "fr": "Explorez l’histoire, l’architecture et le patrimoine de la capitale. Départs de Punta Cana ou Bayahíbe.",
+      "pt": "Explore a história, a arquitetura e o patrimônio da capital. Saídas de Punta Cana ou Bayahíbe.",
+      "it": "Esplora la storia, l’architettura e il patrimonio della capitale. Partenze da Punta Cana o Bayahíbe.",
+      "de": "Entdecken Sie Geschichte, Architektur und Erbe der Hauptstadt. Abfahrt ab Punta Cana oder Bayahíbe."
+    },
+    "Santo Domingo desde Bayahíbe: Los Tres Ojos, el Malecón y la Zona Colonial, con almuerzo y entradas. Taxi de tu hotel al punto de encuentro. Desde US$65 por adulto.": {
+      "en": "Santo Domingo from Bayahíbe: Los Tres Ojos, the waterfront and the Colonial Zone, with lunch and entrance fees. Taxi from your hotel to the meeting point. From US$65 per adult.",
+      "fr": "Saint-Domingue depuis Bayahíbe : Los Tres Ojos, le Malecón et la zone coloniale, avec déjeuner et entrées. Taxi de votre hôtel au point de rencontre. Dès US$65 par adulte.",
+      "pt": "Santo Domingo saindo de Bayahíbe: Los Tres Ojos, o Malecón e a Zona Colonial, com almoço e ingressos. Táxi do hotel ao ponto de encontro. A partir de US$65 por adulto.",
+      "it": "Santo Domingo da Bayahíbe: Los Tres Ojos, il lungomare e la Zona Coloniale, con pranzo e ingressi. Taxi dal tuo hotel al punto di incontro. Da US$65 per adulto.",
+      "de": "Santo Domingo ab Bayahíbe: Los Tres Ojos, Uferpromenade und Kolonialzone, mit Mittagessen und Eintritten. Taxi vom Hotel zum Treffpunkt. Ab US$65 pro Erwachsenem."
+    },
+    "Sal desde tu hotel de Bayahíbe y descubre la historia, la arquitectura y el patrimonio de la capital dominicana.": {
+      "en": "Leave from your Bayahíbe hotel and discover the history, architecture and heritage of the Dominican capital.",
+      "fr": "Partez de votre hôtel de Bayahíbe et découvrez l’histoire, l’architecture et le patrimoine de la capitale dominicaine.",
+      "pt": "Saia do seu hotel em Bayahíbe e descubra a história, a arquitetura e o patrimônio da capital dominicana.",
+      "it": "Parti dal tuo hotel di Bayahíbe e scopri la storia, l’architettura e il patrimonio della capitale dominicana.",
+      "de": "Starten Sie an Ihrem Hotel in Bayahíbe und entdecken Sie Geschichte, Architektur und Erbe der dominikanischen Hauptstadt."
+    },
+    "Salimos todos los días.": {
+      "en": "We leave every day.",
+      "fr": "Départs tous les jours.",
+      "pt": "Saímos todos os dias.",
+      "it": "Partiamo tutti i giorni.",
+      "de": "Abfahrt täglich."
+    },
+    "Un taxi te recoge en tu hotel de Bayahíbe y te lleva al cruce de Benerito, donde te reúnes con nosotros para ir a Santo Domingo.": {
+      "en": "A taxi picks you up at your Bayahíbe hotel and takes you to the Benerito junction, where you join us to go to Santo Domingo.",
+      "fr": "Un taxi vient vous chercher à votre hôtel de Bayahíbe et vous conduit au carrefour de Benerito, où vous nous rejoignez pour aller à Saint-Domingue.",
+      "pt": "Um táxi busca você no hotel em Bayahíbe e leva ao cruzamento de Benerito, onde você se reúne conosco para ir a Santo Domingo.",
+      "it": "Un taxi ti viene a prendere nel tuo hotel di Bayahíbe e ti porta all’incrocio di Benerito, dove ti unisci a noi per andare a Santo Domingo.",
+      "de": "Ein Taxi holt Sie an Ihrem Hotel in Bayahíbe ab und bringt Sie zur Kreuzung von Benerito, wo Sie uns für die Fahrt nach Santo Domingo treffen."
+    },
+    "Al terminar las compras volvemos por carretera al punto de encuentro y, desde allí, el taxi te lleva a tu hotel de Bayahíbe.": {
+      "en": "After shopping we drive back to the meeting point and, from there, the taxi takes you to your Bayahíbe hotel.",
+      "fr": "Après les achats, nous revenons par la route au point de rencontre et, de là, le taxi vous ramène à votre hôtel de Bayahíbe.",
+      "pt": "Após as compras voltamos por estrada ao ponto de encontro e, de lá, o táxi leva você ao hotel em Bayahíbe.",
+      "it": "Dopo gli acquisti torniamo su strada al punto di incontro e, da lì, il taxi ti porta al tuo hotel di Bayahíbe.",
+      "de": "Nach dem Einkauf fahren wir zum Treffpunkt zurück, von dort bringt Sie das Taxi zu Ihrem Hotel in Bayahíbe."
+    },
+    "Se agrega un taxi de ida y vuelta hasta el cruce de Benerito, donde te reúnes con nosotros para ir a Santo Domingo. Cuesta US$40 por cada grupo de hasta 10 pasajeros de pago y ya sale sumado en el total.": {
+      "en": "A round-trip taxi is added to the Benerito junction, where you join us to go to Santo Domingo. It costs US$40 per group of up to 10 paying passengers and is already included in the total.",
+      "fr": "Un taxi aller-retour est ajouté jusqu’au carrefour de Benerito, où vous nous rejoignez pour aller à Saint-Domingue. Il coûte US$40 par groupe de 10 passagers payants maximum et est déjà compris dans le total.",
+      "pt": "Acrescenta-se um táxi de ida e volta até o cruzamento de Benerito, onde você se reúne conosco para ir a Santo Domingo. Custa US$40 por grupo de até 10 passageiros pagantes e já aparece somado no total.",
+      "it": "Si aggiunge un taxi andata e ritorno fino all’incrocio di Benerito, dove ti unisci a noi per andare a Santo Domingo. Costa US$40 per ogni gruppo fino a 10 passeggeri paganti ed è già incluso nel totale.",
+      "de": "Hinzu kommt ein Taxi hin und zurück zur Kreuzung von Benerito, wo Sie uns für die Fahrt nach Santo Domingo treffen. Es kostet US$40 je Gruppe bis 10 zahlende Personen und ist bereits im Gesamtpreis enthalten."
+    },
+    "¿Cómo llego de mi hotel en Bayahíbe a la excursión a Santo Domingo?": {
+      "en": "How do I get from my Bayahíbe hotel to the Santo Domingo excursion?",
+      "fr": "Comment aller de mon hôtel de Bayahíbe à l’excursion à Saint-Domingue ?",
+      "pt": "Como vou do meu hotel em Bayahíbe ao passeio a Santo Domingo?",
+      "it": "Come arrivo dal mio hotel di Bayahíbe all’escursione a Santo Domingo?",
+      "de": "Wie komme ich von meinem Hotel in Bayahíbe zum Ausflug nach Santo Domingo?"
+    },
+    "REPÚBLICA DOMINICANA · 26 EXPERIENCIAS": {
+      "en": "DOMINICAN REPUBLIC · 26 EXPERIENCES",
+      "fr": "RÉPUBLIQUE DOMINICAINE · 26 EXPÉRIENCES",
+      "pt": "REPÚBLICA DOMINICANA · 26 EXPERIÊNCIAS",
+      "it": "REPUBBLICA DOMINICANA · 26 ESPERIENZE",
+      "de": "DOMINIKANISCHE REPUBLIK · 26 ERLEBNISSE"
     }
   },
   "dynamic": {

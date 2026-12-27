@@ -73,6 +73,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `salidas.css` — Estilo de salida y calendario
 - `salidas.js` — Lugar de salida y calendario del formulario
 - `samana.html` — Samaná desde Punta Cana: Cayo Levantado y El Limón | Beditours
+- `santo-domingo-desde-bayahibe.html` — Santo Domingo desde Bayahíbe: Zona Colonial y Los Tres Ojos | Beditours
 - `santo-domingo.html` — Santo Domingo desde Punta Cana: Zona Colonial y Los Tres Ojos | Beditours
 - `saona-vip-4-playas.html` — Isla Saona VIP desde Punta Cana: 4 playas y snorkeling | Beditours
 - `saona-vip-desde-bayahibe.html` — Isla Saona VIP desde Bayahíbe: 4 playas y snorkeling | Beditours

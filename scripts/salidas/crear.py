@@ -1,6 +1,6 @@
 """Crea las páginas por lugar de salida a partir de la ficha principal (español).
 Uso: python3 scripts/salidas/crear.py && python3 scripts/i18n/build.py
-Si cambias isla-saona.html, isla-catalina.html o saona-vip-4-playas.html, vuelve a ejecutarlo. Las reglas (precio, taxi, mínimo) son las del
+Si cambias isla-saona.html, isla-catalina.html, saona-vip-4-playas.html o santo-domingo.html, vuelve a ejecutarlo. Las reglas (precio, taxi, mínimo) son las del
 cotizador de la ficha y las comprueba el servidor: aquí solo se explican. La reserva se guarda como la misma excursión."""
 import re,json,html
 from pathlib import Path
@@ -53,6 +53,13 @@ P={
  ida=('Taxi al muelle de Bayahíbe','Un taxi te recoge en tu hotel de Bayahíbe y te lleva al muelle. Si lo prefieres, puedes llegar por tu cuenta.'),vuelta=('Regreso a tu hotel','Al llegar al muelle, el taxi te lleva de vuelta a tu hotel.'),
  faq=[['¿Cómo llego de mi hotel en Bayahíbe al muelle?','Se agrega un taxi de ida y vuelta. Cuesta US$30 por cada grupo de hasta 10 pasajeros de pago y ya sale sumado en el total.'],OWN],quita=['¿Los niños pagan?','¿Cuánto dura el viaje por carretera de Punta Cana a Bayahíbe?'],
  cambios=[('<a href="/isla-saona">','<a href="/isla-saona-desde-bayahibe">'),('<li>Traslado de ida y vuelta al hotel y paseo en embarcación.</li>','<li>Paseo en embarcación. El taxi entre tu hotel y el muelle se suma al total.</li>')]),
+'santo-domingo-desde-bayahibe':dict(base='santo-domingo',origen='Bayahibe',ver='Bayahíbe',otras=[('santo-domingo','Punta Cana')],
+ h1='Santo Domingo desde Bayahíbe: Zona Colonial y Los Tres Ojos',adulto=65,nino=45,cuantos=2,foto='santo-domingo/recorrido-34',alt='Alcázar de Colón',
+ desc='Santo Domingo desde Bayahíbe: Los Tres Ojos, el Malecón y la Zona Colonial, con almuerzo y entradas. Taxi de tu hotel al punto de encuentro. Desde US$65 por adulto.',
+ intro='Sal desde tu hotel de Bayahíbe y descubre la historia, la arquitectura y el patrimonio de la capital dominicana.',
+ reglas=[NINOS,'Un taxi de ida y vuelta te lleva de tu hotel al cruce de Benerito, donde te reúnes con nosotros. Se suman US$40 por cada grupo de hasta 10 pasajeros de pago.','Salimos todos los días.'],
+ ida=('Taxi al punto de encuentro','Un taxi te recoge en tu hotel de Bayahíbe y te lleva al cruce de Benerito, donde te reúnes con nosotros para ir a Santo Domingo.'),vuelta=('Regreso a tu hotel','Al terminar las compras volvemos por carretera al punto de encuentro y, desde allí, el taxi te lleva a tu hotel de Bayahíbe.'),
+ faq=[['¿Cómo llego de mi hotel en Bayahíbe a la excursión a Santo Domingo?','Se agrega un taxi de ida y vuelta hasta el cruce de Benerito, donde te reúnes con nosotros para ir a Santo Domingo. Cuesta US$40 por cada grupo de hasta 10 pasajeros de pago y ya sale sumado en el total.']],quita=['¿Cuánto dura el viaje de Punta Cana a Santo Domingo?']),
 }
 def uno(t,a,b,f):
  assert t.count(a)==1,(f,t.count(a),a[:90]);return t.replace(a,b)
