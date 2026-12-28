@@ -1,11 +1,11 @@
 # Videos explicativos por crear (español)
 
-Orden del propietario, 28-dic-2026: crear los de todas las excursiones que faltan, una versión por cada lugar de salida, y poner cada uno en su página. Una excursión por día, en este orden. Al terminar cada video, cambiar su casilla y anotar la clave y el enlace.
+Orden del propietario, 28-dic-2026: crear los de todas las excursiones que faltan, una versión por cada lugar de salida, y poner cada uno en su página. En este orden. Cada video se guarda en la rama `videos-youtube` y se le envía por el chat para que lo evalúe; se sube después de su visto bueno, respetando el tope de YouTube. Al terminar cada video, cambiar su casilla y anotar la clave y el enlace.
 
 1. Saona VIP
-   - [ ] Punta Cana · `saona-vip-4-playas`
-   - [ ] Bayahíbe · `saona-vip-desde-bayahibe`
-   - [ ] Santo Domingo · `saona-vip-desde-santo-domingo`
+   - [ ] Punta Cana · `saona-vip-4-playas` — hecho, en la rama `videos-youtube` (`Isla-Saona-VIP-desde-Punta-Cana.mp4`); espera que el propietario lo evalúe antes de subirlo
+   - [ ] Bayahíbe · `saona-vip-desde-bayahibe` — hecho, en la rama `videos-youtube` (`Isla-Saona-VIP-desde-Bayahibe.mp4`); espera que el propietario lo evalúe antes de subirlo
+   - [ ] Santo Domingo · `saona-vip-desde-santo-domingo` — hecho, en la rama `videos-youtube` (`Isla-Saona-VIP-desde-Santo-Domingo.mp4`); espera que el propietario lo evalúe antes de subirlo
 2. Isla Catalina
    - [ ] Punta Cana · `isla-catalina`
    - [ ] Bayahíbe · `isla-catalina-desde-bayahibe`

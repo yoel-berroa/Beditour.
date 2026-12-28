@@ -179,6 +179,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/explicativos/escena-parque.js` — Lienzo horizontal 1920x1080
 - `scripts/video/explicativos/escena-punta-cana.js` — Lienzo horizontal 1920x1080
 - `scripts/video/explicativos/escena-santo-domingo.js` — Lienzo horizontal 1920x1080
+- `scripts/video/explicativos/escena-vip-dibujos.js` — Isla Saona VIP: mapa de la isla con sus paradas y ruta de once puntos
 - `scripts/video/explicativos/guiones/buggy_es.py` — Buggy VIP en Bávaro Adventure Park.
 - `scripts/video/explicativos/guiones/caballo_es.py` — Paseo a caballo en Bávaro Adventure Park.
 - `scripts/video/explicativos/guiones/catamaran_es.py` — Catamarán privado en Punta Cana (Adventure Explorer).
@@ -193,6 +194,9 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/explicativos/guiones/saona_bayahibe_en.py` — Isla Saona desde Bayahíbe, en inglés
 - `scripts/video/explicativos/guiones/saona_punta_cana_en.py` — Isla Saona desde Punta Cana, en inglés
 - `scripts/video/explicativos/guiones/saona_santo_domingo_en.py` — Isla Saona desde Santo Domingo, en inglés
+- `scripts/video/explicativos/guiones/saona_vip_bayahibe_es.py` — Isla Saona VIP desde bayahibe.
+- `scripts/video/explicativos/guiones/saona_vip_punta_cana_es.py` — Isla Saona VIP desde punta-cana.
+- `scripts/video/explicativos/guiones/saona_vip_santo_domingo_es.py` — Isla Saona VIP desde santo-domingo.
 - `scripts/video/explicativos/guiones/zipline_es.py` — Zip line en Punta Cana (Bávaro Adventure Park)
 - `scripts/video/explicativos/hacer.sh` — Video completo
 - `scripts/video/explicativos/noche_base.py` — Partes comunes de las dos experiencias de noche del parque.
@@ -200,6 +204,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/explicativos/parque_base.py` — Partes comunes de los videos de Bávaro Adventure Park
 - `scripts/video/explicativos/portada.py` — Portada del video (1280×720 para YouTube y webp para la página).
 - `scripts/video/explicativos/render.py` — Uso
+- `scripts/video/explicativos/saona_vip_base.py` — Isla Saona VIP: guion común de las tres salidas
 - `scripts/video/explicativos/ver.py` — Fotogramas sueltos en una lámina
 - `scripts/video/guias.json`
 - `scripts/video/guiones.py` — Guiones de los videos: excursiones y preguntas frecuentes

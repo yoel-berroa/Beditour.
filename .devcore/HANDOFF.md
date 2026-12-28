@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-28T08:43:30-04:00
+- Fecha: 2026-12-28T09:37:36-04:00
 - Rama: main
-- Último commit base verificado: `50a05ba9ac7d3b5300788d421edd9762a2e6ac05` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Videos explicativos: orden del propietario de crear los 14 que faltan en español (ocho excursiones, uno por lugar de salida) y ponerlos en su página. Lista y orden en `scripts/video/explicativos/PENDIENTES.md`; los hace una tarea programada, una excursión por día.
+- Último commit base verificado: `37cbfb1f39e31c5c98ba2d8ca8ac743b39b70aa2` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Isla Saona VIP: hechos los tres videos explicativos en español (Punta Cana, Bayahíbe y Santo Domingo), con mapa animado propio de las paradas. En la rama `videos-youtube`, a la espera de que el propietario los evalúe; sin subir ni poner en la página.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, scripts/video/explicativos/LEEME.md, scripts/video/explicativos/PENDIENTES.md, scripts/video/explicativos/ver.py
-- Avances anteriores: Guía del día publicada desde la cola: Mejor época para ir a Punta Cana, mes a mes y según la excursión (/guia-mejor-epoca-para-ir-a-punta-cana). Búsqueda elegi… | Guías de la semana: siete en la cola, en seis idiomas y con guion de video (28-dic a 3-ene). Búsquedas elegidas: «best time to visit punta cana», «dune buggy p… | Delfines: hechos los tres videos explicativos en español (Funtastic, Explorer y Royal Excellence), con dibujos propios de cada actividad, sin precios ni horas…
+- Archivos modificados: .devcore/CHANGELOG.md, scripts/video/explicativos/PENDIENTES.md, assets/saona-vip/video-bayahibe-es.webp, assets/saona-vip/video-punta-cana-es.webp, assets/saona-vip/video-santo-domingo-es.webp
+- Avances anteriores: Videos explicativos: orden del propietario de crear los 14 que faltan en español (ocho excursiones, uno por lugar de salida) y ponerlos en su página. Lista y o… | Guía del día publicada desde la cola: Mejor época para ir a Punta Cana, mes a mes y según la excursión (/guia-mejor-epoca-para-ir-a-punta-cana). Búsqueda elegi… | Guías de la semana: siete en la cola, en seis idiomas y con guion de video (28-dic a 3-ene). Búsquedas elegidas: «best time to visit punta cana», «dune buggy p…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
