@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-28T01:19:38-04:00
+- Fecha: 2026-12-28T02:00:11-04:00
 - Rama: main
-- Último commit base verificado: `ace3f6cc92e5161c4914f6c895fc3f96c71d7539` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Paseo a caballo: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/wmG4rxEoYDU, con subtítulos) y en /paseo-a-caballo-punta-cana.
+- Último commit base verificado: `8cb5d6e541066d4cf8575d33e92c8ce86d844119` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Videos del parque: hechos y revisados los ocho que faltaban en español. Publicados buggy, Polaris y caballo; Sacred River, Full Access, Polaris de noche, Sacred River de noche y catamarán esperan a que YouTube deje subir (el canal tiene un tope diario propio, `uploadLimitExceeded` tras 8 subidas en unas 3 horas; es aparte del límite de la API). Sus datos están en `bt_social.youtube_videos` y los archivos en la rama `videos-youtube`: no borrarla hasta terminar.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, paseo-a-caballo-punta-cana.html, scripts/parque/videos.py, assets/parque/video-caballo-es.webp
-- Avances anteriores: Polaris VIP: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página.… | Buggy VIP: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. E… | Zip line en Punta Cana (solo español): video explicativo de Bedi con mapa animado del circuito, turnos y combos, https://youtu.be/O2JfFNRxpbg. Lo pone `scripts…
+- Archivos modificados: .devcore/CHANGELOG.md, scripts/video/explicativos/LEEME.md, assets/parque/video-catamaran-es.webp, assets/parque/video-full-es.webp, assets/parque/video-polaris-noche-es.webp, assets/parque/video-rio-noche-es.webp, assets/parque/video-rios-es.webp
+- Avances anteriores: Paseo a caballo: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su pág… | Polaris VIP: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página.… | Buggy VIP: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. E…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

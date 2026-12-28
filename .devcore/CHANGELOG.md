@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-28 · Videos del parque: hechos y revisados los ocho que faltaban en español. Publicados buggy, Polaris y caballo; Sacred River, Full Access, Polaris de noche, Sacred River de noche y catamarán esperan a que YouTube deje subir (el canal tiene un tope diario propio, `uploadLimitExceeded` tras 8 subidas en unas 3 horas; es aparte del límite de la API). Sus datos están en `bt_social.youtube_videos` y los archivos en la rama `videos-youtube`: no borrarla hasta terminar.
 - 2026-12-28 · Paseo a caballo: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/wmG4rxEoYDU, con subtítulos) y en /paseo-a-caballo-punta-cana.
 - 2026-12-28 · Polaris VIP: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/CDTg00crQY8, con subtítulos) y en /polaris-punta-cana.
 - 2026-12-28 · Buggy VIP: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/asEGWz7jDVw, con subtítulos) y en /buggy-vip-punta-cana.
