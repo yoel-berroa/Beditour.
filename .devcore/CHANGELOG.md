@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-28 · Videos explicativos: el propietario aprobó los 14 (Saona VIP, Catalina, Samaná, Santo Domingo, buggy, jet ski, lancha y barco). Suben a YouTube en dos noches, 30 y 31 de diciembre, siete por noche.
 - 2026-12-28 · Lancha y barco privados: snorkeling incluido (en Catuano si eligen Saona, con parada en la piscina natural; en los arrecifes de coral si eligen Catalina), en las fichas, preguntas frecuentes, guías, texto semanal de Google Maps y guion de sus videos. Samaná desde Bayahíbe: la ficha explica que el transporte lleva primero a Punta Cana y de ahí salen juntos a Cañitas. Seis idiomas.
 - 2026-12-28 · Videos explicativos: hechos los 11 que faltaban en español (Catalina ×3, Santo Domingo ×2, Samaná ×2, buggy a Macao, jet ski, lancha y barco privados), con mapas de ruta animados. En la rama `videos-youtube`, con portada, título, capítulos y subtítulos listos; esperan la evaluación del propietario. `scripts/salidas/video.py` los pone en su página al subirlos.
 - 2026-12-28 · Delfines por su cuenta: horas de check-in en el parque confirmadas por el propietario (8:30, 10:30 y 1:10 p. m.; antes la última decía 1:45). Ya no es una recomendación: «Tienes que estar en el parque a las…». Web en seis idiomas, formulario, correo, WhatsApp y bot. Sin cambios para quien se recoge en el hotel.
