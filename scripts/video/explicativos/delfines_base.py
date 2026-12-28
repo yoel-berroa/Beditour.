@@ -2,7 +2,7 @@
 from parque_base import E
 IDIOMA='es';ESCENA='parque';DIBUJOS='delfines';U={}
 A='assets/delfines/'
-DICHO=(('Dolphin Explorer','Dólfin Explórer'),('100 %','cien por ciento'))
+DICHO=(('Dolphin Explorer','Dólfin Explórer'),('100 %','cien por ciento'),('desde 1 año','desde un año'))
 def F(texto,*im,h=None):
  voz=texto
  for a,b in DICHO:voz=voz.replace(a,b)
@@ -24,7 +24,7 @@ def incluye(prog,dicho):return [
  E('acomp','¿Alguien solo quiere mirar?','Entrada de acompañante',5,F("¿Alguien de tu grupo solo quiere mirar? Puede ir como acompañante. Entra y observa, pero no participa con los delfines, ni en la exhibición de aves, ni en el beso con la foca.",'salto-grupo'))]
 LLEVAR=E('llevar','¿Qué debes llevar?','',5,F("Trae traje de baño, toalla y una muda de ropa seca. Y si usas protector solar, que sea biodegradable, para cuidar a los delfines y el mar.",'l:'),l=['Traje de baño','Toalla','Muda de ropa seca','Protector solar biodegradable'])
 SALUD="Y si tienes una condición de salud o una discapacidad, escríbenos antes de reservar."
-def quien_nada(foto):return E('quien','¿Quién puede ir?','',5,F("Aquí hay que saber nadar bien, con nivel intermedio o superior. Eso vale para niños y para adultos.",'l:'),F("Hay que medir al menos 1 metro. Y por seguridad, si estás embarazada, no puedes participar en este programa.",'l:'),F(SALUD,foto,h=('¿Una condición de salud?','Escríbenos antes')),l=['Saber nadar bien','Medir al menos 1 metro','No apto con embarazo'])
+def quien_nada(foto,agua):return E('quien','¿Quién puede ir?','',5,F("Aquí hay que saber nadar bien, con nivel intermedio o superior. Eso vale para niños y para adultos.",agua,h=('¿Quién puede ir?','Hay que saber nadar')),F("Hay que medir al menos 1 metro. Y por seguridad, si estás embarazada, no puedes participar en este programa.",'l:'),F(SALUD,foto,h=('¿Una condición de salud?','Escríbenos antes')),l=['Saber nadar bien','Medir al menos 1 metro','No apto con embarazo'])
 def final(cierre,t,*fotos):return [
  E('pago','¿Cómo se paga?','',5,F("¿Cómo pagas? En efectivo, el mismo día, cuando te recogemos o al llegar al parque. O en línea, con tarjeta o con PayPal, al momento de reservar.",'l:'),l=['Efectivo: el mismo día','Tarjeta: en línea, al reservar','PayPal: en línea, al reservar']),
  E('cambio','¿Y si algo cambia?','',5,F("Si tu horario no está disponible, te proponemos otro. Y si no te sirve, te devolvemos tu dinero.",fotos[0],h=('¿Y si no hay cupo?','Te proponemos otro horario')),F("Si cambias de planes, también te lo devolvemos, siempre que nos avises al menos 24 horas antes.",fotos[1],h=('¿Y si cambias de planes?','Avisa 24 horas antes')),F("Y si tenemos que cancelar por mal tiempo, cambiamos la fecha. Si no puedes, te devolvemos el 100 % de tu dinero.",fotos[0],h=('¿Y si hace mal tiempo?','Otra fecha o tu dinero'))),
