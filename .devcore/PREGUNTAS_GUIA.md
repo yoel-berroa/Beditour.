@@ -14,6 +14,8 @@ Si hay un tema con la fecha de hoy, es el artículo de hoy: va antes que el orde
 
 ## Respondidas
 
+- 2026-12-28 · Tiempos por carretera (para los videos): Punta Cana–La Romana, alrededor de 1 hora; Santo Domingo–La Romana, alrededor de 2 horas; hotel de Bayahíbe–cruce de Benerito, de 15 a 20 minutos; Benerito–La Romana, unos 20 minutos.
+- 2026-12-28 · Samaná desde Bayahíbe: el transporte recoge en el hotel de Bayahíbe y lleva a Punta Cana (alrededor de 1 hora); ahí se reúnen con el grupo y salen juntos al muelle de Cañitas. A la vuelta, igual.
 - 2026-12-28 · Buggy a Playa Macao, horas de los 3 turnos: ya están publicadas en la ficha `/buggy` (recogida según hotel y llegada al rancho). Usar siempre las de la ficha.
 - 2026-12-26 · Bávaro Adventure Park: nueve fichas nuevas (`-punta-cana`) que entran en la rotación de guías como las demás excursiones. Se pueden usar sus fotos (`assets/parque/`); el parque dio permiso. Los datos, precios y combos salen de cada ficha.
 - 2026-12-26 · Adventure Park: buggy y Polaris nunca van juntos en un combo. Full Access: buggy o Polaris, zip line, caballo y Sacred River con Jungle River; primer o segundo turno. Los paquetes con catamarán y el catamarán privado salen solo por la mañana.
