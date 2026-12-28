@@ -74,7 +74,7 @@ def uno(t,a,b,f):
 def paso(ver,otras):
  return f'<b>1.</b> Salida desde {ver}</h3><p class="bf-hint bf-salidas">¿Sales desde otro lugar? '+' · '.join(f'<a href="/{s}">{n}</a>' for s,n in otras)+'</p>'
 for slug,p in P.items():
- f=p['base'];t=re.sub(r'<!-- bt-i18n-(head|nav|review):start -->[\s\S]*?<!-- bt-i18n-\1:end -->','',(R/(f+'.html')).read_text());t=re.sub(r' (?:srcset|sizes)="[^"]*"','',t);cover=re.search(r'"primaryImageOfPage":\{"@type":"ImageObject","url":"https://beditours.com/([^"]+)"',t)[1];foto='assets/'+p['foto']+'.webp'
+ f=p['base'];t=re.sub(r'<!-- bt-i18n-(head|nav|review):start -->[\s\S]*?<!-- bt-i18n-\1:end -->','',(R/(f+'.html')).read_text());t=re.sub(r'<!-- bt-solo-es:start -->[\s\S]*?<!-- bt-solo-es:end -->','',t);t=re.sub(r' (?:srcset|sizes)="[^"]*"','',t);cover=re.search(r'"primaryImageOfPage":\{"@type":"ImageObject","url":"https://beditours.com/([^"]+)"',t)[1];foto='assets/'+p['foto']+'.webp'
  viejo=re.search(r'<h1[^>]*>(.*?)</h1>',t)[1];desc=re.search(r'<meta name="description" content="([^"]*)"',t)[1]
  # Portada: se intercambia con la de la ficha principal, que pasa a la galería.
  fig=re.search(r'<main[^>]*>(<figure.*?</figure>)',t,re.S)[1];w,h=Image.open(R/foto).size

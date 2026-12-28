@@ -251,13 +251,15 @@ def build_page(raw,path,lang):
   e.text=json.dumps(schema(json.loads(e.text),lang,path,title,desc),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
  out=html.tostring(doc,encoding='unicode',method='html',doctype='<!doctype html>')
  return add_chrome(out,path,lang),missing
+# Bloques que solo van en la página en español (p. ej. un video narrado en español).
+def sin_solo_es(raw):return re.sub(r'<!-- bt-solo-es:start -->[\s\S]*?<!-- bt-solo-es:end -->','',raw)
 def main():
  all_missing={}
  for path,p in PATHS.items():
   raw=clean_source(p.read_text())
   p.write_text(add_chrome(raw,path,'es'))
   for lang in LANGS[1:]:
-   new,missing=build_page(raw,path,lang)
+   new,missing=build_page(sin_solo_es(raw),path,lang)
    out=ROOT/lang/p.name;out.parent.mkdir(exist_ok=True)
    out.write_text(new)
    for key in missing:all_missing.setdefault(key,set()).add(p.name)
