@@ -26,7 +26,7 @@ S={
  ini=[E('hotel','Te recogemos en Santo Domingo','En tu hotel o dirección',0,F("Primero, te recogemos en tu hotel, o en tu dirección, en Santo Domingo. La hora exacta te la decimos después de reservar.",'d:hotel'),n=1),
   E('camino','Rumbo a Bayahíbe','2 horas aprox. por carretera',1,F("De ahí vamos por carretera hasta Bayahíbe. Son alrededor de dos horas.",'s:SD:BY'),F("Con recogida, el transporte de ida y vuelta está incluido, así que tú solo disfruta del camino.",'d:camino'),n=2)],
  fin=F("Y de ahí te llevamos de regreso a Santo Domingo: alrededor de dos horas más.",'s:BY:SD'),ft='De vuelta a Santo Domingo',muelle='Bayahíbe',
- extra=[E('grupo','¿Cuántas personas?','',10,F("Para recogerte en Santo Domingo, hace falta un mínimo de 6 pasajeros de pago. Los niños de 0 a 3 años no cuentan.",'l:'),F("¿Son menos de 6? Pueden ir por su cuenta hasta el muelle de Bayahíbe. Así reservas desde una sola persona.",'d:guia'),l=['Con recogida: mínimo 6','Por tu cuenta: desde 1 persona'])])}
+ extra=[E('grupo','¿Cuántas personas?','',10,F("Para recogerte en Santo Domingo, hace falta un mínimo de 6 pasajeros de pago. Los niños de 0 a 3 años no cuentan.",'l:'),F("¿Son menos de 6? Pueden ir por su cuenta hasta el muelle de Bayahíbe. Así reservas desde una sola persona.",A+'embarque.webp'),l=['Con recogida: mínimo 6','Por tu cuenta: desde 1 persona'])])}
 def guion(s):
  z=S[s];taxi=s=='bayahibe'
  V=dict(vip=1,cierre='¡Te espero en Saona!',dias='Lunes, miércoles y viernes',pista=[{'santo-domingo':'S. Domingo'}.get(s,'Hotel'),z['muelle'],'Catuano','Canto','Mano Juan','El Toro','Abanico','Manglares','Piscina',z['muelle'],{'santo-domingo':'S. Domingo'}.get(s,'Hotel')])

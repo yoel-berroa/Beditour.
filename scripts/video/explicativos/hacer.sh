@@ -14,7 +14,7 @@ for c in {os.path.dirname(v) for e in G for p in e['p'] for v in p[1] if v.start
   if n=='cenote-blue-lagoon.webp':i=i.crop((0,12,i.width,i.height-12))   # franja negra del original
   i.save(f'{sys.argv[2]}/{n[:-5]}.jpg',quality=93)
 P
-grep -q "v:piscina" "$A/guiones/$g.py" && { [ -f "$d/pis/0001.jpg" ] || ffmpeg -y -loglevel error -i "$W/assets/saona/originales/piscina-natural.mp4" -vf fps=30,scale=1280:-2 -q:v 3 "$d/pis/%04d.jpg"; } || true
+grep -q "v:piscina" "$A/guiones/$g.py" $(sed -n "s#^from \([a-z_]*_base\) import.*#$A/\1.py#p" "$A/guiones/$g.py" | sort -u) && { [ -f "$d/pis/0001.jpg" ] || ffmpeg -y -loglevel error -i "$W/assets/saona/originales/piscina-natural.mp4" -vf fps=30,scale=1280:-2 -q:v 3 "$d/pis/%04d.jpg"; } || true
 python3 "$A/armar.py" "$g" "$inf" "$d"
 [ "$5" = muestra ] && { python3 "$A/render.py" "$g" "$d" muestra;ffmpeg -y -loglevel error -pattern_type glob -i "$d/mu/*.jpg" -vf scale=400:-1,tile=6x7 -frames:v 1 "$d/hoja.jpg";exit; }
 rm -f "$d"/parte*.mp4;python3 "$A/render.py" "$g" "$d" 0 2 & a=$!;python3 "$A/render.py" "$g" "$d" 1 2;wait $a
