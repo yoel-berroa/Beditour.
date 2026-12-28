@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-28T02:51:55-04:00
+- Fecha: 2026-12-28T02:59:56-04:00
 - Rama: main
-- Último commit base verificado: `4d96539e8771f163aa6b67820345a324dd633dd7` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Delfines: «Voy al parque por mi cuenta» en el formulario (mismo precio, cualquier día y hora, sin los US$15 de Bayahibe; llegada recomendada 1 hora antes: 8:30, 10:30 y 1:45). Es una ruta más en `beditour_private.dolphin_routes`, con `own`; el mapa es un punto junto al parque, sin su ficha. Al cliente ya no se le dice el número de turno, solo la hora. Inicio: tarjeta «Elige tu programa». Títulos con lo que más se busca («nadar con delfines», «swim with dolphins»). El chofer no recibe a quien va por su cuenta.
+- Último commit base verificado: `ededfe117ada7812a035cf56ade80d1ff4066b86` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Favicon nuevo: la cara de Bedi con sombrero sobre el azul del logo (`icono.svg`, `favicon.ico`, `apple-touch-icon.png`, con ?v=2). Elegido por el propietario entre cuatro.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/test.mjs, assets/i18n/de/delfines.js, assets/i18n/en/delfines.js, assets/i18n/fr/delfines.js, assets/i18n/it/delfines.js, assets/i18n/pt/delfines.js, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, delfines-explorer-punta-cana.html, delfines-funtastic-punta-cana.html, delfines-punta-cana.html, delfines-royal-excellence-punta-cana.html, … y 17 más
-- Avances anteriores: Delfines: una página por programa (`/delfines-funtastic-punta-cana`, `/delfines-explorer-punta-cana`, `/delfines-royal-excellence-punta-cana`) en seis idiomas,… | Videos del parque: hechos y revisados los ocho que faltaban en español. Publicados buggy, Polaris y caballo; Sacred River, Full Access, Polaris de noche, Sacre… | Paseo a caballo: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su pág…
+- Archivos modificados: .devcore/CHANGELOG.md, admin-reservas.html, apple-touch-icon.png, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, confirmar.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, … y 257 más
+- Avances anteriores: Delfines: «Voy al parque por mi cuenta» en el formulario (mismo precio, cualquier día y hora, sin los US$15 de Bayahibe; llegada recomendada 1 hora antes: 8:30… | Delfines: una página por programa (`/delfines-funtastic-punta-cana`, `/delfines-explorer-punta-cana`, `/delfines-royal-excellence-punta-cana`) en seis idiomas,… | Videos del parque: hechos y revisados los ocho que faltaban en español. Publicados buggy, Polaris y caballo; Sacred River, Full Access, Polaris de noche, Sacre…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
