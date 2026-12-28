@@ -1,8 +1,8 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-28T02:50:57-04:00",
+  "updated_at": "2026-12-28T02:51:55-04:00",
   "rama": "main",
-  "baseline_commit": "d46b1af833c25d8507a1ac2b4044f80f1131776b",
+  "baseline_commit": "4d96539e8771f163aa6b67820345a324dd633dd7",
   "ultimo_avance": "Delfines: «Voy al parque por mi cuenta» en el formulario (mismo precio, cualquier día y hora, sin los US$15 de Bayahibe; llegada recomendada 1 hora antes: 8:30, 10:30 y 1:45). Es una ruta más en `beditour_private.dolphin_routes`, con `own`; el mapa es un punto junto al parque, sin su ficha. Al cliente ya no se le dice el número de turno, solo la hora. Inicio: tarjeta «Elige tu programa». Títulos con lo que más se busca («nadar con delfines», «swim with dolphins»). El chofer no recibe a quien va por su cuenta.",
   "archivos_modificados": [
     ".github/beditours-notifications/dispatcher.ts",

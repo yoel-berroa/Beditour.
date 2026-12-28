@@ -2,7 +2,7 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-28T02:50:57-04:00
+- Memoria: 2026-12-28T02:51:55-04:00
 - Último avance: Delfines: «Voy al parque por mi cuenta» en el formulario (mismo precio, cualquier día y hora, sin los US$15 de Bayahibe; llegada recomendada 1 hora antes: 8:30, 10:30 y 1:45). Es una ruta más en `beditour_private.dolphin_routes`, con `own`; el mapa es un punto junto al parque, sin su ficha. Al cliente ya no se le dice…
 - Avances anteriores (detalle en CHANGELOG.md):
   - 2026-12-28 · Delfines: una página por programa (`/delfines-funtastic-punta-cana`, `/delfines-explorer-punta-cana`, `/delfi…
@@ -11,7 +11,7 @@ Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español 
   - 2026-12-28 · Polaris VIP: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué inc…
   - 2026-12-28 · Buggy VIP: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué inclu…
   - 2026-12-28 · Zip line en Punta Cana (solo español): video explicativo de Bedi con mapa animado del circuito, turnos y comb…
-- Base Git comprobada: `d46b1af833c25d8507a1ac2b4044f80f1131776b` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `4d96539e8771f163aa6b67820345a324dd633dd7` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.

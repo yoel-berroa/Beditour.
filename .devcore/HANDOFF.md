@@ -1,7 +1,7 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-28T02:50:57-04:00
+- Fecha: 2026-12-28T02:51:55-04:00
 - Rama: main
-- Último commit base verificado: `d46b1af833c25d8507a1ac2b4044f80f1131776b` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `4d96539e8771f163aa6b67820345a324dd633dd7` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: Delfines: «Voy al parque por mi cuenta» en el formulario (mismo precio, cualquier día y hora, sin los US$15 de Bayahibe; llegada recomendada 1 hora antes: 8:30, 10:30 y 1:45). Es una ruta más en `beditour_private.dolphin_routes`, con `own`; el mapa es un punto junto al parque, sin su ficha. Al cliente ya no se le dice el número de turno, solo la hora. Inicio: tarjeta «Elige tu programa». Títulos con lo que más se busca («nadar con delfines», «swim with dolphins»). El chofer no recibe a quien va por su cuenta.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
