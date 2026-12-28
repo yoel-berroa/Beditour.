@@ -6,6 +6,7 @@ g=__import__(sys.argv[1]);os.chdir(sys.argv[2]);sys.argv=['x',*sys.argv[3:]]
 ESC=open(A+'/escena-'+getattr(g,'ESCENA',g.SALIDA[6:])+'.js').read()
 _d=A+'/escena-'+getattr(g,'ESCENA','')+'-dibujos.js'
 if os.path.exists(_d):ESC+=open(_d).read()
+if hasattr(g,'DIBUJOS'):ESC+=open(A+'/escena-'+g.DIBUJOS+'-dibujos.js').read()
 for es,tr in g.U.items():
  assert "'"+es+"'" in ESC,es;ESC=ESC.replace("'"+es+"'",json.dumps(tr,ensure_ascii=False))
 S=json.load(open('spec.json'));NP=len(glob.glob('pis/*.jpg'));b=lambda f:base64.b64encode(open(f,'rb').read()).decode()
