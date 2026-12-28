@@ -22,7 +22,7 @@ const mutations=[
  ['política forzada',b=>b.policy_accepted_at='2000-01-01'],['comisión forzada',b=>b.dolphin_fee=0],
  ['honeypot relleno',b=>b.website='bot'],['adultos negativos',b=>b.adults=-5],['adultos enormes',b=>b.adults=1e9],
  ['adultos decimal',b=>b.adults=1.5],['adultos texto',b=>b.adults='1'],['adultos nulo',b=>b.adults=null],
- ['adultos objeto',b=>b.adults={}],['adultos arreglo',b=>b.adults=[1]],['grupo inmenso',b=>{b.adults=999;b.children=999}],
+ ['adultos objeto',b=>b.adults={}],['adultos arreglo',b=>b.adults=[1]],['grupo inmenso',b=>{b.adults=999;b.children=999}],['grupo por encima del tope',b=>{b.adults=61}],
  ['método inválido',b=>b.payment_method='free'],['método vacío',b=>b.payment_method=''],
  ['excursión falsa',b=>b.tour='../admin'],['excursión objeto',b=>b.tour={}],
  ['origen inválido',b=>b.origin='Marte'],['fecha pasada',b=>b.excursion_date='2000-01-01'],
@@ -54,6 +54,8 @@ for(const raw of ['[]','"x"','123','null','true','{bad json','{"a":'+'1'.repeat(
 }
 // Métodos y rutas que no deben procesarse
 for(const m of ['GET','PUT','DELETE','PATCH']){reachedDB=false;const r=await handler(new Request('https://local.invalid/f',{method:m}));fired++;if(r.status<400&&r.status!==204)leaked.push(m+' permitido');}
+// El grupo máximo permitido sí debe pasar la validación.
+reachedDB=false;await handler(new Request('https://local.invalid/f',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...base(),adults:60})}));assert(reachedDB,'60 personas debe aceptarse');
 const unique=[...new Set(leaked)];
 console.log('Fuzzer de seguridad: '+fired+' ataques disparados, '+unique.length+' que pasaron.');
 if(unique.length){console.error('HUECOS:\n'+unique.join('\n'));process.exit(1)}

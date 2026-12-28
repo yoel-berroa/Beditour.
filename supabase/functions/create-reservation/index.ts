@@ -34,6 +34,8 @@ function found(b:any){
 }
 // Habitación opcional, para la recogida.
 const roomOf=(b:any)=>text(b.room).replace(/[^\p{L}\p{N} .\-\/#]+/gu," ").replace(/\s+/g," ").trim().slice(0,20)||null;
+// Personas por reserva en línea; un grupo mayor se coordina por WhatsApp.
+const maxGroup=60;
 function quote(b:any){
  const slug = b.tour === undefined ? "isla-saona" : text(b.tour);
  if(!Object.hasOwn(catalog,slug))return null;
@@ -77,7 +79,7 @@ function quote(b:any){
  }
  const {adults:a,children:c,infants:i}=b;
  const saona=slug==="isla-saona", catalina=slug==="isla-catalina", sd=origin==="Santo Domingo", sam=slug==="samana", vip=slug==="saona-vip-4-playas", sdPickup=sd&&b.transport!=="own";
- if(![a,c,i].every(validInt)||a+c<1||a+c+i>(saona?1000:999)||!["Punta Cana","Bayahibe","Santo Domingo"].includes(origin))return null;
+ if(![a,c,i].every(validInt)||a+c<1||a+c+i>maxGroup||!["Punta Cana","Bayahibe","Santo Domingo"].includes(origin))return null;
  if((sd&&(!(saona||catalina||vip)||(b.transport!=="own"&&a+c<6)))||(sam&&sd))return null;
  // Samaná: versión con ballenas del 15/1 al 30/3 según la fecha de la actividad.
  const md=text(b.excursion_date).slice(5), whales=md>="01-15"&&md<="03-30";
