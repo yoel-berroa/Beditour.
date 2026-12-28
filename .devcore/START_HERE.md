@@ -2,7 +2,7 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-28T00:06:16-04:00
+- Memoria: 2026-12-28T00:14:21-04:00
 - Último avance: Zip line en Punta Cana (solo español): video explicativo de Bedi con mapa animado del circuito, turnos y combos, https://youtu.be/O2JfFNRxpbg. Lo pone `scripts/parque/videos.py`. Orden del propietario: en las actividades del parque, decir cómo se desarrollan, sus turnos y duración y con qué se combinan, con los datos…
 - Avances anteriores (detalle en CHANGELOG.md):
   - 2026-12-27 · Isla Saona en inglés: tres videos explicativos de Bedi, uno por salida, en YouTube y en sus páginas (`/en/isl…
@@ -11,7 +11,7 @@ Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español 
   - 2026-12-27 · Isla Saona desde Bayahíbe (solo español): video explicativo de Bedi, https://youtu.be/goceDchIjuY. Lo inserta…
   - 2026-12-27 · Palabras clave del inicio y de delfines, en los seis idiomas: el encabezado del inicio dice «Excursiones en P…
   - 2026-12-27 · Isla Saona desde Punta Cana: video explicativo de Bedi en la ficha en español (`/isla-saona`), entre «Todo es…
-- Base Git comprobada: `6ff6114df9a24ad89b341894cfc443c371ccf564` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `250c404cc1e0b171b509c031b2bf3bdc71c3fea8` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.

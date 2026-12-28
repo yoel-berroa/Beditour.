@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-28T00:06:16-04:00
+- Fecha: 2026-12-28T00:14:21-04:00
 - Rama: main
-- Último commit base verificado: `6ff6114df9a24ad89b341894cfc443c371ccf564` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Zip line en Punta Cana (solo español): video explicativo de Bedi con mapa animado del circuito, turnos y combos, https://youtu.be/O2JfFNRxpbg. Lo pone `scripts/parque/videos.py`. Orden del propietario: en las actividades del parque, decir cómo se desarrollan, sus turnos y duración y con qué se combinan, con los datos de su página y del catálogo, sin tiempo de trayecto. Aviso: `scripts/parque/crear.py` está atrasado y al ejecutarlo quita «Todo esto está incluido» de las páginas del parque. Faltan los videos de las demás actividades.
+- Último commit base verificado: `250c404cc1e0b171b509c031b2bf3bdc71c3fea8` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Zip line en Punta Cana (solo español): video explicativo de Bedi con mapa animado del circuito, turnos y combos, https://youtu.be/O2JfFNRxpbg. Lo pone `scripts/parque/videos.py`. Orden del propietario: en las actividades del parque, decir cómo se desarrollan, sus turnos y duración y con qué se combinan, con los datos de su página y del catálogo, sin tiempo de trayecto. Aviso: `scripts/parque/crear.py` está atrasado y al ejecutarlo quita «Todo esto está incluido» de las páginas del parque. El catálogo del parque dice 130 kg y 4.5 horas; el propietario decidió (28-dic) dejar los de la página: 127 kg y desde 3.5 horas. Aprobó este video como modelo de los demás. Faltan los videos de las demás actividades.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, scripts/i18n/build.py, scripts/video/explicativos/LEEME.md, scripts/video/explicativos/escena-parque.js, scripts/video/explicativos/guiones/zipline_es.py, scripts/video/explicativos/hacer.sh, zip-line-punta-cana.html, assets/parque/video-zipline-es.webp, scripts/parque/videos.py
+- Archivos modificados: .devcore/CHANGELOG.md
 - Avances anteriores: Isla Saona en inglés: tres videos explicativos de Bedi, uno por salida, en YouTube y en sus páginas (`/en/isla-saona` BZj-ixKM5IE, desde Bayahíbe SWfuXB7guU0,… | Isla Saona desde Santo Domingo (solo español): video explicativo de Bedi, https://youtu.be/9jyWh8Dpjb0, el primero subido por la conexión (público, con subtítu… | Conexión con YouTube (función `youtube`, tablas `bt_social.youtube_*`): permiso del propietario con enlace de un solo uso (`select bt_social.youtube_enlace()`)…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
