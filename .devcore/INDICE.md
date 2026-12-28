@@ -35,6 +35,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `guia-ballenas-samana-desde-punta-cana.html` — Ballenas en Samaná desde Punta Cana: fechas y plan | Beditours
 - `guia-excursion-isla-saona-clasica-vip-o-privada.html` — Excursión a Isla Saona: clásica, VIP o privada | Beditours
 - `guia-excursiones-punta-cana-en-familia.html` — Cómo elegir excursiones desde Punta Cana en familia | Beditours
+- `guia-mejor-epoca-para-ir-a-punta-cana.html` — Mejor época para ir a Punta Cana, mes a mes | Beditours
 - `guia-preguntas-frecuentes.html` — Preguntas frecuentes sobre excursiones | Beditours
 - `guia-que-hacer-en-punta-cana.html` — Qué hacer en Punta Cana: playas, excursiones y plan | Beditours
 - `guia-que-llevar-a-punta-cana.html` — Qué llevar a Punta Cana: maleta y excursiones | Beditours
