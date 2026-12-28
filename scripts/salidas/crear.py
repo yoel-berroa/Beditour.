@@ -10,6 +10,7 @@ OWN=['¿Puedo ir por mi cuenta al muelle?','Sí. Marca «Prefiero ir por mi cuen
 NINOS='US$65 por adulto y US$45 de 4 a 8 años. De 0 a 3 años no pagan.'
 P={
 'isla-saona-desde-santo-domingo':dict(base='isla-saona',origen='Santo Domingo',ver='Santo Domingo',otras=[('isla-saona','Punta Cana'),('isla-saona-desde-bayahibe','Bayahíbe')],
+ video=dict(id='9jyWh8Dpjb0',portada='assets/saona/video-paso-a-paso-santo-domingo.webp',subido='2026-12-27T22:12:00-04:00',dura='PT3M13S',cuenta='recogida en Santo Domingo, viaje por carretera a Bayahíbe, piscina natural, playa, almuerzo buffet, regreso, qué incluye, mínimo de personas y qué llevar'),
  h1='Excursión a Isla Saona desde Santo Domingo',adulto=95,nino=65,cuantos=6,foto='saona/originales/playa-palmeras',alt='Playa de arena blanca y palmeras',
  desc='Excursión a Isla Saona desde Santo Domingo con recogida, piscina natural y almuerzo. US$95 por adulto desde 6 personas, o US$65 si vas por tu cuenta al muelle.',
  intro='Sal desde la capital y pasa el día en Isla Saona, con navegación, piscina natural, playa y almuerzo buffet.',
