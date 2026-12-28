@@ -192,6 +192,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/i18n/fotos.json`
 - `scripts/i18n/publicaciones.json` — Fecha en que salió cada guía
 - `scripts/i18n/translations.json` — Todas las traducciones, por texto en español
+- `scripts/i18n/videos.json`
 - `scripts/indice.py` — Índice de datos del negocio
 - `scripts/llaves.py` — Busca llaves y contraseñas que se hayan colado en el repositorio (público)
 - `scripts/parque/crear.py` — Crea las nueve páginas de Bávaro Adventure Park (español) a partir de la ficha del jet ski.

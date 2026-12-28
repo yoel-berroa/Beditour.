@@ -1,17 +1,18 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-27T22:25:38-04:00",
+  "updated_at": "2026-12-27T22:59:15-04:00",
   "rama": "main",
-  "baseline_commit": "dfb3e63c39f8897aa2b1156521be895e924e0db6",
-  "ultimo_avance": "Isla Saona desde Santo Domingo (solo español): video explicativo de Bedi, https://youtu.be/9jyWh8Dpjb0, el primero subido por la conexión (público, con subtítulos). Orden del propietario: los videos explicativos van solo a YouTube y a su página, nunca a Instagram ni Facebook, y no se guarda copia: la rama temporal `videos-youtube` se borra tras comprobar cada subida (la sesión de Claude no puede borrar ramas, GitHub responde 403: la del 27-dic sigue ahí y la borra el propietario). Falta: los explicativos en los otros idiomas, el envío de los videos de redes a YouTube y las portadas en YouTube (teléfono del canal).",
+  "baseline_commit": "16f1ba81052be6979b26816984228e21ebe18793",
+  "ultimo_avance": "Videos explicativos en inglés (en curso): guiones y programa en `scripts/video/explicativos/`; el flujo `explicativos.yml` prepara la pronunciación y la vuelve a transcribir frase por frase (informe en la rama `explicativos-voz`). Las páginas en otros idiomas toman su video de `scripts/i18n/videos.json`. Faltan: subir los tres de Isla Saona en inglés y anotar sus datos en ese archivo; después francés, portugués, italiano y alemán (la voz actual no habla alemán).",
   "archivos_modificados": [
-    "scripts/video/explicativos/guiones/saona_bayahibe_en.py",
-    "scripts/video/explicativos/guiones/saona_punta_cana_en.py",
-    "scripts/video/explicativos/guiones/saona_santo_domingo_en.py",
-    "scripts/video/explicativos/armar.py",
-    "scripts/video/explicativos/render.py"
+    ".devcore/CHANGELOG.md",
+    "scripts/i18n/build.py",
+    "assets/saona/video-bayahibe-en.webp",
+    "assets/saona/video-punta-cana-en.webp",
+    "assets/saona/video-santo-domingo-en.webp",
+    "scripts/i18n/videos.json"
   ],
-  "cambios": "Conexión con YouTube (función `youtube`, tablas `bt_social.youtube_*`): permiso del propietario con enlace de un solo uso (`select bt_social.youtube_enlace()`)… | Isla Saona desde Bayahíbe (solo español): video explicativo de Bedi, https://youtu.be/goceDchIjuY. Lo inserta `scripts/salidas/crear.py` con el campo `video` d… | Palabras clave del inicio y de delfines, en los seis idiomas: el encabezado del inicio dice «Excursiones en Punta Cana y República Dominicana», su descripción…",
+  "cambios": "Isla Saona desde Santo Domingo (solo español): video explicativo de Bedi, https://youtu.be/9jyWh8Dpjb0, el primero subido por la conexión (público, con subtítu… | Conexión con YouTube (función `youtube`, tablas `bt_social.youtube_*`): permiso del propietario con enlace de un solo uso (`select bt_social.youtube_enlace()`)… | Isla Saona desde Bayahíbe (solo español): video explicativo de Bedi, https://youtu.be/goceDchIjuY. Lo inserta `scripts/salidas/crear.py` con el campo `video` d…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"
