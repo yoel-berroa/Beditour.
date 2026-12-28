@@ -17,7 +17,7 @@ P={
  ida=('Recogida en Santo Domingo','Te recogemos en tu hotel o dirección de Santo Domingo y vamos por carretera a Bayahíbe.'),vuelta=('Regreso a Santo Domingo','Al llegar a Bayahíbe te llevamos por carretera a Santo Domingo.'),
  faq=[['¿Cuántas personas hacen falta para salir desde Santo Domingo?','Con recogida en Santo Domingo, un mínimo de 6 pasajeros de pago. Los niños de 0 a 3 años no cuentan, porque no pagan.'],['¿Y si somos menos de 6?','Puedes ir por tu cuenta al muelle de Bayahíbe. Ahí no hay mínimo: reservas desde 1 persona y pagas US$65 por adulto y US$45 de 4 a 8 años.']],quita=['¿Qué diferencia tiene Isla Saona VIP?'],cambios=[('<a href="/saona-vip-4-playas">','<a href="/saona-vip-desde-santo-domingo">')]),
 'isla-saona-desde-bayahibe':dict(base='isla-saona',origen='Bayahibe',ver='Bayahíbe',otras=[('isla-saona','Punta Cana'),('isla-saona-desde-santo-domingo','Santo Domingo')],
- h1='Excursión a Isla Saona desde Bayahíbe',adulto=65,nino=45,cuantos=2,foto='saona/originales/catamaran-costa',alt='Catamarán en el Caribe',
+ h1='Excursión a Isla Saona desde Bayahíbe',adulto=65,nino=45,cuantos=2,video=dict(id='goceDchIjuY',portada='assets/saona/video-paso-a-paso-bayahibe.webp',subido='2026-12-27T21:52:00-04:00',dura='PT2M56S',cuenta='taxi del hotel al muelle, catamarán o motomarán, piscina natural, playa, almuerzo buffet, regreso, qué incluye y qué llevar'),foto='saona/originales/catamaran-costa',alt='Catamarán en el Caribe',
  desc='Excursión a Isla Saona desde Bayahíbe con piscina natural, playa y almuerzo. Taxi de tu hotel al muelle, o llega por tu cuenta. Desde US$65 por adulto.',
  intro='Si te hospedas en Bayahíbe, el muelle te queda cerca: un taxi te lleva desde tu hotel, o llegas por tu cuenta.',
  reglas=[NINOS,'Un taxi de ida y vuelta te lleva de tu hotel al muelle. Se suman US$30 por cada grupo de hasta 10 pasajeros de pago.','Si vas por tu cuenta al muelle, no pagas taxi.'],
@@ -74,7 +74,7 @@ def uno(t,a,b,f):
 def paso(ver,otras):
  return f'<b>1.</b> Salida desde {ver}</h3><p class="bf-hint bf-salidas">¿Sales desde otro lugar? '+' · '.join(f'<a href="/{s}">{n}</a>' for s,n in otras)+'</p>'
 for slug,p in P.items():
- f=p['base'];t=re.sub(r'<!-- bt-i18n-(head|nav|review):start -->[\s\S]*?<!-- bt-i18n-\1:end -->','',(R/(f+'.html')).read_text());t=re.sub(r'<!-- bt-solo-es:start -->[\s\S]*?<!-- bt-solo-es:end -->','',t);t=re.sub(r' (?:srcset|sizes)="[^"]*"','',t);cover=re.search(r'"primaryImageOfPage":\{"@type":"ImageObject","url":"https://beditours.com/([^"]+)"',t)[1];foto='assets/'+p['foto']+'.webp'
+ f=p['base'];t=re.sub(r'<!-- bt-i18n-(head|nav|review):start -->[\s\S]*?<!-- bt-i18n-\1:end -->','',(R/(f+'.html')).read_text());solo=re.search(r'<!-- bt-solo-es:start -->[\s\S]*?<!-- bt-solo-es:end -->',t);t=re.sub(r'<!-- bt-solo-es:start -->[\s\S]*?<!-- bt-solo-es:end -->','',t);t=re.sub(r' (?:srcset|sizes)="[^"]*"','',t);cover=re.search(r'"primaryImageOfPage":\{"@type":"ImageObject","url":"https://beditours.com/([^"]+)"',t)[1];foto='assets/'+p['foto']+'.webp'
  viejo=re.search(r'<h1[^>]*>(.*?)</h1>',t)[1];desc=re.search(r'<meta name="description" content="([^"]*)"',t)[1]
  # Portada: se intercambia con la de la ficha principal, que pasa a la galería.
  fig=re.search(r'<main[^>]*>(<figure.*?</figure>)',t,re.S)[1];w,h=Image.open(R/foto).size
@@ -118,6 +118,12 @@ for slug,p in P.items():
   if 'Bayahibe'==p['origen']:s=s.replace(' Desde allí te llevamos por carretera a tu hotel.','')
   return s.replace('<h2>Preguntas frecuentes</h2>','<h2>Preguntas frecuentes</h2>'+''.join(f'<h3>{q}</h3><p>{a}</p>' for q,a in p['faq']))
  t,n=re.subn(r'<section class="bt-faq".*?</section>',faq,t,flags=re.S);assert n==1
+ # Video en español: el bloque es el de la ficha principal, con el video propio de esta salida.
+ if p.get('video'):
+  v=p['video'];b=solo[0]
+  for x,y in((re.search(r'watch\?v=([\w-]+)',b)[1],v['id']),(re.search(r'<img src="([^"]+)"',b)[1],v['portada']),('desde Punta Cana','desde '+p['ver'])):assert x in b,(slug,x);b=b.replace(x,y)
+  b=re.sub(r'("uploadDate":")[^"]*',lambda m:m[1]+v['subido'],b);b=re.sub(r'("duration":")[^"]*',lambda m:m[1]+v['dura'],b);b=re.sub(r'(explica la excursión a [^:"]*: )[^"]*',lambda m:m[1]+v['cuenta']+'.',b);assert 'Punta Cana' not in b,slug
+  t=uno(t,'<section class="photo-gallery"',b+'<section class="photo-gallery"',slug)
  (R/(slug+'.html')).write_text(t)
  # Imagen para compartir, 1200×630.
  im=Image.open(R/foto).convert('RGB');k=max(1200/w,630/h);im=im.resize((round(w*k),round(h*k)),Image.LANCZOS);x,y=(im.width-1200)//2,(im.height-630)//2
