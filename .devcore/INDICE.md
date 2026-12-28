@@ -170,6 +170,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/estilos/retoque.py` — Retoque a medida de cada foto
 - `scripts/video/excursiones.json` — Textos de los videos de excursiones
 - `scripts/video/explicativos/LEEME.md` — Videos explicativos
+- `scripts/video/explicativos/PENDIENTES.md` — Videos explicativos por crear (español)
 - `scripts/video/explicativos/armar.py` — Voz, subtítulos, música y tiempos de un video explicativo
 - `scripts/video/explicativos/delfines_base.py` — Partes comunes de los videos de delfines (Dolphin Explorer)
 - `scripts/video/explicativos/escena-bayahibe.js` — Lienzo horizontal 1920x1080
@@ -199,6 +200,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/explicativos/parque_base.py` — Partes comunes de los videos de Bávaro Adventure Park
 - `scripts/video/explicativos/portada.py` — Portada del video (1280×720 para YouTube y webp para la página).
 - `scripts/video/explicativos/render.py` — Uso
+- `scripts/video/explicativos/ver.py` — Fotogramas sueltos en una lámina
 - `scripts/video/guias.json`
 - `scripts/video/guiones.py` — Guiones de los videos: excursiones y preguntas frecuentes
 - `scripts/video/motor.js` — Dibujos animados y la cotorra Bedi

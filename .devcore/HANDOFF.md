@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-28T07:23:59-04:00
+- Fecha: 2026-12-28T08:43:30-04:00
 - Rama: main
-- Último commit base verificado: `df4c7ecacb8805bdfcc242c0cc1374f536696b11` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Guía del día publicada desde la cola: Mejor época para ir a Punta Cana, mes a mes y según la excursión (/guia-mejor-epoca-para-ir-a-punta-cana). Búsqueda elegida: best time to visit punta cana. Quedan 6 preparadas.
+- Último commit base verificado: `50a05ba9ac7d3b5300788d421edd9762a2e6ac05` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Videos explicativos: orden del propietario de crear los 14 que faltan en español (ocho excursiones, uno por lugar de salida) y ponerlos en su página. Lista y orden en `scripts/video/explicativos/PENDIENTES.md`; los hace una tarea programada, una excursión por día.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/GUIAS_SEMANA.md, de/guias.html, en/guias.html, fr/guias.html, guias.html, it/guias.html, pt/guias.html, scripts/guias/cola/guia-mejor-epoca-para-ir-a-punta-cana.html, scripts/guias/cola/guia-mejor-epoca-para-ir-a-punta-cana.json, scripts/guias/precios.json, scripts/i18n/publicaciones.json, scripts/i18n/translations.json, scripts/video/guias.json, sitemap.xml, … y 6 más
-- Avances anteriores: Guías de la semana: siete en la cola, en seis idiomas y con guion de video (28-dic a 3-ene). Búsquedas elegidas: «best time to visit punta cana», «dune buggy p… | Delfines: hechos los tres videos explicativos en español (Funtastic, Explorer y Royal Excellence), con dibujos propios de cada actividad, sin precios ni horas… | Favicon nuevo: la cara de Bedi con sombrero sobre el azul del logo (`icono.svg`, `favicon.ico`, `apple-touch-icon.png`, con ?v=2). Elegido por el propietario e…
+- Archivos modificados: .devcore/CHANGELOG.md, scripts/video/explicativos/LEEME.md, scripts/video/explicativos/PENDIENTES.md, scripts/video/explicativos/ver.py
+- Avances anteriores: Guía del día publicada desde la cola: Mejor época para ir a Punta Cana, mes a mes y según la excursión (/guia-mejor-epoca-para-ir-a-punta-cana). Búsqueda elegi… | Guías de la semana: siete en la cola, en seis idiomas y con guion de video (28-dic a 3-ene). Búsquedas elegidas: «best time to visit punta cana», «dune buggy p… | Delfines: hechos los tres videos explicativos en español (Funtastic, Explorer y Royal Excellence), con dibujos propios de cada actividad, sin precios ni horas…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
