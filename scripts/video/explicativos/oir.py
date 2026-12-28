@@ -7,7 +7,7 @@ import voz
 from faster_whisper import WhisperModel
 from scipy.signal import resample_poly
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True);M=WhisperModel('small',device='cpu',compute_type='int8')
-N={'0':'zero','1':'one','24':'twenty four','25':'twenty five','35':'thirty five','100':'one hundred'}
+N={'0':'zero','1':'one','6':'six','3':'three','10':'ten','24':'twenty four','25':'twenty five','35':'thirty five','100':'one hundred'}
 def plano(s,l):
  s=re.sub(r'(\d+):(\d\d)',r'\1 \2',s)
  if l=='en':s=re.sub(r'\d+',lambda m:N.get(m[0],m[0]),s.replace('%',' percent'))
