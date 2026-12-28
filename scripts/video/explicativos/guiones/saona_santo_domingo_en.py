@@ -39,7 +39,7 @@ dict(k='incluye',t='Everything is included',c='',r=5,l=['Round-trip transport','
  ("With pickup, everything is included: round-trip transport, tour guide, the boats, the natural pool, the buffet lunch, the drinks, the entertainment, and the national park entrance.",['l:'])]),
 dict(k='grupo',t='How many people?',c='',r=5,l=['With pickup: 6 passengers or more','On your own to the dock: from 1'],p=[
  ("For pickup in Santo Domingo, we need a minimum of 6 paying passengers. Children from 0 to 3 years old don't count.",['l:']),
- ("Are you fewer than 6? You can get to the dock in Bayahíbe on your own. That way, you can book for just one person.",['l:'])]),
+ ("Are you fewer than 6? You can come on your own, straight to the Bayahíbe dock. That way, you can book for just one person.",['l:'])]),
 dict(k='llevar',t='What should you bring?',c='',r=5,l=['Swimsuit','Towel','Sunscreen','Water shoes','Change of clothes','Some cash'],p=[
  ("Just bring a swimsuit, a towel, sunscreen, water shoes and a change of clothes. And some cash, in case you want to buy a souvenir.",['l:'])]),
 dict(k='pago',t='How do you pay?',c='',r=5,l=['Cash: same day, at pickup','Card: online, when you book','PayPal: online, when you book'],p=[
