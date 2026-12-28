@@ -1,5 +1,5 @@
 """Guiones de Isla Catalina, Santo Domingo, Samaná, buggy a Macao, jet ski y privadas. Datos: la ficha de cada salida, .devcore/PREGUNTAS_GUIA.md y DECISIONS.md.
-Sin precios. Un tiempo por carretera solo se dice si está confirmado (28-dic-2026). El de Santo Domingo está por aclarar: no se dice."""
+Sin precios. Un tiempo por carretera solo se dice si está confirmado (28-dic-2026)."""
 IDIOMA='es';ESCENA='parque';DIBUJOS='rutas';U={}
 DICHO=(('snorkel','esnórkel'),('jet ski','yet esquí'),('Jet ski','Yet esquí'),('100 %','cien por ciento'),('buffet','bufé'),('City Tour','Citi Tur'),('Kayo','Cayo'),('ATV','a te uve'))
 D=''
@@ -56,8 +56,8 @@ def catalina(s):
 def ciudad(s):
  global D;D='santo-domingo';by=s=='bayahibe';de='Bayahíbe' if by else 'Punta Cana';r=lambda i:'recorrido-%02d'%i;o=by*1
  G=[E('gancho','Santo Domingo en un día','Desde '+de,0,F("¿Quieres conocer la capital dominicana, y su historia, en un solo día?",r(31),r(17)),F(HOLA+f"la excursión a Santo Domingo, saliendo desde {de}.",r(19)))]
- if by:G+=taxi(1,'Santo Domingo',False)+[E('capital','Camino a Santo Domingo','Con nosotros',2,F("De ahí vamos juntos por carretera hasta Santo Domingo.",'z:m:este:BN:SD:van'),n=3)]
- else:G+=[hotel(),E('camino','Rumbo a Santo Domingo','Por carretera',1,F("De ahí vamos por carretera hasta Santo Domingo.",'z:m:este:PC:SD:van'),F("El transporte de ida y vuelta está incluido, así que tú solo disfruta del camino.",'d:camino',h=('Rumbo a Santo Domingo','Transporte incluido')),n=2)]
+ if by:G+=taxi(1,'Santo Domingo',False)+[E('capital','Camino a Santo Domingo','2 horas aprox. por carretera',2,F("De ahí vamos juntos por carretera hasta Santo Domingo. Son alrededor de dos horas.",'z:m:este:BN:SD:van'),n=3)]
+ else:G+=[hotel(),E('camino','Rumbo a Santo Domingo','2 horas aprox. por carretera',1,F("De ahí vamos por carretera hasta Santo Domingo. Son alrededor de dos horas.",'z:m:este:PC:SD:van'),F("El transporte de ida y vuelta está incluido, así que tú solo disfruta del camino.",'d:camino',h=('Rumbo a Santo Domingo','Transporte incluido')),n=2)]
  G+=[E('ojos','Los Tres Ojos','Primera parada',2+o,F("La primera parada es el Parque Nacional Los Tres Ojos.",'z:m:ciudad:EN:TO:van',r(1)),F("Bajas por las escaleras de las cuevas, y ves cómo cambia el color del agua entre la sombra y la luz.",r(2),r(5),r(3)),n=3+o),
  E('faro','Faro a Colón','Parada para fotos',3+o,F("Luego paramos en el Faro a Colón, para tomar fotos del monumento y sus jardines.",'z:m:ciudad:TO:FA:van',r(8),r(7)),n=4+o),
  E('palacio','Palacio Nacional','Parada para fotos',4+o,F("Seguimos al Palacio Nacional, con su gran cúpula y sus columnas.",'z:m:ciudad:FA:PA:van',r(10),r(11)),n=5+o),
@@ -72,7 +72,7 @@ def ciudad(s):
   F("Y en la Plaza de España entramos al Alcázar de Colón, donde vivieron Diego Colón y María de Toledo.",r(31),r(33),r(34),h=('Alcázar de Colón','Entramos a visitarlo')),
   F("Pasamos también frente a las casas donde vivieron algunos de los colonizadores.",r(36),r(37),h=('Casas de los colonizadores','Ventanas y puertas antiguas')),n=8+o),
  E('tiendas','Tiendas de recuerdos','Antes de irnos',8+o,F("Antes de irnos, visitamos varias tiendas, por si quieres llevarte un recuerdo.",'arte-zona-colonial','calle-el-conde'),n=9+o),
- E('regreso','De vuelta a tu hotel','',9+2*o,*([F("Al terminar, volvemos por carretera al punto de encuentro.",'z:m:este:SD:BN:van'),F("Y de ahí el taxi te lleva a tu hotel de Bayahíbe.",'z:m:este:BN:BY:taxi')] if by else [F("Al terminar, te llevamos de regreso a tu hotel de Punta Cana.",'z:m:este:SD:PC:van')]),n=10+o)]
+ E('regreso','De vuelta a tu hotel','',9+2*o,*([F("Al terminar, volvemos por carretera al punto de encuentro.",'z:m:este:SD:BN:van'),F("Y de ahí el taxi te lleva a tu hotel de Bayahíbe.",'z:m:este:BN:BY:taxi')] if by else [F("Al terminar, te llevamos de regreso a tu hotel de Punta Cana. Son alrededor de dos horas más.",'z:m:este:SD:PC:van')]),n=10+o)]
  R=9+2*o
  G+=[E('orden','El orden puede variar','Según la operación',R,F("Después de Los Tres Ojos, el orden de las visitas puede variar.",r(16))),
  lista('incluye','¿Qué está incluido?','El taxi se suma aparte' if by else '',R,"La excursión incluye el almuerzo, y las entradas a los lugares que visitamos." if by else "Está incluido el transporte de ida y vuelta, el almuerzo, y las entradas a los lugares que visitamos.",*([] if by else ['Transporte ida y vuelta']),'Entradas a los lugares','Almuerzo'),
