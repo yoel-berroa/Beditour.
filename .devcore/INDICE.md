@@ -170,7 +170,9 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/excursiones.json` — Textos de los videos de excursiones
 - `scripts/video/explicativos/LEEME.md` — Videos explicativos
 - `scripts/video/explicativos/armar.py` — Voz, subtítulos, música y tiempos de un video explicativo
+- `scripts/video/explicativos/delfines_base.py` — Partes comunes de los videos de delfines (Dolphin Explorer)
 - `scripts/video/explicativos/escena-bayahibe.js` — Lienzo horizontal 1920x1080
+- `scripts/video/explicativos/escena-delfines-dibujos.js` — Delfines
 - `scripts/video/explicativos/escena-parque-dibujos.js` — Dibujos de cada actividad del parque
 - `scripts/video/explicativos/escena-parque.js` — Lienzo horizontal 1920x1080
 - `scripts/video/explicativos/escena-punta-cana.js` — Lienzo horizontal 1920x1080
@@ -178,6 +180,9 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/explicativos/guiones/buggy_es.py` — Buggy VIP en Bávaro Adventure Park.
 - `scripts/video/explicativos/guiones/caballo_es.py` — Paseo a caballo en Bávaro Adventure Park.
 - `scripts/video/explicativos/guiones/catamaran_es.py` — Catamarán privado en Punta Cana (Adventure Explorer).
+- `scripts/video/explicativos/guiones/delfines_explorer_es.py` — Delfines · Explorer (nado con un delfín).
+- `scripts/video/explicativos/guiones/delfines_funtastic_es.py` — Delfines · Funtastic (sin saber nadar).
+- `scripts/video/explicativos/guiones/delfines_royal_es.py` — Delfines · Royal Excellence (nado con dos delfines).
 - `scripts/video/explicativos/guiones/full_es.py` — Full Access
 - `scripts/video/explicativos/guiones/polaris_es.py` — Polaris VIP en Bávaro Adventure Park.
 - `scripts/video/explicativos/guiones/polaris_noche_es.py` — Polaris de noche en Bávaro Adventure Park.
@@ -220,6 +225,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/revision_botones.py` — Revisión diaria de botones
 - `scripts/salidas/crear.py` — Crea las páginas por lugar de salida a partir de la ficha principal (español).
 - `scripts/salidas/delfines.py` — Crea la página de cada programa con delfines a partir de delfines-punta-cana.html (español).
+- `scripts/salidas/videos-delfines.json`
 
 ## Tareas automáticas de GitHub
 

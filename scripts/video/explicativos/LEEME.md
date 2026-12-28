@@ -8,6 +8,7 @@ Horizontales (1920×1080), de unos 3 minutos: Bedi explica la excursión paso a 
 4. **Portada:** `portada.py`.
 5. **YouTube:** el archivo va un momento a la rama `videos-youtube`, se anota en `bt_social.youtube_videos` y se sube con `select bt_social.youtube_subir('clave')`. Capítulos de 10 segundos o más, el primero en 0:00. El canal tiene un tope diario propio (`uploadLimitExceeded`): unas 8 subidas seguidas; esperar 24 horas. Leer `datos.json` con la dirección del commit, porque la de la rama queda en caché unos minutos.
 6. **Página:** español, bloque `bt-solo-es` de la ficha o campo `video` en `scripts/salidas/crear.py`; otros idiomas, `scripts/i18n/videos.json`. Después `python3 scripts/salidas/crear.py && python3 scripts/i18n/build.py`.
+   Delfines: `python3 scripts/salidas/delfines.py <funtastic|explorer|royal-excellence> <id de YouTube>` y después `build.py`; datos en `scripts/salidas/videos-delfines.json`.
    Actividades del parque: `VIDEO` en `scripts/parque/videos.py` y ejecutarlo (no `crear.py`, que está atrasado).
 7. **Comprobar** en vivo y pedir al propietario que borre la rama `videos-youtube` (Claude no puede borrar ramas).
 

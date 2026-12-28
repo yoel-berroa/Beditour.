@@ -1,7 +1,7 @@
 """Delfines · Royal Excellence (nado con dos delfines)."""
 from delfines_base import *
 from delfines_base import V as _V
-SALIDA='delfines_royal';PORTADA='empuje-pies';V=_V('dos-delfines','empuje-pies','¡Prepárate para volar!')
+SALIDA='delfines_royal';PORTADA='empuje-pies';PORTADA_IZQ=True;V=_V('dos-delfines','empuje-pies','¡Prepárate para volar!')
 G=[E('gancho','Nada con dos delfines','Programa Royal Excellence',0,F("¿Y si dos delfines te empujan por los pies, a toda velocidad?",'empuje-pies'),F("¡Hola! Soy Bedi, la cotorra de Beditours, y te cuento paso a paso cómo es Royal Excellence, el programa más completo con delfines en Punta Cana.",'dos-delfines')),
 *LLEGADA,
 E('acto','¡A nadar con dos delfines!','60 minutos en el agua',2,F("¡Y al agua! Pasas 60 minutos con dos delfines, en un grupo de hasta 10 personas.",'dos-delfines'),

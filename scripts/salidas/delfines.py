@@ -1,13 +1,18 @@
 """Crea la página de cada programa con delfines a partir de delfines-punta-cana.html (español).
 Uso: python3 scripts/salidas/delfines.py && python3 scripts/i18n/build.py
+Al subir un video explicativo a YouTube: python3 scripts/salidas/delfines.py <funtastic|explorer|royal-excellence> <id de YouTube> y después build.py.
 Si cambias delfines-punta-cana.html (formulario, precios, qué incluye), vuelve a ejecutarlo. La reserva es la misma excursión:
 el formulario solo enseña las líneas de ese programa y el servidor decide el precio. Datos y fotos: web oficial de Dolphin Explorer
 (28-dic-2026, con permiso). Los precios son los de Beditours: se pagan por estatura, no por edad."""
-import re,json,sys
+import re,json,sys,datetime
 from pathlib import Path
 from PIL import Image
-R=Path(__file__).resolve().parents[2];S='https://beditours.com';sys.path.insert(0,str(R/'scripts/i18n'))
-import build
+R=Path(__file__).resolve().parents[2];S='https://beditours.com';sys.path[:0]=[str(R/'scripts/i18n'),str(R/'scripts/parque')]
+import build,videos
+VF=R/'scripts/salidas/videos-delfines.json';VD=json.loads(VF.read_text())
+if len(sys.argv)==3:
+ assert re.fullmatch(r'[\w-]{11}',sys.argv[2]);VD[f'delfines-{sys.argv[1]}-punta-cana'].update(id=sys.argv[2],subido=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-4))).replace(microsecond=0).isoformat())
+ VF.write_text(json.dumps(VD,ensure_ascii=False,indent=1)+'\n')
 BASE='delfines-punta-cana'
 ALT={'beso-bajo-agua':'Una visitante recibe el beso de un delfín','salto-grupo':'Un delfín salta delante de un grupo','salto-palmeras':'Salto de un delfín frente a la playa','beso-delfin':'Beso de un delfín','paseo-aleta':'Paseo agarrada de la aleta de un delfín','paseo-vientre':'Una visitante pasea sobre un delfín','baile':'Una visitante baila con un delfín','dos-delfines':'Dos delfines empujan a dos nadadoras por los pies','empuje-pies':'Nadadora impulsada por los delfines','empuje-velocidad':'Una visitante cruza el agua impulsada por los delfines','bajo-el-agua':'Delfines y nadadores vistos bajo el agua'}
 SALUD=['Si tienes una condición de salud o una discapacidad, escríbenos antes de reservar.','Si usas protector solar, que sea biodegradable: cuida a los delfines y el mar.']
@@ -83,6 +88,7 @@ for slug,p in P.items():
  for q in('¿Qué diferencia hay entre los programas?','¿Necesito saber nadar?','¿Pueden participar embarazadas o personas con discapacidad en el parque de delfines?'):faq=cambia('<h3>'+re.escape(q)+'</h3><p>.*?</p>','',faq)
  faq=faq.replace('<h2>Preguntas frecuentes</h2>','<h2>Preguntas frecuentes</h2>'+''.join(f'<h3>{a}</h3><p>{b}</p>' for a,b in p['faq']))
  t=cambia(r'<section class="bt-faq".*?</section>',faq,t)
+ if VD.get(slug,{}).get('id'):t=cambia('<h2>Qué harás con los delfines</h2>',lambda m:videos.bloque(VD[slug])+m[0],t)
  (R/(slug+'.html')).write_text(t)
 # Imágenes para compartir, 1200×630.
 for slug,f in [(BASE,'beso-bajo-agua'),*((s,p['fotos'][0]) for s,p in P.items())]:
