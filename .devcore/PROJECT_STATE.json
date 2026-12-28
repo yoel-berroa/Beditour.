@@ -1,16 +1,16 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-28T01:02:18-04:00",
+  "updated_at": "2026-12-28T01:11:03-04:00",
   "rama": "main",
-  "baseline_commit": "c1fa97efebac67534620df7a7c38a6b754ed1d14",
-  "ultimo_avance": "Buggy VIP: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/asEGWz7jDVw, con subtítulos) y en /buggy-vip-punta-cana.",
+  "baseline_commit": "a8f3ff0c09682e4ac9de258ac603f1ee76978d0b",
+  "ultimo_avance": "Polaris VIP: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/CDTg00crQY8, con subtítulos) y en /polaris-punta-cana.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
-    "buggy-vip-punta-cana.html",
+    "polaris-punta-cana.html",
     "scripts/parque/videos.py",
-    "assets/parque/video-buggy-es.webp"
+    "assets/parque/video-polaris-es.webp"
   ],
-  "cambios": "Zip line en Punta Cana (solo español): video explicativo de Bedi con mapa animado del circuito, turnos y combos, https://youtu.be/O2JfFNRxpbg. Lo pone `scripts… | Isla Saona en inglés: tres videos explicativos de Bedi, uno por salida, en YouTube y en sus páginas (`/en/isla-saona` BZj-ixKM5IE, desde Bayahíbe SWfuXB7guU0,… | Isla Saona desde Santo Domingo (solo español): video explicativo de Bedi, https://youtu.be/9jyWh8Dpjb0, el primero subido por la conexión (público, con subtítu…",
+  "cambios": "Buggy VIP: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. E… | Zip line en Punta Cana (solo español): video explicativo de Bedi con mapa animado del circuito, turnos y combos, https://youtu.be/O2JfFNRxpbg. Lo pone `scripts… | Isla Saona en inglés: tres videos explicativos de Bedi, uno por salida, en YouTube y en sus páginas (`/en/isla-saona` BZj-ixKM5IE, desde Bayahíbe SWfuXB7guU0,…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"

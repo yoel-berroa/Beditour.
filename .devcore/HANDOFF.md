@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-28T01:02:18-04:00
+- Fecha: 2026-12-28T01:11:03-04:00
 - Rama: main
-- Último commit base verificado: `c1fa97efebac67534620df7a7c38a6b754ed1d14` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Buggy VIP: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/asEGWz7jDVw, con subtítulos) y en /buggy-vip-punta-cana.
+- Último commit base verificado: `a8f3ff0c09682e4ac9de258ac603f1ee76978d0b` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Polaris VIP: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/CDTg00crQY8, con subtítulos) y en /polaris-punta-cana.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, buggy-vip-punta-cana.html, scripts/parque/videos.py, assets/parque/video-buggy-es.webp
-- Avances anteriores: Zip line en Punta Cana (solo español): video explicativo de Bedi con mapa animado del circuito, turnos y combos, https://youtu.be/O2JfFNRxpbg. Lo pone `scripts… | Isla Saona en inglés: tres videos explicativos de Bedi, uno por salida, en YouTube y en sus páginas (`/en/isla-saona` BZj-ixKM5IE, desde Bayahíbe SWfuXB7guU0,… | Isla Saona desde Santo Domingo (solo español): video explicativo de Bedi, https://youtu.be/9jyWh8Dpjb0, el primero subido por la conexión (público, con subtítu…
+- Archivos modificados: .devcore/CHANGELOG.md, polaris-punta-cana.html, scripts/parque/videos.py, assets/parque/video-polaris-es.webp
+- Avances anteriores: Buggy VIP: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. E… | Zip line en Punta Cana (solo español): video explicativo de Bedi con mapa animado del circuito, turnos y combos, https://youtu.be/O2JfFNRxpbg. Lo pone `scripts… | Isla Saona en inglés: tres videos explicativos de Bedi, uno por salida, en YouTube y en sus páginas (`/en/isla-saona` BZj-ixKM5IE, desde Bayahíbe SWfuXB7guU0,…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
