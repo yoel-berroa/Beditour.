@@ -16809,12 +16809,12 @@
       "it": "Stesso prezzo, qualsiasi giorno",
       "de": "Gleicher Preis, jeden Tag"
     },
-    "Dolphin Explorer está en Cabeza de Toro, Punta Cana. Te recomendamos llegar 1 hora antes de tu programa.": {
-      "en": "Dolphin Explorer is in Cabeza de Toro, Punta Cana. We recommend arriving 1 hour before your program.",
-      "fr": "Dolphin Explorer se trouve à Cabeza de Toro, Punta Cana. Nous vous recommandons d’arriver 1 heure avant votre programme.",
-      "pt": "O Dolphin Explorer fica em Cabeza de Toro, Punta Cana. Recomendamos chegar 1 hora antes do seu programa.",
-      "it": "Dolphin Explorer si trova a Cabeza de Toro, Punta Cana. Ti consigliamo di arrivare 1 ora prima del tuo programma.",
-      "de": "Dolphin Explorer liegt in Cabeza de Toro, Punta Cana. Wir empfehlen, 1 Stunde vor Ihrem Programm da zu sein."
+    "Dolphin Explorer está en Cabeza de Toro, Punta Cana. Al elegir tu horario te sale la hora a la que tienes que estar en el parque para el check-in.": {
+      "en": "Dolphin Explorer is in Cabeza de Toro, Punta Cana. When you choose your time, you will see when you need to be at the park for check-in.",
+      "fr": "Dolphin Explorer se trouve à Cabeza de Toro, Punta Cana. En choisissant votre horaire, vous verrez l’heure à laquelle vous devez être au parc pour l’enregistrement.",
+      "pt": "O Dolphin Explorer fica em Cabeza de Toro, Punta Cana. Ao escolher o horário, aparece a hora em que você precisa estar no parque para o check-in.",
+      "it": "Dolphin Explorer si trova a Cabeza de Toro, Punta Cana. Quando scegli l’orario, vedi a che ora devi essere al parco per il check-in.",
+      "de": "Dolphin Explorer liegt in Cabeza de Toro, Punta Cana. Wenn Sie Ihre Zeit wählen, sehen Sie, wann Sie zum Check-in im Park sein müssen."
     },
     "Ver el parque en el mapa": {
       "en": "See the park on the map",
@@ -16837,12 +16837,12 @@
       "it": "Posso andare al parco per conto mio?",
       "de": "Kann ich selbst zum Park kommen?"
     },
-    "Sí. En la reserva elige «Voy al parque por mi cuenta». El precio es el mismo y puedes ir cualquier día. Te recomendamos llegar 1 hora antes: a las 8:30 a. m., 10:30 a. m. o 1:45 p. m. Si vienes de Bayahíbe, no pagas los US$15 de transporte.": {
-      "en": "Yes. When booking, choose “I’ll get to the park on my own”. The price is the same and you can go any day. We recommend arriving 1 hour early: at 8:30 a.m., 10:30 a.m. or 1:45 p.m. If you come from Bayahíbe, you don’t pay the US$15 transport fee.",
-      "fr": "Oui. Lors de la réservation, choisissez « Je vais au parc par mes propres moyens ». Le prix est le même et vous pouvez venir tous les jours. Nous vous recommandons d’arriver 1 heure avant : à 8 h 30, 10 h 30 ou 13 h 45. Si vous venez de Bayahíbe, vous ne payez pas les 15 US$ de transport.",
-      "pt": "Sim. Na reserva, escolha «Vou ao parque por conta própria». O preço é o mesmo e você pode ir em qualquer dia. Recomendamos chegar 1 hora antes: às 8h30, 10h30 ou 13h45. Se você vem de Bayahíbe, não paga os US$15 de transporte.",
-      "it": "Sì. Nella prenotazione scegli «Vado al parco per conto mio». Il prezzo è lo stesso e puoi andare qualsiasi giorno. Ti consigliamo di arrivare 1 ora prima: alle 8:30, 10:30 o 13:45. Se vieni da Bayahíbe, non paghi i US$15 di trasporto.",
-      "de": "Ja. Wählen Sie bei der Buchung „Ich komme selbst zum Park“. Der Preis ist gleich und Sie können jeden Tag kommen. Wir empfehlen, 1 Stunde früher da zu sein: um 8:30, 10:30 oder 13:45 Uhr. Wenn Sie aus Bayahíbe kommen, zahlen Sie die 15 US$ für den Transport nicht."
+    "Sí. En la reserva elige «Voy al parque por mi cuenta». El precio es el mismo y puedes ir cualquier día. Tienes que estar en el parque a las 8:30 a. m., 10:30 a. m. o 1:10 p. m., según tu programa, para el check-in. Si vienes de Bayahíbe, no pagas los US$15 de transporte.": {
+      "en": "Yes. When booking, choose “I’ll get to the park on my own”. The price is the same and you can go any day. You need to be at the park at 8:30 a.m., 10:30 a.m. or 1:10 p.m., depending on your program, for check-in. If you come from Bayahíbe, you don’t pay the US$15 transport fee.",
+      "fr": "Oui. Lors de la réservation, choisissez « Je vais au parc par mes propres moyens ». Le prix est le même et vous pouvez venir tous les jours. Vous devez être au parc à 8 h 30, 10 h 30 ou 13 h 10, selon votre programme, pour l’enregistrement. Si vous venez de Bayahíbe, vous ne payez pas les 15 US$ de transport.",
+      "pt": "Sim. Na reserva, escolha «Vou ao parque por conta própria». O preço é o mesmo e você pode ir em qualquer dia. Você precisa estar no parque às 8h30, 10h30 ou 13h10, conforme o seu programa, para o check-in. Se você vem de Bayahíbe, não paga os US$15 de transporte.",
+      "it": "Sì. Nella prenotazione scegli «Vado al parco per conto mio». Il prezzo è lo stesso e puoi andare qualsiasi giorno. Devi essere al parco alle 8:30, 10:30 o 13:10, secondo il tuo programma, per il check-in. Se vieni da Bayahíbe, non paghi i US$15 di trasporto.",
+      "de": "Ja. Wählen Sie bei der Buchung „Ich komme selbst zum Park“. Der Preis ist gleich und Sie können jeden Tag kommen. Sie müssen je nach Programm um 8:30, 10:30 oder 13:10 Uhr zum Check-in im Park sein. Wenn Sie aus Bayahíbe kommen, zahlen Sie die 15 US$ für den Transport nicht."
     },
     "Tres programas en Dolphin Explorer. Te recogemos en Punta Cana o Bayahíbe, o vas al parque por tu cuenta.": {
       "en": "Three programs at Dolphin Explorer. We pick you up in Punta Cana or Bayahíbe, or you get to the park on your own.",
@@ -20423,12 +20423,12 @@
       "it": "Come arrivare al parco",
       "de": "Anfahrt zum Park"
     },
-    "Llega a las ": {
-      "en": "Arrive at ",
-      "fr": "Arrivez à ",
-      "pt": "Chegue às ",
-      "it": "Arriva alle ",
-      "de": "Seien Sie da um "
+    "Tienes que estar en el parque a las ": {
+      "en": "You need to be at the park at ",
+      "fr": "Vous devez être au parc à ",
+      "pt": "Você precisa estar no parque às ",
+      "it": "Devi essere al parco alle ",
+      "de": "Sie müssen im Park sein um "
     },
     "El programa empieza a las ": {
       "en": "The program starts at ",
@@ -20437,12 +20437,12 @@
       "it": "Il programma inizia alle ",
       "de": "Das Programm beginnt um "
     },
-    "Hora de llegada recomendada: ": {
-      "en": "Recommended arrival time: ",
-      "fr": "Heure d’arrivée recommandée : ",
-      "pt": "Horário de chegada recomendado: ",
-      "it": "Orario di arrivo consigliato: ",
-      "de": "Empfohlene Ankunftszeit: "
+    "Check-in en el parque: ": {
+      "en": "Check-in at the park: ",
+      "fr": "Enregistrement au parc : ",
+      "pt": "Check-in no parque: ",
+      "it": "Check-in al parco: ",
+      "de": "Check-in im Park: "
     }
   }
 }

@@ -14,6 +14,7 @@ Si hay un tema con la fecha de hoy, es el artículo de hoy: va antes que el orde
 
 ## Respondidas
 
+- 2026-12-28 · Delfines, solo para quien va directo al parque: tiene que estar allá a las 8:30 a. m., 10:30 a. m. o 1:10 p. m. para el check-in. A quien se recoge en el hotel no se le dice esta hora.
 - 2026-12-28 · Tiempos por carretera (para los videos): Punta Cana–La Romana, alrededor de 1 hora; Santo Domingo–La Romana, alrededor de 2 horas; hotel de Bayahíbe–cruce de Benerito, de 15 a 20 minutos; Benerito–La Romana, unos 20 minutos; Punta Cana–Santo Domingo, alrededor de 2 horas; Benerito–Santo Domingo, 2 horas.
 - 2026-12-28 · Samaná desde Bayahíbe: el transporte recoge en el hotel de Bayahíbe y lleva a Punta Cana (alrededor de 1 hora); ahí se reúnen con el grupo y salen juntos al muelle de Cañitas. A la vuelta, igual.
 - 2026-12-28 · Buggy a Playa Macao, horas de los 3 turnos: ya están publicadas en la ficha `/buggy` (recogida según hotel y llegada al rancho). Usar siempre las de la ficha.

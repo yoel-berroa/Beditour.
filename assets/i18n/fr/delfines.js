@@ -25,9 +25,9 @@
  const pickupTime=([time])=>pick+' '+clock(time);
  // Al cliente se le dice la hora, nunca el número de turno de las hojas de Dolphin Explorer (1, 3 y 5).
  const routeOrigin=r=>r?.zone==='Bayahibe'?'Bayahibe':'Punta Cana';
- // Quien va por su cuenta: la «ruta» es el parque, sin transporte. La hora de cada turno es la de llegada (1 hora antes del programa).
+ // Quien va por su cuenta: la «ruta» es el parque, sin transporte. La hora de cada turno es la de estar en el parque para el check-in.
  const OWN='Dolphin Explorer (va por su cuenta)',parkMap='https://maps.google.com/?q=18.648560,-68.355780';
- const arrive="Arrivez à ",begins="Le programme commence à ",tip="Heure d’arrivée recommandée : ";
+ const arrive="Vous devez être au parc à ",begins="Le programme commence à ",tip="Enregistrement au parc : ";
  const turnText=(route,n)=>route.own?begins+clock(route.starts[n])+' · '+tip+clock(route.slots[n][0]):pickupTime(route.slots[n]);
  const tokenRE=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
  let track=new URLSearchParams(location.hash.slice(1)).get('solicitud'),last,locked=false;
@@ -223,7 +223,7 @@
  };
  fetch('/assets/delfines/hoteles.json?v=3',{cache:'no-store'}).then(r=>r.json()).then(data=>{
   routes=data;
-  routes[OWN]={own:true,zone:'Va por su cuenta',meeting:'Cabeza de Toro, Punta Cana',starts:{1:'09:30',3:'11:30',5:'14:45'},slots:{1:['08:30'],3:['10:30'],5:['13:45']}};
+  routes[OWN]={own:true,zone:'Va por su cuenta',meeting:'Cabeza de Toro, Punta Cana',starts:{1:'09:30',3:'11:30',5:'14:45'},slots:{1:['08:30'],3:['10:30'],5:['13:10']}};
   $('fields').disabled=false;showHotel();
  }).catch(()=>{$('error').textContent=again});
 })();

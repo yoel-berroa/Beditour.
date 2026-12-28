@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-28 · Delfines por su cuenta: horas de check-in en el parque confirmadas por el propietario (8:30, 10:30 y 1:10 p. m.; antes la última decía 1:45). Ya no es una recomendación: «Tienes que estar en el parque a las…». Web en seis idiomas, formulario, correo, WhatsApp y bot. Sin cambios para quien se recoge en el hotel.
 - 2026-12-28 · Isla Saona VIP: hechos los tres videos explicativos en español (Punta Cana, Bayahíbe y Santo Domingo), con mapa animado propio de las paradas. En la rama `videos-youtube`, a la espera de que el propietario los evalúe; sin subir ni poner en la página.
 - 2026-12-28 · Videos explicativos: orden del propietario de crear los 14 que faltan en español (ocho excursiones, uno por lugar de salida) y ponerlos en su página. Lista y orden en `scripts/video/explicativos/PENDIENTES.md`.
 - 2026-12-28 · Guía del día publicada desde la cola: Mejor época para ir a Punta Cana, mes a mes y según la excursión (/guia-mejor-epoca-para-ir-a-punta-cana). Búsqueda elegida: best time to visit punta cana. Quedan 6 preparadas.

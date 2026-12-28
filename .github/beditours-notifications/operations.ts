@@ -702,7 +702,7 @@ async function handle(u){
   }
   if(k==="time"){
    const x=await db("dolphin",{p:{op:"details",ref:arg}}).catch(()=>null),d=x?.details,slot=d&&(d.final||d.offer||d.requested);
-   if(slot&&d.route.own)return say("🐬 "+arg+" · Va al parque por su cuenta: no hay recogida. Programa a las "+clock(d.route.starts[slot])+"; llegada recomendada, "+clock(d.route.slots[slot][0])+". Para cambiar la hora, propón otro turno.");
+   if(slot&&d.route.own)return say("🐬 "+arg+" · Va al parque por su cuenta: no hay recogida. Programa a las "+clock(d.route.starts[slot])+"; check-in en el parque a las "+clock(d.route.slots[slot][0])+". Para cambiar la hora, propón otro turno.");
    if(slot)return say("🐬 "+arg+" · La recogida de delfines ya es exacta: "+clock(d.route.slots[slot][0])+". Para cambiarla, propón otro turno.");
   }
   if(k==="meeting"&&(await db("pickup",{p:{ref:arg}}).catch(()=>null))?.dolphin)return say("🐬 "+arg+" · En delfines el punto de encuentro lo fija la hoja de Dolphin Explorer.");

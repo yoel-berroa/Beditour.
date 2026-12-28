@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-28T09:37:36-04:00
+- Fecha: 2026-12-28T09:54:35-04:00
 - Rama: main
-- Último commit base verificado: `37cbfb1f39e31c5c98ba2d8ca8ac743b39b70aa2` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Isla Saona VIP: hechos los tres videos explicativos en español (Punta Cana, Bayahíbe y Santo Domingo), con mapa animado propio de las paradas. En la rama `videos-youtube`, a la espera de que el propietario los evalúe; sin subir ni poner en la página.
+- Último commit base verificado: `a44d000cb124f3c2cdf6d8185fa1e0bdfa168677` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Delfines por su cuenta: horas de check-in en el parque confirmadas por el propietario (8:30, 10:30 y 1:10 p. m.; antes la última decía 1:45). Ya no es una recomendación: «Tienes que estar en el parque a las…». Web en seis idiomas, formulario, correo, WhatsApp y bot. Sin cambios para quien se recoge en el hotel.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, scripts/video/explicativos/PENDIENTES.md, assets/saona-vip/video-bayahibe-es.webp, assets/saona-vip/video-punta-cana-es.webp, assets/saona-vip/video-santo-domingo-es.webp
-- Avances anteriores: Videos explicativos: orden del propietario de crear los 14 que faltan en español (ocho excursiones, uno por lugar de salida) y ponerlos en su página. Lista y o… | Guía del día publicada desde la cola: Mejor época para ir a Punta Cana, mes a mes y según la excursión (/guia-mejor-epoca-para-ir-a-punta-cana). Búsqueda elegi… | Guías de la semana: siete en la cola, en seis idiomas y con guion de video (28-dic a 3-ene). Búsquedas elegidas: «best time to visit punta cana», «dune buggy p…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/PREGUNTAS_GUIA.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/operations.ts, .github/beditours-notifications/test.mjs, assets/i18n/de/delfines.js, assets/i18n/en/delfines.js, assets/i18n/fr/delfines.js, assets/i18n/it/delfines.js, assets/i18n/pt/delfines.js, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, delfines-explorer-punta-cana.html, … y 22 más
+- Avances anteriores: Isla Saona VIP: hechos los tres videos explicativos en español (Punta Cana, Bayahíbe y Santo Domingo), con mapa animado propio de las paradas. En la rama `vide… | Videos explicativos: orden del propietario de crear los 14 que faltan en español (ocho excursiones, uno por lugar de salida) y ponerlos en su página. Lista y o… | Guía del día publicada desde la cola: Mejor época para ir a Punta Cana, mes a mes y según la excursión (/guia-mejor-epoca-para-ir-a-punta-cana). Búsqueda elegi…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
