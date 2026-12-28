@@ -22,10 +22,10 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `control.js` — Panel del administrador
 - `crecimiento.js` — Loaded only by the existing administrator page, using its in-memory session.
 - `delfines-admin.js` — Only called by the authenticated reservations panel
-- `delfines-explorer-punta-cana.html` — Explorer: nado con un delfín en Punta Cana | Beditours
-- `delfines-funtastic-punta-cana.html` — Funtastic: encuentro con delfines en Punta Cana | Beditours
-- `delfines-punta-cana.html` — Nado con delfines en Punta Cana | Beditours
-- `delfines-royal-excellence-punta-cana.html` — Royal Excellence: nado con dos delfines en Punta Cana | Beditours
+- `delfines-explorer-punta-cana.html` — Nado con un delfín en Punta Cana, 50 minutos: Explorer | Beditours
+- `delfines-funtastic-punta-cana.html` — Encuentro con delfines en Punta Cana sin saber nadar: Funtastic | Beditours
+- `delfines-punta-cana.html` — Nadar con delfines en Punta Cana: programas y precios | Beditours
+- `delfines-royal-excellence-punta-cana.html` — Nadar con dos delfines en Punta Cana: Royal Excellence | Beditours
 - `delfines.css` — Estilo de delfines
 - `delfines.js` — Formulario de delfines
 - `devcore.js` — DEV CORE: data is retrieved only via the existing authenticated admin session.

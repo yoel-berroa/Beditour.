@@ -16410,26 +16410,12 @@
       "it": "Explorer e Royal Excellence sono per chi è alto almeno 1 metro e sa nuotare, a livello intermedio o superiore.",
       "de": "Explorer und Royal Excellence sind für Personen ab 1 Meter Größe, die mindestens auf mittlerem Niveau schwimmen können."
     },
-    "Explorer: nado con un delfín en Punta Cana": {
-      "en": "Explorer: swim with a dolphin in Punta Cana",
-      "fr": "Explorer : nager avec un dauphin à Punta Cana",
-      "pt": "Explorer: nado com um golfinho em Punta Cana",
-      "it": "Explorer: nuoto con un delfino a Punta Cana",
-      "de": "Explorer: Schwimmen mit einem Delfin in Punta Cana"
-    },
     "Funtastic en Punta Cana: 40 minutos con un delfín, sin necesidad de saber nadar. Menos de 1 metro, gratis. Transporte incluido y reserva en línea.": {
       "en": "Funtastic in Punta Cana: 40 minutes with a dolphin, no swimming skills needed. Under 1 metre tall, free. Transport included, book online.",
       "fr": "Funtastic à Punta Cana : 40 minutes avec un dauphin, sans savoir nager. Moins de 1 mètre : gratuit. Transport compris, réservation en ligne.",
       "pt": "Funtastic em Punta Cana: 40 minutos com um golfinho, sem precisar saber nadar. Menos de 1 metro, grátis. Transporte incluído e reserva online.",
       "it": "Funtastic a Punta Cana: 40 minuti con un delfino, senza saper nuotare. Sotto 1 metro, gratis. Trasporto incluso e prenotazione online.",
       "de": "Funtastic in Punta Cana: 40 Minuten mit einem Delfin, auch für Nichtschwimmer. Unter 1 Meter kostenlos. Transport inklusive, online buchen."
-    },
-    "Funtastic: encuentro con delfines en Punta Cana": {
-      "en": "Funtastic: dolphin encounter in Punta Cana",
-      "fr": "Funtastic : rencontre avec les dauphins à Punta Cana",
-      "pt": "Funtastic: encontro com golfinhos em Punta Cana",
-      "it": "Funtastic: incontro con i delfini a Punta Cana",
-      "de": "Funtastic: Begegnung mit Delfinen in Punta Cana"
     },
     "Hay que saber nadar, con nivel intermedio o superior: niños y adultos.": {
       "en": "You need to know how to swim, at intermediate level or above: children and adults.",
@@ -16556,13 +16542,6 @@
       "pt": "Royal Excellence em Punta Cana: 60 minutos com dois golfinhos, empurrão pelos pés e passeio na nadadeira. Transporte incluído e reserva online.",
       "it": "Royal Excellence a Punta Cana: 60 minuti con due delfini, spinta dai piedi e giro sulla pinna. Trasporto incluso e prenotazione online.",
       "de": "Royal Excellence in Punta Cana: 60 Minuten mit zwei Delfinen, Foot Push und Flossenritt. Transport inklusive, online buchen."
-    },
-    "Royal Excellence: nado con dos delfines en Punta Cana": {
-      "en": "Royal Excellence: swim with two dolphins in Punta Cana",
-      "fr": "Royal Excellence : nager avec deux dauphins à Punta Cana",
-      "pt": "Royal Excellence: nado com dois golfinhos em Punta Cana",
-      "it": "Royal Excellence: nuoto con due delfini a Punta Cana",
-      "de": "Royal Excellence: Schwimmen mit zwei Delfinen in Punta Cana"
     },
     "Salto de un delfín frente a la playa": {
       "en": "Dolphin leaping in front of the beach",
@@ -16711,27 +16690,6 @@
       "it": "Il tuo gruppo vuole programmi diversi?",
       "de": "Möchte Ihre Gruppe verschiedene Programme?"
     },
-    "Explorer: nado con un delfín en Punta Cana | Beditours": {
-      "en": "Explorer: swim with a dolphin in Punta Cana | Beditours",
-      "fr": "Explorer : nager avec un dauphin à Punta Cana | Beditours",
-      "pt": "Explorer: nado com um golfinho em Punta Cana | Beditours",
-      "it": "Explorer: nuoto con un delfino a Punta Cana | Beditours",
-      "de": "Explorer: Schwimmen mit einem Delfin in Punta Cana | Beditours"
-    },
-    "Funtastic: encuentro con delfines en Punta Cana | Beditours": {
-      "en": "Funtastic: dolphin encounter in Punta Cana | Beditours",
-      "fr": "Funtastic : rencontre avec les dauphins à Punta Cana | Beditours",
-      "pt": "Funtastic: encontro com golfinhos em Punta Cana | Beditours",
-      "it": "Funtastic: incontro con i delfini a Punta Cana | Beditours",
-      "de": "Funtastic: Begegnung mit Delfinen in Punta Cana | Beditours"
-    },
-    "Royal Excellence: nado con dos delfines en Punta Cana | Beditours": {
-      "en": "Royal Excellence: swim with two dolphins in Punta Cana | Beditours",
-      "fr": "Royal Excellence : nager avec deux dauphins à Punta Cana | Beditours",
-      "pt": "Royal Excellence: nado com dois golfinhos em Punta Cana | Beditours",
-      "it": "Royal Excellence: nuoto con due delfini a Punta Cana | Beditours",
-      "de": "Royal Excellence: Schwimmen mit zwei Delfinen in Punta Cana | Beditours"
-    },
     "40 minutos en el agua": {
       "en": "40 minutes in the water",
       "fr": "40 minutes dans l’eau",
@@ -16836,6 +16794,167 @@
       "pt": "De Bayahibe: US$135 por pessoa e US$50 por acompanhante. Quem mede menos de 1 metro não paga transporte.",
       "it": "Da Bayahibe: US$135 a persona e US$50 per accompagnatore. Chi è alto meno di 1 metro non paga il trasporto.",
       "de": "Ab Bayahibe: 135 US$ pro Person und 50 US$ pro Begleitperson. Wer unter 1 Meter groß ist, zahlt keinen Transport."
+    },
+    "Voy al parque por mi cuenta": {
+      "en": "I’ll get to the park on my own",
+      "fr": "Je vais au parc par mes propres moyens",
+      "pt": "Vou ao parque por conta própria",
+      "it": "Vado al parco per conto mio",
+      "de": "Ich komme selbst zum Park"
+    },
+    "Mismo precio, cualquier día": {
+      "en": "Same price, any day",
+      "fr": "Même prix, tous les jours",
+      "pt": "Mesmo preço, qualquer dia",
+      "it": "Stesso prezzo, qualsiasi giorno",
+      "de": "Gleicher Preis, jeden Tag"
+    },
+    "Dolphin Explorer está en Cabeza de Toro, Punta Cana. Te recomendamos llegar 1 hora antes de tu programa.": {
+      "en": "Dolphin Explorer is in Cabeza de Toro, Punta Cana. We recommend arriving 1 hour before your program.",
+      "fr": "Dolphin Explorer se trouve à Cabeza de Toro, Punta Cana. Nous vous recommandons d’arriver 1 heure avant votre programme.",
+      "pt": "O Dolphin Explorer fica em Cabeza de Toro, Punta Cana. Recomendamos chegar 1 hora antes do seu programa.",
+      "it": "Dolphin Explorer si trova a Cabeza de Toro, Punta Cana. Ti consigliamo di arrivare 1 ora prima del tuo programma.",
+      "de": "Dolphin Explorer liegt in Cabeza de Toro, Punta Cana. Wir empfehlen, 1 Stunde vor Ihrem Programm da zu sein."
+    },
+    "Ver el parque en el mapa": {
+      "en": "See the park on the map",
+      "fr": "Voir le parc sur la carte",
+      "pt": "Ver o parque no mapa",
+      "it": "Vedi il parco sulla mappa",
+      "de": "Park auf der Karte ansehen"
+    },
+    "El programa empieza en el parque a las 9:30 a. m., 11:30 a. m. o 2:45 p. m., todos los días y según disponibilidad. Si te recogemos, pasamos antes por tu hotel: la hora exacta sale al elegir tu hotel. Con recogida en Bayahíbe hay una sola hora, lunes y jueves.": {
+      "en": "The program starts at the park at 9:30 a.m., 11:30 a.m. or 2:45 p.m., every day and subject to availability. If we pick you up, we come to your hotel earlier: the exact time appears when you choose your hotel. With pickup in Bayahíbe there is a single time, on Mondays and Thursdays.",
+      "fr": "Le programme commence au parc à 9 h 30, 11 h 30 ou 14 h 45, tous les jours selon disponibilité. Si nous venons vous chercher, nous passons plus tôt à votre hôtel : l’heure exacte s’affiche quand vous choisissez votre hôtel. Avec prise en charge à Bayahíbe, un seul horaire, le lundi et le jeudi.",
+      "pt": "O programa começa no parque às 9h30, 11h30 ou 14h45, todos os dias e conforme a disponibilidade. Se buscarmos você, passamos antes no hotel: a hora exata aparece ao escolher o hotel. Com saída de Bayahíbe há um único horário, às segundas e quintas.",
+      "it": "Il programma inizia al parco alle 9:30, 11:30 o 14:45, tutti i giorni e secondo disponibilità. Se ti veniamo a prendere, passiamo prima dal tuo hotel: l’orario esatto appare quando scegli l’hotel. Con prelievo a Bayahíbe c’è un solo orario, il lunedì e il giovedì.",
+      "de": "Das Programm beginnt im Park um 9:30, 11:30 oder 14:45 Uhr, täglich und je nach Verfügbarkeit. Wenn wir Sie abholen, kommen wir vorher zu Ihrem Hotel: Die genaue Zeit erscheint, wenn Sie Ihr Hotel auswählen. Bei Abholung in Bayahíbe gibt es nur eine Uhrzeit, montags und donnerstags."
+    },
+    "¿Puedo ir al parque por mi cuenta?": {
+      "en": "Can I get to the park on my own?",
+      "fr": "Puis-je aller au parc par mes propres moyens ?",
+      "pt": "Posso ir ao parque por conta própria?",
+      "it": "Posso andare al parco per conto mio?",
+      "de": "Kann ich selbst zum Park kommen?"
+    },
+    "Sí. En la reserva elige «Voy al parque por mi cuenta». El precio es el mismo y puedes ir cualquier día. Te recomendamos llegar 1 hora antes: a las 8:30 a. m., 10:30 a. m. o 1:45 p. m. Si vienes de Bayahíbe, no pagas los US$15 de transporte.": {
+      "en": "Yes. When booking, choose “I’ll get to the park on my own”. The price is the same and you can go any day. We recommend arriving 1 hour early: at 8:30 a.m., 10:30 a.m. or 1:45 p.m. If you come from Bayahíbe, you don’t pay the US$15 transport fee.",
+      "fr": "Oui. Lors de la réservation, choisissez « Je vais au parc par mes propres moyens ». Le prix est le même et vous pouvez venir tous les jours. Nous vous recommandons d’arriver 1 heure avant : à 8 h 30, 10 h 30 ou 13 h 45. Si vous venez de Bayahíbe, vous ne payez pas les 15 US$ de transport.",
+      "pt": "Sim. Na reserva, escolha «Vou ao parque por conta própria». O preço é o mesmo e você pode ir em qualquer dia. Recomendamos chegar 1 hora antes: às 8h30, 10h30 ou 13h45. Se você vem de Bayahíbe, não paga os US$15 de transporte.",
+      "it": "Sì. Nella prenotazione scegli «Vado al parco per conto mio». Il prezzo è lo stesso e puoi andare qualsiasi giorno. Ti consigliamo di arrivare 1 ora prima: alle 8:30, 10:30 o 13:45. Se vieni da Bayahíbe, non paghi i US$15 di trasporto.",
+      "de": "Ja. Wählen Sie bei der Buchung „Ich komme selbst zum Park“. Der Preis ist gleich und Sie können jeden Tag kommen. Wir empfehlen, 1 Stunde früher da zu sein: um 8:30, 10:30 oder 13:45 Uhr. Wenn Sie aus Bayahíbe kommen, zahlen Sie die 15 US$ für den Transport nicht."
+    },
+    "Tres programas en Dolphin Explorer. Te recogemos en Punta Cana o Bayahíbe, o vas al parque por tu cuenta.": {
+      "en": "Three programs at Dolphin Explorer. We pick you up in Punta Cana or Bayahíbe, or you get to the park on your own.",
+      "fr": "Trois programmes à Dolphin Explorer. Nous venons vous chercher à Punta Cana ou Bayahíbe, ou vous venez par vos propres moyens.",
+      "pt": "Três programas no Dolphin Explorer. Buscamos você em Punta Cana ou Bayahíbe, ou você vai ao parque por conta própria.",
+      "it": "Tre programmi al Dolphin Explorer. Ti veniamo a prendere a Punta Cana o Bayahíbe, oppure vai al parco per conto tuo.",
+      "de": "Drei Programme bei Dolphin Explorer. Wir holen Sie in Punta Cana oder Bayahíbe ab, oder Sie kommen selbst zum Park."
+    },
+    "Elige tu programa": {
+      "en": "Choose your program",
+      "fr": "Choisissez votre programme",
+      "pt": "Escolha seu programa",
+      "it": "Scegli il tuo programma",
+      "de": "Programm wählen"
+    },
+    "Funtastic · sin saber nadar": {
+      "en": "Funtastic · no swimming needed",
+      "fr": "Funtastic · sans savoir nager",
+      "pt": "Funtastic · sem saber nadar",
+      "it": "Funtastic · senza saper nuotare",
+      "de": "Funtastic · auch für Nichtschwimmer"
+    },
+    "Explorer · nado con un delfín": {
+      "en": "Explorer · swim with one dolphin",
+      "fr": "Explorer · nage avec un dauphin",
+      "pt": "Explorer · nado com um golfinho",
+      "it": "Explorer · nuoto con un delfino",
+      "de": "Explorer · Schwimmen mit einem Delfin"
+    },
+    "Royal Excellence · nado con dos delfines": {
+      "en": "Royal Excellence · swim with two dolphins",
+      "fr": "Royal Excellence · nage avec deux dauphins",
+      "pt": "Royal Excellence · nado com dois golfinhos",
+      "it": "Royal Excellence · nuoto con due delfini",
+      "de": "Royal Excellence · Schwimmen mit zwei Delfinen"
+    },
+    "Combinar programas": {
+      "en": "Combine programs",
+      "fr": "Combiner les programmes",
+      "pt": "Combinar programas",
+      "it": "Combina i programmi",
+      "de": "Programme kombinieren"
+    },
+    "¿Qué hora prefieres?": {
+      "en": "What time do you prefer?",
+      "fr": "Quelle heure préférez-vous ?",
+      "pt": "Qual horário você prefere?",
+      "it": "Quale orario preferisci?",
+      "de": "Welche Uhrzeit bevorzugen Sie?"
+    },
+    "Nadar con delfines en Punta Cana": {
+      "en": "Swim with dolphins in Punta Cana",
+      "fr": "Nager avec les dauphins à Punta Cana",
+      "pt": "Nadar com golfinhos em Punta Cana",
+      "it": "Nuotare con i delfini a Punta Cana",
+      "de": "Schwimmen mit Delfinen in Punta Cana"
+    },
+    "Nadar con delfines en Punta Cana: programas y precios | Beditours": {
+      "en": "Swim with dolphins in Punta Cana: programs and prices | Beditours",
+      "fr": "Nager avec les dauphins à Punta Cana : programmes et prix | Beditours",
+      "pt": "Nadar com golfinhos em Punta Cana: programas e preços | Beditours",
+      "it": "Nuotare con i delfini a Punta Cana: programmi e prezzi | Beditours",
+      "de": "Schwimmen mit Delfinen in Punta Cana: Programme und Preise | Beditours"
+    },
+    "Nadar con delfines en Punta Cana, en Dolphin Explorer. Elige entre tres programas, con recogida en Punta Cana o Bayahíbe, y reserva en línea.": {
+      "en": "Swim with dolphins in Punta Cana at Dolphin Explorer. Choose from three programs, with pickup in Punta Cana or Bayahíbe, and book online.",
+      "fr": "Nager avec les dauphins à Punta Cana, à Dolphin Explorer. Choisissez parmi trois programmes, avec prise en charge à Punta Cana ou Bayahíbe, et réservez en ligne.",
+      "pt": "Nadar com golfinhos em Punta Cana, no Dolphin Explorer. Escolha entre três programas, com transporte de Punta Cana ou Bayahíbe, e reserve online.",
+      "it": "Nuotare con i delfini a Punta Cana, al Dolphin Explorer. Scegli tra tre programmi, con prelievo a Punta Cana o Bayahíbe, e prenota online.",
+      "de": "Schwimmen mit Delfinen in Punta Cana bei Dolphin Explorer. Wählen Sie aus drei Programmen, mit Abholung in Punta Cana oder Bayahíbe, und buchen Sie online."
+    },
+    "Encuentro con delfines en Punta Cana sin saber nadar: Funtastic": {
+      "en": "Dolphin experience in Punta Cana for non-swimmers: Funtastic",
+      "fr": "Rencontre avec les dauphins à Punta Cana sans savoir nager : Funtastic",
+      "pt": "Encontro com golfinhos em Punta Cana sem saber nadar: Funtastic",
+      "it": "Incontro con i delfini a Punta Cana senza saper nuotare: Funtastic",
+      "de": "Delfin-Begegnung in Punta Cana für Nichtschwimmer: Funtastic"
+    },
+    "Nado con un delfín en Punta Cana, 50 minutos: Explorer": {
+      "en": "Dolphin swim in Punta Cana, 50 minutes: Explorer",
+      "fr": "Nage avec un dauphin à Punta Cana, 50 minutes : Explorer",
+      "pt": "Nado com um golfinho em Punta Cana, 50 minutos: Explorer",
+      "it": "Nuoto con un delfino a Punta Cana, 50 minuti: Explorer",
+      "de": "Delfinschwimmen in Punta Cana, 50 Minuten: Explorer"
+    },
+    "Nadar con dos delfines en Punta Cana: Royal Excellence": {
+      "en": "Swim with two dolphins in Punta Cana: Royal Excellence",
+      "fr": "Nager avec deux dauphins à Punta Cana : Royal Excellence",
+      "pt": "Nadar com dois golfinhos em Punta Cana: Royal Excellence",
+      "it": "Nuotare con due delfini a Punta Cana: Royal Excellence",
+      "de": "Schwimmen mit zwei Delfinen in Punta Cana: Royal Excellence"
+    },
+    "Encuentro con delfines en Punta Cana sin saber nadar: Funtastic | Beditours": {
+      "en": "Dolphin experience in Punta Cana for non-swimmers: Funtastic | Beditours",
+      "fr": "Rencontre avec les dauphins à Punta Cana sans savoir nager : Funtastic | Beditours",
+      "pt": "Encontro com golfinhos em Punta Cana sem saber nadar: Funtastic | Beditours",
+      "it": "Incontro con i delfini a Punta Cana senza saper nuotare: Funtastic | Beditours",
+      "de": "Delfin-Begegnung in Punta Cana für Nichtschwimmer: Funtastic | Beditours"
+    },
+    "Nado con un delfín en Punta Cana, 50 minutos: Explorer | Beditours": {
+      "en": "Dolphin swim in Punta Cana, 50 minutes: Explorer | Beditours",
+      "fr": "Nage avec un dauphin à Punta Cana, 50 minutes : Explorer | Beditours",
+      "pt": "Nado com um golfinho em Punta Cana, 50 minutos: Explorer | Beditours",
+      "it": "Nuoto con un delfino a Punta Cana, 50 minuti: Explorer | Beditours",
+      "de": "Delfinschwimmen in Punta Cana, 50 Minuten: Explorer | Beditours"
+    },
+    "Nadar con dos delfines en Punta Cana: Royal Excellence | Beditours": {
+      "en": "Swim with two dolphins in Punta Cana: Royal Excellence | Beditours",
+      "fr": "Nager avec deux dauphins à Punta Cana : Royal Excellence | Beditours",
+      "pt": "Nadar com dois golfinhos em Punta Cana: Royal Excellence | Beditours",
+      "it": "Nuotare con due delfini a Punta Cana: Royal Excellence | Beditours",
+      "de": "Schwimmen mit zwei Delfinen in Punta Cana: Royal Excellence | Beditours"
     }
   },
   "dynamic": {
@@ -19834,6 +19953,48 @@
       "pt": " | Transporte ",
       "it": " | Trasporto ",
       "de": " | Transfer "
+    },
+    "¿Qué hora prefieres?": {
+      "en": "What time do you prefer?",
+      "fr": "Quelle heure préférez-vous ?",
+      "pt": "Qual horário você prefere?",
+      "it": "Quale orario preferisci?",
+      "de": "Welche Uhrzeit bevorzugen Sie?"
+    },
+    "Tu hora": {
+      "en": "Your time",
+      "fr": "Votre heure",
+      "pt": "Seu horário",
+      "it": "Il tuo orario",
+      "de": "Ihre Uhrzeit"
+    },
+    "Cómo llegar al parque": {
+      "en": "How to get to the park",
+      "fr": "Comment venir au parc",
+      "pt": "Como chegar ao parque",
+      "it": "Come arrivare al parco",
+      "de": "Anfahrt zum Park"
+    },
+    "Llega a las ": {
+      "en": "Arrive at ",
+      "fr": "Arrivez à ",
+      "pt": "Chegue às ",
+      "it": "Arriva alle ",
+      "de": "Seien Sie da um "
+    },
+    "El programa empieza a las ": {
+      "en": "The program starts at ",
+      "fr": "Le programme commence à ",
+      "pt": "O programa começa às ",
+      "it": "Il programma inizia alle ",
+      "de": "Das Programm beginnt um "
+    },
+    "Hora de llegada recomendada: ": {
+      "en": "Recommended arrival time: ",
+      "fr": "Heure d’arrivée recommandée : ",
+      "pt": "Horário de chegada recomendado: ",
+      "it": "Orario di arrivo consigliato: ",
+      "de": "Empfohlene Ankunftszeit: "
     }
   }
 }

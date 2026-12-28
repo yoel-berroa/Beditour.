@@ -17,15 +17,18 @@
  const unpaid="Completa il pagamento. Poi confermeremo il turno o te ne proporremo un altro.";
  const newDay="Ti proponiamo un altro giorno. Verificalo prima di accettare.",paidDay="Pagamento ricevuto. Ti proponiamo un altro giorno. Verificalo prima di accettare.",yesDay="Accetta il nuovo giorno";
  const yesTurn=$('yes').textContent;
- const pick="Prelievo",shift="Turno",alt="Alternativa",choose="Seleziona un hotel dall’elenco.",onlyDays="Dagli hotel di Bayahibe i delfini sono solo il lunedì e il giovedì. Scegli una di queste date:",badDate="Data non disponibile. Scegli un’altra data o scrivici su WhatsApp.",again="Aggiorna lo stato o riprova con gli stessi dati.";
+ const pick="Prelievo",alt="Alternativa",choose="Seleziona un hotel dall’elenco.",onlyDays="Dagli hotel di Bayahibe i delfini sono solo il lunedì e il giovedì. Scegli una di queste date:",badDate="Data non disponibile. Scegli un’altra data o scrivici su WhatsApp.",again="Aggiorna lo stato o riprova con gli stessi dati.";
  const money=n=>'US$'+Number(n).toLocaleString('en-US');
  const methods=Object.fromEntries(Array.from($('method').options,o=>[o.value,o.text]));
  const qtyInputs=[0,1,2,3,4].map(i=>$('q'+i)),names=qtyInputs.map(i=>i.labels[0].firstChild.textContent);
  const clock=t=>{const [h,m]=String(t).split(':');return (h%12||12)+':'+m+(h<12?' AM':' PM')};
  const pickupTime=([time])=>pick+' '+clock(time);
- // Los números de turno son los de las hojas de Dolphin Explorer (1, 3 y 5).
- const slotName=n=>n==='B'?"Turno unico":shift+' '+n;
+ // Al cliente se le dice la hora, nunca el número de turno de las hojas de Dolphin Explorer (1, 3 y 5).
  const routeOrigin=r=>r?.zone==='Bayahibe'?'Bayahibe':'Punta Cana';
+ // Quien va por su cuenta: la «ruta» es el parque, sin transporte. La hora de cada turno es la de llegada (1 hora antes del programa).
+ const OWN='Dolphin Explorer (va por su cuenta)',parkMap='https://maps.google.com/?q=18.648380,-68.355800';
+ const arrive="Arriva alle ",begins="Il programma inizia alle ",tip="Orario di arrivo consigliato: ";
+ const turnText=(route,n)=>route.own?begins+clock(route.starts[n])+' · '+tip+clock(route.slots[n][0]):pickupTime(route.slots[n]);
  const tokenRE=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
  let track=new URLSearchParams(location.hash.slice(1)).get('solicitud'),last,locked=false;
  async function follow(action='track',offer=null){
@@ -35,9 +38,9 @@
   $('df-state').textContent='…';
   try{
    const r=await api({action,track,rev:offer?.rev,slot:offer?.offer}),d=r.details;
-   const turn=n=>slotName(n)+' · '+pickupTime(d.route.slots[n]);
+   const turn=n=>turnText(d.route,n);
    $('df-state').textContent=r.reference+' · '+(d.state==='proposed'&&d.offer_date?(r.paid?paidDay:newDay):r.paid?paidLabels[d.state]:d.method==='cash'?cashLabels[d.state]:d.state==='requested'?unpaid:labels[d.state]);
-   $('df-details').textContent=[r.date.split('-').reverse().join('/'),r.hotel+' · '+d.route.meeting,
+   $('df-details').textContent=[r.date.split('-').reverse().join('/'),(d.route.own?'Dolphin Explorer':r.hotel)+' · '+d.route.meeting,d.route.own&&parkMap,
     turn(d.final||d.requested),d.route.schedule_review&&d.state!=='confirmed'&&"Orario precedente da verificare con la nuova tabella; sarà confermato prima del pagamento.",d.offer&&[alt,d.offer_date&&d.offer_date.split('-').reverse().join('/'),turn(d.offer)].filter(Boolean).join(' · '),
     ...d.qty.map((n,i)=>n&&names[i]+' × '+n),methods[d.method]+' · '+money(r.total)].filter(Boolean).join('\n');
    if(d.state==='proposed'){
@@ -72,18 +75,18 @@
  gallery.onscroll=()=>$('photo').textContent=(1+Math.round(gallery.scrollLeft/gallery.clientWidth))+' / '+photos;
  const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\bhotel\b/g,'').replace(/[^a-z0-9]+/g,' ').trim();
  let routes={},selected='',current='',sending=false;
- const origins=Array.from(document.querySelectorAll('input[name="bf-origin"]')),fromBay=()=>origins.find(o=>o.checked)?.value==='Bayahibe';
+ const origins=Array.from(document.querySelectorAll('input[name="bf-origin"]')),fromBay=()=>origins.find(o=>o.checked)?.value==='Bayahibe',isOwn=()=>origins.find(o=>o.checked)?.value==='own';
  const bayExtra=()=>Object.values(routes).find(r=>r.zone==='Bayahibe')?.supplement||0;
  const zoneNote=zone=>document.querySelectorAll('[data-bf-zone]').forEach(n=>{n.hidden=n.dataset.bfZone!==zone});
  // Al elegir turno se dice la hora de recogida de ese hotel.
  function pickNote(){
   const route=routes[current],pair=route?.slots[selected];
   $('df-pick').hidden=!pair;
-  if(pair)$('df-pick').textContent="Ti veniamo a prendere alle "+clock(pair[0])+' · '+current+' · '+route.meeting;
+  if(pair)$('df-pick').textContent=route.own?arrive+clock(pair[0])+'. '+begins+clock(route.starts[selected])+'.':"Ti veniamo a prendere alle "+clock(pair[0])+' · '+current+' · '+route.meeting;
  }
  for(const o of origins)o.onchange=()=>{
   zoneNote('');
-  if(current&&(routes[current].zone==='Bayahibe')!==fromBay()){hotel.value='';showHotel()}
+  if(isOwn()||current===OWN||current&&(routes[current].zone==='Bayahibe')!==fromBay()){hotel.value='';showHotel()}
   price();
  };
  $('df-start').onclick=()=>{
@@ -91,7 +94,8 @@
   $('bf-need').textContent='';$('df-rest').hidden=false;$('df-rest').scrollIntoView({behavior:'smooth',block:'start'});
  };
  function showHotel(){
-  const query=clean(hotel.value),names=Object.keys(routes),name=names.find(h=>[h,...(routes[h].aliases||[])].some(a=>clean(a)===query));
+  const own=isOwn(),query=clean(hotel.value),names=Object.keys(routes).filter(h=>h!==OWN),name=own?OWN:names.find(h=>[h,...(routes[h].aliases||[])].some(a=>clean(a)===query));
+  hotel.disabled=$('room').disabled=own;$('df-hotel').hidden=$('room').closest('label').hidden=own;$('df-own').hidden=!own;$('df-where').textContent=own?"Come arrivare al parco":'¿Dónde te hospedas?';
   $('matches').replaceChildren();hotel.setCustomValidity(name?'':choose);
   if(!name&&query)for(const h of names.filter(h=>query.split(' ').every(k=>clean(h+' '+routes[h].zone).includes(k))).slice(0,6)){
    const b=document.createElement('button');b.type='button';b.textContent=h+' · '+routes[h].zone;
@@ -99,16 +103,16 @@
   }
   if(name===current)return;
   current=name;selected='';$('slots').replaceChildren();
-  if(name){const zone=routes[name].zone==='Bayahibe'?'Bayahibe':'Punta Cana',card=origins.find(o=>o.value===zone);zoneNote(card.checked?'':zone);card.checked=true}
+  if(name&&!own){const zone=routes[name].zone==='Bayahibe'?'Bayahibe':'Punta Cana',card=origins.find(o=>o.value===zone);zoneNote(card.checked?'':zone);card.checked=true}
   date.disabled=$('day-open').disabled=!name;$('day-help').hidden=!!name;
   $('meeting').textContent=name?routes[name].zone+' · '+routes[name].meeting:choose;
   $('route-notice').textContent=name?(routes[name].zone==='Bayahibe'?"Bayahibe: lunedì e giovedì. Supplemento incluso nel totale.":routes[name].schedule_review?"Orario precedente da verificare con la nuova tabella; sarà confermato prima del pagamento.":''):'';
-  $('df-turn').textContent=name&&Object.keys(routes[name].slots).length===1?"Il tuo turno":"Quale turno preferisci?";
+  $('df-turn').textContent=name&&Object.keys(routes[name].slots).length===1?"Il tuo orario":"Quale orario preferisci?";
   if(!name){$('slots').textContent=choose;checkDay();price();return}
   for(const [n,pair] of Object.entries(routes[name].slots)){
    const label=document.createElement('label'),input=document.createElement('input'),txt=document.createElement('div'),hint=document.createElement('small');
    input.type='radio';input.name='turn';input.value=n;input.required=true;
-   input.onchange=()=>{selected=n;pickNote()};txt.textContent=slotName(n);hint.textContent=pickupTime(pair);
+   input.onchange=()=>{selected=n;pickNote()};txt.textContent=own?clock(routes[name].starts[n]):pickupTime(pair);hint.textContent=own?tip+clock(pair[0]):'';
    txt.append(hint);label.append(input,txt);$('slots').append(label);
   }
   checkDay();price();
@@ -219,6 +223,7 @@
  };
  fetch('/assets/delfines/hoteles.json?v=3',{cache:'no-store'}).then(r=>r.json()).then(data=>{
   routes=data;
+  routes[OWN]={own:true,zone:'Va por su cuenta',meeting:'Cabeza de Toro, Punta Cana',starts:{1:'09:30',3:'11:30',5:'14:45'},slots:{1:['08:30'],3:['10:30'],5:['13:45']}};
   $('fields').disabled=false;showHotel();
  }).catch(()=>{$('error').textContent=again});
 })();

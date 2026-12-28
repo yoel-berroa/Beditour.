@@ -90,7 +90,9 @@ def tour(p,slug,pay='cash',origin=None,lang='',pack=None,own=False):
 def dolphin(p,pay,origin,solo=None):
  p.wait_for_function("!document.getElementById('fields').disabled")
  [p.fill(q,'1') for q in((solo,) if solo else ('#q0','#q1'))];p.click('#df-start');need(p.is_visible('#hotel'),'el botón «Reservar» no abre el formulario')
- p.fill('#hotel','Sunscape Dominicus' if origin=='Bayahibe' else 'Majestic Mirage');calendar(p,'#day-open')
+ if origin=='own':p.check('input[name="bf-origin"][value=own]')
+ else:p.fill('#hotel','Sunscape Dominicus' if origin=='Bayahibe' else 'Majestic Mirage')
+ calendar(p,'#day-open')
  if origin!='Bayahibe':p.check('#slots input[value="3"]')
  for s,v in (('#name','Prueba Interna'),('#email','qa@example.invalid'),('#bt-phone','+18095550100')):p.fill(s,v)
  p.select_option('#method',pay);shown=money(p,'#sum');n=len(sent);p.click('#send')
@@ -113,7 +115,7 @@ CASES=[(n,lambda p,s=s:tour(p,s)) for s,n in TOURS.items()]+[
  ('Isla Saona con PayPal',lambda p:tour(p,'isla-saona','paypal')),
  ('Full Access con buggy',lambda p:tour(p,'buggy-vip-punta-cana','card',pack='bzcs')),('Polaris con catamarán',lambda p:tour(p,'polaris-punta-cana','paypal',pack='pm')),
  ('Buggy directo al rancho',lambda p:tour(p,'buggy',own=True)),('Santo Domingo con tarjeta',lambda p:tour(p,'santo-domingo','card')),
- ('Delfines Funtastic',lambda p:tour(p,'delfines-funtastic-punta-cana')),('Delfines Explorer',lambda p:tour(p,'delfines-explorer-punta-cana')),('Delfines Royal Excellence',lambda p:tour(p,'delfines-royal-excellence-punta-cana')),('Delfines con tarjeta',lambda p:tour(p,'delfines-punta-cana','card')),('Delfines desde Bayahibe',lambda p:tour(p,'delfines-punta-cana',origin='Bayahibe'))]+[
+ ('Delfines Funtastic',lambda p:tour(p,'delfines-funtastic-punta-cana')),('Delfines Explorer',lambda p:tour(p,'delfines-explorer-punta-cana')),('Delfines Royal Excellence',lambda p:tour(p,'delfines-royal-excellence-punta-cana')),('Delfines con tarjeta',lambda p:tour(p,'delfines-punta-cana','card')),('Delfines por su cuenta',lambda p:tour(p,'delfines-punta-cana',origin='own')),('Delfines desde Bayahibe',lambda p:tour(p,'delfines-punta-cana',origin='Bayahibe'))]+[
  ('Isla Catalina en '+l,lambda p,l=l:tour(p,'isla-catalina',lang='/'+l)) for l in ('en','fr','pt','it','de')]+[('Saona desde Santo Domingo en inglés',lambda p:tour(p,'isla-saona-desde-santo-domingo',lang='/en'))]+[('Portada',home),('Página de pago',pay)]
 def main(out):
  items=[]
