@@ -1,14 +1,13 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-28T13:30:02-04:00",
+  "updated_at": "2026-12-28T14:56:00-04:00",
   "rama": "main",
-  "baseline_commit": "69a58d6ca905ff9805a04349bc31ecd982bc2e87",
-  "ultimo_avance": "Videos explicativos: el propietario aprobó los 14 (Saona VIP, Catalina, Samaná, Santo Domingo, buggy, jet ski, lancha y barco). Suben a YouTube en dos noches, 30 y 31 de diciembre, siete por noche.",
+  "baseline_commit": "58081aa7f4f096501079910f3f23ad5f7867e52a",
+  "ultimo_avance": "Seguridad: revisión semanal. Zona a fondo: reservas y precios (a). Sin llaves en los archivos ni en el historial completo de todas las ramas; auditoría automática y permisos de la base de datos en orden; funciones publicadas al día con el repositorio en lo que afecta a la seguridad. Sin cambios en producción. Próxima zona: pagos y saldos (b).",
   "archivos_modificados": [
-    ".devcore/CHANGELOG.md",
-    "scripts/video/explicativos/PENDIENTES.md"
+    ".devcore/CHANGELOG.md"
   ],
-  "cambios": "Lancha y barco privados: snorkeling incluido (en Catuano si eligen Saona, con parada en la piscina natural; en los arrecifes de coral si eligen Catalina), en l… | Videos explicativos: hechos los 11 que faltaban en español (Catalina ×3, Santo Domingo ×2, Samaná ×2, buggy a Macao, jet ski, lancha y barco privados), con map… | Delfines por su cuenta: horas de check-in en el parque confirmadas por el propietario (8:30, 10:30 y 1:10 p. m.; antes la última decía 1:45). Ya no es una reco…",
+  "cambios": "Videos explicativos: el propietario aprobó los 14 (Saona VIP, Catalina, Samaná, Santo Domingo, buggy, jet ski, lancha y barco). Suben a YouTube en dos noches,… | Lancha y barco privados: snorkeling incluido (en Catuano si eligen Saona, con parada en la piscina natural; en los arrecifes de coral si eligen Catalina), en l… | Videos explicativos: hechos los 11 que faltaban en español (Catalina ×3, Santo Domingo ×2, Samaná ×2, buggy a Macao, jet ski, lancha y barco privados), con map…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"

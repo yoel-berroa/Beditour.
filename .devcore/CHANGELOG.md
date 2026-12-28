@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-28 · Seguridad: revisión semanal. Zona a fondo: reservas y precios (a). Sin llaves en los archivos ni en el historial completo de todas las ramas; auditoría automática y permisos de la base de datos en orden; funciones publicadas al día con el repositorio en lo que afecta a la seguridad. Sin cambios en producción. Próxima zona: pagos y saldos (b).
 - 2026-12-28 · Videos explicativos: el propietario aprobó los 14 (Saona VIP, Catalina, Samaná, Santo Domingo, buggy, jet ski, lancha y barco). Suben a YouTube en dos noches, 30 y 31 de diciembre, siete por noche.
 - 2026-12-28 · Lancha y barco privados: snorkeling incluido (en Catuano si eligen Saona, con parada en la piscina natural; en los arrecifes de coral si eligen Catalina), en las fichas, preguntas frecuentes, guías, texto semanal de Google Maps y guion de sus videos. Samaná desde Bayahíbe: la ficha explica que el transporte lleva primero a Punta Cana y de ahí salen juntos a Cañitas. Seis idiomas.
 - 2026-12-28 · Videos explicativos: hechos los 11 que faltaban en español (Catalina ×3, Santo Domingo ×2, Samaná ×2, buggy a Macao, jet ski, lancha y barco privados), con mapas de ruta animados. En la rama `videos-youtube`, con portada, título, capítulos y subtítulos listos; esperan la evaluación del propietario. `scripts/salidas/video.py` los pone en su página al subirlos.

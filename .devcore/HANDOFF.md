@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-28T13:30:02-04:00
+- Fecha: 2026-12-28T14:56:00-04:00
 - Rama: main
-- Último commit base verificado: `69a58d6ca905ff9805a04349bc31ecd982bc2e87` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Videos explicativos: el propietario aprobó los 14 (Saona VIP, Catalina, Samaná, Santo Domingo, buggy, jet ski, lancha y barco). Suben a YouTube en dos noches, 30 y 31 de diciembre, siete por noche.
+- Último commit base verificado: `58081aa7f4f096501079910f3f23ad5f7867e52a` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Seguridad: revisión semanal. Zona a fondo: reservas y precios (a). Sin llaves en los archivos ni en el historial completo de todas las ramas; auditoría automática y permisos de la base de datos en orden; funciones publicadas al día con el repositorio en lo que afecta a la seguridad. Sin cambios en producción. Próxima zona: pagos y saldos (b).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, scripts/video/explicativos/PENDIENTES.md
-- Avances anteriores: Lancha y barco privados: snorkeling incluido (en Catuano si eligen Saona, con parada en la piscina natural; en los arrecifes de coral si eligen Catalina), en l… | Videos explicativos: hechos los 11 que faltaban en español (Catalina ×3, Santo Domingo ×2, Samaná ×2, buggy a Macao, jet ski, lancha y barco privados), con map… | Delfines por su cuenta: horas de check-in en el parque confirmadas por el propietario (8:30, 10:30 y 1:10 p. m.; antes la última decía 1:45). Ya no es una reco…
+- Archivos modificados: .devcore/CHANGELOG.md
+- Avances anteriores: Videos explicativos: el propietario aprobó los 14 (Saona VIP, Catalina, Samaná, Santo Domingo, buggy, jet ski, lancha y barco). Suben a YouTube en dos noches,… | Lancha y barco privados: snorkeling incluido (en Catuano si eligen Saona, con parada en la piscina natural; en los arrecifes de coral si eligen Catalina), en l… | Videos explicativos: hechos los 11 que faltaban en español (Catalina ×3, Santo Domingo ×2, Samaná ×2, buggy a Macao, jet ski, lancha y barco privados), con map…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
