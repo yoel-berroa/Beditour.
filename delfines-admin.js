@@ -1,5 +1,5 @@
 // Only called by the authenticated reservations panel. Postgres applies the existing owner policy.
-const dfNames=['Funtastic','Explorer','Excellen','Acompañante','Funtastic < 1 m'];
+const dfNames=['Funtastic','Explorer','Royal Excellence','Acompañante','Funtastic < 1 m'];
 const dfMoney=n=>'US$'+n.toLocaleString('en-US',{maximumFractionDigits:2});
 const dfStage={requested:'Pendiente de disponibilidad',proposed:'Esperando aceptación',confirmed:'Turno confirmado',rejected:'Cerrada'};
 const dfMethod={card:'Tarjeta',paypal:'PayPal',cash:'Efectivo en la recogida o el parque'};

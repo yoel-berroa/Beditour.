@@ -95,7 +95,7 @@ def review(raw,path,lang):
  name,text,rl=RESENAS[k]
  card='<!-- bt-i18n-review:start --><figure class="bt-top-review"><div><span class="bt-stars" role="img" aria-label="'+TEXT['5 de 5 estrellas'][lang]+'">★★★★★</span><a href="#resenas">'+TEXT['Reseña de Google'][lang]+'</a></div><blockquote lang="'+rl+'">'+esc.escape(text,quote=False)+'</blockquote><figcaption>'+name+'</figcaption></figure><!-- bt-i18n-review:end -->'
  if path=='/':a,b='</section>','</section>'+card
- elif path=='/delfines-punta-cana':a='<section class="bt-inc"';b=card+a
+ elif path.startswith('/delfines-'):a='<section class="bt-inc"';b=card+a
  else:a,b='</h1>','</h1>'+card
  return raw.replace(a,b,1)
 def photos(raw,path):

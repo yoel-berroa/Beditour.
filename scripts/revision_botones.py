@@ -55,7 +55,7 @@ def tour(p,slug,pay='cash',origin=None,lang='',pack=None,own=False):
  p.goto('https://beditours.com'+lang+'/'+slug);p.wait_for_function("document.body.innerText.length>500")
  saona,boat,park=slug.startswith('isla-saona'),slug in('lancha-privada','barco-privado'),slug in PARK
  need(p.locator('a[href*="wa.me/"],a[href*="whatsapp"]').count(),'falta el botón de WhatsApp')
- if slug=='delfines-punta-cana':return dolphin(p,pay,origin)
+ if slug in DELF:return dolphin(p,pay,origin,DELF[slug])
  p.wait_for_function("!!document.querySelector('[data-salidas].sal-ready')||!!document.querySelector('[data-salidas] button:not([hidden])')")
  if slug.endswith('-desde-bayahibe'):origin='Bayahibe'
  elif origin:p.check(f'input[name="bf-origin"][value="{origin}"]')
@@ -87,9 +87,9 @@ def tour(p,slug,pay='cash',origin=None,lang='',pack=None,own=False):
  need(len(sent)>n,'el botón de enviar no manda la reserva: '+p.inner_text('#booking-status' if saona else '#bt-status')[:90])
  p.wait_for_function("document.body.innerText.includes('BED-PRUEBA')||location.pathname.endsWith('/pago')")
  return sent[-1],shown
-def dolphin(p,pay,origin):
+def dolphin(p,pay,origin,solo=None):
  p.wait_for_function("!document.getElementById('fields').disabled")
- p.fill('#q0','1');p.fill('#q1','1');p.click('#df-start');need(p.is_visible('#hotel'),'el botón «Reservar» no abre el formulario')
+ [p.fill(q,'1') for q in((solo,) if solo else ('#q0','#q1'))];p.click('#df-start');need(p.is_visible('#hotel'),'el botón «Reservar» no abre el formulario')
  p.fill('#hotel','Sunscape Dominicus' if origin=='Bayahibe' else 'Majestic Mirage');calendar(p,'#day-open')
  if origin!='Bayahibe':p.check('#slots input[value="3"]')
  for s,v in (('#name','Prueba Interna'),('#email','qa@example.invalid'),('#bt-phone','+18095550100')):p.fill(s,v)
@@ -106,12 +106,14 @@ def pay(p):
  p.goto('https://beditours.com/pago#'+LINK);p.wait_for_selector('#pay-now')
  need(p.is_enabled('#pay-now'),'el botón de pagar está desactivado')
 TOURS={'isla-saona':'Isla Saona','saona-vip-4-playas':'Saona VIP','isla-catalina':'Isla Catalina','santo-domingo':'Santo Domingo','samana':'Samaná','buggy':'Buggy','jet-ski-punta-cana':'Jet ski','buggy-vip-punta-cana':'Buggy VIP','polaris-punta-cana':'Polaris','zip-line-punta-cana':'Zip line','paseo-a-caballo-punta-cana':'Paseo a caballo','sacred-river-punta-cana':'Sacred River','polaris-de-noche-punta-cana':'Polaris de noche','sacred-river-de-noche-punta-cana':'Sacred River de noche','catamaran-privado-punta-cana':'Catamarán privado','bavaro-adventure-park-punta-cana':'Adventure Park','isla-saona-desde-santo-domingo':'Saona desde Santo Domingo','isla-saona-desde-bayahibe':'Saona desde Bayahíbe','isla-catalina-desde-bayahibe':'Catalina desde Bayahíbe','isla-catalina-desde-santo-domingo':'Catalina desde Santo Domingo','saona-vip-desde-bayahibe':'Saona VIP desde Bayahíbe','saona-vip-desde-santo-domingo':'Saona VIP desde Santo Domingo','santo-domingo-desde-bayahibe':'Santo Domingo desde Bayahíbe','samana-desde-bayahibe':'Samaná desde Bayahíbe','lancha-privada':'Lancha privada','barco-privado':'Barco privado','delfines-punta-cana':'Delfines'}
+# La página general combina programas; las otras tres solo enseñan la línea del suyo.
+DELF={'delfines-punta-cana':None,'delfines-funtastic-punta-cana':'#q0','delfines-explorer-punta-cana':'#q1','delfines-royal-excellence-punta-cana':'#q2'}
 PARK=[t for t in TOURS if t.endswith('-punta-cana') and t not in('jet-ski-punta-cana','delfines-punta-cana')]
 CASES=[(n,lambda p,s=s:tour(p,s)) for s,n in TOURS.items()]+[
  ('Isla Saona con PayPal',lambda p:tour(p,'isla-saona','paypal')),
  ('Full Access con buggy',lambda p:tour(p,'buggy-vip-punta-cana','card',pack='bzcs')),('Polaris con catamarán',lambda p:tour(p,'polaris-punta-cana','paypal',pack='pm')),
  ('Buggy directo al rancho',lambda p:tour(p,'buggy',own=True)),('Santo Domingo con tarjeta',lambda p:tour(p,'santo-domingo','card')),
- ('Delfines con tarjeta',lambda p:tour(p,'delfines-punta-cana','card')),('Delfines desde Bayahibe',lambda p:tour(p,'delfines-punta-cana',origin='Bayahibe'))]+[
+ ('Delfines Funtastic',lambda p:tour(p,'delfines-funtastic-punta-cana')),('Delfines Explorer',lambda p:tour(p,'delfines-explorer-punta-cana')),('Delfines Royal Excellence',lambda p:tour(p,'delfines-royal-excellence-punta-cana')),('Delfines con tarjeta',lambda p:tour(p,'delfines-punta-cana','card')),('Delfines desde Bayahibe',lambda p:tour(p,'delfines-punta-cana',origin='Bayahibe'))]+[
  ('Isla Catalina en '+l,lambda p,l=l:tour(p,'isla-catalina',lang='/'+l)) for l in ('en','fr','pt','it','de')]+[('Saona desde Santo Domingo en inglés',lambda p:tour(p,'isla-saona-desde-santo-domingo',lang='/en'))]+[('Portada',home),('Página de pago',pay)]
 def main(out):
  items=[]

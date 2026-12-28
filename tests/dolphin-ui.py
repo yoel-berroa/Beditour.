@@ -52,7 +52,7 @@ with sync_playwright() as pw:
   page.wait_for_function("!document.getElementById('fields').disabled")
   assert not errors,errors
   assert page.evaluate('document.documentElement.scrollWidth')<=width, (lang,width)
-  assert page.evaluate('document.querySelectorAll(".gallery img").length')==10
+  assert page.evaluate('document.querySelectorAll(".gallery img").length')==12
   assert page.evaluate("getComputedStyle(document.querySelector('.gallery img')).objectFit")=='cover'
   assert page.is_disabled('#day') and not page.is_visible('#hotel')
   page.click('#df-start');assert page.inner_text('#bf-need') and not page.is_visible('#hotel')

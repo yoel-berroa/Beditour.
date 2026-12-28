@@ -22,7 +22,10 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `control.js` — Panel del administrador
 - `crecimiento.js` — Loaded only by the existing administrator page, using its in-memory session.
 - `delfines-admin.js` — Only called by the authenticated reservations panel
+- `delfines-explorer-punta-cana.html` — Explorer: nado con un delfín en Punta Cana | Beditours
+- `delfines-funtastic-punta-cana.html` — Funtastic: encuentro con delfines en Punta Cana | Beditours
 - `delfines-punta-cana.html` — Nado con delfines en Punta Cana | Beditours
+- `delfines-royal-excellence-punta-cana.html` — Royal Excellence: nado con dos delfines en Punta Cana | Beditours
 - `delfines.css` — Estilo de delfines
 - `delfines.js` — Formulario de delfines
 - `devcore.js` — DEV CORE: data is retrieved only via the existing authenticated admin session.
@@ -216,6 +219,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/parque/videos.py` — Pone el video explicativo de cada actividad en su página del parque, sin regenerar la página.
 - `scripts/revision_botones.py` — Revisión diaria de botones
 - `scripts/salidas/crear.py` — Crea las páginas por lugar de salida a partir de la ficha principal (español).
+- `scripts/salidas/delfines.py` — Crea la página de cada programa con delfines a partir de delfines-punta-cana.html (español).
 
 ## Tareas automáticas de GitHub
 

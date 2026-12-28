@@ -64,12 +64,12 @@
   observer.observe($('reserva'));observer.observe($('follow'));
  }
  if(track){follow();return}
- const gallery=document.querySelector('.gallery');
+ const gallery=document.querySelector('.gallery'),photos=gallery.children.length;
  for(const id of ['prev','next'])$(id).onclick=()=>{
-  const i=(Math.round(gallery.scrollLeft/gallery.clientWidth)+(id==='next'?1:9))%10;
+  const i=(Math.round(gallery.scrollLeft/gallery.clientWidth)+(id==='next'?1:photos-1))%photos;
   gallery.scrollTo({left:i*gallery.clientWidth,behavior:'smooth'});
  };
- gallery.onscroll=()=>$('photo').textContent=(1+Math.round(gallery.scrollLeft/gallery.clientWidth))+' / 10';
+ gallery.onscroll=()=>$('photo').textContent=(1+Math.round(gallery.scrollLeft/gallery.clientWidth))+' / '+photos;
  const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\bhotel\b/g,'').replace(/[^a-z0-9]+/g,' ').trim();
  let routes={},selected='',current='',sending=false;
  const origins=Array.from(document.querySelectorAll('input[name="bf-origin"]')),fromBay=()=>origins.find(o=>o.checked)?.value==='Bayahibe';

@@ -170,22 +170,22 @@
  "tags":"#NadoConDelfines #PuntaCana #DolphinExplorer #RepublicaDominicana",
  "es":{
   "verifica":["40 minutos", "50 minutos", "60 minutos", "solo lunes y jueves"],
-  "caption":"¿Cuál programa con delfines elijo? 🐬 Funtastic, Explorer o Excellen, en Dolphin Explorer. Transporte incluido.",
+  "caption":"¿Cuál programa con delfines elijo? 🐬 Funtastic, Explorer o Royal Excellence, en Dolphin Explorer. Transporte incluido.",
   "escenas":[
    {"escena": "inicio", "titulo": "Elige tu nado con delfines", "voz": "¡Hola! ¿Quieres nadar con delfines? Hay tres programas. Te ayudo a elegir."},
    {"escena": "delfin", "titulo": "Funtastic", "texto": "40 min · 1 delfín", "voz": "Funtastic: 40 minutos de interacción con un delfín. No necesitas saber nadar, así que es ideal para empezar."},
    {"escena": "delfin", "titulo": "Explorer", "texto": "50 min · 1 delfín", "voz": "Explorer: 50 minutos de nado con un delfín. Hay que saber nadar."},
-   {"escena": "delfin", "titulo": "Excellen", "texto": "60 min · 2 delfines", "voz": "Excellen: 60 minutos de nado con dos delfines. También hay que saber nadar."},
+   {"escena": "delfin", "titulo": "Royal Excellence", "texto": "60 min · 2 delfines", "voz": "Royal Excellence: 60 minutos de nado con dos delfines. También hay que saber nadar."},
    {"escena": "hotel", "titulo": "Transporte incluido", "texto": "Bayahíbe: lunes y jueves", "voz": "El transporte de ida y vuelta está incluido. Desde Bayahíbe, solo lunes y jueves."},
    {"escena": "cierre", "titulo": "Elige tu programa", "precio": "Reserva hoy", "voz": "Los tres incluyen la entrada al aviario, la exhibición de aves y el beso con la foca. ¿Cuál eliges? Reserva en Beditours.com."}]},
  "en":{
   "verifica":[],
-  "caption":"Which dolphin program should I choose? 🐬 Funtastic, Explorer or Excellen, at Dolphin Explorer. Transport included.",
+  "caption":"Which dolphin program should I choose? 🐬 Funtastic, Explorer or Royal Excellence, at Dolphin Explorer. Transport included.",
   "escenas":[
    {"escena": "inicio", "titulo": "Choose your dolphin swim", "voz": "Hi! Want to swim with dolphins? There are three programs. Let me help you choose."},
    {"escena": "delfin", "titulo": "Funtastic", "texto": "40 min · 1 dolphin", "voz": "Funtastic: 40 minutes of interaction with one dolphin. You don't need to know how to swim, so it is a great first choice."},
    {"escena": "delfin", "titulo": "Explorer", "texto": "50 min · 1 dolphin", "voz": "Explorer: a 50 minute swim with one dolphin. You need to know how to swim."},
-   {"escena": "delfin", "titulo": "Excellen", "texto": "60 min · 2 dolphins", "voz": "Excellen: a 60 minute swim with two dolphins. You need to know how to swim too."},
+   {"escena": "delfin", "titulo": "Royal Excellence", "texto": "60 min · 2 dolphins", "voz": "Royal Excellence: a 60 minute swim with two dolphins. You need to know how to swim too."},
    {"escena": "hotel", "titulo": "Transport included", "texto": "Bayahíbe: Mon and Thu", "voz": "Round trip transport is included. From Bayahíbe, only on Mondays and Thursdays."},
    {"escena": "cierre", "titulo": "Pick your program", "precio": "Book today", "voz": "All three include the aviary, the bird show and a kiss from the seal. Which one is yours? Book at Beditours.com."}]}},
 "privada":{

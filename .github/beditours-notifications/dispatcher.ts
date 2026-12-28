@@ -102,7 +102,7 @@ function dolphinDetails(x,admin,l){
  const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email)],["Contacto",x.consent?"Por WhatsApp":"Solo por correo (no usa WhatsApp)"]]:[]),...foundRow(x,admin),
  [l[2],"Dolphin Explorer · Punta Cana"],[l[3],day(x.date,admin?"es":x.lang)],[l[4],x.pickup+" · "+d.route.meeting],...roomRow(x,admin),[w[10],d.requested==="B"?w[7]:d.requested],
  ...(d.offer?[[w[11],[d.offer_date?day(d.offer_date,admin?"es":x.lang):"",d.offer==="B"?clock(slot[0]):d.offer].filter(Boolean).join(" · ")]]:d.final?[[w[12],d.final==='B'?w[7]:d.final]]:[]),[w[7],clock(slot[0])],
- ...["Funtastic","Explorer","Excellen",w[8],w[9]].map((k,i)=>[k,d.qty[i]]),[l[5],x.people],
+ ...["Funtastic","Explorer","Royal Excellence",w[8],w[9]].map((k,i)=>[k,d.qty[i]]),[l[5],x.people],
  [l[10],d.method==="cash"?l[12]:d.method==="card"?l[13]:"PayPal"],[l[7],money(x.total)],[l[11],title],
  ...(admin?[["Costo del proveedor",money(d.cost)],...(d.transport_supplement?[["Suplemento de transporte",money(d.transport_supplement)]]:[]),[d.transport_supplement?"Margen de programas (sin transporte)":"Beneficio bruto",money(x.total-d.cost-(d.transport_supplement||0))],...(d.route.schedule_review?[["Horario","Confirmar recogida con el operador antes de aprobar"]]:[])]:[])];
  const url=site+(x.lang==="es"?"":"/"+x.lang)+"/delfines-punta-cana#solicitud="+x.track;

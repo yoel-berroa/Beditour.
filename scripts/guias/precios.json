@@ -60,11 +60,11 @@
   "precios": [
    "delfines-punta-cana:Funtastic",
    "delfines-punta-cana:Explorer",
-   "delfines-punta-cana:Excellen",
+   "delfines-punta-cana:Royal Excellence",
    "delfines-punta-cana:Acompañante",
    "delfines-punta-cana:Funtastic · Bayahibe",
    "delfines-punta-cana:Explorer · Bayahibe",
-   "delfines-punta-cana:Excellen · Bayahibe",
+   "delfines-punta-cana:Royal Excellence · Bayahibe",
    "delfines-punta-cana:Acompañante {+} delfines-punta-cana:Funtastic · Bayahibe {-} delfines-punta-cana:Funtastic",
    "isla-saona:Adulto (9+ años)",
    "isla-saona:Niño de 4 a 8 años",
@@ -102,7 +102,7 @@
   "precios": [
    "min(isla-saona:Adulto (9+ años) | isla-catalina:Adulto (9+ años) | santo-domingo:Adulto (9+ años) | samana:Adulto (9+ años))",
    "min(buggy:ATV para 2 personas | buggy:Buggy clásico de tubos, 2 asientos | buggy:Buggy Kayo, 2 asientos | buggy:Buggy familiar de tubos, 4 asientos | buggy:Buggy Kayo familiar, 4 asientos)",
-   "min(delfines-punta-cana:Funtastic | delfines-punta-cana:Explorer | delfines-punta-cana:Excellen)",
+   "min(delfines-punta-cana:Funtastic | delfines-punta-cana:Explorer | delfines-punta-cana:Royal Excellence)",
    "isla-saona:Adulto (9+ años)",
    "saona-vip-4-playas:Adulto (9+ años)",
    "isla-catalina:Adulto (9+ años)",

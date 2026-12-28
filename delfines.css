@@ -23,7 +23,7 @@ img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;obje
 .ph-4{object-position:bottom}.ph-7,.ph-8,.ph-9{object-position:center 35%}
 .arrows{justify-content:end;margin:10px 0 22px;gap:8px}
 .arrows span{margin-right:auto;font-variant-numeric:tabular-nums}
-.programs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.programs{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 article,#reserva,#follow,figure{border:1px solid #d5e5df;border-radius:16px;background:white;overflow:hidden}
 article div,figcaption{padding:14px}article b{color:#087365}
 article p,#reserva p{font-size:.93rem}
@@ -73,3 +73,7 @@ button:not(:disabled):hover,.btn:hover{background:#074943;color:white}
 /* Barra fija de reservar, igual que en las demás excursiones; no sale al seguir una solicitud ya hecha. */
 .tour-fixed{display:none}
 @media(max-width:760px){body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}.tour-fixed{position:fixed;z-index:15;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #dce8e5;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -3px 16px #143b4010}.tour-fixed .fixed-price{display:flex;flex-direction:column;line-height:1.25;color:#526b6b;font-size:12px}.tour-fixed .fixed-price strong{font-size:20px;color:#075c57}.tour-fixed a{display:block;text-align:center;text-decoration:none;background:#075c57;color:#fff;padding:13px 16px;border-radius:12px;font-weight:750;white-space:nowrap}.tour-fixed a:focus-visible{outline:2px solid #08786f;outline-offset:3px}body:has(#shop[hidden]) .tour-fixed{display:none}}
+.df-rules{margin:10px 0 14px;padding-left:20px;color:#435e61}.df-rules li{margin:7px 0}
+.df-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0;padding:0;list-style:none}.df-facts li{background:#e3f5ed;color:#065f54;border-radius:12px;padding:12px;font-weight:650;font-size:.94rem}
+@media(max-width:780px){.df-facts{grid-template-columns:1fr}}
+.programs.df-dos{grid-template-columns:repeat(2,1fr)}@media(max-width:960px){.programs.df-dos{grid-template-columns:1fr}}
