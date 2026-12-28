@@ -41,7 +41,7 @@ function mapa(v,t,d){const [,veh,a,b]=v.split(':'),w=FM.w,h=FM.h;x.fillStyle=gra
   const ft=x.fillText;x.fillText=()=>{};van(0,0,.42,t,mv);x.fillText=ft}else{MUDA=true;(vk==='moto'?motomaran:catamaran)(0,0,vk==='moto'?.34:.34,t);MUDA=false}
  x.restore();
  const D={van:['Por carretera','1 hora aprox.'],moto:['Por mar','en motomarán'],cata:['Por mar','en catamarán']}[veh],u=pop((t-.3)/.5);
- const mx=veh==='van'?905:960,my=veh==='van'?455:480;at(mx,my,u,0,()=>{x.shadowColor='rgba(0,26,63,.35)';x.shadowBlur=24;x.shadowOffsetY=8;fill('#fff',()=>rr(-185,-74,370,148,30));x.shadowColor='transparent';txt(D[0],0,-18,30,'#3b6b80','center');txt(D[1],0,40,44,NAVY,'center')});
+ const mx=veh==='van'?905:960,my=veh==='van'?455:480;at(mx,my,u,0,()=>{x.shadowColor='rgba(0,26,63,.35)';x.shadowBlur=24;x.shadowOffsetY=8;fill('#fff',()=>rr(-185,-74,370,148,30));x.shadowColor='transparent';txt(D[0],0,-18,30,'#3b6b80','center');let zd=44;x.font=`700 ${zd}px Poppins`;while(x.measureText(D[1]).width>330){zd--;x.font=`700 ${zd}px Poppins`}txt(D[1],0,40,zd,NAVY,'center')});
  x.globalAlpha=.8;txt('Mapa ilustrativo',w-24,h-22,20,'#fff','right');x.globalAlpha=1}
 const PL={HT:[230,235,'Tu hotel'],MU:[790,560,'Muelle']};
 function local(v,t,d){const [,a,b]=v.split(':'),w=FM.w,h=FM.h;x.fillStyle=grad(0,h,'#5fd3dc','#1fa9c0');x.fillRect(0,0,w,h);

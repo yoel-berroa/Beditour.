@@ -3,7 +3,7 @@ IDIOMA='en';SALIDA='saona-punta-cana'
 A='assets/saona/';O=A+'originales/'
 # (texto que dice Bedi y sale en los subtítulos, imágenes)
 G=[
-dict(k='gancho',t="What is a day on Saona Island like?",c='Leaving from Punta Cana',r=0,p=[
+dict(k='gancho',t="A day on Saona Island",c='Leaving from Punta Cana',r=0,p=[
  ("What is a day on Saona Island really like?",[A+'aerea.webp']),
  ("Hi! I'm Bedi, the Beditours parrot, and I'll walk you through it step by step, leaving from Punta Cana.",[O+'playa-palmeras.webp'])]),
 dict(k='hotel',n=1,t='We pick you up at your hotel',c='Round-trip transport',r=0,p=[
@@ -35,7 +35,7 @@ dict(k='regreso',n=9,t='You try both boats',c='One going, the other coming back'
 dict(k='llegada',n=10,t='Back to your hotel',c='In Bayahíbe: 4:30 to 5:30 p.m.',r=5,p=[
  ("In the afternoon, we sail back. We usually arrive in Bayahíbe between 4:30 and 5:30.",['m:cata:SA:BY']),
  ("And from there, we drive you to your hotel: about one more hour.",['m:van:BY:PC'])]),
-dict(k='incluye',t='Everything is included',c='',r=5,l=['Round-trip transport','Tour guide','Both catamarans','Natural pool','Buffet lunch','Alcoholic and soft drinks','Catamaran entertainment','National park entrance'],p=[
+dict(k='incluye',t='Everything is included',c='',r=5,l=['Round-trip transport','Tour guide','Boat rides','Natural pool','Buffet lunch','Alcoholic and soft drinks','Catamaran entertainment','National park entrance'],p=[
  ("Everything is included: round-trip transport, tour guide, the boats, the natural pool, the buffet lunch, the drinks, the entertainment, and the national park entrance.",['l:'])]),
 dict(k='llevar',t='What should you bring?',c='',r=5,l=['Swimsuit','Towel','Sunscreen','Water shoes','Change of clothes','Some cash'],p=[
  ("Just bring a swimsuit, a towel, sunscreen, water shoes and a change of clothes. And some cash, in case you want to buy a souvenir.",['l:'])]),
