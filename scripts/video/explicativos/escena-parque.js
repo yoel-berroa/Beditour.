@@ -5,7 +5,7 @@ const brinca=t=>{t=clamp(t);return t===0?0:1+2.3*Math.pow(t-1,3)+1.3*Math.pow(t-
 const I={},B={};let MUDA=false;const _bird=bird;bird=function(...a){if(!MUDA)_bird(...a)};
 const ease=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
 async function carga(k,u){const i=new Image();i.src=u;await i.decode();I[k]=i;if(!/^p\d+$/.test(k)||k==='p1'){const b=document.createElement('canvas');b.width=480;b.height=270;const g=b.getContext('2d');g.filter='blur(9px) saturate(1.15)';const q=Math.max(520/i.width,310/i.height);g.drawImage(i,240-i.width*q/2,135-i.height*q/2,i.width*q,i.height*q);B[k]=b}}
-const key=v=>v.startsWith('assets')?v.split('/').brinca().replace('.webp',''):v;
+const key=v=>v.startsWith('assets')?v.split('/').pop().replace('.webp',''):v;
 const FM={x:690,y:64,w:1170,h:850};
 function txt(s,X,Y,z,col,al='left',w=700){x.font=`${w} ${z}px Poppins`;x.textAlign=al;x.fillStyle=col;x.fillText(s,X,Y)}
 function lineas(s,max,z){x.font=`700 ${z}px Poppins`;return wrap(s,max)}
