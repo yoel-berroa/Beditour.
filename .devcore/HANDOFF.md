@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-27T22:14:13-04:00
+- Fecha: 2026-12-27T22:16:04-04:00
 - Rama: main
-- Último commit base verificado: `9b91daf305e80673a4ec41380c87f0aa524de219` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Isla Saona desde Santo Domingo (solo español): video explicativo de Bedi, https://youtu.be/9jyWh8Dpjb0, el primero subido por la conexión (público, con subtítulos). Orden del propietario: los videos explicativos van solo a YouTube y a su página, nunca a Instagram ni Facebook, y no se guarda copia: la rama temporal `videos-youtube` se borra tras comprobar cada subida. Falta: los explicativos en los otros idiomas, el envío de los videos de redes a YouTube y las portadas en YouTube (teléfono del canal).
+- Último commit base verificado: `45dc2b3c7ba3db83f2dcd8cdef6b166bcc3a0926` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Isla Saona desde Santo Domingo (solo español): video explicativo de Bedi, https://youtu.be/9jyWh8Dpjb0, el primero subido por la conexión (público, con subtítulos). Orden del propietario: los videos explicativos van solo a YouTube y a su página, nunca a Instagram ni Facebook, y no se guarda copia: la rama temporal `videos-youtube` se borra tras comprobar cada subida (la sesión de Claude no puede borrar ramas, GitHub responde 403: la del 27-dic sigue ahí y la borra el propietario). Falta: los explicativos en los otros idiomas, el envío de los videos de redes a YouTube y las portadas en YouTube (teléfono del canal).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, isla-saona-desde-santo-domingo.html, scripts/salidas/crear.py, assets/saona/video-paso-a-paso-santo-domingo.webp
+- Archivos modificados: .devcore/CHANGELOG.md
 - Avances anteriores: Conexión con YouTube (función `youtube`, tablas `bt_social.youtube_*`): permiso del propietario con enlace de un solo uso (`select bt_social.youtube_enlace()`)… | Isla Saona desde Bayahíbe (solo español): video explicativo de Bedi, https://youtu.be/goceDchIjuY. Lo inserta `scripts/salidas/crear.py` con el campo `video` d… | Palabras clave del inicio y de delfines, en los seis idiomas: el encabezado del inicio dice «Excursiones en Punta Cana y República Dominicana», su descripción…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
