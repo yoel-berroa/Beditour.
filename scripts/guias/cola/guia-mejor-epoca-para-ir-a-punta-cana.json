@@ -1,0 +1,561 @@
+{
+ "titulo": "Mejor época para ir a Punta Cana, mes a mes y según la excursión",
+ "motivo": "Mucha gente pregunta en Google cuál es la mejor época para ir a Punta Cana, y tu web no lo contestaba: dice qué excursión conviene en cada mes.",
+ "frase": "best time to visit punta cana",
+ "orden": 1,
+ "tarjeta": {
+  "texto": "Qué meses son más secos, cuándo hay ballenas, cuándo es la temporada de huracanes y qué excursión encaja mejor en cada época.",
+  "img": "/assets/saona/aerea.webp",
+  "alt": "Vista aérea de la costa de Isla Saona",
+  "width": 1500,
+  "height": 1123
+ },
+ "textos": {
+  "Mejor época para ir a Punta Cana, mes a mes y según la excursión": {
+   "en": "Best time to visit Punta Cana, month by month and by tour",
+   "fr": "Quand partir à Punta Cana : mois par mois et selon l’excursion",
+   "pt": "Melhor época para ir a Punta Cana, mês a mês e por passeio",
+   "it": "Quando andare a Punta Cana: mese per mese e per escursione",
+   "de": "Beste Reisezeit für Punta Cana: Monat für Monat und nach Ausflug"
+  },
+  "Qué meses son más secos, cuándo hay ballenas, cuándo es la temporada de huracanes y qué excursión encaja mejor en cada época.": {
+   "en": "Which months are drier, when the whales come, when hurricane season is and which tour fits each time of year.",
+   "fr": "Les mois les plus secs, la saison des baleines, celle des ouragans et l’excursion qui convient à chaque période.",
+   "pt": "Quais meses são mais secos, quando há baleias, quando é a temporada de furacões e qual passeio combina com cada época.",
+   "it": "I mesi più secchi, il periodo delle balene, la stagione degli uragani e l’escursione adatta a ogni periodo.",
+   "de": "Welche Monate trockener sind, wann die Wale kommen, wann Hurrikansaison ist und welcher Ausflug wann passt."
+  },
+  "Mejor época para ir a Punta Cana, mes a mes | Beditours": {
+   "en": "Best time to visit Punta Cana, by month | Beditours",
+   "fr": "Quand partir à Punta Cana, mois par mois | Beditours",
+   "pt": "Melhor época para ir a Punta Cana | Beditours",
+   "it": "Quando andare a Punta Cana, mese per mese | Beditours",
+   "de": "Beste Reisezeit für Punta Cana | Beditours"
+  },
+  "De diciembre a abril es la época más seca y también la temporada alta.": {
+   "en": "December to April is the drier period and also high season.",
+   "fr": "De décembre à avril, c’est la période la plus sèche et aussi la haute saison.",
+   "pt": "De dezembro a abril é a época mais seca e também a alta temporada.",
+   "it": "Da dicembre ad aprile è il periodo più secco e anche l’alta stagione.",
+   "de": "Von Dezember bis April ist es trockener, und es ist Hochsaison."
+  },
+  "Para la excursión a Samaná con ballenas, viaja del 15 de enero al 30 de marzo.": {
+   "en": "For the Samaná tour with whale watching, travel between January 15 and March 30.",
+   "fr": "Pour l’excursion à Samaná avec les baleines, venez entre le 15 janvier et le 30 mars.",
+   "pt": "Para o passeio a Samaná com baleias, viaje entre 15 de janeiro e 30 de março.",
+   "it": "Per l’escursione a Samaná con le balene, vieni tra il 15 gennaio e il 30 marzo.",
+   "de": "Für den Samaná-Ausflug mit Walbeobachtung reist du zwischen dem 15. Januar und dem 30. März."
+  },
+  "De mediados de agosto a mediados de octubre hay más actividad de huracanes en el Atlántico: deja días libres para mover fechas.": {
+   "en": "Mid-August to mid-October is the busiest stretch of the Atlantic hurricane season: leave spare days so you can move dates.",
+   "fr": "De la mi-août à la mi-octobre, l’activité cyclonique est la plus forte dans l’Atlantique : gardez des jours libres pour décaler vos dates.",
+   "pt": "De meados de agosto a meados de outubro há mais atividade de furacões no Atlântico: deixe dias livres para mudar datas.",
+   "it": "Da metà agosto a metà ottobre c’è la maggiore attività di uragani nell’Atlantico: lascia giorni liberi per spostare le date.",
+   "de": "Von Mitte August bis Mitte Oktober ist die Hurrikansaison im Atlantik am aktivsten: Plane freie Tage zum Verschieben ein."
+  },
+  "La mejor época para ir a Punta Cana es de diciembre a abril si buscas los meses más secos. Si puedes elegir, quédate con el tramo del 15 de enero al 30 de marzo: suma la excursión a Samaná con ballenas. El resto del año también se puede viajar, porque la temperatura cambia poco; lo que cambia es la lluvia y cuánto margen conviene dejar en el plan.": {
+   "en": "The best time to visit Punta Cana is December to April if you want the drier months. If you can choose, go for January 15 to March 30: it adds the Samaná tour with whale watching. You can travel the rest of the year too, because temperatures change little; what changes is the rain and how much slack your plan needs.",
+   "fr": "La meilleure période pour aller à Punta Cana va de décembre à avril si vous cherchez les mois les plus secs. Si vous avez le choix, visez du 15 janvier au 30 mars : vous aurez en plus l’excursion à Samaná avec les baleines. On peut aussi venir le reste de l’année, car la température varie peu ; ce qui change, c’est la pluie et la marge à prévoir.",
+   "pt": "A melhor época para ir a Punta Cana é de dezembro a abril, se você procura os meses mais secos. Se puder escolher, fique com o período de 15 de janeiro a 30 de março: ele soma o passeio a Samaná com baleias. No resto do ano também dá para viajar, porque a temperatura muda pouco; o que muda é a chuva e a folga que convém deixar no roteiro.",
+   "it": "Il periodo migliore per andare a Punta Cana va da dicembre ad aprile, se cerchi i mesi più secchi. Se puoi scegliere, punta sul periodo dal 15 gennaio al 30 marzo: in più c’è l’escursione a Samaná con le balene. Si può viaggiare anche nel resto dell’anno, perché la temperatura cambia poco; cambiano la pioggia e il margine da lasciare nel programma.",
+   "de": "Die beste Reisezeit für Punta Cana ist Dezember bis April, wenn du die trockeneren Monate suchst. Wenn du wählen kannst, nimm die Zeit vom 15. Januar bis 30. März: Dann gibt es auch den Samaná-Ausflug mit Walbeobachtung. Auch sonst kannst du reisen, denn die Temperatur ändert sich wenig; anders sind der Regen und wie viel Spielraum dein Plan braucht."
+  },
+  "¿Qué excursión conviene en cada época?": {
+   "en": "Which tour suits each time of year?",
+   "fr": "Quelle excursion choisir selon la période ?",
+   "pt": "Qual passeio combina com cada época?",
+   "it": "Quale escursione conviene in ogni periodo?",
+   "de": "Welcher Ausflug passt zu welcher Zeit?"
+  },
+  "El año en Punta Cana, por épocas": {
+   "en": "The year in Punta Cana, by period",
+   "fr": "L’année à Punta Cana, par période",
+   "pt": "O ano em Punta Cana, por época",
+   "it": "L’anno a Punta Cana, per periodi",
+   "de": "Das Jahr in Punta Cana nach Zeiträumen"
+  },
+  "Época": {
+   "en": "Period",
+   "fr": "Période",
+   "pt": "Época",
+   "it": "Periodo",
+   "de": "Zeitraum"
+  },
+  "Qué esperar": {
+   "en": "What to expect",
+   "fr": "À quoi s’attendre",
+   "pt": "O que esperar",
+   "it": "Cosa aspettarsi",
+   "de": "Was dich erwartet"
+  },
+  "Excursión que encaja": {
+   "en": "Tour that fits",
+   "fr": "Excursion adaptée",
+   "pt": "Passeio que combina",
+   "it": "Escursione adatta",
+   "de": "Passender Ausflug"
+  },
+  "Diciembre a mediados de enero": {
+   "en": "December to mid-January",
+   "fr": "Décembre à mi-janvier",
+   "pt": "Dezembro a meados de janeiro",
+   "it": "Da dicembre a metà gennaio",
+   "de": "Dezember bis Mitte Januar"
+  },
+  "Temporada alta: reserva con tiempo": {
+   "en": "High season: book ahead",
+   "fr": "Haute saison : réservez à l’avance",
+   "pt": "Alta temporada: reserve com antecedência",
+   "it": "Alta stagione: prenota in anticipo",
+   "de": "Hochsaison: früh buchen"
+  },
+  "Isla Saona o Santo Domingo, que salen todos los días": {
+   "en": "Saona Island or Santo Domingo, which run every day",
+   "fr": "L’île de Saona ou Santo Domingo, tous les jours",
+   "pt": "Ilha Saona ou Santo Domingo, que saem todos os dias",
+   "it": "Isola Saona o Santo Domingo, che partono tutti i giorni",
+   "de": "Insel Saona oder Santo Domingo, beide täglich"
+  },
+  "15 de enero a 30 de marzo": {
+   "en": "January 15 to March 30",
+   "fr": "15 janvier au 30 mars",
+   "pt": "15 de janeiro a 30 de março",
+   "it": "15 gennaio – 30 marzo",
+   "de": "15. Januar bis 30. März"
+  },
+  "Meses secos y temporada de ballenas": {
+   "en": "Drier months and whale season",
+   "fr": "Mois secs et saison des baleines",
+   "pt": "Meses secos e temporada de baleias",
+   "it": "Mesi secchi e stagione delle balene",
+   "de": "Trockenere Monate und Walsaison"
+  },
+  "Samaná, con salida a buscar ballenas": {
+   "en": "Samaná, with a trip out to look for whales",
+   "fr": "Samaná, avec sortie à la recherche des baleines",
+   "pt": "Samaná, com saída para procurar baleias",
+   "it": "Samaná, con uscita in cerca di balene",
+   "de": "Samaná mit Ausfahrt zur Walsuche"
+  },
+  "Abril y mayo": {
+   "en": "April and May",
+   "fr": "Avril et mai",
+   "pt": "Abril e maio",
+   "it": "Aprile e maggio",
+   "de": "April und Mai"
+  },
+  "Abril es de los meses con menos lluvia; mayo ya trae más": {
+   "en": "April is one of the least rainy months; May brings more",
+   "fr": "Avril compte parmi les mois les moins pluvieux ; mai l’est davantage",
+   "pt": "Abril é um dos meses com menos chuva; maio já traz mais",
+   "it": "Aprile è tra i mesi meno piovosi; maggio lo è di più",
+   "de": "April zählt zu den regenärmsten Monaten; im Mai regnet es mehr"
+  },
+  "Isla Catalina, para hacer snorkel": {
+   "en": "Catalina Island, for snorkeling",
+   "fr": "L’île Catalina, pour le snorkeling",
+   "pt": "Ilha Catalina, para fazer snorkel",
+   "it": "Isola Catalina, per lo snorkeling",
+   "de": "Insel Catalina zum Schnorcheln"
+  },
+  "Junio a mediados de agosto": {
+   "en": "June to mid-August",
+   "fr": "Juin à mi-août",
+   "pt": "Junho a meados de agosto",
+   "it": "Da giugno a metà agosto",
+   "de": "Juni bis Mitte August"
+  },
+  "Los meses más calurosos; empieza la temporada de huracanes": {
+   "en": "The hottest months; hurricane season begins",
+   "fr": "Les mois les plus chauds ; début de la saison des ouragans",
+   "pt": "Os meses mais quentes; começa a temporada de furacões",
+   "it": "I mesi più caldi; inizia la stagione degli uragani",
+   "de": "Die heißesten Monate; die Hurrikansaison beginnt"
+  },
+  "Saona VIP o un baño en un cenote": {
+   "en": "Saona VIP or a swim in a cenote",
+   "fr": "Saona VIP ou une baignade dans un cénote",
+   "pt": "Saona VIP ou um banho em um cenote",
+   "it": "Saona VIP o un bagno in un cenote",
+   "de": "Saona VIP oder ein Bad in einer Cenote"
+  },
+  "Mediados de agosto a mediados de octubre": {
+   "en": "Mid-August to mid-October",
+   "fr": "Mi-août à mi-octobre",
+   "pt": "Meados de agosto a meados de outubro",
+   "it": "Da metà agosto a metà ottobre",
+   "de": "Mitte August bis Mitte Oktober"
+  },
+  "El tramo más activo de los huracanes en el Atlántico": {
+   "en": "The most active stretch for Atlantic hurricanes",
+   "fr": "La période la plus active des ouragans dans l’Atlantique",
+   "pt": "O período mais ativo de furacões no Atlântico",
+   "it": "Il periodo più attivo per gli uragani nell’Atlantico",
+   "de": "Die aktivste Zeit der Atlantik-Hurrikane"
+  },
+  "La que prefieras, en tus primeros días": {
+   "en": "Whichever you like, early in your stay",
+   "fr": "Celle de votre choix, en début de séjour",
+   "pt": "O que você preferir, nos primeiros dias",
+   "it": "Quella che preferisci, nei primi giorni",
+   "de": "Welcher dir gefällt, gleich zu Beginn"
+  },
+  "Finales de octubre y noviembre": {
+   "en": "Late October and November",
+   "fr": "Fin octobre et novembre",
+   "pt": "Fim de outubro e novembro",
+   "it": "Fine ottobre e novembre",
+   "de": "Ende Oktober und November"
+  },
+  "Noviembre es, de media, el mes más lluvioso": {
+   "en": "November is, on average, the rainiest month",
+   "fr": "Novembre est en moyenne le mois le plus pluvieux",
+   "pt": "Novembro é, em média, o mês mais chuvoso",
+   "it": "Novembre è in media il mese più piovoso",
+   "de": "Der November ist im Schnitt der regenreichste Monat"
+  },
+  "Buggy: el barro es parte del plan": {
+   "en": "Buggy: mud is part of the plan",
+   "fr": "Le buggy : la boue fait partie du programme",
+   "pt": "Buggy: a lama faz parte do programa",
+   "it": "Buggy: il fango fa parte del programma",
+   "de": "Buggy: Schlamm gehört dazu"
+  },
+  "La lluvia de cada mes sale de las": {
+   "en": "The rain for each month comes from the",
+   "fr": "La pluie de chaque mois provient des",
+   "pt": "A chuva de cada mês vem das",
+   "it": "La pioggia di ogni mese viene dalle",
+   "de": "Der Regen pro Monat stammt aus den"
+  },
+  "medias de Time and Date": {
+   "en": "Time and Date averages",
+   "fr": "moyennes de Time and Date",
+   "pt": "médias do Time and Date",
+   "it": "medie di Time and Date",
+   "de": "Mittelwerten von Time and Date"
+  },
+  ", tomadas entre 2012 y 2021. La época seca y la temporada alta, de diciembre a abril, son las que da el": {
+   "en": ", recorded between 2012 and 2021. The drier period and high season, December to April, are those given by the",
+   "fr": ", relevées entre 2012 et 2021. La période sèche et la haute saison, de décembre à avril, sont celles qu’indique le",
+   "pt": ", registradas entre 2012 e 2021. A época seca e a alta temporada, de dezembro a abril, são as indicadas pelo",
+   "it": ", rilevate tra il 2012 e il 2021. Il periodo secco e l’alta stagione, da dicembre ad aprile, sono quelli indicati dal",
+   "de": ", gemessen von 2012 bis 2021. Trockenzeit und Hochsaison, Dezember bis April, nennt das"
+  },
+  "portal oficial de Turismo para Bayahíbe": {
+   "en": "official tourism site for Bayahíbe",
+   "fr": "site officiel du tourisme pour Bayahíbe",
+   "pt": "portal oficial de Turismo para Bayahíbe",
+   "it": "portale ufficiale del turismo per Bayahíbe",
+   "de": "offizielle Tourismusportal für Bayahíbe"
+  },
+  ", a una hora de Punta Cana. Son medias: no dicen qué tiempo hará en tus fechas.": {
+   "en": ", an hour from Punta Cana. These are averages: they do not tell you what the weather will be on your dates.",
+   "fr": ", à une heure de Punta Cana. Ce sont des moyennes : elles ne disent pas le temps qu’il fera à vos dates.",
+   "pt": ", a uma hora de Punta Cana. São médias: não dizem como estará o tempo nas suas datas.",
+   "it": ", a un’ora da Punta Cana. Sono medie: non dicono che tempo farà nelle tue date.",
+   "de": ", eine Stunde von Punta Cana. Es sind Mittelwerte: Sie sagen nicht, wie das Wetter an deinen Tagen wird."
+  },
+  "¿Hace calor todo el año?": {
+   "en": "Is it warm all year round?",
+   "fr": "Fait-il chaud toute l’année ?",
+   "pt": "Faz calor o ano todo?",
+   "it": "Fa caldo tutto l’anno?",
+   "de": "Ist es das ganze Jahr warm?"
+  },
+  "Sí. La temperatura media va de unos 25 °C en enero a unos 28 °C en julio y agosto, según los": {
+   "en": "Yes. The average temperature goes from about 25 °C (77 °F) in January to about 28 °C (83 °F) in July and August, according to the",
+   "fr": "Oui. La température moyenne va d’environ 25 °C en janvier à environ 28 °C en juillet et août, selon les",
+   "pt": "Sim. A temperatura média vai de uns 25 °C em janeiro a uns 28 °C em julho e agosto, segundo as",
+   "it": "Sì. La temperatura media va da circa 25 °C a gennaio a circa 28 °C a luglio e agosto, secondo i",
+   "de": "Ja. Die Durchschnittstemperatur reicht von rund 25 °C im Januar bis rund 28 °C im Juli und August, laut den"
+  },
+  "valores normales de la estación de Punta Cana": {
+   "en": "climate normals for the Punta Cana station",
+   "fr": "normales de la station de Punta Cana",
+   "pt": "normais climatológicas da estação de Punta Cana",
+   "it": "valori normali della stazione di Punta Cana",
+   "de": "Klimanormalwerten der Station Punta Cana"
+  },
+  "entre 1991 y 2020. Por eso el calor no decide la fecha: deciden la lluvia, las ballenas y cuánta gente quieres encontrar.": {
+   "en": "from 1991 to 2020. So heat does not decide your dates: rain, whales and how many people you want around do.",
+   "fr": "de 1991 à 2020. Ce n’est donc pas la chaleur qui décide : ce sont la pluie, les baleines et l’affluence.",
+   "pt": "entre 1991 e 2020. Por isso não é o calor que decide a data: são a chuva, as baleias e o movimento de gente.",
+   "it": "tra il 1991 e il 2020. Quindi non è il caldo a decidere la data: contano la pioggia, le balene e quanta gente vuoi trovare.",
+   "de": "von 1991 bis 2020. Die Wärme entscheidet also nicht über den Termin, sondern Regen, Wale und wie voll es sein darf."
+  },
+  "¿Cuándo ir para ver ballenas?": {
+   "en": "When should you go to see whales?",
+   "fr": "Quand venir pour voir les baleines ?",
+   "pt": "Quando ir para ver baleias?",
+   "it": "Quando andare per vedere le balene?",
+   "de": "Wann kommst du, um Wale zu sehen?"
+  },
+  "Del 15 de enero al 30 de marzo. En esas fechas la excursión a Samaná añade la salida para buscar ballenas y cuesta {{precio:samana:Adulto con avistamiento de ballenas (15 de enero al 30 de marzo)}} por adulto; el resto del año se hace sin ellas y cuesta {{precio:samana:Adulto (9+ años)}}. Verlas no se puede garantizar. El plan completo está en la": {
+   "en": "From January 15 to March 30. On those dates the Samaná tour adds a trip out to look for whales and costs {{precio:samana:Adulto con avistamiento de ballenas (15 de enero al 30 de marzo)}} per adult; the rest of the year it runs without them and costs {{precio:samana:Adulto (9+ años)}}. Sightings cannot be guaranteed. The full plan is in the",
+   "fr": "Du 15 janvier au 30 mars. À ces dates, l’excursion à Samaná ajoute la sortie à la recherche des baleines et coûte {{precio:samana:Adulto con avistamiento de ballenas (15 de enero al 30 de marzo)}} par adulte ; le reste de l’année, elle se fait sans elles et coûte {{precio:samana:Adulto (9+ años)}}. L’observation ne peut pas être garantie. Le programme complet est dans le",
+   "pt": "De 15 de janeiro a 30 de março. Nessas datas o passeio a Samaná inclui a saída para procurar baleias e custa {{precio:samana:Adulto con avistamiento de ballenas (15 de enero al 30 de marzo)}} por adulto; no resto do ano é feito sem elas e custa {{precio:samana:Adulto (9+ años)}}. Não dá para garantir que elas apareçam. O roteiro completo está no",
+   "it": "Dal 15 gennaio al 30 marzo. In quelle date l’escursione a Samaná aggiunge l’uscita in cerca di balene e costa {{precio:samana:Adulto con avistamiento de ballenas (15 de enero al 30 de marzo)}} per adulto; nel resto dell’anno si fa senza e costa {{precio:samana:Adulto (9+ años)}}. L’avvistamento non si può garantire. Il programma completo è nella",
+   "de": "Vom 15. Januar bis 30. März. Dann gehört beim Samaná-Ausflug die Ausfahrt zur Walsuche dazu, und er kostet {{precio:samana:Adulto con avistamiento de ballenas (15 de enero al 30 de marzo)}} pro Erwachsenem; sonst findet er ohne Wale statt und kostet {{precio:samana:Adulto (9+ años)}}. Sichtungen lassen sich nicht garantieren. Den ganzen Ablauf findest du im"
+  },
+  "¿Y la temporada de huracanes?": {
+   "en": "What about hurricane season?",
+   "fr": "Et la saison des ouragans ?",
+   "pt": "E a temporada de furacões?",
+   "it": "E la stagione degli uragani?",
+   "de": "Und die Hurrikansaison?"
+  },
+  "En el Atlántico va del 1 de junio al 30 de noviembre, y la mayor actividad se concentra entre mediados de agosto y mediados de octubre, según el": {
+   "en": "In the Atlantic it runs from June 1 to November 30, and most activity falls between mid-August and mid-October, according to the",
+   "fr": "Dans l’Atlantique, elle va du 1er juin au 30 novembre, avec l’essentiel de l’activité entre la mi-août et la mi-octobre, selon le",
+   "pt": "No Atlântico vai de 1º de junho a 30 de novembro, e a maior atividade se concentra entre meados de agosto e meados de outubro, segundo o",
+   "it": "Nell’Atlantico va dal 1° giugno al 30 novembre, e l’attività si concentra tra metà agosto e metà ottobre, secondo il",
+   "de": "Im Atlantik dauert sie vom 1. Juni bis 30. November, am aktivsten ist sie zwischen Mitte August und Mitte Oktober, so das"
+  },
+  "Centro Nacional de Huracanes de Estados Unidos": {
+   "en": "US National Hurricane Center",
+   "fr": "Centre national des ouragans des États-Unis",
+   "pt": "Centro Nacional de Furacões dos Estados Unidos",
+   "it": "Centro nazionale uragani degli Stati Uniti",
+   "de": "Nationale Hurrikanzentrum der USA"
+  },
+  ". Esas fechas hablan de todo el Atlántico, no de Punta Cana en concreto: mira el pronóstico oficial antes de viajar.": {
+   "en": ". Those dates cover the whole Atlantic, not Punta Cana in particular: check the official forecast before you travel.",
+   "fr": ". Ces dates concernent tout l’Atlantique, pas Punta Cana en particulier : consultez les prévisions officielles avant de partir.",
+   "pt": ". Essas datas valem para todo o Atlântico, não para Punta Cana em particular: veja a previsão oficial antes de viajar.",
+   "it": ". Queste date riguardano tutto l’Atlantico, non Punta Cana in particolare: controlla le previsioni ufficiali prima di partire.",
+   "de": ". Diese Daten gelten für den ganzen Atlantik, nicht speziell für Punta Cana: Sieh dir vor der Reise die offizielle Vorhersage an."
+  },
+  "Pon las excursiones de barco en los primeros días: si hay que cambiar la fecha, todavía te quedan otras.": {
+   "en": "Book the boat tours for your first days: if a date has to change, you still have others left.",
+   "fr": "Placez les sorties en bateau en début de séjour : s’il faut changer de date, il vous en restera d’autres.",
+   "pt": "Coloque os passeios de barco nos primeiros dias: se for preciso mudar a data, ainda sobram outras.",
+   "it": "Metti le escursioni in barca nei primi giorni: se bisogna cambiare data, te ne restano altre.",
+   "de": "Lege Bootsausflüge an den Anfang: Muss ein Termin verschoben werden, bleiben dir noch andere Tage."
+  },
+  "Deja al menos un día sin plan, para mover ahí lo que haga falta.": {
+   "en": "Keep at least one day free, so you have somewhere to move things.",
+   "fr": "Gardez au moins un jour sans programme, pour y déplacer ce qu’il faut.",
+   "pt": "Deixe pelo menos um dia sem programa, para encaixar o que for preciso.",
+   "it": "Lascia almeno un giorno senza programmi, per spostarci ciò che serve.",
+   "de": "Halte mindestens einen Tag frei, auf den du etwas verschieben kannst."
+  },
+  "Si cancelamos Isla Saona por el tiempo, cambiamos la fecha; si no puedes cambiarla y ya pagaste, te devolvemos todo el dinero.": {
+   "en": "If we cancel Saona Island because of the weather, we change the date; if you cannot change it and have already paid, we refund the full amount.",
+   "fr": "Si nous annulons l’île de Saona à cause du temps, nous changeons la date ; si vous ne pouvez pas et avez déjà payé, nous vous remboursons tout.",
+   "pt": "Se cancelarmos a Ilha Saona por causa do tempo, mudamos a data; se você não puder e já tiver pago, devolvemos todo o dinheiro.",
+   "it": "Se annulliamo Isola Saona per il maltempo, cambiamo la data; se non puoi e hai già pagato, ti rimborsiamo tutto.",
+   "de": "Sagen wir die Insel Saona wegen des Wetters ab, verschieben wir den Termin; geht das bei dir nicht und du hast schon bezahlt, bekommst du alles zurück."
+  },
+  "¿Cuándo hay sargazo?": {
+   "en": "When is there sargassum?",
+   "fr": "Quand y a-t-il des sargasses ?",
+   "pt": "Quando há sargaço?",
+   "it": "Quando ci sono i sargassi?",
+   "de": "Wann gibt es Sargassum?"
+  },
+  "Cambia cada año y cada semana. Como referencia, la Universidad del Sur de Florida esperaba": {
+   "en": "It changes every year and every week. As a guide, the University of South Florida expected",
+   "fr": "Cela change chaque année et chaque semaine. À titre de repère, l’Université de Floride du Sud prévoyait",
+   "pt": "Muda a cada ano e a cada semana. Como referência, a Universidade do Sul da Flórida esperava",
+   "it": "Cambia ogni anno e ogni settimana. Come riferimento, l’Università della Florida del Sud prevedeva",
+   "de": "Das ändert sich jedes Jahr und jede Woche. Zur Orientierung: Die University of South Florida erwartete"
+  },
+  "más algas en el Caribe en junio de 2026": {
+   "en": "more seaweed in the Caribbean in June 2026",
+   "fr": "davantage d’algues dans les Caraïbes en juin 2026",
+   "pt": "mais algas no Caribe em junho de 2026",
+   "it": "più alghe nei Caraibi a giugno 2026",
+   "de": "mehr Algen in der Karibik im Juni 2026"
+  },
+  "y, el año anterior, daba la temporada": {
+   "en": "and, the year before, considered the season",
+   "fr": "et, l’année précédente, jugeait la saison",
+   "pt": "e, no ano anterior, dava a temporada",
+   "it": "e, l’anno prima, considerava la stagione",
+   "de": "und hielt die Saison im Jahr davor"
+  },
+  "casi por terminada a finales de octubre": {
+   "en": "almost over by the end of October",
+   "fr": "presque terminée fin octobre",
+   "pt": "por quase encerrada no fim de outubro",
+   "it": "quasi finita a fine ottobre",
+   "de": "Ende Oktober für fast vorbei"
+  },
+  ". Sus boletines avisan de que no sirven para predecir una playa concreta, así que pregunta en tu hotel unos días antes.": {
+   "en": ". Its bulletins warn that they cannot predict a specific beach, so ask your hotel a few days before.",
+   "fr": ". Ses bulletins précisent qu’ils ne permettent pas de prévoir l’état d’une plage donnée : demandez à votre hôtel quelques jours avant.",
+   "pt": ". Os boletins avisam que não servem para prever uma praia específica, então pergunte no hotel alguns dias antes.",
+   "it": ". I bollettini avvertono che non servono a prevedere una spiaggia precisa: chiedi al tuo hotel qualche giorno prima.",
+   "de": ". Die Berichte weisen darauf hin, dass sie keinen einzelnen Strand vorhersagen: Frag ein paar Tage vorher im Hotel nach."
+  },
+  "Ver Samaná y sus fechas": {
+   "en": "See Samaná and its dates",
+   "fr": "Voir Samaná et ses dates",
+   "pt": "Ver Samaná e suas datas",
+   "it": "Vedi Samaná e le date",
+   "de": "Samaná und Termine ansehen"
+  },
+  "Planificar los días en Punta Cana": {
+   "en": "Plan your days in Punta Cana",
+   "fr": "Organiser vos journées à Punta Cana",
+   "pt": "Planejar os dias em Punta Cana",
+   "it": "Organizza i giorni a Punta Cana",
+   "de": "Tage in Punta Cana planen"
+  },
+  "¿Cuál es la peor época para ir a Punta Cana?": {
+   "en": "What is the worst time to visit Punta Cana?",
+   "fr": "Quelle est la pire période pour aller à Punta Cana ?",
+   "pt": "Qual é a pior época para ir a Punta Cana?",
+   "it": "Qual è il periodo peggiore per andare a Punta Cana?",
+   "de": "Wann ist die ungünstigste Zeit für Punta Cana?"
+  },
+  "Si no puedes mover tus fechas, evita de mediados de agosto a mediados de octubre, que es cuando hay más huracanes en el Atlántico.": {
+   "en": "If your dates are fixed, avoid mid-August to mid-October, when Atlantic hurricanes are most frequent.",
+   "fr": "Si vos dates sont fixes, évitez la période de la mi-août à la mi-octobre, quand les ouragans sont les plus fréquents dans l’Atlantique.",
+   "pt": "Se você não pode mudar as datas, evite de meados de agosto a meados de outubro, quando há mais furacões no Atlântico.",
+   "it": "Se non puoi spostare le date, evita da metà agosto a metà ottobre, quando gli uragani nell’Atlantico sono più frequenti.",
+   "de": "Wenn deine Termine feststehen, meide Mitte August bis Mitte Oktober: Dann gibt es im Atlantik die meisten Hurrikane."
+  },
+  "¿Cuándo es temporada alta en Punta Cana?": {
+   "en": "When is peak season in Punta Cana?",
+   "fr": "Quand est la haute saison à Punta Cana ?",
+   "pt": "Quando é a alta temporada em Punta Cana?",
+   "it": "Quando è alta stagione a Punta Cana?",
+   "de": "Wann ist in Punta Cana Hochsaison?"
+  },
+  "De diciembre a abril. Reserva las excursiones con más antelación en esos meses.": {
+   "en": "December to April. Book your tours further ahead in those months.",
+   "fr": "De décembre à avril. Réservez vos excursions plus tôt à cette période.",
+   "pt": "De dezembro a abril. Nesses meses, reserve os passeios com mais antecedência.",
+   "it": "Da dicembre ad aprile. In quei mesi prenota le escursioni con più anticipo.",
+   "de": "Von Dezember bis April. Buche Ausflüge in diesen Monaten früher."
+  },
+  "¿Las excursiones cuestan más en temporada alta?": {
+   "en": "Do tours cost more in high season?",
+   "fr": "Les excursions coûtent-elles plus cher en haute saison ?",
+   "pt": "Os passeios custam mais na alta temporada?",
+   "it": "Le escursioni costano di più in alta stagione?",
+   "de": "Sind Ausflüge in der Hochsaison teurer?"
+  },
+  "En Beditours solo Samaná cambia de precio según la fecha, porque en temporada añade la salida para buscar ballenas.": {
+   "en": "At Beditours only Samaná changes price with the date, because in season it adds the trip out to look for whales.",
+   "fr": "Chez Beditours, seul le prix de Samaná change selon la date, car la sortie baleines s’ajoute en saison.",
+   "pt": "Na Beditours só Samaná muda de preço conforme a data, porque na temporada inclui a saída para procurar baleias.",
+   "it": "Con Beditours solo Samaná cambia prezzo in base alla data, perché in stagione si aggiunge l’uscita in cerca di balene.",
+   "de": "Bei Beditours ändert sich nur bei Samaná der Preis je nach Datum, weil in der Saison die Ausfahrt zur Walsuche dazukommt."
+  },
+  "¿Se puede ir a Isla Saona en cualquier mes?": {
+   "en": "Can you visit Saona Island in any month?",
+   "fr": "Peut-on aller à l’île de Saona toute l’année ?",
+   "pt": "Dá para ir à Ilha Saona em qualquer mês?",
+   "it": "Si può andare a Isola Saona in qualsiasi mese?",
+   "de": "Kann man die Insel Saona in jedem Monat besuchen?"
+  },
+  "Sí, la excursión clásica tiene salidas durante todo el año. Elige tu fecha en el calendario de la excursión.": {
+   "en": "Yes, the classic tour runs all year round. Pick your date in the tour calendar.",
+   "fr": "Oui, l’excursion classique a lieu toute l’année. Choisissez votre date dans le calendrier de l’excursion.",
+   "pt": "Sim, o passeio clássico tem saídas o ano inteiro. Escolha a data no calendário do passeio.",
+   "it": "Sì, l’escursione classica ha partenze tutto l’anno. Scegli la data nel calendario dell’escursione.",
+   "de": "Ja, der klassische Ausflug findet das ganze Jahr über statt. Wähle deinen Termin im Kalender des Ausflugs."
+  }
+ },
+ "comprobar": [
+  {
+   "pagina": "/samana",
+   "texto": "Del 15 de enero al 30 de marzo"
+  },
+  {
+   "pagina": "/isla-saona",
+   "texto": "Todos los días"
+  },
+  {
+   "pagina": "/santo-domingo",
+   "texto": "Todos los días"
+  },
+  {
+   "pagina": "/isla-saona",
+   "texto": "te devolvemos el 100 % de tu dinero"
+  }
+ ],
+ "externos": [],
+ "video": {
+  "tour": "General",
+  "ruta": "/",
+  "tags": "#PuntaCana #MejorEpoca #Samana #RepublicaDominicana",
+  "es": {
+   "verifica": [
+    "De diciembre a abril es la época más seca",
+    "del 15 de enero al 30 de marzo",
+    "va del 1 de junio al 30 de noviembre"
+   ],
+   "caption": "¿Cuándo ir a Punta Cana? 📅 Meses secos, ballenas y huracanes, explicado fácil.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "¿Cuándo ir a Punta Cana?",
+     "voz": "¡Hola! ¿Estás eligiendo fechas para Punta Cana? Te cuento qué cambia en cada época."
+    },
+    {
+     "escena": "playa",
+     "titulo": "De diciembre a abril",
+     "texto": "La época más seca",
+     "voz": "De diciembre a abril es la época más seca. También es temporada alta, así que reserva con tiempo."
+    },
+    {
+     "escena": "ballena",
+     "titulo": "Del 15 de enero al 30 de marzo",
+     "texto": "Temporada de ballenas",
+     "voz": "Del 15 de enero al 30 de marzo, la excursión a Samaná sale a buscar ballenas. Verlas no se puede garantizar."
+    },
+    {
+     "escena": "calendario",
+     "titulo": "De junio a noviembre",
+     "texto": "Temporada de huracanes",
+     "voz": "De junio a noviembre es la temporada de huracanes en el Atlántico. Deja un día libre por si hay que cambiar la fecha."
+    },
+    {
+     "escena": "buggy",
+     "titulo": "Noviembre",
+     "texto": "El mes con más lluvia",
+     "voz": "Noviembre es, de media, el mes con más lluvia. Es buen momento para el buggy: el barro es parte del plan."
+    }
+   ]
+  },
+  "en": {
+   "verifica": [],
+   "caption": "When should you visit Punta Cana? 📅 Drier months, whales and hurricanes, made simple.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "When to visit Punta Cana?",
+     "voz": "Hi! Are you choosing dates for Punta Cana? Here is what changes through the year."
+    },
+    {
+     "escena": "playa",
+     "titulo": "December to April",
+     "texto": "The drier period",
+     "voz": "December to April is the drier period. It is also high season, so book ahead."
+    },
+    {
+     "escena": "ballena",
+     "titulo": "January 15 to March 30",
+     "texto": "Whale season",
+     "voz": "From January 15 to March 30, the Samaná tour goes out to look for whales. Sightings cannot be guaranteed."
+    },
+    {
+     "escena": "calendario",
+     "titulo": "June to November",
+     "texto": "Hurricane season",
+     "voz": "June to November is hurricane season in the Atlantic. Keep a free day in case the date has to change."
+    },
+    {
+     "escena": "buggy",
+     "titulo": "November",
+     "texto": "The rainiest month",
+     "voz": "November is, on average, the rainiest month. It is a good time for the buggy: mud is part of the plan."
+    }
+   ]
+  }
+ }
+}

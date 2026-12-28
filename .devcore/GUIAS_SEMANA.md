@@ -2,4 +2,6 @@
 
 Lista automática de lo que va a salir, una por mañana (`scripts/guias/publicar.py lista`). No escribir a mano.
 
-La cola está vacía.
+| Día previsto | Guía | Por qué |
+|---|---|---|
+| 28/12/2026 | Mejor época para ir a Punta Cana, mes a mes y según la excursión | Mucha gente pregunta en Google cuál es la mejor época para ir a Punta Cana, y tu web no lo contestaba: dice qué excursión conviene en cada mes. |
