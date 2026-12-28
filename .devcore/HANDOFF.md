@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-28T01:11:03-04:00
+- Fecha: 2026-12-28T01:19:38-04:00
 - Rama: main
-- Último commit base verificado: `a8f3ff0c09682e4ac9de258ac603f1ee76978d0b` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Polaris VIP: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/CDTg00crQY8, con subtítulos) y en /polaris-punta-cana.
+- Último commit base verificado: `ace3f6cc92e5161c4914f6c895fc3f96c71d7539` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Paseo a caballo: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/wmG4rxEoYDU, con subtítulos) y en /paseo-a-caballo-punta-cana.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, polaris-punta-cana.html, scripts/parque/videos.py, assets/parque/video-polaris-es.webp
-- Avances anteriores: Buggy VIP: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. E… | Zip line en Punta Cana (solo español): video explicativo de Bedi con mapa animado del circuito, turnos y combos, https://youtu.be/O2JfFNRxpbg. Lo pone `scripts… | Isla Saona en inglés: tres videos explicativos de Bedi, uno por salida, en YouTube y en sus páginas (`/en/isla-saona` BZj-ixKM5IE, desde Bayahíbe SWfuXB7guU0,…
+- Archivos modificados: .devcore/CHANGELOG.md, paseo-a-caballo-punta-cana.html, scripts/parque/videos.py, assets/parque/video-caballo-es.webp
+- Avances anteriores: Polaris VIP: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página.… | Buggy VIP: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. E… | Zip line en Punta Cana (solo español): video explicativo de Bedi con mapa animado del circuito, turnos y combos, https://youtu.be/O2JfFNRxpbg. Lo pone `scripts…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
