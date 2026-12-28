@@ -29,7 +29,7 @@ with sync_playwright() as w:
   print(len(T),er)
  else:
   k,n=int(sys.argv[1]),int(sys.argv[2]);N=round(S['dur']*30);a,z=N*k//n,N*(k+1)//n;t=f'parte{k}.tmp.mp4'
-  f=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate','30','-i','-','-vf','scale=out_range=tv,format=yuv420p','-c:v','libx264','-preset','medium','-crf','19','-g','60','-threads','1',t],stdin=subprocess.PIPE)
+  f=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','image2pipe','-c:v','mjpeg','-framerate','30','-i','-','-vf','scale=out_range=tv,format=yuv420p','-c:v','libx264','-preset','fast','-b:v',f"{min(6000,int(92e6*8/S['dur']/1000-200))}k",'-maxrate','8000k','-bufsize','12000k','-g','60','-threads','1',t],stdin=subprocess.PIPE)
   for i in range(a,z):f.stdin.write(foto(p,i/30))
   f.stdin.close();assert f.wait()==0 and not er,er;os.replace(t,f'parte{k}.mp4');print('ok',k)
  br.close()

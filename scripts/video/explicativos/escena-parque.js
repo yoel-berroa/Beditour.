@@ -1,9 +1,11 @@
 // Lienzo horizontal 1920x1080. El motor de Beditours dibuja en vertical (c); aquí se compone.
 const cv=document.getElementById('v'),m=cv.getContext('2d',{alpha:false}),off=x,VW=1920,VH=1080,NAVY='#001A3F',TQ='#19B5C9';
+// Entrada con un rebote suave (el pop del motor empieza al doble de tamaño y destella en las listas anchas).
+const brinca=t=>{t=clamp(t);return t===0?0:1+2.3*Math.pow(t-1,3)+1.3*Math.pow(t-1,2)};
 const I={},B={};let MUDA=false;const _bird=bird;bird=function(...a){if(!MUDA)_bird(...a)};
 const ease=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
 async function carga(k,u){const i=new Image();i.src=u;await i.decode();I[k]=i;if(!/^p\d+$/.test(k)||k==='p1'){const b=document.createElement('canvas');b.width=480;b.height=270;const g=b.getContext('2d');g.filter='blur(9px) saturate(1.15)';const q=Math.max(520/i.width,310/i.height);g.drawImage(i,240-i.width*q/2,135-i.height*q/2,i.width*q,i.height*q);B[k]=b}}
-const key=v=>v.startsWith('assets')?v.split('/').pop().replace('.webp',''):v;
+const key=v=>v.startsWith('assets')?v.split('/').brinca().replace('.webp',''):v;
 const FM={x:690,y:64,w:1170,h:850};
 function txt(s,X,Y,z,col,al='left',w=700){x.font=`${w} ${z}px Poppins`;x.textAlign=al;x.fillStyle=col;x.fillText(s,X,Y)}
 function lineas(s,max,z){x.font=`700 ${z}px Poppins`;return wrap(s,max)}
@@ -23,7 +25,7 @@ function carretera(v,t,d){const a=v.split(':')[1],osc=v.endsWith(':N'),mar=(spec
  x.setLineDash([4,22]);line('#fff',11,()=>{for(let i=0;i<=60;i++)x[i?'lineTo':'moveTo'](...bz(R,i/60))});x.setLineDash([]);if(p>0)line('#ff6b57',13,()=>{for(let i=0;i<=60;i++)x[i?'lineTo':'moveTo'](...bz(R,p*i/60))});
  for(const k of ['HT','PQ']){const q=k==='PQ'?[...PQ,mar?'Catamarán':PS.PQ[2]]:PS.HT;fill('#fff',()=>el(q[0],q[1],18,18));fill('#ff6b57',()=>el(q[0],q[1],12,12));x.font='700 34px Poppins';const L=x.measureText(q[2]).width+48,cy=q[1]+(k==='HT'?74:mar?-172:76),cx=k==='HT'?q[0]:q[0]-6;fill(NAVY,()=>rr(cx-L/2,cy-31,L,62,31));txt(q[2],cx,cy+12,34,'#fff','center')}
  const P=bz(R,p),P2=bz(R,Math.min(1,p+.02)),P1=bz(R,Math.max(0,p-.02)),f=P2[0]>P1[0]?1:-1;x.save();x.translate(P[0],P[1]-52);x.scale(f,1);const ft=x.fillText;x.fillText=()=>{};van(0,0,.5,t,p>0&&p<1?1:0);x.fillText=ft;x.restore();
- at(mar?420:600,mar?790:772,pop((t-.3)/.5),0,()=>{x.shadowColor='rgba(0,26,63,.35)';x.shadowBlur=24;x.shadowOffsetY=8;fill('#fff',()=>rr(-215,-48,430,96,30));x.shadowColor='transparent';txt('Transporte incluido',0,13,36,NAVY,'center')});
+ at(mar?420:600,mar?790:772,brinca((t-.3)/.5),0,()=>{x.shadowColor='rgba(0,26,63,.35)';x.shadowBlur=24;x.shadowOffsetY=8;fill('#fff',()=>rr(-215,-48,430,96,30));x.shadowColor='transparent';txt('Transporte incluido',0,13,36,NAVY,'center')});
  x.globalAlpha=.8;txt('Mapa ilustrativo',w-24,h-22,20,'#fff','right');x.globalAlpha=1}
 // Circuito de zip line: seis líneas, puente colgante, cenote y aterrizaje en el agua
 const ZP=[[110,150],[520,210],[170,330],[600,390],[860,390],[1085,470],[560,610],[215,775]];
@@ -54,7 +56,7 @@ function circuito(t,d){const w=FM.w,h=FM.h;x.fillStyle=grad(0,h,'#8fdcf5','#e9f9
 // --- marco con una foto entera, un dibujo, un mapa o el video
 function medida(v){if(v.startsWith('r:')||v.startsWith('z:'))return [FM.w,FM.h];if(v==='d:camino'||v==='d:guia')return [946,850];if(v.startsWith('d:'))return [1010,850];const i=I[key(v)],q=Math.min(FM.w/i.width,FM.h/i.height,1.75);return [i.width*q,i.height*q]}
 function dibujo(n0,t,d){const n=n0==='guia'?'camino':n0;const g=x;x=off;MUDA=true;x.save();const FT=x.fillText;x.fillText=function(q,...r){FT.call(this,q==='Punta Cana'?'Santo Domingo':q,...r)};S[n](t,d,{destino:''});delete x.fillText;x.restore();MUDA=false;x=g;const h=n==='hotel';x.drawImage(c,0,h?720:618,1080,h?909:970,0,0,h?1010:946,850);
- if(n0==='guia'){const u=pop((t-.4)/.6);at(473,330,u,0,()=>{sombra(()=>fill('#fff',()=>{rr(-400,-125,800,250,40);x.moveTo(10,124);x.lineTo(90,124);x.lineTo(60,190);x.closePath()}));
+ if(n0==='guia'){const u=brinca((t-.4)/.6);at(473,330,u,0,()=>{sombra(()=>fill('#fff',()=>{rr(-400,-125,800,250,40);x.moveTo(10,124);x.lineTo(90,124);x.lineTo(60,190);x.closePath()}));
   x.save();x.beginPath();x.roundRect(-376,-101,202,202,28);x.clip();x.fillStyle='#bfeef0';x.fillRect(-376,-101,202,202);person(-275,62,1.5,t,{skin:'#a86b45',shirt:TQ,hair:'#201512',v:3,legs:false});
   line('#22343a',12,()=>{x.moveTo(-262,40);x.lineTo(-250,2)});fill('#22343a',()=>el(-248,-8,13,15));x.restore();
   txt('Tu guía te explica',-145,-22,44,NAVY);txt('el recorrido',-145,34,44,NAVY);for(let i=0;i<5;i++){const h=10+22*Math.abs(sin(t*7+i*1.1));fill('#ff6b57',()=>rr(-145+i*24,82-h/2,13,h,6))}})}}
@@ -66,7 +68,7 @@ function marco(v,t,d,u,sale){const [w,h]=medida(v),X=FM.x+(FM.w-w)/2,Y=FM.y+(FM.
 const sombra=f=>{x.save();x.shadowColor='rgba(0,20,45,.45)';x.shadowBlur=36;x.shadowOffsetY=14;f();x.restore()};
 function fondo(v){const k=v.length>2&&v.startsWith('l:')?v.slice(2):v==='c:'?(spec.v||{}).fondoc||'zipline-altura':/^(z:|r:|d:|l:)/.test(v)?(spec.v||{}).fondo||'cenote-aereo':key(v);return B[k]}
 function lista(e,t,d){const n=e.l.length,dos=n>5,cw=dos?565:1000,rh=dos?(n>6?170:215):n>3?150:200,fil=dos?Math.ceil(n/2):n,Y0=490-(fil-1)*rh/2,d0=d*(e.k==='incluye'||e.k==='llevar'?.8:.72)/n;
- e.l.forEach((s,i)=>{const q=pop((t-(e.k==='comida'?.6+i*2.6:.35+i*d0))/.5);if(q<=0)return;const cx=dos?690+cw/2+(i%2)*(cw+40):1275,cy=Y0+(dos?Math.floor(i/2):i)*rh;at(cx,cy,q,0,()=>{sombra(()=>fill('#fff',()=>rr(-cw/2,-62,cw,124,34)));const cx0=-cw/2+66;const no=e.k==='guardar'||e.k==='noinc'||e.k==='comida'&&i===1;fill(no?'#ff6b57':'#1f9d61',()=>el(cx0,0,34,34));line('#fff',9,()=>{if(no){x.moveTo(cx0-13,-13);x.lineTo(cx0+13,13);x.moveTo(cx0+13,-13);x.lineTo(cx0-13,13)}else{x.moveTo(cx0-15,1);x.lineTo(cx0-3,13);x.lineTo(cx0+17,-12)}});let z=38;x.font=`700 ${z}px Poppins`;while(x.measureText(s).width>cw-150&&z>24){z--;x.font=`700 ${z}px Poppins`}txt(s,cx0+58,z*.36,z,NAVY)})})}
+ e.l.forEach((s,i)=>{const q=brinca((t-(e.k==='comida'?.6+i*2.6:.35+i*d0))/.5);if(q<=0)return;const cx=dos?690+cw/2+(i%2)*(cw+40):1275,cy=Y0+(dos?Math.floor(i/2):i)*rh;at(cx,cy,q,0,()=>{sombra(()=>fill('#fff',()=>rr(-cw/2,-62,cw,124,34)));const cx0=-cw/2+66;const no=e.k==='guardar'||e.k==='noinc'||e.k==='comida'&&i===1;fill(no?'#ff6b57':'#1f9d61',()=>el(cx0,0,34,34));line('#fff',9,()=>{if(no){x.moveTo(cx0-13,-13);x.lineTo(cx0+13,13);x.moveTo(cx0+13,-13);x.lineTo(cx0-13,13)}else{x.moveTo(cx0-15,1);x.lineTo(cx0-3,13);x.lineTo(cx0+17,-12)}});let z=38;x.font=`700 ${z}px Poppins`;while(x.measureText(s).width>cw-150&&z>24){z--;x.font=`700 ${z}px Poppins`}txt(s,cx0+58,z*.36,z,NAVY)})})}
 function pista(T){const P=(spec.v||{}).pista||['Hotel','Parque','Zip line','Cenote','Pueblo','Almuerzo','Hotel'],U=P.length-1,Y=1002,X=i=>190+i*1542/U;let r=0;const es=spec.esc,i=es.findIndex(e=>T<e.b),e=es[i<0?es.length-1:i];
  const pr=i>0?es[i-1].r:i<0?e.r:0;r=lerp(pr,e.r,ease((T-e.a)/1.4));const av=q=>ease((T-q.a-.5)/Math.max(1.5,q.b-q.a-1.5));if(e.k==='camino')r=av(e.p[0]);else if(e.k==='regreso')r=U-1+av(e.p[0]);
  fill('rgba(0,26,63,.78)',()=>x.rect(0,946,VW,134));line('#ffffff44',8,()=>{x.moveTo(X(0),Y);x.lineTo(X(U),Y)});line(TQ,8,()=>{x.moveTo(X(0),Y);x.lineTo(X(r),Y)});
@@ -77,7 +79,7 @@ function cuadro(T){x=m;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;const es=spec
  x.imageSmoothingQuality='high';if(w&&u<1){x.drawImage(fondo(w.v),-20,-20,1960,1120)}x.globalAlpha=w?u:1;x.drawImage(fondo(q.v),-20,-20,1960,1120);x.globalAlpha=1;x.fillStyle='rgba(0,26,63,.42)';x.fillRect(0,0,VW,VH);
  if(q.v==='c:'){ // cierre
   const g=x.createLinearGradient(0,0,0,VH);g.addColorStop(0,'rgba(0,26,63,.35)');g.addColorStop(1,'rgba(0,26,63,.8)');x.fillStyle=g;x.fillRect(0,0,VW,VH);
-  at(1180,330,pop((t-.1)/.6),0,()=>txt((spec.v||{}).cierre||'¡Nos vemos en las alturas!',50,0,82,'#fff','center'));at(1180,470,pop((t-.4)/.6),0,()=>{fill(TQ,()=>rr(-330,-52,660,104,52));txt(e.c,0,17,48,NAVY,'center')});at(1180,660,pop((t-.9)/.6),0,()=>{fill('#ff6b57',()=>rr(-430,-84,860,168,84));txt('beditours.com',0,30,88,'#fff','center')});at(1180,810,pop((t-1.3)/.6),0,()=>txt('Excursiones en República Dominicana',0,0,42,'#fff','center'));
+  at(1180,330,brinca((t-.1)/.6),0,()=>txt((spec.v||{}).cierre||'¡Nos vemos en las alturas!',50,0,82,'#fff','center'));at(1180,470,brinca((t-.4)/.6),0,()=>{fill(TQ,()=>rr(-330,-52,660,104,52));txt(e.c,0,17,48,NAVY,'center')});at(1180,660,brinca((t-.9)/.6),0,()=>{fill('#ff6b57',()=>rr(-430,-84,860,168,84));txt('beditours.com',0,30,88,'#fff','center')});at(1180,810,brinca((t-1.3)/.6),0,()=>txt('Excursiones en República Dominicana',0,0,42,'#fff','center'));
   _bird(370,690,2,T,{wave:true,hop:t<1.3});return}
  if(q.v.startsWith('l:'))lista(e,T-q.a,q.b-q.a);else{if(w&&u<1&&!w.v.startsWith('l:'))marco(w.v,w.b-w.a,w.b-w.a,u,true);marco(q.v,T-q.a,q.b-q.a,u)}
  // título
