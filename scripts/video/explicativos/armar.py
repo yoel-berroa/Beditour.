@@ -14,11 +14,11 @@ for i,e in enumerate(g.G):
  a=round((t+(.25 if e['k']!='cierre' else 2.6))*30)/30;pp[0]['a']=ini
  for q in range(1,len(pp)):pp[q]['a']=pp[q]['t0']-.15
  for q in range(len(pp)):pp[q]['b']=pp[q+1]['a'] if q+1<len(pp) else a
- sal.append(dict(k=e['k'],n=e.get('n',0),t=e['t'],c=e['c'],r=e['r'],l=e.get('l',[]),a=ini,b=a,p=pp))
+ sal.append(dict(k=e['k'],n=e.get('n',0),t=e['t'],c=e['c'],r=e['r'],l=e.get('l',[]),a=ini,b=a,p=pp,h=e.get('h',[])))
 P=np.zeros(int(a*44100)+44100)
 for t,v in voces:i=int(t*44100);P[i:i+len(v)]+=v
 rms=np.array([np.sqrt(np.mean(P[i*1470:i*1470+1470]**2)) for i in range(round(a*30))])
-json.dump(dict(dur=a,esc=sal,boca=[round(float(z),2) for z in np.clip((rms-.025)/.2,0,1)]),open(out/'spec.json','w'),ensure_ascii=False)
+json.dump(dict(dur=a,esc=sal,v=getattr(g,'V',{}),boca=[round(float(z),2) for z in np.clip((rms-.025)/.2,0,1)]),open(out/'spec.json','w'),ensure_ascii=False)
 musica.crear(str(out/'mezcla.wav'),a,[e['a'] for e in sal[1:]],1,P)
 h=lambda s:'%02d:%02d:%02d,%03d'%(s//3600,s%3600//60,s%60,round(s%1*1000)%1000)
 k=1;o=''

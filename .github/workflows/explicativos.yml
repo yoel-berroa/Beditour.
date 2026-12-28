@@ -3,7 +3,7 @@ name: Videos explicativos · voz
 on:
   push:
     branches: [main]
-    paths: ['scripts/video/explicativos/guiones/**', 'scripts/video/explicativos/oir.py']
+    paths: ['scripts/video/explicativos/guiones/**', 'scripts/video/explicativos/oir.py', 'scripts/video/explicativos/*_base.py']
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,7 +12,7 @@ concurrency:
 jobs:
   voz:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 90
     env:
       KOKORO: ${{ github.workspace }}/.kokoro
     steps:

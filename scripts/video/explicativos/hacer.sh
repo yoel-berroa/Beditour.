@@ -5,7 +5,7 @@ A=$(cd "$(dirname "$0")" && pwd);W=$(cd "$A/../../.." && pwd);g=$1;d=$3;n=$4;mkd
 python3 - "$W" "$d/f" "$A/guiones" "$g" <<'P'
 import sys,glob,os
 from PIL import Image
-sys.path.insert(0,sys.argv[3]);sys.dont_write_bytecode=True;G=__import__(sys.argv[4]).G
+sys.path[:0]=[sys.argv[3],sys.argv[3]+'/..'];sys.dont_write_bytecode=True;G=__import__(sys.argv[4]).G
 for c in {os.path.dirname(v) for e in G for p in e['p'] for v in p[1] if v.startswith('assets')}:
  for f in glob.glob(f'{sys.argv[1]}/{c}/*.webp'):
   n=os.path.basename(f)
