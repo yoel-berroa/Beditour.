@@ -246,7 +246,9 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/revision_botones.py` — Revisión diaria de botones
 - `scripts/salidas/crear.py` — Crea las páginas por lugar de salida a partir de la ficha principal (español).
 - `scripts/salidas/delfines.py` — Crea la página de cada programa con delfines a partir de delfines-punta-cana.html (español).
+- `scripts/salidas/video.py` — Pone en su página el video explicativo (español) de una excursión, cuando ya está en YouTube.
 - `scripts/salidas/videos-delfines.json`
+- `scripts/salidas/videos-rutas.json`
 
 ## Tareas automáticas de GitHub
 

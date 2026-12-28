@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-28 · Videos explicativos: hechos los 11 que faltaban en español (Catalina ×3, Santo Domingo ×2, Samaná ×2, buggy a Macao, jet ski, lancha y barco privados), con mapas de ruta animados. En la rama `videos-youtube`, con portada, título, capítulos y subtítulos listos; esperan la evaluación del propietario. `scripts/salidas/video.py` los pone en su página al subirlos.
 - 2026-12-28 · Delfines por su cuenta: horas de check-in en el parque confirmadas por el propietario (8:30, 10:30 y 1:10 p. m.; antes la última decía 1:45). Ya no es una recomendación: «Tienes que estar en el parque a las…». Web en seis idiomas, formulario, correo, WhatsApp y bot. Sin cambios para quien se recoge en el hotel.
 - 2026-12-28 · Isla Saona VIP: hechos los tres videos explicativos en español (Punta Cana, Bayahíbe y Santo Domingo), con mapa animado propio de las paradas. En la rama `videos-youtube`, a la espera de que el propietario los evalúe; sin subir ni poner en la página.
 - 2026-12-28 · Videos explicativos: orden del propietario de crear los 14 que faltan en español (ocho excursiones, uno por lugar de salida) y ponerlos en su página. Lista y orden en `scripts/video/explicativos/PENDIENTES.md`.

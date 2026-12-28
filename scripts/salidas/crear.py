@@ -6,6 +6,7 @@ import re,json,html
 from pathlib import Path
 from PIL import Image
 R=Path(__file__).resolve().parents[2];S='https://beditours.com'
+import video # videos de videos-rutas.json
 OWN=['¿Puedo ir por mi cuenta al muelle?','Sí. Marca «Prefiero ir por mi cuenta al muelle» y no se cobra el taxi. Te daremos el punto y la hora de encuentro.']
 NINOS='US$65 por adulto y US$45 de 4 a 8 años. De 0 a 3 años no pagan.'
 P={
@@ -125,6 +126,7 @@ for slug,p in P.items():
   for x,y in((re.search(r'watch\?v=([\w-]+)',b)[1],v['id']),(re.search(r'<img src="([^"]+)"',b)[1],v['portada']),('desde Punta Cana','desde '+p['ver'])):assert x in b,(slug,x);b=b.replace(x,y)
   b=re.sub(r'("uploadDate":")[^"]*',lambda m:m[1]+v['subido'],b);b=re.sub(r'("duration":")[^"]*',lambda m:m[1]+v['dura'],b);b=re.sub(r'(explica la excursión a [^:"]*: )[^"]*',lambda m:m[1]+v['cuenta']+'.',b);assert 'Punta Cana' not in b,slug
   t=uno(t,'<section class="photo-gallery"',b+'<section class="photo-gallery"',slug)
+ if slug in video.V:t=video.pon(t,slug)
  (R/(slug+'.html')).write_text(t)
  # Imagen para compartir, 1200×630.
  im=Image.open(R/foto).convert('RGB');k=max(1200/w,630/h);im=im.resize((round(w*k),round(h*k)),Image.LANCZOS);x,y=(im.width-1200)//2,(im.height-630)//2
