@@ -2,8 +2,8 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-28T12:40:25-04:00
-- Último avance: Lancha privada: snorkeling incluido (Catuano o arrecife de coral, según la isla), en la ficha, preguntas frecuentes, guías, texto semanal de Google Maps y guion de su video. Samaná desde Bayahíbe: la ficha explica que el transporte lleva primero a Punta Cana y de ahí salen juntos a Cañitas. Seis idiomas.
+- Memoria: 2026-12-28T12:44:57-04:00
+- Último avance: Lancha y barco privados: snorkeling incluido (en Catuano si eligen Saona, con parada en la piscina natural; en los arrecifes de coral si eligen Catalina), en las fichas, preguntas frecuentes, guías, texto semanal de Google Maps y guion de sus videos. Samaná desde Bayahíbe: la ficha explica que el transporte lleva prim…
 - Avances anteriores (detalle en CHANGELOG.md):
   - 2026-12-28 · Videos explicativos: hechos los 11 que faltaban en español (Catalina ×3, Santo Domingo ×2, Samaná ×2, buggy a…
   - 2026-12-28 · Delfines por su cuenta: horas de check-in en el parque confirmadas por el propietario (8:30, 10:30 y 1:10 p.…
@@ -11,7 +11,7 @@ Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español 
   - 2026-12-28 · Videos explicativos: orden del propietario de crear los 14 que faltan en español (ocho excursiones, uno por l…
   - 2026-12-28 · Guía del día publicada desde la cola: Mejor época para ir a Punta Cana, mes a mes y según la excursión (/guia…
   - 2026-12-28 · Guías de la semana: siete en la cola, en seis idiomas y con guion de video (28-dic a 3-ene). Búsquedas elegid…
-- Base Git comprobada: `080dde03281af2563fee306d5807bc1f51cd3b76` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `40b677d514060e159b06b80621dc3d9e72e347d6` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.

@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-28T12:40:25-04:00
+- Fecha: 2026-12-28T12:44:57-04:00
 - Rama: main
-- Último commit base verificado: `080dde03281af2563fee306d5807bc1f51cd3b76` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Lancha privada: snorkeling incluido (Catuano o arrecife de coral, según la isla), en la ficha, preguntas frecuentes, guías, texto semanal de Google Maps y guion de su video. Samaná desde Bayahíbe: la ficha explica que el transporte lleva primero a Punta Cana y de ahí salen juntos a Cañitas. Seis idiomas.
+- Último commit base verificado: `40b677d514060e159b06b80621dc3d9e72e347d6` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Lancha y barco privados: snorkeling incluido (en Catuano si eligen Saona, con parada en la piscina natural; en los arrecifes de coral si eligen Catalina), en las fichas, preguntas frecuentes, guías, texto semanal de Google Maps y guion de sus videos. Samaná desde Bayahíbe: la ficha explica que el transporte lleva primero a Punta Cana y de ahí salen juntos a Cañitas. Seis idiomas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/PREGUNTAS_GUIA.md, .github/beditours-notifications/maps.ts, de/guia-preguntas-frecuentes.html, de/guia-snorkel-en-punta-cana-catalina-o-saona-vip.html, de/lancha-privada.html, de/samana-desde-bayahibe.html, en/guia-preguntas-frecuentes.html, en/guia-snorkel-en-punta-cana-catalina-o-saona-vip.html, en/lancha-privada.html, en/samana-desde-bayahibe.html, fr/guia-preguntas-frecuentes.html, fr/guia-snorkel-en-punta-cana-catalina-o-saona-vip.html, fr/lancha-privada.html, fr/samana-desde-bayahibe.html, … y 17 más
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/PREGUNTAS_GUIA.md, .github/beditours-notifications/maps.ts, barco-privado.html, de/barco-privado.html, de/guia-preguntas-frecuentes.html, de/guia-snorkel-en-punta-cana-catalina-o-saona-vip.html, de/lancha-privada.html, en/barco-privado.html, en/guia-preguntas-frecuentes.html, en/guia-snorkel-en-punta-cana-catalina-o-saona-vip.html, en/lancha-privada.html, fr/barco-privado.html, fr/guia-preguntas-frecuentes.html, fr/guia-snorkel-en-punta-cana-catalina-o-saona-vip.html, … y 16 más
 - Avances anteriores: Videos explicativos: hechos los 11 que faltaban en español (Catalina ×3, Santo Domingo ×2, Samaná ×2, buggy a Macao, jet ski, lancha y barco privados), con map… | Delfines por su cuenta: horas de check-in en el parque confirmadas por el propietario (8:30, 10:30 y 1:10 p. m.; antes la última decía 1:45). Ya no es una reco… | Isla Saona VIP: hechos los tres videos explicativos en español (Punta Cana, Bayahíbe y Santo Domingo), con mapa animado propio de las paradas. En la rama `vide…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
