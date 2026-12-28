@@ -62,7 +62,7 @@ function local(v,t,d){const [,a,b]=v.split(':'),w=FM.w,h=FM.h;x.fillStyle=grad(0
  at(960,110,pop((t-.3)/.5),0,()=>{x.shadowColor='rgba(0,26,63,.35)';x.shadowBlur=24;x.shadowOffsetY=8;fill('#fff',()=>rr(-180,-74,360,148,30));x.shadowColor='transparent';txt('En taxi',0,-18,30,'#3b6b80','center');txt('10 min aprox.',0,40,44,NAVY,'center')});
  x.globalAlpha=.8;txt('Mapa ilustrativo',24,h-22,20,'#fff');x.globalAlpha=1}
 // --- marco con una foto entera, un dibujo, un mapa o el video
-function medida(v){if(v==='v:piscina')return [FM.w,FM.w*408/720];if(v.startsWith('m:')||v.startsWith('t:')||v==='3:')return [FM.w,FM.h];if(v==='d:camino'||v==='d:guia')return [946,850];if(v.startsWith('d:'))return [1010,850];const i=I[key(v)],q=Math.min(FM.w/i.width,FM.h/i.height);return [i.width*q,i.height*q]}
+function medida(v){if(v==='v:piscina')return [FM.w,FM.w*408/720];if(v.startsWith('i:')||v.startsWith('m:')||v.startsWith('t:')||v==='3:')return [FM.w,FM.h];if(v==='d:camino'||v==='d:guia')return [946,850];if(v.startsWith('d:'))return [1010,850];const i=I[key(v)],q=Math.min(FM.w/i.width,FM.h/i.height);return [i.width*q,i.height*q]}
 function dibujo(n0,t,d){const n=n0==='guia'?'camino':n0;const g=x;x=off;MUDA=true;x.save();S[n](t,d,{destino:''});x.restore();MUDA=false;x=g;const h=n==='hotel';x.drawImage(c,0,h?720:618,1080,h?909:970,0,0,h?1010:946,850);
  if(n0==='guia'){const u=pop((t-.4)/.6);at(473,330,u,0,()=>{sombra(()=>fill('#fff',()=>{rr(-400,-125,800,250,40);x.moveTo(10,124);x.lineTo(90,124);x.lineTo(60,190);x.closePath()}));
   x.save();x.beginPath();x.roundRect(-376,-101,202,202,28);x.clip();x.fillStyle='#bfeef0';x.fillRect(-376,-101,202,202);person(-275,62,1.5,t,{skin:'#a86b45',shirt:TQ,hair:'#201512',v:3,legs:false});
@@ -71,12 +71,12 @@ function dibujo(n0,t,d){const n=n0==='guia'?'camino':n0;const g=x;x=off;MUDA=tru
 function marco(v,t,d,u,sale){const [w,h]=medida(v),X=FM.x+(FM.w-w)/2,Y=FM.y+(FM.h-h)/2;x.save();x.globalAlpha=sale?1-u:clamp(u*1.6);x.translate(sale?-90*u:120*(1-u),0);
  if(v==='3:'){['buffet-arroz','buffet-pasta','buffet-ensalada','buffet-frutas'].forEach((k,i)=>{const q=out((t-i*.55)/.5);if(q<=0)return;const im=I[k],hh=430-14,ww=hh*im.width/im.height;const cx=FM.x+FM.w*(i%2?.67:.33),cy=FM.y+(i<2?210:640)+(1-q)*70;x.save();x.globalAlpha*=q;x.translate(cx,cy);x.rotate([-.025,.02,.02,-.02][i]);sombra(()=>fill('#fff',()=>rr(-ww/2-12,-hh/2-12,ww+24,hh+24,26)));x.beginPath();x.roundRect(-ww/2,-hh/2,ww,hh,18);x.clip();x.drawImage(im,-ww/2,-hh/2,ww,hh);x.restore()});x.restore();return}
  sombra(()=>fill('#fff',()=>rr(X-12,Y-12,w+24,h+24,38)));x.beginPath();x.roundRect(X,Y,w,h,28);x.clip();x.translate(X,Y);
- if(v.startsWith('m:'))mapa(v,t,d);else if(v.startsWith('t:'))local(v,t,d);else if(v.startsWith('d:'))dibujo(v.slice(2),t,d);
+ if(v.startsWith('i:'))islaVip(v,t,d);else if(v.startsWith('m:'))mapa(v,t,d);else if(v.startsWith('t:'))local(v,t,d);else if(v.startsWith('d:'))dibujo(v.slice(2),t,d);
  else if(v==='v:piscina'){const f=1+Math.floor(window.TP*30)%NP;x.drawImage(I['p'+f],0,0,w,h)}
  else{const z=1+.022*t/d;x.drawImage(I[key(v)],-w*(z-1)/2,-h*(z-1)/2,w*z,h*z)}
  x.restore()}
 const sombra=f=>{x.save();x.shadowColor='rgba(0,20,45,.45)';x.shadowBlur=36;x.shadowOffsetY=14;f();x.restore()};
-function fondo(v){const k=v.length>2&&v.startsWith('l:')?v.slice(2):v.startsWith('t:')||v.startsWith('m:')||v.startsWith('d:')||v.startsWith('l:')?'costa-caribe':v==='v:piscina'?'p1':v==='3:'?'buffet-variedad':v==='c:'?'aerea':key(v);return B[k]}
+function fondo(v){const k=v.length>2&&v.startsWith('l:')?v.slice(2):v.startsWith('i:')||v.startsWith('t:')||v.startsWith('m:')||v.startsWith('d:')||v.startsWith('l:')?'costa-caribe':v==='v:piscina'?'p1':v==='3:'?'buffet-variedad':v==='c:'?'aerea':key(v);return B[k]}
 function lista(e,t,d){const n=e.l.length,dos=n>5,cw=dos?565:1000,rh=dos?(n>6?170:215):n>3?150:200,fil=dos?Math.ceil(n/2):n,Y0=490-(fil-1)*rh/2,d0=d*(e.k==='incluye'||e.k==='llevar'?.8:.72)/n;
  e.l.forEach((s,i)=>{const q=pop((t-(e.k==='almuerzo'?2.2+i*.6:.35+i*d0))/.5);if(q<=0)return;const cx=dos?690+cw/2+(i%2)*(cw+40):1275,cy=Y0+(dos?Math.floor(i/2):i)*rh;at(cx,cy,q,0,()=>{sombra(()=>fill('#fff',()=>rr(-cw/2,-62,cw,124,34)));const cx0=-cw/2+66;fill('#1f9d61',()=>el(cx0,0,34,34));line('#fff',9,()=>{x.moveTo(cx0-15,1);x.lineTo(cx0-3,13);x.lineTo(cx0+17,-12)});let z=38;x.font=`700 ${z}px Poppins`;while(x.measureText(s).width>cw-150&&z>24){z--;x.font=`700 ${z}px Poppins`}txt(s,cx0+58,z*.36,z,NAVY)})})}
 function pista(T){const P=['Hotel','Muelle','Piscina natural','Isla Saona','Muelle','Hotel'],Y=1002,X=i=>200+i*304;let r=0;const es=spec.esc,i=es.findIndex(e=>T<e.b),e=es[i<0?es.length-1:i];
@@ -91,7 +91,7 @@ function cuadro(T){x=m;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;const es=spec
  x.imageSmoothingQuality='high';if(w&&u<1){x.drawImage(fondo(w.v),-20,-20,1960,1120)}x.globalAlpha=w?u:1;x.drawImage(fondo(q.v),-20,-20,1960,1120);x.globalAlpha=1;x.fillStyle='rgba(0,26,63,.42)';x.fillRect(0,0,VW,VH);
  if(q.v==='c:'){ // cierre
   const g=x.createLinearGradient(0,0,0,VH);g.addColorStop(0,'rgba(0,26,63,.35)');g.addColorStop(1,'rgba(0,26,63,.8)');x.fillStyle=g;x.fillRect(0,0,VW,VH);
-  at(1180,330,pop((t-.1)/.6),0,()=>txt('¡Te espero en Saona!',0,0,104,'#fff','center'));at(1180,470,pop((t-.4)/.6),0,()=>{fill(TQ,()=>rr(-330,-52,660,104,52));txt('Salimos todos los días',0,17,48,NAVY,'center')});at(1180,660,pop((t-.9)/.6),0,()=>{fill('#ff6b57',()=>rr(-430,-84,860,168,84));txt('beditours.com',0,30,88,'#fff','center')});at(1180,810,pop((t-1.3)/.6),0,()=>txt('Excursiones en República Dominicana',0,0,42,'#fff','center'));
+  at(1180,330,pop((t-.1)/.6),0,()=>txt((spec.v||{}).cierre||'¡Te espero en Saona!',0,0,104,'#fff','center'));at(1180,470,pop((t-.4)/.6),0,()=>{fill(TQ,()=>rr(-330,-52,660,104,52));txt((spec.v||{}).dias||'Salimos todos los días',0,17,48,NAVY,'center')});at(1180,660,pop((t-.9)/.6),0,()=>{fill('#ff6b57',()=>rr(-430,-84,860,168,84));txt('beditours.com',0,30,88,'#fff','center')});at(1180,810,pop((t-1.3)/.6),0,()=>txt('Excursiones en República Dominicana',0,0,42,'#fff','center'));
   _bird(370,690,2,T,{wave:true,hop:t<1.3});return}
  if(q.v.startsWith('l:'))lista(e,T-q.a,q.b-q.a);else{if(w&&u<1&&!w.v.startsWith('l:')&&!(w.v==='v:piscina'&&q.v===w.v))marco(w.v,w.b-w.a,w.b-w.a,u,true);marco(q.v,T-q.a,q.b-q.a,q.v==='v:piscina'&&w&&w.v===q.v?1:u)}
  // título
