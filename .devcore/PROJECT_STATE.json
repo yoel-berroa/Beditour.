@@ -1,14 +1,12 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-27T21:58:58-04:00",
+  "updated_at": "2026-12-27T22:03:52-04:00",
   "rama": "main",
-  "baseline_commit": "5e4c777f816dc7e649790a8d23eba5c395347571",
-  "ultimo_avance": "Conexión con YouTube (función `youtube`, tablas `bt_social.youtube_*`): permiso del propietario con enlace de un solo uso (`select bt_social.youtube_enlace()`), token en Vault y subida por cola con título, descripción, subtítulos y portada (`select bt_social.youtube_subir('clave')`; nace en privado). Usa el mismo cliente de Google que Search Console. Desde el 2-nov-2026 la API ya no obliga a dejar los videos en privado ni exige auditoría. Prueba: `node --experimental-transform-types tests/youtube.mjs`. Falta: que el propietario acepte el permiso, dónde dejar los archivos de video y la primera subida real.",
+  "baseline_commit": "8555cdd2181a1fa4241f5b32466049b04e961738",
+  "ultimo_avance": "Conexión con YouTube (función `youtube`, tablas `bt_social.youtube_*`): permiso del propietario con enlace de un solo uso (`select bt_social.youtube_enlace()`), token en Vault y subida por cola con título, descripción, subtítulos y portada (`select bt_social.youtube_subir('clave')`; nace en privado). Usa el mismo cliente de Google que Search Console. Desde el 2-nov-2026 la API ya no obliga a dejar los videos en privado ni exige auditoría. Prueba: `node --experimental-transform-types tests/youtube.mjs`. Permiso dado el 27-dic. Los archivos esperan en la rama `videos-youtube`. Falta: la primera subida real.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
-    "supabase/functions/youtube/",
-    "supabase/migrations/20261227220000_beditours_youtube.sql",
-    "tests/youtube.mjs"
+    "supabase/migrations/20261227221000_beditours_youtube_archivos.sql"
   ],
   "cambios": "Isla Saona desde Bayahíbe (solo español): video explicativo de Bedi, https://youtu.be/goceDchIjuY. Lo inserta `scripts/salidas/crear.py` con el campo `video` d… | Palabras clave del inicio y de delfines, en los seis idiomas: el encabezado del inicio dice «Excursiones en Punta Cana y República Dominicana», su descripción… | Isla Saona desde Punta Cana: video explicativo de Bedi en la ficha en español (`/isla-saona`), entre «Todo esto está incluido» y la galería. Está en YouTube (c…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
