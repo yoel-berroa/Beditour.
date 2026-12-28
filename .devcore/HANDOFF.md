@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-28T02:49:17-04:00
+- Fecha: 2026-12-28T02:50:57-04:00
 - Rama: main
-- Último commit base verificado: `501c916bc36222ff0d31682095ff377473be84dd` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `d46b1af833c25d8507a1ac2b4044f80f1131776b` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: Delfines: «Voy al parque por mi cuenta» en el formulario (mismo precio, cualquier día y hora, sin los US$15 de Bayahibe; llegada recomendada 1 hora antes: 8:30, 10:30 y 1:45). Es una ruta más en `beditour_private.dolphin_routes`, con `own`; el mapa es un punto junto al parque, sin su ficha. Al cliente ya no se le dice el número de turno, solo la hora. Inicio: tarjeta «Elige tu programa». Títulos con lo que más se busca («nadar con delfines», «swim with dolphins»). El chofer no recibe a quien va por su cuenta.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/operations.ts, .github/beditours-notifications/test.mjs, admin-reservas.html, assets/i18n/de/delfines.js, assets/i18n/en/delfines.js, assets/i18n/fr/delfines.js, assets/i18n/it/delfines.js, assets/i18n/pt/delfines.js, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, de/index.html, … y 32 más
+- Archivos modificados: .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/test.mjs, assets/i18n/de/delfines.js, assets/i18n/en/delfines.js, assets/i18n/fr/delfines.js, assets/i18n/it/delfines.js, assets/i18n/pt/delfines.js, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, delfines-explorer-punta-cana.html, delfines-funtastic-punta-cana.html, delfines-punta-cana.html, delfines-royal-excellence-punta-cana.html, … y 17 más
 - Avances anteriores: Delfines: una página por programa (`/delfines-funtastic-punta-cana`, `/delfines-explorer-punta-cana`, `/delfines-royal-excellence-punta-cana`) en seis idiomas,… | Videos del parque: hechos y revisados los ocho que faltaban en español. Publicados buggy, Polaris y caballo; Sacred River, Full Access, Polaris de noche, Sacre… | Paseo a caballo: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su pág…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.

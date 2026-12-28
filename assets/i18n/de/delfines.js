@@ -26,7 +26,7 @@
  // Al cliente se le dice la hora, nunca el número de turno de las hojas de Dolphin Explorer (1, 3 y 5).
  const routeOrigin=r=>r?.zone==='Bayahibe'?'Bayahibe':'Punta Cana';
  // Quien va por su cuenta: la «ruta» es el parque, sin transporte. La hora de cada turno es la de llegada (1 hora antes del programa).
- const OWN='Dolphin Explorer (va por su cuenta)',parkMap='https://maps.google.com/?q=18.648380,-68.355800';
+ const OWN='Dolphin Explorer (va por su cuenta)',parkMap='https://maps.google.com/?q=18.648560,-68.355920';
  const arrive="Seien Sie da um ",begins="Das Programm beginnt um ",tip="Empfohlene Ankunftszeit: ";
  const turnText=(route,n)=>route.own?begins+clock(route.starts[n])+' · '+tip+clock(route.slots[n][0]):pickupTime(route.slots[n]);
  const tokenRE=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
