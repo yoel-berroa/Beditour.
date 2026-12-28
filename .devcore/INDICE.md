@@ -168,15 +168,26 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/explicativos/LEEME.md` — Videos explicativos
 - `scripts/video/explicativos/armar.py` — Voz, subtítulos, música y tiempos de un video explicativo
 - `scripts/video/explicativos/escena-bayahibe.js` — Lienzo horizontal 1920x1080
+- `scripts/video/explicativos/escena-parque-dibujos.js` — Dibujos de cada actividad del parque
 - `scripts/video/explicativos/escena-parque.js` — Lienzo horizontal 1920x1080
 - `scripts/video/explicativos/escena-punta-cana.js` — Lienzo horizontal 1920x1080
 - `scripts/video/explicativos/escena-santo-domingo.js` — Lienzo horizontal 1920x1080
+- `scripts/video/explicativos/guiones/buggy_es.py` — Buggy VIP en Bávaro Adventure Park.
+- `scripts/video/explicativos/guiones/caballo_es.py` — Paseo a caballo en Bávaro Adventure Park.
+- `scripts/video/explicativos/guiones/catamaran_es.py` — Catamarán privado en Punta Cana (Adventure Explorer).
+- `scripts/video/explicativos/guiones/full_es.py` — Full Access
+- `scripts/video/explicativos/guiones/polaris_es.py` — Polaris VIP en Bávaro Adventure Park.
+- `scripts/video/explicativos/guiones/polaris_noche_es.py` — Polaris de noche en Bávaro Adventure Park.
+- `scripts/video/explicativos/guiones/rio_noche_es.py` — Sacred River de noche en Bávaro Adventure Park.
+- `scripts/video/explicativos/guiones/rios_es.py` — Sacred River y Jungle River en Bávaro Adventure Park.
 - `scripts/video/explicativos/guiones/saona_bayahibe_en.py` — Isla Saona desde Bayahíbe, en inglés
 - `scripts/video/explicativos/guiones/saona_punta_cana_en.py` — Isla Saona desde Punta Cana, en inglés
 - `scripts/video/explicativos/guiones/saona_santo_domingo_en.py` — Isla Saona desde Santo Domingo, en inglés
 - `scripts/video/explicativos/guiones/zipline_es.py` — Zip line en Punta Cana (Bávaro Adventure Park)
 - `scripts/video/explicativos/hacer.sh` — Video completo
+- `scripts/video/explicativos/noche_base.py` — Partes comunes de las dos experiencias de noche del parque.
 - `scripts/video/explicativos/oir.py` — Prepara los fonemas de cada guion y comprueba con un transcriptor que la voz se entiende, frase por frase.
+- `scripts/video/explicativos/parque_base.py` — Partes comunes de los videos de Bávaro Adventure Park
 - `scripts/video/explicativos/portada.py` — Portada del video (1280×720 para YouTube y webp para la página).
 - `scripts/video/explicativos/render.py` — Uso
 - `scripts/video/guias.json`

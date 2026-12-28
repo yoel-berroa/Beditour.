@@ -5,7 +5,8 @@ import json,re,html
 from pathlib import Path
 R=Path(__file__).resolve().parents[2];e=html.escape
 VIDEO={'zip-line-punta-cana':dict(id='O2JfFNRxpbg',portada='assets/parque/video-zipline-es.webp',subido='2026-12-28T00:10:00-04:00',dura='PT3M53S',minutos=4,nombre='Zip line en Punta Cana: así es la excursión, paso a paso',corto='Zip line en Punta Cana, paso a paso',alt='Mujer con casco aterriza en el agua en la zip line, junto a la cotorra Bedi',
- cuenta='Bedi, la cotorra de Beditours, explica el zip line en Punta Cana: recogida en el hotel, charla de seguridad, circuito de seis líneas con puente colgante, Mega Splash, cenote, almuerzo, turnos, combos, qué incluye y qué llevar.')}
+ cuenta='Bedi, la cotorra de Beditours, explica el zip line en Punta Cana: recogida en el hotel, charla de seguridad, circuito de seis líneas con puente colgante, Mega Splash, cenote, almuerzo, turnos, combos, qué incluye y qué llevar.'),
+'buggy-vip-punta-cana':dict(id='asEGWz7jDVw',portada='assets/parque/video-buggy-es.webp',subido='2026-12-28T01:01:31-04:00',dura='PT3M57S',minutos=4,nombre='Buggy en Punta Cana: así es la excursión, paso a paso',corto='Buggy en Punta Cana, paso a paso',alt='Dos personas cubiertas de lodo en un buggy, junto a la cotorra Bedi',cuenta='Bedi, la cotorra de Beditours, explica cómo es el buggy de Bávaro Adventure Park, en Punta Cana: la recogida en tu hotel, la ruta privada, la pista todoterreno, el cenote Blue Lagoon, el almuerzo y los combos que puedes armar.')}
 def video(slug):
  v=VIDEO.get(slug)
  if not v:return ''
