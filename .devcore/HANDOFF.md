@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-27T21:11:49-04:00
+- Fecha: 2026-12-27T21:41:08-04:00
 - Rama: main
-- Último commit base verificado: `496f099cabf684fd89f83fc872bafa9612bf02bd` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Isla Saona desde Punta Cana: video explicativo de Bedi en la ficha en español (`/isla-saona`), entre «Todo esto está incluido» y la galería. Está en YouTube (canal @beditours, 0Jtb_ecLziQ) y solo se carga al tocarlo; portada propia en `assets/saona/video-paso-a-paso.webp` y datos `VideoObject`. El bloque va entre `<!-- bt-solo-es:start -->` y `end`: `scripts/i18n/build.py` y `scripts/salidas/crear.py` lo quitan de los otros idiomas y salidas. Sin precios en el video. Falta: videos de Bayahíbe y Santo Domingo, y verificar el teléfono del canal para que el enlace de la descripción se pueda tocar y para poner la portada en YouTube.
+- Último commit base verificado: `fbd696fff0fa4c74319d4dedfc790f4c61bba639` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Palabras clave del inicio y de delfines, en los seis idiomas: el encabezado del inicio dice «Excursiones en Punta Cana y República Dominicana», su descripción empieza por «Excursiones desde Punta Cana…» y la de delfines por «Nado con delfines en Punta Cana». Los títulos no cambian. Falta: ver el efecto en Search Console en unas semanas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, isla-saona.html, scripts/i18n/build.py, scripts/salidas/crear.py, assets/saona/video-paso-a-paso.webp
-- Avances anteriores: Hotel por salida en las cinco excursiones con varias páginas (Saona, Saona VIP, Catalina, Santo Domingo y Samaná; 13 páginas, seis idiomas): solo se sugieren l… | Isla Catalina: galería nueva de 15 fotos en las tres páginas por salida y los seis idiomas (12 entregadas hoy por el propietario, con color y nitidez retocados… | Samaná desde Bayahíbe con su propia página (`/samana-desde-bayahibe`) y como opción en la misma tarjeta del inicio: mismo precio más transporte de US$160 por c…
+- Archivos modificados: .devcore/CHANGELOG.md, de/delfines-punta-cana.html, de/index.html, delfines-punta-cana.html, en/delfines-punta-cana.html, en/index.html, fr/delfines-punta-cana.html, fr/index.html, index.html, it/delfines-punta-cana.html, it/index.html, pt/delfines-punta-cana.html, pt/index.html, scripts/i18n/translations.json
+- Avances anteriores: Isla Saona desde Punta Cana: video explicativo de Bedi en la ficha en español (`/isla-saona`), entre «Todo esto está incluido» y la galería. Está en YouTube (c… | Hotel por salida en las cinco excursiones con varias páginas (Saona, Saona VIP, Catalina, Santo Domingo y Samaná; 13 páginas, seis idiomas): solo se sugieren l… | Isla Catalina: galería nueva de 15 fotos en las tres páginas por salida y los seis idiomas (12 entregadas hoy por el propietario, con color y nitidez retocados…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
