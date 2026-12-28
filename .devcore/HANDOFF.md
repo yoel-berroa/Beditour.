@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-27T23:16:08-04:00
+- Fecha: 2026-12-28T00:06:16-04:00
 - Rama: main
-- Último commit base verificado: `eeabec8f8a72f01f0be6c28e1291d3cbbc1a5ffe` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Isla Saona en inglés: tres videos explicativos de Bedi, uno por salida, en YouTube y en sus páginas (`/en/isla-saona` BZj-ixKM5IE, desde Bayahíbe SWfuXB7guU0, desde Santo Domingo qcO7GczRfqU). El proceso entero está en `scripts/video/explicativos/LEEME.md`: guion, voz comprobada frase por frase (`explicativos.yml`, informe en la rama `explicativos-voz`), dibujo, portada, subida y página (`scripts/i18n/videos.json`). Faltan francés, portugués, italiano y alemán (la voz actual no habla alemán) y que el propietario borre la rama `videos-youtube`.
+- Último commit base verificado: `6ff6114df9a24ad89b341894cfc443c371ccf564` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Zip line en Punta Cana (solo español): video explicativo de Bedi con mapa animado del circuito, turnos y combos, https://youtu.be/O2JfFNRxpbg. Lo pone `scripts/parque/videos.py`. Orden del propietario: en las actividades del parque, decir cómo se desarrollan, sus turnos y duración y con qué se combinan, con los datos de su página y del catálogo, sin tiempo de trayecto. Aviso: `scripts/parque/crear.py` está atrasado y al ejecutarlo quita «Todo esto está incluido» de las páginas del parque. Faltan los videos de las demás actividades.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, en/isla-saona-desde-bayahibe.html, en/isla-saona-desde-santo-domingo.html, en/isla-saona.html, scripts/i18n/videos.json, scripts/video/explicativos/LEEME.md, scripts/video/explicativos/hacer.sh, scripts/video/explicativos/portada.py
-- Avances anteriores: Isla Saona desde Santo Domingo (solo español): video explicativo de Bedi, https://youtu.be/9jyWh8Dpjb0, el primero subido por la conexión (público, con subtítu… | Conexión con YouTube (función `youtube`, tablas `bt_social.youtube_*`): permiso del propietario con enlace de un solo uso (`select bt_social.youtube_enlace()`)… | Isla Saona desde Bayahíbe (solo español): video explicativo de Bedi, https://youtu.be/goceDchIjuY. Lo inserta `scripts/salidas/crear.py` con el campo `video` d…
+- Archivos modificados: .devcore/CHANGELOG.md, scripts/i18n/build.py, scripts/video/explicativos/LEEME.md, scripts/video/explicativos/escena-parque.js, scripts/video/explicativos/guiones/zipline_es.py, scripts/video/explicativos/hacer.sh, zip-line-punta-cana.html, assets/parque/video-zipline-es.webp, scripts/parque/videos.py
+- Avances anteriores: Isla Saona en inglés: tres videos explicativos de Bedi, uno por salida, en YouTube y en sus páginas (`/en/isla-saona` BZj-ixKM5IE, desde Bayahíbe SWfuXB7guU0,… | Isla Saona desde Santo Domingo (solo español): video explicativo de Bedi, https://youtu.be/9jyWh8Dpjb0, el primero subido por la conexión (público, con subtítu… | Conexión con YouTube (función `youtube`, tablas `bt_social.youtube_*`): permiso del propietario con enlace de un solo uso (`select bt_social.youtube_enlace()`)…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

@@ -263,7 +263,7 @@ def con_video(out,raw,path,lang):
  viejo=re.search(r'watch\?v=([\w-]+)',b)[1]
  for patron,nuevo in ((r'(<h2 id="bt-video-t">)[^<]*',q(T['titulo'])),(r'(</h2><p>)[^<]*',q(T['bajada'])),(r'(id="bt-video" [^>]*aria-label=")[^"]*',q(T['reproducir'])),(r'(<img src=")[^"]*','/'+v['portada']),(r'(<img [^>]*alt=")[^"]*',q(T['alt'])),(r"(f\.title=')[^']*",T['nombre'].replace('{lugar}',lugar).replace("'","\\'")),(r'(&hl=)\w+',lang),(r'(<script type="application/ld\+json">).*?(?=</script>)',json.dumps(j,ensure_ascii=False,separators=(',',':')))):
   b,n=re.subn(patron,lambda m:m[1]+nuevo,b);assert n==1,(path,lang,patron)
- b=b.replace(viejo,v['id']);k='<section class="photo-gallery"';assert out.count(k)==1,path
+ b=b.replace(viejo,v['id']);k=next((x for x in ('<section class="photo-gallery"','<section aria-labelledby="jet-gallery-title"') if out.count(x)==1),None);assert k,path
  return out.replace(k,b+k)
 def main():
  all_missing={}

@@ -168,11 +168,13 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/explicativos/LEEME.md` — Videos explicativos
 - `scripts/video/explicativos/armar.py` — Voz, subtítulos, música y tiempos de un video explicativo
 - `scripts/video/explicativos/escena-bayahibe.js` — Lienzo horizontal 1920x1080
+- `scripts/video/explicativos/escena-parque.js` — Lienzo horizontal 1920x1080
 - `scripts/video/explicativos/escena-punta-cana.js` — Lienzo horizontal 1920x1080
 - `scripts/video/explicativos/escena-santo-domingo.js` — Lienzo horizontal 1920x1080
 - `scripts/video/explicativos/guiones/saona_bayahibe_en.py` — Isla Saona desde Bayahíbe, en inglés
 - `scripts/video/explicativos/guiones/saona_punta_cana_en.py` — Isla Saona desde Punta Cana, en inglés
 - `scripts/video/explicativos/guiones/saona_santo_domingo_en.py` — Isla Saona desde Santo Domingo, en inglés
+- `scripts/video/explicativos/guiones/zipline_es.py` — Zip line en Punta Cana (Bávaro Adventure Park)
 - `scripts/video/explicativos/hacer.sh` — Video completo
 - `scripts/video/explicativos/oir.py` — Prepara los fonemas de cada guion y comprueba con un transcriptor que la voz se entiende, frase por frase.
 - `scripts/video/explicativos/portada.py` — Portada del video (1280×720 para YouTube y webp para la página).
@@ -200,6 +202,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/llaves.py` — Busca llaves y contraseñas que se hayan colado en el repositorio (público)
 - `scripts/parque/crear.py` — Crea las nueve páginas de Bávaro Adventure Park (español) a partir de la ficha del jet ski.
 - `scripts/parque/fotos.json`
+- `scripts/parque/videos.py` — Pone el video explicativo de cada actividad en su página del parque, sin regenerar la página.
 - `scripts/revision_botones.py` — Revisión diaria de botones
 - `scripts/salidas/crear.py` — Crea las páginas por lugar de salida a partir de la ficha principal (español).
 

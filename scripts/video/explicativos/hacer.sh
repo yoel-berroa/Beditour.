@@ -20,4 +20,6 @@ python3 "$A/armar.py" "$g" "$inf" "$d"
 rm -f "$d"/parte*.mp4;python3 "$A/render.py" "$g" "$d" 0 2 & a=$!;python3 "$A/render.py" "$g" "$d" 1 2;wait $a
 printf 'file parte0.mp4\nfile parte1.mp4\n' > "$d/l.txt"
 ffmpeg -y -loglevel error -f concat -i "$d/l.txt" -i "$d/mezcla.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart "$d/$n.mp4"
+# GitHub no admite archivos de más de 100 MB en la rama temporal: si pesa más, se ajusta a unos 94 MB.
+if [ $(stat -c %s "$d/$n.mp4") -gt 97000000 ];then s=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$d/$n.mp4");k=$(python3 -c "print(int(94e6*8/$s/1000-200))");ffmpeg -y -loglevel error -i "$d/$n.mp4" -c:v libx264 -preset medium -b:v ${k}k -maxrate $((k*2))k -bufsize $((k*3))k -pix_fmt yuv420p -g 60 -c:a copy -movflags +faststart "$d/t.mp4" && mv "$d/t.mp4" "$d/$n.mp4";fi
 ffprobe -v error -show_entries format=duration,size -of csv "$d/$n.mp4"

@@ -44,17 +44,17 @@ dict(k='quien',t='¿Quién puede ir?',c='',r=6,l=['Estatura mínima: 1.30 m (4.2
  ("Para participar tienes que medir al menos 1 metro con 30, y pesar 127 kilos como máximo. Los niños van acompañados por un adulto.",['l:'])]),
 dict(k='llevar',t='¿Qué debes llevar?',c='',r=6,l=['Traje de baño','Toalla','Calzado deportivo cerrado','Ropa ligera y cómoda','Protector solar','Algo de efectivo o tarjeta'],p=[
  ("Trae traje de baño, toalla, calzado deportivo cerrado, ropa ligera y protector solar. Y algo de efectivo o tu tarjeta, para las fotos y el casillero.",['l:'])]),
-dict(k='combo',t='Arma tu combo',c='2 actividades: desde 4 horas y media',r=6,l=['Buggy VIP','Polaris VIP','Paseo a caballo','Sacred River y Jungle River'],p=[
+dict(k='combo',t='Arma tu combo',c='Desde 4 horas y media',r=6,l=['Buggy VIP','Polaris VIP','Paseo a caballo','Sacred River y Jungle River'],p=[
  ("Y lo mejor: puedes combinar el zip line con otra actividad del parque. Un combo de dos dura desde cuatro horas y media, y lo haces en cualquiera de los tres turnos.",['l:'],"Y lo mejor: puedes combinar el síp lain con otra actividad del parque. Un combo de dos dura desde cuatro horas y media, y lo haces en cualquiera de los tres turnos."),
  ("Con el buggy, conduces por una ruta privada entre el bosque, y por una pista todoterreno.",[A+'buggy-lodo.webp']),
  ("Con el Polaris, vas por la ruta de la selva, y también por la pista todoterreno.",[A+'polaris-agua.webp']),
  ("Para conducir tienes que ser mayor de 18 años y traer tu licencia.",[A+'polaris-pista.webp']),
  ("A caballo, recorres senderos rodeados de naturaleza.",[A+'caballos-pareja.webp']),
  ("Y con el Sacred River y el Jungle River, pasas entre paredes de roca, y flotas entre cortinas de agua.",[A+'sacred-river-canon.webp',A+'jungle-river.webp'],"Y con el Séicred Ríver y el Yóngol Ríver, pasas entre paredes de roca, y flotas entre cortinas de agua.")]),
-dict(k='full',t='Full Access',c='Todo en un día: desde 6 horas y media',r=6,l=['Zip line','Paseo a caballo','Sacred River y Jungle River','Buggy o Polaris, tú eliges'],p=[
+dict(k='full',t='Full Access',c='Desde 6 horas y media',r=6,l=['Zip line','Paseo a caballo','Sacred River y Jungle River','Buggy o Polaris, tú eliges'],p=[
  ("¿Lo quieres todo? Con el Full Access lo haces en un solo día: zip line, paseo a caballo, los dos ríos, y buggy o Polaris.",['l:'],"¿Lo quieres todo? Con el Ful Ácses lo haces en un solo día: síp lain, paseo a caballo, los dos ríos, y buggy o Polaris."),
  ("Dura desde seis horas y media, así que es solo en el primer turno o en el segundo.",[A+'jungle-river-cascada.webp'])]),
-dict(k='mar',t='Parque y mar',c='Día completo, solo primer turno',r=6,p=[
+dict(k='mar',t='Parque y mar',c='Solo en el primer turno',r=6,p=[
  ("Y si quieres parque y mar, hay un combo con zip line, los dos ríos y catamarán, con snorkel y barra libre.",[A+'catamaran.webp',A+'catamaran-grupo.webp'],"Y si quieres parque y mar, hay un combo con síp lain, los dos ríos y catamarán, con esnórquel y barra libre."),
  ("Es de día completo, y solo sale en el primer turno. Tu combo lo eliges al reservar.",[A+'sacred-river-canon.webp'])]),
 dict(k='pago',t='¿Cómo se paga?',c='',r=6,l=['Efectivo: el mismo día, al recogerte','Tarjeta: en línea, al reservar','PayPal: en línea, al reservar'],p=[
