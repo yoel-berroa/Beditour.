@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-27T22:59:15-04:00
+- Fecha: 2026-12-27T23:16:08-04:00
 - Rama: main
-- Último commit base verificado: `16f1ba81052be6979b26816984228e21ebe18793` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Videos explicativos en inglés (en curso): guiones y programa en `scripts/video/explicativos/`; el flujo `explicativos.yml` prepara la pronunciación y la vuelve a transcribir frase por frase (informe en la rama `explicativos-voz`). Las páginas en otros idiomas toman su video de `scripts/i18n/videos.json`. Faltan: subir los tres de Isla Saona en inglés y anotar sus datos en ese archivo; después francés, portugués, italiano y alemán (la voz actual no habla alemán).
+- Último commit base verificado: `eeabec8f8a72f01f0be6c28e1291d3cbbc1a5ffe` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Isla Saona en inglés: tres videos explicativos de Bedi, uno por salida, en YouTube y en sus páginas (`/en/isla-saona` BZj-ixKM5IE, desde Bayahíbe SWfuXB7guU0, desde Santo Domingo qcO7GczRfqU). El proceso entero está en `scripts/video/explicativos/LEEME.md`: guion, voz comprobada frase por frase (`explicativos.yml`, informe en la rama `explicativos-voz`), dibujo, portada, subida y página (`scripts/i18n/videos.json`). Faltan francés, portugués, italiano y alemán (la voz actual no habla alemán) y que el propietario borre la rama `videos-youtube`.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, scripts/i18n/build.py, assets/saona/video-bayahibe-en.webp, assets/saona/video-punta-cana-en.webp, assets/saona/video-santo-domingo-en.webp, scripts/i18n/videos.json
+- Archivos modificados: .devcore/CHANGELOG.md, en/isla-saona-desde-bayahibe.html, en/isla-saona-desde-santo-domingo.html, en/isla-saona.html, scripts/i18n/videos.json, scripts/video/explicativos/LEEME.md, scripts/video/explicativos/hacer.sh, scripts/video/explicativos/portada.py
 - Avances anteriores: Isla Saona desde Santo Domingo (solo español): video explicativo de Bedi, https://youtu.be/9jyWh8Dpjb0, el primero subido por la conexión (público, con subtítu… | Conexión con YouTube (función `youtube`, tablas `bt_social.youtube_*`): permiso del propietario con enlace de un solo uso (`select bt_social.youtube_enlace()`)… | Isla Saona desde Bayahíbe (solo español): video explicativo de Bedi, https://youtu.be/goceDchIjuY. Lo inserta `scripts/salidas/crear.py` con el campo `video` d…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.

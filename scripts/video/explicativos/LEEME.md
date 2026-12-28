@@ -1,0 +1,13 @@
+# Videos explicativos
+
+Horizontales (1920×1080), de unos 3 minutos: Bedi explica la excursión paso a paso. Uno por lugar de salida y por idioma. Van solo a YouTube y a su página; nunca a Instagram ni Facebook. No se guarda copia del video. Nunca dicen precios.
+
+1. **Guion** en `guiones/<excursion>_<salida>_<idioma>.py` (`IDIOMA`, `SALIDA`, `G` escenas, `U` rótulos traducidos). `escena-<salida>.js` dibuja: mapas, vehículos y ruta de esa salida.
+2. **Voz:** al subir el guion a main, el flujo `explicativos.yml` hace los fonemas y transcribe cada frase. Informe en la rama `explicativos-voz`. Las notas por debajo de 1 se leen y, si cambia el sentido, se cambia la frase.
+3. **Muestra:** `KOKORO=… bash hacer.sh <guion> <informe.json> <carpeta> <Nombre> muestra` y mirar `hoja.jpg`. Después, sin `muestra`, el video entero (unos 4 minutos con dos núcleos).
+4. **Portada:** `portada.py`.
+5. **YouTube:** el archivo va un momento a la rama `videos-youtube`, se anota en `bt_social.youtube_videos` y se sube con `select bt_social.youtube_subir('clave')`. Capítulos de 10 segundos o más, el primero en 0:00.
+6. **Página:** español, bloque `bt-solo-es` de la ficha o campo `video` en `scripts/salidas/crear.py`; otros idiomas, `scripts/i18n/videos.json`. Después `python3 scripts/salidas/crear.py && python3 scripts/i18n/build.py`.
+7. **Comprobar** en vivo y pedir al propietario que borre la rama `videos-youtube` (Claude no puede borrar ramas).
+
+La voz (Kokoro) tiene español (`ef_dora`), inglés (`af_heart`), francés, portugués e italiano. No tiene alemán.

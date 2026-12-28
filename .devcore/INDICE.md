@@ -165,6 +165,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/estilos/ganchos.json` — Ganchos de los videos por excursión: pregunta y fotos
 - `scripts/video/estilos/retoque.py` — Retoque a medida de cada foto
 - `scripts/video/excursiones.json` — Textos de los videos de excursiones
+- `scripts/video/explicativos/LEEME.md` — Videos explicativos
 - `scripts/video/explicativos/armar.py` — Voz, subtítulos, música y tiempos de un video explicativo
 - `scripts/video/explicativos/escena-bayahibe.js` — Lienzo horizontal 1920x1080
 - `scripts/video/explicativos/escena-punta-cana.js` — Lienzo horizontal 1920x1080
@@ -172,7 +173,9 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/explicativos/guiones/saona_bayahibe_en.py` — Isla Saona desde Bayahíbe, en inglés
 - `scripts/video/explicativos/guiones/saona_punta_cana_en.py` — Isla Saona desde Punta Cana, en inglés
 - `scripts/video/explicativos/guiones/saona_santo_domingo_en.py` — Isla Saona desde Santo Domingo, en inglés
+- `scripts/video/explicativos/hacer.sh` — Video completo
 - `scripts/video/explicativos/oir.py` — Prepara los fonemas de cada guion y comprueba con un transcriptor que la voz se entiende, frase por frase.
+- `scripts/video/explicativos/portada.py` — Portada del video (1280×720 para YouTube y webp para la página).
 - `scripts/video/explicativos/render.py` — Uso
 - `scripts/video/guias.json`
 - `scripts/video/guiones.py` — Guiones de los videos: excursiones y preguntas frecuentes
