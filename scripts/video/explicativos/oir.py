@@ -12,12 +12,17 @@ def plano(s,l):
  s=re.sub(r'(\d+):(\d\d)',r'\1 \2',s)
  if l=='en':s=re.sub(r'\d+',lambda m:N.get(m[0],m[0]),s.replace('%',' percent'))
  return re.sub('[^a-z0-9]','',unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').decode())
+PREVIO=out.parent/'informe-previo'
 for f in sys.argv[2:] or sorted(p.stem for p in (A/'guiones').glob('*.py')):
- g=__import__(f);r=[]
+ g=__import__(f);r=[];firma=[[t,*(h or [t])] for e in g.G for t,_,*h in e['p']]
+ # Un guion que no cambió conserva su informe: no se vuelve a escuchar.
+ if (PREVIO/f'{f}.json').exists():
+  v=json.loads((PREVIO/f'{f}.json').read_text())
+  if [[x['texto'],x.get('voz',x['texto'])] for x in v]==firma:(out/f'{f}.json').write_text(json.dumps(v,ensure_ascii=False,indent=1));print(f,'sin cambios');continue
  for e in g.G:
-  for texto,_ in e['p']:
-   d=voz.hablado(texto,g.IDIOMA);fo=voz.fonemas(d,g.IDIOMA);v=voz.decir(fo,*voz.VOZ[g.IDIOMA])
+  for texto,_,*h in e['p']:
+   d=voz.hablado(h[0] if h else texto,g.IDIOMA);fo=voz.fonemas(d,g.IDIOMA);v=voz.decir(fo,*voz.VOZ[g.IDIOMA])
    s,_i=M.transcribe(resample_poly(v,160,441).astype(np.float32),language=g.IDIOMA,initial_prompt='Bedi, Beditours, Bayahíbe, Saona, Punta Cana.');o=' '.join(x.text.strip() for x in s)
    n=max(difflib.SequenceMatcher(None,plano(q,g.IDIOMA),plano(o,g.IDIOMA),autojunk=False).ratio() for q in(texto,d))
-   r.append(dict(escena=e['k'],texto=texto,fonemas=fo,oido=o,nota=round(n,3),seg=round(len(v)/44100,2)));print(round(n,2),'|',texto,'|',o,flush=True)
+   r.append(dict(escena=e['k'],texto=texto,voz=h[0] if h else texto,fonemas=fo,oido=o,nota=round(n,3),seg=round(len(v)/44100,2)));print(round(n,2),'|',texto,'|',o,flush=True)
  (out/f'{f}.json').write_text(json.dumps(r,ensure_ascii=False,indent=1))

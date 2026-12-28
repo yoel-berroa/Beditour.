@@ -31,6 +31,8 @@ jobs:
           bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d  v.bin' | sha256sum -c -
       - run: sudo apt-get update -qq && sudo apt-get install -yqq espeak-ng
       - run: pip install -q numpy==2.5.5 scipy==1.18.1 onnxruntime==1.32.0 faster-whisper==1.2.1 ctranslate2==4.9.4 av==19.1.0
+      - name: Informe anterior
+        run: mkdir -p ../informe-previo && git fetch -q --depth 1 origin explicativos-voz && git archive FETCH_HEAD | tar -x -C ../informe-previo || true
       - run: PYTHONDONTWRITEBYTECODE=1 python scripts/video/explicativos/oir.py ../informe
       - name: Guardar el informe
         run: |

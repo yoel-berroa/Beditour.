@@ -8,8 +8,8 @@ g=__import__(sys.argv[1]);F=iter(json.load(open(sys.argv[2])));out=Path(sys.argv
 a=0;voces=[];sal=[]
 for i,e in enumerate(g.G):
  ini=a;t=a+(.35 if i==0 else .6);pp=[]
- for texto,vis in e['p']:
-  f=next(F);assert f['texto']==texto,texto
+ for texto,vis,*h in e['p']:
+  f=next(F);assert f['texto']==texto and f.get('voz',texto)==(h[0] if h else texto),texto
   v=voz.decir(f['fonemas'],*voz.VOZ[g.IDIOMA]);voces.append((t,v));pp.append(dict(t0=t,t1=t+len(v)/44100,sub=texto,v=vis));t+=len(v)/44100+.3
  a=round((t+(.25 if e['k']!='cierre' else 2.6))*30)/30;pp[0]['a']=ini
  for q in range(1,len(pp)):pp[q]['a']=pp[q]['t0']-.15

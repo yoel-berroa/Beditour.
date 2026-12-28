@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 A=os.path.dirname(os.path.abspath(__file__));R=A+'/../';sys.path.insert(0,A+'/guiones');sys.dont_write_bytecode=True
 # Uso: python render.py <guion> <carpeta con spec.json, f/ (fotos) y pis/ (piscina natural)> muestra | portada <png> | <parte> <de cuántas>
 g=__import__(sys.argv[1]);os.chdir(sys.argv[2]);sys.argv=['x',*sys.argv[3:]]
-ESC=open(A+'/escena-'+g.SALIDA[6:]+'.js').read()
+ESC=open(A+'/escena-'+getattr(g,'ESCENA',g.SALIDA[6:])+'.js').read()
 for es,tr in g.U.items():
  assert "'"+es+"'" in ESC,es;ESC=ESC.replace("'"+es+"'",json.dumps(tr,ensure_ascii=False))
 S=json.load(open('spec.json'));NP=len(glob.glob('pis/*.jpg'));b=lambda f:base64.b64encode(open(f,'rb').read()).decode()
