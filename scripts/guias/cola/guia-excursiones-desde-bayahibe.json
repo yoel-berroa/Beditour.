@@ -1,0 +1,453 @@
+{
+ "titulo": "Excursiones desde Bayahíbe: islas, ciudad y qué hacer allí",
+ "motivo": "Quien se hospeda en Bayahíbe busca excursiones y Google aún no conoce tus salidas desde allí: esta guía las compara y las enlaza.",
+ "frase": "excursions from bayahibe",
+ "orden": 7,
+ "tarjeta": {
+  "texto": "Compara las excursiones con salida desde tu hotel de Bayahíbe: qué días hay, cómo llegas a cada una y qué ver por tu cuenta en el pueblo.",
+  "img": "/assets/saona/embarque.webp",
+  "alt": "Barcos en la orilla de Bayahíbe, listos para salir",
+  "width": 1100,
+  "height": 733
+ },
+ "textos": {
+  "Excursiones desde Bayahíbe: islas, ciudad y qué hacer allí": {
+   "en": "Excursions from Bayahíbe: islands, city and what to do there",
+   "fr": "Excursions depuis Bayahíbe : îles, ville et que faire sur place",
+   "pt": "Passeios saindo de Bayahíbe: ilhas, cidade e o que fazer lá",
+   "it": "Escursioni da Bayahíbe: isole, città e cosa fare sul posto",
+   "de": "Ausflüge ab Bayahíbe: Inseln, Stadt und was du dort machst"
+  },
+  "Compara las excursiones con salida desde tu hotel de Bayahíbe: qué días hay, cómo llegas a cada una y qué ver por tu cuenta en el pueblo.": {
+   "en": "Compare the tours leaving from your Bayahíbe hotel: which days they run, how you get to each one and what to see on your own in town.",
+   "fr": "Comparez les excursions au départ de votre hôtel de Bayahíbe : jours de départ, trajet jusqu’à chacune et visites à faire seul au village.",
+   "pt": "Compare os passeios saindo do seu hotel em Bayahíbe: em que dias há, como chegar a cada um e o que ver por conta própria na vila.",
+   "it": "Confronta le escursioni in partenza dal tuo hotel di Bayahíbe: in quali giorni ci sono, come arrivi a ciascuna e cosa vedere da solo in paese.",
+   "de": "Die Ausflüge ab deinem Hotel in Bayahíbe im Vergleich: an welchen Tagen sie stattfinden, wie du hinkommst und was du im Ort allein ansehen kannst."
+  },
+  "Excursiones desde Bayahíbe: cuál elegir | Beditours": {
+   "en": "Excursions from Bayahíbe: which to choose | Beditours",
+   "fr": "Excursions depuis Bayahíbe : que choisir ? | Beditours",
+   "pt": "Passeios saindo de Bayahíbe: qual escolher | Beditours",
+   "it": "Escursioni da Bayahíbe: quale scegliere | Beditours",
+   "de": "Ausflüge ab Bayahíbe: welcher passt? | Beditours"
+  },
+  "Barcos en la orilla de Bayahíbe, listos para salir": {
+   "en": "Boats at the Bayahíbe shore, ready to leave",
+   "fr": "Bateaux au bord de l’eau à Bayahíbe, prêts à partir",
+   "pt": "Barcos na beira de Bayahíbe, prontos para sair",
+   "it": "Barche sulla riva di Bayahíbe, pronte a partire",
+   "de": "Boote am Ufer von Bayahíbe, bereit zur Abfahrt"
+  },
+  "Para Isla Saona estás en el mejor sitio: el barco sale del muelle de Bayahíbe.": {
+   "en": "For Saona Island you are in the best place: the boat leaves from the Bayahíbe pier.",
+   "fr": "Pour l’île de Saona, vous êtes au meilleur endroit : le bateau part du quai de Bayahíbe.",
+   "pt": "Para a Ilha Saona você está no melhor lugar: o barco sai do cais de Bayahíbe.",
+   "it": "Per Isola Saona sei nel posto giusto: la barca parte dal molo di Bayahíbe.",
+   "de": "Für die Insel Saona bist du am besten Ort: Das Boot legt in Bayahíbe ab."
+  },
+  "Para Catalina y Santo Domingo, un taxi te lleva al cruce de Benerito, donde te reúnes con nosotros.": {
+   "en": "For Catalina and Santo Domingo, a taxi takes you to the Benerito junction, where you meet us.",
+   "fr": "Pour Catalina et Saint-Domingue, un taxi vous conduit au carrefour de Benerito, où nous vous retrouvons.",
+   "pt": "Para Catalina e Santo Domingo, um táxi leva você ao cruzamento de Benerito, onde nos encontramos.",
+   "it": "Per Catalina e Santo Domingo, un taxi ti porta all’incrocio di Benerito, dove ci troviamo.",
+   "de": "Für Catalina und Santo Domingo bringt dich ein Taxi zur Kreuzung Benerito, wo du uns triffst."
+  },
+  "El taxi se cobra por grupo, no por persona: cuantos más van, menos toca a cada uno.": {
+   "en": "The taxi is charged per group, not per person: the more of you there are, the less each one pays.",
+   "fr": "Le taxi se paie par groupe, pas par personne : plus vous êtes nombreux, moins chacun paie.",
+   "pt": "O táxi é cobrado por grupo, não por pessoa: quanto mais gente, menos cada um paga.",
+   "it": "Il taxi si paga a gruppo, non a persona: più siete, meno paga ciascuno.",
+   "de": "Das Taxi kostet pro Gruppe, nicht pro Person: Je mehr ihr seid, desto weniger zahlt jeder."
+  },
+  "Las excursiones desde Bayahíbe más fáciles son las de Isla Saona, porque el muelle está en el mismo pueblo: te ahorras la carretera que hacen quienes vienen de Punta Cana. También puedes ir desde aquí a Isla Catalina, a Santo Domingo, a Samaná o a nadar con delfines. Cambian los días de salida y la forma de llegar, y eso es lo que conviene mirar antes de reservar.": {
+   "en": "The easiest excursions from Bayahíbe are the ones to Saona Island, because the pier is right in town: you skip the drive that people coming from Punta Cana have to make. From here you can also go to Catalina Island, Santo Domingo, Samaná or to swim with dolphins. The days and the way you get there differ, and that is what to check before you book.",
+   "fr": "Les excursions depuis Bayahíbe les plus simples sont celles de l’île de Saona, car le quai se trouve au village même : vous évitez la route que font les voyageurs venant de Punta Cana. D’ici, vous pouvez aussi aller à l’île Catalina, à Saint-Domingue, à Samaná ou nager avec les dauphins. Les jours et le trajet changent : c’est ce qu’il faut regarder avant de réserver.",
+   "pt": "Os passeios saindo de Bayahíbe mais fáceis são os da Ilha Saona, porque o cais fica na própria vila: você evita a estrada que faz quem vem de Punta Cana. Daqui também dá para ir à Ilha Catalina, a Santo Domingo, a Samaná ou nadar com golfinhos. Mudam os dias de saída e a forma de chegar, e é isso que convém ver antes de reservar.",
+   "it": "Le escursioni da Bayahíbe più facili sono quelle a Isola Saona, perché il molo è proprio in paese: eviti la strada che fa chi arriva da Punta Cana. Da qui puoi andare anche a Isola Catalina, a Santo Domingo, a Samaná o a nuotare con i delfini. Cambiano i giorni di partenza e il modo di arrivare: è questo che conviene guardare prima di prenotare.",
+   "de": "Am einfachsten sind die Ausflüge ab Bayahíbe zur Insel Saona, denn der Anleger liegt direkt im Ort: Du sparst dir die Fahrt, die Gäste aus Punta Cana haben. Von hier geht es auch zur Insel Catalina, nach Santo Domingo, nach Samaná oder zum Schwimmen mit Delfinen. Tage und Anreise sind verschieden, und genau das solltest du vor dem Buchen ansehen."
+  },
+  "¿Qué excursiones salen desde Bayahíbe?": {
+   "en": "Which tours leave from Bayahíbe?",
+   "fr": "Quelles excursions partent de Bayahíbe ?",
+   "pt": "Quais passeios saem de Bayahíbe?",
+   "it": "Quali escursioni partono da Bayahíbe?",
+   "de": "Welche Ausflüge starten in Bayahíbe?"
+  },
+  "Excursiones con salida desde Bayahíbe": {
+   "en": "Tours leaving from Bayahíbe",
+   "fr": "Excursions au départ de Bayahíbe",
+   "pt": "Passeios com saída de Bayahíbe",
+   "it": "Escursioni con partenza da Bayahíbe",
+   "de": "Ausflüge mit Start in Bayahíbe"
+  },
+  "Cómo llegas desde tu hotel": {
+   "en": "How you get there from your hotel",
+   "fr": "Comment y aller depuis votre hôtel",
+   "pt": "Como chegar do seu hotel",
+   "it": "Come ci arrivi dal tuo hotel",
+   "de": "Anreise ab deinem Hotel"
+  },
+  "Taxi al cruce de Benerito": {
+   "en": "Taxi to the Benerito junction",
+   "fr": "Taxi jusqu’au carrefour de Benerito",
+   "pt": "Táxi até o cruzamento de Benerito",
+   "it": "Taxi fino all’incrocio di Benerito",
+   "de": "Taxi zur Kreuzung Benerito"
+  },
+  "Te recogemos en Bayahíbe": {
+   "en": "We pick you up in Bayahíbe",
+   "fr": "Nous venons vous chercher à Bayahíbe",
+   "pt": "Buscamos você em Bayahíbe",
+   "it": "Ti veniamo a prendere a Bayahíbe",
+   "de": "Wir holen dich in Bayahíbe ab"
+  },
+  "En los delfines, el transporte ya va dentro de ese precio. En las demás, el precio es el de la excursión y el taxi o el transporte se suma aparte, por grupo; lo ves en el total antes de pagar.": {
+   "en": "For the dolphins, transport is already in that price. For the others, the price is for the tour, and the taxi or transport is added separately, per group; you see it in the total before you pay.",
+   "fr": "Pour les dauphins, le transport est déjà compris dans ce prix. Pour les autres, le prix est celui de l’excursion ; le taxi ou le transport s’ajoute à part, par groupe, et figure dans le total avant paiement.",
+   "pt": "Nos golfinhos, o transporte já está nesse preço. Nos demais, o preço é o do passeio, e o táxi ou transporte é somado à parte, por grupo; você vê no total antes de pagar.",
+   "it": "Per i delfini il trasporto è già compreso in quel prezzo. Per le altre, il prezzo è quello dell’escursione e il taxi o il trasporto si aggiunge a parte, a gruppo; lo vedi nel totale prima di pagare.",
+   "de": "Bei den Delfinen ist der Transfer im Preis enthalten. Bei den anderen gilt der Preis für den Ausflug; Taxi oder Transfer kommt pro Gruppe dazu und steht vor dem Bezahlen in der Gesamtsumme."
+  },
+  "¿Cuál elegir según tu viaje?": {
+   "en": "Which one suits your trip?",
+   "fr": "Laquelle choisir selon votre voyage ?",
+   "pt": "Qual escolher conforme a sua viagem?",
+   "it": "Quale scegliere in base al tuo viaggio?",
+   "de": "Welcher Ausflug passt zu deiner Reise?"
+  },
+  "Solo tienes un día: Isla Saona. Es la que menos carretera pide desde Bayahíbe.": {
+   "en": "You only have one day: Saona Island. It takes the least road time from Bayahíbe.",
+   "fr": "Vous n’avez qu’un jour : l’île de Saona. C’est celle qui demande le moins de route depuis Bayahíbe.",
+   "pt": "Você só tem um dia: Ilha Saona. É o que exige menos estrada saindo de Bayahíbe.",
+   "it": "Hai solo un giorno: Isola Saona. È quella che richiede meno strada da Bayahíbe.",
+   "de": "Du hast nur einen Tag: Insel Saona. Dafür fährst du ab Bayahíbe am wenigsten."
+  },
+  "Quieres snorkel: Catalina, o Saona VIP si además te apetece ver Mano Juan y cuatro playas.": {
+   "en": "You want to snorkel: Catalina, or Saona VIP if you also fancy Mano Juan and four beaches.",
+   "fr": "Vous voulez faire du snorkeling : Catalina, ou Saona VIP si vous voulez aussi voir Mano Juan et quatre plages.",
+   "pt": "Você quer snorkel: Catalina, ou Saona VIP se também quer ver Mano Juan e quatro praias.",
+   "it": "Vuoi fare snorkeling: Catalina, oppure Saona VIP se vuoi vedere anche Mano Juan e quattro spiagge.",
+   "de": "Du willst schnorcheln: Catalina, oder Saona VIP, wenn du auch Mano Juan und vier Strände sehen willst."
+  },
+  "Te cansa la playa: Santo Domingo, con cuevas, Zona Colonial y almuerzo.": {
+   "en": "You need a break from the beach: Santo Domingo, with caves, the Colonial Zone and lunch.",
+   "fr": "Vous voulez changer de la plage : Saint-Domingue, avec grottes, zone coloniale et déjeuner.",
+   "pt": "Cansou de praia: Santo Domingo, com cavernas, Zona Colonial e almoço.",
+   "it": "Sei stanco della spiaggia: Santo Domingo, con grotte, Zona Coloniale e pranzo.",
+   "de": "Genug Strand: Santo Domingo mit Höhlen, Kolonialzone und Mittagessen."
+  },
+  "Van varios: Samaná gana sentido, porque el transporte se reparte entre todo el grupo.": {
+   "en": "You are several: Samaná makes more sense, because the transport is shared by the whole group.",
+   "fr": "Vous êtes plusieurs : Samaná devient intéressante, car le transport se partage entre tous.",
+   "pt": "Vão várias pessoas: Samaná vale mais a pena, porque o transporte se divide entre todo o grupo.",
+   "it": "Siete in tanti: Samaná conviene di più, perché il trasporto si divide tra tutto il gruppo.",
+   "de": "Ihr seid mehrere: Samaná lohnt sich eher, weil sich der Transfer auf die ganze Gruppe verteilt."
+  },
+  "¿Qué hacer en Bayahíbe por tu cuenta?": {
+   "en": "What can you do in Bayahíbe on your own?",
+   "fr": "Que faire à Bayahíbe par vous-même ?",
+   "pt": "O que fazer em Bayahíbe por conta própria?",
+   "it": "Cosa fare a Bayahíbe per conto tuo?",
+   "de": "Was kannst du in Bayahíbe allein unternehmen?"
+  },
+  "El": {
+   "en": "The",
+   "fr": "Le",
+   "pt": "O",
+   "it": "Il",
+   "de": "Das"
+  },
+  "recomienda de 2 a 4 días en la zona y destaca estos lugares:": {
+   "en": "recommends 2 to 4 days in the area and highlights these places:",
+   "fr": "recommande de 2 à 4 jours dans la région et met en avant ces lieux :",
+   "pt": "recomenda de 2 a 4 dias na região e destaca estes lugares:",
+   "it": "consiglia da 2 a 4 giorni in zona e segnala questi luoghi:",
+   "de": "empfiehlt 2 bis 4 Tage in der Gegend und hebt diese Orte hervor:"
+  },
+  "Playa Dominicus, con Bandera Azul por la calidad del agua.": {
+   "en": "Dominicus Beach, with a Blue Flag for water quality.",
+   "fr": "La plage de Dominicus, Pavillon bleu pour la qualité de l’eau.",
+   "pt": "Praia Dominicus, com Bandeira Azul pela qualidade da água.",
+   "it": "Spiaggia Dominicus, Bandiera Blu per la qualità dell’acqua.",
+   "de": "Der Strand Dominicus mit Blauer Flagge für die Wasserqualität."
+  },
+  "El pueblo de pescadores, con restaurantes y puestos de artesanía.": {
+   "en": "The fishing village, with restaurants and craft stalls.",
+   "fr": "Le village de pêcheurs, avec ses restaurants et ses étals d’artisanat.",
+   "pt": "A vila de pescadores, com restaurantes e barracas de artesanato.",
+   "it": "Il villaggio di pescatori, con ristoranti e bancarelle di artigianato.",
+   "de": "Das Fischerdorf mit Restaurants und Kunsthandwerk."
+  },
+  "La cueva de Padre Nuestro, un manantial de agua dulce dentro del parque nacional.": {
+   "en": "The Padre Nuestro cave, a freshwater spring inside the national park.",
+   "fr": "La grotte de Padre Nuestro, une source d’eau douce dans le parc national.",
+   "pt": "A caverna de Padre Nuestro, uma nascente de água doce dentro do parque nacional.",
+   "it": "La grotta di Padre Nuestro, una sorgente d’acqua dolce nel parco nazionale.",
+   "de": "Die Höhle Padre Nuestro, eine Süßwasserquelle im Nationalpark."
+  },
+  "Altos de Chavón, cerca de La Romana: un pueblo de estilo mediterráneo con anfiteatro.": {
+   "en": "Altos de Chavón, near La Romana: a Mediterranean-style village with an amphitheater.",
+   "fr": "Altos de Chavón, près de La Romana : un village de style méditerranéen avec amphithéâtre.",
+   "pt": "Altos de Chavón, perto de La Romana: uma vila em estilo mediterrâneo com anfiteatro.",
+   "it": "Altos de Chavón, vicino a La Romana: un borgo in stile mediterraneo con anfiteatro.",
+   "de": "Altos de Chavón bei La Romana: ein Dorf im mediterranen Stil mit Amphitheater."
+  },
+  "El parque es el": {
+   "en": "The park is",
+   "fr": "Il s’agit du parc",
+   "pt": "O parque é o",
+   "it": "Il parco è il",
+   "de": "Der Park heißt"
+  },
+  "Cotubanamá": {
+   "en": "Cotubanamá",
+   "fr": "Cotubanamá",
+   "pt": "Cotubanamá",
+   "it": "Cotubanamá",
+   "de": "Cotubanamá"
+  },
+  ". Desde el pueblo se llega a senderos señalizados de distinta dificultad que pasan por cuevas y manantiales; pregunta en la entrada cuáles están abiertos.": {
+   "en": ". From the village you can reach marked trails of varying difficulty that pass caves and springs; ask at the entrance which ones are open.",
+   "fr": ". Depuis le village, on rejoint des sentiers balisés de difficulté variable qui passent par des grottes et des sources ; demandez à l’entrée lesquels sont ouverts.",
+   "pt": ". Da vila chega-se a trilhas sinalizadas de diferentes dificuldades, que passam por cavernas e nascentes; pergunte na entrada quais estão abertas.",
+   "it": ". Dal paese si raggiungono sentieri segnalati di varia difficoltà che passano per grotte e sorgenti; chiedi all’ingresso quali sono aperti.",
+   "de": ". Vom Ort aus erreichst du markierte Wege mit unterschiedlichem Anspruch, vorbei an Höhlen und Quellen; frag am Eingang, welche offen sind."
+  },
+  "Un plan de 4 días en Bayahíbe": {
+   "en": "A 4-day plan in Bayahíbe",
+   "fr": "Un programme de 4 jours à Bayahíbe",
+   "pt": "Um roteiro de 4 dias em Bayahíbe",
+   "it": "Un programma di 4 giorni a Bayahíbe",
+   "de": "Ein 4-Tage-Plan für Bayahíbe"
+  },
+  "Día 1: Playa Dominicus y paseo por el pueblo.": {
+   "en": "Day 1: Dominicus Beach and a walk around the village.",
+   "fr": "Jour 1 : plage de Dominicus et balade au village.",
+   "pt": "Dia 1: Praia Dominicus e passeio pela vila.",
+   "it": "Giorno 1: spiaggia Dominicus e passeggiata in paese.",
+   "de": "Tag 1: Strand Dominicus und Bummel durch den Ort."
+  },
+  "Día 2: Isla Saona, clásica o VIP.": {
+   "en": "Day 2: Saona Island, classic or VIP.",
+   "fr": "Jour 2 : île de Saona, classique ou VIP.",
+   "pt": "Dia 2: Ilha Saona, clássica ou VIP.",
+   "it": "Giorno 2: Isola Saona, classica o VIP.",
+   "de": "Tag 2: Insel Saona, klassisch oder VIP."
+  },
+  "Día 3: descanso o senderos del parque nacional.": {
+   "en": "Day 3: rest or national park trails.",
+   "fr": "Jour 3 : repos ou sentiers du parc national.",
+   "pt": "Dia 3: descanso ou trilhas do parque nacional.",
+   "it": "Giorno 3: riposo o sentieri del parco nazionale.",
+   "de": "Tag 3: Ausruhen oder Wege im Nationalpark."
+  },
+  "Día 4: Santo Domingo o, entre semana, Isla Catalina.": {
+   "en": "Day 4: Santo Domingo or, on weekdays, Catalina Island.",
+   "fr": "Jour 4 : Saint-Domingue ou, en semaine, l’île Catalina.",
+   "pt": "Dia 4: Santo Domingo ou, durante a semana, Ilha Catalina.",
+   "it": "Giorno 4: Santo Domingo o, nei giorni feriali, Isola Catalina.",
+   "de": "Tag 4: Santo Domingo oder, unter der Woche, die Insel Catalina."
+  },
+  "Ver Saona desde Bayahíbe": {
+   "en": "See Saona from Bayahíbe",
+   "fr": "Voir Saona depuis Bayahíbe",
+   "pt": "Ver Saona saindo de Bayahíbe",
+   "it": "Vedi Saona da Bayahíbe",
+   "de": "Saona ab Bayahíbe ansehen"
+  },
+  "Ver Catalina desde Bayahíbe": {
+   "en": "See Catalina from Bayahíbe",
+   "fr": "Voir Catalina depuis Bayahíbe",
+   "pt": "Ver Catalina saindo de Bayahíbe",
+   "it": "Vedi Catalina da Bayahíbe",
+   "de": "Catalina ab Bayahíbe ansehen"
+  },
+  "Ver Santo Domingo desde Bayahíbe": {
+   "en": "See Santo Domingo from Bayahíbe",
+   "fr": "Voir Saint-Domingue depuis Bayahíbe",
+   "pt": "Ver Santo Domingo saindo de Bayahíbe",
+   "it": "Vedi Santo Domingo da Bayahíbe",
+   "de": "Santo Domingo ab Bayahíbe ansehen"
+  },
+  "¿Saona o Catalina?": {
+   "en": "Saona or Catalina?",
+   "fr": "Saona ou Catalina ?",
+   "pt": "Saona ou Catalina?",
+   "it": "Saona o Catalina?",
+   "de": "Saona oder Catalina?"
+  },
+  "¿Puedo ir caminando al muelle de Bayahíbe?": {
+   "en": "Can I walk to the Bayahíbe pier?",
+   "fr": "Puis-je aller à pied au quai de Bayahíbe ?",
+   "pt": "Posso ir a pé ao cais de Bayahíbe?",
+   "it": "Posso andare a piedi al molo di Bayahíbe?",
+   "de": "Kann ich zu Fuß zum Anleger in Bayahíbe gehen?"
+  },
+  "Sí, si tu hotel está cerca. Al reservar Saona marca que prefieres ir por tu cuenta y no se cobra el taxi; te damos el punto y la hora de encuentro.": {
+   "en": "Yes, if your hotel is close. When booking Saona, choose to make your own way and no taxi is charged; we give you the meeting point and time.",
+   "fr": "Oui, si votre hôtel est proche. En réservant Saona, indiquez que vous venez par vos moyens et le taxi n’est pas facturé ; nous vous donnons le lieu et l’heure du rendez-vous.",
+   "pt": "Sim, se o seu hotel fica perto. Ao reservar Saona, marque que prefere ir por conta própria e o táxi não é cobrado; informamos o ponto e a hora de encontro.",
+   "it": "Sì, se il tuo hotel è vicino. Prenotando Saona, indica che preferisci andare per conto tuo e il taxi non si paga; ti diamo punto e ora di incontro.",
+   "de": "Ja, wenn dein Hotel in der Nähe liegt. Gib beim Buchen von Saona an, dass du selbst kommst, dann entfällt das Taxi; Treffpunkt und Uhrzeit bekommst du von uns."
+  },
+  "¿Hay buggy con salida desde Bayahíbe?": {
+   "en": "Is there a buggy tour from Bayahíbe?",
+   "fr": "Y a-t-il une excursion en buggy depuis Bayahíbe ?",
+   "pt": "Há buggy saindo de Bayahíbe?",
+   "it": "C’è il buggy con partenza da Bayahíbe?",
+   "de": "Gibt es Buggytouren ab Bayahíbe?"
+  },
+  "El de Playa Macao sale solo de Punta Cana. El Buggy VIP de Bávaro Adventure Park sí recoge en Bayahíbe, con un suplemento por grupo y solo en el primer turno.": {
+   "en": "The Macao Beach one leaves only from Punta Cana. Buggy VIP at Bávaro Adventure Park does pick up in Bayahíbe, with a supplement per group and only for the first slot.",
+   "fr": "Celui de la plage de Macao part uniquement de Punta Cana. Le Buggy VIP du Bávaro Adventure Park vient à Bayahíbe, avec un supplément par groupe et seulement pour le premier créneau.",
+   "pt": "O da Praia de Macao sai só de Punta Cana. O Buggy VIP do Bávaro Adventure Park busca em Bayahíbe, com um adicional por grupo e só no primeiro turno.",
+   "it": "Quello della spiaggia di Macao parte solo da Punta Cana. Il Buggy VIP del Bávaro Adventure Park passa anche da Bayahíbe, con un supplemento a gruppo e solo per il primo turno.",
+   "de": "Die Tour zum Macao-Strand startet nur in Punta Cana. Buggy VIP im Bávaro Adventure Park holt auch in Bayahíbe ab, mit Aufpreis pro Gruppe und nur zum ersten Termin."
+  },
+  "¿A qué hora se vuelve de Saona a Bayahíbe?": {
+   "en": "What time do you get back to Bayahíbe from Saona?",
+   "fr": "À quelle heure revient-on de Saona à Bayahíbe ?",
+   "pt": "A que horas se volta de Saona a Bayahíbe?",
+   "it": "A che ora si torna da Saona a Bayahíbe?",
+   "de": "Wann ist man von Saona zurück in Bayahíbe?"
+  },
+  "Normalmente, entre las 4:30 y las 5:30 p. m. Como el muelle está en el pueblo, te queda la tarde libre para cenar por allí.": {
+   "en": "Usually between 4:30 and 5:30 p.m. As the pier is in town, you still have the evening free to dine nearby.",
+   "fr": "En général, entre 16 h 30 et 17 h 30. Le quai étant au village, il vous reste la soirée pour dîner sur place.",
+   "pt": "Normalmente, entre 16h30 e 17h30. Como o cais fica na vila, sobra a noite livre para jantar por ali.",
+   "it": "Di solito tra le 16:30 e le 17:30. Il molo è in paese, quindi hai la serata libera per cenare lì.",
+   "de": "Meist zwischen 16:30 und 17:30 Uhr. Da der Anleger im Ort liegt, hast du den Abend noch frei zum Essengehen."
+  }
+ },
+ "comprobar": [
+  {
+   "pagina": "/isla-saona-desde-bayahibe",
+   "texto": "Todos los días"
+  },
+  {
+   "pagina": "/saona-vip-desde-bayahibe",
+   "texto": "Lunes, miércoles y viernes"
+  },
+  {
+   "pagina": "/isla-catalina-desde-bayahibe",
+   "texto": "De lunes a viernes"
+  },
+  {
+   "pagina": "/santo-domingo-desde-bayahibe",
+   "texto": "Salimos todos los días."
+  },
+  {
+   "pagina": "/samana-desde-bayahibe",
+   "texto": "Salimos de lunes a sábado."
+  },
+  {
+   "pagina": "/delfines-punta-cana",
+   "texto": "Bayahibe solo lunes y jueves"
+  },
+  {
+   "pagina": "/isla-catalina-desde-bayahibe",
+   "texto": "cruce de Benerito"
+  },
+  {
+   "pagina": "/santo-domingo-desde-bayahibe",
+   "texto": "cruce de Benerito"
+  },
+  {
+   "pagina": "/isla-saona-desde-bayahibe",
+   "texto": "Un taxi de ida y vuelta te lleva de tu hotel al muelle."
+  },
+  {
+   "pagina": "/isla-saona-desde-bayahibe",
+   "texto": "entre las 4:30 y las 5:30 p. m."
+  },
+  {
+   "pagina": "/buggy",
+   "texto": "Salida: Punta Cana únicamente"
+  },
+  {
+   "pagina": "/buggy-vip-punta-cana",
+   "texto": "Desde Bayahibe se suman"
+  }
+ ],
+ "externos": [],
+ "video": {
+  "tour": "General",
+  "ruta": "/",
+  "tags": "#Bayahibe #IslaSaona #IslaCatalina #RepublicaDominicana",
+  "es": {
+   "verifica": [
+    "el barco sale del muelle de Bayahíbe",
+    "un taxi te lleva al cruce de Benerito",
+    "con Bandera Azul por la calidad del agua"
+   ],
+   "caption": "¿Te hospedas en Bayahíbe? 🌴 Estas son las excursiones que tienes más cerca.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "¿Te hospedas en Bayahíbe?",
+     "voz": "¡Hola! ¿Te hospedas en Bayahíbe? Te cuento qué excursiones puedes hacer desde allí."
+    },
+    {
+     "escena": "lancha",
+     "titulo": "Isla Saona",
+     "texto": "El barco sale de allí",
+     "voz": "Isla Saona es la más fácil: el barco sale del mismo muelle de Bayahíbe."
+    },
+    {
+     "escena": "arrecife",
+     "titulo": "Isla Catalina",
+     "texto": "De lunes a viernes",
+     "voz": "Para Isla Catalina, un taxi te lleva al punto de encuentro. Hay salidas de lunes a viernes."
+    },
+    {
+     "escena": "ciudad",
+     "titulo": "Santo Domingo",
+     "texto": "Todos los días",
+     "voz": "Si quieres un día de ciudad, desde Bayahíbe también puedes ir a Santo Domingo."
+    },
+    {
+     "escena": "playa",
+     "titulo": "Por tu cuenta",
+     "texto": "Playa Dominicus",
+     "voz": "Y para un día tranquilo, Playa Dominicus tiene Bandera Azul por la calidad del agua."
+    }
+   ]
+  },
+  "en": {
+   "verifica": [],
+   "caption": "Staying in Bayahíbe? 🌴 These are the tours closest to you.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Staying in Bayahíbe?",
+     "voz": "Hi! Are you staying in Bayahíbe? Here are the tours you can take from there."
+    },
+    {
+     "escena": "lancha",
+     "titulo": "Saona Island",
+     "texto": "The boat leaves from there",
+     "voz": "Saona Island is the easiest one: the boat leaves right from the Bayahíbe pier."
+    },
+    {
+     "escena": "arrecife",
+     "titulo": "Catalina Island",
+     "texto": "Monday to Friday",
+     "voz": "For Catalina Island, a taxi takes you to the meeting point. It runs Monday to Friday."
+    },
+    {
+     "escena": "ciudad",
+     "titulo": "Santo Domingo",
+     "texto": "Every day",
+     "voz": "If you want a day in the city, you can also go to Santo Domingo from Bayahíbe."
+    },
+    {
+     "escena": "playa",
+     "titulo": "On your own",
+     "texto": "Dominicus Beach",
+     "voz": "And for a quiet day, Dominicus Beach has a Blue Flag for water quality."
+    }
+   ]
+  }
+ }
+}
