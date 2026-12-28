@@ -13,6 +13,11 @@ for c in {os.path.dirname(v) for e in G for p in e['p'] for v in p[1] if v.start
   i=Image.open(f).convert('RGB')
   if n=='cenote-blue-lagoon.webp':i=i.crop((0,12,i.width,i.height-12))   # franja negra del original
   i.save(f'{sys.argv[2]}/{n[:-5]}.jpg',quality=93)
+# Si dos carpetas tienen una foto con el mismo nombre, manda la que pide el guion (y no puede pedir las dos).
+u={}
+for v in {v for e in G for p in e['p'] for v in p[1] if v.startswith('assets')}:
+ n=os.path.basename(v);assert u.setdefault(n,v)==v,('dos fotos con el mismo nombre',n)
+ if n!='cenote-blue-lagoon.webp':Image.open(f'{sys.argv[1]}/{v}').convert('RGB').save(f'{sys.argv[2]}/{n[:-5]}.jpg',quality=93)
 P
 grep -q "v:piscina" "$A/guiones/$g.py" $(sed -n "s#^from \([a-z_]*_base\) import.*#$A/\1.py#p" "$A/guiones/$g.py" | sort -u) && { [ -f "$d/pis/0001.jpg" ] || ffmpeg -y -loglevel error -i "$W/assets/saona/originales/piscina-natural.mp4" -vf fps=30,scale=1280:-2 -q:v 3 "$d/pis/%04d.jpg"; } || true
 python3 "$A/armar.py" "$g" "$inf" "$d"
