@@ -30,7 +30,7 @@ function circuito(t,d){const w=FM.w,h=FM.h;x.fillStyle=grad(0,h,'#8fdcf5','#e9f9
  x.globalAlpha=.85;for(const [X,Y,s] of [[250,70,1],[760,110,1.2],[1050,70,.9]]){const o=sin(t*.4+X)*10;fill('#fff',()=>{el(X+o,Y,60*s,22*s);el(X+38*s+o,Y-14*s,38*s,24*s);el(X-34*s+o,Y-8*s,34*s,20*s)})}x.globalAlpha=1;
  const col=(c,Y,A,k)=>fill(c,()=>{x.moveTo(-20,h+20);for(let i=-20;i<=w+20;i+=30)x.lineTo(i,Y+A*sin(i*.012+k)+7*sin(i*.09+k));x.lineTo(w+20,h+20)});
  col('#9ed9a4',330,34,1);col('#74c285',470,30,3);col('#4fae6d',610,22,5);
- for(const [X,Y,s] of [[60,470,.17],[380,470,.18],[1130,650,.2],[1010,640,.17],[470,790,.2],[700,800,.17],[960,820,.2]])palm(X,Y,s,t,X%4?1:-1,X);
+ for(const [X,Y,s] of [[60,470,.17],[380,470,.18],[1130,650,.2],[1010,640,.17]])palm(X,Y,s,t,X%4?1:-1,X);
  fill('#d9c39a',()=>el(830,690,190,72));fill('#8a7a5a',()=>el(830,684,170,60));fill('#19B5C9',()=>el(830,694,152,46));x.globalAlpha=.5;fill('#a9f3f0',()=>el(800+6*sin(t*2),688,70,14));x.globalAlpha=1;txt('Cenote',830,705,28,'#fff','center');
  fill('#e8d5a8',()=>rr(40,748,310,92,44));fill('#25b9d6',()=>rr(54,758,282,72,36));x.globalAlpha=.5;for(let k=0;k<2;k++)line('#fff',4,()=>{for(let i=70;i<=320;i+=18)x[i>70?'lineTo':'moveTo'](i,785+k*22+sin(i*.05+t*3+k)*4)});x.globalAlpha=1;
  const seg=[0,1,2,3,4,5,6],W=[1,1,1,.9,.9,1.2,1.2],tot=7.2,q=clamp((t-.4)/Math.max(2,d-1.3))*tot;let s=0,ac=0;while(s<6&&q>ac+W[s]){ac+=W[s];s++}const u=clamp((q-ac)/W[s]);
@@ -76,7 +76,7 @@ function cuadro(T){x=m;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;const es=spec
  x.imageSmoothingQuality='high';if(w&&u<1){x.drawImage(fondo(w.v),-20,-20,1960,1120)}x.globalAlpha=w?u:1;x.drawImage(fondo(q.v),-20,-20,1960,1120);x.globalAlpha=1;x.fillStyle='rgba(0,26,63,.42)';x.fillRect(0,0,VW,VH);
  if(q.v==='c:'){ // cierre
   const g=x.createLinearGradient(0,0,0,VH);g.addColorStop(0,'rgba(0,26,63,.35)');g.addColorStop(1,'rgba(0,26,63,.8)');x.fillStyle=g;x.fillRect(0,0,VW,VH);
-  at(1180,330,pop((t-.1)/.6),0,()=>txt('¡Nos vemos en las alturas!',0,0,104,'#fff','center'));at(1180,470,pop((t-.4)/.6),0,()=>{fill(TQ,()=>rr(-330,-52,660,104,52));txt('Salimos todos los días',0,17,48,NAVY,'center')});at(1180,660,pop((t-.9)/.6),0,()=>{fill('#ff6b57',()=>rr(-430,-84,860,168,84));txt('beditours.com',0,30,88,'#fff','center')});at(1180,810,pop((t-1.3)/.6),0,()=>txt('Excursiones en República Dominicana',0,0,42,'#fff','center'));
+  at(1180,330,pop((t-.1)/.6),0,()=>txt('¡Nos vemos en las alturas!',50,0,82,'#fff','center'));at(1180,470,pop((t-.4)/.6),0,()=>{fill(TQ,()=>rr(-330,-52,660,104,52));txt('Salimos todos los días',0,17,48,NAVY,'center')});at(1180,660,pop((t-.9)/.6),0,()=>{fill('#ff6b57',()=>rr(-430,-84,860,168,84));txt('beditours.com',0,30,88,'#fff','center')});at(1180,810,pop((t-1.3)/.6),0,()=>txt('Excursiones en República Dominicana',0,0,42,'#fff','center'));
   _bird(370,690,2,T,{wave:true,hop:t<1.3});return}
  if(q.v.startsWith('l:'))lista(e,T-q.a,q.b-q.a);else{if(w&&u<1&&!w.v.startsWith('l:'))marco(w.v,w.b-w.a,w.b-w.a,u,true);marco(q.v,T-q.a,q.b-q.a,u)}
  // título

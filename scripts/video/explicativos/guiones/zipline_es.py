@@ -17,7 +17,7 @@ dict(k='guardar',t='Esto se queda guardado',c='Casillero: se paga aparte',r=1,l=
  ("Durante la actividad no puedes llevar celular, cámara, gorra, chanclas ni bolso. Todo eso se guarda en un casillero, que se paga aparte.",['l:'])]),
 dict(k='circuito',n=4,t='El circuito',c='6 líneas y un puente colgante',r=2,p=[
  ("¡Y ahora, a volar! El circuito tiene seis líneas, y vas pasando de una a otra por encima de los árboles.",['z:']),
- ("También cruzas un puente colgante, bien agarrado y con tu arnés.",[A+'zipline-puente.webp']),
+ ("También cruzas un puente colgante, con tu casco y tu arnés.",[A+'zipline-puente.webp']),
  ("Y sobrevuelas el cenote Blue Lagoon. ¡Desde arriba se ve precioso!",[A+'cenote-aereo.webp'],"Y sobrevuelas el cenote Blu Lagún. ¡Desde arriba se ve precioso!")]),
 dict(k='splash',n=5,t='Mega Splash',c='Terminas en el agua',r=2,p=[
  ("El último cable es el Mega Splash. ¡Terminas aterrizando en el agua!",[A+'zipline-splash.webp',A+'zipline-llegada.webp'],"El último cable es el Mega Esplásh. ¡Terminas aterrizando en el agua!"),
