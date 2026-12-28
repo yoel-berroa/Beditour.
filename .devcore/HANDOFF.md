@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-28T04:00:40-04:00
+- Fecha: 2026-12-28T05:43:17-04:00
 - Rama: main
-- Último commit base verificado: `86202e245e09d110f7928465d7a005f69ac5e31f` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Delfines: hechos los tres videos explicativos en español (Funtastic, Explorer y Royal Excellence), con dibujos propios de cada actividad, sin precios ni horas exactas (la hora de llegada sigue por confirmar con el parque). Esperan en la rama `videos-youtube` para subirse a YouTube con los cinco del parque (orden del propietario); claves `delfines-funtastic-es`, `delfines-explorer-es`, `delfines-royal-es`. Tras subir cada uno: `scripts/salidas/delfines.py <programa> <id>` y `build.py`.
+- Último commit base verificado: `49f9de6153c66bdf1dca5440e8fdb152d1985e1e` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Guías de la semana: siete en la cola, en seis idiomas y con guion de video (28-dic a 3-ene). Búsquedas elegidas: «best time to visit punta cana», «dune buggy punta cana», «private catamaran punta cana» (con «rent a yacht in punta cana»), «punta cana waterfall excursions» (con «excursion cayo levantado»), «day trips from santo domingo», «cenotes punta cana» y «excursions from bayahibe». Etapa 1: solo frases concretas. No se mejoró ninguna guía publicada: todas se editaron hace menos de 14 días. Precios de las 11 publicadas, iguales que las fichas. Falta la primera lectura de Google Trends (5-ene).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, scripts/parque/videos.py, scripts/salidas/delfines.py, scripts/video/explicativos/LEEME.md, scripts/video/explicativos/guiones/delfines_royal_es.py, scripts/video/explicativos/portada.py, assets/delfines/video-explorer-es.webp, assets/delfines/video-funtastic-es.webp, assets/delfines/video-royal-es.webp, scripts/salidas/videos-delfines.json
-- Avances anteriores: Favicon nuevo: la cara de Bedi con sombrero sobre el azul del logo (`icono.svg`, `favicon.ico`, `apple-touch-icon.png`, con ?v=2). Elegido por el propietario e… | Delfines: «Voy al parque por mi cuenta» en el formulario (mismo precio, cualquier día y hora, sin los US$15 de Bayahibe; llegada recomendada 1 hora antes: 8:30… | Delfines: una página por programa (`/delfines-funtastic-punta-cana`, `/delfines-explorer-punta-cana`, `/delfines-royal-excellence-punta-cana`) en seis idiomas,…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/PREGUNTAS_GUIA.md
+- Avances anteriores: Delfines: hechos los tres videos explicativos en español (Funtastic, Explorer y Royal Excellence), con dibujos propios de cada actividad, sin precios ni horas… | Favicon nuevo: la cara de Bedi con sombrero sobre el azul del logo (`icono.svg`, `favicon.ico`, `apple-touch-icon.png`, con ?v=2). Elegido por el propietario e… | Delfines: «Voy al parque por mi cuenta» en el formulario (mismo precio, cualquier día y hora, sin los US$15 de Bayahibe; llegada recomendada 1 hora antes: 8:30…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

@@ -10,10 +10,11 @@ Si hay un tema con la fecha de hoy, es el artículo de hoy: va antes que el orde
 
 ## Pendientes
 
-- 2026-12-22 · ¿A qué hora es cada uno de los 3 turnos de Buggy? (El propietario dijo que lo dará más tarde; no insistir antes del 29-dic.)
+(Ninguna.)
 
 ## Respondidas
 
+- 2026-12-28 · Buggy a Playa Macao, horas de los 3 turnos: ya están publicadas en la ficha `/buggy` (recogida según hotel y llegada al rancho). Usar siempre las de la ficha.
 - 2026-12-26 · Bávaro Adventure Park: nueve fichas nuevas (`-punta-cana`) que entran en la rotación de guías como las demás excursiones. Se pueden usar sus fotos (`assets/parque/`); el parque dio permiso. Los datos, precios y combos salen de cada ficha.
 - 2026-12-26 · Adventure Park: buggy y Polaris nunca van juntos en un combo. Full Access: buggy o Polaris, zip line, caballo y Sacred River con Jungle River; primer o segundo turno. Los paquetes con catamarán y el catamarán privado salen solo por la mañana.
 - 2026-12-26 · Adventure Park, duración: una actividad desde 3.5 horas, combo de dos desde 4.5, Full Access desde 6.5; las de noche, 3.5. Peso máximo de 127 kg (280 lb) en zip line y caballo; estatura mínima de 1.30 m en buggy, Polaris, zip line y caballo.
