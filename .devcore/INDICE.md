@@ -146,6 +146,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `supabase/functions/social-cycle/index.ts` — Publicador de redes: crea, envía a Telegram y publica en Facebook e Instagram
 - `supabase/functions/social-cycle/music.ts` — Generado por scripts/social/music.py
 - `supabase/functions/social-cycle/reel.ts` — Original H.264/MP4 slideshow encoder
+- `supabase/functions/youtube/index.ts` — YouTube de Beditours
 
 ## Videos y fotos de redes
 
@@ -242,7 +243,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 
 ## Pruebas
 
-aviso-redes.py · aviso-redes.sql · avisos-rafaga.mjs · busquedas.mjs · canales.mjs · catalog.py · chofer.mjs · como-nos-encontro.mjs · competencia.mjs · competencia.sql · control-browser.py · control-telegram.mjs · control-ui.mjs · deno-shim.mjs · devcore-sync.mjs · devcore-telegram.mjs · devcore-ui.mjs · devcore.py · dolphin-ui.py · dolphin.mjs · dolphin.sql · embudo.mjs · facebook-boton-video.sql · fecha.mjs · formulario.py · growth-controller.ts · growth-optimizer.ts · growth.sql · growth_ui.py · guia.mjs · guias_cola.py · guias_precios.py · hotel-autocomplete.mjs · ia.mjs · indice.py · jetski.mjs · jetski.sql · llaves.py · maps.mjs · panel-permisos.mjs · parque.mjs · parque.py · parque.sql · partes-formulario.sql · payments.mjs · privadas-telegram.mjs · recibo.mjs · recibo.sql · resenas.mjs · reservas.sql · revision-reservas.mjs · saldo.mjs · salidas-hotel.py · salidas.py · saona-seo.py · saona-vip-payment-e2e.mjs · saona-vip-quote.mjs · saona-vip.py · seguridad-audit.mjs · seguridad-fuzz.mjs · seo-ai-branding.py · social-boton.mjs · social-creative.mjs · social-delivery.mjs · social-telegram.mjs · social-video.mjs · social.mjs · studio-panel.mjs · studio-ui.py · titular-bot.mjs · titular.mjs · titular.sql · ui.py · unicas.mjs · verificacion.mjs · verificacion.sql · videos_fotos.py · visitas.py
+aviso-redes.py · aviso-redes.sql · avisos-rafaga.mjs · busquedas.mjs · canales.mjs · catalog.py · chofer.mjs · como-nos-encontro.mjs · competencia.mjs · competencia.sql · control-browser.py · control-telegram.mjs · control-ui.mjs · deno-shim.mjs · devcore-sync.mjs · devcore-telegram.mjs · devcore-ui.mjs · devcore.py · dolphin-ui.py · dolphin.mjs · dolphin.sql · embudo.mjs · facebook-boton-video.sql · fecha.mjs · formulario.py · growth-controller.ts · growth-optimizer.ts · growth.sql · growth_ui.py · guia.mjs · guias_cola.py · guias_precios.py · hotel-autocomplete.mjs · ia.mjs · indice.py · jetski.mjs · jetski.sql · llaves.py · maps.mjs · panel-permisos.mjs · parque.mjs · parque.py · parque.sql · partes-formulario.sql · payments.mjs · privadas-telegram.mjs · recibo.mjs · recibo.sql · resenas.mjs · reservas.sql · revision-reservas.mjs · saldo.mjs · salidas-hotel.py · salidas.py · saona-seo.py · saona-vip-payment-e2e.mjs · saona-vip-quote.mjs · saona-vip.py · seguridad-audit.mjs · seguridad-fuzz.mjs · seo-ai-branding.py · social-boton.mjs · social-creative.mjs · social-delivery.mjs · social-telegram.mjs · social-video.mjs · social.mjs · studio-panel.mjs · studio-ui.py · titular-bot.mjs · titular.mjs · titular.sql · ui.py · unicas.mjs · verificacion.mjs · verificacion.sql · videos_fotos.py · visitas.py · youtube.mjs
 
 ## Tablas de la base de datos
 
@@ -250,5 +251,5 @@ aviso-redes.py · aviso-redes.sql · avisos-rafaga.mjs · busquedas.mjs · canal
 - **bt_devcore**: snapshot
 - **bt_growth**: attribution, checkpoints, config, form_steps, google_keywords, gsc_links, hits, index_history, keywords, log, observations, pages, readings, rival_gaps, rival_reports, rivals, runs, sessions, tasks, usage
 - **bt_notify**: booking_checks, checkins, consents, disputes, guide_pulls, guide_reports, payer_checks, private_intents, rate_notices, reviews
-- **bt_social**: audit, config, connections, creative_jobs, delivery_claims, drafts, editorial_config, editorial_topics, media, metrics, post_attribution, post_metrics, research_snapshots, runs, telegram_intents
+- **bt_social**: audit, config, connections, creative_jobs, delivery_claims, drafts, editorial_config, editorial_topics, media, metrics, post_attribution, post_metrics, research_snapshots, runs, telegram_intents, youtube_links, youtube_videos
 - **public**: beditour_balances
