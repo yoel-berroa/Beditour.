@@ -7,14 +7,14 @@ dict(k='gancho',t="What is a day on Saona Island like?",c='Leaving from Punta Ca
  ("What is a day on Saona Island really like?",[A+'aerea.webp']),
  ("Hi! I'm Bedi, the Beditours parrot, and I'll walk you through it step by step, leaving from Punta Cana.",[O+'playa-palmeras.webp'])]),
 dict(k='hotel',n=1,t='We pick you up at your hotel',c='Round-trip transport',r=0,p=[
- ("First, we pick you up at your hotel. The exact time depends on where you are staying, and we tell you after you book.",['d:hotel'])]),
+ ("First, we pick you up at your hotel. The exact time varies by hotel, and we tell you after you book.",['d:hotel'])]),
 dict(k='camino',n=2,t='On the way to Bayahíbe',c='About 1 hour by road',r=1,p=[
  ("From there, we drive to Bayahíbe. It takes about one hour.",['m:van:PC:BY']),
  ("Round-trip transport is included, so you just sit back and enjoy the ride.",['d:camino'])]),
 dict(k='embarque',n=3,t='All aboard!',c='Catamaran or motor catamaran',r=1,p=[
  ("In Bayahíbe, we board a catamaran, or a motor catamaran.",[A+'embarque.webp',O+'catamaran-costa.webp',O+'motomaran.webp']),
  ("There are life jackets for everyone, including babies. And if you can't swim, you can come too.",[O+'embarcaciones.webp'])]),
-dict(k='mar',n=4,t='Sailing the Caribbean',c='Bayahíbe → Natural pool',r=1,p=[
+dict(k='mar',n=4,t='Sailing the Caribbean',c='Bayahíbe to the natural pool',r=1,p=[
  ("We set sail from Bayahíbe, heading to our first stop: the natural pool.",['m:moto:BY:PN'])]),
 dict(k='piscina',n=5,t='Natural pool',c='25 to 35 minutes',r=2,p=[
  ("The natural pool is an area of shallow, turquoise water, right out in the sea.",['v:piscina']),
@@ -30,7 +30,7 @@ dict(k='almuerzo',n=8,t='Buffet lunch on the island',c='Drinks included',r=3,l=[
  ("There is also rice, pasta, salads and fruit, with options for vegetarians.",['3:']),
  ("And drinks are included: beer, other alcoholic drinks, and non-alcoholic drinks too.",[O+'buffet-variedad.webp'])]),
 dict(k='regreso',n=9,t='You try both boats',c='One going, the other coming back',r=4,p=[
- ("And the way back? If we leave by motor catamaran in the morning, we return by catamaran in the afternoon. And vice versa. That way, you try both!",[O+'motomaran.webp',O+'catamaran-costa.webp']),
+ ("And the way back? If we leave by motor catamaran in the morning, we come back by catamaran in the afternoon. And vice versa. That way, you try both!",[O+'motomaran.webp',O+'catamaran-costa.webp']),
  ("On the catamaran, there is entertainment, and alcoholic drinks.",[O+'catamaran-velas.webp'])]),
 dict(k='llegada',n=10,t='Back to your hotel',c='In Bayahíbe: 4:30 to 5:30 p.m.',r=5,p=[
  ("In the afternoon, we sail back. We usually arrive in Bayahíbe between 4:30 and 5:30.",['m:cata:SA:BY']),
@@ -44,8 +44,8 @@ dict(k='pago',t='How do you pay?',c='',r=5,l=['Cash: same day, at pickup','Card:
 dict(k='idiomas',t='Which languages?',c='',r=5,l=['Spanish','English','French','Portuguese','German'],p=[
  ("The excursion is offered in Spanish, English, French, Portuguese and German.",['l:'])]),
 dict(k='saber',t='What if something changes?',c='',r=5,p=[
- ("If your plans change, we refund your money, as long as you let us know at least 24 hours before.",[O+'embarcaciones.webp']),
- ("If we have to cancel because of bad weather, we change the date. And if you can't make it, we refund 100% of your money.",[O+'costa-caribe.webp']),
+ ("If your plans change, you get your money back, as long as you let us know at least 24 hours before.",[O+'embarcaciones.webp']),
+ ("If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",[O+'costa-caribe.webp']),
  ("And something very important if you are pregnant: if your pregnancy is very advanced, you cannot join the excursion, for safety reasons. Taking care of you and your baby comes first.",[O+'bahia.webp'])]),
 dict(k='cierre',t='See you on Saona!',c='We go every day',r=5,p=[
  ("We go every day. Book at Beditours.com. See you on Saona!",['c:'])]),

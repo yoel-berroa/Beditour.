@@ -165,6 +165,15 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/estilos/ganchos.json` — Ganchos de los videos por excursión: pregunta y fotos
 - `scripts/video/estilos/retoque.py` — Retoque a medida de cada foto
 - `scripts/video/excursiones.json` — Textos de los videos de excursiones
+- `scripts/video/explicativos/armar.py` — Voz, subtítulos, música y tiempos de un video explicativo
+- `scripts/video/explicativos/escena-bayahibe.js` — Lienzo horizontal 1920x1080
+- `scripts/video/explicativos/escena-punta-cana.js` — Lienzo horizontal 1920x1080
+- `scripts/video/explicativos/escena-santo-domingo.js` — Lienzo horizontal 1920x1080
+- `scripts/video/explicativos/guiones/saona_bayahibe_en.py` — Isla Saona desde Bayahíbe, en inglés
+- `scripts/video/explicativos/guiones/saona_punta_cana_en.py` — Isla Saona desde Punta Cana, en inglés
+- `scripts/video/explicativos/guiones/saona_santo_domingo_en.py` — Isla Saona desde Santo Domingo, en inglés
+- `scripts/video/explicativos/oir.py` — Prepara los fonemas de cada guion y comprueba con un transcriptor que la voz se entiende, frase por frase.
+- `scripts/video/explicativos/render.py` — Uso
 - `scripts/video/guias.json`
 - `scripts/video/guiones.py` — Guiones de los videos: excursiones y preguntas frecuentes
 - `scripts/video/motor.js` — Dibujos animados y la cotorra Bedi
@@ -194,6 +203,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 
 - `.github/workflows/devcore-sync.yml` — DEV CORE · copia al panel: Tras cada cambio en main, el servidor lee GitHub y pone al día la copia del panel y del bot.
 - `.github/workflows/devcore.yml` — DEV CORE · validación incremental
+- `.github/workflows/explicativos.yml` — Videos explicativos · voz: Al cambiar un guion, prepara su pronunciación y comprueba que se entiende. Deja el informe en la rama «explicativos-voz».
 - `.github/workflows/guias.yml` — Guía del día: Cada mañana publica la siguiente guía de la cola (scripts/guias/cola), sin IA ni credenciales: pone los precios
 - `.github/workflows/precios-guias.yml` — Precios de las guías: Cuando cambia el precio de una ficha, lo cambia solo en las guías que lo dicen, en los seis idiomas. Sin IA ni credenciales.
 - `.github/workflows/revision-botones.yml` — Revisión diaria de botones: Recorre la web publicada como un cliente. Deja el resultado en la publicación «revision-diaria»;
