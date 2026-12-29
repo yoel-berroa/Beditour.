@@ -19,7 +19,7 @@ async function rpc(ticket:string,action:string,result:object={}){
 }
 async function graph(path:string,params:Record<string,string>,token:string){
  // Only fixed Graph endpoints and validated numeric IDs; no arbitrary URL input.
- if(!/^\/(?:me|debug_token|\d{5,30}(?:_\d{5,30})?)(?:\/(?:insights|video_insights|content_publishing_limit|media|feed|photos|media_publish|published_posts|videos))?$/.test(path))throw Error("route");
+ if(!/^\/(?:me|debug_token|\d{5,30}(?:_\d{5,30})?)(?:\/(?:insights|video_insights|content_publishing_limit|media|feed|photos|media_publish|videos))?$/.test(path))throw Error("route");
  const u=new URL(ROOT+path);for(const [k,v] of Object.entries(params))u.searchParams.set(k,v);
  const r=await fetch(u,{headers:{Authorization:"Bearer "+token},redirect:"error",signal:AbortSignal.timeout(9000)});
  let d;try{d=await r.json()}catch{throw new GraphError(r.status,null)}
@@ -232,9 +232,9 @@ async function facebookMetrics(pid:string,token:string,detalle?:any[]){
 async function readComments(errores?:any[]){
  const token=env("META_PAGE_ACCESS_TOKEN"),out:any[]=[];if(!token)return out;
  const corto=(s:any)=>typeof s==="string"?s.replace(/\s+/g," ").trim().slice(0,60):"",fb="comments.limit(0).summary(true)";
- for(const [red,ruta,fields,titulo,fecha] of [["instagram","/"+expectedIG+"/media","comments_count,permalink,caption,timestamp","caption","timestamp"],["facebook","/"+expectedFB+"/published_posts","permalink_url,message,created_time,"+fb,"message","created_time"],["facebook","/"+expectedFB+"/videos","permalink_url,description,created_time,"+fb,"description","created_time"]])
-  try{for(const p of (await graph(ruta,{fields,limit:"40"},token)).data||[]){
-   let enlace=String(p.permalink||p.permalink_url||"");if(enlace.startsWith("/"))enlace="https://www.facebook.com"+enlace;
+ for(const [red,ruta,fields,titulo,fecha] of [["instagram","/"+expectedIG+"/media","comments_count,permalink,caption,timestamp","caption","timestamp"],["facebook","/"+expectedFB+"/photos","link,name,created_time,"+fb,"name","created_time"],["facebook","/"+expectedFB+"/videos","permalink_url,description,created_time,"+fb,"description","created_time"]])
+  try{for(const p of (await graph(ruta,{fields,limit:"40",...(ruta.endsWith("/photos")?{type:"uploaded"}:{})},token)).data||[]){
+   let enlace=String(p.permalink||p.permalink_url||p.link||"");if(enlace.startsWith("/"))enlace="https://www.facebook.com"+enlace;
    const n=num(p.comments_count??p.comments?.summary?.total_count);
    if(n!=null&&/^https:\/\/www\.(instagram|facebook)\.com\/\S{1,300}$/.test(enlace))out.push({red,enlace,n,titulo:corto(p[titulo]),fecha:p[fecha]});
   }}catch(e){errores?.push({ruta:ruta.split("/").pop(),...safeErr(e)})}

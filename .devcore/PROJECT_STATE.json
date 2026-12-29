@@ -1,21 +1,12 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-29T16:21:42-04:00",
+  "updated_at": "2026-12-29T16:23:15-04:00",
   "rama": "main",
-  "baseline_commit": "fad900b00600da85d7b358645d2505bc06710cee",
+  "baseline_commit": "834c596cd2e3a9ad8876e61146ebd4143289d9bd",
   "ultimo_avance": "Redes, tres mejoras (orden del propietario): aviso por Telegram de comentarios nuevos en Instagram, Facebook y TikTok con enlace (`beditour_social_comments`; el permiso de Meta cuenta comentarios, no deja leer su texto); prueba de dos comienzos de video, pregunta o dato, de dos en dos, con resultado en el resumen de los lunes desde 10 videos de cada uno; y botón para pedir al cliente un video o foto por WhatsApp con su autorización escrita, en seis idiomas.",
   "archivos_modificados": [
-    ".devcore/CHANGELOG.md",
-    ".github/beditours-notifications/operations.ts",
-    ".github/beditours-notifications/reviews.ts",
-    "scripts/video/crear.py",
-    "scripts/video/estilos/elegir.py",
-    "scripts/video/estilos/ganchos.json",
     "supabase/functions/social-cycle/index.ts",
-    "tests/resenas.mjs",
-    "tests/social-delivery.mjs",
-    "tests/videos_fotos.py",
-    "supabase/migrations/20261229210000_beditours_comentarios_y_comienzos.sql"
+    "tests/social-delivery.mjs"
   ],
   "cambios": "Redes (orden del propietario): un archivo se borra solo cuando salió en todas las redes programadas (`bt_social.borrable`); si falta una, falló o es dudoso, se… | Reservas de Saona, Saona VIP y Catalina (pedido del propietario, tras una reserva con hotel y muelle a la vez): la casilla «prefiero ir por mi cuenta» pasa a s… | Lancha y barco privados: «Tu excursión privada incluye» dice que la entrada al parque nacional va incluida si eligen Isla Saona (respuesta del propietario), en…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",

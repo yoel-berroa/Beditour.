@@ -2,7 +2,7 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-29T16:21:42-04:00
+- Memoria: 2026-12-29T16:23:15-04:00
 - Último avance: Redes, tres mejoras (orden del propietario): aviso por Telegram de comentarios nuevos en Instagram, Facebook y TikTok con enlace (`beditour_social_comments`; el permiso de Meta cuenta comentarios, no deja leer su texto); prueba de dos comienzos de video, pregunta o dato, de dos en dos, con resultado en el resumen de l…
 - Avances anteriores (detalle en CHANGELOG.md):
   - 2026-12-29 · Redes (orden del propietario): un archivo se borra solo cuando salió en todas las redes programadas (`bt_soci…
@@ -11,7 +11,7 @@ Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español 
   - 2026-12-29 · Competencia semanal: `/lancha-privada` con título y descripción nuevos («Lancha privada a Saona o Catalina de…
   - 2026-12-29 · Foto del guía por reserva (orden del propietario; antes por excursión): Telegram da un enlace por cliente, él…
   - 2026-12-29 · Las fotos de asistencia duran 180 días, el plazo de PayPal para reclamar (orden del propietario; antes 7 mese…
-- Base Git comprobada: `fad900b00600da85d7b358645d2505bc06710cee` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `834c596cd2e3a9ad8876e61146ebd4143289d9bd` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.
