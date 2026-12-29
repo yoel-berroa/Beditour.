@@ -212,14 +212,14 @@ async function createNext(ticket:string){
  }
 }
 // Resultados de una publicación de Facebook. Cada medida va por separado: Meta retira nombres cada año y uno viejo no debe tumbar las demás.
-const FB_POST:[string,string][]=[["views","post_media_view"],["reach","post_total_media_view_unique"],["likes","post_reactions_by_type_total"]];
+const FB_POST:[string,string][]=[["views","post_media_view"],["reach","post_total_media_view_unique"],["likes","post_reactions_by_type_total"],["comments","post_activity_by_action_type"]];
 const FB_VIDEO:[string,string][]=[["views","fb_reels_total_plays"],["views","blue_reels_play_count"],["views","post_video_views"],["reach","post_total_media_view_unique"],["reach","post_impressions_unique"],["likes","post_video_likes_by_reaction_type"]];
 async function facebookMetrics(pid:string,token:string,detalle?:any[]){
  const m:any={},video=!pid.includes("_");
  for(const [k,metric] of video?FB_VIDEO:FB_POST){
   if(m[k]!=null&&!detalle)continue;
   try{const z=await graph("/"+pid+(video?"/video_insights":"/insights"),{metric,...(video?{}:{period:"lifetime"})},token),v=z.data?.[0]?.values?.[0]?.value??z.data?.[0]?.total_value?.value;
-   const n=v&&typeof v==="object"?Object.values(v).reduce((a:number,b:any)=>a+(num(b)||0),0):num(v);detalle?.push({metric,n,data:(z.data||[]).length});if(m[k]==null&&n!=null)m[k]=n;
+   const n=metric==="post_activity_by_action_type"?(v&&typeof v==="object"?num(v.comment)??0:null):v&&typeof v==="object"?Object.values(v).reduce((a:number,b:any)=>a+(num(b)||0),0):num(v);detalle?.push({metric,n,data:(z.data||[]).length});if(m[k]==null&&n!=null)m[k]=n;
   }catch(e){detalle?.push({metric,...safeErr(e)})}
  }
  for(const [k,fields] of [["shares","shares"],["comments","comments.limit(0).summary(true)"],["likes","reactions.limit(0).summary(true)"],["views","views"]]){
