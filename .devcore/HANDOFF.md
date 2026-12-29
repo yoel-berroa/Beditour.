@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T07:57:53-04:00
+- Fecha: 2026-12-29T08:02:10-04:00
 - Rama: main
-- Último commit base verificado: `d4284be19f539d908682f590589b83f683ce634e` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Almacén de redes sin fallos de subida: tope propio de 500 MB (creación hasta 390) del 1 GB gratis; el archivo se comprueba entero al guardarlo; tres intentos al guardar, hasta cuatro al crear una imagen y repetición automática de lo que falla antes de publicar (nunca después, para no salir doble); nada se borra mientras TikTok lo necesite; lo fallido se libera a los 8 días y los restos sin dueño cada día; las imágenes rotas se rehacen solas; aviso previo si falta un archivo, si mañana no hay video o si se llena el espacio. Falta: vigilar la transferencia gratis de Supabase (5 GB al mes) antes de pasar a dos videos diarios.
+- Último commit base verificado: `01e3768b155a4d0aeed017549eb9b9fc55d2cbca` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Almacén de redes sin fallos de subida: freno en 250 MB (decidido por el propietario) del 1 GB gratis; el archivo se comprueba entero al guardarlo; tres intentos al guardar, hasta cuatro al crear una imagen y repetición automática de lo que falla antes de publicar (nunca después, para no salir doble); nada se borra mientras TikTok lo necesite; lo fallido se libera a los 8 días y los restos sin dueño cada día; las imágenes rotas se rehacen solas; aviso previo si falta un archivo, si mañana no hay video o si se llena el espacio, y dos semanas antes de que venza el permiso de Meta. Falta: vigilar la transferencia gratis de Supabase (5 GB al mes) antes de pasar a dos videos diarios.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, supabase/SOCIAL.md, supabase/functions/social-cycle/index.ts, tests/social-boton.mjs, supabase/migrations/20261229123000_beditours_almacen_redes.sql
+- Archivos modificados: .devcore/CHANGELOG.md, supabase/SOCIAL.md, supabase/functions/social-cycle/index.ts, supabase/migrations/20261229123000_beditours_almacen_redes.sql
 - Avances anteriores: Guía del día publicada desde la cola: Buggy en Punta Cana: ¿Playa Macao, Buggy VIP o Polaris? (/guia-buggy-o-polaris-en-punta-cana). Búsqueda elegida: dune bug… | Redes, plan diario (orden del propietario): cada día una historia a las 8:00, una foto a las 12:30, un video a las 19:30 y otra historia a las 20:30. Historias… | Botones animados y sin reservas repetidas: `botones.css` y `botones.js` en todas las páginas públicas (hundido, rebote, onda y círculo de carga). El código úni…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.

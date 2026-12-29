@@ -41,7 +41,7 @@ El motor creativo está integrado en el mismo ciclo Supabase Cron. Ocho temas ed
 - Telegram: `beditour_social_whatsapp` entrega las dos historias a su hora y el video desde las 8:00. `failures()` y `tiktok_seguir()` avisan de lo que no salió, con hora y red.
 
 ## Almacén (29/12/2026; sustituye los topes anteriores de 150/200 MB)
-- Bucket privado `beditours-originals`: 500 MB de tope propio, creación hasta 390 MB, aviso a 280 MB (`bt_social.almacen_revisar`, en cada turno). Plan gratis de Supabase: 1 GB guardado y 5 GB de transferencia al mes; un video diario gasta unos 2 a 3,5 GB.
+- Bucket privado `beditours-originals`: freno en 250 MB (decidido por el propietario), 300 con los archivos que él suba, aviso a 200 MB (`bt_social.almacen_revisar`, en cada turno). Plan gratis de Supabase: 1 GB guardado y 5 GB de transferencia al mes; un video diario gasta unos 2 a 3,5 GB.
 - `beditour_social_cleanup`: borra 2 horas después de publicar. Espera si queda una red pendiente o en revisión (8 días) o TikTok sin entregar (3 días si falló). También quita restos de más de un día sin registro.
 - `publishDue`: un fallo antes de pedir la publicación vuelve a la cola (`reset`), hasta 6 intentos; después de pedirla, a revisión sin repetir.
 

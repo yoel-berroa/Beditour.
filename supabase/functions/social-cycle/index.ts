@@ -125,6 +125,19 @@ async function privateTests(connections:any[]){
  catch(e){results.push({test:"private_storage_cleanup",status:"failed",failure:safeErr(e)});}
  return results;
 }
+// Prueba con un archivo real de la cola: lo sube a Facebook sin publicar y lo borra; en Instagram solo prepara el contenedor.
+async function realTests(path:string){
+ const token=env("META_PAGE_ACCESS_TOKEN"),fb=env("META_PAGE_ID"),ig=env("META_INSTAGRAM_ID"),results:any[]=[],video=path.endsWith(".mp4");
+ if(fb!==expectedFB||ig!==expectedIG)return [{test:"real_ids",status:"failed"}];
+ let url="";
+ try{url=await originalURL(path);const r=await fetch(url,{signal:AbortSignal.timeout(30000)});const n=(await r.arrayBuffer()).byteLength;results.push({test:"real_storage",status:r.ok&&n>1000?"passed":"failed",bytes:n})}catch(e){return [{test:"real_storage",status:"failed",failure:safeErr(e)}]}
+ let pid:string|null=null,clean=false;
+ try{const p=await graphWrite("/"+fb+(video?"/videos":"/photos"),video?{file_url:url,published:"false",description:"BEDITOURS QA - NO PUBLICAR"}:{url,published:"false",caption:"BEDITOURS QA - NO PUBLICAR"},token);pid=id(p.id);if(!pid)throw Error("invalid_response")}catch(e){results.push({test:"real_facebook",status:"failed",failure:safeErr(e)})}
+ finally{if(pid)try{clean=(await graphWrite("/"+pid,{},token,"DELETE")).success===true}catch{}}
+ if(pid)results.push({test:"real_facebook",status:clean?"passed":"failed",cleaned:clean,public:false});
+ try{const a=await graphWrite("/"+ig+"/media",video?{video_url:url,media_type:"REELS",caption:"BEDITOURS QA - NO PUBLICAR",share_to_feed:"false"}:{image_url:url,caption:"BEDITOURS QA - NO PUBLICAR"},token);const cid=id(a.id);if(!cid)throw Error("invalid_response");const state=await checkContainer(cid,token,20);results.push({test:"real_instagram",status:state==="finished"?"passed":state==="processing"?"pending":"failed",container_state:state,public:false})}catch(e){results.push({test:"real_instagram",status:"failed",failure:safeErr(e)})}
+ return results;
+}
 // Botón de reserva de Facebook. Prueba privada: publicaciones sin publicar que se leen y se borran.
 const reserveButton=(link:string)=>JSON.stringify({type:"BOOK_TRAVEL",value:{link}});
 async function buttonTests(connections:any[]){
@@ -443,7 +456,7 @@ Deno.serve(async (req:Request)=>{
   const solo=input.solo===true; // turno a su hora: publica y no se entretiene en crear
   const qaCycle=input.qa!==true&&input.renderOnly!==true&&!solo?await dueQA(ticket):null;
   const connections=(claim.probe||input.qa===true||qaCycle)?await readProbe():[];
-  const tests=input.qa===true?(Array.isArray(input.copy)?await Promise.all(input.copy.slice(0,6).map(async(x:any)=>({test:"copyable_text",status:await sendCopyable(String(x.caption||""),String(x.title||"").slice(0,200)||undefined)?"passed":"failed"}))):input.button===true?await buttonTests(connections):input.creativeQa===true?await creativePrivateTests(connections,input.format,input.sample===true):await privateTests(connections)):qaCycle==="legacy"?await privateTests(connections):qaCycle?await creativePrivateTests(connections,qaCycle):[];
+  const tests=input.qa===true?(Array.isArray(input.copy)?await Promise.all(input.copy.slice(0,6).map(async(x:any)=>({test:"copyable_text",status:await sendCopyable(String(x.caption||""),String(x.title||"").slice(0,200)||undefined)?"passed":"failed"}))):input.button===true?await buttonTests(connections):typeof input.real==="string"?await realTests(input.real):input.creativeQa===true?await creativePrivateTests(connections,input.format,input.sample===true):await privateTests(connections)):qaCycle==="legacy"?await privateTests(connections):qaCycle?await creativePrivateTests(connections,qaCycle):[];
   // Antes de crear, para liberar espacio.
   const purged=input.qa===true||solo?0:await cleanupPublished(ticket);
   let creative:any={status:"idle"};if(input.qa!==true&&!qaCycle&&!solo){try{await editorialRPC(ticket,"research");creative=await animatedVideo(ticket);if(creative.status==="idle")creative=await createNext(ticket);if(claim.probe)await collectPostInsights(ticket)}catch{creative={status:"review"}}}

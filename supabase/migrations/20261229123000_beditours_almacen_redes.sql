@@ -1,5 +1,5 @@
 -- Almacén de fotos y videos de redes sin fallos de subida (orden del propietario, 29-dic-2026).
--- 1 GB gratis en Supabase: tope propio de 500 MB, con aviso a 280. Nada se borra mientras una red lo necesite; lo fallido no se queda para siempre.
+-- 1 GB gratis en Supabase: freno en 250 MB (decisión del propietario), 300 con los archivos que él suba, y aviso a 200. Nada se borra mientras una red lo necesite; lo fallido no se queda para siempre.
 create or replace function pg_temp.cambia(f regprocedure,de text[],a text[]) returns void language plpgsql as $f$
 declare d text:=pg_get_functiondef(f);n text;i int;
 begin for i in 1..cardinality(de) loop n:=replace(d,de[i],a[i]);if n=d then raise exception 'No encontrado en %: %',f,de[i];end if;d:=n;end loop;execute d;end $f$;
@@ -40,13 +40,13 @@ begin
 end $f$;
 
 -- Más sitio, y hasta cuatro intentos para crear una imagen (antes dos).
-select pg_temp.cambia('public.beditour_social_editorial(uuid,text,jsonb)',array['>190000000','>145000000','>200000000','>150000000','x.attempts<2'],array['>480000000','>390000000','>500000000','>400000000','x.attempts<4']);
-select pg_temp.cambia('bt_social.reserve_media(jsonb)',array['>200000000','200 MB / 200 archivos'],array['>500000000','500 MB / 200 archivos']);
+select pg_temp.cambia('public.beditour_social_editorial(uuid,text,jsonb)',array['>190000000','>145000000','>200000000','>150000000','x.attempts<2'],array['>290000000','>250000000','>300000000','>258000000','x.attempts<4']);
+select pg_temp.cambia('bt_social.reserve_media(jsonb)',array['>200000000','200 MB / 200 archivos'],array['>300000000','300 MB / 200 archivos']);
 -- Un video solo entra en la cola si quedó guardado entero; si no, se vuelve a bajar en el turno siguiente.
 select pg_temp.cambia('public.beditour_social_video(uuid,text,jsonb)',array['  if exists(select from bt_social.drafts where fingerprint like ''animado:''||(p_data->>''id'')||'':%'') then return null;end if;'],
  array['  if exists(select from bt_social.drafts where fingerprint like ''animado:''||(p_data->>''id'')||'':%'') then return null;end if;
   if not exists(select from storage.objects o where o.bucket_id=''beditours-originals'' and o.name=k||''.mp4'' and (o.metadata->>''size'')::bigint=(p_data->>''bytes'')::bigint) then raise exception ''Video incompleto'';end if;
-  if (select coalesce(sum(bytes),0) from bt_social.media where state<>''deleted'')+(p_data->>''bytes'')::bigint>500000000 then raise exception ''Almacén lleno'';end if;']);
+  if (select coalesce(sum(bytes),0) from bt_social.media where state<>''deleted'')+(p_data->>''bytes'')::bigint>270000000 then raise exception ''Almacén lleno'';end if;']);
 -- Un fallo antes de publicar se puede repetir sin riesgo de salir doble: vuelve a la cola, con contenedor nuevo.
 select pg_temp.cambia('public.beditour_social_delivery(uuid,text,jsonb)',array['container_id=coalesce(container,container_id)'],array['container_id=case when p_result->>''reset''=''true'' then null else coalesce(container,container_id) end']);
 select pg_temp.cambia('bt_social.tiktok_seguir()',array['intentos<2','creado>now()-interval ''30 minutes'''],array['intentos<4','creado>now()-interval ''50 minutes''']);
@@ -67,7 +67,10 @@ begin
   select 'archivo:'||m.id c,bt_social.pieza(d.clase,min(d.target_at))||to_char(min(d.target_at) at time zone 'America/Santo_Domingo',' (DD/MM)')||': el archivo no está bien guardado. Todavía hay tiempo de arreglarlo.' t
    from bt_social.drafts d join bt_social.media m on m.id=d.media_id where d.state in('pending','approved') and m.state='ready' and d.platform in('facebook','instagram') and d.target_at between now() and now()+interval '24 hours' and not bt_social.archivo_ok(m.id) group by m.id,d.clase
   union all select 'manana:'||hoy,'Mañana todavía no hay video preparado.' where h>=15 and not exists(select from bt_social.drafts d where d.clase='video' and d.state<>'rejected' and (d.target_at at time zone 'America/Santo_Domingo')::date=hoy+1)
-  union all select 'espacio:'||date_trunc('week',hoy)::date,'El espacio de fotos y videos se está llenando: '||usado/1000000||' de 500 MB.' where usado>280000000
+  union all select 'espacio:'||date_trunc('week',hoy)::date,'El espacio de fotos y videos se está llenando: '||usado/1000000||' de 250 MB.' where usado>200000000
+ -- Meta pide al dueño renovar el permiso cada cierto tiempo: aviso dos semanas antes, una vez por semana.
+  union all select 'permiso:'||date_trunc('week',hoy)::date,'El permiso de Facebook e Instagram hay que renovarlo antes del '||to_char(to_timestamp((x.result->'token_debug'->>'data_access_expires_at')::bigint) at time zone 'America/Santo_Domingo','DD/MM/YYYY')||'. Si vence, dejarían de salir las publicaciones.'
+   from bt_social.connections x where x.platform='facebook' and (x.result->'token_debug'->>'data_access_expires_at')::bigint between 1 and extract(epoch from now()+interval '14 days')
  loop
   k:='redes:'||left(md5('almacen:'||r.c),12);
   continue when exists(select from bt_notify.rate_notices q where q.kind=k and (q.sent is not null or q.made>now()-interval '50 minutes'));
