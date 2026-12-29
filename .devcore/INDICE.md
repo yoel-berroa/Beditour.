@@ -243,6 +243,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 ## Guías, idiomas y herramientas
 
 - `scripts/devcore.py` — Contexto incremental, validación y publicación de un snapshot DEV CORE. Solo stdlib.
+- `scripts/figuras.py` — Une cada texto de las fichas en español con su figurita (figuras.svg) mediante data-f, y el tipo de cada lista con data-t.
 - `scripts/fotos.py` — Fotos livianas para el celular (orden del propietario, 27-dic-2026)
 - `scripts/guias/README.md` — Cola de guías
 - `scripts/guias/precios.json`

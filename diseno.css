@@ -40,7 +40,7 @@ html.d body{background:var(--fondo);color:var(--tinta);overflow-x:clip}
 .d .d-facil h2{margin:0 0 18px;font-size:24px;letter-spacing:-.02em}
 .d .d-facil ol{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px 28px}
 .d .d-facil li{counter-increment:p;display:flex;gap:14px;font-size:16px;line-height:1.45}
-.d .d-facil li::before{content:counter(p);flex:none;width:34px;height:34px;border-radius:50%;background:var(--coral);color:var(--tinta);display:grid;place-items:center;font-weight:800}
+.d .d-facil li{align-items:center}.d .d-facil .d-fig{width:52px;height:52px;padding:8px;box-sizing:border-box;border-radius:16px;background:#fff}
 .d .d-facil p{margin:18px 0 0;font-size:14px;color:#d9ece8}
 
 /* Tarjetas: el tamaño de siempre, con la foto protagonista y una sola acción clara */
@@ -226,3 +226,29 @@ html.d-abierto,html.d-abierto body{overflow:hidden}
 .d .d-ojo>ul{margin:0;columns:1!important}
 .d .bt-includes ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
 .d .bt-includes li[data-f]{display:flex;align-items:center;gap:14px;margin:0;padding:12px 14px;border-radius:18px;background:#fff;box-shadow:var(--sombra);font-size:15px;line-height:1.4}
+
+/* Figurita y texto, de la mano */
+.d .d-con{display:flex!important;align-items:center;gap:10px}
+.d .d-con>.d-fig{width:34px;height:34px}
+.d .bf-step.d-con{gap:12px}.d .bf-step.d-con>.d-fig{width:36px;height:36px}
+.d li h3.d-con{margin:0 0 6px}.d li h3.d-con>.d-fig{width:38px;height:38px}
+.d ul[data-t]>li{align-items:center}.d ul[data-t]>li>.d-fig{width:32px;height:32px}
+.d ul[data-t]>li>span{flex:1;min-width:0}
+.d-tour main ul:not([data-t],.d-figs,.bt-inc ul)>li[data-f]{display:flex;align-items:center;gap:12px;margin:0;padding:6px 0;list-style:none}
+.d-tour main ul:not([data-t],.d-figs,.bt-inc ul)>li[data-f]>.d-fig{width:34px;height:34px}
+.d-tour main ul:has(>li[data-f]):not(.bt-includes ul){padding-left:0;list-style:none}
+.d .bt-includes li[data-f]>.d-fig{width:44px!important;height:44px!important}
+.d .quote-row.d-con .quote-group,.d .line.d-con>label{flex:1;min-width:0}
+.d .d-res .pq-op.d-con>.d-fig{width:44px;height:44px;align-self:flex-start}
+.d .d-res .bf-opt.d-con{justify-content:flex-start}.d .d-res .bf-opt.d-con>small{margin-left:auto;text-align:right}.d .d-res .pq-op.d-con>span:first-of-type{flex:1;min-width:0}
+.d .payment-choice.d-con>.d-fig{order:-1;width:40px;height:40px}.d .payment-choice.d-con>input{order:2;margin-left:auto}
+.d .payment-choice.d-con>span{flex:1;min-width:0}
+.d .bf-how .d-fig{width:34px;height:34px}.d .bf-how label input{order:3;margin-left:auto!important}
+.d .d-datos .d-fig{width:42px;height:42px}
+.d .d-filas>div{align-items:center;justify-content:flex-start}.d .d-filas b{margin-left:auto}.d .d-filas .d-fig{width:30px;height:30px}
+.d .d-duda summary{justify-content:flex-start}.d .d-duda summary>span{flex:1;min-width:0}.d .d-duda summary>.d-fig{width:32px;height:32px}
+.d .d-duda[data-n],.d .d-duda>p{padding-left:0}
+.d .d-lugares button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:92px;padding:10px 4px}
+.d .d-lugares .d-fig{width:40px;height:40px;padding:4px;box-sizing:content-box;border-radius:14px;background:#eef6f3}
+.d-home #excursiones .tour .sal-card .d-fig{width:26px;height:26px}
+.d .d-res.d-escribe:not(:has(.bt-hotel-suggest:not([hidden]),#matches:not(:empty))) .d-res-pie{display:grid}

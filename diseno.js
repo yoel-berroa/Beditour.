@@ -19,10 +19,18 @@
 
  // Figuritas propias (figuras.svg): una por cada cosa que incluye la excursión.
  const EMOJI={'🚐':'bus','⛵':'cat','🏝':'estrella','🏖':'estrella','🍽':'plato','🥤':'vaso','🍹':'copa','🍷':'vino','🧭':'guia','🤿':'snorkel','🐢':'tortuga','🎟':'boleto','☕':'cafe','🚤':'lancha','🛻':'camion','🐴':'caballo','🏁':'buggy','⛑':'casco','💧':'cenote','🏊':'cascada','🐬':'delfin','🦜':'ave','🦭':'foca','🍪':'galleta','🪂':'zip','🎶':'nota','🎉':'fiesta'};
- const figure=k=>{const n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg'),u=document.createElementNS(n,'use');s.setAttribute('viewBox','0 0 48 48');s.setAttribute('aria-hidden','true');s.classList.add('d-fig');u.setAttribute('href','/figuras.svg?v=1#'+k);s.append(u);return s};
+ const figure=k=>{const n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg'),u=document.createElementNS(n,'use');s.setAttribute('viewBox','0 0 48 48');s.setAttribute('aria-hidden','true');s.classList.add('d-fig');u.setAttribute('href','/figuras.svg?v=2#'+k);s.append(u);return s};
  function figures(){
   $$('.bt-inc li').forEach(li=>{const e=$('span[aria-hidden]',li),k=EMOJI[Object.keys(EMOJI).find(x=>e?.textContent.startsWith(x))];if(k)e.replaceWith(figure(k))});
-  $$('li[data-f]').forEach(li=>{const t=make('span','',clean(li));li.textContent='';li.append(figure(li.dataset.f),t);if(li.closest('.d-figs')&&t.textContent)li.title=t.textContent});
+  // Cada texto con data-f (lo pone scripts/figuras.py) lleva su figurita delante; en las tarjetas, solo la figurita.
+  $$('[data-f]').forEach(e=>{
+   if($(':scope>.d-fig',e))return;
+   if(e.closest('.d-figs')){const t=clean(e);e.textContent='';e.append(figure(e.dataset.f));if(t){e.append(make('span','',t));e.title=t}return}
+   if(e.tagName==='LI'){const t=make('span');t.append(...e.childNodes);e.append(figure(e.dataset.f),t);return}
+   e.classList.add('d-con');e.prepend(figure(e.dataset.f));
+  });
+  // Las opciones que crea formulario.js no están en el HTML.
+  $$('.bf-how input').forEach(i=>i.after(figure(i.value==='own'?'muelle':'bus')));
   $$('h2[data-t]').forEach(h=>{const u=h.nextElementSibling?.matches('ul')?h.nextElementSibling:$('ul',h.closest('section')||h.parentElement);if(u&&!u.dataset.t&&(h.compareDocumentPosition(u)&4))u.dataset.t=h.dataset.t});
  }
 
@@ -41,13 +49,13 @@
    if(boat)go.bay=go.sd=main;
    if(card.dataset.bay)go.bay={href:main.href,price:card.dataset.bay};
    const price=$('.tour-price strong',card),link=make('a','d-card-link',W.ver);
-   const foot=make('div','d-card-pie');foot.append($('.tour-price',card),link);$('.info',card).append(foot);$('.sal-card',card)?.prepend(icon(I.dia));
+   const foot=make('div','d-card-pie');foot.append($('.tour-price',card),link);$('.info',card).append(foot);$('.sal-card',card)?.prepend(figure('calendario'));
    return {card,go,price,base:price?.textContent,link,cat:card.dataset.category};
   });
   let place='pc',cat='Todas',open=false;
   try{const s=sessionStorage.getItem('d-lugar');if(names[s])place=s}catch{}
   const panel=make('section','d-lugar'),h=make('h2','',W.donde),row=make('div','d-lugares'),tip=make('p');
-  const places=Object.entries(names).map(([k,n])=>{const b=button('',n,()=>{place=k;open=false;try{sessionStorage.setItem('d-lugar',k)}catch{}draw()});b.dataset.k=k;row.append(b);return b});
+  const places=Object.entries(names).map(([k,n])=>{const b=button('',n,()=>{place=k;open=false;try{sessionStorage.setItem('d-lugar',k)}catch{}draw()});b.dataset.k=k;b.prepend(figure({pc:'palmera',bay:'muelle',sd:'monumento'}[k]));row.append(b);return b});
   panel.append(h,row,tip);
   const review=$('.bt-top-review');(review||box).before(panel);
   $('h2',box).textContent=W.que;
@@ -59,7 +67,7 @@
   const count=make('h3','d-cuenta');grid.before(count);
   const more=button('d-mas','',()=>{open=true;draw()});grid.after(more);
   const easy=make('section','d-facil');easy.append(make('h2','',W.facil));
-  const ol=make('ol');[W.p1,W.p2,W.p3].forEach(t=>ol.append(make('li','',t)));easy.append(ol,make('p','',W.nota));
+  const ol=make('ol');[[W.p1,'calendario'],[W.p2,'cartera'],[W.p3,'celular']].forEach(([t,f])=>{const li=make('li');li.append(figure(f),make('span','',t));ol.append(li)});easy.append(ol,make('p','',W.nota));
   box.after(easy);
   function draw(){
    places.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===place));
@@ -90,11 +98,11 @@
   const own=!!$('.bf-how,.bf-own,input[value=own]',document)||dolphin;
   const facts=make('div','d-datos');
   const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
-  const put=(i,t,s)=>{const d=make('div'),x=make('div');d.append(icon(i),x);x.append(make('strong','',cap(t)));if(s)x.append(make('span','',s));facts.append(d)};
-  if(days[1])put(I.hora,...days[1]);
-  if(days[0])put(days[1]?I.dia:I.hora,...days[0]);
-  put(I.bus,W.recoge,bay?W.suma:own?W.otro:W.hotel);
-  priv?put(I.ok,W.adelanto,W.resto):put(I.ok,W.cancela,W.h24);
+  const put=(i,t,s)=>{const d=make('div'),x=make('div');d.append(figure(i),x);x.append(make('strong','',cap(t)));if(s)x.append(make('span','',s));facts.append(d)};
+  if(days[1])put('reloj',...days[1]);
+  if(days[0])put(days[1]?'calendario':'reloj',...days[0]);
+  put('bus',W.recoge,bay?W.suma:own?W.otro:W.hotel);
+  priv?put('cartera',W.adelanto,W.resto):put('escudo',W.cancela,W.h24);
   const inc=$('.bt-inc,.bt-includes');
   if(inc)inc.before(facts);
 
@@ -189,7 +197,7 @@
     const t=clean(r).replace(/[−–-]\s*\d*\s*\+\s*$/,'').trim(),m=t.match(/US\$[\d,.]+/),strong=clean($('strong,b,.buggy-unit-name',r));
     const free=!m&&t.match(/(\S+)$/);
     const label=r.matches('.pq-op,.buggy-unit')&&strong?strong:m?t.slice(0,m.index):t.slice(0,free.index);
-    const d=make('div');d.append(make('span','',label.trim()),make('b','',m?m[0]:free[0]));rows.append(d);
+    const d=make('div');if(r.dataset.f)d.append(figure(r.dataset.f));d.append(make('span','',label.trim()),make('b','',m?m[0]:free[0]));rows.append(d);
    });
   };
   place();setTimeout(place,1200);
@@ -258,7 +266,7 @@
    steps[0].parentElement.after(b);
   }
   if(day&&!dolphin)anchor.before(day);
-  const fold=(h,nodes)=>{const d=make('details','d-duda'+(h.dataset?.t?' d-'+h.dataset.t:'')),s=make('summary','',clean(h));d.append(s,...nodes);return d};
+  const fold=(h,nodes)=>{const d=make('details','d-duda'+(h.dataset?.t?' d-'+h.dataset.t:'')),s=make('summary'),k=h.dataset?.f||{si:'escudo',no:'celular',ojo:'casco'}[h.dataset?.t];if(k)s.append(figure(k));s.append(make('span','',clean(h)));d.append(s,...nodes);return d};
   const lists=$$('.jet-list,.experience-section',main).filter(s=>s.id!=='itinerario'&&!s.querySelector('h3')&&$('h2',s)&&$('ul',s));
   const faq=$('.bt-faq,.pq-faq,.jet-list:has(h3)',main);
   if(lists.length){
