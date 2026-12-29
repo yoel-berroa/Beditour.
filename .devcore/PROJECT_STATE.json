@@ -1,14 +1,14 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-29T16:23:15-04:00",
+  "updated_at": "2026-12-29T16:24:33-04:00",
   "rama": "main",
-  "baseline_commit": "834c596cd2e3a9ad8876e61146ebd4143289d9bd",
-  "ultimo_avance": "Redes, tres mejoras (orden del propietario): aviso por Telegram de comentarios nuevos en Instagram, Facebook y TikTok con enlace (`beditour_social_comments`; el permiso de Meta cuenta comentarios, no deja leer su texto); prueba de dos comienzos de video, pregunta o dato, de dos en dos, con resultado en el resumen de los lunes desde 10 videos de cada uno; y botón para pedir al cliente un video o foto por WhatsApp con su autorización escrita, en seis idiomas.",
+  "baseline_commit": "01fbed98a867f7b2e7bd922fee49c1e7590ec315",
+  "ultimo_avance": "Comentarios: el largo del enlace se comprueba aparte (límite de Postgres).",
   "archivos_modificados": [
-    "supabase/functions/social-cycle/index.ts",
-    "tests/social-delivery.mjs"
+    ".devcore/CHANGELOG.md",
+    "supabase/migrations/20261229211000_beditours_comentarios_enlace.sql"
   ],
-  "cambios": "Redes (orden del propietario): un archivo se borra solo cuando salió en todas las redes programadas (`bt_social.borrable`); si falta una, falló o es dudoso, se… | Reservas de Saona, Saona VIP y Catalina (pedido del propietario, tras una reserva con hotel y muelle a la vez): la casilla «prefiero ir por mi cuenta» pasa a s… | Lancha y barco privados: «Tu excursión privada incluye» dice que la entrada al parque nacional va incluida si eligen Isla Saona (respuesta del propietario), en…",
+  "cambios": "Redes, tres mejoras (orden del propietario): aviso por Telegram de comentarios nuevos en Instagram, Facebook y TikTok con enlace (`beditour_social_comments`; e… | Redes (orden del propietario): un archivo se borra solo cuando salió en todas las redes programadas (`bt_social.borrable`); si falta una, falló o es dudoso, se… | Reservas de Saona, Saona VIP y Catalina (pedido del propietario, tras una reserva con hotel y muelle a la vez): la casilla «prefiero ir por mi cuenta» pasa a s…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"

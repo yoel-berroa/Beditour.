@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T16:23:15-04:00
+- Fecha: 2026-12-29T16:24:33-04:00
 - Rama: main
-- Último commit base verificado: `834c596cd2e3a9ad8876e61146ebd4143289d9bd` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Redes, tres mejoras (orden del propietario): aviso por Telegram de comentarios nuevos en Instagram, Facebook y TikTok con enlace (`beditour_social_comments`; el permiso de Meta cuenta comentarios, no deja leer su texto); prueba de dos comienzos de video, pregunta o dato, de dos en dos, con resultado en el resumen de los lunes desde 10 videos de cada uno; y botón para pedir al cliente un video o foto por WhatsApp con su autorización escrita, en seis idiomas.
+- Último commit base verificado: `01fbed98a867f7b2e7bd922fee49c1e7590ec315` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Comentarios: el largo del enlace se comprueba aparte (límite de Postgres).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: supabase/functions/social-cycle/index.ts, tests/social-delivery.mjs
-- Avances anteriores: Redes (orden del propietario): un archivo se borra solo cuando salió en todas las redes programadas (`bt_social.borrable`); si falta una, falló o es dudoso, se… | Reservas de Saona, Saona VIP y Catalina (pedido del propietario, tras una reserva con hotel y muelle a la vez): la casilla «prefiero ir por mi cuenta» pasa a s… | Lancha y barco privados: «Tu excursión privada incluye» dice que la entrada al parque nacional va incluida si eligen Isla Saona (respuesta del propietario), en…
+- Archivos modificados: .devcore/CHANGELOG.md, supabase/migrations/20261229211000_beditours_comentarios_enlace.sql
+- Avances anteriores: Redes, tres mejoras (orden del propietario): aviso por Telegram de comentarios nuevos en Instagram, Facebook y TikTok con enlace (`beditour_social_comments`; e… | Redes (orden del propietario): un archivo se borra solo cuando salió en todas las redes programadas (`bt_social.borrable`); si falta una, falló o es dudoso, se… | Reservas de Saona, Saona VIP y Catalina (pedido del propietario, tras una reserva con hotel y muelle a la vez): la casilla «prefiero ir por mi cuenta» pasa a s…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
