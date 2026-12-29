@@ -263,6 +263,8 @@ def con_video(out,raw,path,lang):
  viejo=re.search(r'watch\?v=([\w-]+)',b)[1]
  for patron,nuevo in ((r'(<h2 id="bt-video-t">)[^<]*',q(T['titulo'])),(r'(</h2><p>)[^<]*',q(T['bajada'])),(r'(id="bt-video" [^>]*aria-label=")[^"]*',q(T['reproducir'])),(r'(<img src=")[^"]*','/'+v['portada']),(r'(<img [^>]*alt=")[^"]*',q(T['alt'])),(r"(f\.title=')[^']*",T['nombre'].replace('{lugar}',lugar).replace("'","\\'")),(r'(&hl=)\w+',lang),(r'(<script type="application/ld\+json">).*?(?=</script>)',json.dumps(j,ensure_ascii=False,separators=(',',':')))):
   b,n=re.subn(patron,lambda m:m[1]+nuevo,b);assert n==1,(path,lang,patron)
+ # La portada es otra: fuera las versiones pequeñas de la española.
+ b=re.sub(r'<img [^>]*>',lambda m:re.sub(r'\s(?:srcset|sizes)="[^"]*"','',m[0]),b)
  b=b.replace(viejo,v['id']);g=re.findall(r'<section(?: class="[\w-]*gallery"[^>]*| aria-labelledby="jet-gallery-title")>',out);assert len(g)==1,path;k=g[0]
  return out.replace(k,b+k)
 def main():

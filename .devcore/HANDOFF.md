@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T17:10:02-04:00
+- Fecha: 2026-12-29T17:10:21-04:00
 - Rama: main
-- Último commit base verificado: `74e1ecbdef1695f00e9fc51082fea47adc4f85c0` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Santo Domingo desde Punta Cana: video explicativo en inglés hecho (guion `ciudad_punta_cana_en`), mismos datos y escenas que el español; 23 de 28 frases exactas en la comprobación de voz y el resto se entiende. En la rama `videos-youtube`, con portada y subtítulos; aprobado por el propietario; se sube el 1 de enero y va en `/en/santo-domingo`.
+- Último commit base verificado: `9be62b2f4158178d820b886e63c337ff1f160dff` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Páginas en inglés de Isla Saona: la portada del video ya es la inglesa (se cargaba la española).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: scripts/i18n/build.py
-- Avances anteriores: Comentarios: el largo del enlace se comprueba aparte (límite de Postgres). | Redes, tres mejoras (orden del propietario): aviso por Telegram de comentarios nuevos en Instagram, Facebook y TikTok con enlace (`beditour_social_comments`; e… | Redes (orden del propietario): un archivo se borra solo cuando salió en todas las redes programadas (`bt_social.borrable`); si falta una, falló o es dudoso, se…
+- Archivos modificados: .devcore/CHANGELOG.md, en/isla-saona-desde-bayahibe.html, en/isla-saona-desde-santo-domingo.html, en/isla-saona.html, scripts/i18n/build.py
+- Avances anteriores: Santo Domingo desde Punta Cana: video explicativo en inglés hecho (guion `ciudad_punta_cana_en`), mismos datos y escenas que el español; 23 de 28 frases exacta… | Comentarios: el largo del enlace se comprueba aparte (límite de Postgres). | Redes, tres mejoras (orden del propietario): aviso por Telegram de comentarios nuevos en Instagram, Facebook y TikTok con enlace (`beditour_social_comments`; e…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
