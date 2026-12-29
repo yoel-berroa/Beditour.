@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T08:29:47-04:00
+- Fecha: 2026-12-29T08:34:51-04:00
 - Rama: main
-- Último commit base verificado: `9cac7794448a92f86a6229a56be4333628ea9bb3` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Resumen de redes por Telegram cada lunes a las 9:00 (pedido por el propietario): vistas por red, lo mejor, visitas a la web, reservas y qué excursiones saldrán más o menos. Lo hace `bt_social.resumen_semanal()`. El primero, el lunes 4 de enero.
+- Último commit base verificado: `b0b5e15d280624fc098e1ab8adeedc54c1ed2170` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Página `/hoy` para el enlace del perfil de Instagram y TikTok (`/hoy?r=tiktok`); Facebook no la usa, su botón ya lleva a la excursión (propietario). Arriba, lo último publicado en redes (función Edge `hoy`); debajo, las más pedidas; WhatsApp grande; seis idiomas; nombres y precios leídos del inicio. Fuera de Google. El resumen del lunes cuenta cada perfil. Corregido: la foto atrasada del 26 salió a las 8:10 y habría bloqueado la de hoy; entre dos iguales bastan 3 horas. Falta: que el propietario ponga el enlace en sus dos perfiles.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, supabase/SOCIAL.md, supabase/migrations/20261229150000_beditours_redes_resumen_lunes.sql
-- Avances anteriores: Las redes aprenden de sus resultados (orden del propietario): cada semana `bt_social.aprender()` compara cada excursión con lo esperado (vistas y reacciones, v… | Redes: foto y video caducan a las 12 horas y no se crean imágenes de fechas pasadas, para que lo atrasado no le quite el turno a lo de hoy. Pruebas privadas co… | Almacén de redes sin fallos de subida: freno en 250 MB (decidido por el propietario) del 1 GB gratis; el archivo se comprueba entero al guardarlo; tres intento…
+- Archivos modificados: .devcore/CHANGELOG.md, scripts/fotos.py, scripts/i18n/build.py, supabase/SOCIAL.md, tests/catalog.py, hoy.html, hoy.js, supabase/functions/hoy/, supabase/migrations/20261229160000_beditours_pagina_hoy.sql, tests/hoy.py
+- Avances anteriores: Resumen de redes por Telegram cada lunes a las 9:00 (pedido por el propietario): vistas por red, lo mejor, visitas a la web, reservas y qué excursiones saldrán… | Las redes aprenden de sus resultados (orden del propietario): cada semana `bt_social.aprender()` compara cada excursión con lo esperado (vistas y reacciones, v… | Redes: foto y video caducan a las 12 horas y no se crean imágenes de fechas pasadas, para que lo atrasado no le quite el turno a lo de hoy. Pruebas privadas co…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

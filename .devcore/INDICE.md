@@ -50,6 +50,8 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `guias.css` — Las dimensiones HTML describen el archivo
 - `guias.html` — Guías de viaje y excursiones en República Dominicana | Beditours
 - `hotel-autocomplete.js` — Sugerencias de hotel para el formulario de reserva general.
+- `hoy.html` — Lo que viste en nuestras redes | Beditours
+- `hoy.js` — beditours.com/hoy
 - `idiomas.css` — Estilo del selector de idioma
 - `idiomas.js` — Cambio de idioma
 - `index.html` — Excursiones en República Dominicana desde Punta Cana | Beditours
@@ -140,6 +142,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `supabase/functions/growth-cycle/sources.ts` — Only fixed, read-only endpoints
 - `supabase/functions/growth-cycle/studio.ts` — Private editorial planner
 - `supabase/functions/gsc-connect/index.ts` — Conecta Search Console con un toque
+- `supabase/functions/hoy/index.ts` — Lo último publicado en redes, para beditours.com/hoy
 - `supabase/functions/identidad/index.ts` — Página /verificar
 - `supabase/functions/panel-recovery/index.ts` — Recuperar la contraseña del panel sin depender de las URL de Supabase Auth
 - `supabase/functions/paypal-live/index.ts` — Pagos reales con PayPal
@@ -310,7 +313,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 
 ## Pruebas
 
-aviso-redes.py · aviso-redes.sql · avisos-rafaga.mjs · botones.py · busquedas.mjs · canales.mjs · catalog.py · chofer.mjs · como-nos-encontro.mjs · competencia.mjs · competencia.sql · control-browser.py · control-telegram.mjs · control-ui.mjs · deno-shim.mjs · devcore-sync.mjs · devcore-telegram.mjs · devcore-ui.mjs · devcore.py · dolphin-ui.py · dolphin.mjs · dolphin.sql · embudo.mjs · facebook-boton-video.sql · fecha.mjs · formulario.py · growth-controller.ts · growth-optimizer.ts · growth.sql · growth_ui.py · guia.mjs · guias_cola.py · guias_precios.py · hotel-autocomplete.mjs · ia.mjs · indice.py · jetski.mjs · jetski.sql · llaves.py · maps.mjs · panel-permisos.mjs · parque.mjs · parque.py · parque.sql · partes-formulario.sql · payments.mjs · privadas-telegram.mjs · recibo.mjs · recibo.sql · resenas.mjs · reservas.sql · revision-reservas.mjs · saldo.mjs · salidas-hotel.py · salidas.py · saona-seo.py · saona-vip-payment-e2e.mjs · saona-vip-quote.mjs · saona-vip.py · seguridad-audit.mjs · seguridad-fuzz.mjs · seo-ai-branding.py · social-boton.mjs · social-creative.mjs · social-delivery.mjs · social-telegram.mjs · social-video.mjs · social.mjs · studio-panel.mjs · studio-ui.py · tiktok.mjs · titular-bot.mjs · titular.mjs · titular.sql · ui.py · unicas.mjs · verificacion.mjs · verificacion.sql · videos_demanda.py · videos_fotos.py · visitas.py · youtube.mjs
+aviso-redes.py · aviso-redes.sql · avisos-rafaga.mjs · botones.py · busquedas.mjs · canales.mjs · catalog.py · chofer.mjs · como-nos-encontro.mjs · competencia.mjs · competencia.sql · control-browser.py · control-telegram.mjs · control-ui.mjs · deno-shim.mjs · devcore-sync.mjs · devcore-telegram.mjs · devcore-ui.mjs · devcore.py · dolphin-ui.py · dolphin.mjs · dolphin.sql · embudo.mjs · facebook-boton-video.sql · fecha.mjs · formulario.py · growth-controller.ts · growth-optimizer.ts · growth.sql · growth_ui.py · guia.mjs · guias_cola.py · guias_precios.py · hotel-autocomplete.mjs · hoy.py · ia.mjs · indice.py · jetski.mjs · jetski.sql · llaves.py · maps.mjs · panel-permisos.mjs · parque.mjs · parque.py · parque.sql · partes-formulario.sql · payments.mjs · privadas-telegram.mjs · recibo.mjs · recibo.sql · resenas.mjs · reservas.sql · revision-reservas.mjs · saldo.mjs · salidas-hotel.py · salidas.py · saona-seo.py · saona-vip-payment-e2e.mjs · saona-vip-quote.mjs · saona-vip.py · seguridad-audit.mjs · seguridad-fuzz.mjs · seo-ai-branding.py · social-boton.mjs · social-creative.mjs · social-delivery.mjs · social-telegram.mjs · social-video.mjs · social.mjs · studio-panel.mjs · studio-ui.py · tiktok.mjs · titular-bot.mjs · titular.mjs · titular.sql · ui.py · unicas.mjs · verificacion.mjs · verificacion.sql · videos_demanda.py · videos_fotos.py · visitas.py · youtube.mjs
 
 ## Tablas de la base de datos
 

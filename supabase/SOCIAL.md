@@ -46,6 +46,9 @@ El motor creativo está integrado en el mismo ciclo Supabase Cron. Ocho temas ed
 - `resumen_semanal()`: lunes desde las 9:00 RD, un mensaje por Telegram. `resumen_texto(lunes)` lo enseña sin enviarlo.
 - Facebook: `facebookMetrics` prueba cada medida por separado; con `input.medir` (QA) enseña qué nombres acepta Meta.
 
+## Página del perfil (29/12/2026)
+`hoy.html` y `hoy.js`: enlace del perfil de Instagram (`beditours.com/hoy`) y TikTok (`beditours.com/hoy?r=tiktok`). La función Edge `hoy` (GET público, sin parámetros) devuelve solo las rutas de lo último publicado con `beditour_hoy()`. Tarjetas, precios e idiomas salen del inicio: no escribir precios aquí. Prueba: `tests/hoy.py`.
+
 ## Almacén (29/12/2026; sustituye los topes anteriores de 150/200 MB)
 - Bucket privado `beditours-originals`: freno en 250 MB (decidido por el propietario), 300 con los archivos que él suba, aviso a 200 MB (`bt_social.almacen_revisar`, en cada turno). Plan gratis de Supabase: 1 GB guardado y 5 GB de transferencia al mes; un video diario gasta unos 2 a 3,5 GB.
 - `beditour_social_cleanup`: borra 2 horas después de publicar. Espera si queda una red pendiente o en revisión (8 días) o TikTok sin entregar (3 días si falló). También quita restos de más de un día sin registro.

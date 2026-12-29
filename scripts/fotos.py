@@ -6,7 +6,7 @@ import re,sys,json,glob
 from pathlib import Path
 R=Path(__file__).resolve().parents[1];J=R/'scripts/i18n/fotos.json';ANCHOS=(480,700,900)
 def nombre(src,w):return 'assets/m/'+re.sub(r'\.\w+$','',src.removeprefix('assets/')).replace('/','_')+f'-{w}.webp'
-def paginas():return [f for f in sorted(R.glob('*.html')) if f.stem not in('admin-reservas','confirmar','verificar','pago')]
+def paginas():return [f for f in sorted(R.glob('*.html')) if f.stem not in('admin-reservas','confirmar','verificar','pago','hoy')]
 def usadas():
  r={}
  for f in paginas():
