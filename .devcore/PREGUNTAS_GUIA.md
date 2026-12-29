@@ -14,6 +14,8 @@ Si hay un tema con la fecha de hoy, es el artículo de hoy: va antes que el orde
 
 ## Respondidas
 
+- 2026-12-29 · Lancha y barco privados: si eligen Isla Saona, la entrada al parque nacional está incluida en los dos.
+- 2026-12-29 · Catamarán compartido para grupos pequeños: no se va a vender; no volver a proponerlo. Visita a cenotes o al Hoyo Azul como excursión propia: más adelante.
 - 2026-12-28 · Delfines, solo para quien va directo al parque: tiene que estar allá a las 8:30 a. m., 10:30 a. m. o 1:10 p. m. para el check-in. A quien se recoge en el hotel no se le dice esta hora.
 - 2026-12-28 · Tiempos por carretera (para los videos): Punta Cana–La Romana, alrededor de 1 hora; Santo Domingo–La Romana, alrededor de 2 horas; hotel de Bayahíbe–cruce de Benerito, de 15 a 20 minutos; Benerito–La Romana, unos 20 minutos; Punta Cana–Santo Domingo, alrededor de 2 horas; Benerito–Santo Domingo, 2 horas.
 - 2026-12-28 · Lancha y barco privados: incluyen snorkeling. Si eligen Isla Saona, es en Catuano y además hay parada en la piscina natural; si eligen Isla Catalina, es en los arrecifes de coral (decir «arrecifes», no «barrera»).
