@@ -2,7 +2,7 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-28T21:25:13-04:00
+- Memoria: 2026-12-28T21:49:26-04:00
 - Último avance: TikTok por Buffer (orden del propietario): función `tiktok`, tablas `bt_social.tiktok_*`, secreto `BUFFER_API_KEY` (vence en diciembre de 2027). Cuando un video sale en Instagram o Facebook, se manda una sola vez a TikTok; el Cron de avisos comprueba si salió y avisa por Telegram si no. Probado en borrador privado y b…
 - Avances anteriores (detalle en CHANGELOG.md):
   - 2026-12-28 · Seguridad: revisión semanal. Zona a fondo: reservas y precios (a). Sin llaves en los archivos ni en el histor…
@@ -11,7 +11,7 @@ Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español 
   - 2026-12-28 · Videos explicativos: hechos los 11 que faltaban en español (Catalina ×3, Santo Domingo ×2, Samaná ×2, buggy a…
   - 2026-12-28 · Delfines por su cuenta: horas de check-in en el parque confirmadas por el propietario (8:30, 10:30 y 1:10 p.…
   - 2026-12-28 · Isla Saona VIP: hechos los tres videos explicativos en español (Punta Cana, Bayahíbe y Santo Domingo), con ma…
-- Base Git comprobada: `3399715bfacd9065b33fe54b90c1c732910f0cc4` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `b4ec762dd415d1ed15807d60ab08bc1cd3e2dbbb` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.

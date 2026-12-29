@@ -335,7 +335,7 @@ function telegramTarget(){
  return {token,chat};
 }
 // Descripción en un mensaje aparte: como texto de código y sin protección, Telegram la copia entera con un toque.
-async function sendCopyable(caption:string,title="📋 DESCRIPCIÓN PARA TIKTOK Y WHATSAPP. Toca el texto y se copia completo:"){
+async function sendCopyable(caption:string,title="📋 DESCRIPCIÓN. Toca el texto y se copia completo:"){
  const {token,chat}=telegramTarget();if(!token||!chat||!caption.trim())return false;
  const esc=(t:string)=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
  for(let i=0;i<2;i++)try{
@@ -390,7 +390,7 @@ async function animatedVideo(ticket:string){
   await storage("/object/"+bucket+"/"+path,"POST",bytes,"video/mp4");
   const d=await videoRPC(ticket,"register",{id:m.id,media:key,bytes:bytes.length,digest:hash,language:m.idioma,tour:m.tour,route:m.ruta,title:m.titulo,caption:m.caption});
   if(!d?.ok)throw Error("video_register");path="";
-  const sent=await sendToOwner(bytes,true,m.caption,(d.reemplaza?"🎬 Video corregido: reemplaza al anterior.":"🎬 Video animado nuevo.")+" Se publica solo en Instagram y Facebook "+d.cuando+".\n\n📲 PARA TIKTOK, ESTADO DE WHATSAPP E HISTORIA DE INSTAGRAM\nSirve el mismo video. Abajo van la descripción (TikTok y WhatsApp) y el enlace (historia).",[[{text:"🚫 No publicarlo",callback_data:"stexclude:"+key}]]);
+  const sent=await sendToOwner(bytes,true,m.caption,(d.reemplaza?"🎬 Video corregido: reemplaza al anterior.":"🎬 Video animado nuevo.")+" Se publica solo en Instagram, Facebook y TikTok "+d.cuando+".\n\n📲 PARA ESTADO DE WHATSAPP E HISTORIA DE INSTAGRAM\nSirve el mismo video. Abajo van la descripción (WhatsApp) y el enlace (historia). A TikTok no lo subas a mano: saldría repetido.",[[{text:"🚫 No publicarlo",callback_data:"stexclude:"+key}]]);
   if(sent)await sendStoryLink(m.ruta);
   if(sent)try{await cleanupRPC(ticket,{p_action:"sent",p_path:key+".mp4"})}catch{}
   return {status:"ready",format:"animated",bytes:bytes.length,sent};
