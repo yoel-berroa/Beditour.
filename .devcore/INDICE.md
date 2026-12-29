@@ -200,6 +200,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/explicativos/guiones/catalina_santo_domingo_es.py` — Isla Catalina desde Santo Domingo.
 - `scripts/video/explicativos/guiones/catamaran_es.py` — Catamarán privado en Punta Cana (Adventure Explorer).
 - `scripts/video/explicativos/guiones/ciudad_bayahibe_es.py` — Santo Domingo desde Bayahíbe.
+- `scripts/video/explicativos/guiones/ciudad_punta_cana_en.py` — Santo Domingo desde Punta Cana, en inglés
 - `scripts/video/explicativos/guiones/ciudad_punta_cana_es.py` — Santo Domingo desde Punta Cana.
 - `scripts/video/explicativos/guiones/delfines_explorer_es.py` — Delfines · Explorer (nado con un delfín).
 - `scripts/video/explicativos/guiones/delfines_funtastic_es.py` — Delfines · Funtastic (sin saber nadar).

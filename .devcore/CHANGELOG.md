@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-29 · Santo Domingo desde Punta Cana: video explicativo en inglés hecho (guion `ciudad_punta_cana_en`), mismos datos y escenas que el español; 23 de 28 frases exactas en la comprobación de voz y el resto se entiende. En la rama `videos-youtube`, con portada y subtítulos; espera el visto bueno del propietario para subirlo y ponerlo en `/en/santo-domingo`.
 - 2026-12-29 · Comentarios: el largo del enlace se comprueba aparte (límite de Postgres).
 - 2026-12-29 · Redes, tres mejoras (orden del propietario): aviso por Telegram de comentarios nuevos en Instagram, Facebook y TikTok con enlace (`beditour_social_comments`; el permiso de Meta cuenta comentarios, no deja leer su texto); prueba de dos comienzos de video, pregunta o dato, de dos en dos, con resultado en el resumen de los lunes desde 10 videos de cada uno; y botón para pedir al cliente un video o foto por WhatsApp con su autorización escrita, en seis idiomas.
 - 2026-12-29 · Redes (orden del propietario): un archivo se borra solo cuando salió en todas las redes programadas (`bt_social.borrable`); si falta una, falló o es dudoso, se guarda sin fecha límite. Avisos de fallo por Telegram a los 25 minutos (antes 1 hora; TikTok, antes hasta 3), y también si el envío a TikTok nunca llegó a crearse. Prueba: `tests/borrado-redes.py`.

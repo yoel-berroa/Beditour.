@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T16:24:33-04:00
+- Fecha: 2026-12-29T17:01:24-04:00
 - Rama: main
-- Último commit base verificado: `01fbed98a867f7b2e7bd922fee49c1e7590ec315` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Comentarios: el largo del enlace se comprueba aparte (límite de Postgres).
+- Último commit base verificado: `bb7751bf154b4a0394dc907fb09d1e0caa10a490` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Santo Domingo desde Punta Cana: video explicativo en inglés hecho (guion `ciudad_punta_cana_en`), mismos datos y escenas que el español; 23 de 28 frases exactas en la comprobación de voz y el resto se entiende. En la rama `videos-youtube`, con portada y subtítulos; espera el visto bueno del propietario para subirlo y ponerlo en `/en/santo-domingo`.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, supabase/migrations/20261229211000_beditours_comentarios_enlace.sql
-- Avances anteriores: Redes, tres mejoras (orden del propietario): aviso por Telegram de comentarios nuevos en Instagram, Facebook y TikTok con enlace (`beditour_social_comments`; e… | Redes (orden del propietario): un archivo se borra solo cuando salió en todas las redes programadas (`bt_social.borrable`); si falta una, falló o es dudoso, se… | Reservas de Saona, Saona VIP y Catalina (pedido del propietario, tras una reserva con hotel y muelle a la vez): la casilla «prefiero ir por mi cuenta» pasa a s…
+- Archivos modificados: .devcore/CHANGELOG.md, assets/santo-domingo/video-punta-cana-en.webp
+- Avances anteriores: Comentarios: el largo del enlace se comprueba aparte (límite de Postgres). | Redes, tres mejoras (orden del propietario): aviso por Telegram de comentarios nuevos en Instagram, Facebook y TikTok con enlace (`beditour_social_comments`; e… | Redes (orden del propietario): un archivo se borra solo cuando salió en todas las redes programadas (`bt_social.borrable`); si falta una, falló o es dudoso, se…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
