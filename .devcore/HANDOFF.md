@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T08:53:07-04:00
+- Fecha: 2026-12-29T08:56:34-04:00
 - Rama: main
-- Último commit base verificado: `455b1c72221bd048873601267dd65f9f4de49cc6` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Fotos de asistencia como prueba para PayPal (orden del propietario): el cliente se toma una selfie al terminar su check-in en `/confirmar` y el guía sube la foto del grupo en `/foto`, con un enlace privado por excursión y día que el propietario le manda desde Telegram; el guía marca quién sale. Telegram enseña los tres pasos de cada reserva (check-in, selfie, foto del guía) y cuál falta. Las dos fotos entran en el PDF de la prueba. Carpeta privada `beditours-pruebas`; se borran a los 7 meses. La selfie nunca bloquea el check-in. Aviso corto en los formularios, en seis idiomas. Pruebas: `tests/fotos-asistencia.py`, `tests/verificacion.mjs`.
+- Último commit base verificado: `401158f7756c9a50f17ba82bc2b1f37056c5b2e5` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Las fotos de asistencia duran 180 días, el plazo de PayPal para reclamar (orden del propietario; antes 7 meses). Con una reclamación abierta, o cerrada hace menos de 30 días, se conservan. El borrado va tras cada lectura correcta de reclamaciones. Texto del cliente al día en seis idiomas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: _headers
-- Avances anteriores: Página `/hoy` para el enlace del perfil de Instagram y TikTok (`/hoy?r=tiktok`); Facebook no la usa, su botón ya lleva a la excursión (propietario). Arriba, lo… | Resumen de redes por Telegram cada lunes a las 9:00 (pedido por el propietario): vistas por red, lo mejor, visitas a la web, reservas y qué excursiones saldrán… | Las redes aprenden de sus resultados (orden del propietario): cada semana `bt_social.aprender()` compara cada excursión con lo esperado (vistas y reacciones, v…
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, confirmar.html, confirmar.js, tests/fotos-asistencia.py, supabase/migrations/20261229180000_beditours_fotos_180_dias.sql
+- Avances anteriores: Fotos de asistencia como prueba para PayPal (orden del propietario): el cliente se toma una selfie al terminar su check-in en `/confirmar` y el guía sube la fo… | Página `/hoy` para el enlace del perfil de Instagram y TikTok (`/hoy?r=tiktok`); Facebook no la usa, su botón ya lleva a la excursión (propietario). Arriba, lo… | Resumen de redes por Telegram cada lunes a las 9:00 (pedido por el propietario): vistas por red, lo mejor, visitas a la web, reservas y qué excursiones saldrán…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

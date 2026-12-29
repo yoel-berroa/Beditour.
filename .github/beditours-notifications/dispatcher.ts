@@ -305,7 +305,7 @@ async function checkins(){
  if(lost.fresh.length||lost.done.length)await db("checkin",{p:{op:"release",...lost}});
  return {fresh:fresh.length,done:done.length,released:lost.fresh.length+lost.done.length};
 }
-// Las fotos de asistencia se borran a los 7 meses: ya pasó el plazo de cualquier reclamación.
+// Las fotos de asistencia se borran a los 180 días, el plazo de PayPal para reclamar. Se llama solo tras leer bien las reclamaciones: la base conserva las que tienen una abierta.
 async function purgePhotos(){
  const call=async p=>{const key=env("SUPABASE_SERVICE_ROLE_KEY"),r=await fetch(root+"/rest/v1/rpc/beditour_trip_photo",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({p}),signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error("rpc");return r.json()};
  const ids=await call({op:"old"});if(!ids?.length)return;
@@ -313,7 +313,6 @@ async function purgePhotos(){
  if(r.ok)await call({op:"purged",ids});
 }
 async function closeCheckins(){
- await purgePhotos().catch(()=>{});
  const x=await db("checkin",{p:{op:"today"}});
  return {sent:await tellOwner(status(x.day,x.rows,true))};
 }
@@ -335,6 +334,7 @@ async function disputes(){
   if(x&&s.status!=="RESOLVED")await sendPdf(token,chat,x);
   sent++;
  }
+ await purgePhotos().catch(()=>{});
  return {sent};
 }
 // Cobra o suelta los pagos retenidos ya decididos; la función de cobro lee la decisión en la base.

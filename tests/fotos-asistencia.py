@@ -7,6 +7,7 @@ create function auth.role() returns text language sql as $$select coalesce(nulli
 create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);create table storage.objects(bucket_id text,name text,metadata jsonb);
 create table public.beditour_reservations(id uuid primary key default gen_random_uuid(),reference text default 'BED-'||upper(substr(replace(gen_random_uuid()::text,'-',''),1,12)),customer_name text,excursion text,excursion_date date,whatsapp text,whatsapp_opt_in_at timestamptz,email text,notice_lang text default 'es',group_size int,passenger_count int default 2,pickup text,created_at timestamptz default now());
 create view bt_notify.orders as select id,reference,customer_name,excursion,excursion_date,'confirmed'::text stage from public.beditour_reservations;
+create table bt_notify.disputes(id text,booking uuid,status text,seen timestamptz default now());
 create table bt_notify.contact(booking uuid,meeting text);
 create table bt_notify.checkins(booking uuid references public.beditour_reservations,day date,link uuid default gen_random_uuid(),created timestamptz default now(),told timestamptz,noticed timestamptz,confirmed timestamptz,lat float8,lng float8,accuracy int,ip text,agent text,lang text,statement text,primary key(booking,day));
 create function bt_notify.checkin_today() returns date language sql stable as $$select (now() at time zone 'America/Santo_Domingo')::date$$;
@@ -51,7 +52,10 @@ begin
  a:=public.beditour_trip_photo(jsonb_build_object('op','guide','guide',g));assert not (a->>'open')::boolean and a->'rows'='[]','vencido no enseña nombres';
  assert public.beditour_trip_photo(jsonb_build_object('op','check','guide',g,'who',jsonb_build_array(ra))) is null,'vencido no sube';
  assert public.beditour_trip_photo(jsonb_build_object('op','guide','guide',gen_random_uuid())) is null,'enlace ajeno';
- update bt_notify.trip_photos set taken=now()-interval '211 days' where id=k;assert public.beditour_trip_photo('{"op":"old"}')=jsonb_build_array(k),'caducan';
+ update bt_notify.trip_photos set day=d-180 where id=k;assert public.beditour_trip_photo('{"op":"old"}')='[]','día 180: se conserva';
+ update bt_notify.trip_photos set day=d-181 where id=k;insert into bt_notify.disputes values('X',ana,'UNDER_REVIEW');assert public.beditour_trip_photo('{"op":"old"}')='[]','reclamación abierta: se conserva';
+ update bt_notify.disputes set status='RESOLVED';assert public.beditour_trip_photo('{"op":"old"}')='[]','recién cerrada: se conserva';
+ update bt_notify.disputes set seen=now()-interval '31 days';assert public.beditour_trip_photo('{"op":"old"}')=jsonb_build_array(k),'caducan';
  perform public.beditour_trip_photo(jsonb_build_object('op','purged','ids',jsonb_build_array(k)));assert public.beditour_trip_photo('{"op":"old"}')='[]','borradas';
  assert not has_function_privilege('anon','public.beditour_trip_photo(jsonb)','execute') and not (select public from storage.buckets),'privado';
  begin perform set_config('t.role','anon',true);perform public.beditour_trip_photo('{"op":"old"}');raise 'abierta';exception when insufficient_privilege then null;end;
@@ -61,6 +65,6 @@ B=next(p for p in sorted(pathlib.Path('/usr/lib/postgresql').glob('*/bin'),rever
 run=lambda *a,**k:subprocess.run(['runuser','-u','postgres','--',*map(str,a)],cwd='/tmp',capture_output=True,text=True,**k)
 try:
  run(B/'initdb','-D',d+'/d','-A','trust','--no-sync');run(B/'pg_ctl','-D',d+'/d','-o',f"-k {d} -c listen_addresses=''",'-w','-l',d+'/log','start')
- r=run(B/'psql','-h',d,'-U','postgres','-v','ON_ERROR_STOP=1','-q',input=BASE+M+T);assert r.returncode==0,r.stderr
+ r=run(B/'psql','-h',d,'-U','postgres','-v','ON_ERROR_STOP=1','-q',input=BASE+M+(R/'supabase/migrations/20261229180000_beditours_fotos_180_dias.sql').read_text()+T);assert r.returncode==0,r.stderr
 finally:run(B/'pg_ctl','-D',d+'/d','-m','immediate','stop');shutil.rmtree(d,ignore_errors=True)
 print('Fotos de asistencia: enlaces por excursión, selfie, foto del guía, vencimiento, borrado y permisos OK')
