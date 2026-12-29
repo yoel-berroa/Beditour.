@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-29 · Estadísticas de visitas (pedido del propietario): el origen (Google, redes, IA…) se conserva al pasar de página y al cambiar de idioma, sin guardar nada en el dispositivo (antes todo formulario abierto salía «directo»); una visita cuenta a los 3 segundos a la vista o al primer gesto, para dejar fuera robots; la portada que cambia de idioma cuenta una vez; y se miden también la apertura del formulario de delfines y la elección de ir por su cuenta. Las cifras propias pueden bajar desde hoy: no es comparable con días anteriores.
 - 2026-12-29 · Páginas en inglés de Isla Saona: la portada del video ya es la inglesa (se cargaba la española).
 - 2026-12-29 · Santo Domingo desde Punta Cana: video explicativo en inglés hecho (guion `ciudad_punta_cana_en`), mismos datos y escenas que el español; 23 de 28 frases exactas en la comprobación de voz y el resto se entiende. En la rama `videos-youtube`, con portada y subtítulos; aprobado por el propietario; se sube el 1 de enero y va en `/en/santo-domingo`.
 - 2026-12-29 · Comentarios: el largo del enlace se comprueba aparte (límite de Postgres).

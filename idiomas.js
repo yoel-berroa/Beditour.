@@ -15,7 +15,7 @@
     const target=supported.includes(chosen)?chosen:first;
     if(target&&target!=='es'){
       // Preserve campaign parameters and fragment. A manual ES choice persists before navigation.
-      location.replace('/'+target+'/'+location.search+location.hash);return;
+      location.replace('/'+target+'/'+location.search+(location.hash||window.btEntrada?.()||''));return;
     }
   }
   if(current!=='es'&&supported.includes(current)){
@@ -35,7 +35,7 @@
     // Keep the exact query and fragment, including the private payment reference, on the same origin.
     const u=new URL(link.href,location.origin);
     if(u.origin===location.origin){
-      u.search=location.search;u.hash=location.hash;link.href=u.href;
+      u.search=location.search;u.hash=location.hash||(link.hash.startsWith('#de=')?link.hash:'');link.href=u.href;
     }
   });
 })();

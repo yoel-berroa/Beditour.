@@ -42,6 +42,12 @@
  const api='https://hgiiutdstgqdorvdoyww.supabase.co/rest/v1/rpc/beditour_signal';
  const key='sb_publishable_PeOTc5L7tKs969yJ5WwDeg_BQxC4V1p';
  const lang=navigator.language.toLowerCase().slice(0,2);
+ // Al pasar de una página a otra de la web, el enlace lleva de dónde llegó la persona (#de=google) y aquí se borra. No se guarda nada en el dispositivo.
+ let origin='',landed=false;
+ try{
+   const m=/^#de=(google|bing|search|social|chatgpt|perplexity|claude|gemini|copilot|other|paid|direct)(\.v)?$/.exec(location.hash);
+   if(m){if(document.referrer&&new URL(document.referrer).hostname===location.hostname){origin=m[1];landed=!!m[2]}history.replaceState(history.state,'',location.pathname+location.search)}
+ }catch{}
  const channel=()=>{
    const tags=new URLSearchParams(location.search);
    if(['gclid','gbraid','wbraid','msclkid','dclid','gad_source'].some(k=>tags.has(k))||
@@ -52,7 +58,7 @@
    if(signed)return signed==='openai'?'chatgpt':signed;
    if(!document.referrer)return 'direct';
    const h=new URL(document.referrer).hostname.toLowerCase();
-   if(h===location.hostname)return 'direct';
+   if(h===location.hostname)return origin||'direct';
    const is=d=>h===d||h.endsWith('.'+d);
    if(is('chatgpt.com')||is('chat.openai.com'))return 'chatgpt';
    if(is('perplexity.ai'))return 'perplexity';
@@ -68,6 +74,7 @@
  const info={page,channel:channel(),lang:['es','en','fr','de','pt','it'].includes(lang)?lang:'other',mobile:matchMedia('(max-width:760px)').matches};
  // Una visita es una llegada desde fuera de la web; recargar o volver atrás solo suma una página vista.
  const arrival=()=>{
+   if(landed)return true;
    const nav=performance.getEntriesByType?.('navigation')[0]?.type;
    if(nav==='reload'||nav==='back_forward')return false;
    try{return !document.referrer||new URL(document.referrer).hostname!==location.hostname}catch{return true}
@@ -102,16 +109,31 @@
    try{fetch(api.replace(/beditour_signal$/,'beditour_hit'),{method:'POST',body:JSON.stringify({ev:{...info,event,...(once===undefined?{}:{first:once})}}),credentials:'omit',referrerPolicy:'no-referrer',
      headers:{apikey:key,'Content-Type':'application/json'},keepalive:true}).catch(()=>{})}catch{/* Never interrupt a booking. */}
  }
- hit(arrival()?'visit':'view');
+ // Se cuenta con la página a la vista tres segundos, o antes si la persona hace algo: deja fuera a los robots que solo la abren.
+ const entry=arrival()?'visit':'view';let clock=0,left=3000,from=0;
+ const enter=()=>{if(clock)clearTimeout(clock);clock=0;stop();hit(entry)};
+ const watchView=()=>{
+   if(document.visibilityState==='visible'){if(!clock){from=Date.now();clock=setTimeout(enter,left)}}
+   else if(clock){clearTimeout(clock);clock=0;left=Math.max(0,left-(Date.now()-from))}
+ };
+ // Si la portada cambia sola de idioma, la visita se cuenta una vez, en la página donde se queda (idiomas.js).
+ window.btEntrada=()=>counted.has('view')?'#de='+info.channel:'#de='+info.channel+(entry==='visit'?'.v':'');
+ const human=e=>{if(e.isTrusted)enter()},acts=['pointerdown','keydown','touchstart','wheel'];
+ function stop(){document.removeEventListener('visibilitychange',watchView);for(const a of acts)removeEventListener(a,human,true)}
+ document.addEventListener('visibilitychange',watchView);for(const a of acts)addEventListener(a,human,{capture:true,passive:true});watchView();
  document.addEventListener('click',e=>{
-   if(e.target.closest?.('#bt-start,#reserve'))hit('start');
+   const a=info.channel!=='direct'&&e.target.closest?.('a[href]');
+   if(a&&a.origin===location.origin&&!a.hash&&!a.hasAttribute('download')&&a.pathname!==location.pathname){
+     const old=a.getAttribute('href');a.hash='de='+info.channel;setTimeout(()=>a.setAttribute('href',old),0);
+   }
+   if(e.target.closest?.('#bt-start,#reserve,#df-start'))hit('start');
    if(e.target.closest?.('a[href^="https://wa.me/"]'))hit('contact');
  },true);
  // Hasta qué parte se llena el formulario: 1 hotel, 2 fecha y turno, 3 datos del cliente, 4 pago y envío.
  // Solo se envía el número de la parte, nunca el contenido.
  const partOf=el=>{
    const k=el.id||'',n=el.name||'';
-   if(/^(customer-pickup|bt-pickup|hotel|zone|q[0-4])$/.test(k))return 1;
+   if(/^(customer-pickup|bt-pickup|hotel|zone|q[0-4])$/.test(k)||n==='bf-how')return 1;
    if(/^(booking-date|bt-date|day|date)$/.test(k)||n==='turno'||n==='turn')return 2;
    if(/^(customer-(name|whatsapp|email|room|notes)|bt-(name|email|phone|room|count)|name|email|room)$/.test(k)||n==='found_via')return 3;
    if(n==='payment_method'||/^(bt-policy|method)$/.test(k))return 4;
@@ -206,7 +228,7 @@
    if(started)return;started=true;
    const step=(event,extra)=>ready.then(()=>send(event,extra));
    document.addEventListener('click',e=>{
-    if(e.target.closest('#bt-start,#reserve'))step('start');
+    if(e.target.closest('#bt-start,#reserve,#df-start'))step('start');
     if(e.target.closest('a[href^="https://wa.me/"]'))step('contact');
     if(e.target.closest('#guia-cta'))step('guide_click');
    },true);

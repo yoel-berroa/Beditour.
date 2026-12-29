@@ -11,12 +11,15 @@ with sync_playwright() as w:
   def mock(r):
    q=r.request;u=urlparse(q.url);H={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'}
    if u.hostname=='beditours.com':
-    f=root/((u.path[1:] or 'index')+('' if '.' in u.path else '.html'));return r.fulfill(path=f) if f.is_file() else r.fulfill(status=204)
+    q_=u.path[1:]+('index' if u.path.endswith('/') else '');f=root/(q_+('' if '.' in u.path else '.html'));return r.fulfill(path=f) if f.is_file() else r.fulfill(status=204)
    if not u.hostname.endswith('supabase.co'):return r.abort()
    if q.method=='POST' and u.path.endswith('beditour_hit'):hits.append(q.post_data_json['ev'])
    if q.method=='POST' and u.path.endswith('beditour_signal'):sig.append(1)
    return r.fulfill(json={},headers=H)
-  p.route('**/*',mock);return p,hits,sig
+  p.route('**/*',mock);ir,recarga=p.goto,p.reload
+  def gesto():p.wait_for_timeout(120);p.keyboard.press('Shift');p.wait_for_timeout(150)
+  p.goto=lambda u,mudo=False:(ir(u,wait_until='domcontentloaded'),None if mudo else gesto());p.reload=lambda:(recarga(),gesto())
+  return p,hits,sig
  p,h,s=session();p.goto('https://beditours.com/buggy');p.wait_for_timeout(300)
  assert [x['event'] for x in h]==['visit'] and not s,h
  assert set(h[0])=={'page','channel','lang','mobile','event','first'} and h[0]['mobile'] is True and h[0]['first'] is True
@@ -26,7 +29,7 @@ with sync_playwright() as w:
  assert set(h[-1])=={'page','channel','lang','mobile','event','first'} and p.locator('#bt-aviso').count()==0
  assert set(p.evaluate("JSON.parse(localStorage.getItem('beditours.hoy'))"))=={'d','s','e','v'}
  p.reload();p.wait_for_timeout(300);assert h[-1]['event']=='view' and h[-1]['first'] is False
- p.evaluate("location.href='/guia-preguntas-frecuentes'");p.wait_for_timeout(700);assert (h[-1]['event'],h[-1]['page'])==('view','/guia-preguntas-frecuentes'),h[-1]
+ p.evaluate("location.href='/guia-preguntas-frecuentes'");p.wait_for_timeout(700);p.keyboard.press('Shift');p.wait_for_timeout(200);assert (h[-1]['event'],h[-1]['page'])==('view','/guia-preguntas-frecuentes'),h[-1]
  p.goto('https://beditours.com/de/buggy');p.wait_for_timeout(300);assert h[-1]['page']=='/buggy' and h[-1]['lang']=='de',h[-1]
  # Misma persona, mismo día: repite; otro día u otra excursión: vuelve a contar.
  fire="document.querySelector('#bt-form').dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}))"
@@ -51,5 +54,22 @@ with sync_playwright() as w:
  assert p.locator('#bt-aviso').count()==0 and not h and p.evaluate("Object.keys(localStorage).filter(k=>/^beditours[.](hoy|marca|analitica)/.test(k))")==[]
  p,h,s=session('no');p.goto('https://beditours.com/buggy');p.wait_for_timeout(300);assert not h and not s
  p,h,s=session('yes');p.goto('https://beditours.com/buggy');p.wait_for_timeout(300);assert len(h)==1 and s
+ # Sin gestos se cuenta a los tres segundos, y un robot que solo abre la página no cuenta.
+ p,h,s=session();p.goto('https://beditours.com/buggy',True);p.wait_for_timeout(1500);assert not h;p.wait_for_timeout(2200);assert [x['event'] for x in h]==['visit'],h
+ # El origen se conserva al pasar de página, sin guardar nada, y la dirección queda limpia.
+ for zone in ['America/New_York','Europe/Madrid']:
+  p,h,s=session(zone=zone);p.set_default_timeout(8000)
+  try:p.goto('https://beditours.com/?utm_source=instagram&utm_medium=organic_social&utm_campaign=beditours_social')
+  except Exception:pass # la portada cambia sola a inglés
+  p.wait_for_timeout(600);p.keyboard.press('Shift');p.wait_for_timeout(200)
+  assert '/en/' in p.url and [(x['page'],x['event'],x['channel']) for x in h]==[('/','visit','social')],(p.url,h)
+  p.evaluate("document.querySelector('a[href*=\"isla-catalina\"]').click()");p.wait_for_url('**/isla-catalina*');p.wait_for_timeout(300);p.click('#bt-start');p.wait_for_timeout(200)
+  assert [(x['page'],x['event'],x['channel']) for x in h[-2:]]==[('/isla-catalina','view','social'),('/isla-catalina','start','social')],h
+  assert '#' not in p.url and p.evaluate("sessionStorage.length")==0,p.url
+ p,h,s=session();p.goto('https://beditours.com/isla-catalina#de=google');assert h[-1]['channel']=='direct','un enlace copiado no cambia el origen'
+ p,h,s=session();p.set_default_timeout(8000);p.set_extra_http_headers({});p.goto('https://beditours.com/en/buggy#de=google.v');assert h[-1]['channel']=='direct'
+ # Delfines: abrir el formulario también cuenta.
+ p,h,s=session();p.goto('https://beditours.com/delfines-funtastic-punta-cana');p.wait_for_timeout(500);n=p.locator('#df-start').count()
+ if n:p.evaluate("document.querySelector('#df-start').click()");p.wait_for_timeout(200);assert h[-1]['event']=='start',h
  b.close()
 print('Visitas anónimas: marca diaria, aviso europeo, sin identificadores, recarga, idiomas y rechazo OK')
