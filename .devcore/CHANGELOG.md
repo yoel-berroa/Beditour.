@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-28 · Polaris de noche: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/_TsJ_OCXNEk, con subtítulos) y en /polaris-de-noche-punta-cana.
 - 2026-12-28 · Full Access: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/BCPc6n4EAgY, con subtítulos) y en /bavaro-adventure-park-punta-cana.
 - 2026-12-28 · Sacred River y Jungle River: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/z1B0k-mUAfM, con subtítulos) y en /sacred-river-punta-cana.
 - 2026-12-28 · TikTok por Buffer (orden del propietario): función `tiktok`, tablas `bt_social.tiktok_*`, secreto `BUFFER_API_KEY` (vence en diciembre de 2027). Cuando un video o una foto sale en Instagram o Facebook, se manda una sola vez a TikTok; el Cron de avisos comprueba si salió y avisa por Telegram si no. Probado en borrador privado y borrado. Encendido por el propietario el 28-dic; se apaga con `update bt_social.tiktok_config set activo=false where id=1`. Primer video: 30-dic, 4:00 p. m. Prueba: `tests/tiktok.mjs`.
