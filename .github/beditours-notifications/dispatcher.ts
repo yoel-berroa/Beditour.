@@ -8,7 +8,7 @@ import {channelReport} from "./canales.ts";
 import {guideNotice} from "./guia.ts";
 import {rivalReport} from "./competencia.ts";
 import {receiptMail,receiptCopy,receiptTelegram,cashButton} from "./recibo.ts";
-import {collect} from "./busquedas.ts";
+import {collect,excursions} from "./busquedas.ts";
 import {pick,messages} from "./maps.ts";
 import {balanceTelegram,balanceMail} from "./saldo.ts";
 import {readDisputes,disputeMessage,sendPdf} from "./disputas.ts";
@@ -360,7 +360,7 @@ async function work(job){
  if(job.kind==="guide")return sendGuide();
  if(job.kind==="rivals")return sendRivals();
  if(job.kind==="keywords"){
-  const {rows,...state}=await collect(env("BING_WEBMASTER_KEY"));
+  const {rows,...state}=await collect(env("BING_WEBMASTER_KEY"),undefined,undefined,await excursions());
   return {...state,saved:rows.length?await db("keywords",{p_rows:rows}):0};
  }
  if(job.kind==="reviews")return askReviews();

@@ -25,10 +25,22 @@ export function classify(q:string){
  const topic=topics.find(([,r])=>r.test(s))?.[0]||"punta-cana";
  return ["saona","samana","catalina","bayahibe"].includes(topic)||intent.test(s)?topic:null;
 }
-export async function collect(key:string,now=Date.now(),fetcher:typeof fetch=fetch){
+// Excursiones publicadas, sacadas solas de la web (scripts/seo/excursiones.json): una nueva se busca desde el lunes siguiente.
+export type Excursion={page:string,frase:string};
+export async function excursions(fetcher:typeof fetch=fetch):Promise<Excursion[]>{
+ try{
+  const r=await fetcher("https://raw.githubusercontent.com/yoel-berroa/Beditour./main/scripts/seo/excursiones.json",{signal:AbortSignal.timeout(5000)}),l=r.ok?await r.json():[];
+  return (Array.isArray(l)?l:[]).filter((x:any)=>/^\/[a-z0-9-]{3,90}$/.test(x?.page)&&/^[a-z0-9 ]{4,90}$/.test(x?.frase)).slice(0,80);
+ }catch{return []}
+}
+const common=/^(punta|cana|bavaro|bayahibe|santo|domingo|excursion|desde|privad[oa]|vip|de|la|el|en|a|noche)$/;
+// Actividad nueva que aún no tiene tema propio: se reconoce por las palabras de su página.
+const own=(q:string,list:Excursion[])=>{const w=plain(q).split(" ");if(!classify(q+" tour"))return null;return list.find(x=>{const k=x.frase.split(" ").filter(z=>!common.test(z));return k.length>0&&k.every(z=>w.includes(z))})?.page.slice(1,31)||null};
+export async function collect(key:string,now=Date.now(),fetcher:typeof fetch=fetch,list:Excursion[]=[]){
  if(!key)return {missing:true,rows:[]};
  const day=(n:number)=>new Date(now-n*86400000).toISOString().slice(0,10);
- const jobs=markets.flatMap(([country,language,list])=>list.map(q=>({country,language,q}))),found=new Map<string,any>();
+ const jobs=markets.flatMap(([country,language,seeds])=>seeds.map(q=>({country,language,q}))),found=new Map<string,any>();
+ const have=new Set([...es,...en].map(plain));for(const x of list)if(!have.has(plain(x.frase)))jobs.push({country:"es",language:"es-ES",q:x.frase});
  let ok=0,failed=0,code:string|null=null;const start=Date.now();
  const one=async({country,language,q}:any)=>{
   try{
@@ -37,7 +49,7 @@ export async function collect(key:string,now=Date.now(),fetcher:typeof fetch=fet
    if(!r.ok||!Array.isArray(body?.d)){failed++;code=/^\d{1,3}$/.test(String(body?.ErrorCode))?"bing_"+body.ErrorCode:"http_"+r.status;return}
    ok++;
    for(const x of body.d){
-    const topic=typeof x?.Query==="string"?classify(x.Query):null,n=Number(x?.Impressions),broad=Number(x?.BroadImpressions);
+    const topic=typeof x?.Query==="string"?classify(x.Query)||own(x.Query,list):null,n=Number(x?.Impressions),broad=Number(x?.BroadImpressions);
     if(!topic||!Number.isFinite(n)||n<=0)continue;
     const query=x.Query.trim().toLowerCase(),id=country+"|"+query;
     if((found.get(id)?.impressions||0)<n)found.set(id,{query,country,lang:language.slice(0,2),topic,impressions:Math.round(n),broad:Number.isFinite(broad)?Math.round(broad):null});

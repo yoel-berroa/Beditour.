@@ -55,8 +55,11 @@ for name in [p.lstrip('/') for p in private]:
  assert 'noindex' in h and '/medicion.js' not in h
 routes_literal=re.search(r'const routes=(\[.*?\]);',Path('supabase/functions/growth-cycle/controller.ts').read_text())[1]
 if '...excursionPages' in routes_literal:
- excursion_literal=re.search(r'const excursionPages=(\[.*?\]);',Path('supabase/functions/growth-cycle/optimizer.ts').read_text())[1]
+ excursion_literal=re.search(r'const respaldo=(\[.*?\]);',Path('supabase/functions/growth-cycle/optimizer.ts').read_text())[1]
  routes_literal=routes_literal.replace('...excursionPages',excursion_literal[1:-1])
+# Toda excursión con reserva está en la lista del SEO; una nueva entra sola con scripts/i18n/build.py.
+sys.path.insert(0,'scripts/seo');import excursiones
+assert sorted(json.loads(excursion_literal))==['/'+x for x in excursiones.paginas()]==[x['page'] for x in json.loads(excursiones.F.read_text())],'Falta ejecutar scripts/i18n/build.py: lista de excursiones del SEO'
 # Los precios para buscadores deben coincidir con los que ve el cliente.
 for name in ['isla-saona','isla-saona-desde-santo-domingo','isla-saona-desde-bayahibe','isla-catalina-desde-bayahibe','isla-catalina-desde-santo-domingo','saona-vip-desde-bayahibe','saona-vip-desde-santo-domingo','santo-domingo-desde-bayahibe','samana-desde-bayahibe','saona-vip-4-playas','isla-catalina','santo-domingo','samana','buggy','jet-ski-punta-cana','buggy-vip-punta-cana','polaris-punta-cana','zip-line-punta-cana','paseo-a-caballo-punta-cana','sacred-river-punta-cana','polaris-de-noche-punta-cana','sacred-river-de-noche-punta-cana','catamaran-privado-punta-cana','bavaro-adventure-park-punta-cana','lancha-privada','barco-privado','delfines-punta-cana','delfines-funtastic-punta-cana','delfines-explorer-punta-cana','delfines-royal-excellence-punta-cana']:
  for prefix in ['/',*('/'+l+'/' for l in langs[1:])]:

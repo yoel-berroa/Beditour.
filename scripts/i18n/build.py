@@ -3,7 +3,7 @@ Requires Python 3 and lxml; runtime is static, with no translation service or fe
 Run from any directory: python scripts/i18n/build.py
 """
 from pathlib import Path
-import re,json,html as esc
+import re,sys,json,html as esc
 from urllib.parse import quote,unquote,urlsplit,urlunsplit
 from lxml import html
 from xml.etree import ElementTree as XML
@@ -296,6 +296,9 @@ def main():
  pay=h[h.index('/pago\n'):]
  h+='\n# bt-i18n-payment:start\n'+''.join(pay.replace('/pago','/'+l+'/pago')+'\n' for l in LANGS[1:])+'# bt-i18n-payment:end\n'
  p.write_text(h)
+ sys.path.insert(0,str(ROOT/'scripts/seo'));import excursiones
+ nuevas=excursiones.actualizar()
+ if nuevas:print('Excursiones nuevas en el SEO:',', '.join(x['page'] for x in nuevas))
  print(f'{len(PUBLIC)*len(LANGS)} public pages, {len(LANGS)} private payment routes, localized booking scripts.')
  print('Untranslated nonempty strings requiring review:',len(all_missing))
  for k,v in sorted(all_missing.items()):print(repr(k),','.join(sorted(v)))

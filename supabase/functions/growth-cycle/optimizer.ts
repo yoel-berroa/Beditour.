@@ -3,7 +3,17 @@
 type Row=Record<string,any>;
 const root="https://beditours.com";
 const langs=["en","fr","pt","it","de"];
-export const excursionPages=["/isla-saona","/isla-saona-desde-santo-domingo","/isla-saona-desde-bayahibe","/isla-catalina-desde-bayahibe","/isla-catalina-desde-santo-domingo","/saona-vip-desde-bayahibe","/saona-vip-desde-santo-domingo","/santo-domingo-desde-bayahibe","/samana-desde-bayahibe","/saona-vip-4-playas","/isla-catalina","/santo-domingo","/samana","/buggy","/jet-ski-punta-cana","/buggy-vip-punta-cana","/polaris-punta-cana","/zip-line-punta-cana","/paseo-a-caballo-punta-cana","/sacred-river-punta-cana","/polaris-de-noche-punta-cana","/sacred-river-de-noche-punta-cana","/catamaran-privado-punta-cana","/bavaro-adventure-park-punta-cana","/delfines-punta-cana","/delfines-funtastic-punta-cana","/delfines-explorer-punta-cana","/delfines-royal-excellence-punta-cana","/lancha-privada","/barco-privado"];
+// La lista sale sola de las páginas con reserva (scripts/seo/excursiones.py). En producción se lee la del repositorio, para que una excursión nueva entre sin volver a desplegar; esta copia, que renueva build.py, es el respaldo.
+const respaldo=["/barco-privado","/bavaro-adventure-park-punta-cana","/buggy","/buggy-vip-punta-cana","/catamaran-privado-punta-cana","/delfines-explorer-punta-cana","/delfines-funtastic-punta-cana","/delfines-punta-cana","/delfines-royal-excellence-punta-cana","/isla-catalina","/isla-catalina-desde-bayahibe","/isla-catalina-desde-santo-domingo","/isla-saona","/isla-saona-desde-bayahibe","/isla-saona-desde-santo-domingo","/jet-ski-punta-cana","/lancha-privada","/paseo-a-caballo-punta-cana","/polaris-de-noche-punta-cana","/polaris-punta-cana","/sacred-river-de-noche-punta-cana","/sacred-river-punta-cana","/samana","/samana-desde-bayahibe","/santo-domingo","/santo-domingo-desde-bayahibe","/saona-vip-4-playas","/saona-vip-desde-bayahibe","/saona-vip-desde-santo-domingo","/zip-line-punta-cana"];
+async function vigentes(){
+ try{
+  if(!(globalThis as any).Deno?.env?.get("SUPABASE_URL")?.includes("hgiiutdstgqdorvdoyww"))return respaldo;
+  const r=await fetch("https://raw.githubusercontent.com/yoel-berroa/Beditour./main/scripts/seo/excursiones.json",{signal:AbortSignal.timeout(4000)}),l=r.ok?await r.json():[];
+  const p=[...new Set((Array.isArray(l)?l:[]).map((x:any)=>x?.page).filter((x:any)=>typeof x==="string"&&/^\/[a-z0-9]+(-[a-z0-9]+)*$/.test(x)&&x.length<=90))] as string[];
+  return p.length>=20&&p.length<=80?p:respaldo;
+ }catch{return respaldo}
+}
+export const excursionPages:string[]=await vigentes();
 export const priorityPages=excursionPages.flatMap(p=>[p,...langs.map(l=>"/"+l+p)]);
 export const excursionRegex="^https://beditours[.]com/(en/|fr/|pt/|it/|de/)?("+excursionPages.map(p=>p.slice(1)).join("|")+")$";
 export const base=(p:string)=>p.replace(/^\/(en|fr|pt|it|de)(?=\/)/,"");

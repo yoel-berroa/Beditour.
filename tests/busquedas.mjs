@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {collect,classify,markets} from "../.github/beditours-notifications/busquedas.ts";
+import {collect,classify,markets,excursions} from "../.github/beditours-notifications/busquedas.ts";
 assert.equal(classify("Isla Saona excursion"),"saona");assert.equal(classify("whale watching samana"),"samana");assert.equal(classify("things to do in Punta Cana"),"punta-cana");
 assert.equal(classify("qué ver en santo domingo"),"santo-domingo");assert.equal(classify("buggy macao beach"),"buggy");
 for(const [q,t] of [["jet ski punta cana","jet-ski"],["renta de moto acuática punta cana","jet-ski"],["zip line punta cana","adventure-park"],["paseo a caballo punta cana","adventure-park"],["polaris tour punta cana","adventure-park"]])assert.equal(classify(q),t,q);
@@ -13,4 +13,9 @@ assert.equal(urls.length,total);assert.equal(good.ok,total);assert.equal(good.ro
 assert(urls.every(u=>u.host==="ssl.bing.com"&&u.searchParams.get("startDate")==="2026-09-21"&&u.searchParams.get("endDate")==="2026-12-20"));
 let n=0;const bad=await collect("QA",Date.now(),async()=>{n++;return Response.json({ErrorCode:3,Message:"InvalidApiKey"},{status:400})});
 assert(n===5&&bad.code==="bing_3"&&!bad.rows.length&&!JSON.stringify(bad).includes("QA"));
+// Una excursión nueva entra sola: se busca su frase y se reconoce su tema aunque sea una actividad desconocida.
+const nueva=[{page:"/globo-punta-cana",frase:"globo punta cana"},{page:"/jet-ski-punta-cana",frase:"jet ski punta cana"}],vistas=[];
+const con=await collect("QA",Date.now(),async u=>{const q=new URL(u).searchParams.get("q");vistas.push(q);return Response.json({d:[{Query:"paseo en globo punta cana",Impressions:5},{Query:"globo punta cana hotel",Impressions:9}]})},nueva);
+assert(vistas.length===total+1&&vistas.includes("globo punta cana")&&con.rows.every(r=>r.topic==="globo-punta-cana"&&r.query==="paseo en globo punta cana"));
+assert.deepEqual(await excursions(async()=>Response.json([{page:"/globo-punta-cana",frase:"globo punta cana"},{page:"/x y",frase:"<b>"}])),[nueva[0]]);assert.deepEqual(await excursions(async()=>{throw Error()}),[]);
 console.log("Búsquedas de turistas: relevancia, mercados, límites, clave ausente o rechazada OK");

@@ -261,6 +261,8 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/salidas/video.py` — Pone en su página el video explicativo (español) de una excursión, cuando ya está en YouTube.
 - `scripts/salidas/videos-delfines.json`
 - `scripts/salidas/videos-rutas.json`
+- `scripts/seo/excursiones.json`
+- `scripts/seo/excursiones.py` — Lista de excursiones para el SEO, siempre al día (propietario, 29-dic-2026)
 
 ## Tareas automáticas de GitHub
 

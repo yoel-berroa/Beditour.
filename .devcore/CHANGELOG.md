@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-29 · Una excursión nueva entra sola en el SEO (orden del propietario): `scripts/seo/excursiones.py` saca la lista de las páginas con reserva en cada build, y la usan el ciclo de SEO, las búsquedas de los lunes, el estudio de los martes y las estadísticas. `tests/catalog.py` falla si la lista no está al día.
 - 2026-12-29 · SEO y competencia (orden del propietario): el jet ski y las actividades del parque entran en las palabras que se consultan cada lunes en Bing y en el estudio de los martes, con tres búsquedas por turno para que ninguna excursión quede fuera.
 - 2026-12-29 · Estadísticas de visitas (pedido del propietario): el origen (Google, redes, IA…) se conserva al pasar de página y al cambiar de idioma, sin guardar nada en el dispositivo (antes todo formulario abierto salía «directo»); una visita cuenta a los 3 segundos a la vista o al primer gesto, para dejar fuera robots; la portada que cambia de idioma cuenta una vez; y se miden también la apertura del formulario de delfines y la elección de ir por su cuenta. Las cifras propias pueden bajar desde hoy: no es comparable con días anteriores.
 - 2026-12-29 · Páginas en inglés de Isla Saona: la portada del video ya es la inglesa (se cargaba la española).
