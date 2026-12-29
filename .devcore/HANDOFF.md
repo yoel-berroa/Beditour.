@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T08:48:00-04:00
+- Fecha: 2026-12-29T08:51:33-04:00
 - Rama: main
-- Último commit base verificado: `d85946c406264f1dbdb62dede60e4dfd9c272903` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `252f84150817a6329a9e959007ace127414ee639` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: Fotos de asistencia como prueba para PayPal (orden del propietario): el cliente se toma una selfie al terminar su check-in en `/confirmar` y el guía sube la foto del grupo en `/foto`, con un enlace privado por excursión y día que el propietario le manda desde Telegram; el guía marca quién sale. Telegram enseña los tres pasos de cada reserva (check-in, selfie, foto del guía) y cuál falta. Las dos fotos entran en el PDF de la prueba. Carpeta privada `beditours-pruebas`; se borran a los 7 meses. La selfie nunca bloquea el check-in. Aviso corto en los formularios, en seis idiomas. Pruebas: `tests/fotos-asistencia.py`, `tests/verificacion.mjs`.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/disputas.ts, .github/beditours-notifications/verificacion.ts, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, confirmar.html, confirmar.js, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, … y 182 más
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/INDICE.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/disputas.ts, .github/beditours-notifications/verificacion.ts, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, confirmar.html, … y 187 más
 - Avances anteriores: Página `/hoy` para el enlace del perfil de Instagram y TikTok (`/hoy?r=tiktok`); Facebook no la usa, su botón ya lleva a la excursión (propietario). Arriba, lo… | Resumen de redes por Telegram cada lunes a las 9:00 (pedido por el propietario): vistas por red, lo mejor, visitas a la web, reservas y qué excursiones saldrán… | Las redes aprenden de sus resultados (orden del propietario): cada semana `bt_social.aprender()` compara cada excursión con lo esperado (vistas y reacciones, v…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
