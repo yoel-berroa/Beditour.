@@ -17851,6 +17851,76 @@
       "pt": "No dia do passeio, pediremos uma foto para confirmar sua presença e o guia tirará outra do grupo. Elas ficam privadas, como comprovante.",
       "it": "Il giorno dell’escursione ti chiederemo una foto per confermare la tua presenza e la guida ne scatterà una del gruppo. Restano private, come prova del servizio.",
       "de": "Am Tag des Ausflugs bitten wir Sie um ein Foto als Teilnahmebestätigung, und der Guide macht eines von der Gruppe. Beide bleiben privat und dienen als Nachweis."
+    },
+    "Lancha privada a Saona o Catalina desde Punta Cana | Beditours": {
+      "en": "Private Saona or Catalina Island tour from Punta Cana | Beditours",
+      "fr": "Excursion privée à Saona ou Catalina depuis Punta Cana | Beditours",
+      "pt": "Lancha privada para Saona ou Catalina saindo de Punta Cana | Beditours",
+      "it": "Escursione privata a Saona o Catalina da Punta Cana | Beditours",
+      "de": "Privater Ausflug nach Saona oder Catalina ab Punta Cana | Beditours"
+    },
+    "Lancha privada para grupos de 2 a 16 personas, con recogida en tu hotel de Punta Cana y embarque en Bayahíbe. Almuerzo, bebidas y snorkeling incluidos.": {
+      "en": "Private speedboat for groups of 2 to 16, with pickup at your Punta Cana hotel and boarding in Bayahíbe. Lunch, drinks and snorkeling included.",
+      "fr": "Bateau rapide privé pour groupes de 2 à 16 personnes, prise en charge à votre hôtel de Punta Cana et embarquement à Bayahíbe. Déjeuner, boissons et snorkeling inclus.",
+      "pt": "Lancha privada para grupos de 2 a 16 pessoas, com busca no seu hotel em Punta Cana e embarque em Bayahíbe. Almoço, bebidas e snorkel incluídos.",
+      "it": "Motoscafo privato per gruppi da 2 a 16 persone, con prelievo nel tuo hotel di Punta Cana e imbarco a Bayahíbe. Pranzo, bevande e snorkeling inclusi.",
+      "de": "Privates Schnellboot für Gruppen von 2 bis 16 Personen, mit Abholung an Ihrem Hotel in Punta Cana und Einschiffung in Bayahíbe. Mittagessen, Getränke und Schnorcheln inklusive."
+    },
+    "¿Cuántas personas caben en el catamarán privado?": {
+      "en": "How many people can go on the private catamaran?",
+      "fr": "Combien de personnes peuvent monter à bord du catamaran privé ?",
+      "pt": "Quantas pessoas cabem no catamarã privado?",
+      "it": "Quante persone possono salire sul catamarano privato?",
+      "de": "Wie viele Personen passen auf den privaten Katamaran?"
+    },
+    "De 15 a 70 personas por reserva. El catamarán va solo con tu grupo.": {
+      "en": "From 15 to 70 people per booking. The catamaran is just for your group.",
+      "fr": "De 15 à 70 personnes par réservation. Le catamaran est réservé à votre groupe.",
+      "pt": "De 15 a 70 pessoas por reserva. O catamarã vai só com o seu grupo.",
+      "it": "Da 15 a 70 persone per prenotazione. Il catamarano è solo per il tuo gruppo.",
+      "de": "15 bis 70 Personen pro Buchung. Der Katamaran fährt nur mit Ihrer Gruppe."
+    },
+    "¿Cuánto dura el paseo y qué cambia con el Premium?": {
+      "en": "How long is the cruise, and what does Premium add?",
+      "fr": "Combien de temps dure la sortie et qu’apporte la formule Premium ?",
+      "pt": "Quanto dura o passeio e o que muda no Premium?",
+      "it": "Quanto dura la gita e cosa cambia con il Premium?",
+      "de": "Wie lange dauert die Fahrt und was bietet Premium zusätzlich?"
+    },
+    "El Regular navega 3 horas, con barra libre de bebidas nacionales, nachos y salsas. El Premium navega 4 horas y mejora la barra libre y los aperitivos; también lleva foto de grupo y brindis con vino espumoso. Los dos salen por la mañana.": {
+      "en": "Regular sails for 3 hours, with an open bar of local drinks, nachos and dips. Premium sails for 4 hours with a better open bar and appetizers, plus a group photo and a sparkling wine toast. Both leave in the morning.",
+      "fr": "La formule Regular navigue 3 heures, avec open bar de boissons locales, nachos et sauces. La Premium navigue 4 heures, avec un open bar et des apéritifs de qualité supérieure, une photo de groupe et un toast au vin pétillant. Les deux partent le matin.",
+      "pt": "O Regular navega 3 horas, com open bar de bebidas nacionais, nachos e molhos. O Premium navega 4 horas, com open bar e aperitivos melhores, foto do grupo e brinde com espumante. Os dois saem de manhã.",
+      "it": "Il Regular naviga 3 ore, con open bar di bevande locali, nachos e salse. Il Premium naviga 4 ore, con open bar e stuzzichini di livello superiore, foto di gruppo e brindisi con spumante. Entrambi partono al mattino.",
+      "de": "Regular fährt 3 Stunden, mit Open Bar mit einheimischen Getränken, Nachos und Dips. Premium fährt 4 Stunden, mit hochwertigerer Open Bar und besseren Häppchen, Gruppenfoto und Anstoßen mit Sekt. Beide starten am Vormittag."
+    },
+    "¿El equipo de snorkel está incluido?": {
+      "en": "Is snorkel gear included?",
+      "fr": "L’équipement de snorkeling est-il inclus ?",
+      "pt": "O equipamento de snorkel está incluído?",
+      "it": "L’attrezzatura da snorkeling è inclusa?",
+      "de": "Ist die Schnorchelausrüstung inklusive?"
+    },
+    "Sí, en el Regular y en el Premium. Antes de empezar te entregan el material y te explican las normas de seguridad.": {
+      "en": "Yes, with both Regular and Premium. Before you start, the crew hands out the gear and explains the safety rules.",
+      "fr": "Oui, en Regular comme en Premium. Avant de commencer, l’équipe vous remet le matériel et vous explique les règles de sécurité.",
+      "pt": "Sim, no Regular e no Premium. Antes de começar, a equipe entrega o material e explica as normas de segurança.",
+      "it": "Sì, sia nel Regular sia nel Premium. Prima di iniziare lo staff consegna il materiale e spiega le norme di sicurezza.",
+      "de": "Ja, bei Regular und Premium. Vor dem Start gibt Ihnen das Team die Ausrüstung und erklärt die Sicherheitsregeln."
+    },
+    "¿Qué llevo al catamarán?": {
+      "en": "What should I bring on the catamaran?",
+      "fr": "Que faut-il apporter sur le catamaran ?",
+      "pt": "O que levar para o catamarã?",
+      "it": "Cosa porto sul catamarano?",
+      "de": "Was nehme ich auf den Katamaran mit?"
+    },
+    "Traje de baño, toalla, protector solar, ropa ligera y calzado para el agua. Lleva también efectivo o tarjeta para fotografías, propinas y casilleros.": {
+      "en": "Swimwear, a towel, sunscreen, light clothes and water shoes. Also bring cash or a card for photos, tips and lockers.",
+      "fr": "Un maillot de bain, une serviette, de la crème solaire, des vêtements légers et des chaussures d’eau. Prévoyez aussi des espèces ou une carte pour les photos, les pourboires et les casiers.",
+      "pt": "Roupa de banho, toalha, protetor solar, roupa leve e calçado para água. Leve também dinheiro ou cartão para fotos, gorjetas e armários.",
+      "it": "Costume da bagno, asciugamano, crema solare, abiti leggeri e scarpe da acqua. Porta anche contanti o una carta per foto, mance e armadietti.",
+      "de": "Badekleidung, Handtuch, Sonnencreme, leichte Kleidung und Wasserschuhe. Nehmen Sie auch Bargeld oder eine Karte für Fotos, Trinkgeld und Schließfächer mit."
     }
   },
   "dynamic": {

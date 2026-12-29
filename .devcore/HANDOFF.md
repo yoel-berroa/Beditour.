@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T08:57:56-04:00
+- Fecha: 2026-12-29T15:22:05-04:00
 - Rama: main
-- Último commit base verificado: `f1f5fb29c4ac544e78606a003eee983702c48510` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Foto del guía por reserva (orden del propietario; antes por excursión): Telegram da un enlace por cliente, él lo manda al guía y el guía solo toma y sube la foto, sin lista ni marcas. La foto se pega sola a esa reserva.
+- Último commit base verificado: `0c30de14325bc7b0580855ab663c0f856c4a6bc5` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Competencia semanal: `/lancha-privada` con título y descripción nuevos («Lancha privada a Saona o Catalina desde Punta Cana») y `/catamaran-privado-punta-cana` con cuatro preguntas más (cuántos caben, duración y Premium, snorkel, qué llevar), con datos ya publicados y en seis idiomas. `/barco-privado` se deja igual para poder comparar. Falta medir el efecto en Google pasados 31 días.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/disputas.ts, .github/beditours-notifications/verificacion.ts, foto.html, foto.js, supabase/functions/excursion-checkin/index.ts, tests/fotos-asistencia.py, tests/verificacion.mjs, supabase/migrations/20261229190000_beditours_guia_por_reserva.sql
-- Avances anteriores: Las fotos de asistencia duran 180 días, el plazo de PayPal para reclamar (orden del propietario; antes 7 meses). Con una reclamación abierta, o cerrada hace me… | Fotos de asistencia como prueba para PayPal (orden del propietario): el cliente se toma una selfie al terminar su check-in en `/confirmar` y el guía sube la fo… | Página `/hoy` para el enlace del perfil de Instagram y TikTok (`/hoy?r=tiktok`); Facebook no la usa, su botón ya lleva a la excursión (propietario). Arriba, lo…
+- Archivos modificados: .devcore/CHANGELOG.md, catamaran-privado-punta-cana.html, de/catamaran-privado-punta-cana.html, de/lancha-privada.html, en/catamaran-privado-punta-cana.html, en/lancha-privada.html, fr/catamaran-privado-punta-cana.html, fr/lancha-privada.html, it/catamaran-privado-punta-cana.html, it/lancha-privada.html, lancha-privada.html, pt/catamaran-privado-punta-cana.html, pt/lancha-privada.html, scripts/i18n/translations.json, scripts/parque/crear.py
+- Avances anteriores: Foto del guía por reserva (orden del propietario; antes por excursión): Telegram da un enlace por cliente, él lo manda al guía y el guía solo toma y sube la fo… | Las fotos de asistencia duran 180 días, el plazo de PayPal para reclamar (orden del propietario; antes 7 meses). Con una reclamación abierta, o cerrada hace me… | Fotos de asistencia como prueba para PayPal (orden del propietario): el cliente se toma una selfie al terminar su check-in en `/confirmar` y el guía sube la fo…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
