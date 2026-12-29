@@ -256,6 +256,8 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/parque/crear.py` — Crea las nueve páginas de Bávaro Adventure Park (español) a partir de la ficha del jet ski.
 - `scripts/parque/fotos.json`
 - `scripts/parque/videos.py` — Pone el video explicativo de cada actividad en su página del parque, sin regenerar la página.
+- `scripts/pruebas/worker.js` — Sirve la rama «pruebas» con un seguro
+- `scripts/pruebas/wrangler.jsonc` — Web de pruebas del propietario
 - `scripts/revision_botones.py` — Revisión diaria de botones
 - `scripts/salidas/crear.py` — Crea las páginas por lugar de salida a partir de la ficha principal (español).
 - `scripts/salidas/delfines.py` — Crea la página de cada programa con delfines a partir de delfines-punta-cana.html (español).

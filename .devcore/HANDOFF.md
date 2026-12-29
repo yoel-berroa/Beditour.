@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T18:19:45-04:00
+- Fecha: 2026-12-29T18:40:33-04:00
 - Rama: main
-- Último commit base verificado: `d3daba872c6d71febfd21bcf4d3cb6a098c5e7d5` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `89081888650420cb4bf29e4d7278b9d25b5b2686` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: Samaná desde Punta Cana: video explicativo en inglés hecho (guion `samana_punta_cana_en`), mismos datos y escenas que el español. Aprobado por el propietario; se sube el 1 de enero y va en `/en/samana`.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, scripts/i18n/build.py, scripts/i18n/videos.json, scripts/video/explicativos/PENDIENTES.md
+- Archivos modificados: barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, de/isla-catalina-desde-bayahibe.html, … y 167 más
 - Avances anteriores: Bot, informe de visitas: si Cloudflare contesta vacío, se vuelve a preguntar hasta tres veces y, si sigue igual, lo dice en vez de «Sin visitas registradas». | SEO: la revisión ya no toma por error la ficha del video explicativo de una página (falsa alarma en Isla Saona desde el 27-dic, que dejaba sin renovar los dato… | Una excursión nueva entra sola en el SEO (orden del propietario): `scripts/seo/excursiones.py` saca la lista de las páginas con reserva en cada build, y la usa…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
