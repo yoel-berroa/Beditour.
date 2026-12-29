@@ -10,6 +10,8 @@
   pt:["Confirme seu passeio","Consultando sua reserva…","Quando já estiver conosco, toque no botão.","Sim, estou fazendo este passeio","Ao confirmar, guardamos a hora, sua conexão e dispositivo e, se você permitir, sua localização nesse momento, como registro de que fez o passeio.","Salvando sua confirmação…","Pronto! Você confirmou às {h}. Aproveite o passeio.","Você poderá confirmar no dia do passeio.","Esta confirmação não está mais disponível. Escreva no WhatsApp se precisar de ajuda.","Abra o link que recebeu por e-mail ou WhatsApp.","Não foi possível salvar. Verifique a conexão e toque de novo.","Se o telefone pedir a localização, toque em “Permitir”."],
   it:["Conferma la tua escursione","Controllo della prenotazione…","Quando sei con noi, tocca il pulsante.","Sì, sto facendo questa escursione","Confermando salviamo l’ora, la connessione e il dispositivo e, se lo consenti, la tua posizione in quel momento, come prova della tua partecipazione.","Salvataggio…","Fatto! Hai confermato alle {h}. Buona escursione.","Potrai confermare il giorno dell’escursione.","Questa conferma non è più disponibile. Scrivici su WhatsApp se hai bisogno.","Apri il link ricevuto via e-mail o WhatsApp.","Salvataggio non riuscito. Controlla la connessione e riprova.","Se il telefono chiede la posizione, tocca «Consenti»."],
   de:["Bestätigen Sie Ihren Ausflug","Buchung wird geprüft…","Tippen Sie auf die Schaltfläche, sobald Sie bei uns sind.","Ja, ich nehme an diesem Ausflug teil","Bei der Bestätigung speichern wir die Uhrzeit, Ihre Verbindung und Ihr Gerät sowie, wenn Sie es erlauben, Ihren Standort in diesem Moment als Nachweis Ihrer Teilnahme.","Wird gespeichert…","Fertig! Bestätigt um {h}. Viel Spaß beim Ausflug.","Sie können am Tag Ihres Ausflugs bestätigen.","Diese Bestätigung ist nicht mehr verfügbar. Schreiben Sie uns bei Bedarf per WhatsApp.","Öffnen Sie den Link aus der E-Mail oder WhatsApp.","Speichern fehlgeschlagen. Prüfen Sie die Verbindung und tippen Sie erneut.","Wenn Ihr Telefon nach dem Standort fragt, tippen Sie auf „Erlauben“."]};
+ // Selfie después del check-in: botón, aviso de privacidad, guardando, listo
+ const F={"es": ["📸 Tomarme la foto", "Falta un paso: una selfie donde se te vea, en el autobús o en el lugar de la excursión. La guardamos en privado y solo la usamos para comprobar tu asistencia, también si hay una reclamación de pago. Se borra a los 7 meses.", "Guardando tu foto…", "¡Listo! Check-in y foto guardados. Disfruta tu excursión."], "en": ["📸 Take my photo", "One step left: a selfie showing you, on the bus or at the excursion. We keep it private and only use it to verify your attendance, including if there is a payment dispute. It is deleted after 7 months.", "Saving your photo…", "All done! Check-in and photo saved. Enjoy your excursion."], "fr": ["📸 Prendre ma photo", "Dernière étape : un selfie où l’on vous voit, dans le bus ou sur place. Il reste privé et sert uniquement à vérifier votre présence, y compris en cas de litige de paiement. Il est supprimé après 7 mois.", "Enregistrement de la photo…", "C’est fait ! Présence et photo enregistrées. Bonne excursion."], "pt": ["📸 Tirar minha foto", "Falta um passo: uma selfie em que você apareça, no ônibus ou no local do passeio. Ela fica privada e só é usada para comprovar sua presença, inclusive em caso de disputa de pagamento. É apagada após 7 meses.", "Salvando sua foto…", "Pronto! Check-in e foto salvos. Aproveite o passeio."], "it": ["📸 Scattare la foto", "Manca un passo: un selfie in cui ti si veda, sul bus o sul posto. Resta privato e serve solo a verificare la tua presenza, anche in caso di contestazione del pagamento. Viene eliminato dopo 7 mesi.", "Salvataggio della foto…", "Fatto! Check-in e foto salvati. Buona escursione."], "de": ["📸 Foto aufnehmen", "Noch ein Schritt: ein Selfie, auf dem Sie zu sehen sind, im Bus oder am Ausflugsort. Es bleibt privat und dient nur als Nachweis Ihrer Teilnahme, auch bei einem Zahlungsstreit. Es wird nach 7 Monaten gelöscht.", "Foto wird gespeichert…", "Fertig! Check-in und Foto gespeichert. Viel Spaß beim Ausflug."]};
  const $=id=>document.getElementById(id),link=location.hash.slice(1),asked=new URLSearchParams(location.search).get("l");
  let lang=Object.hasOwn(T,asked||"")?asked:"es",w=T[lang];
  const button=$("confirm"),tell=s=>{$("message").textContent=s};
@@ -25,7 +27,9 @@
   $("trip").hidden=false;$("tour").textContent=d.tour;$("detail").textContent=[d.customer,(lang==="en"?new Date(d.date+"T12:00").toLocaleDateString("en-US",{year:"numeric",month:"short",day:"numeric"}):d.date.split("-").reverse().join("/")),d.reference].join(" · ");
   $("help").href="https://wa.me/18299772410?text="+encodeURIComponent("Beditours · "+d.reference);
   button.hidden=$("note").hidden=!d.open;
-  tell(d.confirmed?w[6].replace("{h}",()=>new Date(d.confirmed).toLocaleTimeString(lang,{timeZone:"America/Santo_Domingo",hour:"numeric",minute:"2-digit"})):d.open?w[2]:d.early?w[7]:w[8]);
+  // El check-in ya vale por sí solo; la foto es el segundo paso.
+  const f=F[lang],pide=d.camera&&!d.selfie;$("shoot").hidden=!pide;if(pide){$("shoot").textContent=f[0];$("note").textContent=f[1];$("note").hidden=false}
+  tell(d.confirmed&&d.selfie?f[3]:d.confirmed?w[6].replace("{h}",()=>new Date(d.confirmed).toLocaleTimeString(lang,{timeZone:"America/Santo_Domingo",hour:"numeric",minute:"2-digit"})):d.open?w[2]:d.early?w[7]:w[8]);
  }
  // La ubicación es opcional: sin permiso o sin señal se confirma igual.
  const place=()=>new Promise(done=>{
@@ -37,6 +41,21 @@
   if(button.disabled)return;button.disabled=true;tell(w[11]);
   try{const where=await place();tell(w[5]);show(await api({action:"confirm",lang,statement:w[3],...where}))}
   catch{tell(w[10])}finally{button.disabled=false}
+ };
+ async function shrink(file){
+  const url=URL.createObjectURL(file);
+  try{const img=new Image();img.src=url;await img.decode();
+   for(const [side,q] of [[1600,.82],[1200,.7]]){const k=Math.min(1,side/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    const b=await new Promise(done=>c.toBlob(done,"image/jpeg",q));if(b&&b.size<3500000)return b}
+   throw Error()}finally{URL.revokeObjectURL(url)}
+ }
+ $("shoot").onclick=()=>$("camera").click();
+ $("camera").onchange=async()=>{
+  const file=$("camera").files[0];$("camera").value="";if(!file||$("shoot").disabled)return;
+  $("shoot").disabled=true;tell(F[lang][2]);
+  try{const b=await shrink(file),r=await fetch(endpoint,{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"image/jpeg","x-link":link,"x-statement":encodeURIComponent(F[lang][1])},body:b,signal:AbortSignal.timeout(60000)});
+   if(!r.ok&&r.status!==404)throw Error();show(await api({action:"read"}))}
+  catch{tell(w[10])}finally{$("shoot").disabled=false}
  };
  words(lang);tell(w[1]);
  if(!/^[0-9a-f-]{36}$/i.test(link))tell(w[9]);

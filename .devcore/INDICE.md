@@ -34,6 +34,8 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `encuentro.js` — Cap Cana
 - `formulario.css` — Formulario de reserva por pasos
 - `formulario.js` — Primer paso del formulario
+- `foto.html` — Foto de la excursión | Beditours
+- `foto.js` — Página del guía
 - `guia-ballenas-samana-desde-punta-cana.html` — Ballenas en Samaná desde Punta Cana: fechas y plan | Beditours
 - `guia-buggy-o-polaris-en-punta-cana.html` — Buggy en Punta Cana: Macao, VIP o Polaris | Beditours
 - `guia-excursion-isla-saona-clasica-vip-o-privada.html` — Excursión a Isla Saona: clásica, VIP o privada | Beditours
@@ -134,7 +136,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `supabase/functions/booking-notices/index.ts` — The database posts an opaque one-use ticket after commit
 - `supabase/functions/create-reservation/index.ts` — Crea la reserva desde el formulario de la web
 - `supabase/functions/devcore-sync/index.ts` — Copia la memoria DEV CORE del repositorio público al panel y al bot después de cada cambio en main.
-- `supabase/functions/excursion-checkin/index.ts` — Página /confirmar
+- `supabase/functions/excursion-checkin/index.ts` — Páginas /confirmar (cliente
 - `supabase/functions/growth-cycle/analysis.ts` — Motor SEO: análisis
 - `supabase/functions/growth-cycle/controller.ts` — Autonomous hourly controller
 - `supabase/functions/growth-cycle/index.ts` — Motor SEO: ciclo de crecimiento
@@ -313,13 +315,13 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 
 ## Pruebas
 
-aviso-redes.py · aviso-redes.sql · avisos-rafaga.mjs · botones.py · busquedas.mjs · canales.mjs · catalog.py · chofer.mjs · como-nos-encontro.mjs · competencia.mjs · competencia.sql · control-browser.py · control-telegram.mjs · control-ui.mjs · deno-shim.mjs · devcore-sync.mjs · devcore-telegram.mjs · devcore-ui.mjs · devcore.py · dolphin-ui.py · dolphin.mjs · dolphin.sql · embudo.mjs · facebook-boton-video.sql · fecha.mjs · formulario.py · growth-controller.ts · growth-optimizer.ts · growth.sql · growth_ui.py · guia.mjs · guias_cola.py · guias_precios.py · hotel-autocomplete.mjs · hoy.py · ia.mjs · indice.py · jetski.mjs · jetski.sql · llaves.py · maps.mjs · panel-permisos.mjs · parque.mjs · parque.py · parque.sql · partes-formulario.sql · payments.mjs · privadas-telegram.mjs · recibo.mjs · recibo.sql · resenas.mjs · reservas.sql · revision-reservas.mjs · saldo.mjs · salidas-hotel.py · salidas.py · saona-seo.py · saona-vip-payment-e2e.mjs · saona-vip-quote.mjs · saona-vip.py · seguridad-audit.mjs · seguridad-fuzz.mjs · seo-ai-branding.py · social-boton.mjs · social-creative.mjs · social-delivery.mjs · social-telegram.mjs · social-video.mjs · social.mjs · studio-panel.mjs · studio-ui.py · tiktok.mjs · titular-bot.mjs · titular.mjs · titular.sql · ui.py · unicas.mjs · verificacion.mjs · verificacion.sql · videos_demanda.py · videos_fotos.py · visitas.py · youtube.mjs
+aviso-redes.py · aviso-redes.sql · avisos-rafaga.mjs · botones.py · busquedas.mjs · canales.mjs · catalog.py · chofer.mjs · como-nos-encontro.mjs · competencia.mjs · competencia.sql · control-browser.py · control-telegram.mjs · control-ui.mjs · deno-shim.mjs · devcore-sync.mjs · devcore-telegram.mjs · devcore-ui.mjs · devcore.py · dolphin-ui.py · dolphin.mjs · dolphin.sql · embudo.mjs · facebook-boton-video.sql · fecha.mjs · formulario.py · fotos-asistencia.py · growth-controller.ts · growth-optimizer.ts · growth.sql · growth_ui.py · guia.mjs · guias_cola.py · guias_precios.py · hotel-autocomplete.mjs · hoy.py · ia.mjs · indice.py · jetski.mjs · jetski.sql · llaves.py · maps.mjs · panel-permisos.mjs · parque.mjs · parque.py · parque.sql · partes-formulario.sql · payments.mjs · privadas-telegram.mjs · recibo.mjs · recibo.sql · resenas.mjs · reservas.sql · revision-reservas.mjs · saldo.mjs · salidas-hotel.py · salidas.py · saona-seo.py · saona-vip-payment-e2e.mjs · saona-vip-quote.mjs · saona-vip.py · seguridad-audit.mjs · seguridad-fuzz.mjs · seo-ai-branding.py · social-boton.mjs · social-creative.mjs · social-delivery.mjs · social-telegram.mjs · social-video.mjs · social.mjs · studio-panel.mjs · studio-ui.py · tiktok.mjs · titular-bot.mjs · titular.mjs · titular.sql · ui.py · unicas.mjs · verificacion.mjs · verificacion.sql · videos_demanda.py · videos_fotos.py · visitas.py · youtube.mjs
 
 ## Tablas de la base de datos
 
 - **beditour_private**: blocks, cutoffs, dolphin_rates, dolphin_routes, last_minutes, notifications, park_packages, recoveries, vessels
 - **bt_devcore**: snapshot
 - **bt_growth**: attribution, checkpoints, config, form_steps, google_keywords, gsc_links, hits, index_history, keywords, log, observations, pages, readings, rival_gaps, rival_reports, rivals, runs, sessions, tasks, usage
-- **bt_notify**: booking_checks, checkins, consents, disputes, guide_pulls, guide_reports, payer_checks, private_intents, rate_notices, reviews
+- **bt_notify**: booking_checks, checkins, consents, disputes, guide_links, guide_pulls, guide_reports, payer_checks, private_intents, rate_notices, reviews, trip_photo_bookings, trip_photos
 - **bt_social**: aprendizaje, audit, config, connections, creative_jobs, delivery_claims, drafts, editorial_config, editorial_topics, media, metrics, post_attribution, post_metrics, research_snapshots, runs, telegram_intents, tiktok_config, tiktok_posts, youtube_links, youtube_videos
 - **public**: beditour_balances

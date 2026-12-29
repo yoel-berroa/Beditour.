@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {checkinMail,checkinWhatsapp,checkinLink,morning,status,confirmed,proof,counts} from "../.github/beditours-notifications/verificacion.ts";
+import {checkinMail,checkinWhatsapp,checkinLink,morning,status,confirmed,proof,counts,steps,photoNote,guideButtons} from "../.github/beditours-notifications/verificacion.ts";
 const x={reference:"BED-AAAAAAAAAAAA",customer:"Ana <b>",tour:"Lancha privada",date:"2026-12-24",email:"qa@example.invalid",phone:"+1 809 555 0101",consent:true,mail:true,people:5,hotel:"Hotel Riu República",lang:"es",link:"11111111-1111-4111-8111-111111111111",confirmed:null,lat:null,lng:null};
 for(const lang of ["es","en","fr","pt","it","de"]){
  const m=checkinMail({...x,lang},"a@example.invalid"),wa=new URL(checkinWhatsapp({...x,lang}));
@@ -19,4 +19,19 @@ const note=confirmed(done,[done,x]);assert(note.text.includes("8:12")&&note.text
 const list=status(x.date,[done,{...x,customer:"Luis",people:1}])[0].text;assert(list.includes("⏳ Luis · 1 persona\n🏨 Hotel Riu República")&&confirmed(done,Array(30).fill({...x,hotel:"H".repeat(200)})).text.length<4000&&!/undefined|null/.test(status(x.date,[{...x,people:null,hotel:null}])[0].text));
 const p={...x,people:3,pickup:"Hotel",created:done.confirmed,total:195,received:195,received_at:done.confirmed,capture:"CAP1",checks:[{day:x.date,confirmed:done.confirmed,lat:18.36,lng:-68.83,accuracy:9,ip:"203.0.113.5",agent:"QA",statement:"Sí"}]};
 assert(proof(p).includes("CAP1")&&proof(p).includes("203.0.113.5")&&proof({...p,checks:[]}).includes("no confirmó")&&!/undefined|null/.test(proof(p)));
+// Fotos de asistencia: pasos, enlace del guía por excursión y PDF con las imágenes.
+import {evidencePdf,jpegSize} from "../.github/beditours-notifications/disputas.ts";
+import {readFileSync,writeFileSync} from "node:fs";
+const g=(tour,n,extra={})=>({...x,tour,customer:n,reference:"BED-"+n.toUpperCase().padEnd(12,"0"),guide:"22222222-2222-4222-8222-22222222222"+tour.length,...extra}),dia=[g("Saona","Aa",{confirmed:done.confirmed,selfie:done.confirmed}),g("Saona","Bb"),g("Buggy","Cc",{group:done.confirmed})];
+assert(steps(dia[0]).includes("✅ Check-in · 8:12")&&steps(dia[0]).includes("✅ Selfie del cliente · 8:12")&&steps(dia[0]).includes("⏳ Foto del guía"));
+const gb=guideButtons(dia).flat();assert(gb.length===1&&gb[0].text.includes("Saona")&&new URL(gb[0].url).searchParams.get("text").endsWith("/foto#"+dia[0].guide),"solo la excursión que falta");
+assert(guideButtons([x]).length===0);
+const st=status(x.date,dia).at(-1);assert(st.text.includes("Falta la foto del guía en: Saona.")&&st.text.includes("Selfies: 1 de 3 · Con foto del guía: 1 de 3")&&st.reply_markup.inline_keyboard.flat().some(b=>b.text.includes("Enlace del guía")));
+const s1=photoNote({kind:"selfie",tour:"Saona",day:x.date,refs:[dia[0].reference],rows:dia}),s2=photoNote({kind:"grupo",tour:"Saona",day:x.date,refs:[dia[0].reference],rows:dia.map((r,i)=>i?r:{...r,group:done.confirmed})}),s3=photoNote({kind:"grupo",tour:"T".repeat(5),day:x.date,refs:Array.from({length:60},(_,i)=>"R"+i),rows:Array.from({length:60},(_,i)=>({...x,tour:"TTTTT",reference:"R"+i,customer:"Nombre muy largo de cliente "+i,group:done.confirmed}))});
+assert(s1.caption.includes("Selfie del cliente · 8:12")&&s2.caption.includes("✅ Salen: Aa")&&s2.caption.includes("Todavía sin foto: Bb")&&!s2.caption.includes("Cc")&&s3.caption.length<=1000);
+const jpg=new Uint8Array(readFileSync("assets/compartir/barco-privado.jpg")),z=jpegSize(jpg);assert(z.w>50&&z.h>50&&!jpegSize(new Uint8Array(20)));
+const ph=[{id:dia[0].guide,kind:"selfie",taken:done.confirmed,sha:"a".repeat(64),ip:"203.0.113.5"},{id:x.link,kind:"grupo",taken:done.confirmed,sha:"b".repeat(64)}],pdf=evidencePdf({...p,payers:[],consents:[],photos:ph},ph.map(f=>({...f,...z,bytes:jpg})));
+const txt=Buffer.from(pdf).toString("latin1"),kids=txt.match(/\/Kids \[([^\]]*)\]/)[1].match(/\d+ 0 R/g);assert(kids.length===Number(txt.match(/\/Count (\d+)/)[1])&&(txt.match(/DCTDecode/g)||[]).length===2);
+if(process.env.PDF)writeFileSync(process.env.PDF,pdf);
+assert(proof({...p,photos:ph}).includes("SELFIE DEL CLIENTE")&&proof(p).includes("Sin fotos de asistencia"));
 console.log("Verificación: seis idiomas, WhatsApp con permiso, conteos, avisos y prueba OK");

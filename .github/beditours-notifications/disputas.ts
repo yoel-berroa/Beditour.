@@ -16,7 +16,7 @@ export function disputeMessage(s,news,proof){
  return [title,"","Caso: "+s.id,"Motivo: "+(reasons[d.reason]||clean(d.reason)||"—"),"Importe: "+(d.currency==="USD"?"US$":clean(d.currency,5)+" ")+(d.amount||"—"),"Estado: "+(states[s.status]||clean(s.status)||"—"),
   ...(d.outcome?["Resultado: "+(outcomes[d.outcome]||clean(d.outcome))]:[]),"Abierta: "+when(d.created),...(d.due&&s.status!=="RESOLVED"?["⏰ Responde antes de: "+when(d.due)]:[]),"",
   ...(x?["CLIENTE","Nombre: "+clean(x.customer),"WhatsApp: "+(x.phone||"—"),"Correo: "+(clean(x.email,254)||"—"),"Reserva: "+x.reference+" · "+clean(x.tour)+" · "+x.date.split("-").reverse().join("/")]:["Este pago no corresponde a una reserva de la web."+(d.buyer?"\nComprador según PayPal: "+d.buyer:""),"Busca el caso en PayPal para ver sus datos."]),
-  ...(x&&s.status!=="RESOLVED"?["",x.checks.some(c=>c.confirmed)?"✅ El cliente confirmó desde su teléfono que hizo la excursión.":"⚠️ El cliente no confirmó la excursión desde su enlace. Añade fotos, chats de WhatsApp o testimonio del guía.","Te envío el PDF con las pruebas. Súbelo en PayPal → Centro de resoluciones → este caso, junto con los chats de WhatsApp."]:[])].join("\n");
+  ...(x&&s.status!=="RESOLVED"?["",x.checks.some(c=>c.confirmed)?"✅ El cliente confirmó desde su teléfono que hizo la excursión.":"⚠️ El cliente no confirmó la excursión desde su enlace. Añade fotos, chats de WhatsApp o testimonio del guía.",...((x.photos||[]).length?["📸 El PDF lleva "+x.photos.length+(x.photos.length===1?" foto":" fotos")+" de asistencia."]:["📷 No hay fotos de asistencia de esta reserva."]),"Te envío el PDF con las pruebas. Súbelo en PayPal → Centro de resoluciones → este caso, junto con los chats de WhatsApp."]:[])].join("\n");
 }
 // PDF de texto, sin dependencias. Helvetica con codificación WinAnsi.
 const extra={"€":128,"‘":145,"’":146,"“":147,"”":148,"•":149,"–":150,"—":151};
@@ -48,17 +48,41 @@ export function evidence(x){
  L.push(["h","Asistencia / Attendance"]);
  if(!checks.length)L.push(["","Sin confirmación electrónica del cliente. / No electronic confirmation by the customer."]);
  for(const c of checks)L.push(["","El cliente confirmó desde su enlace privado que estaba realizando la excursión. / The customer confirmed from a private link that they were taking the excursion."],["","Fecha y hora / Date and time: "+full(c.confirmed)],["","“"+clean(c.statement,300)+"”"],["","Ubicación / Location: "+(c.lat==null?"no compartida / not shared":c.lat+", "+c.lng+" (±"+(c.accuracy??"?")+" m) · https://maps.google.com/?q="+c.lat+","+c.lng)],["","IP: "+(c.ip||"—")],["","Dispositivo / Device: "+(clean(c.agent,300)||"—")]);
+ if((x.photos||[]).length)L.push(["h","Fotos de asistencia / Attendance photos"]);
+ for(const [i,f] of (x.photos||[]).entries())L.push(["",(i+1)+". "+photoTitle(f)+" · "+full(f.taken)],["","SHA-256: "+f.sha+(f.ip?" · IP "+f.ip:"")]);
  return L;
 }
-export function evidencePdf(x){
+const photoTitle=f=>f.kind==="selfie"?"Selfie del cliente desde su enlace privado / Customer selfie from their private link":"Foto del grupo tomada por el guía durante la excursión / Group photo taken by the guide during the excursion";
+// Medidas de un JPEG, sin librerías. null si no lo es.
+export function jpegSize(b){
+ if(b?.[0]!==0xff||b[1]!==0xd8)return null;
+ for(let i=2;i+9<b.length;){if(b[i]!==0xff){i++;continue}const m=b[i+1];if(m===0xff){i++;continue}if(m>=0xc0&&m<=0xc2)return {h:b[i+5]<<8|b[i+6],w:b[i+7]<<8|b[i+8],n:b[i+9]};if(m>=0xd0&&m<=0xd9){i+=2;continue}i+=2+(b[i+2]<<8|b[i+3])}
+ return null;
+}
+const raw=b=>{let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return s};
+// Las fotos salen de la carpeta privada solo para armar el PDF.
+export async function photoFiles(x){
+ const env=k=>globalThis.Deno?.env.get(k)?.trim()||"",key=env("SUPABASE_SERVICE_ROLE_KEY"),out=[];
+ for(const f of (x.photos||[]).filter(f=>/^[0-9a-f-]{36}$/.test(f.id)).slice(0,6))try{
+  const r=await fetch(env("SUPABASE_URL")+"/storage/v1/object/authenticated/beditours-pruebas/"+f.id+".jpg",{headers:{apikey:key,Authorization:"Bearer "+key},signal:AbortSignal.timeout(9000)});
+  if(!r.ok)continue;const b=new Uint8Array(await r.arrayBuffer()),z=jpegSize(b);if(z&&z.n===3)out.push({...f,...z,bytes:b});
+ }catch{}
+ return out;
+}
+export function evidencePdf(x,images=[]){
  const pages=[[]];let y=790;
  for(const [kind,text] of evidence(x))for(const [i,line] of wrap(text,kind?60:92).entries()){
   const size=kind?13:10;y-=kind&&!i?26:15;
   if(y<50){pages.push([]);y=780}
   pages.at(-1).push("BT /F"+(kind?2:1)+" "+size+" Tf 50 "+y+" Td "+literal(line)+" Tj ET");
  }
- const objs=["<< /Type /Catalog /Pages 2 0 R >>","<< /Type /Pages /Count "+pages.length+" /Kids ["+pages.map((_,i)=>5+i*2+" 0 R").join(" ")+"] >>",...["Helvetica","Helvetica-Bold"].map(f=>"<< /Type /Font /Subtype /Type1 /BaseFont /"+f+" /Encoding /WinAnsiEncoding >>")];
+ const objs=["<< /Type /Catalog /Pages 2 0 R >>","<< /Type /Pages /Count "+(pages.length+images.length)+" /Kids ["+[...pages.map((_,i)=>5+i*2),...images.map((_,i)=>5+pages.length*2+i*3)].map(n=>n+" 0 R").join(" ")+"] >>",...["Helvetica","Helvetica-Bold"].map(f=>"<< /Type /Font /Subtype /Type1 /BaseFont /"+f+" /Encoding /WinAnsiEncoding >>")];
  pages.forEach((p,i)=>{const s=p.join("\n");objs.push("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents "+(6+i*2)+" 0 R >>","<< /Length "+s.length+" >>\nstream\n"+s+"\nendstream")});
+ images.forEach((f,i)=>{
+  const id=5+pages.length*2+i*3,k=Math.min(495/f.w,650/f.h),w=Math.round(f.w*k),h=Math.round(f.h*k),date=new Date(f.taken).toLocaleString("en-GB",{timeZone:"America/Santo_Domingo"})+" (UTC-4)";
+  const s=[...wrap((i+1)+". "+photoTitle(f)+" · "+date+" · "+x.reference,92).map((l,j)=>"BT /F1 10 Tf 50 "+(800-j*15)+" Td "+literal(l)+" Tj ET"),"q "+w+" 0 0 "+h+" "+Math.round((595-w)/2)+" "+(755-h)+" cm /Im Do Q"].join("\n");
+  objs.push("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << /Im "+(id+2)+" 0 R >> >> /Contents "+(id+1)+" 0 R >>","<< /Length "+s.length+" >>\nstream\n"+s+"\nendstream","<< /Type /XObject /Subtype /Image /Width "+f.w+" /Height "+f.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+f.bytes.length+" >>\nstream\n"+raw(f.bytes)+"\nendstream");
+ });
  let out="%PDF-1.4\n";const at=[];
  objs.forEach((o,i)=>{at.push(out.length);out+=(i+1)+" 0 obj\n"+o+"\nendobj\n"});
  const start=out.length;
@@ -67,8 +91,8 @@ export function evidencePdf(x){
 }
 export async function sendPdf(token,chat,x){
  try{
-  const f=new FormData();f.set("chat_id",chat);f.set("caption","Pruebas para PayPal · "+x.reference);f.set("document",new Blob([evidencePdf(x)],{type:"application/pdf"}),"Prueba-"+x.reference+".pdf");
-  const r=await fetch("https://api.telegram.org/bot"+token+"/sendDocument",{method:"POST",body:f,signal:AbortSignal.timeout(12000)});
+  const f=new FormData();f.set("chat_id",chat);f.set("caption","Pruebas para PayPal · "+x.reference);f.set("document",new Blob([evidencePdf(x,await photoFiles(x))],{type:"application/pdf"}),"Prueba-"+x.reference+".pdf");
+  const r=await fetch("https://api.telegram.org/bot"+token+"/sendDocument",{method:"POST",body:f,signal:AbortSignal.timeout(25000)});
   return r.status;
  }catch{return 0}
 }

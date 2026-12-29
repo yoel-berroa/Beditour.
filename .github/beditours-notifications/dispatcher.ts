@@ -305,7 +305,15 @@ async function checkins(){
  if(lost.fresh.length||lost.done.length)await db("checkin",{p:{op:"release",...lost}});
  return {fresh:fresh.length,done:done.length,released:lost.fresh.length+lost.done.length};
 }
+// Las fotos de asistencia se borran a los 7 meses: ya pasó el plazo de cualquier reclamación.
+async function purgePhotos(){
+ const call=async p=>{const key=env("SUPABASE_SERVICE_ROLE_KEY"),r=await fetch(root+"/rest/v1/rpc/beditour_trip_photo",{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({p}),signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error("rpc");return r.json()};
+ const ids=await call({op:"old"});if(!ids?.length)return;
+ const key=env("SUPABASE_SERVICE_ROLE_KEY"),r=await fetch(root+"/storage/v1/object/beditours-pruebas",{method:"DELETE",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({prefixes:ids.map(i=>i+".jpg")}),signal:AbortSignal.timeout(15000)});
+ if(r.ok)await call({op:"purged",ids});
+}
 async function closeCheckins(){
+ await purgePhotos().catch(()=>{});
  const x=await db("checkin",{p:{op:"today"}});
  return {sent:await tellOwner(status(x.day,x.rows,true))};
 }

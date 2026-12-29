@@ -154,7 +154,7 @@ def pagina(slug,p):
   f=re.sub(r'<fieldset class="bt-payment">.*?</fieldset>',f'<p class="bf-note">{ABONO}</p>',f,count=1,flags=re.S).replace('¿Cómo quieres pagar?','Pago')
   f=re.sub(r'<a id="bt-pay-online".*?</a>','<a id="bt-track" class="bt-pay-link" hidden>Pagar el anticipo</a>',f,count=1,flags=re.S).replace('<h3>Reserva registrada</h3>','<h3 id="bt-receipt-title">Falta pagar el anticipo</h3>')
   pol=re.search(r'<p class="bt-policy".*?</label>',(R/'lancha-privada.html').read_text(),re.S)[0]
-  f=re.sub(r'<p class="bt-policy".*?</p>',lambda m:pol,f,count=1,flags=re.S)
+  f=re.sub(r'<p class="bt-policy".*?</p>(<p class="bt-foto".*?</p>)?',lambda m:pol,f,count=1,flags=re.S)
  b+=f
  if night:
   b+=lista('La excursión incluye',['Transporte de ida y vuelta desde tu hotel','Equipo y charla de seguridad',PAQUETES[a][0],'Sorpresa en el cenote Blue Lagoon','Hora de cócteles junto a la piscina con cascada','Cena de mar y tierra de tres tiempos','Barra libre y selección de vino tinto y blanco','Fiesta en la selva'])
