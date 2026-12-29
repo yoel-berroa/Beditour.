@@ -342,7 +342,7 @@ async function liveVisits(period){
  try{
   const span=period==="y"?{p_days:1,p_back:1}:{p_days:Number(period)};
   const [rows,funnel,ai,unique]=await Promise.all([read(env("CF_ANALYTICS_TOKEN"),period),period==="now"?null:db("funnel",span).catch(()=>null),period==="now"?null:db("ai",span).catch(()=>null),period==="now"?null:db("unique",span).catch(()=>null)]);
-  return say(report(rows,period)+(unique?"\n\n🙋 Visitas únicas\n"+uniqueLines(unique,span.p_days).join("\n"):"")+(ai?"\n\n🤖 Visitas por IA\n"+aiLines(ai).join("\n"):"")+(funnel?"\n\n📝 Formulario de reserva\n"+bookingLines(funnel).join("\n"):""),keys);
+  return say(report(rows,period,undefined,Number(unique?.people||0)+Number(unique?.loose||0))+(unique?"\n\n🙋 Visitas únicas\n"+uniqueLines(unique,span.p_days).join("\n"):"")+(ai?"\n\n🤖 Visitas por IA\n"+aiLines(ai).join("\n"):"")+(funnel?"\n\n📝 Formulario de reserva\n"+bookingLines(funnel).join("\n"):""),keys);
  }
  catch(e){return say(e instanceof MissingToken
   ?"📊 Falta un paso para ver las visitas en vivo: guardar la llave de lectura de Cloudflare (CF_ANALYTICS_TOKEN) en los secretos de Supabase."

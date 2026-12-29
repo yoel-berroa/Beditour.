@@ -16,7 +16,17 @@ function ranges(period,now){
  return out;
 }
 
-export async function read(token,period,now=Date.now()){
+// A veces Cloudflare contesta vacío sin dar error, aunque haya visitas: se vuelve a preguntar antes de darlo por bueno.
+export async function read(token,period,now=Date.now(),pause=1500){
+ let rows=[];
+ for(let i=0;i<(period==="now"?1:3);i++){
+  if(i)await new Promise(r=>setTimeout(r,pause*i));
+  rows=await once(token,period,now);
+  if(rows.some(x=>x.count))break;
+ }
+ return rows;
+}
+async function once(token,period,now){
  if(!token)throw new MissingToken();
  const iso=t=>new Date(t).toISOString();
  const parts=ranges(period,now).map(([a,b],i)=>`r${i}:rumPageloadEventsAdaptiveGroups(limit:5000,filter:{siteTag:"${siteTag}",datetime_geq:"${iso(a)}",datetime_leq:"${iso(b)}",bot:0,userAgentBrowser_neq:"ChromeHeadless",requestPath_neq:"/admin-reservas"}){count avg{sampleInterval} sum{visits} dimensions{refererHost requestPath countryName deviceType}}`);
@@ -52,7 +62,7 @@ function country(code){
  try{return new Intl.DisplayNames(["es"],{type:"region"}).of(code)||code}catch{return code||"Desconocido"}
 }
 
-export function report(rows,period,now=Date.now()){
+export function report(rows,period,now=Date.now(),own=0){
  const n=v=>v.toLocaleString("es-DO");
  const total=(list,key)=>list.reduce((a,x)=>a+(key==="views"?x.count:x.sum.visits),0);
  const rank=(list,name,limit,key="visits")=>{
@@ -63,7 +73,7 @@ export function report(rows,period,now=Date.now()){
  const stamp=new Intl.DateTimeFormat("es-DO",{timeZone:"America/Santo_Domingo",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(now);
  const out=["📊 beditours.com · "+periods[period]+(period==="y"?" ("+new Intl.DateTimeFormat("es-DO",{timeZone:"America/Santo_Domingo",day:"2-digit",month:"2-digit"}).format(now-86400000)+", día completo)":""),"Consultado "+stamp+" (RD)"];
  const views=total(rows,"views");
- if(!views)return out.concat("","Sin visitas registradas en este periodo.").join("\n");
+ if(!views)return out.concat("",own>0?"⚠️ Cloudflare no está dando sus datos en este momento. Sí hubo visitas: abajo está el contador propio de la web. Pulsa Actualizar en unos minutos para ver países y páginas.":"Sin visitas registradas en este periodo.").join("\n");
  const organic=rows.filter(x=>source(x.dimensions.refererHost).includes("(orgánico)"));
  out.push("","👥 Visitas: "+n(total(rows))+" · Páginas vistas: "+n(views),"🔎 Visitas orgánicas (buscadores): "+n(total(organic)));
  const add=(title,lines)=>{if(lines.length)out.push("",title,...lines)};

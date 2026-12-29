@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T17:42:54-04:00
+- Fecha: 2026-12-29T18:06:52-04:00
 - Rama: main
-- Último commit base verificado: `1bc5d0de6da5d8ce2f21e47ce292023704dfb7ec` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: SEO: la revisión ya no toma por error la ficha del video explicativo de una página (falsa alarma en Isla Saona desde el 27-dic, que dejaba sin renovar los datos de Google del estudio).
+- Último commit base verificado: `4ca83097de66e3200525239b381474779d01b5f5` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Bot, informe de visitas: si Cloudflare contesta vacío, se vuelve a preguntar hasta tres veces y, si sigue igual, lo dice en vez de «Sin visitas registradas».
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, supabase/functions/growth-cycle/controller.ts
-- Avances anteriores: Una excursión nueva entra sola en el SEO (orden del propietario): `scripts/seo/excursiones.py` saca la lista de las páginas con reserva en cada build, y la usa… | SEO y competencia (orden del propietario): el jet ski y las actividades del parque entran en las palabras que se consultan cada lunes en Bing y en el estudio d… | Estadísticas de visitas (pedido del propietario): el origen (Google, redes, IA…) se conserva al pasar de página y al cambiar de idioma, sin guardar nada en el…
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/operations.ts, .github/beditours-notifications/visitas.ts, tests/visitas-cloudflare.mjs
+- Avances anteriores: SEO: la revisión ya no toma por error la ficha del video explicativo de una página (falsa alarma en Isla Saona desde el 27-dic, que dejaba sin renovar los dato… | Una excursión nueva entra sola en el SEO (orden del propietario): `scripts/seo/excursiones.py` saca la lista de las páginas con reserva en cada build, y la usa… | SEO y competencia (orden del propietario): el jet ski y las actividades del parque entran en las palabras que se consultan cada lunes en Bing y en el estudio d…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
