@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-28T23:28:03-04:00
+- Fecha: 2026-12-28T23:29:24-04:00
 - Rama: main
-- Último commit base verificado: `b77465be24b7ac15961e2f36675baeb64dfa3f3f` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Sacred River de noche: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/zGJaVBf5wp8, con subtítulos) y en /sacred-river-de-noche-punta-cana.
+- Último commit base verificado: `5db77967bd2ba76613661db162ff5f6b31e85b40` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Catamarán privado: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/owtEBEH1DWE, con subtítulos) y en /catamaran-privado-punta-cana.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, sacred-river-de-noche-punta-cana.html, scripts/parque/videos.py
-- Avances anteriores: Polaris de noche: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su pá… | Full Access: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página.… | Sacred River y Jungle River: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los dat…
+- Archivos modificados: .devcore/CHANGELOG.md, catamaran-privado-punta-cana.html, scripts/parque/videos.py
+- Avances anteriores: Sacred River de noche: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de… | Polaris de noche: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su pá… | Full Access: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página.…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
