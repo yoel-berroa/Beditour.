@@ -2,16 +2,16 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-29T18:06:52-04:00
-- Último avance: Bot, informe de visitas: si Cloudflare contesta vacío, se vuelve a preguntar hasta tres veces y, si sigue igual, lo dice en vez de «Sin visitas registradas».
+- Memoria: 2026-12-29T18:18:28-04:00
+- Último avance: Samaná desde Punta Cana: video explicativo en inglés hecho (guion `samana_punta_cana_en`), mismos datos y escenas que el español. Espera el visto bueno del propietario; sin subir.
 - Avances anteriores (detalle en CHANGELOG.md):
+  - 2026-12-29 · Bot, informe de visitas: si Cloudflare contesta vacío, se vuelve a preguntar hasta tres veces y, si sigue igu…
   - 2026-12-29 · SEO: la revisión ya no toma por error la ficha del video explicativo de una página (falsa alarma en Isla Saon…
   - 2026-12-29 · Una excursión nueva entra sola en el SEO (orden del propietario): `scripts/seo/excursiones.py` saca la lista…
   - 2026-12-29 · SEO y competencia (orden del propietario): el jet ski y las actividades del parque entran en las palabras que…
   - 2026-12-29 · Estadísticas de visitas (pedido del propietario): el origen (Google, redes, IA…) se conserva al pasar de pági…
   - 2026-12-29 · Páginas en inglés de Isla Saona: la portada del video ya es la inglesa (se cargaba la española).
-  - 2026-12-29 · Santo Domingo desde Punta Cana: video explicativo en inglés hecho (guion `ciudad_punta_cana_en`), mismos dato…
-- Base Git comprobada: `4ca83097de66e3200525239b381474779d01b5f5` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `6d8944f239fd3cd11c22993bc46c0c9c2b283564` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.

@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T18:06:52-04:00
+- Fecha: 2026-12-29T18:18:28-04:00
 - Rama: main
-- Último commit base verificado: `4ca83097de66e3200525239b381474779d01b5f5` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Bot, informe de visitas: si Cloudflare contesta vacío, se vuelve a preguntar hasta tres veces y, si sigue igual, lo dice en vez de «Sin visitas registradas».
+- Último commit base verificado: `6d8944f239fd3cd11c22993bc46c0c9c2b283564` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Samaná desde Punta Cana: video explicativo en inglés hecho (guion `samana_punta_cana_en`), mismos datos y escenas que el español. Espera el visto bueno del propietario; sin subir.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/operations.ts, .github/beditours-notifications/visitas.ts, tests/visitas-cloudflare.mjs
-- Avances anteriores: SEO: la revisión ya no toma por error la ficha del video explicativo de una página (falsa alarma en Isla Saona desde el 27-dic, que dejaba sin renovar los dato… | Una excursión nueva entra sola en el SEO (orden del propietario): `scripts/seo/excursiones.py` saca la lista de las páginas con reserva en cada build, y la usa… | SEO y competencia (orden del propietario): el jet ski y las actividades del parque entran en las palabras que se consultan cada lunes en Bing y en el estudio d…
+- Archivos modificados: .devcore/CHANGELOG.md, scripts/video/explicativos/PENDIENTES.md, assets/samana/video-punta-cana-en.webp
+- Avances anteriores: Bot, informe de visitas: si Cloudflare contesta vacío, se vuelve a preguntar hasta tres veces y, si sigue igual, lo dice en vez de «Sin visitas registradas». | SEO: la revisión ya no toma por error la ficha del video explicativo de una página (falsa alarma en Isla Saona desde el 27-dic, que dejaba sin renovar los dato… | Una excursión nueva entra sola en el SEO (orden del propietario): `scripts/seo/excursiones.py` saca la lista de las páginas con reserva en cada build, y la usa…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

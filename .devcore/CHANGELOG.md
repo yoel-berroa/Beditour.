@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-29 · Samaná desde Punta Cana: video explicativo en inglés hecho (guion `samana_punta_cana_en`), mismos datos y escenas que el español. Espera el visto bueno del propietario; sin subir.
 - 2026-12-29 · Bot, informe de visitas: si Cloudflare contesta vacío, se vuelve a preguntar hasta tres veces y, si sigue igual, lo dice en vez de «Sin visitas registradas».
 - 2026-12-29 · SEO: la revisión ya no toma por error la ficha del video explicativo de una página (falsa alarma en Isla Saona desde el 27-dic, que dejaba sin renovar los datos de Google del estudio).
 - 2026-12-29 · Una excursión nueva entra sola en el SEO (orden del propietario): `scripts/seo/excursiones.py` saca la lista de las páginas con reserva en cada build, y la usan el ciclo de SEO, las búsquedas de los lunes, el estudio de los martes y las estadísticas. `tests/catalog.py` falla si la lista no está al día.
