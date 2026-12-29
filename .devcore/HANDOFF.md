@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-28T23:29:26-04:00
+- Fecha: 2026-12-29T00:43:10-04:00
 - Rama: main
-- Último commit base verificado: `d9b2e17226cfb93c13037f57653a9c2a8365e61e` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Catamarán privado: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/owtEBEH1DWE, con subtítulos) y en /catamaran-privado-punta-cana.
+- Último commit base verificado: `320e6d4311e90e0c4bf80d7e2071852c2b702c4c` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Delfines: los tres videos explicativos (Funtastic, Explorer y Royal Excellence) publicados en YouTube y puestos en su página en español.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md
-- Avances anteriores: Sacred River de noche: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de… | Polaris de noche: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su pá… | Full Access: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página.…
+- Archivos modificados: .devcore/CHANGELOG.md, delfines-explorer-punta-cana.html, delfines-funtastic-punta-cana.html, delfines-royal-excellence-punta-cana.html, scripts/salidas/videos-delfines.json
+- Avances anteriores: Catamarán privado: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su p… | Sacred River de noche: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de… | Polaris de noche: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su pá…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

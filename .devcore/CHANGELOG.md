@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-29 · Delfines: los tres videos explicativos (Funtastic, Explorer y Royal Excellence) publicados en YouTube y puestos en su página en español.
 - 2026-12-28 · Catamarán privado: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/owtEBEH1DWE, con subtítulos) y en /catamaran-privado-punta-cana.
 - 2026-12-28 · Sacred River de noche: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/zGJaVBf5wp8, con subtítulos) y en /sacred-river-de-noche-punta-cana.
 - 2026-12-28 · Polaris de noche: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/_TsJ_OCXNEk, con subtítulos) y en /polaris-de-noche-punta-cana.
