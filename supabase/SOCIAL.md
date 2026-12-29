@@ -43,6 +43,7 @@ El motor creativo está integrado en el mismo ciclo Supabase Cron. Ocho temas ed
 ## Aprendizaje (29/12/2026)
 - `resultados(desde, hasta)`: última medida de cada foto y video en Facebook, Instagram y TikTok. `aprender()` corre sola en el primer turno de cada semana y guarda en `aprendizaje` piezas, redes, visitas, reservas y `factor` (0,7 a 2). Mezcla con 6 piezas neutras para que un golpe de suerte no mande. Visitas: `bt_growth.hits` canal social. Reservas: `found_via` Facebook, Instagram o TikTok, sin canceladas ni pruebas; las pagadas pesan el doble.
 - Lo usan `tema_del_dia` (fotos e historias) y `prioridad` en `scripts/video/demanda.json` (videos, cada lunes con la tarea de guías). Ese número junta búsquedas y resultados: no publicar aparte vistas, visitas ni reservas, el repositorio es público.
+- `resumen_semanal()`: lunes desde las 9:00 RD, un mensaje por Telegram. `resumen_texto(lunes)` lo enseña sin enviarlo.
 - Facebook: `facebookMetrics` prueba cada medida por separado; con `input.medir` (QA) enseña qué nombres acepta Meta.
 
 ## Almacén (29/12/2026; sustituye los topes anteriores de 150/200 MB)

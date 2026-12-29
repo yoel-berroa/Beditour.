@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T08:22:21-04:00
+- Fecha: 2026-12-29T08:29:47-04:00
 - Rama: main
-- Último commit base verificado: `5b514ddf5ed2cea372ac1cd92a358326c789cf38` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Las redes aprenden de sus resultados (orden del propietario): cada semana `bt_social.aprender()` compara cada excursión con lo esperado (vistas y reacciones, visitas a la web desde redes y, con más peso, reservas que dicen venir de redes) y da un factor de 0,7 a 2 que multiplica al interés de búsqueda en fotos, historias y videos. Con pocos datos queda cerca de 1. Arreglada la lectura de resultados de Facebook (Meta cambió los nombres; antes salía siempre vacía) y añadida la de TikTok por Buffer. Falta: reunir unas semanas de datos y revisar a finales de enero si conviene un segundo video.
+- Último commit base verificado: `9cac7794448a92f86a6229a56be4333628ea9bb3` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Resumen de redes por Telegram cada lunes a las 9:00 (pedido por el propietario): vistas por red, lo mejor, visitas a la web, reservas y qué excursiones saldrán más o menos. Lo hace `bt_social.resumen_semanal()`. El primero, el lunes 4 de enero.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: scripts/video/demanda.json
-- Avances anteriores: Redes: foto y video caducan a las 12 horas y no se crean imágenes de fechas pasadas, para que lo atrasado no le quite el turno a lo de hoy. Pruebas privadas co… | Almacén de redes sin fallos de subida: freno en 250 MB (decidido por el propietario) del 1 GB gratis; el archivo se comprueba entero al guardarlo; tres intento… | Guía del día publicada desde la cola: Buggy en Punta Cana: ¿Playa Macao, Buggy VIP o Polaris? (/guia-buggy-o-polaris-en-punta-cana). Búsqueda elegida: dune bug…
+- Archivos modificados: .devcore/CHANGELOG.md, supabase/SOCIAL.md, supabase/migrations/20261229150000_beditours_redes_resumen_lunes.sql
+- Avances anteriores: Las redes aprenden de sus resultados (orden del propietario): cada semana `bt_social.aprender()` compara cada excursión con lo esperado (vistas y reacciones, v… | Redes: foto y video caducan a las 12 horas y no se crean imágenes de fechas pasadas, para que lo atrasado no le quite el turno a lo de hoy. Pruebas privadas co… | Almacén de redes sin fallos de subida: freno en 250 MB (decidido por el propietario) del 1 GB gratis; el archivo se comprueba entero al guardarlo; tres intento…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
