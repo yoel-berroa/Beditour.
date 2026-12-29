@@ -1,18 +1,21 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-29T08:56:34-04:00",
+  "updated_at": "2026-12-29T08:57:56-04:00",
   "rama": "main",
-  "baseline_commit": "401158f7756c9a50f17ba82bc2b1f37056c5b2e5",
-  "ultimo_avance": "Las fotos de asistencia duran 180 días, el plazo de PayPal para reclamar (orden del propietario; antes 7 meses). Con una reclamación abierta, o cerrada hace menos de 30 días, se conservan. El borrado va tras cada lectura correcta de reclamaciones. Texto del cliente al día en seis idiomas.",
+  "baseline_commit": "f1f5fb29c4ac544e78606a003eee983702c48510",
+  "ultimo_avance": "Foto del guía por reserva (orden del propietario; antes por excursión): Telegram da un enlace por cliente, él lo manda al guía y el guía solo toma y sube la foto, sin lista ni marcas. La foto se pega sola a esa reserva.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
-    ".github/beditours-notifications/dispatcher.ts",
-    "confirmar.html",
-    "confirmar.js",
+    ".github/beditours-notifications/disputas.ts",
+    ".github/beditours-notifications/verificacion.ts",
+    "foto.html",
+    "foto.js",
+    "supabase/functions/excursion-checkin/index.ts",
     "tests/fotos-asistencia.py",
-    "supabase/migrations/20261229180000_beditours_fotos_180_dias.sql"
+    "tests/verificacion.mjs",
+    "supabase/migrations/20261229190000_beditours_guia_por_reserva.sql"
   ],
-  "cambios": "Fotos de asistencia como prueba para PayPal (orden del propietario): el cliente se toma una selfie al terminar su check-in en `/confirmar` y el guía sube la fo… | Página `/hoy` para el enlace del perfil de Instagram y TikTok (`/hoy?r=tiktok`); Facebook no la usa, su botón ya lleva a la excursión (propietario). Arriba, lo… | Resumen de redes por Telegram cada lunes a las 9:00 (pedido por el propietario): vistas por red, lo mejor, visitas a la web, reservas y qué excursiones saldrán…",
+  "cambios": "Las fotos de asistencia duran 180 días, el plazo de PayPal para reclamar (orden del propietario; antes 7 meses). Con una reclamación abierta, o cerrada hace me… | Fotos de asistencia como prueba para PayPal (orden del propietario): el cliente se toma una selfie al terminar su check-in en `/confirmar` y el guía sube la fo… | Página `/hoy` para el enlace del perfil de Instagram y TikTok (`/hoy?r=tiktok`); Facebook no la usa, su botón ya lleva a la excursión (propietario). Arriba, lo…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"

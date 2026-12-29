@@ -52,7 +52,7 @@ export function evidence(x){
  for(const [i,f] of (x.photos||[]).entries())L.push(["",(i+1)+". "+photoTitle(f)+" · "+full(f.taken)],["","SHA-256: "+f.sha+(f.ip?" · IP "+f.ip:"")]);
  return L;
 }
-const photoTitle=f=>f.kind==="selfie"?"Selfie del cliente desde su enlace privado / Customer selfie from their private link":"Foto del grupo tomada por el guía durante la excursión / Group photo taken by the guide during the excursion";
+const photoTitle=f=>f.kind==="selfie"?"Selfie del cliente desde su enlace privado / Customer selfie from their private link":"Foto del cliente tomada por el guía en la excursión / Photo of the customer taken by the guide on the excursion";
 // Medidas de un JPEG, sin librerías. null si no lo es.
 export function jpegSize(b){
  if(b?.[0]!==0xff||b[1]!==0xd8)return null;

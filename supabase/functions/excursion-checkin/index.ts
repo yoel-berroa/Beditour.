@@ -1,4 +1,4 @@
-// Páginas /confirmar (cliente: check-in y selfie) y /foto (guía: foto del grupo). Las fotos van a una carpeta privada y al Telegram del propietario.
+// Páginas /confirmar (cliente: check-in y selfie) y /foto (guía: foto de ese cliente). Las fotos van a una carpeta privada y al Telegram del propietario.
 import {photoNote} from "../../../.github/beditours-notifications/verificacion.ts";
 const token=()=>env("TELEGRAM_BOT_TOKEN").replace(/[\s\u200B-\u200F\uFEFF]/g,"").replace(/%3A/ig,":").replace(/：/g,":").match(/(?:^|\D)([0-9]{5,15}:[A-Za-z0-9_-]{30,60})(?![\w-])/)?.[1]||"";
 const chat=()=>env("TELEGRAM_CHAT_ID").match(/^(?:(?:TELEGRAM_CHAT_ID|Id)\s*[:=]\s*)?["']?([1-9]\d{4,15})["']?$/i)?.[1]||"";
@@ -12,7 +12,7 @@ async function photo(req:Request,json:(b:unknown,s?:number)=>Response){
  const link=req.headers.get("x-link")||"",guide=req.headers.get("x-guide")||"";
  if(!uuid.test(link||guide)||(link&&guide))return json({ok:false},400);
  if(Number(req.headers.get("content-length"))>limit)return json({ok:false},413);
- const who=guide?{guide,who:(req.headers.get("x-who")||"").split(",").filter(r=>/^BED-[A-F0-9]{12}$/.test(r)).slice(0,300)}:{link};
+ const who=guide?{guide}:{link};
  const b=new Uint8Array(await req.arrayBuffer());
  if(b.length>limit)return json({ok:false},413);
  if(b.length<5000||b[0]!==0xff||b[1]!==0xd8||b[2]!==0xff)return json({ok:false},400);
@@ -34,7 +34,7 @@ async function photo(req:Request,json:(b:unknown,s?:number)=>Response){
 const env=(k:string)=>Deno.env.get(k)?.trim()||"";
 const site="https://beditours.com";
 Deno.serve(async(req:Request)=>{
- const headers={"Access-Control-Allow-Origin":site,"Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info, x-link, x-guide, x-who, x-statement","Access-Control-Allow-Methods":"POST, OPTIONS","Cache-Control":"no-store","Vary":"Origin","Content-Type":"application/json; charset=utf-8"};
+ const headers={"Access-Control-Allow-Origin":site,"Access-Control-Allow-Headers":"authorization, apikey, content-type, x-client-info, x-link, x-guide, x-statement","Access-Control-Allow-Methods":"POST, OPTIONS","Cache-Control":"no-store","Vary":"Origin","Content-Type":"application/json; charset=utf-8"};
  const json=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers});
  const origin=req.headers.get("origin");
  if(origin&&origin!==site)return json({ok:false},403);

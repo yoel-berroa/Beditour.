@@ -25,7 +25,6 @@ begin
  insert into public.beditour_reservations(customer_name,excursion,excursion_date) values('Luis','Saona',d) returning id,reference into luis,rl;
  insert into public.beditour_reservations(customer_name,excursion,excursion_date) values('Eva','Buggy',d) returning id,reference into eva,re;
  perform bt_notify.checkin_prepare();perform bt_notify.checkin_prepare();
- assert (select count(*) from bt_notify.guide_links)=2,'un enlace por excursión';
  select link into l from bt_notify.checkins where booking=ana;
  assert public.beditour_trip_photo(jsonb_build_object('op','check','link',l)) is null,'selfie antes del check-in';
  update bt_notify.checkins set confirmed=now() where booking=ana;
@@ -37,21 +36,20 @@ begin
  assert a->>'kind'='selfie' and a->'refs'=jsonb_build_array(ra),'selfie';
  assert public.beditour_trip_photo(jsonb_build_object('op','check','link',l)) is null,'una sola selfie';
  assert (public.beditour_checkin(jsonb_build_object('link',l))->>'selfie')::boolean,'la página lo sabe';
- select token into g from bt_notify.guide_links where tour='Saona';
+ select guide into g from bt_notify.checkins where booking=ana;
  a:=public.beditour_trip_photo(jsonb_build_object('op','guide','guide',g));
- assert jsonb_array_length(a->'rows')=2 and not a::text like '%Eva%' and (a->>'open')::boolean,'solo su excursión';
- assert public.beditour_trip_photo(jsonb_build_object('op','check','guide',g,'who',jsonb_build_array(re))) is null,'no marca clientes de otra excursión';
+ assert a->>'customer'='Ana' and a->>'people'='2' and (a->>'open')::boolean and not a::text ~ 'Eva|Luis','solo su reserva';
  k:=gen_random_uuid();insert into storage.objects values('beditours-pruebas',k||'.jpg','{"size":9000}');
- a:=public.beditour_trip_photo(jsonb_build_object('op','save','id',k,'guide',g,'who',jsonb_build_array(ra,re),'bytes',9000,'sha',repeat('b',64)));
- assert a->'refs'=jsonb_build_array(ra),'solo la marcada';
+ a:=public.beditour_trip_photo(jsonb_build_object('op','save','id',k,'guide',g,'bytes',9000,'sha',repeat('b',64)));
+ assert a->'refs'=jsonb_build_array(ra) and a->>'kind'='grupo','pegada a su reserva';
  a:=bt_notify.checkin_rows(d);
- assert (select count(*) from jsonb_array_elements(a) x where x->>'group' is not null)=1 and (select count(*) from jsonb_array_elements(a) x where x->>'guide' is not null)=3,'pasos';
+ assert (select count(*) from jsonb_array_elements(a) x where x->>'group' is not null)=1 and (select count(distinct x->>'guide') from jsonb_array_elements(a) x)=3,'pasos y un enlace por reserva';
  a:=public.bt_notify_checkin(jsonb_build_object('op','proof','ref',ra));assert jsonb_array_length(a->'photos')=2 and a->'photos'->0->>'kind'='selfie','prueba con las dos';
  assert jsonb_array_length(public.bt_notify_checkin(jsonb_build_object('op','proof','ref',rl))->'photos')=0,'Luis sin fotos';
- update bt_notify.guide_links set day=d-3 where token=g;update bt_notify.checkins set day=d-3 where booking in(ana,luis);
- a:=public.beditour_trip_photo(jsonb_build_object('op','guide','guide',g));assert not (a->>'open')::boolean and a->'rows'='[]','vencido no enseña nombres';
- assert public.beditour_trip_photo(jsonb_build_object('op','check','guide',g,'who',jsonb_build_array(ra))) is null,'vencido no sube';
- assert public.beditour_trip_photo(jsonb_build_object('op','guide','guide',gen_random_uuid())) is null,'enlace ajeno';
+ update bt_notify.checkins set day=d-3 where booking=ana;
+ a:=public.beditour_trip_photo(jsonb_build_object('op','guide','guide',g));assert not (a->>'open')::boolean and a->>'customer' is null,'vencido no enseña el nombre';
+ assert public.beditour_trip_photo(jsonb_build_object('op','check','guide',g)) is null,'vencido no sube';
+ assert public.beditour_trip_photo(jsonb_build_object('op','guide','guide',gen_random_uuid())) is null and public.beditour_trip_photo(jsonb_build_object('op','guide','guide',l)) is null,'enlace ajeno';
  update bt_notify.trip_photos set day=d-180 where id=k;assert public.beditour_trip_photo('{"op":"old"}')='[]','día 180: se conserva';
  update bt_notify.trip_photos set day=d-181 where id=k;insert into bt_notify.disputes values('X',ana,'UNDER_REVIEW');assert public.beditour_trip_photo('{"op":"old"}')='[]','reclamación abierta: se conserva';
  update bt_notify.disputes set status='RESOLVED';assert public.beditour_trip_photo('{"op":"old"}')='[]','recién cerrada: se conserva';
@@ -65,6 +63,6 @@ B=next(p for p in sorted(pathlib.Path('/usr/lib/postgresql').glob('*/bin'),rever
 run=lambda *a,**k:subprocess.run(['runuser','-u','postgres','--',*map(str,a)],cwd='/tmp',capture_output=True,text=True,**k)
 try:
  run(B/'initdb','-D',d+'/d','-A','trust','--no-sync');run(B/'pg_ctl','-D',d+'/d','-o',f"-k {d} -c listen_addresses=''",'-w','-l',d+'/log','start')
- r=run(B/'psql','-h',d,'-U','postgres','-v','ON_ERROR_STOP=1','-q',input=BASE+M+(R/'supabase/migrations/20261229180000_beditours_fotos_180_dias.sql').read_text()+T);assert r.returncode==0,r.stderr
+ r=run(B/'psql','-h',d,'-U','postgres','-v','ON_ERROR_STOP=1','-q',input=BASE+M+(R/'supabase/migrations/20261229180000_beditours_fotos_180_dias.sql').read_text()+(R/'supabase/migrations/20261229190000_beditours_guia_por_reserva.sql').read_text()+T);assert r.returncode==0,r.stderr
 finally:run(B/'pg_ctl','-D',d+'/d','-m','immediate','stop');shutil.rmtree(d,ignore_errors=True)
-print('Fotos de asistencia: enlaces por excursión, selfie, foto del guía, vencimiento, borrado y permisos OK')
+print('Fotos de asistencia: enlace por reserva, selfie, foto del guía, vencimiento, borrado y permisos OK')
