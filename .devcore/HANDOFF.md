@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T18:52:21-04:00
+- Fecha: 2026-12-29T18:58:23-04:00
 - Rama: main
-- Último commit base verificado: `2a3ecb26f4c37c4202c5e97a555b18c2321634f6` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Rama `pruebas` (orden del propietario): web de pruebas aparte (Worker `beditours-pruebas`, `scripts/pruebas/`), sin reservas, cobros ni estadísticas. Lleva el diseño nuevo (`diseno.css`, `diseno.js`): lugar de hospedaje en el inicio, tarjetas compactas y reserva en cuatro pasos. Falta su aprobación para pasarlo a main, y pasar antes las pruebas de siempre.
+- Último commit base verificado: `ad504c324a5f02b2c01374cf99c180a2e000f239` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Rama `pruebas` (orden del propietario): en las excursiones, foto de portada arriba y las demás debajo en un carrusel que se desliza; tocar una la pone grande. Falta su aprobación.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, de/guia-ballenas-samana-desde-punta-cana.html, … y 257 más
-- Avances anteriores: Samaná desde Punta Cana: video explicativo en inglés hecho (guion `samana_punta_cana_en`), mismos datos y escenas que el español. Aprobado por el propietario;… | Bot, informe de visitas: si Cloudflare contesta vacío, se vuelve a preguntar hasta tres veces y, si sigue igual, lo dice en vez de «Sin visitas registradas». | SEO: la revisión ya no toma por error la ficha del video explicativo de una página (falsa alarma en Isla Saona desde el 27-dic, que dejaba sin renovar los dato…
+- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 258 más
+- Avances anteriores: Rama `pruebas` (orden del propietario): web de pruebas aparte (Worker `beditours-pruebas`, `scripts/pruebas/`), sin reservas, cobros ni estadísticas. Lleva el… | Samaná desde Punta Cana: video explicativo en inglés hecho (guion `samana_punta_cana_en`), mismos datos y escenas que el español. Aprobado por el propietario;… | Bot, informe de visitas: si Cloudflare contesta vacío, se vuelve a preguntar hasta tres veces y, si sigue igual, lo dice en vez de «Sin visitas registradas».
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

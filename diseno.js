@@ -188,6 +188,36 @@
   anchor.className='d-tabla';const copy=make('section');copy.append(make('h2','',W.precios),rows.cloneNode(true),button('d-coral',W.reservar,open));
   anchor.append(copy);setTimeout(()=>copy.replaceChild(rows.cloneNode(true),copy.children[1]),1300);
 
+  // Portada arriba y, debajo, el resto de las fotos en un carrusel que se desliza.
+  const strip=$('.gallery-strip,.samana-strip,.cat-grid,.sd-grid,.buggy-grid,.jet-grid,.gallery',main);
+  if(strip&&!strip.closest('#itinerario')){
+   const file=i=>(i?.getAttribute('src')||'').split('/').pop();
+   let cover=$('figure.gallery-cover,figure.tour-cover,figure.samana-cover',main)||(main.firstElementChild?.tagName==='FIGURE'?main.firstElementChild:null);
+   if(dolphin){cover=make('figure','d-portada');cover.append(strip.firstElementChild.cloneNode(true));$('#shop').prepend(cover)}
+   if(cover){
+    const items=[...strip.children],first=file($('img',cover)),same=items.find(f=>file($('img',f))===first);
+    if(same&&items.length>2)same.remove();
+    const wrap=make('div','d-fotos'),old=strip.closest('section');
+    const move=(d,sign)=>{const b=button('d-flecha '+d,'',()=>strip.scrollBy({left:sign*strip.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));b.setAttribute('aria-label',W.foto+(sign<0?' ←':' →'));b.append(icon(sign<0?I.atras:'M9 5l7 7l-7 7'));return b};
+    const prev=move('izq',-1),next=move('der',1);
+    strip.classList.add('d-tira');strip.tabIndex=0;strip.setAttribute('aria-label',W.foto);
+    wrap.append(strip,prev,next);cover.after(wrap);
+    if(dolphin)$$('.story>.arrows',main).forEach(e=>e.hidden=true);else if(old)old.hidden=true;
+    // Tocar una foto la pone grande en la portada, sin salir de la página.
+    strip.addEventListener('click',e=>{
+     const small=$('img',e.target.closest('.d-tira>*')||document.createElement('i')),big=$('img',cover);
+     if(!small||!big||e.ctrlKey||e.metaKey)return;
+     e.preventDefault();e.stopPropagation();
+     big.removeAttribute('srcset');const set=small.getAttribute('srcset');if(set)big.setAttribute('srcset',set);
+     big.src=small.getAttribute('src');big.alt=small.alt;const link=$('a[href]',cover),to=small.closest('a[href]');if(link&&to)link.href=to.href;
+     $$('.d-vista',strip).forEach(x=>x.classList.remove('d-vista'));small.closest('.d-tira>*').classList.add('d-vista');
+     if(cover.getBoundingClientRect().top<60)cover.scrollIntoView({block:'start'});
+    },true);
+    const ends=()=>{prev.hidden=strip.scrollLeft<8;next.hidden=strip.scrollLeft>strip.scrollWidth-strip.clientWidth-8};
+    strip.addEventListener('scroll',ends,{passive:true});addEventListener('resize',ends);ends();setTimeout(ends,800);
+   }
+  }
+
   // Itinerario corto y dudas plegadas.
   const day=$('#itinerario'),steps=day?$$('ol>li,.tour-activity-list>li',day):[];
   if(steps.length>5){

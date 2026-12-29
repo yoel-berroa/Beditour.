@@ -99,10 +99,10 @@ html.d body{background:var(--fondo);color:var(--tinta);overflow-x:clip}
 @media(min-width:980px){
  .d-tour main.page,.d-tour #shop{display:grid;grid-template-columns:minmax(0,1fr) 350px;column-gap:48px;align-content:start}
  .d-tour main.page>*,.d-tour #shop>*{grid-column:1;min-width:0}
- .d-tour main.page>figure:first-child,.d-tour #shop>.heading{grid-column:1/-1}
+ .d-tour main.page>figure:first-child{grid-column:1/-1}
  .d-tour main.page>figure:first-child,.d-tour main.page>figure:first-child img{max-height:440px;width:100%;object-fit:cover}
  .d-tour .d-tabla{display:none}
- .d .d-caja{display:block;grid-column:2!important;grid-row:2/span 40;align-self:start;position:sticky;top:92px;margin-top:22px;background:#fff;border-radius:24px;padding:24px;box-shadow:0 12px 36px rgba(7,60,57,.16)}
+ .d .d-caja{display:block;grid-column:2!important;grid-row:3/span 40;align-self:start;position:sticky;top:92px;margin-top:22px;background:#fff;border-radius:24px;padding:24px;box-shadow:0 12px 36px rgba(7,60,57,.16)}
  .d .d-caja .d-coral{width:100%;margin-top:18px;min-height:56px}
  .d .d-precio{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;padding-bottom:10px;border-bottom:1px solid var(--linea)}
  .d .d-precio strong{font-size:32px;color:var(--verde)}.d .d-precio :is(span,small){font-size:15px;color:var(--suave);display:inline}
@@ -172,3 +172,22 @@ html.d-abierto,html.d-abierto body{overflow:hidden}
 .d .d-res #date-availability:not(:empty){display:block}
 .d .d-res #hotel{display:block;width:100%;box-sizing:border-box;min-height:50px;margin-top:6px;padding:11px 14px;border:1px solid #a2bfba;border-radius:10px;background:#fff;color:var(--tinta);font:400 16px/1.3 system-ui,sans-serif}
 .d-guia>body>header strong a{font-size:inherit;color:var(--tinta)}
+
+/* Portada y carrusel de fotos */
+.d .d-fotos{position:relative;margin:8px -20px 0;min-width:0}
+.d .d-fotos .d-tira{display:flex!important;flex-wrap:nowrap;align-items:stretch;gap:8px!important;margin:0!important;padding:0 20px 4px!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 20px;scrollbar-width:none;border-radius:0!important;max-width:none!important;-webkit-overflow-scrolling:touch}
+.d .d-fotos .d-tira::-webkit-scrollbar{display:none}
+.d .d-fotos .d-tira>*{flex:0 0 40%!important;max-width:210px!important;min-width:0!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:14px!important;overflow:hidden;background:#dfeae7;scroll-snap-align:start;aspect-ratio:4/3!important;height:auto!important;min-height:0!important;align-self:flex-start}
+.d .d-fotos .d-tira>* :is(a,picture){display:block;height:100%!important;margin:0!important}
+.d .d-fotos .d-tira :is(img,video){display:block;width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;object-fit:cover!important;border-radius:0!important;margin:0!important}
+.d .d-fotos figcaption{display:none!important}
+.d .d-flecha{display:none}
+.d .d-portada{margin:0}.d .d-portada img{display:block;width:100%;object-fit:cover}
+@media(max-width:760px){.d .d-portada{margin:0 calc(50% - 50vw)}.d .d-portada img{height:clamp(230px,62vw,330px)}.d-tour #shop .d-fotos{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}.d-tour #shop{margin-top:0}}
+@media(min-width:761px){.d .d-fotos{margin:12px 0 0}.d .d-fotos .d-tira{padding:0 0 4px!important;scroll-padding:0;gap:12px!important}.d .d-fotos .d-tira>*{flex-basis:200px!important}.d .d-portada img{border-radius:20px;max-height:440px}}
+@media(hover:hover) and (min-width:761px){.d .d-flecha:not([hidden]){position:absolute;top:calc(50% - 24px);display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:#fff;box-shadow:0 3px 12px rgba(7,60,57,.3);cursor:pointer;padding:0}.d .d-flecha.izq{left:8px}.d .d-flecha.der{right:8px}}
+@media(min-width:980px){.d-tour main.page>.d-fotos,.d-tour #shop>:is(.d-portada,.d-fotos){grid-column:1/-1}}
+.d-tour [hidden].photo-gallery,.d-tour main section[hidden],.d-tour .story>.arrows[hidden]{display:none!important}
+.d .d-fotos .d-vista{box-shadow:inset 0 0 0 3px var(--coral);outline:3px solid var(--coral);outline-offset:-3px}
+.d-tour figure:has(+.d-fotos){scroll-margin-top:70px}
+@media(max-width:760px){.d .d-portada,.d .d-portada :is(a,img){border-radius:0!important}.d-tour main:has(>#shop){padding-top:0}.d-tour #shop>.d-portada{margin-top:0}}
