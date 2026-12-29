@@ -16,7 +16,7 @@ Orden del propietario, 28-dic-2026: crear los de todas las excursiones que falta
    - [ ] Bayahíbe · `santo-domingo-desde-bayahibe` — hecho, en la rama `videos-youtube` (`Santo-Domingo-desde-Bayahibe.mp4`), clave `ciudad-bayahibe-es`; aprobado por el propietario el 28-dic; subida programada
 4. Samaná (explicar qué cambia en temporada de ballenas, con lo que diga su ficha)
    - [ ] Punta Cana · `samana` — hecho, en la rama `videos-youtube` (`Samana-desde-Punta-Cana.mp4`), clave `samana-punta-cana-es`; aprobado por el propietario el 28-dic; subida programada
-   - [ ] Punta Cana, en inglés · `en/samana` — hecho el 29-dic (`Samana-from-Punta-Cana.mp4` en la rama `videos-youtube`), clave prevista `samana-punta-cana-en`; enviado al propietario, falta su visto bueno
+   - [ ] Punta Cana, en inglés · `en/samana` — hecho el 29-dic (`Samana-from-Punta-Cana.mp4` en la rama `videos-youtube`), clave `samana-punta-cana-en`; aprobado por el propietario el 29-dic; subida programada para el 1-ene
    - [ ] Bayahíbe · `samana-desde-bayahibe` — hecho, en la rama `videos-youtube` (`Samana-desde-Bayahibe.mp4`), clave `samana-bayahibe-es`; aprobado por el propietario el 28-dic; subida programada
 5. Buggy a Playa Macao
    - [ ] Punta Cana · `buggy` — hecho, en la rama `videos-youtube` (`Buggy-Playa-Macao.mp4`), clave `macao-es`; aprobado por el propietario el 28-dic; subida programada

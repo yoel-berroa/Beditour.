@@ -258,7 +258,9 @@ VIDEOS=json.loads((ROOT/'scripts/i18n/videos.json').read_text())
 def con_video(out,raw,path,lang):
  v=VIDEOS['paginas'].get(path.strip('/'),{}).get(lang)
  if not v or not v['id']:return out
- b=re.search(r'<!-- bt-solo-es:start -->([\s\S]*?)<!-- bt-solo-es:end -->',raw)[1];T={**VIDEOS['textos'][lang],**v.get('textos',{})};j=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',b)[1]);lugar=v['lugar'];q=lambda s:esc.escape(s.replace('{lugar}',lugar))
+ b=re.search(r'<!-- bt-solo-es:start -->([\s\S]*?)<!-- bt-solo-es:end -->',raw)
+ if not b:return out # entra solo en cuanto la página en español tenga su video
+ b=b[1];T={**VIDEOS['textos'][lang],**v.get('textos',{})};j=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',b)[1]);lugar=v['lugar'];q=lambda s:esc.escape(s.replace('{lugar}',lugar))
  j.update(name=T['nombre'].replace('{lugar}',lugar),description=T['cuenta'].replace('{lugar}',lugar),thumbnailUrl=SITE+'/'+v['portada'],uploadDate=v['subido'],duration=v['dura'],embedUrl='https://www.youtube-nocookie.com/embed/'+v['id'],inLanguage=lang)
  viejo=re.search(r'watch\?v=([\w-]+)',b)[1]
  for patron,nuevo in ((r'(<h2 id="bt-video-t">)[^<]*',q(T['titulo'])),(r'(</h2><p>)[^<]*',q(T['bajada'])),(r'(id="bt-video" [^>]*aria-label=")[^"]*',q(T['reproducir'])),(r'(<img src=")[^"]*','/'+v['portada']),(r'(<img [^>]*alt=")[^"]*',q(T['alt'])),(r"(f\.title=')[^']*",T['nombre'].replace('{lugar}',lugar).replace("'","\\'")),(r'(&hl=)\w+',lang),(r'(<script type="application/ld\+json">).*?(?=</script>)',json.dumps(j,ensure_ascii=False,separators=(',',':')))):

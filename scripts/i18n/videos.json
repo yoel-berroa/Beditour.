@@ -51,6 +51,21 @@
      "cuenta": "Bedi, the Beditours parrot, explains the Santo Domingo excursion from {lugar}: hotel pickup, Los Tres Ojos, Columbus Lighthouse, National Palace, Malecón, lunch, Colonial Zone, souvenir shops, return, what is included and what to bring."
     }
    }
+  },
+  "samana": {
+   "en": {
+    "id": "",
+    "lugar": "Punta Cana",
+    "portada": "assets/samana/video-punta-cana-en.webp",
+    "subido": "",
+    "dura": "PT2M38S",
+    "textos": {
+     "reproducir": "Play the video: Samaná from {lugar}, step by step",
+     "alt": "Cayo Levantado beach in Samaná, with Bedi, the Beditours parrot",
+     "nombre": "Samaná from {lugar}: the full excursion, step by step",
+     "cuenta": "Bedi, the Beditours parrot, explains the Samaná excursion from {lugar}: hotel pickup, breakfast at the pier, the boat ride, whale season, safari truck, colorful houses, El Limón waterfall, buffet lunch, Cayo Levantado, return, what is included and what to bring."
+    }
+   }
   }
  }
 }
