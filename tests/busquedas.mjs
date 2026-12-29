@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import {collect,classify,markets} from "../.github/beditours-notifications/busquedas.ts";
 assert.equal(classify("Isla Saona excursion"),"saona");assert.equal(classify("whale watching samana"),"samana");assert.equal(classify("things to do in Punta Cana"),"punta-cana");
 assert.equal(classify("qué ver en santo domingo"),"santo-domingo");assert.equal(classify("buggy macao beach"),"buggy");
+for(const [q,t] of [["jet ski punta cana","jet-ski"],["renta de moto acuática punta cana","jet-ski"],["zip line punta cana","adventure-park"],["paseo a caballo punta cana","adventure-park"],["polaris tour punta cana","adventure-park"]])assert.equal(classify(q),t,q);
 for(const q of ["hotels in punta cana","flights to punta cana","catalina island california","santo domingo ecuador","best pizza","punta cana","catalina island","catalina island ferry","convent of santo domingo lima peru","dreams macao beach punta cana","ies prado de santo domingo","punta cana map","hora santo domingo","juan@x.com punta cana","x".repeat(91)])assert.equal(classify(q),null,q);
 for(const [q,t] of [["catalina island dominican republic","catalina"],["isla catalina","catalina"],["Is Punta Cana safe","punta-cana"],["zona colonial santo domingo","santo-domingo"],["samaná","samana"],["punta cana weather","punta-cana"]])assert.equal(classify(q),t,q);
 assert.deepEqual(await collect(""),{missing:true,rows:[]});

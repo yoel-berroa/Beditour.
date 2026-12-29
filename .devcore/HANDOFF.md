@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T17:23:42-04:00
+- Fecha: 2026-12-29T17:30:20-04:00
 - Rama: main
-- Último commit base verificado: `84bf9248f8a63e1ca5327bfbf9d21e3e52ce8202` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Estadísticas de visitas (pedido del propietario): el origen (Google, redes, IA…) se conserva al pasar de página y al cambiar de idioma, sin guardar nada en el dispositivo (antes todo formulario abierto salía «directo»); una visita cuenta a los 3 segundos a la vista o al primer gesto, para dejar fuera robots; la portada que cambia de idioma cuenta una vez; y se miden también la apertura del formulario de delfines y la elección de ir por su cuenta. Las cifras propias pueden bajar desde hoy: no es comparable con días anteriores.
+- Último commit base verificado: `fd84e3bee9262148193e497eef59845025850244` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: SEO y competencia (orden del propietario): el jet ski y las actividades del parque entran en las palabras que se consultan cada lunes en Bing y en el estudio de los martes, con tres búsquedas por turno para que ninguna excursión quede fuera.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, assets/i18n/de/medicion.js, assets/i18n/en/medicion.js, assets/i18n/fr/medicion.js, assets/i18n/it/medicion.js, assets/i18n/pt/medicion.js, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, … y 272 más
-- Avances anteriores: Páginas en inglés de Isla Saona: la portada del video ya es la inglesa (se cargaba la española). | Santo Domingo desde Punta Cana: video explicativo en inglés hecho (guion `ciudad_punta_cana_en`), mismos datos y escenas que el español; 23 de 28 frases exacta… | Comentarios: el largo del enlace se comprueba aparte (límite de Postgres).
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/busquedas.ts, supabase/GROWTH.md, tests/busquedas.mjs
+- Avances anteriores: Estadísticas de visitas (pedido del propietario): el origen (Google, redes, IA…) se conserva al pasar de página y al cambiar de idioma, sin guardar nada en el… | Páginas en inglés de Isla Saona: la portada del video ya es la inglesa (se cargaba la española). | Santo Domingo desde Punta Cana: video explicativo en inglés hecho (guion `ciudad_punta_cana_en`), mismos datos y escenas que el español; 23 de 28 frases exacta…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
