@@ -1,0 +1,220 @@
+// Diseño por pasos: ordena la página y convierte la reserva en cuatro pantallas cortas.
+// No calcula precios ni envía nada: usa los mismos botones y formularios de siempre. Sin JavaScript la página sigue completa.
+(()=>{
+ const root=document.documentElement,lang=['en','fr','pt','it','de'].includes(root.lang)?root.lang:'es';
+ const W={
+  es:{donde:'¿Dónde te hospedas?',desde:'Desde',aviso:'Los precios son saliendo desde ahí.',taxi:'En algunas, el taxi o transporte se suma aparte.',que:'¿Qué te gustaría hacer?',todas:'Ver las # excursiones',ver:'Ver y reservar',facil:'Reservar es sencillo',p1:'Elige la excursión, el día y cuántos van.',p2:'Paga en línea o en efectivo el mismo día.',p3:'Te escribimos por WhatsApp con la hora de recogida.',nota:'En las privadas se paga un adelanto del 40 %, que no se devuelve si cancelas.',recoge:'Te recogemos',hotel:'En tu hotel',otro:'En tu hotel, o llegas por tu cuenta',suma:'El transporte se suma al total',cancela:'Cancela a tiempo',h24:'Hasta 24 horas antes',adelanto:'Adelanto del 40 %',resto:'El resto, el día de la excursión',precios:'Precios',reservar:'Reservar',paso:'Paso # de 4',t1:'Elige',t2:'El día',t3:'Tus datos',t4:'El pago',listo:'Listo',seguir:'Continuar',atras:'Atrás',cerrar:'Cerrar',dia:'Ver los # pasos del día',menos:'Ver menos',antes:'Antes de reservar',total:'Total',foto:'Fotos',elige:'Elige un día para continuar.'},
+  en:{donde:'Where are you staying?',desde:'From',aviso:'Prices are for departures from there.',taxi:'On some, the taxi or transport is added separately.',que:'What would you like to do?',todas:'See all # excursions',ver:'See and book',facil:'Booking is easy',p1:'Choose the excursion, the day and how many are going.',p2:'Pay online or in cash on the day.',p3:'We message you on WhatsApp with your pickup time.',nota:'Private tours require a 40% deposit, which is not refunded if you cancel.',recoge:'We pick you up',hotel:'At your hotel',otro:'At your hotel, or make your own way',suma:'Transport is added to the total',cancela:'Cancel in time',h24:'Up to 24 hours before',adelanto:'40% deposit',resto:'The rest on the day of the excursion',precios:'Prices',reservar:'Book',paso:'Step # of 4',t1:'Choose',t2:'The day',t3:'Your details',t4:'Payment',listo:'Done',seguir:'Continue',atras:'Back',cerrar:'Close',dia:'See all # steps of the day',menos:'See less',antes:'Before you book',total:'Total',foto:'Photos',elige:'Choose a day to continue.'},
+  fr:{donde:'Où logez-vous ?',desde:'De',aviso:'Les prix sont au départ de cet endroit.',taxi:'Pour certaines, le taxi ou le transport s’ajoute.',que:'Que souhaitez-vous faire ?',todas:'Voir les # excursions',ver:'Voir et réserver',facil:'Réserver est simple',p1:'Choisissez l’excursion, le jour et le nombre de personnes.',p2:'Payez en ligne ou en espèces le jour même.',p3:'Nous vous écrivons sur WhatsApp avec l’heure de prise en charge.',nota:'Les excursions privées demandent un acompte de 40 %, non remboursé si vous annulez.',recoge:'Nous venons vous chercher',hotel:'À votre hôtel',otro:'À votre hôtel, ou venez par vos propres moyens',suma:'Le transport s’ajoute au total',cancela:'Annulez à temps',h24:'Jusqu’à 24 heures avant',adelanto:'Acompte de 40 %',resto:'Le reste, le jour de l’excursion',precios:'Prix',reservar:'Réserver',paso:'Étape # sur 4',t1:'Choisir',t2:'Le jour',t3:'Vos coordonnées',t4:'Le paiement',listo:'Terminé',seguir:'Continuer',atras:'Retour',cerrar:'Fermer',dia:'Voir les # étapes de la journée',menos:'Voir moins',antes:'Avant de réserver',total:'Total',foto:'Photos',elige:'Choisissez un jour pour continuer.'},
+  pt:{donde:'Onde você está hospedado?',desde:'De',aviso:'Os preços são saindo desse lugar.',taxi:'Em alguns, o táxi ou transporte é somado à parte.',que:'O que você gostaria de fazer?',todas:'Ver os # passeios',ver:'Ver e reservar',facil:'Reservar é simples',p1:'Escolha o passeio, o dia e quantas pessoas vão.',p2:'Pague on-line ou em dinheiro no mesmo dia.',p3:'Escrevemos pelo WhatsApp com o horário de busca.',nota:'Nos privativos, paga-se um sinal de 40 %, que não é devolvido se você cancelar.',recoge:'Buscamos você',hotel:'No seu hotel',otro:'No seu hotel, ou vá por conta própria',suma:'O transporte é somado ao total',cancela:'Cancele a tempo',h24:'Até 24 horas antes',adelanto:'Sinal de 40 %',resto:'O restante, no dia do passeio',precios:'Preços',reservar:'Reservar',paso:'Passo # de 4',t1:'Escolha',t2:'O dia',t3:'Seus dados',t4:'O pagamento',listo:'Pronto',seguir:'Continuar',atras:'Voltar',cerrar:'Fechar',dia:'Ver os # passos do dia',menos:'Ver menos',antes:'Antes de reservar',total:'Total',foto:'Fotos',elige:'Escolha um dia para continuar.'},
+  it:{donde:'Dove alloggi?',desde:'Da',aviso:'I prezzi sono con partenza da lì.',taxi:'In alcune, il taxi o il trasporto si aggiunge a parte.',que:'Che cosa ti piacerebbe fare?',todas:'Vedi le # escursioni',ver:'Vedi e prenota',facil:'Prenotare è semplice',p1:'Scegli l’escursione, il giorno e quanti siete.',p2:'Paga online o in contanti il giorno stesso.',p3:'Ti scriviamo su WhatsApp con l’orario di ritiro.',nota:'Per le private si paga un acconto del 40 %, che non viene rimborsato se cancelli.',recoge:'Veniamo a prenderti',hotel:'Al tuo hotel',otro:'Al tuo hotel, oppure arrivi per conto tuo',suma:'Il trasporto si aggiunge al totale',cancela:'Cancella in tempo',h24:'Fino a 24 ore prima',adelanto:'Acconto del 40 %',resto:'Il resto, il giorno dell’escursione',precios:'Prezzi',reservar:'Prenota',paso:'Passo # di 4',t1:'Scegli',t2:'Il giorno',t3:'I tuoi dati',t4:'Il pagamento',listo:'Fatto',seguir:'Continua',atras:'Indietro',cerrar:'Chiudi',dia:'Vedi le # tappe della giornata',menos:'Vedi meno',antes:'Prima di prenotare',total:'Totale',foto:'Foto',elige:'Scegli un giorno per continuare.'},
+  de:{donde:'Wo übernachten Sie?',desde:'Ab',aviso:'Die Preise gelten für die Abfahrt von dort.',taxi:'Bei einigen kommt das Taxi oder der Transport hinzu.',que:'Was möchten Sie erleben?',todas:'Alle # Ausflüge ansehen',ver:'Ansehen und buchen',facil:'Buchen ist einfach',p1:'Wählen Sie den Ausflug, den Tag und die Personenzahl.',p2:'Zahlen Sie online oder am selben Tag bar.',p3:'Wir schreiben Ihnen per WhatsApp die Abholzeit.',nota:'Bei privaten Ausflügen zahlen Sie 40 % an; bei Stornierung wird die Anzahlung nicht erstattet.',recoge:'Wir holen Sie ab',hotel:'An Ihrem Hotel',otro:'An Ihrem Hotel, oder Sie reisen selbst an',suma:'Der Transport kommt zum Gesamtpreis hinzu',cancela:'Rechtzeitig stornieren',h24:'Bis 24 Stunden vorher',adelanto:'40 % Anzahlung',resto:'Der Rest am Tag des Ausflugs',precios:'Preise',reservar:'Buchen',paso:'Schritt # von 4',t1:'Auswahl',t2:'Der Tag',t3:'Ihre Daten',t4:'Zahlung',listo:'Fertig',seguir:'Weiter',atras:'Zurück',cerrar:'Schließen',dia:'Alle # Stationen des Tages',menos:'Weniger anzeigen',antes:'Vor der Buchung',total:'Gesamt',foto:'Fotos',elige:'Wählen Sie einen Tag, um fortzufahren.'}
+ }[lang];
+ const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+ const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
+ const button=(cls,text,fn)=>{const b=make('button',cls,text);b.type='button';b.addEventListener('click',fn);return b};
+ const clean=e=>{if(!e)return '';const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),t=[];while(w.nextNode())t.push(w.currentNode.data);return t.join(' ').replace(/\s+/g,' ').replace(/ ([.,;:)])/g,'$1').trim()};
+ const icon=d=>{const n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg'),p=document.createElementNS(n,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.classList.add('d-ico');p.setAttribute('d',d);s.append(p);return s};
+ const I={hora:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M12 7v5l3 2',dia:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',bus:'M3 6h12v11H3zM15 10h4l2 3v4h-6M7 19a2 2 0 1 0 0-4a2 2 0 0 0 0 4M17 19a2 2 0 1 0 0-4a2 2 0 0 0 0 4',ok:'M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6zM9 12l2 2l4-4',atras:'M15 5l-7 7l7 7',cerrar:'M6 6l12 12M18 6L6 18'};
+
+ // ── Inicio ──
+ function home(){
+  const box=$('#excursiones'),cards=$$('.tour',box),filters=$$('.filter',box),grid=$('.grid',box);
+  root.classList.add('d-home');
+  const names={pc:'Punta Cana',bay:'Bayahíbe',sd:'Santo Domingo'};
+  const data=cards.map(card=>{
+   const all=$$('a[href]',card).map(a=>({href:a.getAttribute('href'),price:$('b',a)?.textContent}));
+   const at=s=>all.find(a=>a.href.includes(s));
+   const boat=/\/(lancha|barco)-privad/.test(all[0].href),dolphin=all.some(a=>/\/delfines-punta-cana/.test(a.href)),main=dolphin?at('delfines-punta-cana'):all[0];
+   const go={pc:main};
+   if(at('desde-bayahibe'))go.bay=at('desde-bayahibe');
+   if(at('desde-santo-domingo'))go.sd=at('desde-santo-domingo');
+   if(boat)go.bay=go.sd=main;
+   const price=$('.tour-price strong',card),link=make('a','d-card-link',W.ver);
+   card.append(link);
+   return {card,go,price,base:price?.textContent,link,cat:card.dataset.category};
+  });
+  let place='pc',cat='Todas',open=false;
+  try{const s=sessionStorage.getItem('d-lugar');if(names[s])place=s}catch{}
+  const panel=make('section','d-lugar'),h=make('h2','',W.donde),row=make('div','d-lugares'),tip=make('p');
+  const places=Object.entries(names).map(([k,n])=>{const b=button('',n,()=>{place=k;open=false;try{sessionStorage.setItem('d-lugar',k)}catch{}draw()});b.dataset.k=k;row.append(b);return b});
+  panel.append(h,row,tip);
+  const review=$('.bt-top-review');(review||box).before(panel);
+  $('h2',box).textContent=W.que;
+  filters.forEach(b=>{
+   const first=data.find(d=>d.cat===b.dataset.filter),src=first?$('img',first.card):$('.hero img');
+   if(src){const i=new Image();i.src=(src.getAttribute('srcset')||'').split(' ')[0]||src.getAttribute('src');i.alt='';i.width=i.height=84;b.prepend(i)}
+   b.onclick=()=>{cat=b.dataset.filter;open=false;draw()};
+  });
+  const count=make('h3','d-cuenta');grid.before(count);
+  const more=button('d-mas','',()=>{open=true;draw()});grid.after(more);
+  const easy=make('section','d-facil');easy.append(make('h2','',W.facil));
+  const ol=make('ol');[W.p1,W.p2,W.p3].forEach(t=>ol.append(make('li','',t)));easy.append(ol,make('p','',W.nota));
+  box.after(easy);
+  function draw(){
+   places.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===place));
+   filters.forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===cat));
+   tip.textContent=W.aviso+(place==='bay'?' '+W.taxi:'');
+   const list=data.filter(d=>d.go[place]&&(cat==='Todas'||d.cat===cat)),short=cat==='Todas'&&!open&&list.length>10;
+   data.forEach(d=>{d.card.hidden=!list.includes(d)||short&&list.indexOf(d)>8});
+   list.forEach(d=>{const t=d.go[place];d.link.href=t.href;if(d.price)d.price.textContent=/US\$/.test(t.price||'')&&d.card.querySelector('.salidas')&&!/delfines/.test(t.href)?t.price:d.base});
+   count.textContent=W.desde+' '+names[place]+' · '+list.length;
+   more.hidden=!short;more.textContent=W.todas.replace('#',list.length);
+   // En una categoría sin salidas desde ese lugar, se vuelve a «Todas».
+   if(!list.length&&cat!=='Todas'){cat='Todas';draw()}
+  }
+  draw();
+ }
+
+ // ── Página de una excursión ──
+ function tour(main,controls){
+  root.classList.add('d-tour');
+  const dolphin=!!$('#shop'),form=$('#bt-form')||$('#booking-form'),panel=$('#df-rest')||$('#bt-panel')||$('#booking')||form;
+  const start=$('#reserve')||$('#df-start')||$('#bt-start');
+  const submit=$('#booking-submit')||$('#bt-submit')||$('#send');
+  if(!form||!start||!submit)return;
+  const priv=/(lancha|barco|catamaran)-privad/.test(location.pathname),bay=/-desde-bayahibe/.test(location.pathname);
+
+  // Cuadro de cuatro datos.
+  const days=$$('.sal-info',document).map(e=>{const s=$('strong',e),t=clean(s);return [t.replace(/^[^:]{3,14}:\s*/,m=>/dur|dau/i.test(m)?'':m),clean(e).replace(t,'').trim()]}).filter(d=>d[0]);
+  const own=!!$('.bf-how,.bf-own,input[value=own]',document)||dolphin;
+  const facts=make('div','d-datos');
+  const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+  const put=(i,t,s)=>{const d=make('div'),x=make('div');d.append(icon(i),x);x.append(make('strong','',cap(t)));if(s)x.append(make('span','',s));facts.append(d)};
+  if(days[1])put(I.hora,...days[1]);
+  if(days[0])put(days[1]?I.dia:I.hora,...days[0]);
+  put(I.bus,W.recoge,bay?W.suma:own?W.otro:W.hotel);
+  priv?put(I.ok,W.adelanto,W.resto):put(I.ok,W.cancela,W.h24);
+  const inc=$('.bt-inc,.bt-includes');
+  if(inc)inc.before(facts);
+
+  // Reserva en una pantalla propia, por pasos.
+  const wiz=make('div','d-res'),head=make('div','d-res-cab'),body=make('div','d-res-cuerpo'),foot=make('div','d-res-pie');
+  wiz.setAttribute('role','dialog');wiz.setAttribute('aria-modal','true');wiz.setAttribute('aria-label',W.reservar);
+  const anchor=make('div');anchor.id='d-precios';
+  const block=controls.closest('section#precios')||controls;
+  const loose=[$('h2#precios',main)].filter(e=>e&&!block.contains(e));
+  let n=block.previousElementSibling;while(n&&n.classList.contains('sal-info')){loose.unshift(n);n=n.previousElementSibling}
+  block.before(anchor);
+  loose.forEach(e=>e.remove());
+  body.append(block);if(!block.contains(panel))body.append(panel);
+  $$('.quote-note',main).filter(e=>!wiz.contains(e)&&!e.closest('.buggy-units')).forEach(e=>body.append(e));
+  const back=button('d-ico-b','',()=>step>1&&step<5?show(step-1):close());back.setAttribute('aria-label',W.atras);back.append(icon(I.atras));
+  const shut=button('d-ico-b','',()=>close());shut.setAttribute('aria-label',W.cerrar);shut.append(icon(I.cerrar));
+  const title=make('div','d-res-tit'),name=make('strong','',clean($('h1'))),where=make('span'),bars=make('div','d-barras');
+  title.append(name,where);bars.setAttribute('aria-hidden','true');for(let i=0;i<4;i++)bars.append(make('i'));
+  const line=make('div','d-res-lin');line.append(back,title,shut);head.append(line,bars);
+  const sum=make('div','d-total'),sumT=make('span','',W.total),sumN=make('strong'),next=button('d-coral',W.seguir,advance);
+  sum.append(sumT,sumN);foot.append(sum,next);
+  const say=make('p','d-aviso');say.setAttribute('role','status');foot.prepend(say);
+  if(!/-desde-/.test(location.pathname))wiz.classList.add('d-una');
+  wiz.append(head,body,foot);wiz.hidden=true;($('#shop')||main).append(wiz);
+
+  const inside=$$('.bf-card',$('#df-rest')||form);
+  $$('.bf-card',wiz).forEach(c=>{const k=inside.indexOf(c);c.dataset.d=k<0?1:k===inside.length-1?4:k===inside.length-2?3:2});
+  let step=1,done=false;
+  const total=$('#total',controls)||$('#sum');
+  const amount=()=>(clean(total).match(/US\$[\d.,]+/)||[''])[0];
+  const paint=()=>{const a=amount();sumN.textContent=a;sum.style.visibility=a?'':'hidden';if(step===4){next.textContent=clean(submit);next.disabled=submit.disabled}else{next.textContent=W.seguir;next.disabled=false}};
+  const watch=new MutationObserver(paint);
+  watch.observe(total,{childList:true,characterData:true,subtree:true});
+  watch.observe(submit,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+  function show(k){
+   step=k;wiz.dataset.paso=k;say.textContent='';
+   where.textContent=k>4?W.listo:W.paso.replace('#',k)+' · '+W['t'+k];
+   [...bars.children].forEach((b,i)=>b.classList.toggle('on',i<k));
+   foot.hidden=k>4;back.style.visibility=k>1&&k<5?'':'hidden';
+   paint();body.scrollTop=0;
+  }
+  const seen=e=>e.offsetParent!==null&&!e.disabled;
+  function valid(k){
+   for(const e of $$(`.bf-card[data-d="${k}"] :is(input,select,textarea)`,form)){
+    if(!seen(e))continue;
+    if(e.type==='date'&&(!e.value||e.validity.customError)){say.textContent=e.validationMessage&&e.value?e.validationMessage:W.elige;e.scrollIntoView({block:'center'});return false}
+    if(!e.checkValidity()){e.reportValidity();return false}
+   }
+   const bad=$('.bf-card[data-d="'+k+'"] #date-availability.error',form);
+   if(bad&&clean(bad)){say.textContent=clean(bad);return false}
+   return true;
+  }
+  function advance(){
+   if(step===1){
+    start.click();
+    const locked=panel.hidden||form.hidden;
+    if(locked){say.textContent=clean($('#bf-need'))||clean($('#minimum'))||clean($('#df-need'))||'';return}
+    show(2);
+   }else if(step===4)submit.click();
+   else if(valid(step))show(step+1);
+  }
+  let last=null;
+  function open(){
+   if(!wiz.hidden)return;
+   last=document.activeElement;wiz.hidden=false;root.classList.add('d-abierto');if(!done)show(step>4?1:step);
+   try{history.pushState({d:1},'')}catch{}
+   back.style.visibility==='hidden'?shut.focus({preventScroll:true}):back.focus({preventScroll:true});
+  }
+  function close(from){
+   if(wiz.hidden)return;
+   wiz.hidden=true;root.classList.remove('d-abierto');last?.focus?.({preventScroll:true});
+   if(from!==true&&history.state?.d)history.back();
+  }
+  addEventListener('popstate',()=>close(true));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))close()});
+  window.addEventListener('bt-registered',()=>{done=true;if(dolphin){step=1;setTimeout(()=>close(),0)}else show(5)});
+  document.addEventListener('click',e=>{
+   const a=e.target.closest('a[href]');
+   if(a&&!wiz.contains(a)&&(/^#(precios|saona|reserva|reservar|booking)$/.test(a.getAttribute('href')||'')||a.closest('.tour-fixed'))){e.preventDefault();open()}
+  });
+  if(dolphin){const b=$('#bt-start');b?.addEventListener('click',e=>{e.preventDefault();open()})}
+
+  // Precio y botón, a la derecha en computadora.
+  const boxed=make('aside','d-caja'),lead=$('.tour-lead',main),price=make('div','d-precio');
+  const from=lead?clean($('strong',lead)):clean($('.tour-fixed strong')),per=lead?clean(lead.lastElementChild):clean($('.tour-fixed .fixed-price span'));
+  price.append(make('small','',W.desde),make('strong','',from),make('span','',per));
+  const rows=make('div','d-filas');
+  boxed.append(price,rows,button('d-coral',W.reservar,open));lead?.remove();
+  const place=()=>{
+   rows.textContent='';
+   $$(dolphin?'.line':'.quote-row,.buggy-unit,.tier-item,.pq-op',controls).slice(0,8).forEach(r=>{
+    const t=clean(r).replace(/[−–-]\s*\d+\s*\+\s*$/,'').trim(),m=t.match(/US\$[\d,.]+/),strong=clean($('strong,b,.buggy-unit-name',r));
+    const free=!m&&t.match(/(\S+)$/);
+    const label=r.matches('.pq-op,.buggy-unit')&&strong?strong:m?t.slice(0,m.index):t.slice(0,free.index);
+    const d=make('div');d.append(make('span','',label.trim()),make('b','',m?m[0]:free[0]));rows.append(d);
+   });
+  };
+  place();setTimeout(place,1200);
+  (dolphin?$('#shop'):main).append(boxed);
+  anchor.className='d-tabla';const copy=make('section');copy.append(make('h2','',W.precios),rows.cloneNode(true),button('d-coral',W.reservar,open));
+  anchor.append(copy);setTimeout(()=>copy.replaceChild(rows.cloneNode(true),copy.children[1]),1300);
+
+  // Itinerario corto y dudas plegadas.
+  const day=$('#itinerario'),steps=day?$$('ol>li,.tour-activity-list>li',day):[];
+  if(steps.length>5){
+   day.classList.add('d-corto');
+   const b=button('d-mas',W.dia.replace('#',steps.length),()=>{const s=day.classList.toggle('d-corto');b.textContent=s?W.dia.replace('#',steps.length):W.menos;b.setAttribute('aria-expanded',!s)});
+   steps[0].parentElement.after(b);
+  }
+  if(day&&!dolphin)anchor.before(day);
+  const fold=(h,nodes)=>{const d=make('details','d-duda'),s=make('summary','',clean(h));d.append(s,...nodes);return d};
+  const lists=$$('.jet-list,.experience-section',main).filter(s=>s.id!=='itinerario'&&!s.querySelector('h3')&&$('h2',s)&&$('ul',s));
+  const faq=$('.bt-faq,.pq-faq,.jet-list:has(h3)',main);
+  if(lists.length){
+   const sec=make('section','d-dudas');sec.append(make('h2','',W.antes));lists[0].before(sec);
+   lists.forEach(s=>{const extra=s.nextElementSibling?.matches?.('p.bf-hint')?[s.nextElementSibling]:[];sec.append(fold($('h2',s),[$('ul',s),...extra]));s.remove()});
+  }
+  if(faq){
+   faq.classList.add('d-dudas');
+   $$('h3',faq).forEach(h=>{const rest=[];let e=h.nextElementSibling;while(e&&e.tagName==='P'&&!(e.querySelector('a')&&clean(e)===clean(e.querySelector('a')))){rest.push(e);e=e.nextElementSibling}const holder=make('span');h.before(holder);holder.replaceWith(fold(h,rest));h.remove()});
+  }
+  // Pestaña directa a la reserva desde un enlace con #precios.
+  if(/^#(precios|reservar)$/.test(location.hash))setTimeout(open,300);
+ }
+
+ const main=$('main');if(!main)return;
+ if($('.tour',main)&&$('.filters',main))home();
+ else{
+  const controls=$('#saona')||$('#reserva');
+  if(controls&&main)tour(main,controls);else root.classList.add('d-guia');
+ }
+ root.classList.add('d-lista');
+})();

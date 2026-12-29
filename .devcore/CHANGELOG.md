@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-29 · Rama `pruebas` (orden del propietario): web de pruebas aparte (Worker `beditours-pruebas`, `scripts/pruebas/`), sin reservas, cobros ni estadísticas. Lleva el diseño nuevo (`diseno.css`, `diseno.js`): lugar de hospedaje en el inicio, tarjetas compactas y reserva en cuatro pasos. Falta su aprobación para pasarlo a main, y pasar antes las pruebas de siempre.
 - 2026-12-29 · Samaná desde Punta Cana: video explicativo en inglés hecho (guion `samana_punta_cana_en`), mismos datos y escenas que el español. Aprobado por el propietario; se sube el 1 de enero y va en `/en/samana`.
 - 2026-12-29 · Bot, informe de visitas: si Cloudflare contesta vacío, se vuelve a preguntar hasta tres veces y, si sigue igual, lo dice en vez de «Sin visitas registradas».
 - 2026-12-29 · SEO: la revisión ya no toma por error la ficha del video explicativo de una página (falsa alarma en Isla Saona desde el 27-dic, que dejaba sin renovar los datos de Google del estudio).

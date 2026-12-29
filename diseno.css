@@ -1,0 +1,173 @@
+/* Diseño nuevo. Solo actúa con la clase «d» en <html>; sin ella la página se ve como antes.
+   Un color para avanzar y reservar (coral), un verde para lo demás. Texto nunca menor de 14 px. */
+html.d{--tinta:#0d2b2f;--suave:#486765;--verde:#075c57;--coral:#ff6b57;--linea:#d5e4e0;--menta:#e4f2ed;--fondo:#f6faf9;--sombra:0 1px 3px rgba(7,60,57,.12);scroll-padding-top:76px}
+html.d body{background:var(--fondo);color:var(--tinta);overflow-x:clip}
+.d .d-ico{width:24px;height:24px;flex:none;fill:none;stroke:var(--verde);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.d .d-coral{border:0;border-radius:16px;min-height:52px;padding:0 24px;background:var(--coral);color:var(--tinta);font-size:17px;font-weight:800;cursor:pointer}
+.d .d-coral:hover{background:#ff8271}.d .d-coral:disabled{background:#e3e9e7;color:#4f6664;cursor:default}
+.d :is(.d-coral,.d-mas,.d-lugares button,.d-ico-b,.d-duda summary,.filter):focus-visible{outline:3px solid #168c82;outline-offset:3px}
+.d .d-mas{display:block;width:100%;min-height:52px;margin:14px 0 0;border:2px solid var(--verde);border-radius:16px;background:none;color:var(--verde);font-size:16px;font-weight:700;cursor:pointer}
+.d .d-mas[hidden]{display:none}
+
+/* Cabecera */
+.d-home>body>header,.d-tour>body>header,.d-guia>body>header{position:sticky;top:0;z-index:20;padding-top:10px;padding-bottom:10px;border-bottom:1px solid var(--linea);background:#fff}
+.d body>header :is(strong,.brand){font-size:25px;letter-spacing:-1.2px}
+.d body>header a{text-decoration:none;font-weight:600;font-size:15px}
+
+/* Inicio */
+.d-home main{padding-top:0}
+.d-home .hero{border-radius:0;margin:0 calc(50% - 50vw);min-height:360px;padding:40px max(20px,calc(50vw - 580px)) 76px;display:flex;align-items:flex-end;box-sizing:border-box}
+.d-home .hero h1{font-size:clamp(32px,5vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.035em;margin:0 0 14px;text-wrap:balance}
+.d-home .hero :is(.eyebrow,.cta){display:none}.d-home .hero small{display:block;margin-top:10px;font-size:14px}
+.d-home .hero ul{margin:0;font-size:16px}
+.d .d-lugar{position:relative;z-index:2;box-sizing:border-box;max-width:680px;margin:-44px auto 0;background:#fff;border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(7,60,57,.14)}
+.d .d-lugar h2{margin:0 0 12px;font-size:18px;letter-spacing:-.01em}
+.d .d-lugar p{margin:12px 0 0;font-size:14px;line-height:1.45;color:var(--suave)}
+.d .d-lugares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.d .d-lugares button{min-height:52px;padding:6px 4px;border:2px solid var(--linea);border-radius:14px;background:#fff;color:var(--tinta);font-size:15px;line-height:1.2;font-weight:700;cursor:pointer}
+.d .d-lugares button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#fff}
+.d-home .bt-top-review{max-width:680px;margin:18px auto 0}
+.d-home #excursiones{padding-top:30px}
+.d-home #excursiones>h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;margin:0}
+.d-home #excursiones>h2+p{display:none}
+.d-home .filters{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:16px -20px 0;padding:4px 20px 8px;scrollbar-width:none}
+.d-home .filters::-webkit-scrollbar{display:none}
+.d-home .filter{flex:0 0 96px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;border:0;border-radius:24px;background:none!important;color:var(--tinta)!important;font-size:14px;font-weight:500;line-height:1.2}
+.d-home .filter img{width:84px;height:84px;object-fit:cover;border-radius:24px;border:3px solid transparent;box-sizing:border-box;margin:0}
+.d-home .filter[aria-pressed=true]{font-weight:800}.d-home .filter[aria-pressed=true] img{border-color:var(--coral)}
+.d-home .d-cuenta{margin:22px 0 12px;font-size:18px}
+.d-home #excursiones .grid{gap:16px}
+.d-home #excursiones .tour{position:relative;border:0;border-radius:18px;box-shadow:var(--sombra)}
+.d-home #excursiones .tour :is(.tag,.salidas,.price-from,.detail){display:none}
+.d-home #excursiones .tour h3{margin:0;font-size:18px;letter-spacing:-.01em}
+.d-home #excursiones .tour .info{padding:16px;gap:6px}
+.d-home #excursiones .tour .info p{margin:0;font-size:15px;line-height:1.45;color:var(--suave)}
+.d-home #excursiones .tour .sal-card{font-size:14px;color:var(--suave)}.d-home #excursiones .tour .sal-card b{font-weight:600}
+.d-home #excursiones .tour .tour-price{margin:4px 0 0}.d-home #excursiones .tour .price-line strong{color:var(--verde);font-size:21px}
+.d .d-card-link{position:absolute;inset:0;border-radius:18px;font-size:0}
+.d .d-card-link:focus-visible{outline:3px solid #168c82;outline-offset:2px}
+.d-home #excursiones .tour:hover{box-shadow:0 6px 20px rgba(7,60,57,.16)}
+.d .d-facil{margin:36px calc(50% - 50vw) 0;padding:30px max(20px,calc(50vw - 580px));background:var(--verde);color:#fff}
+.d .d-facil h2{margin:0 0 18px;font-size:24px;letter-spacing:-.02em}
+.d .d-facil ol{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px 28px}
+.d .d-facil li{counter-increment:p;display:flex;gap:14px;font-size:16px;line-height:1.45}
+.d .d-facil li::before{content:counter(p);flex:none;width:34px;height:34px;border-radius:50%;background:var(--coral);color:var(--tinta);display:grid;place-items:center;font-weight:800}
+.d .d-facil p{margin:18px 0 0;font-size:14px;color:#d9ece8}
+@media(max-width:640px){
+ .d-home #excursiones .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .d-home #excursiones .tour:not([hidden]){display:grid;grid-template-columns:122px minmax(0,1fr)}
+ .d-home #excursiones .tour figure{height:100%;min-height:136px}.d-home #excursiones .tour figure img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;display:block}
+ .d-home #excursiones .tour .info{padding:12px 14px;gap:4px}
+ .d-home #excursiones .tour h3{font-size:17px;line-height:1.22}
+ .d-home #excursiones .tour .info p{display:none}
+ .d-home #excursiones .tour .sal-card{flex:1}
+ .d-home #excursiones .tour .price-line{flex-wrap:wrap;gap:0 5px}
+}
+
+/* Excursión */
+.d-tour main{max-width:1160px;padding-top:20px}
+.d-tour main>:is(h1,.heading h1),.d-tour h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;font-weight:800;letter-spacing:-.035em;margin:18px 0 10px}
+.d-tour main h2{font-size:clamp(22px,2.6vw,27px);line-height:1.2;letter-spacing:-.02em}
+.d .d-datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 24px}
+.d .d-datos>div{background:#fff;border-radius:16px;padding:14px;box-shadow:var(--sombra)}
+.d .d-datos strong{display:block;margin:8px 0 3px;font-size:16px;line-height:1.25}
+.d .d-datos span{display:block;font-size:14px;line-height:1.35;color:var(--suave)}
+.d-tour .buggy-nav,.d-tour .tour-gallery-hint:has(a[href="#precios"]),.d-tour .jump-link,.d-tour a[href="#precios"].jump-link,.d-tour .section-heading>a,.d-tour .cat-section-heading>a,.d-tour .buggy-section-heading>a{display:none!important}
+.d .d-tabla>section{background:#fff;border-radius:20px;padding:20px;margin:28px 0;box-shadow:var(--sombra)}
+.d .d-tabla h2{margin:0 0 8px}
+.d .d-filas>div{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--linea);font-size:16px;line-height:1.35}
+.d .d-filas b{color:var(--verde);white-space:nowrap}
+.d .d-tabla .d-coral{width:100%;margin-top:18px}
+.d .d-caja{display:none}
+.d .d-corto :is(ol,.tour-activity-list)>li:nth-child(n+5){display:none}
+.d .d-dudas{margin:32px 0}
+.d .d-dudas>h2{margin:0 0 6px}
+.d .d-duda{border-bottom:1px solid #cfe0dc}
+.d .d-duda summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:10px 0;box-sizing:border-box;font-size:16px;line-height:1.35;font-weight:650;cursor:pointer;list-style:none;color:var(--tinta)}
+.d .d-duda summary::-webkit-details-marker{display:none}
+.d .d-duda summary::after{content:"";flex:none;width:11px;height:11px;border-right:2.5px solid var(--verde);border-bottom:2.5px solid var(--verde);transform:rotate(45deg) translate(-3px,-3px)}
+.d .d-duda[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.d .d-duda>p{margin:0 0 16px!important;font-size:16px;line-height:1.55;color:#2e4f4f}
+.d .d-duda>ul{margin:0 0 16px;padding-left:20px;columns:1;line-height:1.6}
+.d .d-duda .included-list{padding-left:0}
+.d-tour .tour-fixed a{background:var(--coral);color:var(--tinta);font-size:16px;font-weight:800;padding:14px 22px;border-radius:14px}
+.d-tour .tour-fixed .fixed-price{font-size:13px}.d-tour .tour-fixed .fixed-price strong{font-size:22px}
+@media(max-width:760px){
+ .d-tour main.page>figure:first-child{margin:-20px -20px 0!important;border-radius:0!important}
+ .d-tour main.page>figure:first-child img{border-radius:0!important;height:clamp(230px,62vw,330px)!important;width:100%;object-fit:cover;display:block}
+}
+@media(min-width:980px){
+ .d-tour main.page,.d-tour #shop{display:grid;grid-template-columns:minmax(0,1fr) 350px;column-gap:48px;align-content:start}
+ .d-tour main.page>*,.d-tour #shop>*{grid-column:1;min-width:0}
+ .d-tour main.page>figure:first-child,.d-tour #shop>.heading{grid-column:1/-1}
+ .d-tour main.page>figure:first-child,.d-tour main.page>figure:first-child img{max-height:440px;width:100%;object-fit:cover}
+ .d-tour .d-tabla{display:none}
+ .d .d-caja{display:block;grid-column:2!important;grid-row:2/span 40;align-self:start;position:sticky;top:92px;margin-top:22px;background:#fff;border-radius:24px;padding:24px;box-shadow:0 12px 36px rgba(7,60,57,.16)}
+ .d .d-caja .d-coral{width:100%;margin-top:18px;min-height:56px}
+ .d .d-precio{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;padding-bottom:10px;border-bottom:1px solid var(--linea)}
+ .d .d-precio strong{font-size:32px;color:var(--verde)}.d .d-precio :is(span,small){font-size:15px;color:var(--suave);display:inline}
+ .d .d-caja .d-filas>div{font-size:15px;padding:10px 0}
+ .d .d-dudas .d-duda>ul{columns:2;column-gap:28px}
+ .d-tour #shop .split{display:block}
+ .d-tour .samana-cover img,.d-tour .tour-activity img{max-height:260px;object-fit:cover}
+}
+
+/* Reserva por pasos */
+.d .d-res{position:fixed;inset:0;z-index:1000;background:var(--fondo);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.d .d-res[hidden]{display:none}
+html.d-abierto,html.d-abierto body{overflow:hidden}
+.d-abierto .bt-whatsapp,.d-abierto .tour-fixed{display:none!important}
+.d .d-res-cab{background:#fff;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 14px;border-bottom:1px solid var(--linea)}
+.d .d-res-lin{display:flex;align-items:center;gap:6px;max-width:640px;margin:auto}
+.d .d-ico-b{width:46px;height:46px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:none;cursor:pointer;padding:0}
+.d .d-ico-b .d-ico{stroke:var(--tinta)}
+.d .d-res-tit{flex:1;min-width:0;text-align:center;line-height:1.25}
+.d .d-res-tit strong{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d .d-res-tit span{font-size:14px;color:var(--suave)}
+.d .d-barras{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:640px;margin:10px auto 0;padding:0 6px}
+.d .d-barras i{height:5px;border-radius:3px;background:var(--linea)}.d .d-barras i.on{background:var(--coral)}
+.d .d-res-cuerpo{overflow-y:auto;overscroll-behavior:contain;padding:20px 16px 28px}
+.d .d-res-cuerpo>*{max-width:640px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+.d .d-res .bf-card{border:0;box-shadow:var(--sombra);padding:18px 16px}
+.d .d-res .bf-step{font-size:20px;letter-spacing:-.02em}
+.d .d-res :is(.bf-step>b,.sal-info,#precios>h2,#saona>h2,#reserva>h2,#reserva>h2+p,#bt-heading,#booking-title,.bf-form>h2,#df-rest>h2,#quote,.tour-lead,.quote-note){display:none!important}
+.d .d-res #saona.bf{margin:0}.d .d-res :is(.bt-panel,.booking-section){margin-top:0;padding:0}
+.d .d-res .booking-card{border:0;background:none;padding:0;box-shadow:none}
+.d .d-res .bf-total{background:none!important;color:var(--tinta)!important;padding:0 4px!important;margin:0!important;border:0}
+.d .d-res .bf-total :is(#total,#reserve,#bt-start,#df-start,.total,#passengers){display:none!important}
+.d .d-res .bf-total p{color:var(--suave)!important}
+.d .d-res .bf-total #bf-need{color:#a23417!important}
+.d .d-res :is(#bt-submit,#booking-submit,#send){position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:-1px!important;overflow:hidden;clip-path:inset(50%);border:0}
+.d .d-res .bf-card[data-d]{display:none}
+.d .d-res[data-paso="1"] .bf-card[data-d="1"],.d .d-res[data-paso="2"] .bf-card[data-d="2"],.d .d-res[data-paso="3"] .bf-card[data-d="3"],.d .d-res[data-paso="4"] .bf-card[data-d="4"]{display:block}
+.d .d-res:not([data-paso="1"]) .bf-total,.d .d-res:not([data-paso="1"]) #saona>:not(.bf-card,form,section),.d .d-res:not([data-paso="1"]) #precios>p{display:none!important}
+.d .d-res[data-paso="1"] :is(#booking,#bt-panel,#df-rest){display:none!important}
+.d .d-res[data-paso="5"] :is(#saona,#precios){display:none!important}
+.d .d-res .qty-btn{width:46px;height:46px;border-radius:50%;font-size:22px}
+.d .d-res .quantity-control{border:0;background:none;gap:4px}
+.d .d-res-pie{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;background:#fff;border-top:1px solid var(--linea);padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(7,60,57,.1)}
+.d .d-res-pie[hidden]{display:none}
+.d .d-aviso{grid-column:1/-1;margin:0;font-size:15px;line-height:1.4;font-weight:650;color:#a23417}.d .d-aviso:empty{display:none}
+.d .d-total span{display:block;font-size:14px;color:var(--suave)}.d .d-total strong{font-size:25px;line-height:1.15;color:var(--verde)}
+.d .d-res-pie .d-coral{justify-self:end;min-width:min(168px,100%);min-height:54px;padding:6px 16px;line-height:1.2;color:var(--tinta)}
+@media(min-width:760px){
+ .d .d-res{inset:0 0 0 auto;width:min(640px,100vw);box-shadow:0 0 0 100vmax rgba(6,38,42,.55)}
+ .d .d-res-cuerpo{padding:24px 28px}.d .d-res-pie{padding-left:28px;padding-right:28px}
+}
+
+/* Guías */
+.d-guia main :is(p,li){font-size:17px;line-height:1.65}
+.d-guia main h1{font-size:clamp(30px,4.6vw,46px);line-height:1.12;letter-spacing:-.03em}
+.d-guia .guide-card{border:0;border-radius:18px;box-shadow:var(--sombra);overflow:hidden}
+@media(prefers-reduced-motion:reduce){.d *{transition:none!important}}
+.d-home main>section h2{letter-spacing:-.02em}
+.d-tour #bt-start.btn{display:none}
+@media(min-width:980px){.d-tour .bt-whatsapp{width:54px;height:54px;padding:0}.d-tour .bt-whatsapp span{display:none}}
+.d .d-res{grid-template-columns:minmax(0,1fr)}
+.d .d-res #date-availability{position:static!important;margin:10px 0!important}
+/* Desde Punta Cana el precio es el mismo: la llegada se pregunta una vez, junto al hotel. */
+.d .d-res.d-una #saona .bf-how{display:none}
+.d .d-res #reserva{padding:0;border:0;background:none;box-shadow:none}
+.d .d-coral{color:var(--tinta)!important}
+.d .d-res #date-availability:not(:empty){display:block}
+.d .d-res #hotel{display:block;width:100%;box-sizing:border-box;min-height:50px;margin-top:6px;padding:11px 14px;border:1px solid #a2bfba;border-radius:10px;background:#fff;color:var(--tinta);font:400 16px/1.3 system-ui,sans-serif}
