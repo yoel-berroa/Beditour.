@@ -32,7 +32,7 @@
    if(boat)go.bay=go.sd=main;
    if(card.dataset.bay)go.bay={href:main.href,price:card.dataset.bay};
    const price=$('.tour-price strong',card),link=make('a','d-card-link',W.ver);
-   card.append(link);
+   const foot=make('div','d-card-pie');foot.append($('.tour-price',card),link);$('.info',card).append(foot);$('.sal-card',card)?.prepend(icon(I.dia));
    return {card,go,price,base:price?.textContent,link,cat:card.dataset.category};
   });
   let place='pc',cat='Todas',open=false;
@@ -56,8 +56,8 @@
    places.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===place));
    filters.forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===cat));
    tip.textContent=W.aviso+(place==='bay'?' '+W.taxi:'');
-   const list=data.filter(d=>d.go[place]&&(cat==='Todas'||d.cat===cat)),short=cat==='Todas'&&!open&&list.length>10;
-   data.forEach(d=>{d.card.hidden=!list.includes(d)||short&&list.indexOf(d)>8});
+   const list=data.filter(d=>d.go[place]&&(cat==='Todas'||d.cat===cat)),short=cat==='Todas'&&!open&&list.length>7;
+   data.forEach(d=>{d.card.hidden=!list.includes(d)||short&&list.indexOf(d)>5});
    list.forEach(d=>{const t=d.go[place];d.link.href=t.href;if(d.price)d.price.textContent=/US\$/.test(t.price||'')&&d.card.querySelector('.salidas')&&(t!==d.go.pc||!d.card.dataset.bay)?t.price:d.base});
    count.textContent=W.desde+' '+names[place]+' · '+list.length;
    more.hidden=!short;more.textContent=W.todas.replace('#',list.length);
@@ -187,6 +187,29 @@
   (dolphin?$('#shop'):main).append(boxed);
   anchor.className='d-tabla';const copy=make('section');copy.append(make('h2','',W.precios),rows.cloneNode(true),button('d-coral',W.reservar,open));
   anchor.append(copy);setTimeout(()=>copy.replaceChild(rows.cloneNode(true),copy.children[1]),1300);
+
+  // Con el teclado abierto, la pantalla de reserva se encoge a lo que se ve. Al escribir el hotel, el campo sube
+  // arriba del todo y su lista ocupa solo el hueco libre: el teclado nunca la tapa.
+  const view=window.visualViewport,touch=matchMedia('(pointer:coarse)').matches,hotels=$$('#bt-pickup,#customer-pickup,#hotel',form);
+  let writing=null;
+  const fit=()=>{
+   if(wiz.hidden)return;
+   const short=view&&touch&&view.height<innerHeight-120;
+   wiz.style.top=short?view.offsetTop+'px':'';wiz.style.bottom=short?'auto':'';wiz.style.height=short?view.height+'px':'';
+   wiz.classList.toggle('d-teclado',!!short);
+   if(!writing)return;
+   const area=body.getBoundingClientRect(),label=writing.closest('label')||writing;
+   body.scrollTop+=label.getBoundingClientRect().top-area.top-12;
+   wiz.style.setProperty('--hueco',Math.max(120,body.getBoundingClientRect().bottom-writing.getBoundingClientRect().bottom-14)+'px');
+  };
+  view?.addEventListener('resize',fit);view?.addEventListener('scroll',fit);
+  for(const h of hotels){
+   h.addEventListener('focus',()=>{if(!touch)return;writing=h;wiz.classList.add('d-escribe');fit();setTimeout(fit,350)});
+   h.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement===h)return;writing=null;wiz.classList.remove('d-escribe');fit()},180));
+   // Hotel elegido de la lista: se cierra el teclado.
+   h.addEventListener('change',()=>{if(touch&&writing===h&&window.beditoursHotel?.(h.value))setTimeout(()=>h.blur(),30)});
+  }
+  if(dolphin)$('#matches')?.addEventListener('click',()=>{if(touch)hotels[0]?.blur()});
 
   // Portada arriba y, debajo, el resto de las fotos en un carrusel que se desliza.
   const strip=$('.gallery-strip,.samana-strip,.cat-grid,.sd-grid,.buggy-grid,.jet-grid,.gallery',main);

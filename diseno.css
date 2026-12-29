@@ -36,33 +36,35 @@ html.d body{background:var(--fondo);color:var(--tinta);overflow-x:clip}
 .d-home .filter img{width:84px;height:84px;object-fit:cover;border-radius:24px;border:3px solid transparent;box-sizing:border-box;margin:0}
 .d-home .filter[aria-pressed=true]{font-weight:800}.d-home .filter[aria-pressed=true] img{border-color:var(--coral)}
 .d-home .d-cuenta{margin:22px 0 12px;font-size:18px}
-.d-home #excursiones .grid{gap:16px}
-.d-home #excursiones .tour{position:relative;border:0;border-radius:18px;box-shadow:var(--sombra)}
-.d-home #excursiones .tour :is(.tag,.salidas,.price-from,.detail){display:none}
-.d-home #excursiones .tour h3{margin:0;font-size:18px;letter-spacing:-.01em}
-.d-home #excursiones .tour .info{padding:16px;gap:6px}
-.d-home #excursiones .tour .info p{margin:0;font-size:15px;line-height:1.45;color:var(--suave)}
-.d-home #excursiones .tour .sal-card{font-size:14px;color:var(--suave)}.d-home #excursiones .tour .sal-card b{font-weight:600}
-.d-home #excursiones .tour .tour-price{margin:4px 0 0}.d-home #excursiones .tour .price-line strong{color:var(--verde);font-size:21px}
-.d .d-card-link{position:absolute;inset:0;border-radius:18px;font-size:0}
-.d .d-card-link:focus-visible{outline:3px solid #168c82;outline-offset:2px}
-.d-home #excursiones .tour:hover{box-shadow:0 6px 20px rgba(7,60,57,.16)}
 .d .d-facil{margin:36px calc(50% - 50vw) 0;padding:30px max(20px,calc(50vw - 580px));background:var(--verde);color:#fff}
 .d .d-facil h2{margin:0 0 18px;font-size:24px;letter-spacing:-.02em}
 .d .d-facil ol{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px 28px}
 .d .d-facil li{counter-increment:p;display:flex;gap:14px;font-size:16px;line-height:1.45}
 .d .d-facil li::before{content:counter(p);flex:none;width:34px;height:34px;border-radius:50%;background:var(--coral);color:var(--tinta);display:grid;place-items:center;font-weight:800}
 .d .d-facil p{margin:18px 0 0;font-size:14px;color:#d9ece8}
-@media(max-width:640px){
- .d-home #excursiones .grid{grid-template-columns:minmax(0,1fr);gap:12px}
- .d-home #excursiones .tour:not([hidden]){display:grid;grid-template-columns:122px minmax(0,1fr)}
- .d-home #excursiones .tour figure{height:100%;min-height:136px}.d-home #excursiones .tour figure img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;display:block}
- .d-home #excursiones .tour .info{padding:12px 14px;gap:4px}
- .d-home #excursiones .tour h3{font-size:17px;line-height:1.22}
- .d-home #excursiones .tour .info p{display:none}
- .d-home #excursiones .tour .sal-card{flex:1}
- .d-home #excursiones .tour .price-line{flex-wrap:wrap;gap:0 5px}
-}
+
+/* Tarjetas: el tamaño de siempre, con la foto protagonista y una sola acción clara */
+.d-home #excursiones .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.d-home #excursiones .tour{position:relative;background:#fff;border:1px solid #e1ebe8;border-radius:20px;overflow:hidden;box-shadow:0 2px 6px rgba(7,60,57,.06),0 10px 24px rgba(7,60,57,.07);transition:box-shadow .2s,transform .2s}
+.d-home #excursiones .tour :is(.salidas,.detail){display:none}
+.d-home #excursiones .tour figure{overflow:hidden}
+.d-home #excursiones .tour figure img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transition:transform .5s}
+.d-home #excursiones .tour .tag{position:absolute;left:14px;top:14px;padding:7px 12px;border-radius:999px;background:#fff;color:var(--verde);font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;line-height:1;box-shadow:0 2px 8px rgba(6,38,42,.2)}
+.d-home #excursiones .tour .info{padding:18px 18px 16px;gap:0}
+.d-home #excursiones .tour h3{margin:0 0 8px;font-size:21px;line-height:1.22;letter-spacing:-.02em;text-wrap:balance}
+.d-home #excursiones .tour .info p{margin:0 0 14px;font-size:15.5px;line-height:1.5;color:var(--suave)}
+.d-home #excursiones .tour .sal-card{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:15px;color:var(--tinta)}
+.d-home #excursiones .tour .sal-card b{font-weight:600}.d-home #excursiones .tour .sal-card .d-ico{width:20px;height:20px}
+.d .d-card-pie{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px solid #e1ebe8}
+.d-home #excursiones .tour .tour-price{margin:0;min-width:0}
+.d-home #excursiones .tour .price-from{display:block;font-size:13px;line-height:1.2;color:var(--suave)}
+.d-home #excursiones .tour .price-line{display:block;line-height:1.15}
+.d-home #excursiones .tour .price-line strong{display:block;font-size:25px;letter-spacing:-.02em;color:var(--verde)}
+.d-home #excursiones .tour .price-line span{font-size:13px;color:var(--suave)}
+.d .d-card-link{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:14px;background:var(--verde);color:#fff!important;font-size:15px;font-weight:700;text-decoration:none}
+.d .d-card-link::after{content:"";position:absolute;inset:0;border-radius:20px}
+.d .d-card-link:focus-visible{outline:3px solid #168c82;outline-offset:3px}
+@media(hover:hover){.d-home #excursiones .tour:hover{transform:translateY(-3px);box-shadow:0 4px 10px rgba(7,60,57,.08),0 18px 36px rgba(7,60,57,.14)}.d-home #excursiones .tour:hover figure img{transform:scale(1.04)}.d-home #excursiones .tour:hover .d-card-link{background:#04413d}}
 
 /* Excursión */
 .d-tour main{max-width:1160px;padding-top:20px}
@@ -191,3 +193,11 @@ html.d-abierto,html.d-abierto body{overflow:hidden}
 .d .d-fotos .d-vista{box-shadow:inset 0 0 0 3px var(--coral);outline:3px solid var(--coral);outline-offset:-3px}
 .d-tour figure:has(+.d-fotos){scroll-margin-top:70px}
 @media(max-width:760px){.d .d-portada,.d .d-portada :is(a,img){border-radius:0!important}.d-tour main:has(>#shop){padding-top:0}.d-tour #shop>.d-portada{margin-top:0}}
+
+/* Lista de hoteles con el teclado abierto */
+.d .d-res.d-escribe .d-res-pie,.d .d-res.d-teclado .d-barras{display:none}
+.d .d-res.d-escribe .d-res-cuerpo::after{content:"";display:block;height:70vh}
+.d .d-res .bt-hotel-suggest{max-height:min(340px,var(--hueco,300px));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.d .d-res .bt-hotel-opt{min-height:48px;font-size:16px;align-items:center}.d .d-res .bt-hotel-opt small{font-size:14px}
+.d .d-res.d-escribe #matches:not(:empty){max-height:var(--hueco,300px);overflow-y:auto;overscroll-behavior:contain}
+.d .d-res #matches button{min-height:48px}
