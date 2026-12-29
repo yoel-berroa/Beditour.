@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T15:54:16-04:00
+- Fecha: 2026-12-29T16:13:07-04:00
 - Rama: main
-- Último commit base verificado: `7c808c3c0f36fab3b5295a961ecb2976e61cbede` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Reservas de Saona, Saona VIP y Catalina (pedido del propietario, tras una reserva con hotel y muelle a la vez): la casilla «prefiero ir por mi cuenta» pasa a ser la pregunta «¿Cómo quieres llegar?», junto al precio y donde va el hotel; quien va al muelle no ve hotel ni habitación y lee que no hay recogida; antes de confirmar se ve cómo llega. Seis idiomas; precios y reglas sin cambios. Prueba: `tests/salidas.py`.
+- Último commit base verificado: `398d98fe0da5f284fecabb85c645f41816e6aff5` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Redes (orden del propietario): un archivo se borra solo cuando salió en todas las redes programadas (`bt_social.borrable`); si falta una, falló o es dudoso, se guarda sin fecha límite. Avisos de fallo por Telegram a los 25 minutos (antes 1 hora; TikTok, antes hasta 3), y también si el envío a TikTok nunca llegó a crearse. Prueba: `tests/borrado-redes.py`.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 170 más
-- Avances anteriores: Lancha y barco privados: «Tu excursión privada incluye» dice que la entrada al parque nacional va incluida si eligen Isla Saona (respuesta del propietario), en… | Competencia semanal: `/lancha-privada` con título y descripción nuevos («Lancha privada a Saona o Catalina desde Punta Cana») y `/catamaran-privado-punta-cana`… | Foto del guía por reserva (orden del propietario; antes por excursión): Telegram da un enlace por cliente, él lo manda al guía y el guía solo toma y sube la fo…
+- Archivos modificados: .devcore/CHANGELOG.md, supabase/migrations/20261229200000_beditours_borrar_solo_confirmado.sql, tests/borrado-redes.py, tests/borrado-redes.sql
+- Avances anteriores: Reservas de Saona, Saona VIP y Catalina (pedido del propietario, tras una reserva con hotel y muelle a la vez): la casilla «prefiero ir por mi cuenta» pasa a s… | Lancha y barco privados: «Tu excursión privada incluye» dice que la entrada al parque nacional va incluida si eligen Isla Saona (respuesta del propietario), en… | Competencia semanal: `/lancha-privada` con título y descripción nuevos («Lancha privada a Saona o Catalina desde Punta Cana») y `/catamaran-privado-punta-cana`…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
