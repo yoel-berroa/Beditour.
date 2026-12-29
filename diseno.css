@@ -201,3 +201,28 @@ html.d-abierto,html.d-abierto body{overflow:hidden}
 .d .d-res .bt-hotel-opt{min-height:48px;font-size:16px;align-items:center}.d .d-res .bt-hotel-opt small{font-size:14px}
 .d .d-res.d-escribe #matches:not(:empty){max-height:var(--hueco,300px);overflow-y:auto;overscroll-behavior:contain}
 .d .d-res #matches button{min-height:48px}
+
+/* Figuritas y señales: verde = incluido, gris con equis = no incluido, amarillo = importante */
+.d .d-fig{display:block;flex:none;width:44px;height:44px}
+.d-home #excursiones .d-figs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.d .d-figs li{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:#eef6f3}
+.d .d-figs .d-fig{width:32px;height:32px}
+.d .d-figs li span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.d-tour .bt-inc ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}
+.d-tour .bt-inc li{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px 13px;border-radius:18px;background:#fff;box-shadow:var(--sombra);color:var(--tinta);font-size:14px;font-weight:650;line-height:1.25;text-align:center}
+.d-tour .bt-inc li::after,.d [data-t=si]>li::before,.d [data-t=no]>li::before,.d [data-t=ojo]>li::before{content:"";background:no-repeat center/100%}
+.d-tour .bt-inc li::after{position:absolute;right:8px;top:8px;width:20px;height:20px}
+.d-tour .bt-inc li::after,.d [data-t=si]>li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%230a7a4b'/%3E%3Cpath d='M7 12.500l3.500 3.500L17 9' fill='none' stroke='%23fff' stroke-width='2.600' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.d [data-t=no]>li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%236d7f7d'/%3E%3Cpath d='M8 8l8 8M16 8l-8 8' stroke='%23fff' stroke-width='2.600' stroke-linecap='round'/%3E%3C/svg%3E")}
+.d [data-t=ojo]>li::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.500L23 21.500H1z' fill='%23f5a800' stroke='%23f5a800' stroke-width='1.500' stroke-linejoin='round'/%3E%3Cpath d='M12 9.500v5.500M12 18v.2' stroke='%230d2b2f' stroke-width='2.400' stroke-linecap='round'/%3E%3C/svg%3E")}
+.d ul[data-t]{list-style:none!important;padding:0!important}
+.d ul[data-t]>li{display:flex!important;gap:10px;align-items:flex-start;margin:0!important;padding:7px 0!important;line-height:1.45;break-inside:avoid}
+.d ul[data-t]>li::before{flex:none;width:21px;height:21px;margin-top:1px}
+.d ul[data-t] .check,.d .included-list>li>span[aria-hidden]{display:none}
+.d .d-noinc{margin:18px 0 0;padding:16px 18px;border-radius:18px;background:#eef1f0}
+.d-tour main .d-noinc h2{margin:0 0 4px;font-size:18px}
+.d .d-noinc li{font-size:15px;color:#3d5250}
+.d .d-ojo,.d .story>ul[data-t=ojo]{margin:14px 0;padding:4px 18px 10px!important;border:1px solid #f3d38a;border-radius:18px;background:#fff8e6}
+.d .d-ojo>ul{margin:0;columns:1!important}
+.d .bt-includes ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.d .bt-includes li[data-f]{display:flex;align-items:center;gap:14px;margin:0;padding:12px 14px;border-radius:18px;background:#fff;box-shadow:var(--sombra);font-size:15px;line-height:1.4}

@@ -17,6 +17,15 @@
  const icon=d=>{const n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg'),p=document.createElementNS(n,'path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.classList.add('d-ico');p.setAttribute('d',d);s.append(p);return s};
  const I={hora:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18M12 7v5l3 2',dia:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',bus:'M3 6h12v11H3zM15 10h4l2 3v4h-6M7 19a2 2 0 1 0 0-4a2 2 0 0 0 0 4M17 19a2 2 0 1 0 0-4a2 2 0 0 0 0 4',ok:'M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6zM9 12l2 2l4-4',atras:'M15 5l-7 7l7 7',cerrar:'M6 6l12 12M18 6L6 18'};
 
+ // Figuritas propias (figuras.svg): una por cada cosa que incluye la excursión.
+ const EMOJI={'🚐':'bus','⛵':'cat','🏝':'estrella','🏖':'estrella','🍽':'plato','🥤':'vaso','🍹':'copa','🍷':'vino','🧭':'guia','🤿':'snorkel','🐢':'tortuga','🎟':'boleto','☕':'cafe','🚤':'lancha','🛻':'camion','🐴':'caballo','🏁':'buggy','⛑':'casco','💧':'cenote','🏊':'cascada','🐬':'delfin','🦜':'ave','🦭':'foca','🍪':'galleta','🪂':'zip','🎶':'nota','🎉':'fiesta'};
+ const figure=k=>{const n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg'),u=document.createElementNS(n,'use');s.setAttribute('viewBox','0 0 48 48');s.setAttribute('aria-hidden','true');s.classList.add('d-fig');u.setAttribute('href','/figuras.svg?v=1#'+k);s.append(u);return s};
+ function figures(){
+  $$('.bt-inc li').forEach(li=>{const e=$('span[aria-hidden]',li),k=EMOJI[Object.keys(EMOJI).find(x=>e?.textContent.startsWith(x))];if(k)e.replaceWith(figure(k))});
+  $$('li[data-f]').forEach(li=>{const t=make('span','',clean(li));li.textContent='';li.append(figure(li.dataset.f),t);if(li.closest('.d-figs')&&t.textContent)li.title=t.textContent});
+  $$('h2[data-t]').forEach(h=>{const u=h.nextElementSibling?.matches('ul')?h.nextElementSibling:$('ul',h.closest('section')||h.parentElement);if(u&&!u.dataset.t&&(h.compareDocumentPosition(u)&4))u.dataset.t=h.dataset.t});
+ }
+
  // ── Inicio ──
  function home(){
   const box=$('#excursiones'),cards=$$('.tour',box),filters=$$('.filter',box),grid=$('.grid',box);
@@ -177,7 +186,7 @@
   const place=()=>{
    rows.textContent='';
    $$(dolphin?'.line':'.quote-row,.buggy-unit,.tier-item,.pq-op',controls).slice(0,8).forEach(r=>{
-    const t=clean(r).replace(/[−–-]\s*\d+\s*\+\s*$/,'').trim(),m=t.match(/US\$[\d,.]+/),strong=clean($('strong,b,.buggy-unit-name',r));
+    const t=clean(r).replace(/[−–-]\s*\d*\s*\+\s*$/,'').trim(),m=t.match(/US\$[\d,.]+/),strong=clean($('strong,b,.buggy-unit-name',r));
     const free=!m&&t.match(/(\S+)$/);
     const label=r.matches('.pq-op,.buggy-unit')&&strong?strong:m?t.slice(0,m.index):t.slice(0,free.index);
     const d=make('div');d.append(make('span','',label.trim()),make('b','',m?m[0]:free[0]));rows.append(d);
@@ -249,12 +258,15 @@
    steps[0].parentElement.after(b);
   }
   if(day&&!dolphin)anchor.before(day);
-  const fold=(h,nodes)=>{const d=make('details','d-duda'),s=make('summary','',clean(h));d.append(s,...nodes);return d};
+  const fold=(h,nodes)=>{const d=make('details','d-duda'+(h.dataset?.t?' d-'+h.dataset.t:'')),s=make('summary','',clean(h));d.append(s,...nodes);return d};
   const lists=$$('.jet-list,.experience-section',main).filter(s=>s.id!=='itinerario'&&!s.querySelector('h3')&&$('h2',s)&&$('ul',s));
   const faq=$('.bt-faq,.pq-faq,.jet-list:has(h3)',main);
   if(lists.length){
    const sec=make('section','d-dudas');sec.append(make('h2','',W.antes));lists[0].before(sec);
-   lists.forEach(s=>{const extra=s.nextElementSibling?.matches?.('p.bf-hint')?[s.nextElementSibling]:[];sec.append(fold($('h2',s),[$('ul',s),...extra]));s.remove()});
+   // Lo que no incluye va a la vista, debajo de lo incluido; las condiciones, abiertas y en amarillo.
+   const not=lists.find(s=>$('h2',s).dataset.t==='no'),shown=$('.bt-inc',main);
+   if(not&&shown){not.className='d-noinc';shown.after(not);lists.splice(lists.indexOf(not),1)}
+   lists.forEach(s=>{const extra=s.nextElementSibling?.matches?.('p.bf-hint')?[s.nextElementSibling]:[],d=fold($('h2',s),[$('ul',s),...extra]);if($('h2',s).dataset.t==='ojo')d.open=true;sec.append(d);s.remove()});
   }
   if(faq){
    faq.classList.add('d-dudas');
@@ -265,6 +277,7 @@
  }
 
  const main=$('main');if(!main)return;
+ figures();
  if($('.tour',main)&&$('.filters',main))home();
  else{
   const controls=$('#saona')||$('#reserva');
