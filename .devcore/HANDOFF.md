@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T17:32:21-04:00
+- Fecha: 2026-12-29T17:42:54-04:00
 - Rama: main
-- Último commit base verificado: `f0a75d015c184c39fee267883cf06dab16cd97a3` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Una excursión nueva entra sola en el SEO (orden del propietario): `scripts/seo/excursiones.py` saca la lista de las páginas con reserva en cada build, y la usan el ciclo de SEO, las búsquedas de los lunes, el estudio de los martes y las estadísticas. `tests/catalog.py` falla si la lista no está al día.
+- Último commit base verificado: `1bc5d0de6da5d8ce2f21e47ce292023704dfb7ec` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: SEO: la revisión ya no toma por error la ficha del video explicativo de una página (falsa alarma en Isla Saona desde el 27-dic, que dejaba sin renovar los datos de Google del estudio).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/busquedas.ts, .github/beditours-notifications/dispatcher.ts, scripts/i18n/build.py, supabase/GROWTH.md, supabase/functions/growth-cycle/optimizer.ts, tests/busquedas.mjs, tests/catalog.py, scripts/seo/, supabase/migrations/20261229220000_beditours_medir_excursiones_nuevas.sql
-- Avances anteriores: SEO y competencia (orden del propietario): el jet ski y las actividades del parque entran en las palabras que se consultan cada lunes en Bing y en el estudio d… | Estadísticas de visitas (pedido del propietario): el origen (Google, redes, IA…) se conserva al pasar de página y al cambiar de idioma, sin guardar nada en el… | Páginas en inglés de Isla Saona: la portada del video ya es la inglesa (se cargaba la española).
+- Archivos modificados: .devcore/CHANGELOG.md, supabase/functions/growth-cycle/controller.ts
+- Avances anteriores: Una excursión nueva entra sola en el SEO (orden del propietario): `scripts/seo/excursiones.py` saca la lista de las páginas con reserva en cada build, y la usa… | SEO y competencia (orden del propietario): el jet ski y las actividades del parque entran en las palabras que se consultan cada lunes en Bing y en el estudio d… | Estadísticas de visitas (pedido del propietario): el origen (Google, redes, IA…) se conserva al pasar de página y al cambiar de idioma, sin guardar nada en el…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

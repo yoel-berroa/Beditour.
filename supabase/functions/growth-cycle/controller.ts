@@ -172,12 +172,16 @@ export async function cycle(c:Data,fetcher:typeof fetch=fetch){
   const q=Array.from(main.matchAll(/¿[^<>?]{5,115}\?/g),x=>x[0]);questions.push(...q);
   const ld=Array.from(h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi),x=>x[1]);
   try{
+   let propia=false; // alguna ficha habla de esta página; la del video explicativo va aparte y no lleva su dirección
    if(!ld.length)throw Error();
    for(const raw of ld){const v=JSON.parse(raw);if(!v["@context"]||!(v["@type"]||v["@graph"]))throw Error();const nodes:Data[]=v["@graph"]||[v];
-    if(!Array.isArray(nodes)||!nodes.some(n=>n.url===site+p||n.mainEntityOfPage===site+p))throw Error();
-    if(p.startsWith("/guia-")&&!nodes.some(n=>n["@type"]==="Article"&&n.headline&&n.description&&n.mainEntityOfPage===site+p))throw Error();
+    if(!Array.isArray(nodes))throw Error();
+    const suya=nodes.some(n=>n.url===site+p||n.mainEntityOfPage===site+p);propia||=suya;
+    if(!suya&&!nodes.every(n=>n["@type"]==="VideoObject"&&n.name&&n.uploadDate&&(n.embedUrl||n.contentUrl)))throw Error();
+    if(suya&&p.startsWith("/guia-")&&!nodes.some(n=>n["@type"]==="Article"&&n.headline&&n.description&&n.mainEntityOfPage===site+p))throw Error();
     schemas++;
     if(raw.includes("/#organization"))entities++}
+   if(!propia)throw Error();
   }catch{failures.push(p+" · datos estructurados")}
   const img=Array.from(main.matchAll(/<img\b[^>]*>/gi),x=>x[0]);
   unsized+=img.filter(i=>!i.includes('width="')||!i.includes('height="')).length;

@@ -1,22 +1,14 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-29T17:32:21-04:00",
+  "updated_at": "2026-12-29T17:42:54-04:00",
   "rama": "main",
-  "baseline_commit": "f0a75d015c184c39fee267883cf06dab16cd97a3",
-  "ultimo_avance": "Una excursión nueva entra sola en el SEO (orden del propietario): `scripts/seo/excursiones.py` saca la lista de las páginas con reserva en cada build, y la usan el ciclo de SEO, las búsquedas de los lunes, el estudio de los martes y las estadísticas. `tests/catalog.py` falla si la lista no está al día.",
+  "baseline_commit": "1bc5d0de6da5d8ce2f21e47ce292023704dfb7ec",
+  "ultimo_avance": "SEO: la revisión ya no toma por error la ficha del video explicativo de una página (falsa alarma en Isla Saona desde el 27-dic, que dejaba sin renovar los datos de Google del estudio).",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
-    ".github/beditours-notifications/busquedas.ts",
-    ".github/beditours-notifications/dispatcher.ts",
-    "scripts/i18n/build.py",
-    "supabase/GROWTH.md",
-    "supabase/functions/growth-cycle/optimizer.ts",
-    "tests/busquedas.mjs",
-    "tests/catalog.py",
-    "scripts/seo/",
-    "supabase/migrations/20261229220000_beditours_medir_excursiones_nuevas.sql"
+    "supabase/functions/growth-cycle/controller.ts"
   ],
-  "cambios": "SEO y competencia (orden del propietario): el jet ski y las actividades del parque entran en las palabras que se consultan cada lunes en Bing y en el estudio d… | Estadísticas de visitas (pedido del propietario): el origen (Google, redes, IA…) se conserva al pasar de página y al cambiar de idioma, sin guardar nada en el… | Páginas en inglés de Isla Saona: la portada del video ya es la inglesa (se cargaba la española).",
+  "cambios": "Una excursión nueva entra sola en el SEO (orden del propietario): `scripts/seo/excursiones.py` saca la lista de las páginas con reserva en cada build, y la usa… | SEO y competencia (orden del propietario): el jet ski y las actividades del parque entran en las palabras que se consultan cada lunes en Bing y en el estudio d… | Estadísticas de visitas (pedido del propietario): el origen (Google, redes, IA…) se conserva al pasar de página y al cambiar de idioma, sin guardar nada en el…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"
