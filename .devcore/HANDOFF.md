@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-28T23:29:24-04:00
+- Fecha: 2026-12-28T23:29:26-04:00
 - Rama: main
-- Último commit base verificado: `5db77967bd2ba76613661db162ff5f6b31e85b40` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `d9b2e17226cfb93c13037f57653a9c2a8365e61e` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: Catamarán privado: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/owtEBEH1DWE, con subtítulos) y en /catamaran-privado-punta-cana.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, catamaran-privado-punta-cana.html, scripts/parque/videos.py
+- Archivos modificados: .devcore/CHANGELOG.md
 - Avances anteriores: Sacred River de noche: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de… | Polaris de noche: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su pá… | Full Access: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página.…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.

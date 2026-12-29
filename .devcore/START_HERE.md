@@ -2,7 +2,7 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-28T23:29:24-04:00
+- Memoria: 2026-12-28T23:29:26-04:00
 - Último avance: Catamarán privado: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/owtEBEH1DWE, con subtítulos) y en /catamaran-privado-punta-cana.
 - Avances anteriores (detalle en CHANGELOG.md):
   - 2026-12-28 · Sacred River de noche: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combo…
@@ -11,7 +11,7 @@ Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español 
   - 2026-12-28 · Sacred River y Jungle River: video explicativo en español, con dibujo animado propio de su recorrido, turnos,…
   - 2026-12-28 · TikTok por Buffer (orden del propietario): función `tiktok`, tablas `bt_social.tiktok_*`, secreto `BUFFER_API…
   - 2026-12-28 · Seguridad: revisión semanal. Zona a fondo: reservas y precios (a). Sin llaves en los archivos ni en el histor…
-- Base Git comprobada: `5db77967bd2ba76613661db162ff5f6b31e85b40` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `d9b2e17226cfb93c13037f57653a9c2a8365e61e` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.

@@ -1,13 +1,11 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-28T23:29:24-04:00",
+  "updated_at": "2026-12-28T23:29:26-04:00",
   "rama": "main",
-  "baseline_commit": "5db77967bd2ba76613661db162ff5f6b31e85b40",
+  "baseline_commit": "d9b2e17226cfb93c13037f57653a9c2a8365e61e",
   "ultimo_avance": "Catamarán privado: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/owtEBEH1DWE, con subtítulos) y en /catamaran-privado-punta-cana.",
   "archivos_modificados": [
-    ".devcore/CHANGELOG.md",
-    "catamaran-privado-punta-cana.html",
-    "scripts/parque/videos.py"
+    ".devcore/CHANGELOG.md"
   ],
   "cambios": "Sacred River de noche: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de… | Polaris de noche: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su pá… | Full Access: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página.…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
