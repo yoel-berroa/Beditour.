@@ -57,9 +57,15 @@ async function readProbe(){
 // Controlled QA only. Facebook unpublished photo is deleted; Instagram containers are never published.
 const bucket="beditours-originals";
 const serviceHeaders=()=>{const k=env("SUPABASE_SERVICE_ROLE_KEY");return {apikey:k,Authorization:"Bearer "+k}};
+// Tres intentos: un corte de un segundo no deja fuera una foto o un video. Subir dos veces lo mismo no duplica (x-upsert).
 async function storage(path:string,method:string,body:any,contentType="application/json"){
- const r=await fetch(env("SUPABASE_URL")+"/storage/v1"+path,{method,headers:{...serviceHeaders(),"Content-Type":contentType},body,signal:AbortSignal.timeout(15000),redirect:"error"});
- if(!r.ok)throw Error("storage_failure");return r.json();
+ for(let i=0;;i++){
+  let r:Response|null=null;
+  try{r=await fetch(env("SUPABASE_URL")+"/storage/v1"+path,{method,headers:{...serviceHeaders(),"Content-Type":contentType,...(i?{"x-upsert":"true"}:{})},body,signal:AbortSignal.timeout(20000),redirect:"error"})}catch{}
+  if(r?.ok)return r.json();
+  if(i>=2||r&&r.status<500&&r.status!==429)throw Error("storage_failure");
+  await new Promise(x=>setTimeout(x,700*(i+1)));
+ }
 }
 async function uploadFixture(path:string,b64:string,mime:string){
  const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
@@ -299,13 +305,13 @@ async function publishDue(ticket:string){
   if(!d)break;
   const save=(state:string,extra:object={})=>deliveryRPC(ticket,"save",{id:d.id,state,...extra});
   const permit=async()=>await deliveryRPC(ticket,"permit",{id:d.id})===true;
-  let knownId:string|null=null;
+  let knownId:string|null=null,seguro=true; // seguro: todavía no se ha pedido publicar nada, se puede repetir
   try{
    if(!await permit()){await save("approved");continue;}
    if(d.platform==="facebook"){
     const url=d.path?await originalURL(d.path):"";
     if(!await permit()){await save("approved");continue;}
-    const p=await publishFacebook(d,url,fb,token);
+    seguro=false;const p=await publishFacebook(d,url,fb,token);
     knownId=providerID(p.post_id||p.id);
    }else if(d.platform==="instagram"){
     if(!d.container_id){
@@ -323,14 +329,16 @@ async function publishDue(ticket:string){
     if(a.status_code==="IN_PROGRESS"){await save("processing",{container_id:d.container_id});result.push({platform:d.platform,status:"processing"});continue;}
     if(a.status_code!=="FINISHED")throw Error("container_not_ready");
     if(!await permit()){await save("approved");continue;}
-    const p=await graphWrite("/"+ig+"/media_publish",{creation_id:d.container_id},token);knownId=providerID(p.id);
+    seguro=false;const p=await graphWrite("/"+ig+"/media_publish",{creation_id:d.container_id},token);knownId=providerID(p.id);
    }
    if(!knownId)throw Error("provider_id");
    // Las historias de Facebook no se pueden releer por su número: vale la respuesta de Meta.
    if(!(historia(d)&&d.platform==="facebook")){const v=await graph("/"+knownId,{fields:"id"},token);if(providerID(v.id)!==knownId)throw Error("verify");}
    await save("published",{provider_id:knownId});result.push({platform:d.platform,status:"published"});
   }catch(e){
-   try{await save("review",{provider_id:knownId,error:"Resultado no confirmado; revisar antes de reintentar ["+(e instanceof GraphError?e.http+"/"+e.code:e instanceof Error&&/^[a-z_]{3,30}$/.test(e.message)?e.message:"sin respuesta")+"]"})}catch{}
+   const motivo="["+(e instanceof GraphError?e.http+"/"+e.code:e instanceof Error&&/^[a-z_]{3,30}$/.test(e.message)?e.message:"sin respuesta")+"]";
+   if(seguro&&(d.attempts||6)<6){try{await save("approved",{reset:true,error:"Se repite solo "+motivo})}catch{}result.push({platform:d.platform,status:"retry",failure:safeErr(e)});continue}
+   try{await save("review",{provider_id:knownId,error:"Resultado no confirmado; revisar antes de reintentar "+motivo})}catch{}
    result.push({platform:d.platform,status:"review",failure:safeErr(e)});
   }
  }
@@ -420,10 +428,10 @@ async function cleanupPublished(ticket:string){
  const call=(body:object)=>cleanupRPC(ticket,body);
  try{
   const list=await call({p_action:"take"});
-  const items=(Array.isArray(list)?list:[]).filter((x:any)=>/^[0-9a-f-]{36}\.(jpg|png|webp|mp4|mov)$/.test(x.path));
+  const items=(Array.isArray(list)?list:[]).filter((x:any)=>/^(qa-)?[0-9a-f-]{36}\.(jpg|png|webp|mp4|mov)$/.test(x.path));
   if(!items.length)return 0;
   await storage("/object/"+bucket,"DELETE",JSON.stringify({prefixes:items.map((x:any)=>x.path)}));
-  await call({p_action:"done",p_ids:items.map((x:any)=>x.id)});
+  await call({p_action:"done",p_ids:items.map((x:any)=>x.id).filter(Boolean)});
   return items.length;
  }catch{return -1}
 }
