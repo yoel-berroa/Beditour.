@@ -1,15 +1,15 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-28T23:24:08-04:00",
+  "updated_at": "2026-12-28T23:25:29-04:00",
   "rama": "main",
-  "baseline_commit": "b7a8ea418508daed58674eaea31d94bd44ff90fa",
-  "ultimo_avance": "Sacred River y Jungle River: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/z1B0k-mUAfM, con subtítulos) y en /sacred-river-punta-cana.",
+  "baseline_commit": "8ebccf6559f94d5de8fdd270e16934d9b26b8fac",
+  "ultimo_avance": "Full Access: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/BCPc6n4EAgY, con subtítulos) y en /bavaro-adventure-park-punta-cana.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
-    "sacred-river-punta-cana.html",
+    "bavaro-adventure-park-punta-cana.html",
     "scripts/parque/videos.py"
   ],
-  "cambios": "TikTok por Buffer (orden del propietario): función `tiktok`, tablas `bt_social.tiktok_*`, secreto `BUFFER_API_KEY` (vence en diciembre de 2027). Cuando un vide… | Seguridad: revisión semanal. Zona a fondo: reservas y precios (a). Sin llaves en los archivos ni en el historial completo de todas las ramas; auditoría automát… | Videos explicativos: el propietario aprobó los 14 (Saona VIP, Catalina, Samaná, Santo Domingo, buggy, jet ski, lancha y barco). Suben a YouTube en dos noches,…",
+  "cambios": "Sacred River y Jungle River: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los dat… | TikTok por Buffer (orden del propietario): función `tiktok`, tablas `bt_social.tiktok_*`, secreto `BUFFER_API_KEY` (vence en diciembre de 2027). Cuando un vide… | Seguridad: revisión semanal. Zona a fondo: reservas y precios (a). Sin llaves en los archivos ni en el historial completo de todas las ramas; auditoría automát…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"

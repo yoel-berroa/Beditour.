@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-28T23:24:08-04:00
+- Fecha: 2026-12-28T23:25:29-04:00
 - Rama: main
-- Último commit base verificado: `b7a8ea418508daed58674eaea31d94bd44ff90fa` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Sacred River y Jungle River: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/z1B0k-mUAfM, con subtítulos) y en /sacred-river-punta-cana.
+- Último commit base verificado: `8ebccf6559f94d5de8fdd270e16934d9b26b8fac` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Full Access: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/BCPc6n4EAgY, con subtítulos) y en /bavaro-adventure-park-punta-cana.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, sacred-river-punta-cana.html, scripts/parque/videos.py
-- Avances anteriores: TikTok por Buffer (orden del propietario): función `tiktok`, tablas `bt_social.tiktok_*`, secreto `BUFFER_API_KEY` (vence en diciembre de 2027). Cuando un vide… | Seguridad: revisión semanal. Zona a fondo: reservas y precios (a). Sin llaves en los archivos ni en el historial completo de todas las ramas; auditoría automát… | Videos explicativos: el propietario aprobó los 14 (Saona VIP, Catalina, Samaná, Santo Domingo, buggy, jet ski, lancha y barco). Suben a YouTube en dos noches,…
+- Archivos modificados: .devcore/CHANGELOG.md, bavaro-adventure-park-punta-cana.html, scripts/parque/videos.py
+- Avances anteriores: Sacred River y Jungle River: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los dat… | TikTok por Buffer (orden del propietario): función `tiktok`, tablas `bt_social.tiktok_*`, secreto `BUFFER_API_KEY` (vence en diciembre de 2027). Cuando un vide… | Seguridad: revisión semanal. Zona a fondo: reservas y precios (a). Sin llaves en los archivos ni en el historial completo de todas las ramas; auditoría automát…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
