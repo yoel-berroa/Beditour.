@@ -6,7 +6,7 @@ import {uniqueLines} from "./unicas.ts";
 import {driverList,driverCheck,roomButton,driverButton,driverMessage,spotButtons,spotName} from "./chofer.ts";
 import {channelReport,spans} from "./canales.ts";
 import {rivalReport} from "./competencia.ts";
-import {email as reviewEmail,whatsappLink} from "./reviews.ts";
+import {email as reviewEmail,whatsappLink,videoLink} from "./reviews.ts";
 import {privates,parseDate,parseTime,weekday} from "./privadas.ts";
 import {sendPdf} from "./disputas.ts";
 import {payerWhatsapp,refusedWhatsapp} from "./titular.ts";
@@ -243,7 +243,7 @@ async function socialConfirmation(purpose,id=null,automatic=false){
  if(purpose==="authorize"){
   const s=await social({action:"status"}),c=s.config;
   message="CONFIRMAR PUBLICACIÓN PÚBLICA\nModo: "+stName(c.mode)+"\nRedes: "+[c.fb?"Facebook":null,c.ig?"Instagram":null].filter(Boolean).join(", ")+"\nAl confirmar, autorizas al sistema a publicar públicamente conforme a las reglas del modo elegido, permisos y pruebas. Puedes revocar el permiso o pausar cuando quieras. TikTok no se publicará automáticamente.";
- }else if(purpose==="rights")message="CONFIRMAR DERECHOS\nDeclaro que soy titular o tengo autorización para publicar este archivo y consentimiento de las personas identificables. "+(automatic?"Permito además el uso automático en publicaciones. Si es un video, se publicará pronto en Instagram y Facebook.":"Solo autorizo su uso en borradores que gestione manualmente.");
+ }else if(purpose==="rights")message="CONFIRMAR DERECHOS\nDeclaro que soy titular o tengo autorización para publicar este archivo y consentimiento de las personas identificables. "+(automatic?"Permito además el uso automático en publicaciones. Si es un video, se publicará pronto en Instagram, Facebook y TikTok.":"Solo autorizo su uso en borradores que gestione manualmente.");
  else message="ELIMINAR ORIGINAL\nSe retirará el archivo de la biblioteca privada permanentemente. No se eliminarán publicaciones ya realizadas en redes.";
  return say(message+"\nConfirmación válida 5 minutos.",[[cb("CONFIRMAR","stconfirm:"+r.id),cb("Cancelar","stcancel:"+r.id)],stBack]);
 }
@@ -279,7 +279,7 @@ async function socialFile(m){
   const upload=await fetch(root+"/storage/v1/object/beditours-originals/"+encodeURIComponent(reserved.path),{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":mime,"x-upsert":"false"},body:file,signal:AbortSignal.timeout(20000)});
   if(!upload.ok)throw Error("upload");
   await social({action:"finalize_media",id:reserved.id});
-  return say("✅ Archivo guardado en la biblioteca privada. Autoriza sus derechos y consentimiento aquí mismo. No se usará automáticamente sin tu autorización. Para conservar la calidad original, envía fotos y videos como archivo."+(mime==="video/mp4"?"\n🎬 Si tocas «Autorizar uso automático», el video se publica en Instagram y Facebook con su sonido original (máximo uno al día por red). El texto que escribas al enviarlo será la descripción.":""),[[cb("Autorizar uso automático","strights:"+reserved.id+":a"),cb("Solo uso manual","strights:"+reserved.id+":m")],[cb("Clasificar y gestionar","stfile:"+reserved.id)],stBack]);
+  return say("✅ Archivo guardado en la biblioteca privada. Autoriza sus derechos y consentimiento aquí mismo. No se usará automáticamente sin tu autorización. Para conservar la calidad original, envía fotos y videos como archivo."+(mime==="video/mp4"?"\n🎬 Si tocas «Autorizar uso automático», el video se publica en Instagram, Facebook y TikTok con su sonido original. El texto que escribas al enviarlo será la descripción. Si es de un cliente, autorízalo solo si te dio permiso por escrito.":mime==="video/quicktime"?"\n⚠️ Este formato (MOV) no se publica solo. Envíalo otra vez como video normal, no como archivo.":""),[[cb("Autorizar uso automático","strights:"+reserved.id+":a"),cb("Solo uso manual","strights:"+reserved.id+":m")],[cb("Clasificar y gestionar","stfile:"+reserved.id)],stBack]);
  }catch{
   if(reserved)try{const key=env("SUPABASE_SERVICE_ROLE_KEY");await fetch(root+"/storage/v1/object/beditours-originals",{method:"DELETE",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:JSON.stringify({prefixes:[reserved.path]})});await social({action:"delete_media",id:reserved.id})}catch{}
   return say("No se pudo guardar el archivo; puede estar repetido, superar el límite o haber fallado la carga. Revisa la biblioteca.",[stBack]);
@@ -537,10 +537,10 @@ async function handle(u){
    if(extra==="no")return say("De acuerdo, no se le pedirá reseña · "+arg);
    if(extra==="wa"){
     const url=whatsappLink(x);
-    if(url)return say("Mensaje listo para "+x.customer+". Toca para abrir WhatsApp y envíalo.",[[{text:"💬 Abrir WhatsApp",url}],back]);
+    if(url)return say("Mensaje listo para "+x.customer+". Toca para abrir WhatsApp y envíalo.\n\n🎥 Con el segundo botón le pides un video o una foto para tus redes. Si te responde que autoriza, reenvíamelo aquí.",[[{text:"💬 Pedir reseña",url}],[{text:"🎥 Pedir video o foto",url:videoLink(x)}],back]);
    }else{
     const r=await mail("emails",reviewEmail(x,sender),"review-"+arg);
-    if(r.ok&&r.data.id)return say("✉️ Solicitud de reseña enviada a "+x.customer+" · "+arg);
+    if(r.ok&&r.data.id)return say("✉️ Solicitud de reseña enviada a "+x.customer+" · "+arg+(videoLink(x)?"\n\n🎥 También puedes pedirle por WhatsApp un video o una foto para tus redes.":""),videoLink(x)?[[{text:"🎥 Pedir video o foto",url:videoLink(x)}],back]:undefined);
    }
    await db("review",{p:{op:"undo",ref:arg}});
    return say("No se pudo completar. Vuelve a pulsar el botón en la pregunta.");

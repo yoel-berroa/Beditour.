@@ -10,6 +10,10 @@ for k,v in crudo.items():
  for l in ('es','en') if k!='_' else ():
   if guiones.con_precio(dict(v[l],titulo='')):mal.append(f'{k}-{l}: el guion dice un precio')
 for g in json.loads((R/'scripts/video/estilos/ganchos.json').read_text()).values():
+ for t in g['textos']:
+  if any(not t.get(k) or '?' in t[k] or len(t[k])>62 for k in ('dato_es','dato_en')):mal.append('comienzo con dato: '+t['es'])
+assert [elegir.turno([0]*n) for n in range(5)]==['pregunta','pregunta','dato','dato','pregunta']
+for g in json.loads((R/'scripts/video/estilos/ganchos.json').read_text()).values():
  if guiones.PRECIO.search(json.dumps(g,ensure_ascii=False)):mal.append('gancho con precio')
 G=guiones.todos(cola=True)
 for k,g in G.items():

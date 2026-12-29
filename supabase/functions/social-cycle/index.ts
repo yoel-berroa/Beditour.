@@ -19,7 +19,7 @@ async function rpc(ticket:string,action:string,result:object={}){
 }
 async function graph(path:string,params:Record<string,string>,token:string){
  // Only fixed Graph endpoints and validated numeric IDs; no arbitrary URL input.
- if(!/^\/(?:me|debug_token|\d{5,30}(?:_\d{5,30})?)(?:\/(?:insights|video_insights|content_publishing_limit|media|feed|photos|media_publish))?$/.test(path))throw Error("route");
+ if(!/^\/(?:me|debug_token|\d{5,30}(?:_\d{5,30})?)(?:\/(?:insights|video_insights|content_publishing_limit|media|feed|photos|media_publish|published_posts|videos))?$/.test(path))throw Error("route");
  const u=new URL(ROOT+path);for(const [k,v] of Object.entries(params))u.searchParams.set(k,v);
  const r=await fetch(u,{headers:{Authorization:"Bearer "+token},redirect:"error",signal:AbortSignal.timeout(9000)});
  let d;try{d=await r.json()}catch{throw new GraphError(r.status,null)}
@@ -228,6 +228,21 @@ async function facebookMetrics(pid:string,token:string,detalle?:any[]){
  }
  return m;
 }
+// Cuántos comentarios tiene cada publicación reciente, también las subidas a mano. El permiso actual no deja leer el texto.
+async function readComments(errores?:any[]){
+ const token=env("META_PAGE_ACCESS_TOKEN"),out:any[]=[];if(!token)return out;
+ const corto=(s:any)=>typeof s==="string"?s.replace(/\s+/g," ").trim().slice(0,60):"",fb="comments.limit(0).summary(true)";
+ for(const [red,ruta,fields,titulo,fecha] of [["instagram","/"+expectedIG+"/media","comments_count,permalink,caption,timestamp","caption","timestamp"],["facebook","/"+expectedFB+"/published_posts","permalink_url,message,created_time,"+fb,"message","created_time"],["facebook","/"+expectedFB+"/videos","permalink_url,description,created_time,"+fb,"description","created_time"]])
+  try{for(const p of (await graph(ruta,{fields,limit:"40"},token)).data||[]){
+   let enlace=String(p.permalink||p.permalink_url||"");if(enlace.startsWith("/"))enlace="https://www.facebook.com"+enlace;
+   const n=num(p.comments_count??p.comments?.summary?.total_count);
+   if(n!=null&&/^https:\/\/www\.(instagram|facebook)\.com\/\S{1,300}$/.test(enlace))out.push({red,enlace,n,titulo:corto(p[titulo]),fecha:p[fecha]});
+  }}catch(e){errores?.push({ruta:ruta.split("/").pop(),...safeErr(e)})}
+ return out;
+}
+async function commentsNotice(ticket:string){
+ try{const r=await fetch(env("SUPABASE_URL")+"/rest/v1/rpc/beditour_social_comments",{method:"POST",headers:{...serviceHeaders(),"Content-Type":"application/json"},body:JSON.stringify({p_ticket:ticket,p_items:await readComments()}),signal:AbortSignal.timeout(10000)});return r.ok?"ok":"failed"}catch{return "failed"}
+}
 async function collectPostInsights(ticket:string){
  const targets=await editorialRPC(ticket,"metric_targets");const token=env("META_PAGE_ACCESS_TOKEN");
  if(!Array.isArray(targets)||!token)return;
@@ -243,6 +258,8 @@ async function collectPostInsights(ticket:string){
       for(const v of z.data||[]){const k=({total_interactions:"interactions",saved:"saves",reach:"reach",views:"views",likes:"likes",comments:"comments",shares:"shares"} as any)[v.name];if(k)m[k]=num(v.values?.[0]?.value??v.total_value?.value)}
      }catch{}
     }
+    // Segundos que se mira cada video (solo Reels): sirve para comparar los dos comienzos.
+    try{const v=(await graph("/"+d.provider_id+"/insights",{metric:"ig_reels_avg_watch_time"},token)).data?.[0],ms=num(v?.values?.[0]?.value??v?.total_value?.value);if(ms!=null)m.segundos=Math.round(ms/100)/10}catch{}
    }
   }catch{}
   if(Object.keys(m).some(k=>!["id","availability"].includes(k)&&m[k]!==null))m.availability="available";
@@ -434,7 +451,7 @@ async function animatedVideo(ticket:string){
   if(bytes.length!==m.bytes||hash!==m.sha256)throw Error("video_digest");
   const key=crypto.randomUUID();path=key+".mp4";
   await storage("/object/"+bucket+"/"+path,"POST",bytes,"video/mp4");
-  const d=await videoRPC(ticket,"register",{id:m.id,media:key,bytes:bytes.length,digest:hash,language:m.idioma,tour:m.tour,route:m.ruta,title:m.titulo,caption:m.caption});
+  const d=await videoRPC(ticket,"register",{id:m.id,media:key,bytes:bytes.length,digest:hash,language:m.idioma,tour:m.tour,route:m.ruta,title:m.titulo,caption:m.caption,gancho:m.gancho});
   if(!d?.ok)throw Error("video_register");path="";
   return {status:"ready",format:"animated",bytes:bytes.length};
  }catch{
@@ -472,15 +489,16 @@ Deno.serve(async (req:Request)=>{
   const solo=input.solo===true; // turno a su hora: publica y no se entretiene en crear
   const qaCycle=input.qa!==true&&input.renderOnly!==true&&!solo?await dueQA(ticket):null;
   const connections=(claim.probe||input.qa===true||qaCycle)?await readProbe():[];
-  const tests=input.qa===true?(Array.isArray(input.copy)?await Promise.all(input.copy.slice(0,6).map(async(x:any)=>({test:"copyable_text",status:await sendCopyable(String(x.caption||""),String(x.title||"").slice(0,200)||undefined)?"passed":"failed"}))):input.button===true?await buttonTests(connections):typeof input.real==="string"?await realTests(input.real):Array.isArray(input.medir)?await Promise.all(input.medir.slice(0,3).filter(providerID).map(async(x:string)=>{const detalle:any[]=[];return {test:"medir",status:"passed",id:x,m:await facebookMetrics(x,env("META_PAGE_ACCESS_TOKEN"),detalle),detalle}})):input.creativeQa===true?await creativePrivateTests(connections,input.format,input.sample===true):await privateTests(connections)):qaCycle==="legacy"?await privateTests(connections):qaCycle?await creativePrivateTests(connections,qaCycle):[];
+  const tests=input.qa===true?(Array.isArray(input.copy)?await Promise.all(input.copy.slice(0,6).map(async(x:any)=>({test:"copyable_text",status:await sendCopyable(String(x.caption||""),String(x.title||"").slice(0,200)||undefined)?"passed":"failed"}))):input.button===true?await buttonTests(connections):typeof input.real==="string"?await realTests(input.real):Array.isArray(input.medir)?await Promise.all(input.medir.slice(0,3).filter(providerID).map(async(x:string)=>{const detalle:any[]=[];return {test:"medir",status:"passed",id:x,m:await facebookMetrics(x,env("META_PAGE_ACCESS_TOKEN"),detalle),detalle}})):input.comentarios===true?await (async()=>{const errores:any[]=[],l=await readComments(errores);return [{test:"comentarios",status:errores.length?"failed":"passed",errores,total:l.length,muestra:l.filter((x:any,i:number)=>x.n>0||i%20===0).slice(0,12)}]})():input.creativeQa===true?await creativePrivateTests(connections,input.format,input.sample===true):await privateTests(connections)):qaCycle==="legacy"?await privateTests(connections):qaCycle?await creativePrivateTests(connections,qaCycle):[];
   // Antes de crear, para liberar espacio.
   const purged=input.qa===true||solo?0:await cleanupPublished(ticket);
   let creative:any={status:"idle"};if(input.qa!==true&&!qaCycle&&!solo){try{await editorialRPC(ticket,"research");creative=await animatedVideo(ticket);if(creative.status==="idle")creative=await createNext(ticket);await collectPostInsights(ticket)}catch{creative={status:"review"}}}
   const delivery=input.qa===true||input.renderOnly===true||qaCycle?[]:await publishDue(ticket);
   // Los fallos los avisa bt_social.failure_notice, con la hora y la red.
   const whatsapp=input.qa===true||input.renderOnly===true||qaCycle?"idle":await enviarWhatsApp(ticket);
+  const comments=input.qa===true||input.renderOnly===true||qaCycle||solo?"idle":await commentsNotice(ticket);
   const status=connections.some((x:any)=>!["connected","assisted"].includes(x.status))||tests.some((x:any)=>x.status!=="passed")||delivery.some((x:any)=>x.status==="review")||creative.status==="review"?"partial":"ok";
-  await rpc(ticket,"finish",{status,connections,planned:claim.planned,mode:claim.mode,tests,delivery,creative,whatsapp,purged,qa_cycle:qaCycle,public_posts:delivery.filter((x:any)=>x.status==="published").length});
+  await rpc(ticket,"finish",{status,connections,planned:claim.planned,mode:claim.mode,tests,delivery,creative,whatsapp,comments,purged,qa_cycle:qaCycle,public_posts:delivery.filter((x:any)=>x.status==="published").length});
   return new Response(null,{status:204});
  }catch{if(UUID.test(ticket))try{await rpc(ticket,"finish",{status:"partial",error:"worker_failed",connections:[],public_posts:0})}catch{};return new Response(null,{status:503})}
 });

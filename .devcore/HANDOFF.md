@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T16:13:07-04:00
+- Fecha: 2026-12-29T16:21:42-04:00
 - Rama: main
-- Último commit base verificado: `398d98fe0da5f284fecabb85c645f41816e6aff5` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Redes (orden del propietario): un archivo se borra solo cuando salió en todas las redes programadas (`bt_social.borrable`); si falta una, falló o es dudoso, se guarda sin fecha límite. Avisos de fallo por Telegram a los 25 minutos (antes 1 hora; TikTok, antes hasta 3), y también si el envío a TikTok nunca llegó a crearse. Prueba: `tests/borrado-redes.py`.
+- Último commit base verificado: `fad900b00600da85d7b358645d2505bc06710cee` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Redes, tres mejoras (orden del propietario): aviso por Telegram de comentarios nuevos en Instagram, Facebook y TikTok con enlace (`beditour_social_comments`; el permiso de Meta cuenta comentarios, no deja leer su texto); prueba de dos comienzos de video, pregunta o dato, de dos en dos, con resultado en el resumen de los lunes desde 10 videos de cada uno; y botón para pedir al cliente un video o foto por WhatsApp con su autorización escrita, en seis idiomas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, supabase/migrations/20261229200000_beditours_borrar_solo_confirmado.sql, tests/borrado-redes.py, tests/borrado-redes.sql
-- Avances anteriores: Reservas de Saona, Saona VIP y Catalina (pedido del propietario, tras una reserva con hotel y muelle a la vez): la casilla «prefiero ir por mi cuenta» pasa a s… | Lancha y barco privados: «Tu excursión privada incluye» dice que la entrada al parque nacional va incluida si eligen Isla Saona (respuesta del propietario), en… | Competencia semanal: `/lancha-privada` con título y descripción nuevos («Lancha privada a Saona o Catalina desde Punta Cana») y `/catamaran-privado-punta-cana`…
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/operations.ts, .github/beditours-notifications/reviews.ts, scripts/video/crear.py, scripts/video/estilos/elegir.py, scripts/video/estilos/ganchos.json, supabase/functions/social-cycle/index.ts, tests/resenas.mjs, tests/social-delivery.mjs, tests/videos_fotos.py, supabase/migrations/20261229210000_beditours_comentarios_y_comienzos.sql
+- Avances anteriores: Redes (orden del propietario): un archivo se borra solo cuando salió en todas las redes programadas (`bt_social.borrable`); si falta una, falló o es dudoso, se… | Reservas de Saona, Saona VIP y Catalina (pedido del propietario, tras una reserva con hotel y muelle a la vez): la casilla «prefiero ir por mi cuenta» pasa a s… | Lancha y barco privados: «Tu excursión privada incluye» dice que la entrada al parque nacional va incluida si eligen Isla Saona (respuesta del propietario), en…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

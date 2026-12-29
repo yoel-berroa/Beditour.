@@ -4,6 +4,8 @@
    {
     "es": "¿Nadarías en una piscina natural en medio del mar?",
     "en": "Would you swim in a natural pool in the middle of the sea?",
+    "dato_es": "Esta piscina natural está en medio del mar.",
+    "dato_en": "This natural pool is in the middle of the sea.",
     "fotos": [
      "assets/saona/originales/piscina-natural.webp",
      "assets/saona/estrella.webp",
@@ -13,6 +15,8 @@
    {
     "es": "¿Buscas la playa que sale en las postales?",
     "en": "Looking for that postcard beach?",
+    "dato_es": "Esta es la playa que sale en las postales.",
+    "dato_en": "This is that postcard beach.",
     "fotos": [
      "assets/saona/originales/playa-palmeras.webp",
      "assets/saona/aerea.webp",
@@ -26,6 +30,8 @@
    {
     "es": "¿Cuatro playas en un solo día?",
     "en": "Four beaches in a single day?",
+    "dato_es": "Cuatro playas en un solo día. Así es Saona VIP.",
+    "dato_en": "Four beaches in a single day. This is Saona VIP.",
     "fotos": [
      "assets/saona-vip/1430655.webp",
      "assets/saona-vip/1430679.webp",
@@ -39,6 +45,8 @@
    {
     "es": "¿Te atreves a saltar a un mar así?",
     "en": "Would you jump into water like this?",
+    "dato_es": "Así se ve el mar en Isla Catalina.",
+    "dato_en": "This is what the sea looks like at Catalina Island.",
     "fotos": [
      "assets/catalina/embarcacion-mar.webp",
      "assets/catalina/snorkeling-pareja.webp",
@@ -48,6 +56,8 @@
    {
     "es": "¿Y si mañana amaneces camino a esta isla?",
     "en": "What if tomorrow you were on your way to this island?",
+    "dato_es": "Esta isla se visita en un solo día.",
+    "dato_en": "You can visit this island in a single day.",
     "fotos": [
      "assets/catalina/playa-vista-aerea.webp",
      "assets/catalina/playa-lancha.webp",
@@ -61,6 +71,8 @@
    {
     "es": "¿Una cascada, caballos y una isla en un solo día?",
     "en": "A waterfall, horses and an island in a single day?",
+    "dato_es": "Una cascada, caballos y una isla, en un solo día.",
+    "dato_en": "A waterfall, horses and an island, in a single day.",
     "fotos": [
      "assets/samana/salto-el-limon.webp",
      "assets/samana/cabalgata-tropical.webp",
@@ -70,6 +82,8 @@
    {
     "es": "¿Te imaginas llegar a una cascada así?",
     "en": "Can you imagine finding a waterfall like this?",
+    "dato_es": "Esta cascada está en Samaná.",
+    "dato_en": "This waterfall is in Samaná.",
     "fotos": [
      "assets/samana/salto-el-limon.webp",
      "assets/samana/cascada-detalle.jpeg",
@@ -83,6 +97,8 @@
    {
     "es": "¿Listo para terminar lleno de lodo?",
     "en": "Ready to end up covered in mud?",
+    "dato_es": "De aquí se sale lleno de lodo.",
+    "dato_en": "You will leave this ride covered in mud.",
     "fotos": [
      "assets/buggy/buggy-aventura.webp",
      "assets/buggy/buggy-doble-en-el-lodo.webp",
@@ -92,6 +108,8 @@
    {
     "es": "¿Cuándo fue la última vez que te ensuciaste así?",
     "en": "When was the last time you got this dirty?",
+    "dato_es": "Aquí ensuciarse es parte de la diversión.",
+    "dato_en": "Here, getting dirty is part of the fun.",
     "fotos": [
      "assets/buggy/buggy-doble-en-el-lodo.webp",
      "assets/buggy/buggy-aventura.webp",
@@ -105,6 +123,8 @@
    {
     "es": "¿Una laguna escondida dentro de una cueva, en plena ciudad?",
     "en": "A hidden lagoon inside a cave, right in the city?",
+    "dato_es": "Hay una laguna escondida en una cueva, en plena ciudad.",
+    "dato_en": "There is a hidden lagoon in a cave, right in the city.",
     "fotos": [
      "assets/santo-domingo/tres-ojos-laguna.webp",
      "assets/santo-domingo/tres-ojos-mirador.webp",
@@ -114,6 +134,8 @@
    {
     "es": "¿Te gustaría caminar por la Zona Colonial?",
     "en": "Would you like to walk through the Colonial Zone?",
+    "dato_es": "Así se ve la Zona Colonial de Santo Domingo.",
+    "dato_en": "This is Santo Domingo's Colonial Zone.",
     "fotos": [
      "assets/santo-domingo/calle-el-conde.webp",
      "assets/santo-domingo/catedral-atardecer.webp",
@@ -127,6 +149,8 @@
    {
     "es": "¿Alguna vez has abrazado a un delfín?",
     "en": "Have you ever hugged a dolphin?",
+    "dato_es": "En Punta Cana puedes abrazar a un delfín.",
+    "dato_en": "In Punta Cana, you can hug a dolphin.",
     "fotos": [
      "assets/delfines/abrazo.webp",
      "assets/delfines/encuentro.webp",
@@ -136,6 +160,8 @@
    {
     "es": "¿Te imaginas nadar así con un delfín?",
     "en": "Can you imagine swimming with a dolphin like this?",
+    "dato_es": "Así se nada con un delfín en Punta Cana.",
+    "dato_en": "This is how you swim with a dolphin in Punta Cana.",
     "fotos": [
      "assets/delfines/nado.webp",
      "assets/delfines/explorer.webp",
@@ -149,6 +175,8 @@
    {
     "es": "¿Y si la lancha fuera solo para ustedes?",
     "en": "What if the speedboat was just for your group?",
+    "dato_es": "Esta lancha es solo para tu grupo.",
+    "dato_en": "This speedboat is just for your group.",
     "fotos": [
      "assets/lancha-privada/lancha-privada-bayahibe.webp",
      "assets/lancha-privada/lancha-junto-a-la-playa.webp",
@@ -162,6 +190,8 @@
    {
     "es": "¿Te imaginas un barco solo para tu grupo?",
     "en": "Can you imagine a boat just for your group?",
+    "dato_es": "Este barco es solo para tu grupo.",
+    "dato_en": "This boat is just for your group.",
     "fotos": [
      "assets/barco-privado/saludo-desde-la-proa.webp",
      "assets/barco-privado/barco-aguas-turquesas.webp",
@@ -175,6 +205,8 @@
    {
     "es": "¿Te imaginas manejando un jet ski en mar abierto?",
     "en": "Can you imagine riding a jet ski on the open sea?",
+    "dato_es": "Aquí el jet ski se maneja en mar abierto.",
+    "dato_en": "Here, you ride the jet ski on the open sea.",
     "fotos": [
      "assets/jet-ski/pareja-mar-abierto.webp",
      "assets/jet-ski/olas-mar-abierto.webp",
@@ -188,6 +220,8 @@
    {
     "es": "¿Vienes a Punta Cana? Mira esto antes de reservar.",
     "en": "Coming to Punta Cana? Watch this before you book.",
+    "dato_es": "Mira esto antes de reservar en Punta Cana.",
+    "dato_en": "Watch this before you book in Punta Cana.",
     "fotos": [
      "assets/saona/originales/playa-palmeras.webp",
      "assets/buggy/buggy-aventura.webp",
@@ -197,6 +231,8 @@
    {
     "es": "¿Playa, aventura o cultura? En Punta Cana hay de todo.",
     "en": "Beach, adventure or culture? Punta Cana has it all.",
+    "dato_es": "Playa, aventura y cultura. Punta Cana lo tiene todo.",
+    "dato_en": "Beach, adventure and culture. Punta Cana has it all.",
     "fotos": [
      "assets/saona/originales/playa-palmeras.webp",
      "assets/buggy/buggy-aventura.webp",
@@ -210,6 +246,8 @@
    {
     "es": "¿Te imaginas ver una ballena saltar frente a ti?",
     "en": "Can you imagine watching a whale jump?",
+    "dato_es": "Las ballenas jorobadas visitan Samaná cada invierno.",
+    "dato_en": "Humpback whales visit Samaná every winter.",
     "fotos": [
      "assets/samana/ballena-salto.jpeg",
      "assets/samana/dos-ballenas.webp",
@@ -223,6 +261,8 @@
    {
     "es": "¿Cuántas aventuras caben en un solo día?",
     "en": "How many adventures fit in a single day?",
+    "dato_es": "Zip line, lodo y río, en un solo parque.",
+    "dato_en": "Zip line, mud and a river, all in one park.",
     "fotos": [
      "assets/parque/zipline-splash.webp",
      "assets/parque/buggy-lodo.webp",
@@ -232,6 +272,8 @@
    {
     "es": "¿Buggy, zip line, caballo y río el mismo día?",
     "en": "Buggy, zip line, horses and a river on the same day?",
+    "dato_es": "Buggy, zip line, caballo y río, en el mismo parque.",
+    "dato_en": "Buggy, zip line, horses and a river, in the same park.",
     "fotos": [
      "assets/parque/buggy-charco.webp",
      "assets/parque/caballos-pareja.webp",
@@ -245,6 +287,8 @@
    {
     "es": "¿Te atreves a terminar así de lleno de lodo?",
     "en": "Would you dare to end up this muddy?",
+    "dato_es": "Así de lleno de lodo se termina el buggy.",
+    "dato_en": "This is how muddy you get on the buggy.",
     "fotos": [
      "assets/parque/buggy-lodo.webp",
      "assets/parque/buggy-charco.webp",
@@ -258,6 +302,8 @@
    {
     "es": "¿Manejarías un Polaris por la selva?",
     "en": "Would you drive a Polaris through the jungle?",
+    "dato_es": "Este Polaris se maneja por la selva.",
+    "dato_en": "You drive this Polaris through the jungle.",
     "fotos": [
      "assets/parque/polaris-lodo.webp",
      "assets/parque/polaris-agua.webp",
@@ -271,6 +317,8 @@
    {
     "es": "¿Una zip line que termina en el agua?",
     "en": "A zip line that ends in the water?",
+    "dato_es": "Esta zip line termina en el agua.",
+    "dato_en": "This zip line ends in the water.",
     "fotos": [
      "assets/parque/zipline-splash.webp",
      "assets/parque/zipline-llegada.webp",
@@ -284,6 +332,8 @@
    {
     "es": "¿Un paseo a caballo con dinosaurios?",
     "en": "A horseback ride with dinosaurs?",
+    "dato_es": "En este paseo a caballo hay dinosaurios.",
+    "dato_en": "There are dinosaurs on this horseback ride.",
     "fotos": [
      "assets/parque/caballo-dinosaurio.webp",
      "assets/parque/caballos-pareja.webp",
@@ -297,6 +347,8 @@
    {
     "es": "¿Nadarías entre estas paredes de roca?",
     "en": "Would you swim between these rock walls?",
+    "dato_es": "Este río pasa entre paredes de roca.",
+    "dato_en": "This river runs between rock walls.",
     "fotos": [
      "assets/parque/sacred-river-canon.webp",
      "assets/parque/sacred-river-rostro.webp",
@@ -310,6 +362,8 @@
    {
     "es": "¿Y si la aventura empieza cuando cae el sol?",
     "en": "What if the adventure starts after sunset?",
+    "dato_es": "Esta aventura empieza cuando cae el sol.",
+    "dato_en": "This adventure starts after sunset.",
     "fotos": [
      "assets/parque/noche-polaris.webp",
      "assets/parque/noche-bano.webp",
@@ -323,6 +377,8 @@
    {
     "es": "¿Entrarías a este río a la luz de las antorchas?",
     "en": "Would you enter this river by torchlight?",
+    "dato_es": "Este río se recorre a la luz de las antorchas.",
+    "dato_en": "You explore this river by torchlight.",
     "fotos": [
      "assets/parque/noche-sacred-river.webp",
      "assets/parque/noche-antorcha.webp",
@@ -336,6 +392,8 @@
    {
     "es": "¿Un catamarán solo para tu grupo?",
     "en": "A catamaran just for your group?",
+    "dato_es": "Este catamarán es solo para tu grupo.",
+    "dato_en": "This catamaran is just for your group.",
     "fotos": [
      "assets/parque/catamaran-grupo.webp",
      "assets/parque/catamaran.webp",

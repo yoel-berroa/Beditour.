@@ -67,7 +67,7 @@ def main():
  else:clave,G=guiones.siguiente(usados)
  g=G[clave];l=g['idioma'];spec={'escenas':[dict(e) for e in g['escenas']]}
  est=estilo_pedido()
- if est!='viejo':elegir.vestir(spec,g,elegir.elegir(clave,G,usados) if est=='auto' else est);print('Estilo:',spec['estilo'])
+ if est!='viejo':elegir.vestir(spec,g,elegir.elegir(clave,G,usados) if est=='auto' else est,arg('--comienzo') or elegir.turno(usados));print('Estilo:',spec['estilo'])
  if '--muestra' in sys.argv:
   d=Path(arg('--muestra'));d.mkdir(parents=True,exist_ok=True);a=0
   for e in spec['escenas']:e['dur']=3.2
@@ -99,7 +99,7 @@ def main():
  if r:raise SystemExit('ffmpeg falló')
  os.replace(tmp,mp4);(out/'m.wav').unlink();n=mp4.stat().st_size
  red='\n\n'+('Reserva en Beditours.com o escríbenos por WhatsApp: +1 829 977 2410.' if l=='es' else 'Book at Beditours.com or message us on WhatsApp: +1 829 977 2410.')+'\n'+g['tags']+' #Beditours'
- (out/'ultimo.json').write_text(json.dumps(dict(id=vid,clave=clave,fecha=hoy,archivo=mp4.name,bytes=n,sha256=hashlib.sha256(mp4.read_bytes()).hexdigest(),segundos=round(dur,1),idioma=l,tour=g['tour'],ruta=g['ruta'],estilo=spec.get('estilo','viejo'),fotos=[[e['escena'],r['motivo'],r['foto']] for e in spec['escenas'] for r in e.get('tramos',[])],titulo=g['titulo'],caption=g['caption']+red,claridad=round(nota,2),dice=dicho,oido=oido),ensure_ascii=False,indent=1))
+ (out/'ultimo.json').write_text(json.dumps(dict(id=vid,clave=clave,fecha=hoy,archivo=mp4.name,bytes=n,sha256=hashlib.sha256(mp4.read_bytes()).hexdigest(),segundos=round(dur,1),idioma=l,tour=g['tour'],ruta=g['ruta'],estilo=spec.get('estilo','viejo'),gancho=spec.get('gancho'),fotos=[[e['escena'],r['motivo'],r['foto']] for e in spec['escenas'] for r in e.get('tramos',[])],titulo=g['titulo'],caption=g['caption']+red,claridad=round(nota,2),dice=dicho,oido=oido),ensure_ascii=False,indent=1))
  (out/'historial.json').write_text(json.dumps([*usados,clave],ensure_ascii=False));print(mp4,round(n/1e6,1),'MB',round(dur,1),'s')
  if nota<.78 or not 6<dur<115 or n>19_000_000:raise SystemExit('El video no pasó el control de calidad')
 main()

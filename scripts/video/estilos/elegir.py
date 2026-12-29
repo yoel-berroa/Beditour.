@@ -27,15 +27,18 @@ def presentar(spec,l):
  """Bedi, la cotorra, saluda y dice su nombre al empezar cada video."""
  e=spec['escenas'][0];v=re.sub(r"^(¡Hola!|Hi!|Hello!)\s*",'',e['voz']);v=re.sub(r"^(Soy tu guía de Beditours\.|I'm your (guide from Beditours|Beditours guide)\.)\s*",'',v)
  e['voz']=("¡Hola! Soy Bedi, la cotorra. " if l=='es' else "Hi! I'm Bedi, the parrot. ")+v;spec['saludo']='Soy Bedi' if l=='es' else "I'm Bedi"
-def gancho(spec,g,hoy=None):
- """Los primeros segundos: tres fotos impactantes del tema y una pregunta. Bedi se presenta justo después."""
+def turno(usados):
+ """Prueba de dos comienzos (propietario, 29-dic-2026): dos videos con pregunta y dos con un dato, para que cada idioma pase por los dos."""
+ return ('pregunta','dato')[len(usados)//2%2]
+def gancho(spec,g,hoy=None,tipo='pregunta'):
+ """Los primeros segundos: tres fotos impactantes del tema y una pregunta o un dato. Bedi se presenta justo después."""
  import datetime
  J=json.loads((aqui/'ganchos.json').read_text());hoy=hoy or datetime.date.today();temporada=(1,8)<=(hoy.month,hoy.day)<=(3,27)
  k='ballena' if temporada and any(e['escena']=='ballena' for e in g['escenas']) else g['ruta'] if g['ruta'] in J else '/'
- T=J[k]['textos'];q=T[(sum(map(ord,g['titulo']))+hoy.toordinal()//7)%len(T)];t=q[g['idioma']]
+ T=J[k]['textos'];q=T[(sum(map(ord,g['titulo']))+hoy.toordinal()//7)%len(T)];t=q[('dato_' if tipo=='dato' else '')+g['idioma']];spec['gancho']=tipo
  spec['escenas'].insert(0,dict(escena='gancho',titulo=t,voz=t,foto=q['fotos'][0],fotos=q['fotos'],motivo='gancho',fig=['sol','palma']))
-def vestir(spec,g,estilo):
+def vestir(spec,g,estilo,comienzo='pregunta'):
  """Añade a cada escena sus fotos reales y sus figuras."""
  fotos.vestir(spec['escenas'],g['ruta'])
  for e in spec['escenas']:e['fig']=FIG.get(e['escena'],['sol','palma'])
- spec['estilo']=estilo;presentar(spec,g['idioma']);gancho(spec,g);return spec
+ spec['estilo']=estilo;presentar(spec,g['idioma']);gancho(spec,g,tipo=comienzo);return spec
