@@ -1,9 +1,9 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-29T19:17:00-04:00",
+  "updated_at": "2026-12-29T19:26:50-04:00",
   "rama": "main",
-  "baseline_commit": "912c4997be8dfd170bfc882d6f2338bb967be2a7",
-  "ultimo_avance": "Rama `pruebas` (orden del propietario): figurita y texto juntos en itinerario, listas, precios, reserva y preguntas; `scripts/figuras.py` une cada texto en español con su figurita (repetir al cambiar una ficha y luego build.py). Falta su aprobación.",
+  "baseline_commit": "7bb34b8b4234c665a4530d891be3af6b2227073f",
+  "ultimo_avance": "Rama `pruebas` (orden del propietario): la figurita de Bayahíbe es su faro, en el inicio y en la reserva. Falta confirmar los colores.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
     "barco-privado.html",
@@ -20,9 +20,9 @@
     "de/delfines-funtastic-punta-cana.html",
     "de/delfines-punta-cana.html",
     "de/delfines-royal-excellence-punta-cana.html",
-    "… y 260 más"
+    "… y 259 más"
   ],
-  "cambios": "Rama `pruebas` (órdenes del propietario): tarjetas del inicio con el tamaño de la web real; figuritas propias (`figuras.svg`) de lo que incluye cada excursión… | Rama `pruebas` (orden del propietario): en las excursiones, foto de portada arriba y las demás debajo en un carrusel que se desliza; tocar una la pone grande.… | Rama `pruebas` (orden del propietario): web de pruebas aparte (Worker `beditours-pruebas`, `scripts/pruebas/`), sin reservas, cobros ni estadísticas. Lleva el…",
+  "cambios": "Rama `pruebas` (orden del propietario): figurita y texto juntos en itinerario, listas, precios, reserva y preguntas; `scripts/figuras.py` une cada texto en esp… | Rama `pruebas` (órdenes del propietario): tarjetas del inicio con el tamaño de la web real; figuritas propias (`figuras.svg`) de lo que incluye cada excursión… | Rama `pruebas` (orden del propietario): en las excursiones, foto de portada arriba y las demás debajo en un carrusel que se desliza; tocar una la pone grande.…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"

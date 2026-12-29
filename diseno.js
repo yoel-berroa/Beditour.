@@ -19,7 +19,7 @@
 
  // Figuritas propias (figuras.svg): una por cada cosa que incluye la excursión.
  const EMOJI={'🚐':'bus','⛵':'cat','🏝':'estrella','🏖':'estrella','🍽':'plato','🥤':'vaso','🍹':'copa','🍷':'vino','🧭':'guia','🤿':'snorkel','🐢':'tortuga','🎟':'boleto','☕':'cafe','🚤':'lancha','🛻':'camion','🐴':'caballo','🏁':'buggy','⛑':'casco','💧':'cenote','🏊':'cascada','🐬':'delfin','🦜':'ave','🦭':'foca','🍪':'galleta','🪂':'zip','🎶':'nota','🎉':'fiesta'};
- const figure=k=>{const n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg'),u=document.createElementNS(n,'use');s.setAttribute('viewBox','0 0 48 48');s.setAttribute('aria-hidden','true');s.classList.add('d-fig');u.setAttribute('href','/figuras.svg?v=2#'+k);s.append(u);return s};
+ const figure=k=>{const n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg'),u=document.createElementNS(n,'use');s.setAttribute('viewBox','0 0 48 48');s.setAttribute('aria-hidden','true');s.classList.add('d-fig');u.setAttribute('href','/figuras.svg?v=3#'+k);s.append(u);return s};
  function figures(){
   $$('.bt-inc li').forEach(li=>{const e=$('span[aria-hidden]',li),k=EMOJI[Object.keys(EMOJI).find(x=>e?.textContent.startsWith(x))];if(k)e.replaceWith(figure(k))});
   // Cada texto con data-f (lo pone scripts/figuras.py) lleva su figurita delante; en las tarjetas, solo la figurita.
@@ -55,7 +55,7 @@
   let place='pc',cat='Todas',open=false;
   try{const s=sessionStorage.getItem('d-lugar');if(names[s])place=s}catch{}
   const panel=make('section','d-lugar'),h=make('h2','',W.donde),row=make('div','d-lugares'),tip=make('p');
-  const places=Object.entries(names).map(([k,n])=>{const b=button('',n,()=>{place=k;open=false;try{sessionStorage.setItem('d-lugar',k)}catch{}draw()});b.dataset.k=k;b.prepend(figure({pc:'palmera',bay:'muelle',sd:'monumento'}[k]));row.append(b);return b});
+  const places=Object.entries(names).map(([k,n])=>{const b=button('',n,()=>{place=k;open=false;try{sessionStorage.setItem('d-lugar',k)}catch{}draw()});b.dataset.k=k;b.prepend(figure({pc:'palmera',bay:'faro',sd:'monumento'}[k]));row.append(b);return b});
   panel.append(h,row,tip);
   const review=$('.bt-top-review');(review||box).before(panel);
   $('h2',box).textContent=W.que;

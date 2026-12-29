@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T19:17:00-04:00
+- Fecha: 2026-12-29T19:26:50-04:00
 - Rama: main
-- Último commit base verificado: `912c4997be8dfd170bfc882d6f2338bb967be2a7` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Rama `pruebas` (orden del propietario): figurita y texto juntos en itinerario, listas, precios, reserva y preguntas; `scripts/figuras.py` une cada texto en español con su figurita (repetir al cambiar una ficha y luego build.py). Falta su aprobación.
+- Último commit base verificado: `7bb34b8b4234c665a4530d891be3af6b2227073f` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Rama `pruebas` (orden del propietario): la figurita de Bayahíbe es su faro, en el inicio y en la reserva. Falta confirmar los colores.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 260 más
-- Avances anteriores: Rama `pruebas` (órdenes del propietario): tarjetas del inicio con el tamaño de la web real; figuritas propias (`figuras.svg`) de lo que incluye cada excursión… | Rama `pruebas` (orden del propietario): en las excursiones, foto de portada arriba y las demás debajo en un carrusel que se desliza; tocar una la pone grande.… | Rama `pruebas` (orden del propietario): web de pruebas aparte (Worker `beditours-pruebas`, `scripts/pruebas/`), sin reservas, cobros ni estadísticas. Lleva el…
+- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 259 más
+- Avances anteriores: Rama `pruebas` (orden del propietario): figurita y texto juntos en itinerario, listas, precios, reserva y preguntas; `scripts/figuras.py` une cada texto en esp… | Rama `pruebas` (órdenes del propietario): tarjetas del inicio con el tamaño de la web real; figuritas propias (`figuras.svg`) de lo que incluye cada excursión… | Rama `pruebas` (orden del propietario): en las excursiones, foto de portada arriba y las demás debajo en un carrusel que se desliza; tocar una la pone grande.…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

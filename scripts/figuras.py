@@ -47,7 +47,7 @@ REGLAS=[(re.compile(a,re.I),f) for a,f in [
  (r'playa|piscina natural|isla|canto de la|cayo|costa','estrella'),
  (r'tres ojos','cenote'),(r'catedral|hospital','iglesia'),(r'malec[oó]n','palmera'),
  (r'seguridad|equipo|protocolos','casco'),(r'snack','galleta'),(r'gu[ií]a','guia'),(r'entrada','boleto'),
- (r'desde punta cana|^punta cana','palmera'),(r'desde bayah|^bayah','muelle'),(r'santo domingo|faro|palacio|pante[oó]n|parque col|plaza|alc[aá]zar|damas|zona colonial','monumento'),
+ (r'desde punta cana|^punta cana','palmera'),(r'desde bayah|^bayah','faro'),(r'santo domingo|faro|palacio|pante[oó]n|parque col|plaza|alc[aá]zar|damas|zona colonial','monumento'),
  (r'por mi cuenta','guia'),(r'acompañante','adulto'),(r'actividades|paquete|combo|experiencia|combinar|actividad|visita|desde d[oó]nde','guia'),
  (r'privad','lancha'),(r'incluid|incluy','escudo'),(r'cancel','escudo')]]
 def cual(t):
