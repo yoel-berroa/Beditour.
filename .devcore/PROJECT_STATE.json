@@ -1,14 +1,18 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-29T08:12:43-04:00",
+  "updated_at": "2026-12-29T08:20:36-04:00",
   "rama": "main",
-  "baseline_commit": "80074a3ad60fa03cac4e688c33a6cc5af3a33088",
-  "ultimo_avance": "Redes: foto y video caducan a las 12 horas y no se crean imágenes de fechas pasadas, para que lo atrasado no le quite el turno a lo de hoy. Pruebas privadas con archivos reales: Facebook, Instagram y TikTok correctas; primera historia publicada a las 8:00.",
+  "baseline_commit": "a9282289e2c841e80f5c72ccf9031da0b1b51bce",
+  "ultimo_avance": "Las redes aprenden de sus resultados (orden del propietario): cada semana `bt_social.aprender()` compara cada excursión con lo esperado (vistas y reacciones, visitas a la web desde redes y, con más peso, reservas que dicen venir de redes) y da un factor de 0,7 a 2 que multiplica al interés de búsqueda en fotos, historias y videos. Con pocos datos queda cerca de 1. Arreglada la lectura de resultados de Facebook (Meta cambió los nombres; antes salía siempre vacía) y añadida la de TikTok por Buffer. Falta: reunir unas semanas de datos y revisar a finales de enero si conviene un segundo video.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
-    "supabase/migrations/20261229125000_beditours_redes_sin_atrasados.sql"
+    "scripts/video/demanda.sql",
+    "scripts/video/guiones.py",
+    "supabase/SOCIAL.md",
+    "supabase/functions/tiktok/index.ts",
+    "supabase/migrations/20261229140000_beditours_redes_aprende.sql"
   ],
-  "cambios": "Almacén de redes sin fallos de subida: freno en 250 MB (decidido por el propietario) del 1 GB gratis; el archivo se comprueba entero al guardarlo; tres intento… | Guía del día publicada desde la cola: Buggy en Punta Cana: ¿Playa Macao, Buggy VIP o Polaris? (/guia-buggy-o-polaris-en-punta-cana). Búsqueda elegida: dune bug… | Redes, plan diario (orden del propietario): cada día una historia a las 8:00, una foto a las 12:30, un video a las 19:30 y otra historia a las 20:30. Historias…",
+  "cambios": "Redes: foto y video caducan a las 12 horas y no se crean imágenes de fechas pasadas, para que lo atrasado no le quite el turno a lo de hoy. Pruebas privadas co… | Almacén de redes sin fallos de subida: freno en 250 MB (decidido por el propietario) del 1 GB gratis; el archivo se comprueba entero al guardarlo; tres intento… | Guía del día publicada desde la cola: Buggy en Punta Cana: ¿Playa Macao, Buggy VIP o Polaris? (/guia-buggy-o-polaris-en-punta-cana). Búsqueda elegida: dune bug…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"

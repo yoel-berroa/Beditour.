@@ -40,6 +40,11 @@ El motor creativo está integrado en el mismo ciclo Supabase Cron. Ocho temas ed
 - Temas: `demanda(tema)` da un nivel de 1 a 5 y `tema_del_dia` lo multiplica por los días sin salir. La segunda historia acompaña al video de esa noche. Los videos los elige `scripts/video/guiones.py` (`siguiente`) con `demanda.json`; se renueva con `scripts/video/demanda.sql`.
 - Telegram: `beditour_social_whatsapp` entrega las dos historias a su hora y el video desde las 8:00. `failures()` y `tiktok_seguir()` avisan de lo que no salió, con hora y red.
 
+## Aprendizaje (29/12/2026)
+- `resultados(desde, hasta)`: última medida de cada foto y video en Facebook, Instagram y TikTok. `aprender()` corre sola en el primer turno de cada semana y guarda en `aprendizaje` piezas, redes, visitas, reservas y `factor` (0,7 a 2). Mezcla con 6 piezas neutras para que un golpe de suerte no mande. Visitas: `bt_growth.hits` canal social. Reservas: `found_via` Facebook, Instagram o TikTok, sin canceladas ni pruebas; las pagadas pesan el doble.
+- Lo usan `tema_del_dia` (fotos e historias) y `prioridad` en `scripts/video/demanda.json` (videos, cada lunes con la tarea de guías). Ese número junta búsquedas y resultados: no publicar aparte vistas, visitas ni reservas, el repositorio es público.
+- Facebook: `facebookMetrics` prueba cada medida por separado; con `input.medir` (QA) enseña qué nombres acepta Meta.
+
 ## Almacén (29/12/2026; sustituye los topes anteriores de 150/200 MB)
 - Bucket privado `beditours-originals`: freno en 250 MB (decidido por el propietario), 300 con los archivos que él suba, aviso a 200 MB (`bt_social.almacen_revisar`, en cada turno). Plan gratis de Supabase: 1 GB guardado y 5 GB de transferencia al mes; un video diario gasta unos 2 a 3,5 GB.
 - `beditour_social_cleanup`: borra 2 horas después de publicar. Espera si queda una red pendiente o en revisión (8 días) o TikTok sin entregar (3 días si falló). También quita restos de más de un día sin registro.

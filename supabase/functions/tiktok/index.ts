@@ -59,6 +59,11 @@ async function trabajar(ticket:string){
    const p=await leer(c.post);post=c.post;
    return void await fin(p?.status==="sent"?"publicado":p?.status==="error"?"error":"enviado",{paso:"tiktok",motivo:limpio(p?.error?.message)},{enlace:p?.externalLink});
   }
+  if(c.tipo==="medir"){
+   const l=(await gql("query($i:PostInput!){post(input:$i){metrics{name type value}}}",{i:{id:c.post}},"medidas")).post?.metrics||[],m:any={};
+   for(const y of l){const t=(y.type+" "+y.name).toLowerCase(),k=/view|play/.test(t)?"views":/like|reaction/.test(t)?"likes":/comment/.test(t)?"comments":/share|repost/.test(t)?"shares":"";if(k&&m[k]==null&&y.value>=0)m[k]=Math.round(y.value)}
+   return void await fin("medido",m);
+  }
   const x=await canal();if(x.tiktok.length!==1)throw new Fallo("canal",0,String(x.tiktok.length));
   const k=x.tiktok[0];if(c.canal&&c.canal!==k.id)throw new Fallo("canal",0,"otra cuenta");
   const muestra=c.tipo==="prueba"&&!c.path;if(muestra)c.path="00000000-0000-4000-8000-000000000000.jpg"; // prueba sin archivo: tarjeta pública de la web

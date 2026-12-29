@@ -122,13 +122,17 @@ def palabras(s):
 def demanda():
  try:return [(palabras(q),float(n)) for q,n in json.loads((aqui/'demanda.json').read_text())['frases'].items()]
  except (OSError,ValueError,KeyError):return []
+def prioridad():
+ try:return json.loads((aqui/'demanda.json').read_text()).get('prioridad') or {}
+ except (OSError,ValueError):return {}
 def base(clave):return re.sub(r'-(es|en)$','',clave)
 def interes(clave,g,D=None):
  """Cuánto se busca el tema de este video: la mejor frase que contesta por completo y, con menos peso, la excursión de la que habla."""
  D=demanda() if D is None else D
  tema=palabras(base(clave).replace('-',' ')+' '+g['titulo']);tour=palabras(g['tour']+' '+g['ruta'].replace('-',' '))
  exacta=max((n for q,n in D if q and q<=tema|tour and q&tema),default=0);general=max((n for q,n in D if q and q<=tour),default=0)
- if g['tour']=='General':general=exacta # guías de Punta Cana: su tema es todo el video
+ general=prioridad().get(g['ruta'] if g['tour']=='General' else g['tour'],general) # búsquedas x resultados de las redes
+ if g['tour']=='General' and g['ruta'] not in prioridad():general=exacta # guías de Punta Cana: su tema es todo el video
  # Una pregunta suelta de una excursión muy buscada no pasa por delante del video de esa excursión.
  return round(exacta+.5*general+(.6 if g['tipo']!='pregunta' else 0),3)
 def siguiente(usados):

@@ -318,5 +318,5 @@ aviso-redes.py · aviso-redes.sql · avisos-rafaga.mjs · botones.py · busqueda
 - **bt_devcore**: snapshot
 - **bt_growth**: attribution, checkpoints, config, form_steps, google_keywords, gsc_links, hits, index_history, keywords, log, observations, pages, readings, rival_gaps, rival_reports, rivals, runs, sessions, tasks, usage
 - **bt_notify**: booking_checks, checkins, consents, disputes, guide_pulls, guide_reports, payer_checks, private_intents, rate_notices, reviews
-- **bt_social**: audit, config, connections, creative_jobs, delivery_claims, drafts, editorial_config, editorial_topics, media, metrics, post_attribution, post_metrics, research_snapshots, runs, telegram_intents, tiktok_config, tiktok_posts, youtube_links, youtube_videos
+- **bt_social**: aprendizaje, audit, config, connections, creative_jobs, delivery_claims, drafts, editorial_config, editorial_topics, media, metrics, post_attribution, post_metrics, research_snapshots, runs, telegram_intents, tiktok_config, tiktok_posts, youtube_links, youtube_videos
 - **public**: beditour_balances
