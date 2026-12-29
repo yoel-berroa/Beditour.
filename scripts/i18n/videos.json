@@ -36,6 +36,21 @@
     "subido": "2026-12-27T23:12:00-04:00",
     "dura": "PT3M11S"
    }
+  },
+  "santo-domingo": {
+   "en": {
+    "id": "",
+    "lugar": "Punta Cana",
+    "portada": "assets/santo-domingo/video-punta-cana-en.webp",
+    "subido": "",
+    "dura": "PT2M41S",
+    "textos": {
+     "reproducir": "Play the video: Santo Domingo from {lugar}, step by step",
+     "alt": "Alcázar de Colón in Santo Domingo, with Bedi, the Beditours parrot",
+     "nombre": "Santo Domingo from {lugar}: the full excursion, step by step",
+     "cuenta": "Bedi, the Beditours parrot, explains the Santo Domingo excursion from {lugar}: hotel pickup, Los Tres Ojos, Columbus Lighthouse, National Palace, Malecón, lunch, Colonial Zone, souvenir shops, return, what is included and what to bring."
+    }
+   }
   }
  }
 }

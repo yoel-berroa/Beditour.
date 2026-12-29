@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T17:01:24-04:00
+- Fecha: 2026-12-29T17:08:16-04:00
 - Rama: main
-- Último commit base verificado: `bb7751bf154b4a0394dc907fb09d1e0caa10a490` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Santo Domingo desde Punta Cana: video explicativo en inglés hecho (guion `ciudad_punta_cana_en`), mismos datos y escenas que el español; 23 de 28 frases exactas en la comprobación de voz y el resto se entiende. En la rama `videos-youtube`, con portada y subtítulos; espera el visto bueno del propietario para subirlo y ponerlo en `/en/santo-domingo`.
+- Último commit base verificado: `3fdb40f542be52668016c7fe41dc90edda549d1a` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Santo Domingo desde Punta Cana: video explicativo en inglés hecho (guion `ciudad_punta_cana_en`), mismos datos y escenas que el español; 23 de 28 frases exactas en la comprobación de voz y el resto se entiende. En la rama `videos-youtube`, con portada y subtítulos; aprobado por el propietario; se sube el 1 de enero y va en `/en/santo-domingo`.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, assets/santo-domingo/video-punta-cana-en.webp
+- Archivos modificados: .devcore/CHANGELOG.md, scripts/i18n/build.py, scripts/i18n/videos.json, scripts/video/explicativos/PENDIENTES.md
 - Avances anteriores: Comentarios: el largo del enlace se comprueba aparte (límite de Postgres). | Redes, tres mejoras (orden del propietario): aviso por Telegram de comentarios nuevos en Instagram, Facebook y TikTok con enlace (`beditour_social_comments`; e… | Redes (orden del propietario): un archivo se borra solo cuando salió en todas las redes programadas (`bt_social.borrable`); si falta una, falló o es dudoso, se…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.

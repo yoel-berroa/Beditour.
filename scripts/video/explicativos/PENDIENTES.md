@@ -12,6 +12,7 @@ Orden del propietario, 28-dic-2026: crear los de todas las excursiones que falta
    - [ ] Santo Domingo · `isla-catalina-desde-santo-domingo` — hecho, en la rama `videos-youtube` (`Isla-Catalina-desde-Santo-Domingo.mp4`), clave `catalina-santo-domingo-es`; aprobado por el propietario el 28-dic; subida programada
 3. Santo Domingo
    - [ ] Punta Cana · `santo-domingo` — hecho, en la rama `videos-youtube` (`Santo-Domingo-desde-Punta-Cana.mp4`), clave `ciudad-punta-cana-es`; aprobado por el propietario el 28-dic; subida programada
+   - [ ] Punta Cana, en inglés · `en/santo-domingo` — hecho y aprobado el 29-dic; clave `ciudad-punta-cana-en`; subida programada para el 1-ene. Al subirlo: `id` y `subido` en `scripts/i18n/videos.json` (página `santo-domingo`) y `python3 scripts/i18n/build.py`
    - [ ] Bayahíbe · `santo-domingo-desde-bayahibe` — hecho, en la rama `videos-youtube` (`Santo-Domingo-desde-Bayahibe.mp4`), clave `ciudad-bayahibe-es`; aprobado por el propietario el 28-dic; subida programada
 4. Samaná (explicar qué cambia en temporada de ballenas, con lo que diga su ficha)
    - [ ] Punta Cana · `samana` — hecho, en la rama `videos-youtube` (`Samana-desde-Punta-Cana.mp4`), clave `samana-punta-cana-es`; aprobado por el propietario el 28-dic; subida programada
