@@ -19,7 +19,7 @@ async function rpc(ticket:string,action:string,result:object={}){
 }
 async function graph(path:string,params:Record<string,string>,token:string){
  // Only fixed Graph endpoints and validated numeric IDs; no arbitrary URL input.
- if(!/^\/(?:me|debug_token|\d{5,30}(?:_\d{5,30})?)(?:\/(?:insights|content_publishing_limit|media|feed|photos|media_publish))?$/.test(path))throw Error("route");
+ if(!/^\/(?:me|debug_token|\d{5,30}(?:_\d{5,30})?)(?:\/(?:insights|video_insights|content_publishing_limit|media|feed|photos|media_publish))?$/.test(path))throw Error("route");
  const u=new URL(ROOT+path);for(const [k,v] of Object.entries(params))u.searchParams.set(k,v);
  const r=await fetch(u,{headers:{Authorization:"Bearer "+token},redirect:"error",signal:AbortSignal.timeout(9000)});
  let d;try{d=await r.json()}catch{throw new GraphError(r.status,null)}
@@ -211,6 +211,23 @@ async function createNext(ticket:string){
   return {status:"review",format:j.format};
  }
 }
+// Resultados de una publicación de Facebook. Cada medida va por separado: Meta retira nombres cada año y uno viejo no debe tumbar las demás.
+const FB_POST:[string,string][]=[["views","post_media_view"],["reach","post_total_media_view_unique"],["likes","post_reactions_by_type_total"]];
+const FB_VIDEO:[string,string][]=[["views","fb_reels_total_plays"],["views","blue_reels_play_count"],["views","post_video_views"],["reach","post_total_media_view_unique"],["reach","post_impressions_unique"],["likes","post_video_likes_by_reaction_type"]];
+async function facebookMetrics(pid:string,token:string,detalle?:any[]){
+ const m:any={},video=!pid.includes("_");
+ for(const [k,metric] of video?FB_VIDEO:FB_POST){
+  if(m[k]!=null&&!detalle)continue;
+  try{const z=await graph("/"+pid+(video?"/video_insights":"/insights"),{metric,...(video?{}:{period:"lifetime"})},token),v=z.data?.[0]?.values?.[0]?.value??z.data?.[0]?.total_value?.value;
+   const n=v&&typeof v==="object"?Object.values(v).reduce((a:number,b:any)=>a+(num(b)||0),0):num(v);detalle?.push({metric,n,data:(z.data||[]).length});if(m[k]==null&&n!=null)m[k]=n;
+  }catch(e){detalle?.push({metric,...safeErr(e)})}
+ }
+ for(const [k,fields] of [["shares","shares"],["comments","comments.limit(0).summary(true)"],["likes","reactions.limit(0).summary(true)"],["views","views"]]){
+  if(m[k]!=null&&!detalle||video&&k==="shares"||!video&&k==="views")continue;
+  try{const z=await graph("/"+pid,{fields},token),n=k==="shares"?num(z.shares?.count)??0:k==="views"?num(z.views):num((k==="likes"?z.reactions:z.comments)?.summary?.total_count);detalle?.push({fields,n});if(m[k]==null&&n!=null)m[k]=n}catch(e){detalle?.push({fields,...safeErr(e)})}
+ }
+ return m;
+}
 async function collectPostInsights(ticket:string){
  const targets=await editorialRPC(ticket,"metric_targets");const token=env("META_PAGE_ACCESS_TOKEN");
  if(!Array.isArray(targets)||!token)return;
@@ -219,8 +236,7 @@ async function collectPostInsights(ticket:string){
   const m:any={id:d.id,availability:"unavailable"};
   try{
    if(d.platform==="facebook"){
-    const z=await graph("/"+d.provider_id,{fields:"reactions.summary(true),comments.summary(true),shares"},token);
-    m.likes=num(z.reactions?.summary?.total_count);m.comments=num(z.comments?.summary?.total_count);m.shares=num(z.shares?.count);
+    Object.assign(m,await facebookMetrics(d.provider_id,token));
    }else if(d.platform==="instagram"){
     for(const metrics of ["reach,views,total_interactions","likes,comments,shares,saved"]){
      try{const z=await graph("/"+d.provider_id+"/insights",{metric:metrics},token);
@@ -456,10 +472,10 @@ Deno.serve(async (req:Request)=>{
   const solo=input.solo===true; // turno a su hora: publica y no se entretiene en crear
   const qaCycle=input.qa!==true&&input.renderOnly!==true&&!solo?await dueQA(ticket):null;
   const connections=(claim.probe||input.qa===true||qaCycle)?await readProbe():[];
-  const tests=input.qa===true?(Array.isArray(input.copy)?await Promise.all(input.copy.slice(0,6).map(async(x:any)=>({test:"copyable_text",status:await sendCopyable(String(x.caption||""),String(x.title||"").slice(0,200)||undefined)?"passed":"failed"}))):input.button===true?await buttonTests(connections):typeof input.real==="string"?await realTests(input.real):input.creativeQa===true?await creativePrivateTests(connections,input.format,input.sample===true):await privateTests(connections)):qaCycle==="legacy"?await privateTests(connections):qaCycle?await creativePrivateTests(connections,qaCycle):[];
+  const tests=input.qa===true?(Array.isArray(input.copy)?await Promise.all(input.copy.slice(0,6).map(async(x:any)=>({test:"copyable_text",status:await sendCopyable(String(x.caption||""),String(x.title||"").slice(0,200)||undefined)?"passed":"failed"}))):input.button===true?await buttonTests(connections):typeof input.real==="string"?await realTests(input.real):Array.isArray(input.medir)?await Promise.all(input.medir.slice(0,3).filter(providerID).map(async(x:string)=>{const detalle:any[]=[];return {test:"medir",status:"passed",id:x,m:await facebookMetrics(x,env("META_PAGE_ACCESS_TOKEN"),detalle),detalle}})):input.creativeQa===true?await creativePrivateTests(connections,input.format,input.sample===true):await privateTests(connections)):qaCycle==="legacy"?await privateTests(connections):qaCycle?await creativePrivateTests(connections,qaCycle):[];
   // Antes de crear, para liberar espacio.
   const purged=input.qa===true||solo?0:await cleanupPublished(ticket);
-  let creative:any={status:"idle"};if(input.qa!==true&&!qaCycle&&!solo){try{await editorialRPC(ticket,"research");creative=await animatedVideo(ticket);if(creative.status==="idle")creative=await createNext(ticket);if(claim.probe)await collectPostInsights(ticket)}catch{creative={status:"review"}}}
+  let creative:any={status:"idle"};if(input.qa!==true&&!qaCycle&&!solo){try{await editorialRPC(ticket,"research");creative=await animatedVideo(ticket);if(creative.status==="idle")creative=await createNext(ticket);await collectPostInsights(ticket)}catch{creative={status:"review"}}}
   const delivery=input.qa===true||input.renderOnly===true||qaCycle?[]:await publishDue(ticket);
   // Los fallos los avisa bt_social.failure_notice, con la hora y la red.
   const whatsapp=input.qa===true||input.renderOnly===true||qaCycle?"idle":await enviarWhatsApp(ticket);

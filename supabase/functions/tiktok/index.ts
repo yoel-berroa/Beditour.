@@ -50,7 +50,10 @@ async function trabajar(ticket:string){
    // Solo lectura: canales conectados y nombres de los campos de Buffer.
    const t="name inputFields{name type{name kind ofType{name kind ofType{name}}}} enumValues{name} fields{name}";
    const x=await canal(),s=await gql(`query{a:__type(name:"CreatePostInput"){${t}} b:__type(name:"ShareMode"){${t}} c:__type(name:"PostInput"){${t}} d:__type(name:"Post"){${t}} e:__type(name:"PostStatus"){${t}} f:__type(name:"TikTokPostMetadataInput"){${t}} g:__type(name:"ChannelsInput"){${t}} h:__type(name:"AssetsInput"){${t}} i:__type(name:"Channel"){${t}}}`,{},"esquema").catch(e=>({error:e.motivo}));
-   return void await fin("listo",{canales:x.todos,esquema:s});
+   const T="fields{name type{name kind ofType{name kind ofType{name kind ofType{name}}}}}",dentro=(y:any):string=>y?.ofType?dentro(y.ofType):y?.name||"";
+   const po=await gql(`query{__type(name:"Post"){${T}}}`,{},"esquema").catch(()=>null),mt=dentro((po?.__type?.fields||[]).find((f:any)=>f.name==="metrics")?.type);
+   const medidas=/^\w+$/.test(mt)?await gql(`query{__type(name:"${mt}"){name kind possibleTypes{name} enumValues{name} ${T}}}`,{},"esquema").catch(e=>({error:e.motivo})):null;
+   return void await fin("listo",{canales:x.todos,esquema:s,medidas});
   }
   if(c.tipo==="revisar"){
    const p=await leer(c.post);post=c.post;
