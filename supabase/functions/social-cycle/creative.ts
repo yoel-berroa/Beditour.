@@ -62,7 +62,7 @@ function shade(r:Raster,from:number,to:number,a0:number,a1:number){for(let y=fro
 // Tarjetas ya compuestas en scripts/social/photos.py: foto ENTERA en el marco de su estilo, marca, Bedi y franja libre para el texto.
 export const tarjetas=new WeakSet<Uint8Array>();
 // Publicación con foto real completa, sin recortes (decisión del propietario). Sin precios.
-function photoDesign(r:Raster,a:Uint8Array,design:Design,photo:Uint8Array,vertical:boolean,slide:number,story=false){
+function photoDesign(r:Raster,a:Uint8Array,design:Design,photo:Uint8Array,vertical:boolean,slide:number){
  const W=r.width,H=r.height,es=design.language==="es";
  // La composición se define a 720 px de ancho y se escala. La franja del texto empieza en top; en vertical deja libre lo que tapa la interfaz de las redes.
  const k=W/720,z=(v:number)=>Math.round(v*k),top=z(vertical?693:573),d=photoDecode(photo),lista=tarjetas.has(photo);
@@ -79,9 +79,9 @@ function photoDesign(r:Raster,a:Uint8Array,design:Design,photo:Uint8Array,vertic
  // Bedi está a la derecha de la franja: el resto del texto no pasa de ahí.
  const line=design.tips[slide%design.tips.length];
  y=fitText(r,a,line,z(40),y,z(470),2,z(28),"regular",C.white)+z(20);
- const cta=story?es?"Toca el enlace y reserva":"Tap the link to book":es?"Reserva en beditours.com":"Book at beditours.com",cw=Math.round(measure(cta,z(28),"bold"))+z(48);
+ const cta=es?"Reserva en beditours.com":"Book at beditours.com",cw=Math.round(measure(cta,z(28),"bold"))+z(48);
  rounded(r,z(40),y,cw,z(62),z(18),C.gold);write(r,a,cta,z(64),y+z(41),z(28),"bold",C.ink);
- if(!story&&y+z(112)<H)write(r,a,"WhatsApp +1 829 977 2410",z(42),y+z(100),z(25),"regular",C.mint);
+ if(y+z(112)<H)write(r,a,"WhatsApp +1 829 977 2410",z(42),y+z(100),z(25),"regular",C.mint);
 }
 export async function renderDesign(design:Design,vertical=false,photo?:Uint8Array,slide=0):Promise<Raster>{
  // El video queda en 720x1280 (H.264 sin compresión); la publicación con foto sale en 1080x1350.
@@ -105,8 +105,8 @@ export async function renderDesign(design:Design,vertical=false,photo?:Uint8Arra
  return r;
 }
 export async function makeGraphic(design:Design,photo?:Uint8Array){const r=await renderDesign(design,false,photo);return new Uint8Array(encode(r,photo?90:83).data)}
-// Historia de Instagram: 1080x1920 con la franja de abajo libre para el sticker de enlace.
+// Historia de Instagram y Facebook, y estado de WhatsApp: 1080x1920.
 export async function makeStory(design:Design,photo?:Uint8Array){
  if(!photo)return new Uint8Array(encode(await renderDesign(design,true),88).data);
- const r=canvas(1080,1920);photoDesign(r,await getAtlas(),design,photo,true,0,true);return new Uint8Array(encode(r,88).data);
+ const r=canvas(1080,1920);photoDesign(r,await getAtlas(),design,photo,true,0);return new Uint8Array(encode(r,88).data);
 }

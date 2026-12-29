@@ -23,6 +23,8 @@ try:
  run(B+'/pg_ctl','-D',D+'/d','-o',f"-k {D} -c listen_addresses=''",'-w','-l',D+'/log','start')
  try:
   m=(R/'supabase/migrations/20261227170000_beditours_aviso_publicacion_fallida.sql').read_text().split('do $patch$')[0]
+  n=(R/'supabase/migrations/20261229113000_beditours_plan_diario.sql').read_text();f=lambda x:re.search(r'create (?:or replace )?function bt_social\.'+x+r'\(.*?\$f\$;',n,re.S).group(0)
+  m+='alter table bt_social.drafts add clase text;create table bt_social.tiktok_config(activo bool);insert into bt_social.tiktok_config values(true);'+'\n'.join(map(f,('hora','pieza','failures','failure_text')))
   r=subprocess.run([*pre,B+'/psql','-h',D,'-U','postgres','-v','ON_ERROR_STOP=1','-q'],input=base+m+(R/'tests/aviso-redes.sql').read_text(),cwd='/tmp',capture_output=True,text=True)
   assert r.returncode==0 and 'AVISO_REDES_OK' in r.stderr,r.stderr[-900:]
  finally:run(B+'/pg_ctl','-D',D+'/d','-m','immediate','stop')

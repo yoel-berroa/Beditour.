@@ -34,5 +34,11 @@ El motor creativo está integrado en el mismo ciclo Supabase Cron. Ocho temas ed
 
 - Las pruebas privadas se renuevan en el mismo ciclo horario antes de los 30 días de vigencia. Un ciclo de QA es exclusivamente privado; los formatos generados requieren sus propias pruebas vigentes.
 
+## Plan diario (29/12/2026; sustituye los horarios anteriores)
+- `bt_social.hora(clase)`: historia1 8:00, foto 12:30, video 19:30, historia2 20:30 (RD). `drafts.clase` dice qué es cada publicación; el límite de 12 horas entre dos iguales va por clase.
+- `beditours-social` corre cada 10 minutos (`*/10 * * * *`). `dispatch()`: si hay algo a su hora, turno `solo` (publica y envía el estado de WhatsApp); si no, un turno por hora prepara lo siguiente; el resto no hace nada.
+- Temas: `demanda(tema)` da un nivel de 1 a 5 y `tema_del_dia` lo multiplica por los días sin salir. La segunda historia acompaña al video de esa noche. Los videos los elige `scripts/video/guiones.py` (`siguiente`) con `demanda.json`; se renueva con `scripts/video/demanda.sql`.
+- Telegram: `beditour_social_whatsapp` entrega las dos historias a su hora y el video desde las 8:00. `failures()` y `tiktok_seguir()` avisan de lo que no salió, con hora y red.
+
 ## TikTok por Buffer
 TikTok no aprueba programas que solo suben a cuentas propias; se publica con la cuenta gratuita de Buffer del propietario (canal `bedi.tours`). `bt_social.tiktok_enviar(media)` envía un video; `tiktok_consulta()` solo mira la conexión. El estado `revisar` no se repite solo. Se declara como contenido promocional propio, como pide TikTok. En Buffer no se conectan Instagram, Facebook ni YouTube, para no duplicar.

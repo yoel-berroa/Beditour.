@@ -9,7 +9,7 @@ globalThis.fetch=async(url,o={})=>{const u=String(url),b=typeof o.body==="string
  if(u.includes("/object/sign/beditours-originals/")&&o.method==="POST")return Response.json({signedURL:"/object/sign/beditours-originals/x?token=1"});
  if(u.includes("/storage/v1/"))return storage?new Response(new Uint8Array(10)):new Response("",{status:500});
  if(u.includes("api.telegram.org")){tg.push([u,o.body]);return Response.json({ok:true})}
- if(u.includes("graph.facebook.com")){if(o.method==="POST"){const p=Object.fromEntries(o.body);writes.push([u.split("/").pop(),p]);if(reject&&p.call_to_action)return Response.json({error:{code:reject[1]}},{status:reject[0]});return Response.json({id:"182920031572904_12345"})}
+ if(u.includes("graph.facebook.com")){if(o.method==="POST"){const p=Object.fromEntries(o.body);writes.push([u.split("/").pop(),p]);if(reject&&p.call_to_action)return Response.json({error:{code:reject[1]}},{status:reject[0]});return Response.json({id:/\/photos$|\/media$/.test(u)&&!p.caption?"12345678":"182920031572904_12345",post_id:"182920031572904_12345"})}
   const id=new URL(u).pathname.split("/").pop();return Response.json({id,status_code:"FINISHED"})}
  if(u.includes("/rpc/"))return Response.json(null);
  if(u.endsWith("cola.json"))return new Response("",{status:404});
@@ -30,4 +30,8 @@ await run({...ig,caption:"Hola\n\nReserva en Beditours.com\n#Samana #Beditours"}
 await run({...ig,language:"en",caption:"Hi"});assert.equal(writes[0][1].caption,"Hi\n\n👉 To book, visit our profile and tap the link to our website.");
 await run({...ig,caption:"a".repeat(2190)});assert.equal(writes[0][1].caption.length,2190);
 await run({...ig,container_id:"1234567"});assert.equal(saves.at(-1).state,"published");assert.equal(tg.length,0);
+// Historias: Facebook sube la foto sin publicar y la convierte en historia; Instagram usa STORIES y sale en el mismo turno.
+const h={...fb,clase:"historia1",origin:"generated_graphic"};
+await run(h);assert.deepEqual(writes.map(w=>w[0]),["photos","photo_stories"]);assert.equal(writes[0][1].published,"false");assert.equal(saves.at(-1).state,"published");
+await run({...h,platform:"instagram",container_id:null});assert.deepEqual(writes.map(w=>w[0]),["media","media_publish"]);assert.equal(writes[0][1].media_type,"STORIES");assert.deepEqual(saves.map(x=>x.state),["processing","published"]);
 console.log("Botón de Facebook y perfil de Instagram correctos");

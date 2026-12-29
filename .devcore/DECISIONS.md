@@ -90,3 +90,6 @@ Primero se entra por los huecos (búsquedas concretas) y solo se compite de fren
 ## Guías y videos, una sola biblioteca (propietario, 27/12/2026)
 La web es la biblioteca de guías y videos; si una guía necesita más contenido, se investiga en fuentes oficiales. Los videos no dicen precios. Las guías publicadas siguen solas los precios de las fichas (`scripts/guias/precios.json`, `precios-guias.yml`). Cada guía tiene su video (`scripts/video/guias.json`); las nuevas lo traen en la cola.
 - 28-dic-2026 · Delfines: se cobra por estatura (menos de 1 m gratis en Funtastic), no por edad; los precios de Beditours no siguen los de la web del parque. Las reglas de participación sí son las oficiales del parque.
+
+## Redes, plan diario (propietario, 29/12/2026)
+Sustituye a lunes/miércoles/viernes. Hora RD: historia 8:00, foto 12:30, video 19:30, historia 20:30. Un mes con un video al día y después se valora dos. Primero los temas más buscados en Google y Bing. Por Telegram solo lo que él sube a su estado de WhatsApp y el aviso de cada publicación que no sale, con la hora y la red. YouTube no entra hasta terminar los videos explicativos (salidas e idiomas).

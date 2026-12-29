@@ -69,18 +69,18 @@ async function uploadFixture(path:string,b64:string,mime:string){
  return env("SUPABASE_URL")+"/storage/v1"+sign.signedURL;
 }
 async function graphWrite(path:string,params:Record<string,string>,token:string,method="POST"){
- if(!(/^\/\d{5,30}(?:\/(?:photos|videos|media|feed|media_publish))?$/.test(path)||method==="DELETE"&&/^\/\d{5,30}_\d{5,30}$/.test(path)))throw Error("route");
+ if(!(/^\/\d{5,30}(?:\/(?:photos|photo_stories|videos|media|feed|media_publish))?$/.test(path)||method==="DELETE"&&/^\/\d{5,30}_\d{5,30}$/.test(path)))throw Error("route");
  const u=ROOT+path;
  const r=await fetch(u,{method,headers:{Authorization:"Bearer "+token,"Content-Type":"application/x-www-form-urlencoded"},body:method==="DELETE"?undefined:new URLSearchParams(params),redirect:"error",signal:AbortSignal.timeout(path.endsWith("/videos")?45000:12000)});
  let d;try{d=await r.json()}catch{throw new GraphError(r.status,null)}
  if(!r.ok||d?.error)throw new GraphError(r.status,d?.error);return d;
 }
-async function checkContainer(cid:string,token:string){
- for(let i=0;i<15;i++){
+async function checkContainer(cid:string,token:string,veces=15){
+ for(let i=0;i<veces;i++){
    const a=await graph("/"+cid,{fields:"status_code"},token);
    if(a.status_code==="FINISHED")return "finished";
    if(["ERROR","EXPIRED","PUBLISHED"].includes(a.status_code))return "not_ready";
-   if(i<14)await new Promise(r=>setTimeout(r,2500));
+   if(i<veces-1)await new Promise(r=>setTimeout(r,2500));
  }
  return "processing";
 }
@@ -150,6 +150,7 @@ async function dueQA(ticket:string){
  return null;
 }
 async function generate(format:string,design:any,photo?:Uint8Array,second?:Uint8Array,track=0){
+ if(format==="story")return makeStory(design,photo);
  return format==="reel"?makeReel([await renderDesign(design,true,photo,0),await renderDesign(design,true,second||photo,1)],3,track):await makeGraphic(design,photo);
 }
 // Tarjetas propias publicadas en la web (assets/social/<tema>-1..3-p.jpg para publicación y -v.jpg para vertical). Rotan según el borrador.
@@ -172,7 +173,7 @@ async function createNext(ticket:string){
    if(r.ok){const b=new Uint8Array(await r.arrayBuffer());if(b.length<=6000000)photo=b}
   }catch{}
   let first=photo,second:Uint8Array|undefined;
-  if(!photo){first=await sitePhoto(j.topic||"",j.key,0,j.format==="reel");if(j.format==="reel")second=await sitePhoto(j.topic||"",j.key,1,true)}
+  if(!photo){first=await sitePhoto(j.topic||"",j.key,0,j.format!=="graphic");if(j.format==="reel")second=await sitePhoto(j.topic||"",j.key,1,true)}
   const track=[...String(j.key)].reduce((t,c)=>t+c.charCodeAt(0),0);
   let bytes:Uint8Array;try{bytes=await generate(j.format,j.design,first,second,track);photoUsed=!!photo;siteUsed=!photo&&!!first}catch{bytes=await generate(j.format,j.design,undefined,undefined,track)}
   if(!/^[0-9a-f-]{36}\.(jpg|mp4)$/.test(j.path)||bytes.length>8000000)throw Error("invalid_asset");
@@ -180,11 +181,9 @@ async function createNext(ticket:string){
   await storage("/object/"+bucket+"/"+j.path,"POST",bytes,mime);uploaded=true;
   const done=await editorialRPC(ticket,"complete",{key:j.key,bytes:bytes.length,photo_used:photoUsed,site_photo:siteUsed});
   if(!done?.ok)throw Error("creative_registration");
-  const sent=await sendToOwner(bytes,j.format==="reel",typeof done.caption==="string"?done.caption:"");
-  // Anota la entrega para poder borrar el archivo después.
+  // Lo diario llega al propietario por enviarWhatsApp, el día que toca. Aquí solo lo que pidió a mano desde el bot.
+  const sent=String(j.key).startsWith("manual:")&&await sendToOwner(bytes,j.format==="reel",typeof done.caption==="string"?done.caption:"","🎨 Lo que pediste crear. La descripción va abajo, lista para copiar.");
   if(sent)try{await cleanupRPC(ticket,{p_action:"sent",p_path:j.path})}catch{}
-  // Una historia por día de fotos, con la misma imagen en vertical.
-  if(j.format==="graphic")await sendStory(j.design,photo||await sitePhoto(j.topic||"",j.key,0,true),String(done.route||""));
   return {status:"ready",format:j.format,origin:done.origin,bytes:done.bytes,sent};
  }catch(e){
   // El motivo llega al propietario por Telegram (bt_social.failure_reason).
@@ -221,7 +220,7 @@ async function creativePrivateTests(connections:any[],format:string,sample=false
  const run=async(kind:string)=>{
   const path="qa-"+crypto.randomUUID()+(kind==="reel"?".mp4":".jpg");let url="";
   try{
-   const photo=await sitePhoto("saona","qa",0,kind==="reel");
+   const photo=await sitePhoto("saona","qa",0,kind!=="graphic");
    results.push({test:"creative_site_photo",status:photo?"passed":"failed"});
    const bytes=await generate(kind,design,photo,kind==="reel"?await sitePhoto("saona","qa",1,true):undefined);paths.push(path);
    await storage("/object/"+bucket+"/"+path,"POST",bytes,kind==="reel"?"video/mp4":"image/jpeg");
@@ -229,7 +228,6 @@ async function creativePrivateTests(connections:any[],format:string,sample=false
    if(typeof sign.signedURL!=="string"||!sign.signedURL.startsWith("/object/sign/"+bucket+"/"))throw Error("sign_failure");
    url=env("SUPABASE_URL")+"/storage/v1"+sign.signedURL;
    if(sample)results.push({test:"creative_telegram_"+kind,status:await sendToOwner(bytes,kind==="reel","Ejemplo de prueba · Isla Saona\nReserva en Beditours.com o escríbenos por WhatsApp: +1 829 977 2410.\n#IslaSaona #PuntaCana #RepublicaDominicana #Beditours")?"passed":"failed"});
-   if(sample&&kind==="graphic")results.push({test:"creative_telegram_story",status:await sendStory({...design,title:"Isla Saona"},await sitePhoto("saona","qa",0,true),"/isla-saona")?"passed":"failed"});
    results.push({test:"creative_storage_"+kind,status:"passed",bytes:bytes.length});
   }catch(e){results.push({test:"creative_storage_"+kind,status:"failed",failure:safeErr(e)});return}
   if(kind==="graphic"&&connections.some(c=>c.platform==="facebook"&&c.status==="connected")){
@@ -240,11 +238,11 @@ async function creativePrivateTests(connections:any[],format:string,sample=false
    if(pid)results.push({test:"creative_facebook_graphic",status:read&&clean?"passed":"failed",verified:read,cleaned:clean,public:false});
   }
   if(connections.some(c=>c.platform==="instagram"&&c.status==="connected")){
-   try{const r=await graphWrite("/"+ig+"/media",kind==="graphic"?{image_url:url,caption:"BEDITOURS QA - NO PUBLICAR"}:{video_url:url,media_type:"REELS",caption:"BEDITOURS QA - NO PUBLICAR",share_to_feed:"false"},token);const cid=id(r.id);if(!cid)throw Error("invalid_response");let state=await checkContainer(cid,token);results.push({test:"creative_instagram_"+kind,status:state==="finished"?"passed":state==="processing"?"pending":"failed",container_state:state,public:false})}
+   try{const r=await graphWrite("/"+ig+"/media",kind==="story"?{image_url:url,media_type:"STORIES"}:kind==="graphic"?{image_url:url,caption:"BEDITOURS QA - NO PUBLICAR"}:{video_url:url,media_type:"REELS",caption:"BEDITOURS QA - NO PUBLICAR",share_to_feed:"false"},token);const cid=id(r.id);if(!cid)throw Error("invalid_response");let state=await checkContainer(cid,token);results.push({test:"creative_instagram_"+kind,status:state==="finished"?"passed":state==="processing"?"pending":"failed",container_state:state,public:false})}
    catch(e){results.push({test:"creative_instagram_"+kind,status:"failed",failure:safeErr(e)})}
   }
  };
- try{await run(format==="reel"?"reel":"graphic")}finally{if(paths.length)try{await storage("/object/"+bucket,"DELETE",JSON.stringify({prefixes:paths}));results.push({test:"creative_cleanup",status:"passed"})}catch{results.push({test:"creative_cleanup",status:"failed"})}}
+ try{await run(format==="reel"||format==="story"?format:"graphic")}finally{if(paths.length)try{await storage("/object/"+bucket,"DELETE",JSON.stringify({prefixes:paths}));results.push({test:"creative_cleanup",status:"passed"})}catch{results.push({test:"creative_cleanup",status:"failed"})}}
  return results;
 }
 // Separate delivery RPC. The database refuses every public action until explicit admin authorization,
@@ -267,8 +265,13 @@ function postLink(d:any){
  if(typeof d.route!=="string"||!/^\/[a-z0-9-]*$/.test(d.route)||!/^[0-9a-f-]{36}$/.test(d.id))return "";
  return "https://beditours.com"+d.route+"?utm_source="+d.platform+"&utm_medium=organic_social&utm_campaign=beditours_social&bt_post="+d.id;
 }
+const historia=(d:any)=>/^historia[12]$/.test(d.clase||"");
 // Facebook: tarjeta con la foto de la excursión y botón «Reservar». Las fotos subidas por el propietario se publican tal cual.
 async function publishFacebook(d:any,url:string,fb:string,token:string){
+ if(historia(d)){
+  const foto=id((await graphWrite("/"+fb+"/photos",{url,published:"false"},token)).id);if(!foto)throw Error("story_photo");
+  return graphWrite("/"+fb+"/photo_stories",{photo_id:foto},token);
+ }
  const link=postLink(d),cta=link?{call_to_action:reserveButton(link)}:{};
  // Un rechazo claro de Meta (4xx) no publicó nada: se publica como antes, sin botón. Un fallo dudoso no se repite.
  const orPlain=async(first:()=>Promise<any>,plain:()=>Promise<any>)=>{
@@ -308,9 +311,13 @@ async function publishDue(ticket:string){
     if(!d.container_id){
      const url=await originalURL(d.path);
      if(!await permit()){await save("approved");continue;}
-     const a=await graphWrite("/"+ig+"/media",d.mime==="video/mp4"?{video_url:url,media_type:"REELS",caption:profileCaption(d)}:{image_url:url,caption:profileCaption(d)},token);
+     const a=await graphWrite("/"+ig+"/media",historia(d)?{image_url:url,media_type:"STORIES"}:d.mime==="video/mp4"?{video_url:url,media_type:"REELS",caption:profileCaption(d)}:{image_url:url,caption:profileCaption(d)},token);
      const cid=id(a.id);if(!cid)throw Error("container_id");
-     await save("processing",{container_id:cid});result.push({platform:d.platform,status:"processing"});continue;
+     await save("processing",{container_id:cid});
+     // Casi siempre está listo en segundos: se publica en este turno. Si no, en el siguiente, 10 minutos después.
+     const listo=await checkContainer(cid,token,10).catch(()=>"processing");
+     if(listo==="processing"||await deliveryRPC(ticket,"resume",{id:d.id})!==true){result.push({platform:d.platform,status:"processing"});continue;}
+     d.container_id=cid;
     }
     const a=await graph("/"+d.container_id,{fields:"status_code"},token);
     if(a.status_code==="IN_PROGRESS"){await save("processing",{container_id:d.container_id});result.push({platform:d.platform,status:"processing"});continue;}
@@ -319,8 +326,8 @@ async function publishDue(ticket:string){
     const p=await graphWrite("/"+ig+"/media_publish",{creation_id:d.container_id},token);knownId=providerID(p.id);
    }
    if(!knownId)throw Error("provider_id");
-   const v=await graph("/"+knownId,{fields:"id"},token);
-   if(providerID(v.id)!==knownId)throw Error("verify");
+   // Las historias de Facebook no se pueden releer por su número: vale la respuesta de Meta.
+   if(!(historia(d)&&d.platform==="facebook")){const v=await graph("/"+knownId,{fields:"id"},token);if(providerID(v.id)!==knownId)throw Error("verify");}
    await save("published",{provider_id:knownId});result.push({platform:d.platform,status:"published"});
   }catch(e){
    try{await save("review",{provider_id:knownId,error:"Resultado no confirmado; revisar antes de reintentar ["+(e instanceof GraphError?e.http+"/"+e.code:e instanceof Error&&/^[a-z_]{3,30}$/.test(e.message)?e.message:"sin respuesta")+"]"})}catch{}
@@ -345,7 +352,7 @@ async function sendCopyable(caption:string,title="📋 DESCRIPCIÓN. Toca el tex
  return false;
 }
 // Entrega al propietario el archivo descargable para TikTok y los estados de WhatsApp.
-async function sendToOwner(bytes:Uint8Array,video:boolean,caption:string,intro="📲 PARA ESTADO DE WHATSAPP\n"+(video?"Video":"Imagen")+". En Instagram, Facebook y TikTok sale solo. La descripción va abajo, lista para copiar.",keys?:object[][],name=video?"beditours-video.mp4":"beditours-foto.jpg"){
+async function sendToOwner(bytes:Uint8Array,video:boolean,caption:string,intro="📲 PARA TU ESTADO DE WHATSAPP\n"+(video?"Video":"Imagen")+". La descripción va abajo, lista para copiar.",keys?:object[][],name=video?"beditours-video.mp4":"beditours-foto.jpg"){
  const {token,chat}=telegramTarget();if(!token||!chat)return false;
  const form=new FormData();
  form.set("chat_id",chat);
@@ -357,15 +364,17 @@ async function sendToOwner(bytes:Uint8Array,video:boolean,caption:string,intro="
  if(caption.trim()&&!await sendCopyable(caption))await telegramNote("No se pudo enviar la descripción del último archivo. Está en el menú de redes del bot.");
  return true;
 }
-// Historia de Instagram: Meta no deja poner el sticker de enlace por sistema; el propietario recibe la imagen y el enlace.
-const storyLink=(route:string)=>/^\/[a-z0-9-]+$/.test(route)?"https://beditours.com"+route+"?utm_source=instagram&utm_medium=organic_social&utm_campaign=beditours_social&utm_content=historia":"";
-const sendStoryLink=(route:string)=>sendCopyable(storyLink(route),"🔗 ENLACE PARA LA HISTORIA DE INSTAGRAM. Tócalo y se copia; pégalo en Stickers → Enlace:");
-async function sendStory(design:any,photo:Uint8Array|undefined,route:string){
- if(!storyLink(route))return false;
+// Al propietario solo le llega lo que sube a su estado de WhatsApp: las dos historias a su hora y el video del día por la mañana.
+async function enviarWhatsApp(ticket:string){
  try{
-  const sent=await sendToOwner(await makeStory(design,photo),false,"","📖 PARA HISTORIA DE INSTAGRAM\n"+String(design.title||"").slice(0,100)+"\n\n1. Guarda la imagen y súbela como historia.\n2. Toca Stickers → Enlace.\n3. Pega el enlace que va abajo y escribe «Reservar».\n4. Pon el sticker en el espacio libre de abajo y publica.",undefined,"historia-instagram.jpg");
-  return sent&&await sendStoryLink(route);
- }catch{return false}
+  const r=await fetch(env("SUPABASE_URL")+"/rest/v1/rpc/beditour_social_whatsapp",{method:"POST",headers:{...serviceHeaders(),"Content-Type":"application/json"},body:JSON.stringify({p_ticket:ticket}),signal:AbortSignal.timeout(10000)});
+  const m=r.ok?await r.json():null;if(!m||!/^[0-9a-f-]{36}\.(mp4|jpg)$/.test(m.path))return "idle";
+  const f=await fetch(env("SUPABASE_URL")+"/storage/v1/object/authenticated/"+bucket+"/"+m.path,{headers:serviceHeaders(),signal:AbortSignal.timeout(30000),redirect:"error"});if(!f.ok)return "failed";
+  const video=m.clase==="video",espera=video&&!m.publicado;
+  const ok=await sendToOwner(new Uint8Array(await f.arrayBuffer()),video,String(m.caption||""),"📲 PARA TU ESTADO DE WHATSAPP\n"+m.pieza+"\n\n"+(video?"En Instagram, Facebook y TikTok sale solo a esa hora.":"En Instagram y Facebook sale sola.")+" El texto va abajo, listo para copiar.",espera?[[{text:"🚫 No publicarlo",callback_data:"stexclude:"+m.id}]]:undefined,video?"beditours-video.mp4":"beditours-estado.jpg");
+  if(!ok)return "failed";
+  await cleanupRPC(ticket,{p_action:"sent",p_path:m.path});return "sent";
+ }catch{return "failed"}
 }
 // Video animado: lo crea .github/workflows/videos.yml y lo deja en una publicación fija del repositorio.
 const VIDEOS="https://github.com/yoel-berroa/Beditour./releases/download/videos-animados/";
@@ -379,7 +388,7 @@ async function animatedVideo(ticket:string){
   const cola=await fetch(VIDEOS+"cola.json",{signal:AbortSignal.timeout(10000)}).then(r=>r.ok?r.json():null).catch(()=>null);
   const buenos=(Array.isArray(cola)?cola.slice(-6):[]).filter((m:any)=>m&&/^[a-z0-9-]{3,90}$/.test(m.id)&&m.archivo===m.id+".mp4"&&/^[0-9a-f]{64}$/.test(m.sha256)&&typeof m.caption==="string"&&m.bytes>1e5&&m.bytes<=19e6);
   let m:any=null,q=await videoRPC(ticket,"check",{id:""});
-  if(q?.stale){await telegramNote("⚠️ Hace más de 6 días que no entra un video animado. Pídele a Claude que revise la tarea «Videos animados» de GitHub.");}
+  if(q?.stale){await telegramNote("⚠️ Hace más de 3 días que no entra un video animado. Pídele a Claude que revise la tarea «Videos animados» de GitHub.");}
   for(const v of buenos)if((await videoRPC(ticket,"check",{id:v.id}))?.new){m=v;break}
   if(!m)return {status:"idle"};
   const r=await fetch(VIDEOS+m.archivo,{signal:AbortSignal.timeout(40000)});if(!r.ok)throw Error("video_download");
@@ -390,10 +399,7 @@ async function animatedVideo(ticket:string){
   await storage("/object/"+bucket+"/"+path,"POST",bytes,"video/mp4");
   const d=await videoRPC(ticket,"register",{id:m.id,media:key,bytes:bytes.length,digest:hash,language:m.idioma,tour:m.tour,route:m.ruta,title:m.titulo,caption:m.caption});
   if(!d?.ok)throw Error("video_register");path="";
-  const sent=await sendToOwner(bytes,true,m.caption,(d.reemplaza?"🎬 Video corregido: reemplaza al anterior.":"🎬 Video animado nuevo.")+" Se publica solo en Instagram, Facebook y TikTok "+d.cuando+".\n\n📲 PARA ESTADO DE WHATSAPP E HISTORIA DE INSTAGRAM\nSirve el mismo video. Abajo van la descripción (WhatsApp) y el enlace (historia). A TikTok no lo subas a mano: saldría repetido.",[[{text:"🚫 No publicarlo",callback_data:"stexclude:"+key}]]);
-  if(sent)await sendStoryLink(m.ruta);
-  if(sent)try{await cleanupRPC(ticket,{p_action:"sent",p_path:key+".mp4"})}catch{}
-  return {status:"ready",format:"animated",bytes:bytes.length,sent};
+  return {status:"ready",format:"animated",bytes:bytes.length};
  }catch{
   if(path)try{await storage("/object/"+bucket,"DELETE",JSON.stringify({prefixes:[path]}))}catch{}
   // Se reintenta en el ciclo siguiente; si dura días, avisa el control de arriba.
@@ -403,11 +409,6 @@ async function animatedVideo(ticket:string){
 async function telegramNote(text:string){
  const {token,chat}=telegramTarget();if(!token||!chat)return;
  try{await fetch("https://api.telegram.org/bot"+token+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chat,text}),signal:AbortSignal.timeout(8000)})}catch{}
-}
-async function telegramDigest(planned:number,delivery:any[]){
- const {token,chat}=telegramTarget();
- if(!token||!chat)return;
- try{await fetch("https://api.telegram.org/bot"+token+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chat,protect_content:true,text:"BEDITOURS SOCIAL AI\nNuevos borradores: "+planned+"\n"+(delivery.some(d=>d.status==="review")?"Hay una publicación que requiere revisión manual.\n":"")+"Abrir /social en el bot o el panel privado: https://beditours.com/admin-reservas#social",link_preview_options:{is_disabled:true}}),redirect:"error",signal:AbortSignal.timeout(8000)});}catch{}
 }
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 // Borra del almacenamiento los archivos ya publicados; la base decide cuáles.
@@ -431,16 +432,18 @@ Deno.serve(async (req:Request)=>{
  let ticket:string="";
  try{const raw=await req.text();if(raw.length>6000)return new Response(null,{status:413});const input=JSON.parse(raw);ticket=input.ticket;if(!UUID.test(ticket))return new Response(null,{status:403});
   const claim=await rpc(ticket,"claim");if(!claim)return new Response(null,{status:403});
-  const qaCycle=input.qa!==true&&input.renderOnly!==true?await dueQA(ticket):null;
+  const solo=input.solo===true; // turno a su hora: publica y no se entretiene en crear
+  const qaCycle=input.qa!==true&&input.renderOnly!==true&&!solo?await dueQA(ticket):null;
   const connections=(claim.probe||input.qa===true||qaCycle)?await readProbe():[];
   const tests=input.qa===true?(Array.isArray(input.copy)?await Promise.all(input.copy.slice(0,6).map(async(x:any)=>({test:"copyable_text",status:await sendCopyable(String(x.caption||""),String(x.title||"").slice(0,200)||undefined)?"passed":"failed"}))):input.button===true?await buttonTests(connections):input.creativeQa===true?await creativePrivateTests(connections,input.format,input.sample===true):await privateTests(connections)):qaCycle==="legacy"?await privateTests(connections):qaCycle?await creativePrivateTests(connections,qaCycle):[];
   // Antes de crear, para liberar espacio.
-  const purged=input.qa===true?0:await cleanupPublished(ticket);
-  let creative:any={status:"idle"};if(input.qa!==true&&!qaCycle){try{await editorialRPC(ticket,"research");creative=await animatedVideo(ticket);if(creative.status==="idle")creative=await createNext(ticket);if(claim.probe)await collectPostInsights(ticket)}catch{creative={status:"review"}}}
+  const purged=input.qa===true||solo?0:await cleanupPublished(ticket);
+  let creative:any={status:"idle"};if(input.qa!==true&&!qaCycle&&!solo){try{await editorialRPC(ticket,"research");creative=await animatedVideo(ticket);if(creative.status==="idle")creative=await createNext(ticket);if(claim.probe)await collectPostInsights(ticket)}catch{creative={status:"review"}}}
   const delivery=input.qa===true||input.renderOnly===true||qaCycle?[]:await publishDue(ticket);
-  if(input.qa!==true&&(claim.planned>0||delivery.some((x:any)=>x.status==="review")||creative.status==="review"))await telegramDigest(claim.planned,delivery);
+  // Los fallos los avisa bt_social.failure_notice, con la hora y la red.
+  const whatsapp=input.qa===true||input.renderOnly===true||qaCycle?"idle":await enviarWhatsApp(ticket);
   const status=connections.some((x:any)=>!["connected","assisted"].includes(x.status))||tests.some((x:any)=>x.status!=="passed")||delivery.some((x:any)=>x.status==="review")||creative.status==="review"?"partial":"ok";
-  await rpc(ticket,"finish",{status,connections,planned:claim.planned,mode:claim.mode,tests,delivery,creative,purged,qa_cycle:qaCycle,public_posts:delivery.filter((x:any)=>x.status==="published").length});
+  await rpc(ticket,"finish",{status,connections,planned:claim.planned,mode:claim.mode,tests,delivery,creative,whatsapp,purged,qa_cycle:qaCycle,public_posts:delivery.filter((x:any)=>x.status==="published").length});
   return new Response(null,{status:204});
  }catch{if(UUID.test(ticket))try{await rpc(ticket,"finish",{status:"partial",error:"worker_failed",connections:[],public_posts:0})}catch{};return new Response(null,{status:503})}
 });

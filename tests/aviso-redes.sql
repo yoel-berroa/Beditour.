@@ -18,6 +18,11 @@ begin
  select * into strict r from bt_social.failures() f where f.title='Video de prueba';
  if r.networks<>array['Instagram'] or r.reason<>'Instagram no pudo procesar el video o la foto.' then raise exception 'video: %',r;end if;
  if bt_social.failure_reason('x [400/190]',null) not like '%venció%' or bt_social.failure_reason('x [sin respuesta]',null) is null then raise exception 'motivos';end if;
+ -- Con hora y redes: el video diario que no salió en ninguna tampoco llegó a TikTok.
+ insert into bt_social.drafts(platform,language,tour,source_path,caption,target_at,fingerprint,media_id,state,clase) select p,'es','General','/','x',now()-interval '2 hours','t:d:'||p,v,'approved','video' from unnest(array['facebook','instagram']) p;
+ select * into strict r from bt_social.failures() f where f.key like 'video:%';
+ if r.networks<>array['Facebook','Instagram','TikTok'] or r.title not like 'Video de la%' or bt_social.failure_text(r.title,r.networks,r.target,r.reason,r.key) not like '%NO SE PUDO SUBIR A FACEBOOK, INSTAGRAM, TIKTOK%' then raise exception 'diario: %',r;end if;
+ delete from bt_social.drafts where fingerprint like 't:d:%';
  -- No repite: el segundo paso no crea avisos nuevos.
  select count(*) into c1 from bt_notify.rate_notices;perform bt_social.failure_notice();perform bt_social.failure_notice();select count(*) into c2 from bt_notify.rate_notices;
  if extract(hour from now() at time zone 'America/Santo_Domingo') between 7 and 21 and c2-c1<2 then raise exception 'avisos %',c2-c1;end if;

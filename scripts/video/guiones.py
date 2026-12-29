@@ -1,5 +1,5 @@
 """Lista de videos: excursiones.json, guias.json (un resumen de cada guía) y las preguntas frecuentes publicadas en la web (así los datos siempre son los de la página)."""
-import json,re,html,random
+import json,re,html,random,sys,unicodedata
 from pathlib import Path
 aqui=Path(__file__).resolve().parent;web=aqui.parent.parent
 TEMAS=[ # (patrón sobre la pregunta en español, escena de la respuesta, ruta, tour, chip es, chip en)
@@ -110,11 +110,40 @@ def orden(G):
   for q in (t,*T):
    if cola[l][q]:r.append(cola[l][q].pop(0));break
  return r
+# --- Lo más buscado primero (orden del propietario, 29-dic-2026) ---
+# demanda.json: frases que se buscan en Google y Bing, con nivel de 1 a 5. La renueva cada lunes la tarea semanal de guías (demanda.sql).
+VACIAS=set('a al con de del desde el en es for from go how in into is isla island it la las lo los me near of on or para por que se the time to un una what when where which y can i do my at an and are bay dominican republic republica dominicana punta cana bavaro tour tours excursion excursions excursiones trip trips best mejor mejores swim swimming nadar nado experience day'.split())
+IGUALES={'dolphin':'delfin','dolphins':'delfin','delfines':'delfin','whale':'ballena','whales':'ballena','ballenas':'ballena','catamaran':'catamaran','yacht':'barco','boat':'barco','private':'privada','privado':'privada','privados':'privada','privadas':'privada','snorkel':'snorkel','snorkeling':'snorkel',
+ 'cenotes':'cenote','cave':'cenote','pack':'llevar','llevo':'llevar','wear':'llevar','rain':'lluvia','raining':'lluvia','rainy':'lluvia','llueve':'lluvia','weather':'lluvia','clima':'lluvia','season':'epoca','visit':'epoca','kids':'familia','family':'familia','ninos':'familia','horse':'caballo','riding':'caballo','atv':'buggy','dune':'buggy',
+ 'attractions':'hacer','things':'hacer','see':'ver','waterfall':'cascada','limon':'cascada','safe':'seguro','safety':'seguro','reserve':'reservar','reservo':'reservar','book':'reservar'}
+def palabras(s):
+ s=unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').decode()
+ return {IGUALES.get(w,w) for w in re.findall(r'[a-z0-9]+',s) if w not in VACIAS and len(w)>1}
+def demanda():
+ try:return [(palabras(q),float(n)) for q,n in json.loads((aqui/'demanda.json').read_text())['frases'].items()]
+ except (OSError,ValueError,KeyError):return []
+def base(clave):return re.sub(r'-(es|en)$','',clave)
+def interes(clave,g,D=None):
+ """Cuánto se busca el tema de este video: la mejor frase que contesta por completo y, con menos peso, la excursión de la que habla."""
+ D=demanda() if D is None else D
+ tema=palabras(base(clave).replace('-',' ')+' '+g['titulo']);tour=palabras(g['tour']+' '+g['ruta'].replace('-',' '))
+ exacta=max((n for q,n in D if q and q<=tema|tour and q&tema),default=0);general=max((n for q,n in D if q and q<=tour),default=0)
+ if g['tour']=='General':general=exacta # guías de Punta Cana: su tema es todo el video
+ # Una pregunta suelta de una excursión muy buscada no pasa por delante del video de esa excursión.
+ return round(exacta+.5*general+(.6 if g['tipo']!='pregunta' else 0),3)
 def siguiente(usados):
+ """El tema más buscado entre los que faltan. Alterna idioma, no repite excursión al día siguiente y reparte las que ya salieron hace poco."""
  G=todos();o=orden(G);libres=[k for k in o if k not in usados]
  if not libres:usados.clear();libres=o
- # evita repetir la excursión del video anterior
- ult=G.get(usados[-1],{}).get('tour') if usados else None
- return next((k for k in libres[:6] if G[k]['tour']!=ult or ult=='General'),libres[0]),G
+ D=demanda();rec=[k for k in usados[-14:] if k in G];ult=G[rec[-1]] if rec else None
+ # Nunca seguidos: misma excursión ni el mismo guion en el otro idioma antes de una semana.
+ op=[k for k in libres if not ult or G[k]['tour']!=ult['tour'] or ult['tour']=='General'];op=[k for k in op if base(k) not in {base(u) for u in rec[-7:]}] or op or libres
+ op=[k for k in op if not ult or G[k]['idioma']!=ult['idioma']] or op
+ def valor(k):
+  veces=sum(1/(i+1) for i,u in enumerate(reversed(rec)) if G[u]['tour']==G[k]['tour'])
+  return interes(k,G[k],D)-2.2*veces
+ return max(op,key=lambda k:(valor(k),-o.index(k))),G
 if __name__=='__main__':
- G=todos();o=orden(G);print(len(o),'videos');[print(i+1,k,'|',G[k]['tour'],'|',[e['escena'] for e in G[k]['escenas']]) for i,k in enumerate(o)]
+ G=todos();o=orden(G);print(len(o),'videos');
+ u=[]
+ for i in range(int(sys.argv[1]) if len(sys.argv)>1 else 30):k,_=siguiente(u);u.append(k);print(i+1,interes(k,G[k]),k,'|',G[k]['tour'])

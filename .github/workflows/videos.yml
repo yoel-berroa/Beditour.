@@ -1,9 +1,9 @@
 name: Videos animados
-# Crea un video los lunes, miércoles y viernes y lo deja en la publicación «videos-animados».
+# Crea un video cada día, con el tema más buscado que falte (scripts/video/demanda.json), y lo deja en la publicación «videos-animados».
 # social-cycle lo recoge, lo envía por Telegram y lo publica. Aquí no hay ni hacen falta credenciales.
 on:
   schedule:
-    - cron: '23 9 * * 1,3,5'
+    - cron: '23 9 * * *'
   workflow_dispatch:
     inputs:
       clave: {description: 'Clave del guion (vacío = el siguiente)', required: false}
