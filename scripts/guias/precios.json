@@ -176,5 +176,16 @@
    "samana:Adulto con avistamiento de ballenas (15 de enero al 30 de marzo)",
    "samana:Adulto (9+ años)"
   ]
+ },
+ "guia-buggy-o-polaris-en-punta-cana": {
+  "precios": [
+   "buggy:ATV para 2 personas",
+   "buggy-vip-punta-cana:Buggy VIP",
+   "polaris-punta-cana:Polaris VIP",
+   "buggy:Buggy clásico de tubos, 2 asientos",
+   "buggy-vip-punta-cana:Buggy VIP*2",
+   "polaris-punta-cana:Polaris VIP*2",
+   "buggy:Buggy familiar de tubos, 4 asientos"
+  ]
  }
 }

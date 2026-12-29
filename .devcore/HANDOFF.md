@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T02:06:33-04:00
+- Fecha: 2026-12-29T07:25:46-04:00
 - Rama: main
-- Último commit base verificado: `32f7063de8d8f1ad626197bae94558327505884a` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Botones animados y sin reservas repetidas: `botones.css` y `botones.js` en todas las páginas públicas (hundido, rebote, onda y círculo de carga). El código único de cada reserva se conserva 30 minutos en el dispositivo aunque se recargue la página (solo una huella, sin datos del cliente) y el servidor devuelve la misma reserva. Al cobrar, aviso de no cerrar y el navegador pregunta antes de salir. Seis idiomas. Prueba: `tests/botones.py`. Sin cambios en el servidor.
+- Último commit base verificado: `eb06068d9eb1865c5a05824384ae95492cd12324` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Guía del día publicada desde la cola: Buggy en Punta Cana: ¿Playa Macao, Buggy VIP o Polaris? (/guia-buggy-o-polaris-en-punta-cana). Búsqueda elegida: dune buggy punta cana. Quedan 5 preparadas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/TEST_STATUS.json, assets/i18n/de/delfines.js, assets/i18n/de/pago.js, assets/i18n/de/reservar.js, assets/i18n/en/delfines.js, assets/i18n/en/pago.js, assets/i18n/en/reservar.js, assets/i18n/fr/delfines.js, assets/i18n/fr/pago.js, assets/i18n/fr/reservar.js, assets/i18n/it/delfines.js, assets/i18n/it/pago.js, assets/i18n/it/reservar.js, assets/i18n/pt/delfines.js, … y 280 más
-- Avances anteriores: Delfines: los tres videos explicativos (Funtastic, Explorer y Royal Excellence) publicados en YouTube y puestos en su página en español. | Catamarán privado: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su p… | Sacred River de noche: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/GUIAS_SEMANA.md, de/guias.html, en/guias.html, fr/guias.html, guias.html, it/guias.html, pt/guias.html, scripts/guias/cola/guia-buggy-o-polaris-en-punta-cana.html, scripts/guias/cola/guia-buggy-o-polaris-en-punta-cana.json, scripts/guias/precios.json, scripts/i18n/publicaciones.json, scripts/i18n/translations.json, scripts/video/guias.json, sitemap.xml, … y 6 más
+- Avances anteriores: Botones animados y sin reservas repetidas: `botones.css` y `botones.js` en todas las páginas públicas (hundido, rebote, onda y círculo de carga). El código úni… | Delfines: los tres videos explicativos (Funtastic, Explorer y Royal Excellence) publicados en YouTube y puestos en su página en español. | Catamarán privado: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su p…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

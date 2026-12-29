@@ -794,5 +794,84 @@
     }
    ]
   }
+ },
+ "guia-buggy-o-polaris-en-punta-cana": {
+  "tour": "General",
+  "ruta": "/",
+  "tags": "#BuggyPuntaCana #Polaris #PlayaMacao #PuntaCana",
+  "es": {
+   "verifica": [
+    "pagas por vehículo",
+    "hay una estatura mínima",
+    "No van juntos en un combo"
+   ],
+   "caption": "¿Qué buggy elegir en Punta Cana? 🏁 Playa Macao, Buggy VIP o Polaris: en qué se diferencian.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "¿Qué buggy elegir?",
+     "voz": "¡Hola! ¿Quieres montar en buggy en Punta Cana? Tienes tres recorridos, y no son iguales."
+    },
+    {
+     "escena": "playa",
+     "titulo": "Ruta de Playa Macao",
+     "texto": "Se paga por vehículo",
+     "voz": "En el primero llegas a Playa Macao y te bañas también en el Cenote Taíno. Pagas por vehículo, no por persona."
+    },
+    {
+     "escena": "buggy",
+     "titulo": "Buggy VIP",
+     "texto": "Con almuerzo",
+     "voz": "El Buggy VIP va por una ruta privada. Incluye almuerzo y un baño en el cenote Blue Lagoon."
+    },
+    {
+     "escena": "buggy",
+     "titulo": "Polaris VIP",
+     "texto": "Un todoterreno más grande",
+     "voz": "El Polaris hace un recorrido parecido, pero en un todoterreno más grande."
+    },
+    {
+     "escena": "maleta",
+     "titulo": "Para conducir",
+     "texto": "Mayor de edad y licencia",
+     "voz": "Para conducir hay que ser mayor de edad y llevar la licencia. Y ven con ropa que no te importe ensuciar."
+    }
+   ]
+  },
+  "en": {
+   "verifica": [],
+   "caption": "Which buggy ride in Punta Cana? 🏁 Macao Beach, Buggy VIP or Polaris: how they differ.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Which buggy ride?",
+     "voz": "Hi! Want to ride a buggy in Punta Cana? There are three rides, and they are not the same."
+    },
+    {
+     "escena": "playa",
+     "titulo": "Macao Beach route",
+     "texto": "Pay per vehicle",
+     "voz": "The first one reaches Macao Beach, and you also swim in the Taíno cenote. You pay per vehicle, not per person."
+    },
+    {
+     "escena": "buggy",
+     "titulo": "Buggy VIP",
+     "texto": "With lunch",
+     "voz": "Buggy VIP follows a private route. It includes lunch and a swim in the Blue Lagoon cenote."
+    },
+    {
+     "escena": "buggy",
+     "titulo": "Polaris VIP",
+     "texto": "A bigger off-roader",
+     "voz": "The Polaris does a similar ride, but in a bigger off-road vehicle."
+    },
+    {
+     "escena": "maleta",
+     "titulo": "To drive",
+     "texto": "Adults with a license",
+     "voz": "To drive, you must be an adult and bring your license. And wear clothes you do not mind getting dirty."
+    }
+   ]
+  }
  }
 }

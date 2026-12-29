@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-29 · Guía del día publicada desde la cola: Buggy en Punta Cana: ¿Playa Macao, Buggy VIP o Polaris? (/guia-buggy-o-polaris-en-punta-cana). Búsqueda elegida: dune buggy punta cana. Quedan 5 preparadas.
 - 2026-12-29 · Botones animados y sin reservas repetidas: `botones.css` y `botones.js` en todas las páginas públicas (hundido, rebote, onda y círculo de carga). El código único de cada reserva se conserva 30 minutos en el dispositivo aunque se recargue la página (solo una huella, sin datos del cliente) y el servidor devuelve la misma reserva. Al cobrar, aviso de no cerrar y el navegador pregunta antes de salir. Seis idiomas. Prueba: `tests/botones.py`. Sin cambios en el servidor.
 - 2026-12-29 · Delfines: los tres videos explicativos (Funtastic, Explorer y Royal Excellence) publicados en YouTube y puestos en su página en español.
 - 2026-12-28 · Catamarán privado: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/owtEBEH1DWE, con subtítulos) y en /catamaran-privado-punta-cana.
