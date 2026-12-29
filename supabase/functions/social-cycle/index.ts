@@ -240,8 +240,20 @@ async function readComments(errores?:any[]){
   }}catch(e){errores?.push({ruta:ruta.split("/").pop(),...safeErr(e)})}
  return out;
 }
+async function commentsRPC(ticket:string,items:unknown){
+ const r=await fetch(env("SUPABASE_URL")+"/rest/v1/rpc/beditour_social_comments",{method:"POST",headers:{...serviceHeaders(),"Content-Type":"application/json"},body:JSON.stringify({p_ticket:ticket,p_items:items}),signal:AbortSignal.timeout(10000)});
+ if(!r.ok)throw Error("comments_db");return r.json();
+}
 async function commentsNotice(ticket:string){
- try{const r=await fetch(env("SUPABASE_URL")+"/rest/v1/rpc/beditour_social_comments",{method:"POST",headers:{...serviceHeaders(),"Content-Type":"application/json"},body:JSON.stringify({p_ticket:ticket,p_items:await readComments()}),signal:AbortSignal.timeout(10000)});return r.ok?"ok":"failed"}catch{return "failed"}
+ try{
+  const token=env("META_PAGE_ACCESS_TOKEN"),lista=await commentsRPC(ticket,"lista"),items=await readComments();
+  // Las fotos con botón son tarjetas: sus comentarios solo se saben por las estadísticas de cada una.
+  if(token&&Array.isArray(lista))await Promise.all(lista.filter((x:any)=>providerID(x.id)).map(async(x:any)=>{try{
+   const v=(await graph("/"+x.id+"/insights",{metric:"post_activity_by_action_type",period:"lifetime"},token)).data?.[0]?.values?.[0]?.value;
+   if(v&&typeof v==="object")items.push({red:"facebook",enlace:"https://www.facebook.com/"+x.id,n:num(v.comment)??0,titulo:String(x.titulo||"").replace(/\s+/g," "),fecha:x.fecha});
+  }catch{}}));
+  await commentsRPC(ticket,items);return "ok";
+ }catch{return "failed"}
 }
 async function collectPostInsights(ticket:string){
  const targets=await editorialRPC(ticket,"metric_targets");const token=env("META_PAGE_ACCESS_TOKEN");
