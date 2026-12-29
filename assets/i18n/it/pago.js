@@ -104,6 +104,12 @@
     update.hidden=true;return;
   }
   const card=byId("live-card"), cardContainer=byId("live-card-container"), cardButton=byId("live-card-button"), cardMessage=byId("live-card-message");
+  // Mientras se cobra, el navegador pregunta antes de cerrar o recargar.
+  const stay=e=>{e.preventDefault();e.returnValue=''};
+  const charge=async body=>{
+    addEventListener('beforeunload',stay);tell("Pagamento in corso. Non chiudere né ricaricare questa pagina.");
+    try{return await api(body)}finally{removeEventListener('beforeunload',stay)}
+  };
   let cardSDK,cardSetup,cardReady=false,latest=null,cardAttempt=null;
   // El cliente acepta antes de cada pago; se guarda con la fecha como constancia.
   const accept=byId("accept"),acceptRow=byId("accept-row"),acceptText=byId("accept-text");
@@ -184,7 +190,7 @@
         onApprove:async data=>{
           if(cardAttempt!==attempt||!attempt.order||attempt.order!==data.orderId)throw Error("Ordine non corrispondente.");
           attempt.approved=true;
-          const receipt=await api({action:"capture",link,order:data.orderId});
+          const receipt=await charge({action:"capture",link,order:data.orderId});
           attempt.receipt=receipt;view(receipt);
           return receipt;
         },
@@ -212,10 +218,10 @@
   pickerSave.onclick=async()=>{
     const method=picker.querySelector("input:checked")?.value;
     if(!method){pickerNote.textContent="Scegli un metodo di pagamento.";return}
-    pickerSave.disabled=true;pickerNote.textContent="Salvataggio…";
+    pickerSave.disabled=true;pickerSave.setAttribute("aria-busy","true");pickerNote.textContent="Salvataggio…";
     try{showChoice((await api({action:"balance",link,method})).balance)}
     catch(e){pickerNote.textContent=e.name==="TimeoutError"||e.name==="TypeError"?"Impossibile salvare. Riprova.":e.message}
-    finally{pickerSave.disabled=false}
+    finally{pickerSave.disabled=false;pickerSave.removeAttribute("aria-busy")}
   };
   const view=d=>{
     showChoice(d.payment==="paid"?null:d.balance);
@@ -235,6 +241,7 @@
     const wa=document.querySelector(".bt-whatsapp");
     if(wa)wa.href="https://wa.me/18299772410?text="+encodeURIComponent("Salve, Beditours. Ho una domanda sul pagamento della mia prenotazione "+d.reference+".");
     const complete=d.payment==="paid"||d.received>0;
+    info.classList.toggle("bt-done",complete&&d.reservation!=="cancelled");
     const unresolved=["capturing","pending","review"].includes(d.state);
     const payable=d.can_pay&&!complete&&!unresolved;
     action.hidden=!payable||(d.checkout_method==="card"&&!approved);
@@ -279,9 +286,10 @@
     if(working)return;
     clearTimeout(verificationTimer);
     working=true;update.disabled=action.disabled=true;enableCard(false);
+    const pressed=kind==="status"||action.hidden?update:action;pressed.setAttribute("aria-busy","true");
     tell(kind==="create"?"Preparazione ordine PayPal…":"Verifica stato pagamento…");
     try{
-      const d=await api({action:kind,link,order:token,...(kind==="create"?consent():{})});
+      const d=await (kind==="capture"?charge:api)({action:kind,link,order:token,...(kind==="create"?consent():{})});
       view(d);
       if(['pending','capturing'].includes(d.state)&&!d.received&&(!d.hold||d.hold.state==='approved')&&checks++<8){
         verificationTimer=setTimeout(()=>{if(!document.hidden)run('status')},15000);
@@ -304,7 +312,7 @@
       action.hidden=card.hidden=true;
       if(kind==="capture")retry=token;
       tell(e.name==="TimeoutError"||e.name==="TypeError"?"Stato non disponibile. Verifica prima di pagare di nuovo.":e.message);
-    }finally{working=false;action.disabled=update.disabled=false;enableCard(cardReady&&!card.hidden&&!cardAttempt)}
+    }finally{working=false;pressed.removeAttribute("aria-busy");action.disabled=update.disabled=false;enableCard(cardReady&&!card.hidden&&!cardAttempt)}
   }
   update.onclick=()=>run(retry?"capture":"status",retry);
   action.onclick=()=>{

@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T00:43:10-04:00
+- Fecha: 2026-12-29T02:06:33-04:00
 - Rama: main
-- Último commit base verificado: `320e6d4311e90e0c4bf80d7e2071852c2b702c4c` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Delfines: los tres videos explicativos (Funtastic, Explorer y Royal Excellence) publicados en YouTube y puestos en su página en español.
+- Último commit base verificado: `32f7063de8d8f1ad626197bae94558327505884a` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Botones animados y sin reservas repetidas: `botones.css` y `botones.js` en todas las páginas públicas (hundido, rebote, onda y círculo de carga). El código único de cada reserva se conserva 30 minutos en el dispositivo aunque se recargue la página (solo una huella, sin datos del cliente) y el servidor devuelve la misma reserva. Al cobrar, aviso de no cerrar y el navegador pregunta antes de salir. Seis idiomas. Prueba: `tests/botones.py`. Sin cambios en el servidor.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, delfines-explorer-punta-cana.html, delfines-funtastic-punta-cana.html, delfines-royal-excellence-punta-cana.html, scripts/salidas/videos-delfines.json
-- Avances anteriores: Catamarán privado: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su p… | Sacred River de noche: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de… | Polaris de noche: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su pá…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/TEST_STATUS.json, assets/i18n/de/delfines.js, assets/i18n/de/pago.js, assets/i18n/de/reservar.js, assets/i18n/en/delfines.js, assets/i18n/en/pago.js, assets/i18n/en/reservar.js, assets/i18n/fr/delfines.js, assets/i18n/fr/pago.js, assets/i18n/fr/reservar.js, assets/i18n/it/delfines.js, assets/i18n/it/pago.js, assets/i18n/it/reservar.js, assets/i18n/pt/delfines.js, … y 280 más
+- Avances anteriores: Delfines: los tres videos explicativos (Funtastic, Explorer y Royal Excellence) publicados en YouTube y puestos en su página en español. | Catamarán privado: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su p… | Sacred River de noche: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

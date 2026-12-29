@@ -20527,6 +20527,20 @@
       "pt": "Check-in no parque: ",
       "it": "Check-in al parco: ",
       "de": "Check-in im Park: "
+    },
+    "No cierres ni recargues esta página.": {
+      "en": "Please don’t close or reload this page.",
+      "fr": "Ne fermez pas et ne rechargez pas cette page.",
+      "pt": "Não feche nem recarregue esta página.",
+      "it": "Non chiudere né ricaricare questa pagina.",
+      "de": "Bitte diese Seite nicht schließen oder neu laden."
+    },
+    "Procesando tu pago. No cierres ni recargues esta página.": {
+      "en": "Processing your payment. Please don’t close or reload this page.",
+      "fr": "Paiement en cours. Ne fermez pas et ne rechargez pas cette page.",
+      "pt": "Processando seu pagamento. Não feche nem recarregue esta página.",
+      "it": "Pagamento in corso. Non chiudere né ricaricare questa pagina.",
+      "de": "Ihre Zahlung wird verarbeitet. Bitte diese Seite nicht schließen oder neu laden."
     }
   }
 }

@@ -122,15 +122,20 @@
     if(boat){body.notes+='\nDestino: '+data.get('destino');body.policy_accepted=$('bt-policy').checked}
     if(jet||deposit)body.policy_accepted=$('bt-policy').checked;
     const signature=JSON.stringify(body);
-    if(!last||signature!==last.signature)last={signature,id:crypto.randomUUID()};
-    busy=true;note.textContent='';submit.textContent="Enregistrement…";
+    if(!last||signature!==last.signature)last={signature,id:window.btOnce?.id('r'+signature)||crypto.randomUUID()};
+    busy=true;note.textContent="Ne fermez pas et ne rechargez pas cette page.";submit.textContent="Enregistrement…";
     const enabled=[...controls.querySelectorAll('input,button,select'),...form.elements].filter(n=>!n.disabled);
     enabled.forEach(n=>n.disabled=true);
+    form.setAttribute('aria-busy','true');submit.setAttribute('aria-busy','true');
     try{
       const response=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},body:JSON.stringify({...body,...window.beditoursFound?.(),request_id:last.id}),signal:AbortSignal.timeout(22000)});
       const saved=await response.json().catch(()=>null);
-      if(!response.ok||!saved?.ok||!saved.reference){note.textContent=saved?.message||"Demande non vérifiée. Réessayez avec les mêmes informations.";return}
-      done=true;
+      if(!response.ok||!saved?.ok||!saved.reference){
+        // La reserva guardada con este código ya cambió: el próximo intento lleva uno nuevo.
+        if(response.status===409&&saved?.code!=='NO_AVAILABILITY'){window.btOnce?.forget(last.id);last=null}
+        note.textContent=saved?.message||"Demande non vérifiée. Réessayez avec les mêmes informations.";return}
+      done=true;note.textContent='';
+      $('bt-receipt').querySelector('h2,h3,strong')?.classList.toggle('bt-done',!saved.paypal_link||saved.payment_status==='paid');
       window.dispatchEvent(new CustomEvent("bt-registered",{detail:{proof:last.id,ref:saved.reference}}));
       const status=saved.paypal_link&&saved.payment_status!=='paid'?"Paiement en attente":({pending:"En attente de confirmation",confirmed:"Confirmée",cancelled:"Annulée",completed:"Terminée"})[saved.reservation_status];
       const method=body.payment_method==='card'?"Carte":body.payment_method==='paypal'?'PayPal':"Espèces";
@@ -171,9 +176,9 @@
       if(direct)location.assign('/fr/pago?paso=anticipo#'+saved.paypal_link);
       if(!boat&&!jet&&['card','paypal'].includes(body.payment_method))window.btStartOnline?.(saved,body.payment_method);
     }catch{note.textContent="Enregistrement non vérifié. Réessayez avec les mêmes données pour éviter les doublons."}
-    finally{busy=false;enabled.forEach(n=>n.disabled=false);submit.textContent=buttonText();if(done){controls.querySelectorAll('input,button,select').forEach(n=>n.disabled=n!==start)}else updateAfterFailure()}
+    finally{busy=false;form.removeAttribute('aria-busy');submit.removeAttribute('aria-busy');enabled.forEach(n=>n.disabled=false);submit.textContent=buttonText();if(done){controls.querySelectorAll('input,button,select').forEach(n=>n.disabled=n!==start)}else updateAfterFailure()}
   });
   function updateAfterFailure(){const message=$('bt-status').textContent;update();$('bt-status').textContent=message}
-  $('bt-again').addEventListener('click',e=>{e.preventDefault();location.reload()});
+  $('bt-again').addEventListener('click',e=>{e.preventDefault();if(last)window.btOnce?.forget(last.id);location.reload()});
   start.hidden=false;update();
 })();

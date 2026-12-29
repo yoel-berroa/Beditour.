@@ -552,6 +552,13 @@
       "resultado": "Correcta",
       "fecha": "2026-12-26T19:00:00-04:00",
       "detalle": "Local: precios iguales en servidor y base, combos prohibidos, turnos por hotel, 32 recorridos de botones y reglas nuevas en PostgreSQL 16. Sin probar en producción."
+    },
+    {
+      "id": "BOTONES-UNICO",
+      "modulo": "booking",
+      "resultado": "Correcta",
+      "fecha": "2026-12-29T02:04:03-04:00",
+      "detalle": "tests/botones.py: cuatro toques, un envío; mismo código al recargar; código nuevo en otra reserva; cobro único con aviso. Simulado, sin reservas ni cobros reales."
     }
   ],
   "nota": "Datos de operación agregados consultados en DB; el código de pruebas simuladas no equivale a cobros, publicaciones, entrega a usuario real o revisión visual autenticada."

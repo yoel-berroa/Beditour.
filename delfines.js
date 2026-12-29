@@ -8,7 +8,7 @@
    headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},
    body:JSON.stringify({tour,...data}),cache:'no-store',signal:AbortSignal.timeout(23000)});
   const result=await r.json();
-  if(!r.ok||!result.ok)throw Error(result.code||'retry');
+  if(!r.ok||!result.ok)throw Object.assign(Error(result.code||'retry'),{status:r.status});
   return result;
  };
  const labels={requested:'Pendiente de disponibilidad. No se ha cobrado nada.',proposed:'Revisa el turno alternativo antes de aceptarlo.',confirmed:'Turno confirmado',rejected:'Solicitud cerrada sin cobro'};
@@ -207,8 +207,9 @@
   const body={origin:routeOrigin(routes[current]),quote_version:'dolphin-2026-12-21-v3',expected_total:totalQuote(),excursion_date:date.value,pickup:current,slot:selected,qty:qty(),payment_method:$('method').value,
    customer_name:$('name').value.trim(),whatsapp:phone,email:$('email').value.trim(),whatsapp_opt_in:true,contact:'whatsapp',notes:'Idioma: '+lang,website:$('site').value};
   const signature=JSON.stringify(body);
-  if(last?.signature!==signature)last={signature,id:crypto.randomUUID()};
-  sending=true;$('fields').disabled=true;$('error').textContent='…';
+  if(last?.signature!==signature)last={signature,id:window.btOnce?.id('d'+signature)||crypto.randomUUID()};
+  const send=$('send'),sendText=send.textContent;
+  sending=true;$('fields').disabled=true;$('error').textContent='No cierres ni recargues esta página.';form.setAttribute('aria-busy','true');send.setAttribute('aria-busy','true');send.textContent='Registrando…';
   try{
    const result=await api({...body,...window.beditoursFound?.(),request_id:last.id});
    if(!tokenRE.test(result.tracking)||!result.reference)throw Error();
@@ -218,8 +219,8 @@
    $('df-details').textContent=result.reference+' · '+money(result.total_usd);
    await follow();
    if(!$('pay').hidden)location.assign($('pay').href);
-  }catch(err){$('fields').disabled=false;$('error').textContent=err.message==='NO_AVAILABILITY'?badDate:again}
-  finally{sending=false}
+  }catch(err){if(err.status===409&&err.message!=='NO_AVAILABILITY'&&last){window.btOnce?.forget(last.id);last=null}$('fields').disabled=false;$('error').textContent=err.message==='NO_AVAILABILITY'?badDate:again}
+  finally{sending=false;form.removeAttribute('aria-busy');send.removeAttribute('aria-busy');send.textContent=sendText}
  };
  fetch('/assets/delfines/hoteles.json?v=3',{cache:'no-store'}).then(r=>r.json()).then(data=>{
   routes=data;

@@ -1,0 +1,24 @@
+/* Botones: responden al toque y muestran cuándo están trabajando. Común a todas las páginas públicas.
+   Se usan scale y translate sueltos para no pisar los transform que ya tienen algunos botones. */
+:is(button,.cta,.btn,.bt-action,.bt-pay-link,.booking-primary,.booking-secondary,.buggy-jump,.jump-link,.salida,.bt-review-write,.bt-whatsapp,.tour-fixed a,#pay,#identity,#friend-send):not(#bt-video){-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:scale .28s cubic-bezier(.34,1.7,.5,1),translate .2s ease,opacity .2s ease,box-shadow .2s ease}
+:is(button,.cta,.btn,.bt-action,.bt-pay-link,.booking-primary,.booking-secondary,.buggy-jump,.jump-link,.salida,.bt-review-write,.bt-whatsapp,.tour-fixed a,#pay,#identity,#friend-send):not(#bt-video):not(:disabled):active{scale:.95;transition-duration:.07s}
+@media(hover:hover) and (pointer:fine){:is(.cta,.btn,.bt-action,.bt-pay-link,.booking-primary,.booking-secondary,.buggy-jump,.bt-whatsapp,#bt-start,#reserve,#df-start,#send,#pay,#pay-now,#check-payment,#identity,#friend-send):not(:disabled):hover{translate:0 -2px;box-shadow:0 6px 16px #032f3130}}
+/* Onda desde el punto tocado */
+.bt-wave{overflow:hidden}
+.bt-wave-static{position:relative}
+.bt-wave>.bt-ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.24;pointer-events:none;animation:bt-ripple .55s ease-out forwards}
+@keyframes bt-ripple{from{transform:scale(0)}to{transform:scale(1);opacity:0}}
+/* Trabajando: el botón queda bloqueado, con el círculo de carga */
+button[aria-busy=true]{opacity:.88!important;cursor:progress!important}
+button[aria-busy=true]::before{content:"";display:inline-block;box-sizing:border-box;width:1.1em;height:1.1em;margin-right:.55em;vertical-align:-.18em;border:2.5px solid currentColor;border-right-color:transparent;border-radius:50%;animation:bt-spin .75s linear infinite}
+@keyframes bt-spin{to{transform:rotate(1turn)}}
+form[aria-busy=true] [role=status]{color:#075c57!important}
+/* Listo */
+.bt-panel .bt-done{color:#075c57}
+.bt-done::before{content:"";display:inline-block;width:1.15em;height:1.15em;margin-right:.4em;vertical-align:-.2em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23087850'/%3E%3Cpath d='m6.5 12.5 3.7 3.7 7.3-8' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;animation:bt-pop .45s cubic-bezier(.34,1.7,.5,1)}
+@keyframes bt-pop{from{transform:scale(0)}}
+/* Quien pide menos movimiento en su teléfono: sin rebotes ni ondas; el aviso de carga se mantiene, más lento */
+@media(prefers-reduced-motion:reduce){
+:is(button,a):active,:is(button,a):hover{scale:none!important;translate:none!important}
+.bt-ripple{display:none}.bt-done::before{animation:none}button[aria-busy=true]::before{animation-duration:2.5s}
+}

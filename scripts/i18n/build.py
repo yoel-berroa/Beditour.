@@ -117,7 +117,7 @@ def clean_source(raw):
  return re.sub(r'<!-- bt-i18n-(head|nav|review):start -->[\s\S]*?<!-- bt-i18n-\1:end -->','',raw)
 ICONS='<link rel="icon" href="/favicon.ico?v=2" sizes="32x32"><link rel="icon" href="/icono.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">'
 def head_block(path,lang):
- return '<!-- bt-i18n-head:start -->'+ICONS+(alts(path) if path!='/pago' else '')+'<link rel="stylesheet" href="/idiomas.css?v=2"><script defer src="/idiomas.js?v=2"></script><!-- bt-i18n-head:end -->'
+ return '<!-- bt-i18n-head:start -->'+ICONS+(alts(path) if path!='/pago' else '')+'<link rel="stylesheet" href="/idiomas.css?v=2"><script defer src="/idiomas.js?v=2"></script><link rel="stylesheet" href="/botones.css?v=1"><script defer src="/botones.js?v=1"></script><!-- bt-i18n-head:end -->'
 # FAQPage solo con preguntas visibles: sección .bt-faq de cada guía y excursión (.pq-faq en el parque) y página de preguntas frecuentes.
 # Va en el mismo bloque que Article (@graph): growth-cycle exige Article en cada bloque de una guía.
 def add_faq(raw,path):
