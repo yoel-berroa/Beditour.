@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-28 · Sacred River de noche: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/zGJaVBf5wp8, con subtítulos) y en /sacred-river-de-noche-punta-cana.
 - 2026-12-28 · Polaris de noche: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/_TsJ_OCXNEk, con subtítulos) y en /polaris-de-noche-punta-cana.
 - 2026-12-28 · Full Access: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/BCPc6n4EAgY, con subtítulos) y en /bavaro-adventure-park-punta-cana.
 - 2026-12-28 · Sacred River y Jungle River: video explicativo en español, con dibujo animado propio de su recorrido, turnos, combos, qué incluye y quién puede ir, con los datos de su página. En YouTube (youtu.be/z1B0k-mUAfM, con subtítulos) y en /sacred-river-punta-cana.
