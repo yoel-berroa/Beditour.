@@ -84,6 +84,26 @@
   draw();
  }
 
+ // ── Guías: una tarjeta por guía, con su foto, su tema y su figurita ──
+ // Una guía nueva sin regla propia sale en «Organiza tu viaje».
+ const TEMAS={"es":["Todas","Mar e islas","Aventura y cultura","Organiza tu viaje"],"en":["All","Sea and islands","Adventure and culture","Plan your trip"],"fr":["Tous","Mer et îles","Aventure et culture","Préparez votre voyage"],"pt":["Todos","Mar e ilhas","Aventura e cultura","Organize sua viagem"],"it":["Tutte","Mare e isole","Avventura e cultura","Organizza il viaggio"],"de":["Alle","Meer und Inseln","Abenteuer und Kultur","Reise planen"]}[lang];
+ const GUIA=[[/preguntas/,3,'pregunta'],[/samana-o-santo/,2,'caballo'],[/ballena/,1,'ballena'],[/snorkel/,1,'snorkel'],[/recogida|traslado/,3,'bus'],[/saona-o-catalina/,1,'estrella'],[/saona|catalina|catamaran|playa/,1,'cat'],[/santo-domingo/,2,'monumento'],[/buggy|polaris/,2,'buggy'],[/caballo/,2,'caballo'],[/samana/,2,'cascada'],[/delfin/,1,'delfin'],[/familia/,3,'grupo'],[/llevar/,3,'bolsa'],[/epoca|clima/,3,'sol'],[/que-hacer/,3,'palmera']];
+ function guides(){
+  const cards=$$('.guide-card').filter(c=>$('a[href*="/guia-"]',c)&&$('img',c)),list=$('#guide-list');
+  const data=cards.map(card=>{
+   const href=$('a[href*="/guia-"]',card).getAttribute('href'),[,tema,f]=GUIA.find(g=>g[0].test(href))||[0,3,'guia'];
+   const photo=make('div','d-g-foto'),info=make('div','d-g-info'),title=$('h2,h3',card),text=$('p',card),link=$$(':scope>a',card).pop();
+   const h=make('h3','',clean(title));link.classList.add('d-card-link');
+   photo.append($('img',card),figure(f));info.append(make('span','d-g-tema',TEMAS[tema]),h,text,link);
+   card.classList.add('d-guia-card');card.replaceChildren(photo,info);
+   return {card,tema};
+  });
+  if(!list||data.length<6)return;
+  const row=make('div','d-temas'),chips=TEMAS.map((t,i)=>{const b=button('',t,()=>show(i));b.prepend(figure(['guia','estrella','buggy','calendario'][i]));row.append(b);return b});
+  const show=n=>{chips.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));data.forEach(d=>{d.card.hidden=n>0&&d.tema!==n})};
+  list.before(row);show(0);
+ }
+
  // ── Página de una excursión ──
  function tour(main,controls){
   root.classList.add('d-tour');
@@ -285,7 +305,7 @@
  }
 
  const main=$('main');if(!main)return;
- figures();
+ figures();guides();
  if($('.tour',main)&&$('.filters',main))home();
  else{
   const controls=$('#saona')||$('#reserva');

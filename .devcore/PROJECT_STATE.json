@@ -1,9 +1,9 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-29T19:26:50-04:00",
+  "updated_at": "2026-12-29T19:32:34-04:00",
   "rama": "main",
-  "baseline_commit": "7bb34b8b4234c665a4530d891be3af6b2227073f",
-  "ultimo_avance": "Rama `pruebas` (orden del propietario): la figurita de Bayahíbe es su faro, en el inicio y en la reserva. Falta confirmar los colores.",
+  "baseline_commit": "f6b9090164655fc6ceec2b4239bdb2edbaaf0cd2",
+  "ultimo_avance": "Rama `pruebas` (orden del propietario): guías con tarjeta propia (foto, tema, figurita y botón), filtro por tema en `/guias` y las tres del inicio con foto. Una guía nueva toma el diseño sola (`GUIA` en `diseno.js`).",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
     "barco-privado.html",
@@ -20,9 +20,9 @@
     "de/delfines-funtastic-punta-cana.html",
     "de/delfines-punta-cana.html",
     "de/delfines-royal-excellence-punta-cana.html",
-    "… y 259 más"
+    "… y 258 más"
   ],
-  "cambios": "Rama `pruebas` (orden del propietario): figurita y texto juntos en itinerario, listas, precios, reserva y preguntas; `scripts/figuras.py` une cada texto en esp… | Rama `pruebas` (órdenes del propietario): tarjetas del inicio con el tamaño de la web real; figuritas propias (`figuras.svg`) de lo que incluye cada excursión… | Rama `pruebas` (orden del propietario): en las excursiones, foto de portada arriba y las demás debajo en un carrusel que se desliza; tocar una la pone grande.…",
+  "cambios": "Rama `pruebas` (orden del propietario): la figurita de Bayahíbe es su faro, en el inicio y en la reserva. Falta confirmar los colores. | Rama `pruebas` (orden del propietario): figurita y texto juntos en itinerario, listas, precios, reserva y preguntas; `scripts/figuras.py` une cada texto en esp… | Rama `pruebas` (órdenes del propietario): tarjetas del inicio con el tamaño de la web real; figuritas propias (`figuras.svg`) de lo que incluye cada excursión…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"
