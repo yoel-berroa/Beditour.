@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T08:20:36-04:00
+- Fecha: 2026-12-29T08:22:21-04:00
 - Rama: main
-- Último commit base verificado: `a9282289e2c841e80f5c72ccf9031da0b1b51bce` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `5b514ddf5ed2cea372ac1cd92a358326c789cf38` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: Las redes aprenden de sus resultados (orden del propietario): cada semana `bt_social.aprender()` compara cada excursión con lo esperado (vistas y reacciones, visitas a la web desde redes y, con más peso, reservas que dicen venir de redes) y da un factor de 0,7 a 2 que multiplica al interés de búsqueda en fotos, historias y videos. Con pocos datos queda cerca de 1. Arreglada la lectura de resultados de Facebook (Meta cambió los nombres; antes salía siempre vacía) y añadida la de TikTok por Buffer. Falta: reunir unas semanas de datos y revisar a finales de enero si conviene un segundo video.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, scripts/video/demanda.sql, scripts/video/guiones.py, supabase/SOCIAL.md, supabase/functions/tiktok/index.ts, supabase/migrations/20261229140000_beditours_redes_aprende.sql
+- Archivos modificados: scripts/video/demanda.json
 - Avances anteriores: Redes: foto y video caducan a las 12 horas y no se crean imágenes de fechas pasadas, para que lo atrasado no le quite el turno a lo de hoy. Pruebas privadas co… | Almacén de redes sin fallos de subida: freno en 250 MB (decidido por el propietario) del 1 GB gratis; el archivo se comprueba entero al guardarlo; tres intento… | Guía del día publicada desde la cola: Buggy en Punta Cana: ¿Playa Macao, Buggy VIP o Polaris? (/guia-buggy-o-polaris-en-punta-cana). Búsqueda elegida: dune bug…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
