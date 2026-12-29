@@ -58,8 +58,9 @@ async function trabajar(ticket:string){
   }
   const x=await canal();if(x.tiktok.length!==1)throw new Fallo("canal",0,String(x.tiktok.length));
   const k=x.tiktok[0];if(c.canal&&c.canal!==k.id)throw new Fallo("canal",0,"otra cuenta");
+  const muestra=c.tipo==="prueba"&&!c.path;if(muestra)c.path="00000000-0000-4000-8000-000000000000.jpg"; // prueba sin archivo: tarjeta pública de la web
   const ext=/^[0-9a-f-]{36}\.(mp4|mov|jpg|png|webp)$/.exec(c.path||"")?.[1];if(!ext)throw new Fallo("original");const video=ext==="mp4"||ext==="mov";
-  const sk=env("SUPABASE_SERVICE_ROLE_KEY"),f=await fetch(env("SUPABASE_URL")+"/storage/v1/object/authenticated/beditours-originals/"+c.path,{headers:{apikey:sk,Authorization:"Bearer "+sk},signal:espera(40000)});
+  const sk=env("SUPABASE_SERVICE_ROLE_KEY"),f=muestra?await fetch("https://beditours.com/assets/social/saona-1-p.jpg",{signal:espera(15000)}):await fetch(env("SUPABASE_URL")+"/storage/v1/object/authenticated/beditours-originals/"+c.path,{headers:{apikey:sk,Authorization:"Bearer "+sk},signal:espera(40000)});
   if(!f.ok)throw new Fallo("original",f.status);
   const bytes=new Uint8Array(await f.arrayBuffer());if(bytes.length<1000||bytes.length>MAX)throw new Fallo("original");
   const id=await archivo(bytes,k.org,ext);
