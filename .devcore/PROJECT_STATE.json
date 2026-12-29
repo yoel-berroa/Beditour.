@@ -1,12 +1,10 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-29T18:49:13-04:00",
+  "updated_at": "2026-12-29T18:52:21-04:00",
   "rama": "main",
-  "baseline_commit": "d851e4a566db486ed00a32453b98c2c023b3ca01",
+  "baseline_commit": "2a3ecb26f4c37c4202c5e97a555b18c2321634f6",
   "ultimo_avance": "Rama `pruebas` (orden del propietario): web de pruebas aparte (Worker `beditours-pruebas`, `scripts/pruebas/`), sin reservas, cobros ni estadísticas. Lleva el diseño nuevo (`diseno.css`, `diseno.js`): lugar de hospedaje en el inicio, tarjetas compactas y reserva en cuatro pasos. Falta su aprobación para pasarlo a main, y pasar antes las pruebas de siempre.",
   "archivos_modificados": [
-    ".assetsignore",
-    ".devcore/CHANGELOG.md",
     "barco-privado.html",
     "bavaro-adventure-park-punta-cana.html",
     "buggy-vip-punta-cana.html",
@@ -20,7 +18,9 @@
     "de/delfines-explorer-punta-cana.html",
     "de/delfines-funtastic-punta-cana.html",
     "de/delfines-punta-cana.html",
-    "… y 259 más"
+    "de/delfines-royal-excellence-punta-cana.html",
+    "de/guia-ballenas-samana-desde-punta-cana.html",
+    "… y 257 más"
   ],
   "cambios": "Samaná desde Punta Cana: video explicativo en inglés hecho (guion `samana_punta_cana_en`), mismos datos y escenas que el español. Aprobado por el propietario;… | Bot, informe de visitas: si Cloudflare contesta vacío, se vuelve a preguntar hasta tres veces y, si sigue igual, lo dice en vez de «Sin visitas registradas». | SEO: la revisión ya no toma por error la ficha del video explicativo de una página (falsa alarma en Isla Saona desde el 27-dic, que dejaba sin renovar los dato…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",

@@ -171,3 +171,4 @@ html.d-abierto,html.d-abierto body{overflow:hidden}
 .d .d-coral{color:var(--tinta)!important}
 .d .d-res #date-availability:not(:empty){display:block}
 .d .d-res #hotel{display:block;width:100%;box-sizing:border-box;min-height:50px;margin-top:6px;padding:11px 14px;border:1px solid #a2bfba;border-radius:10px;background:#fff;color:var(--tinta);font:400 16px/1.3 system-ui,sans-serif}
+.d-guia>body>header strong a{font-size:inherit;color:var(--tinta)}

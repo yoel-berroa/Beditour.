@@ -30,6 +30,7 @@
    if(at('desde-bayahibe'))go.bay=at('desde-bayahibe');
    if(at('desde-santo-domingo'))go.sd=at('desde-santo-domingo');
    if(boat)go.bay=go.sd=main;
+   if(card.dataset.bay)go.bay={href:main.href,price:card.dataset.bay};
    const price=$('.tour-price strong',card),link=make('a','d-card-link',W.ver);
    card.append(link);
    return {card,go,price,base:price?.textContent,link,cat:card.dataset.category};
@@ -57,7 +58,7 @@
    tip.textContent=W.aviso+(place==='bay'?' '+W.taxi:'');
    const list=data.filter(d=>d.go[place]&&(cat==='Todas'||d.cat===cat)),short=cat==='Todas'&&!open&&list.length>10;
    data.forEach(d=>{d.card.hidden=!list.includes(d)||short&&list.indexOf(d)>8});
-   list.forEach(d=>{const t=d.go[place];d.link.href=t.href;if(d.price)d.price.textContent=/US\$/.test(t.price||'')&&d.card.querySelector('.salidas')&&!/delfines/.test(t.href)?t.price:d.base});
+   list.forEach(d=>{const t=d.go[place];d.link.href=t.href;if(d.price)d.price.textContent=/US\$/.test(t.price||'')&&d.card.querySelector('.salidas')&&(t!==d.go.pc||!d.card.dataset.bay)?t.price:d.base});
    count.textContent=W.desde+' '+names[place]+' · '+list.length;
    more.hidden=!short;more.textContent=W.todas.replace('#',list.length);
    // En una categoría sin salidas desde ese lugar, se vuelve a «Todas».

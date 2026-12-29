@@ -2,7 +2,7 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-29T18:49:13-04:00
+- Memoria: 2026-12-29T18:52:21-04:00
 - Último avance: Rama `pruebas` (orden del propietario): web de pruebas aparte (Worker `beditours-pruebas`, `scripts/pruebas/`), sin reservas, cobros ni estadísticas. Lleva el diseño nuevo (`diseno.css`, `diseno.js`): lugar de hospedaje en el inicio, tarjetas compactas y reserva en cuatro pasos. Falta su aprobación para pasarlo a main…
 - Avances anteriores (detalle en CHANGELOG.md):
   - 2026-12-29 · Samaná desde Punta Cana: video explicativo en inglés hecho (guion `samana_punta_cana_en`), mismos datos y esc…
@@ -11,7 +11,7 @@ Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español 
   - 2026-12-29 · Una excursión nueva entra sola en el SEO (orden del propietario): `scripts/seo/excursiones.py` saca la lista…
   - 2026-12-29 · SEO y competencia (orden del propietario): el jet ski y las actividades del parque entran en las palabras que…
   - 2026-12-29 · Estadísticas de visitas (pedido del propietario): el origen (Google, redes, IA…) se conserva al pasar de pági…
-- Base Git comprobada: `d851e4a566db486ed00a32453b98c2c023b3ca01` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `2a3ecb26f4c37c4202c5e97a555b18c2321634f6` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.
