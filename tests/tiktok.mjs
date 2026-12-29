@@ -15,12 +15,13 @@ async function corre({claim,canales=[{id:'canal_1',service:'tiktok',name:'bedito
   if(q.includes('organizations'))return j({data:{account:{organizations:[{id:'org_123'}]}}});
   if(q.includes('channels('))return j({data:{channels:canales}});
   if(q.includes('createPost'))return crear(JSON.parse(o.body).variables.i,j);
-  if(q.includes('post(input'))return j({data:{post:estado}});throw Error('?')};
+  if(q.includes('deletePost'))return j({data:{deletePost:{__typename:'ok'}}});if(q.includes('post(input'))return j({data:{post:estado}});throw Error('?')};
  const r=await handler(new Request('https://x',{method:'POST',body:JSON.stringify({ticket:T})}));assert.equal(r.status,202);return {fin,vis};
 }
 const pub={ok:true,tipo:'publicar',texto:'Hola',path:T+'.mp4',canal:null};
-let r=await corre({claim:pub,crear:(i,j)=>{assert.deepEqual(i.assets,[{video:{id:'asset_123'}}]);assert.equal(i.schedulingType,'automatic');return j({data:{createPost:{post:{id:'post_123'}}}})}});
+let r=await corre({claim:pub,crear:(i,j)=>{assert.deepEqual(i.assets,[{video:{id:'asset_123'}}]);assert.equal(i.schedulingType,'automatic');assert.equal(i.mode,'shareNow');assert.equal(i.needsApproval,false);assert(!('saveToDraft' in i));return j({data:{createPost:{post:{id:'post_123'}}}})}});
 assert.equal(r.fin.estado,'enviado');assert.equal(r.fin.post,'post_123');
+r=await corre({claim:{...pub,tipo:'prueba'},crear:(i,j)=>{assert.equal(i.saveToDraft,true);assert.notEqual(i.mode,'shareNow');return j({data:{createPost:{post:{id:'post_123',status:'draft'}},deletePost:{}}})}});assert.equal(r.fin.estado,'listo');
 r=await corre({claim:pub,crear:()=>{throw Error('corte')}});assert.equal(r.fin.estado,'revisar');
 r=await corre({claim:pub,crear:(i,j)=>j({data:{createPost:{message:'no'}}})});assert.equal(r.fin.estado,'error');
 r=await corre({claim:pub,permiso:false,crear:()=>assert.fail('no debe publicar')});assert.equal(r.fin.estado,'cancelado');

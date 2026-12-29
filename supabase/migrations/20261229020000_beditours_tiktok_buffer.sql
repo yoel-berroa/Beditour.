@@ -5,7 +5,7 @@ insert into bt_social.tiktok_config default values;
 create table bt_social.tiktok_posts(
  id bigint generated always as identity primary key,
  media_id uuid unique references bt_social.media(id),
- tipo text not null default 'publicar' check(tipo in('publicar','consulta')),
+ tipo text not null default 'publicar' check(tipo in('publicar','consulta','prueba')),
  texto text check(char_length(texto)<=2200),
  estado text not null default 'listo' check(estado in('listo','trabajando','enviado','publicado','error','revisar','cancelado')),
  boleto uuid, empezo timestamptz, termino timestamptz, mirado timestamptz, intentos int not null default 0,
@@ -59,9 +59,9 @@ begin
   return jsonb_build_object('ok',v.estado='trabajando' and exists(select from bt_social.media where id=v.media_id and state='ready' and rights) and not (select paused from bt_social.config));
  elsif p->>'op'='finish' then
   if v.estado not in('trabajando','enviado') then return '{"ok":false}'; end if;
-  update bt_social.tiktok_posts set estado=case when v.tipo='consulta' and p->>'estado'='listo' then 'publicado' else p->>'estado' end,termino=now(),boleto=null,
+  update bt_social.tiktok_posts set estado=case when v.tipo<>'publicar' and p->>'estado'='listo' then 'publicado' else p->>'estado' end,termino=now(),boleto=null,
    post=coalesce(p->>'post',post),enlace=coalesce(case when p->>'enlace' ~ '^https://[a-z.]*tiktok\.com/' then p->>'enlace' end,enlace),resultado=p->'resultado' where id=v.id;
-  if p->>'canal' is not null then update bt_social.tiktok_config set canal=coalesce(canal,p->>'canal'); end if;
+  if p->>'canal' is not null then update bt_social.tiktok_config set canal=coalesce(canal,p->>'canal') where id=1; end if;
   return '{"ok":true}';
  end if;
  raise exception 'op';
@@ -84,7 +84,7 @@ create trigger tiktok_al_publicar after update of state on bt_social.drafts for 
 create function bt_social.tiktok_seguir() returns void language plpgsql set search_path to '' as $f$
 declare v bt_social.tiktok_posts%rowtype; k text; m text;
 begin
- update bt_social.tiktok_posts set estado=case when tipo='consulta' then 'error' else 'revisar' end,boleto=null,resultado='{"paso":"cortado"}' where estado='trabajando' and empezo<now()-interval '10 minutes';
+ update bt_social.tiktok_posts set estado=case when tipo<>'publicar' then 'error' else 'revisar' end,boleto=null,resultado='{"paso":"cortado"}' where estado='trabajando' and empezo<now()-interval '10 minutes';
  for v in select * from bt_social.tiktok_posts where tipo='publicar' and ((estado='enviado' and creado>now()-interval '6 hours') or (estado='listo' and creado between now()-interval '6 hours' and now()-interval '5 minutes') or (estado='error' and intentos<2 and post is null and resultado->>'paso' in('red','cuenta','canales','subida','archivo') and creado>now()-interval '6 hours')) loop
   update bt_social.tiktok_posts set estado='listo' where id=v.id and estado='error';
   perform bt_social.tiktok_llamar(v.id);

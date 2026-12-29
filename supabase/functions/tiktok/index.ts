@@ -66,8 +66,11 @@ async function trabajar(ticket:string){
   // Última comprobación: pudo pausarse o excluirse mientras subía.
   if((await rpc({op:"permiso",ticket})).ok!==true)return void await fin("cancelado",{paso:"permiso"});
   creando=true;
-  const r=(await gql("mutation($i:CreatePostInput!){createPost(input:$i){__typename ... on PostActionSuccess{post{id status}} ... on MutationError{message}}}",{i:{text:c.texto,channelId:k.id,schedulingType:"automatic",mode:"shareNow",assets:[{video:{id}}]}},"publicar")).createPost;
+  // Contenido propio de la marca: TikTok pide declararlo. La prueba queda en borrador y se borra.
+  const prueba=c.tipo==="prueba",i={text:c.texto,channelId:k.id,schedulingType:"automatic",mode:prueba?"addToQueue":"shareNow",needsApproval:false,assets:[{video:{id}}],metadata:{tiktok:{isBrandOrganic:true}},...(prueba?{saveToDraft:true}:{})};
+  const r=(await gql("mutation($i:CreatePostInput!){createPost(input:$i){__typename ... on PostActionSuccess{post{id status}} ... on MutationError{message}}}",{i},"publicar")).createPost;
   if(!r?.post?.id){creando=false;throw new Fallo("publicar",0,limpio(r?.message||r?.__typename))}
+  if(prueba){const d=await gql("mutation($i:DeletePostInput!){deletePost(input:$i){__typename}}",{i:{id:r.post.id}},"borrar").catch(e=>({error:e.motivo}));return void await fin("listo",{estado:r.post.status,borrado:d})}
   post=r.post.id;await fin("enviado",{paso:"buffer"},{post,canal:k.id});
  }catch(e){
   const f=e instanceof Fallo?e:new Fallo("red");
