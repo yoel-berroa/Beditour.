@@ -345,7 +345,7 @@ async function sendCopyable(caption:string,title="📋 DESCRIPCIÓN. Toca el tex
  return false;
 }
 // Entrega al propietario el archivo descargable para TikTok y los estados de WhatsApp.
-async function sendToOwner(bytes:Uint8Array,video:boolean,caption:string,intro="📲 PARA TIKTOK Y ESTADO DE WHATSAPP\n"+(video?"Video":"Imagen")+". La descripción va abajo, lista para copiar.",keys?:object[][],name=video?"beditours-video.mp4":"beditours-foto.jpg"){
+async function sendToOwner(bytes:Uint8Array,video:boolean,caption:string,intro="📲 PARA ESTADO DE WHATSAPP\n"+(video?"Video":"Imagen")+". En Instagram, Facebook y TikTok sale solo. La descripción va abajo, lista para copiar.",keys?:object[][],name=video?"beditours-video.mp4":"beditours-foto.jpg"){
  const {token,chat}=telegramTarget();if(!token||!chat)return false;
  const form=new FormData();
  form.set("chat_id",chat);

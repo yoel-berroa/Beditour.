@@ -24,6 +24,7 @@ assert.equal(r.fin.estado,'enviado');assert.equal(r.fin.post,'post_123');
 r=await corre({claim:{...pub,tipo:'prueba'},crear:(i,j)=>{assert.equal(i.saveToDraft,true);assert.notEqual(i.mode,'shareNow');return j({data:{createPost:{post:{id:'post_123',status:'draft'}},deletePost:{}}})}});assert.equal(r.fin.estado,'listo');
 r=await corre({claim:pub,crear:()=>{throw Error('corte')}});assert.equal(r.fin.estado,'revisar');
 r=await corre({claim:pub,crear:(i,j)=>j({data:{createPost:{message:'no'}}})});assert.equal(r.fin.estado,'error');
+r=await corre({claim:{...pub,path:T+'.jpg'},crear:(i,j)=>{assert.deepEqual(i.assets,[{image:{id:'asset_123'}}]);return j({data:{createPost:{post:{id:'post_123'}}}})}});assert.equal(r.fin.estado,'enviado');
 r=await corre({claim:pub,permiso:false,crear:()=>assert.fail('no debe publicar')});assert.equal(r.fin.estado,'cancelado');
 r=await corre({claim:pub,canales:[],crear:()=>assert.fail()});assert.equal(r.fin.resultado.paso,'canal');
 r=await corre({claim:{...pub,canal:'otro_canal'},crear:()=>assert.fail()});assert.equal(r.fin.resultado.paso,'canal');

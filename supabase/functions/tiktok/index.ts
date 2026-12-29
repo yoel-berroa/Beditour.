@@ -26,9 +26,9 @@ async function canal(){
  const t=hay.filter(c=>c.service==="tiktok");
  return {todos:hay.map(c=>({red:c.service,nombre:c.displayName||c.name})),tiktok:t};
 }
-async function archivo(bytes:Uint8Array,org:string){
+async function archivo(bytes:Uint8Array,org:string,ext:string){
  const b64=(s:string)=>btoa(s);
- let r:Response;try{r=await fetch(SUBIR,{method:"POST",headers:{...auth(),"Tus-Resumable":"1.0.0","Content-Type":"application/offset+octet-stream","Upload-Length":String(bytes.length),"Upload-Metadata":`filename ${b64("beditours.mp4")},organizationId ${b64(org)}`},body:bytes as BodyInit,signal:espera(90000)})}catch{throw new Fallo("subida")}
+ let r:Response;try{r=await fetch(SUBIR,{method:"POST",headers:{...auth(),"Tus-Resumable":"1.0.0","Content-Type":"application/offset+octet-stream","Upload-Length":String(bytes.length),"Upload-Metadata":`filename ${b64("beditours."+ext)},organizationId ${b64(org)}`},body:bytes as BodyInit,signal:espera(90000)})}catch{throw new Fallo("subida")}
  const a=await r.json().catch(()=>null);
  if(!r.ok||!ident.test(a?.id||""))throw new Fallo("subida",r.status,limpio(a?.message||a?.error?.message||a?.error));
  let estado=a.status;
@@ -58,16 +58,16 @@ async function trabajar(ticket:string){
   }
   const x=await canal();if(x.tiktok.length!==1)throw new Fallo("canal",0,String(x.tiktok.length));
   const k=x.tiktok[0];if(c.canal&&c.canal!==k.id)throw new Fallo("canal",0,"otra cuenta");
-  if(!/^[0-9a-f-]{36}\.mp4$/.test(c.path||""))throw new Fallo("original");
+  const ext=/^[0-9a-f-]{36}\.(mp4|mov|jpg|png|webp)$/.exec(c.path||"")?.[1];if(!ext)throw new Fallo("original");const video=ext==="mp4"||ext==="mov";
   const sk=env("SUPABASE_SERVICE_ROLE_KEY"),f=await fetch(env("SUPABASE_URL")+"/storage/v1/object/authenticated/beditours-originals/"+c.path,{headers:{apikey:sk,Authorization:"Bearer "+sk},signal:espera(40000)});
   if(!f.ok)throw new Fallo("original",f.status);
   const bytes=new Uint8Array(await f.arrayBuffer());if(bytes.length<1000||bytes.length>MAX)throw new Fallo("original");
-  const id=await archivo(bytes,k.org);
+  const id=await archivo(bytes,k.org,ext);
   // Última comprobación: pudo pausarse o excluirse mientras subía.
   if((await rpc({op:"permiso",ticket})).ok!==true)return void await fin("cancelado",{paso:"permiso"});
   creando=true;
   // Contenido propio de la marca: TikTok pide declararlo. La prueba queda en borrador y se borra.
-  const prueba=c.tipo==="prueba",i={text:c.texto,channelId:k.id,schedulingType:"automatic",mode:prueba?"addToQueue":"shareNow",needsApproval:false,assets:[{video:{id}}],metadata:{tiktok:{isBrandOrganic:true}},...(prueba?{saveToDraft:true}:{})};
+  const prueba=c.tipo==="prueba",i={text:c.texto,channelId:k.id,schedulingType:"automatic",mode:prueba?"addToQueue":"shareNow",needsApproval:false,assets:[video?{video:{id}}:{image:{id}}],metadata:{tiktok:{isBrandOrganic:true}},...(prueba?{saveToDraft:true}:{})};
   const r=(await gql("mutation($i:CreatePostInput!){createPost(input:$i){__typename ... on PostActionSuccess{post{id status}} ... on MutationError{message}}}",{i},"publicar")).createPost;
   if(!r?.post?.id){creando=false;throw new Fallo("publicar",0,limpio(r?.message||r?.__typename))}
   if(prueba){const d=await gql("mutation($i:DeletePostInput!){deletePost(input:$i){__typename}}",{i:{id:r.post.id}},"borrar").catch(e=>({error:e.motivo}));return void await fin("listo",{estado:r.post.status,borrado:d})}
