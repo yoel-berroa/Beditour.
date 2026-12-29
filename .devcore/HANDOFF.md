@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-28T14:56:00-04:00
+- Fecha: 2026-12-28T21:25:13-04:00
 - Rama: main
-- Último commit base verificado: `58081aa7f4f096501079910f3f23ad5f7867e52a` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Seguridad: revisión semanal. Zona a fondo: reservas y precios (a). Sin llaves en los archivos ni en el historial completo de todas las ramas; auditoría automática y permisos de la base de datos en orden; funciones publicadas al día con el repositorio en lo que afecta a la seguridad. Sin cambios en producción. Próxima zona: pagos y saldos (b).
+- Último commit base verificado: `3399715bfacd9065b33fe54b90c1c732910f0cc4` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: TikTok por Buffer (orden del propietario): función `tiktok`, tablas `bt_social.tiktok_*`, secreto `BUFFER_API_KEY` (vence en diciembre de 2027). Cuando un video sale en Instagram o Facebook, se manda una sola vez a TikTok; el Cron de avisos comprueba si salió y avisa por Telegram si no. Probado en borrador privado y borrado. Apagado hasta que el propietario apruebe la primera publicación: se enciende con `update bt_social.tiktok_config set activo=true where id=1`. Prueba: `tests/tiktok.mjs`.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md
-- Avances anteriores: Videos explicativos: el propietario aprobó los 14 (Saona VIP, Catalina, Samaná, Santo Domingo, buggy, jet ski, lancha y barco). Suben a YouTube en dos noches,… | Lancha y barco privados: snorkeling incluido (en Catuano si eligen Saona, con parada en la piscina natural; en los arrecifes de coral si eligen Catalina), en l… | Videos explicativos: hechos los 11 que faltaban en español (Catalina ×3, Santo Domingo ×2, Samaná ×2, buggy a Macao, jet ski, lancha y barco privados), con map…
+- Archivos modificados: .devcore/CHANGELOG.md, supabase/SOCIAL.md
+- Avances anteriores: Seguridad: revisión semanal. Zona a fondo: reservas y precios (a). Sin llaves en los archivos ni en el historial completo de todas las ramas; auditoría automát… | Videos explicativos: el propietario aprobó los 14 (Saona VIP, Catalina, Samaná, Santo Domingo, buggy, jet ski, lancha y barco). Suben a YouTube en dos noches,… | Lancha y barco privados: snorkeling incluido (en Catuano si eligen Saona, con parada en la piscina natural; en los arrecifes de coral si eligen Catalina), en l…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

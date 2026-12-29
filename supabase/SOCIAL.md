@@ -33,3 +33,6 @@ El motor creativo está integrado en el mismo ciclo Supabase Cron. Ocho temas ed
 - El renderer incluye JPEG JS (licencia en vendor) y mapa de glifos DejaVu (licencia en vendor); el vídeo original no contiene archivos de terceros. Test local: `node tests/social-creative.mjs`. Los resultados de publicación/estadísticas dependen de las respuestas oficiales, no de mocks.
 
 - Las pruebas privadas se renuevan en el mismo ciclo horario antes de los 30 días de vigencia. Un ciclo de QA es exclusivamente privado; los formatos generados requieren sus propias pruebas vigentes.
+
+## TikTok por Buffer
+TikTok no aprueba programas que solo suben a cuentas propias; se publica con la cuenta gratuita de Buffer del propietario (canal `bedi.tours`). `bt_social.tiktok_enviar(media)` envía un video; `tiktok_consulta()` solo mira la conexión. El estado `revisar` no se repite solo. Se declara como contenido promocional propio, como pide TikTok. En Buffer no se conectan Instagram, Facebook ni YouTube, para no duplicar.
