@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-29 · Reservas de Saona, Saona VIP y Catalina (pedido del propietario, tras una reserva con hotel y muelle a la vez): la casilla «prefiero ir por mi cuenta» pasa a ser la pregunta «¿Cómo quieres llegar?», junto al precio y donde va el hotel; quien va al muelle no ve hotel ni habitación y lee que no hay recogida; antes de confirmar se ve cómo llega. Seis idiomas; precios y reglas sin cambios. Prueba: `tests/salidas.py`.
 - 2026-12-29 · Lancha y barco privados: «Tu excursión privada incluye» dice que la entrada al parque nacional va incluida si eligen Isla Saona (respuesta del propietario), en seis idiomas. Catamarán compartido descartado; cenotes, más adelante.
 - 2026-12-29 · Competencia semanal: `/lancha-privada` con título y descripción nuevos («Lancha privada a Saona o Catalina desde Punta Cana») y `/catamaran-privado-punta-cana` con cuatro preguntas más (cuántos caben, duración y Premium, snorkel, qué llevar), con datos ya publicados y en seis idiomas. `/barco-privado` se deja igual para poder comparar. Falta medir el efecto en Google pasados 31 días.
 - 2026-12-29 · Foto del guía por reserva (orden del propietario; antes por excursión): Telegram da un enlace por cliente, él lo manda al guía y el guía solo toma y sube la foto, sin lista ni marcas. La foto se pega sola a esa reserva.

@@ -38,10 +38,14 @@ with sync_playwright() as pw:
   p.goto('https://beditours.com/'+slug);p.wait_for_function("!!window.beditoursHotelZone?.('Sunscape Dominicus')")
   assert not p.locator('input[name="bf-origin"]').first.is_visible() and p.locator('.bf-salidas a').count()>=1
   sam='samana' in slug
-  if own:p.check('#bf-own')
+  if own:p.check('input[name=bf-how-top][value=own]')
   if sam:p.check('input[value=normal]')
   for _ in range(abs(delta)):p.click(f'.qty-btn[data-group=adult][data-delta="{1 if delta>0 else -1}"]')
-  p.click('#reserve' if sa else '#bt-start');p.fill(hot,hotel);p.wait_for_timeout(150);assert total()==want,(slug,delta,own,hotel,total(),want)
+  p.click('#reserve' if sa else '#bt-start')
+  # Quien va por su cuenta no ve hotel ni habitación.
+  if own:assert not p.is_visible(hot) and not p.is_visible('[name=room]') and p.is_visible('.bf-pier') and p.is_checked('input[name=bf-how][value=own]'),slug
+  else:p.fill(hot,hotel)
+  p.wait_for_timeout(150);assert total()==want,(slug,delta,own,hotel,total(),want)
   aviso=p.locator('#taxi-aviso');assert aviso.is_visible()==(origin=='Bayahibe' and not own),slug
   if aviso.is_visible():assert ('Benerito' in aviso.inner_text())==(not sa and not vip and not sam),slug
   if sam and aviso.is_visible():assert '160' in p.inner_text('#taxi') or delta==9 and '320' in p.inner_text('#taxi'),p.inner_text('#taxi')
@@ -49,7 +53,16 @@ with sync_playwright() as pw:
   p.locator('label:has(input[name=payment_method][value=cash])').first.click()
   if sa:p.wait_for_function("!document.querySelector('#booking-submit').disabled")
   n=len(calls);p.click('#booking-submit' if sa else '#bt-submit');p.wait_for_timeout(400);assert len(calls)==n+1,(slug,p.inner_text('#booking-status' if sa else '#bt-status'))
-  c=calls[-1];assert c.get('tour','isla-saona')==('isla-saona' if sa else 'samana' if sam else 'saona-vip-4-playas' if vip else 'santo-domingo' if re.search('(^|/)santo-domingo',slug) else 'isla-catalina') and c['origin']==origin and c.get('transport','pickup')==('own' if own else 'pickup'),c;print(slug,'ok',want)
+  c=calls[-1]
+  if own:assert c['pickup']=='Muelle (por su cuenta)' and c['transport']=='own' and not c.get('room'),(slug,c)
+  assert c.get('tour','isla-saona')==('isla-saona' if sa else 'samana' if sam else 'saona-vip-4-playas' if vip else 'santo-domingo' if re.search('(^|/)santo-domingo',slug) else 'isla-catalina') and c['origin']==origin and c.get('transport','pickup')==('own' if own else 'pickup'),c;print(slug,'ok',want)
+ for slug,hot in(('isla-saona','#customer-pickup'),('en/isla-catalina','#bt-pickup')):
+  p.goto('https://beditours.com/'+slug);p.wait_for_function("!!window.beditoursHotelZone?.('Sunscape Dominicus')");p.click('#reserve' if 'saona' in slug else '#bt-start');p.fill(hot,PC)
+  assert PC in p.inner_text('.bf-resumen')
+  p.check('input[name=bf-how][value=own]');assert not p.is_visible(hot) and PC not in p.inner_text('.bf-resumen')
+  p.check('input[name=bf-how][value=pickup]');assert p.is_visible(hot) and p.input_value(hot)==PC and PC in p.inner_text('.bf-resumen')
+  p.locator('.bf-how').last.scroll_into_view_if_needed();p.screenshot(path='/tmp/how-%s.png'%hot[1])
+  p.check('input[name=bf-how][value=own]');p.locator('.bf-how').last.scroll_into_view_if_needed();p.screenshot(path='/tmp/how2-%s.png'%hot[1])
  # Con recogida en Santo Domingo no se puede reservar con menos de 6.
  p.goto('https://beditours.com/isla-saona-desde-santo-domingo');p.click('.qty-btn[data-group=adult][data-delta="-1"]');assert 'Falta 1 pasajero' in p.inner_text('#minimum')
  p.click('#reserve');assert p.inner_text('#bf-need') or not p.is_visible('#booking')

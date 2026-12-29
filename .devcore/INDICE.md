@@ -33,7 +33,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `devcore.js` — DEV CORE: data is retrieved only via the existing authenticated admin session.
 - `encuentro.js` — Cap Cana
 - `formulario.css` — Formulario de reserva por pasos
-- `formulario.js` — Primer paso del formulario
+- `formulario.js` — Lugar de salida y cómo llega el cliente (recogida o por su cuenta al muelle).
 - `foto.html` — Foto de la excursión | Beditours
 - `foto.js` — Página del guía
 - `guia-ballenas-samana-desde-punta-cana.html` — Ballenas en Samaná desde Punta Cana: fechas y plan | Beditours

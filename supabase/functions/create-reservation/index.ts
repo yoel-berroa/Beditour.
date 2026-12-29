@@ -151,7 +151,8 @@ Deno.serve(async(req:Request)=>{
    // Buggy: quien va por su cuenta llega directo al rancho, no al muelle.
    const ownRanch=price.excursion==="Buggy"&&b.transport==="own",ownPier=!boat&&!ownRanch&&b.transport==="own";
    const pickupFinal=ownRanch?"Rancho de los buggies · https://maps.google.com/?q=18.735775,-68.547382":ownPier?"Muelle · punto de encuentro (hora exacta por confirmar)":pickup;
-   const notesFinal=ownPier?((notes?notes+" · ":"")+"Hotel indicado por el cliente: "+pickup):notes;
+   // El formulario ya no pide hotel a quien va por su cuenta; una página vieja en caché todavía puede mandarlo.
+   const notesFinal=ownPier&&pickup!=="Muelle (por su cuenta)"?((notes?notes+" · ":"")+"Hotel indicado por el cliente: "+pickup):notes;
    const info={...price,late_token,excursion_date,customer_name,email,whatsapp,pickup:pickupFinal,notes:notesFinal,payment_method};
    const replay=async()=>{
      const [saved]=await db({request_id:"eq."+request_id,select:"*",limit:"1"});

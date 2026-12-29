@@ -68,3 +68,12 @@
 
 /* Páginas por lugar de salida */
 .bf-options[hidden]{display:none!important}.bf-salidas{margin:0 0 12px}.bf-salidas a{color:#075c57;font-weight:650}.salida-reglas{margin:26px 0;background:#e7f4ee;border-radius:18px;padding:18px 20px}.salida-reglas h2{font-size:clamp(20px,3vw,26px);margin:0 0 10px}.salida-reglas ul{margin:0;padding-left:20px;line-height:1.6}.salida-reglas li{margin:6px 0}
+
+.bf-how{grid-column:1/-1;border:0;margin:8px 0 0;padding:0;min-width:0}
+.bf-how legend{font-weight:700;margin:0 0 6px;padding:0;font-size:15px}
+.bf-how label{display:flex;flex-direction:row;align-items:center;gap:10px;min-height:48px;margin:0 0 8px;padding:8px 14px;border:1px solid #cfe0dc;border-radius:12px;background:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.bf-how label:has(input:checked){border-color:#075c57;background:#eaf6ef}
+.bf-how input{width:22px;height:22px;min-height:0;margin:0;padding:0;flex:none;accent-color:#075c57}
+.bf-pier{grid-column:1/-1}
+.bf-resumen{margin:10px 0;padding:12px 14px;border-radius:12px;background:#eaf6ef;color:#075c57;font-weight:650}
+label[hidden],.bf-pier[hidden],.bf-resumen[hidden]{display:none!important}

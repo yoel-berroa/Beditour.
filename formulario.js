@@ -1,6 +1,6 @@
 (() => {
  'use strict';
- // Primer paso del formulario: lugar de salida e ir por su cuenta al muelle.
+ // Lugar de salida y cómo llega el cliente (recogida o por su cuenta al muelle).
  // Los controles visibles solo mueven #origin y los radios «transport», que son los que lee el cotizador.
  const origin = document.getElementById('origin');
  const cards = Array.from(document.querySelectorAll('input[name="bf-origin"]'));
@@ -29,10 +29,66 @@
   });
   paint();
  }
+ // Cómo llega: «recógeme» o «voy al muelle». Se pregunta junto al precio y otra vez donde va el hotel, y quien va
+ // por su cuenta no ve el hotel ni la habitación: así no quedan las dos cosas en la misma reserva.
  const own = document.getElementById('bf-own');
- own?.addEventListener('change', () => {
-  const radio = document.querySelector('input[name="transport"][value="' + (own.checked ? 'own' : 'pickup') + '"]');
-  radio.checked = true;
-  fire(radio, 'change');
- });
+ if (!own) return;
+ // Lo que se envía como recogida cuando no hay hotel; el servidor lo reconoce.
+ const PIER = 'Muelle (por su cuenta)';
+ const w = ({"es": ["¿Cómo quieres llegar?", "Recógeme en mi hotel", "Voy por mi cuenta al muelle", "No te recogeremos en el hotel: llegas por tu cuenta al muelle. Te escribiremos con el punto y la hora exacta.", "Te recogemos en: ", "Punto de encuentro: ", "Llegas por tu cuenta al muelle. No hay recogida en el hotel."], "en": ["How will you get there?", "Pick me up at my hotel", "I will get to the pier on my own", "We will not pick you up at your hotel: you get to the pier on your own. We will message you the exact spot and time.", "We pick you up at: ", "Meeting point: ", "You get to the pier on your own. There is no hotel pickup."], "fr": ["Comment souhaitez-vous venir ?", "Venez me chercher à mon hôtel", "Je rejoins le quai par mes propres moyens", "Nous ne viendrons pas vous chercher à l’hôtel : vous rejoignez le quai par vos propres moyens. Nous vous enverrons le point et l’heure exacts.", "Nous venons vous chercher à : ", "Point de rencontre : ", "Vous rejoignez le quai par vos propres moyens. Pas de prise en charge à l’hôtel."], "pt": ["Como você quer chegar?", "Busquem-me no meu hotel", "Vou ao cais por conta própria", "Não vamos buscar você no hotel: você chega ao cais por conta própria. Enviaremos o ponto e o horário exatos.", "Buscamos você em: ", "Ponto de encontro: ", "Você chega ao cais por conta própria. Não há busca no hotel."], "it": ["Come vuoi arrivare?", "Venite a prendermi in hotel", "Raggiungo il molo per conto mio", "Non passeremo a prenderti in hotel: raggiungi il molo per conto tuo. Ti scriveremo il punto e l’orario esatti.", "Passiamo a prenderti a: ", "Punto di incontro: ", "Raggiungi il molo per conto tuo. Non c’è prelievo in hotel."], "de": ["Wie möchten Sie anreisen?", "Holen Sie mich am Hotel ab", "Ich komme selbst zum Anleger", "Wir holen Sie nicht am Hotel ab: Sie kommen selbst zum Anleger. Den genauen Ort und die Uhrzeit schicken wir Ihnen.", "Wir holen Sie ab: ", "Treffpunkt: ", "Sie kommen selbst zum Anleger. Keine Abholung am Hotel."]})[document.documentElement.lang] || null;
+ if (!w || !hotel) return;
+ const radios = [];
+ const question = (name, title) => {
+  const box = document.createElement('fieldset');
+  box.className = 'bf-how';
+  if (title) { const l = document.createElement('legend'); l.textContent = w[0]; box.append(l); } else box.setAttribute('aria-label', w[0]);
+  for (const value of ['pickup', 'own']) {
+   const label = document.createElement('label'), r = document.createElement('input'), t = document.createElement('span');
+   r.type = 'radio'; r.name = name; r.value = value; t.textContent = w[value === 'own' ? 2 : 1];
+   r.addEventListener('change', () => { if (!r.checked) return; own.checked = value === 'own'; own.dispatchEvent(new Event('change', { bubbles: true })); });
+   label.append(r, t); box.append(label); radios.push(r);
+  }
+  return box;
+ };
+ const old = own.closest('label');
+ old.hidden = true;
+ old.after(question('bf-how-top', true));
+ const hotelLabel = hotel.closest('label'), card = hotel.closest('.bf-card');
+ const room = document.getElementById('customer-room') || document.getElementById('bt-room'), roomLabel = room?.closest('label');
+ hotelLabel.before(question('bf-how', false));
+ const step = card?.querySelector('.bf-step');
+ if (step?.lastChild) step.lastChild.textContent = ' ' + w[0];
+ const note = document.createElement('p');
+ note.className = 'bf-note bf-pier'; note.setAttribute('role', 'status'); note.textContent = w[3];
+ hotelLabel.before(note);
+ const summary = document.createElement('p');
+ summary.className = 'bf-resumen'; summary.setAttribute('role', 'status');
+ const send = document.getElementById('booking-submit') || document.getElementById('bt-submit');
+ send?.before(summary);
+ const tellPlan = () => {
+  const meet = window.btMeeting?.(document.documentElement.lang), place = hotel.value.trim();
+  summary.textContent = own.checked ? w[6] : meet ? w[5] + meet.split(' · ')[0] : place && place !== PIER ? w[4] + place : '';
+  summary.hidden = !summary.textContent;
+ };
+ let typed = '';
+ const sync = () => {
+  const alone = own.checked;
+  radios.forEach(r => { r.checked = r.value === (alone ? 'own' : 'pickup'); });
+  document.querySelector('input[name="transport"][value="' + (alone ? 'own' : 'pickup') + '"]').checked = true;
+  if (alone) { if (hotel.value !== PIER) typed = hotel.value; hotel.value = PIER; }
+  else if (hotel.value === PIER) hotel.value = typed;
+  hotel.required = !alone;
+  hotelLabel.hidden = alone;
+  note.hidden = !alone;
+  if (roomLabel) { roomLabel.hidden = alone; if (alone) room.value = ''; }
+  if (alone) card?.querySelectorAll('[data-bf-zone]').forEach(n => { n.hidden = true; });
+  fire(document.querySelector('input[name="transport"]:checked'), 'change');
+  fire(hotel, 'change');
+  tellPlan();
+ };
+ own.addEventListener('change', sync);
+ for (const type of ['input', 'change']) hotel.addEventListener(type, tellPlan);
+ // Al volver atrás el navegador puede recordar la casilla o el texto.
+ addEventListener('pageshow', sync);
+ setTimeout(sync);
 })();
