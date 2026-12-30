@@ -1,0 +1,41 @@
+name: Prueba en iPhone, Android y computadora
+# Toca los botones de la web publicada en cinco equipos (motor de Safari en iPhone y Mac, Chrome en Android y PC).
+# La reserva se detiene en el navegador: no llega al servidor. Sin credenciales. Se lanza a mano o al cambiar el recorrido.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/revision_botones.py','.github/workflows/prueba-equipos.yml']
+permissions:
+  contents: write
+concurrency:
+  group: prueba-equipos
+jobs:
+  equipo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        equipo: [iphone, iphone-chico, android, computadora, mac]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install -q playwright==1.66.1 && playwright install --with-deps chromium webkit
+      - run: mkdir salida && DISPOSITIVO=${{ matrix.equipo }} FOTOS=salida python -u scripts/revision_botones.py salida/${{ matrix.equipo }}.json
+      - uses: actions/upload-artifact@v4
+        with: {name: 'equipo-${{ matrix.equipo }}', path: salida}
+  publicar:
+    needs: equipo
+    if: always()
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: salida, merge-multiple: true}
+      - run: |
+          gh release view prueba-equipos >/dev/null 2>&1 || gh release create prueba-equipos --prerelease --title 'Prueba en equipos' --notes 'Resultado y fotos. Solo datos de prueba.' --target main
+          gh release upload prueba-equipos salida/* --clobber

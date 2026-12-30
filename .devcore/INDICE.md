@@ -281,6 +281,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `.github/workflows/explicativos.yml` — Videos explicativos · voz: Al cambiar un guion, prepara su pronunciación y comprueba que se entiende. Deja el informe en la rama «explicativos-voz».
 - `.github/workflows/guias.yml` — Guía del día: Cada mañana publica la siguiente guía de la cola (scripts/guias/cola), sin IA ni credenciales: pone los precios
 - `.github/workflows/precios-guias.yml` — Precios de las guías: Cuando cambia el precio de una ficha, lo cambia solo en las guías que lo dicen, en los seis idiomas. Sin IA ni credenciales.
+- `.github/workflows/prueba-equipos.yml` — Prueba en iPhone, Android y computadora: Toca los botones de la web publicada en cinco equipos (motor de Safari en iPhone y Mac, Chrome en Android y PC).
 - `.github/workflows/revision-botones.yml` — Revisión diaria de botones: Recorre la web publicada como un cliente. Deja el resultado en la publicación «revision-diaria»;
 - `.github/workflows/seguridad.yml` — Seguridad · llaves a la vista: El repositorio es público: en cada cambio y cada lunes se busca si se coló alguna llave o contraseña.
 - `.github/workflows/videos.yml` — Videos animados: Crea un video cada día, con el tema más buscado que falte (scripts/video/demanda.json), y lo deja en la publicación «videos-animados».
@@ -290,18 +291,28 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `.devcore/ARCHITECTURE.md` — Arquitectura verificada (referencia inicial)
 - `.devcore/CHANGELOG.json`
 - `.devcore/CHANGELOG.md` — Historial DEV CORE
+- `.devcore/CHANGELOG.md` — Historial DEV CORE
+- `.devcore/CHANGELOG.md` — Historial DEV CORE
 - `.devcore/DATABASE_MAP.json`
 - `.devcore/DECISIONS.md` — Decisiones aprobadas — vigentes al 20/12/2026
 - `.devcore/DEPENDENCY_MAP.json`
 - `.devcore/DEVELOPMENT_RULES.md` — Reglas de desarrollo
 - `.devcore/GUIAS_SEMANA.md` — Guías de la semana
 - `.devcore/HANDOFF.md` — Continuidad DEV CORE
+- `.devcore/HANDOFF.md` — Continuidad DEV CORE
+- `.devcore/HANDOFF.md` — Continuidad DEV CORE
 - `.devcore/INTEGRATIONS.json`
 - `.devcore/KNOWN_ISSUES.json`
+- `.devcore/METRICS.json`
+- `.devcore/METRICS.json`
 - `.devcore/METRICS.json`
 - `.devcore/PREGUNTAS_GUIA.md` — Preguntas al propietario para la guía
 - `.devcore/PROJECT_MAP.json`
 - `.devcore/PROJECT_STATE.json`
+- `.devcore/PROJECT_STATE.json`
+- `.devcore/PROJECT_STATE.json`
+- `.devcore/START_HERE.md` — DEV CORE · Inicio rápido
+- `.devcore/START_HERE.md` — DEV CORE · Inicio rápido
 - `.devcore/START_HERE.md` — DEV CORE · Inicio rápido
 - `.devcore/TASKS.json`
 - `.devcore/TENDENCIAS_GOOGLE.md` — Tendencias de Google para las guías
