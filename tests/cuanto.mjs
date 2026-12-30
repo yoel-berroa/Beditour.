@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+const {owedText,owedReply}=await import("../.github/beditours-notifications/cuanto.ts");
+const c={customer:"Ana Pérez",tour:"Isla Saona",date:"2027-01-03",total:130,paid:0,method:"efectivo",phone:"+1 809 555 0127"};
+const es=owedText(c,"es");assert(es.startsWith("Hola, Ana.")&&es.includes("03/01/2027")&&es.includes("Te falta pagar: US$130")&&es.includes("efectivo")&&!es.includes("Ya pagado"));
+assert(owedText({...c,paid:130,method:"PayPal"},"en").includes("nothing else to pay"));
+const part=owedText({...c,total:1050,paid:420,method:"PayPal"},"de");assert(part.includes("US$420")&&part.includes("US$630")&&!part.includes("bar am"));
+assert(owedText({...c,method:"tarjeta"},"fr").includes("en ligne"));
+for(const l of ["es","en","fr","pt","it","de","xx",undefined])assert(!/undefined|\{/.test(owedText(c,l)));
+const r=owedReply({reference:"BED-AAAAAAAAAAAA",check:c,warn:[]},{lang:"en",consent:true,phone:c.phone});
+assert(r.keys[0][0].url.startsWith("https://wa.me/18095550127?text=Hi%20Ana")&&r.text.includes("Amount left to pay"));
+const n=owedReply({reference:"BED-AAAAAAAAAAAA",check:c,warn:[]},{lang:"es",consent:false});
+assert(!n.keys.flat().some(k=>k.url)&&n.text.includes("no aceptó WhatsApp"));
+console.log("Cuánto paga el cliente OK");

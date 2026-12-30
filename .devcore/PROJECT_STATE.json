@@ -1,13 +1,16 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T08:20:53-04:00",
+  "updated_at": "2026-12-30T08:35:41-04:00",
   "rama": "main",
-  "baseline_commit": "47bccdf53a4b4bbe4b635cbf27a3c3be77a04fd8",
-  "ultimo_avance": "pagos devueltos en PayPal: aviso por Telegram, «reembolsado» en la ficha del bot y ventas descontadas; solo lee PayPal.",
+  "baseline_commit": "c6176f1b032d008dbf6449c322eb728d660280f5",
+  "ultimo_avance": "botón «Enviarle cuánto paga» en la ficha del bot: mensaje en el idioma del cliente para mandarlo por WhatsApp.",
   "archivos_modificados": [
-    ".devcore/CHANGELOG.md"
+    ".devcore/CHANGELOG.md",
+    ".github/beditours-notifications/operations.ts",
+    ".github/beditours-notifications/cuanto.ts",
+    "tests/cuanto.mjs"
   ],
-  "cambios": "seis pruebas de reservas puestas al día con el diseño actual (formulario sin la capa por pasos, pregunta «¿Cómo quieres llegar?»). No cambia la página. | en iPhone, el primer toque en «Continuar» del paso de datos ya no se pierde. | Siete videos explicativos en YouTube y en su página (aprobados por el propietario): Saona VIP e Isla Catalina desde sus tres salidas y Samaná desde Punta Cana.…",
+  "cambios": "pagos devueltos en PayPal: aviso por Telegram, «reembolsado» en la ficha del bot y ventas descontadas; solo lee PayPal. | seis pruebas de reservas puestas al día con el diseño actual (formulario sin la capa por pasos, pregunta «¿Cómo quieres llegar?»). No cambia la página. | en iPhone, el primer toque en «Continuar» del paso de datos ya no se pierde.",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"
