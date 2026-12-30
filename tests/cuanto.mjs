@@ -7,7 +7,8 @@ const part=owedText({...c,total:1050,paid:420,method:"PayPal"},"de");assert(part
 assert(owedText({...c,method:"tarjeta"},"fr").includes("en ligne"));
 for(const l of ["es","en","fr","pt","it","de","xx",undefined])assert(!/undefined|\{/.test(owedText(c,l)));
 const boat={amount:630,method:null,open:true,link:"00000000-0000-4000-8000-000000000000"},priv={...c,total:1050,paid:420,method:"PayPal"};
-const ask=owedText(priv,"es",boat);assert(ask.includes("US$630")&&ask.includes("en efectivo o con tarjeta?")&&!ask.includes("/pago"));
+const ask=owedText(priv,"es",boat);assert(ask.includes("US$630")&&ask.includes("en efectivo o con tarjeta?")&&ask.includes("Con tarjeta o PayPal")&&ask.includes("/pago#00000000"));
+assert(!owedText(priv,"es",{...boat,method:"cash"}).includes("/pago"));
 assert(owedText(priv,"es",{...boat,method:"cash"}).includes("en efectivo, antes de embarcar"));
 assert(owedText(priv,"en",{...boat,method:"card"}).includes("https://beditours.com/en/pago#00000000"));
 for(const l of ["es","en","fr","pt","it","de"])for(const method of [null,"cash","card","paypal"])assert(!/undefined|\{/.test(owedText(priv,l,{...boat,method})));
