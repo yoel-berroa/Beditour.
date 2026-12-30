@@ -529,3 +529,4 @@ html.d-lee{overflow:hidden}
 
 .d .d-wa{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:14px 0 0;padding:10px 14px;border-radius:16px;background:#067a55;color:#fff;font-size:16px;font-weight:800;text-align:center;text-decoration:none}
 .d .d-wa[hidden]{display:none}
+.d .d-pregunta p.d-extra{margin:0;font-size:16px;line-height:1.45;text-align:center}
