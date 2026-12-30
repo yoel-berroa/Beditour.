@@ -58,6 +58,8 @@
   });
   let place='pc',cat='Todas',chosen=false;
   // La zona elegida se recuerda: la próxima visita entra directo.
+  // Solo en la web de pruebas: «?nuevo» olvida la zona para verla como un cliente que entra por primera vez.
+  if(location.hostname.startsWith('beditours-pruebas.')&&new URLSearchParams(location.search).has('nuevo'))try{localStorage.removeItem('d-lugar');sessionStorage.removeItem('d-lugar')}catch{}
   try{const s=localStorage.getItem('d-lugar')||sessionStorage.getItem('d-lugar');if(names[s]||s==='otro'){place=s;chosen=true}}catch{}
   const figs={pc:'palmera',bay:'faro',sd:'monumento',mi:'columpio'};
   const pick=k=>{place=k;chosen=true;try{localStorage.setItem('d-lugar',k)}catch{}draw()};
