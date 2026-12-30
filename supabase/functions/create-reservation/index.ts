@@ -150,7 +150,7 @@ Deno.serve(async(req:Request)=>{
    };
    // Quien va por su cuenta: al rancho (buggy), al muelle (Saona y Catalina) o al punto que se le confirma por WhatsApp.
    const ownRanch=price.excursion==="Buggy"&&b.transport==="own",ownPier=!boat&&!ownRanch&&b.transport==="own";
-   const pickupFinal=ownRanch?"Rancho de los buggies · https://maps.google.com/?q=18.735775,-68.547382":ownPier?(/^(Isla Saona|Saona Vip 4 playas|Isla Catalina)$/.test(price.excursion)?"Muelle · punto de encuentro (hora exacta por confirmar)":price.excursion==="Santo Domingo"?"Por su cuenta · Parque Nacional Los Tres Ojos, 10:20 a. m.":"Por su cuenta · punto y hora de encuentro por confirmar"):pickup;
+   const pickupFinal=ownRanch?"Rancho de los buggies · https://maps.google.com/?q=18.735775,-68.547382":ownPier?(/^(Isla Saona|Saona Vip 4 playas|Isla Catalina)$/.test(price.excursion)?"Muelle · punto de encuentro (hora exacta por confirmar)":price.excursion==="Santo Domingo"?"Por su cuenta · Parque Nacional Los Tres Ojos, 10:20 a. m.":price.excursion.startsWith("Adventure Park")?"Bávaro Adventure Park (hora de llegada por confirmar) · https://maps.google.com/?q=18.608065,-68.386690":"Por su cuenta · punto y hora de encuentro por confirmar"):pickup;
    // El formulario ya no pide hotel a quien va por su cuenta; una página vieja en caché todavía puede mandarlo.
    const notesFinal=ownPier&&pickup!=="Muelle (por su cuenta)"?((notes?notes+" · ":"")+"Hotel indicado por el cliente: "+pickup):notes;
    const info={...price,late_token,excursion_date,customer_name,email,whatsapp,pickup:pickupFinal,notes:notesFinal,payment_method};

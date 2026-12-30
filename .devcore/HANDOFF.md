@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T11:35:20-04:00
+- Fecha: 2026-12-30T11:44:57-04:00
 - Rama: main
-- Último commit base verificado: `79f78de9119b506a51053d2949cff0c496964ba1` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Santo Domingo yendo por su cuenta: encuentro fijo a las 10:20 a. m. en el Parque Nacional Los Tres Ojos.
+- Último commit base verificado: `3b6760a3bef3940412a0e785f90b2f709ca88992` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Parque de aventuras yendo por su cuenta: el punto de encuentro es el parque, con un punto en el mapa sin la ficha (sin teléfono); la hora la damos nosotros.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, assets/i18n/de/delfines.js, assets/i18n/de/reservar.js, assets/i18n/en/delfines.js, assets/i18n/en/reservar.js, assets/i18n/fr/delfines.js, assets/i18n/fr/reservar.js, assets/i18n/it/delfines.js, assets/i18n/it/reservar.js, assets/i18n/pt/delfines.js, assets/i18n/pt/reservar.js, … y 277 más
-- Avances anteriores: Todas las excursiones dejan ir por su cuenta (punto y hora por WhatsApp donde no hay muelle) y sin cargo de taxi o transporte; el inicio pregunta «Estoy o esta… | Lancha y barco privados, el transporte incluido se anuncia desde las cuatro zonas, con posible extra desde otro lugar (web de pruebas). | Inicio, desde «otro lugar» todas las excursiones avisan que la recogida puede tener un extra (web de pruebas).
+- Archivos modificados: .devcore/CHANGELOG.md, assets/i18n/de/reservar.js, assets/i18n/en/reservar.js, assets/i18n/fr/reservar.js, assets/i18n/it/reservar.js, assets/i18n/pt/reservar.js, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, … y 132 más
+- Avances anteriores: Santo Domingo yendo por su cuenta: encuentro fijo a las 10:20 a. m. en el Parque Nacional Los Tres Ojos. | Todas las excursiones dejan ir por su cuenta (punto y hora por WhatsApp donde no hay muelle) y sin cargo de taxi o transporte; el inicio pregunta «Estoy o esta… | Lancha y barco privados, el transporte incluido se anuncia desde las cuatro zonas, con posible extra desde otro lugar (web de pruebas).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
