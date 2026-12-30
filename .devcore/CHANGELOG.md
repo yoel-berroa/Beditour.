@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-30: inicio, la zona de hospedaje: pregunta grande y excursiones apagadas hasta elegir, se recuerda, preguntita «¿Desde dónde sales?» al tocar sin elegir y aviso si no recoge en esa zona; en la web de pruebas.
 - 2026-12-30: publicada beditours.com/hoy con el diseño nuevo (tarjeta grande con figuritas y botón coral, el resto en dos columnas).
 - 2026-12-30: privadas, «Pagar el resto» por pasos (cuándo, cómo y confirmar), pago combinado efectivo + en línea y mensaje de WhatsApp propio desde esa pantalla.
 - 2026-12-30: (rama saldo-mixto, sin activar) el resto de una privada puede pagarse parte en efectivo y parte en línea; falta probar la migración en la base.
