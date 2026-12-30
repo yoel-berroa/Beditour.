@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T08:12:46-04:00
+- Fecha: 2026-12-30T08:20:53-04:00
 - Rama: main
-- Último commit base verificado: `7d0529793b8034397b3f67bf94fc6d37c4c07962` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: seis pruebas de reservas puestas al día con el diseño actual (formulario sin la capa por pasos, pregunta «¿Cómo quieres llegar?»). No cambia la página.
+- Último commit base verificado: `47bccdf53a4b4bbe4b635cbf27a3c3be77a04fd8` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: pagos devueltos en PayPal: aviso por Telegram, «reembolsado» en la ficha del bot y ventas descontadas; solo lee PayPal.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, tests/dolphin-ui.py, tests/formulario.py, tests/salidas-hotel.py, tests/salidas.py, tests/saona-vip.py, tests/ui.py
-- Avances anteriores: en iPhone, el primer toque en «Continuar» del paso de datos ya no se pierde. | Siete videos explicativos en YouTube y en su página (aprobados por el propietario): Saona VIP e Isla Catalina desde sus tres salidas y Samaná desde Punta Cana.… | el recorrido de botones sigue los cuatro pasos del diseño nuevo y puede correr como iPhone, Android o computadora (`prueba-equipos.yml`).
+- Archivos modificados: .devcore/CHANGELOG.md
+- Avances anteriores: seis pruebas de reservas puestas al día con el diseño actual (formulario sin la capa por pasos, pregunta «¿Cómo quieres llegar?»). No cambia la página. | en iPhone, el primer toque en «Continuar» del paso de datos ya no se pierde. | Siete videos explicativos en YouTube y en su página (aprobados por el propietario): Saona VIP e Isla Catalina desde sus tres salidas y Samaná desde Punta Cana.…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

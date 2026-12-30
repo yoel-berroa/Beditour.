@@ -1,19 +1,13 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T08:12:46-04:00",
+  "updated_at": "2026-12-30T08:20:53-04:00",
   "rama": "main",
-  "baseline_commit": "7d0529793b8034397b3f67bf94fc6d37c4c07962",
-  "ultimo_avance": "seis pruebas de reservas puestas al día con el diseño actual (formulario sin la capa por pasos, pregunta «¿Cómo quieres llegar?»). No cambia la página.",
+  "baseline_commit": "47bccdf53a4b4bbe4b635cbf27a3c3be77a04fd8",
+  "ultimo_avance": "pagos devueltos en PayPal: aviso por Telegram, «reembolsado» en la ficha del bot y ventas descontadas; solo lee PayPal.",
   "archivos_modificados": [
-    ".devcore/CHANGELOG.md",
-    "tests/dolphin-ui.py",
-    "tests/formulario.py",
-    "tests/salidas-hotel.py",
-    "tests/salidas.py",
-    "tests/saona-vip.py",
-    "tests/ui.py"
+    ".devcore/CHANGELOG.md"
   ],
-  "cambios": "en iPhone, el primer toque en «Continuar» del paso de datos ya no se pierde. | Siete videos explicativos en YouTube y en su página (aprobados por el propietario): Saona VIP e Isla Catalina desde sus tres salidas y Samaná desde Punta Cana.… | el recorrido de botones sigue los cuatro pasos del diseño nuevo y puede correr como iPhone, Android o computadora (`prueba-equipos.yml`).",
+  "cambios": "seis pruebas de reservas puestas al día con el diseño actual (formulario sin la capa por pasos, pregunta «¿Cómo quieres llegar?»). No cambia la página. | en iPhone, el primer toque en «Continuar» del paso de datos ya no se pierde. | Siete videos explicativos en YouTube y en su página (aprobados por el propietario): Saona VIP e Isla Catalina desde sus tres salidas y Samaná desde Punta Cana.…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"
