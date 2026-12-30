@@ -53,7 +53,10 @@ def paso(p,k):
  try:p.wait_for_selector(f'.d-res[data-paso="{k}"]',timeout=6000)
  except Exception:
   why=p.evaluate("[...document.querySelectorAll('.d-res input,.d-res select,.d-res textarea')].filter(e=>e.offsetParent&&!e.checkValidity()).map(e=>(e.id||e.name)+'='+JSON.stringify(e.value)+' '+e.validationMessage+(e.pattern?' /'+e.pattern+'/':'')).join('; ')")
-  raise AssertionError(f'no pasa al paso {k}: '+(why or p.inner_text('.d-res-pie'))[:160])
+  p.screenshot(path=f"{os.getenv('FOTOS','.')}/{os.getenv('DISPOSITIVO','x')}-falla.jpg",type='jpeg',quality=60)
+  more=p.evaluate("(()=>{const w=document.querySelector('.d-res'),b=w.querySelector('.d-res-pie .d-coral'),r=b.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);let n=0;b.addEventListener('click',()=>n++);const antes=w.dataset.paso;b.click();return [antes,w.dataset.paso,n,h===b?'libre':'tapado por '+h?.className,[...w.querySelectorAll('input,select,textarea')].filter(e=>!e.checkValidity()).map(e=>(e.id||e.name)+':'+e.closest('[data-d]')?.dataset.d+':'+e.validationMessage).join(';'),w.querySelector('.d-aviso').textContent,w.querySelector('#bt-status')?.textContent].join(' | ')})()")
+  why=more+' || '+why
+  raise AssertionError(f'no pasa al paso {k}: '+(why or p.inner_text('.d-res-pie'))[:600])
 def foto(p,name):
  if os.getenv('FOTOS'):p.wait_for_timeout(700);p.screenshot(path=f"{os.environ['FOTOS']}/{os.getenv('DISPOSITIVO','telefono')}-{name}.jpg",type='jpeg',quality=60)
 def calendar(p,trigger):
@@ -163,15 +166,15 @@ def main(out):
      if os.getenv('DISPOSITIVO'):
       wide=p.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
       need(wide<=2,f'la página se sale {wide} px por el lado')
-    except AssertionError as e:err=str(e)
+    except AssertionError as e:err=str(e)[:700]
     except Exception as e:
-     m=re.search(r'locator\("([^"]+)"\)|selector "([^"]+)"',str(e));err='un botón o campo no respondió'+(' ('+(m[1] or m[2])+')' if m else '')
+     m=re.search(r'locator\("([^"]+)"\)|selector "([^"]+)"',str(e));err='un botón o campo no respondió'+(' ('+(m[1] or m[2])+')' if m else '')+' '+str(e)[:600]
      if os.getenv('DETALLE'):print(str(e)[:1500])
     if err and js:err+=' · error de la página: '+js[0][:80]
     ctx.close()
     if not err:break
    it={'name':name}
-   if err:it['error']=err[:200]
+   if err:it['error']=err[:700]
    elif got:it.update(body=got[0],shown=got[1])
    items.append(it);print('FALLA' if err else 'ok',name,err or (got and got[1]) or '',flush=True)
   b.close()
