@@ -26,7 +26,7 @@ jobs:
         with: {fetch-depth: 0}
       - uses: actions/setup-python@v6
         with: {python-version: '3.12'}
-      - run: pip install -q lxml
+      - run: pip install -q -r scripts/requirements-web.txt
       - name: Poner los precios al día
         run: |
           git config user.name 'Beditours guias'; git config user.email 'beditours-guias@users.noreply.github.com'

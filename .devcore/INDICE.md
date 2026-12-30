@@ -275,6 +275,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/parque/videos.py` — Pone el video explicativo de cada actividad en su página del parque, sin regenerar la página.
 - `scripts/pruebas/worker.js` — Sirve la rama «pruebas» con un seguro
 - `scripts/pruebas/wrangler.jsonc` — Web de pruebas del propietario
+- `scripts/requirements-web.txt`
 - `scripts/revision_botones.py` — Revisión diaria de botones
 - `scripts/salidas/crear.py` — Crea las páginas por lugar de salida a partir de la ficha principal (español).
 - `scripts/salidas/delfines.py` — Crea la página de cada programa con delfines a partir de delfines-punta-cana.html (español).
@@ -286,6 +287,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 
 ## Tareas automáticas de GitHub
 
+- `.github/workflows/comprobar-guias.yml` — Comprobar que la guía se puede publicar: Arma las guías de la cola en una máquina limpia, con las mismas herramientas que el programa diario.
 - `.github/workflows/devcore-sync.yml` — DEV CORE · copia al panel: Tras cada cambio en main, el servidor lee GitHub y pone al día la copia del panel y del bot.
 - `.github/workflows/devcore.yml` — DEV CORE · validación incremental
 - `.github/workflows/explicativos.yml` — Videos explicativos · voz: Al cambiar un guion, prepara su pronunciación y comprueba que se entiende. Deja el informe en la rama «explicativos-voz».

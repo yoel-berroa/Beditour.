@@ -1,0 +1,21 @@
+name: Comprobar que la guía se puede publicar
+# Arma las guías de la cola en una máquina limpia, con las mismas herramientas que el programa diario.
+# Así un cambio de la web que rompa la publicación se ve el mismo día y no a la mañana siguiente.
+on:
+  push:
+    branches: [main, pruebas]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: 1
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install -q -r scripts/requirements-web.txt
+      - run: python scripts/guias/publicar.py validar --sin-web
