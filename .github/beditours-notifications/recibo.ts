@@ -27,7 +27,7 @@ const title=x=>x.part==="deposit"?P[lang(x)][0]:x.part==="full"?P[lang(x)][1]:T[
 function rows(x){
  const w=T[lang(x)];
  return [[N[lang(x)],receiptNumber(x)],[w[2],x.reference],[w[3],(parkName(x.tour,lang(x))||boats[x.tour]?.[lang(x)])||clean(x.tour)],[w[4],day(x.date,lang(x))],...(x.people?[[w[5],x.people]]:[]),...(x.pickup?[[jetMeeting(x)?.label||w[6],jetMeeting(x)?.place||clean(x.pickup,200)]]:[]),
-  [w[7],usd(x.amount)],[w[8],x.method==="cash"?w[14]:x.method==="card"?w[15]:"PayPal"],[w[9],paidDay(x.at)],...(x.prior?[[P[lang(x)][2],usd(x.prior)]]:[]),[w[10],usd(x.total)],[w[11],usd(left(x))],...(x.capture?[[w[12],clean(x.capture,40)]]:[])];
+  [w[7],usd(x.amount)],[w[8],x.method==="cash"?w[14]:x.method==="card"?w[15]:x.method==="mixed"?w[14]+" + "+w[15]:"PayPal"],[w[9],paidDay(x.at)],...(x.prior?[[P[lang(x)][2],usd(x.prior)]]:[]),[w[10],usd(x.total)],[w[11],usd(left(x))],...(x.capture?[[w[12],clean(x.capture,40)]]:[])];
 }
 const hello=x=>T[lang(x)][1].replace("{n}",()=>clean(x.customer,80));
 // Solo en el recibo del abono: lleva directo al enlace para pagar el resto.

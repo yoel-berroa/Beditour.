@@ -208,24 +208,37 @@
   cardButton.addEventListener("click",startCard);
   // Después del anticipo de una privada, el cliente elige cómo pagará el 60 % restante.
   const picker=byId("balance-choice"),pickerNote=byId("balance-message"),pickerSave=byId("balance-save");
-  const chosen={cash:"Elegiste efectivo. Lo pagas justo antes de embarcar.",card:"Elegiste tarjeta. Te enviaremos el enlace de pago para completarlo antes de embarcar.",paypal:"Elegiste PayPal. Te enviaremos el enlace de pago para completarlo antes de embarcar."};
+  const chosen={cash:"Elegiste efectivo. Lo pagas justo antes de embarcar.",card:"Elegiste tarjeta. Puedes pagar ahora, o el día de la excursión antes de embarcar, desde este mismo enlace en tu teléfono.",paypal:"Elegiste PayPal. Puedes pagar ahora, o el día de la excursión antes de embarcar, desde este mismo enlace en tu teléfono."};
+  const cashRow=byId("balance-cash-row"),cashInput=byId("balance-cash"),payNow=byId("balance-pay");
+  picker.addEventListener("change",()=>{cashRow.hidden=picker.querySelector("input:checked")?.value!=="mixed"});
+  const splitText=b=>"En efectivo, antes de embarcar: "+money(b.cash)+". En línea, con tarjeta o PayPal: "+money(b.amount-b.cash)+"."+" Puedes pagar ahora, o el día de la excursión antes de embarcar, desde este mismo enlace en tu teléfono.";
   function showChoice(b){
     picker.hidden=!b?.open;if(!b)return;
-    byId("balance-amount").textContent="Te quedan por pagar "+money(b.amount)+" el día de la excursión, justo antes de embarcar.";
+    byId("balance-amount").textContent="Te quedan por pagar "+money(b.amount)+". En efectivo pagas el día de la excursión. Con tarjeta o PayPal puedes pagar ahora mismo o ese día, antes de embarcar, desde este mismo enlace en tu teléfono.";
     for(const r of picker.querySelectorAll("input"))r.checked=r.value===b.method;
-    pickerNote.textContent=b.method?chosen[b.method]+" Puedes cambiarlo aquí.":"";
+    cashRow.hidden=b.method!=="mixed";cashInput.max=b.amount-1;cashInput.value=b.cash||"";
+    // Lo que va en línea se puede pagar ya; en el enlace del saldo los botones de pago están arriba.
+    payNow.hidden=!b.link||!b.method||b.method==="cash"||!!latest?.balance_payment;
+    payNow.onclick=()=>{location.hash=b.link;location.reload()};
+    pickerNote.textContent=b.method==="mixed"?splitText(b):b.method?chosen[b.method]+" Puedes cambiarlo aquí.":"";
   }
   pickerSave.onclick=async()=>{
     const method=picker.querySelector("input:checked")?.value;
     if(!method){pickerNote.textContent="Elige una forma de pago.";return}
+    const cash=Number(cashInput.value);
+    if(method==="mixed"&&!(Number.isInteger(cash)&&cash>0&&cash<=Number(cashInput.max))){pickerNote.textContent="Escribe la cantidad en efectivo, sin centavos y menor que el total por pagar.";return}
     pickerSave.disabled=true;pickerSave.setAttribute("aria-busy","true");pickerNote.textContent="Guardando…";
-    try{showChoice((await api({action:"balance",link,method})).balance)}
+    try{
+      showChoice((await api({action:"balance",link,method,...(method==="mixed"?{cash}:{})})).balance);
+      // En el enlace del saldo cambia el importe a pagar en línea.
+      if(latest?.balance_payment)await run("status");
+    }
     catch(e){pickerNote.textContent=e.name==="TimeoutError"||e.name==="TypeError"?"No se pudo guardar. Inténtalo de nuevo.":e.message}
     finally{pickerSave.disabled=false;pickerSave.removeAttribute("aria-busy")}
   };
   const view=d=>{
-    showChoice(d.payment==="paid"?null:d.balance);
     latest=d;
+    showChoice(d.payment==="paid"?null:d.balance);
     approved=d.approved||"";
     byId("booking-info").hidden=false;
     byId("reference").textContent=d.reference;
@@ -269,6 +282,7 @@
     if(d.reservation==="cancelled")return tell("Reserva cancelada. Si realizaste un pago, contacta con Beditours con tu referencia.");
     if(d.payment==="paid"&&d.turn&&d.turn!=="confirmed")return tell("Pago recibido. Beditours confirmará tu turno o te propondrá otro. Vuelve a tu solicitud para consultarlo.");
     if(d.payment==="paid")return tell("Reserva confirmada y pagada. Conserva tu código de reserva.");
+    if(d.balance?.paid&&d.balance.cash)return tell("Pago en línea recibido. Te queda por pagar en efectivo, antes de embarcar: "+money(d.balance.cash)+".");
     if(d.received)return tell("Reserva confirmada. Anticipo recibido. Queda por pagar "+money(d.total-d.received)+". Conserva tu código.");
     if(d.balance_payment&&!unresolved)return tell(d.can_pay?"Paga aquí el 60 % restante antes de embarcar. Elige tarjeta o PayPal, según disponibilidad.":"Este pago ya no está disponible. Escríbenos por WhatsApp.");
     const limit=d.hold?.state==="waiting"&&d.hold.until?" "+(d.hold.held?"Si no se verifica a tiempo, el dinero se devuelve y no se podrá hacer la excursión.":"Si no se verifica a tiempo, no se cobrará y no se podrá hacer la excursión."):"";

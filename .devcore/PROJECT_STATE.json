@@ -1,15 +1,28 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T08:46:28-04:00",
+  "updated_at": "2026-12-30T08:56:16-04:00",
   "rama": "main",
-  "baseline_commit": "d20c146fd0c46cd38df0ccb4b095ef03a767964f",
-  "ultimo_avance": "el WhatsApp de «cuánto paga» lleva el enlace del resto también si eligió efectivo.",
+  "baseline_commit": "0856424ebdc8b0ffb01efb1b61cd5892c4a72054",
+  "ultimo_avance": "(rama saldo-mixto, sin activar) el resto de una privada puede pagarse parte en efectivo y parte en línea; falta probar la migración en la base.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
     ".github/beditours-notifications/cuanto.ts",
-    "tests/cuanto.mjs"
+    ".github/beditours-notifications/privadas.ts",
+    ".github/beditours-notifications/recibo.ts",
+    ".github/beditours-notifications/saldo.ts",
+    "assets/i18n/de/pago.js",
+    "assets/i18n/en/pago.js",
+    "assets/i18n/fr/pago.js",
+    "assets/i18n/it/pago.js",
+    "assets/i18n/pt/pago.js",
+    "de/pago.html",
+    "en/pago.html",
+    "fr/pago.html",
+    "it/pago.html",
+    "pago.html",
+    "… y 6 más"
   ],
-  "cambios": "el recibo del abono del 40 % trae el botón «Pagar el resto» con el enlace directo. | «Enviarle cuánto paga» en privadas: dice el resto y, si no eligió cómo pagarlo, se lo pregunta (efectivo o tarjeta); también en la ficha de privadas. | botón «Enviarle cuánto paga» en la ficha del bot: mensaje en el idioma del cliente para mandarlo por WhatsApp.",
+  "cambios": "el WhatsApp de «cuánto paga» lleva el enlace del resto también si eligió efectivo. | el recibo del abono del 40 % trae el botón «Pagar el resto» con el enlace directo. | «Enviarle cuánto paga» en privadas: dice el resto y, si no eligió cómo pagarlo, se lo pregunta (efectivo o tarjeta); también en la ficha de privadas.",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"

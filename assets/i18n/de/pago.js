@@ -208,24 +208,37 @@
   cardButton.addEventListener("click",startCard);
   // Después del anticipo de una privada, el cliente elige cómo pagará el 60 % restante.
   const picker=byId("balance-choice"),pickerNote=byId("balance-message"),pickerSave=byId("balance-save");
-  const chosen={cash:"Sie haben Barzahlung gewählt. Sie zahlen direkt vor dem Einsteigen.",card:"Sie haben Karte gewählt. Wir senden Ihnen den Zahlungslink, den Sie vor dem Einsteigen nutzen.",paypal:"Sie haben PayPal gewählt. Wir senden Ihnen den Zahlungslink, den Sie vor dem Einsteigen nutzen."};
+  const chosen={cash:"Sie haben Barzahlung gewählt. Sie zahlen direkt vor dem Einsteigen.",card:"Sie haben Karte gewählt. Sie können jetzt zahlen oder am Tag des Ausflugs vor dem Einsteigen, über denselben Link auf Ihrem Handy.",paypal:"Sie haben PayPal gewählt. Sie können jetzt zahlen oder am Tag des Ausflugs vor dem Einsteigen, über denselben Link auf Ihrem Handy."};
+  const cashRow=byId("balance-cash-row"),cashInput=byId("balance-cash"),payNow=byId("balance-pay");
+  picker.addEventListener("change",()=>{cashRow.hidden=picker.querySelector("input:checked")?.value!=="mixed"});
+  const splitText=b=>"Bar, vor dem Einsteigen: "+money(b.cash)+". Online, mit Karte oder PayPal: "+money(b.amount-b.cash)+"."+" Sie können jetzt zahlen oder am Tag des Ausflugs vor dem Einsteigen, über denselben Link auf Ihrem Handy.";
   function showChoice(b){
     picker.hidden=!b?.open;if(!b)return;
-    byId("balance-amount").textContent="Offen sind noch "+money(b.amount)+", zahlbar am Ausflugstag direkt vor dem Einsteigen.";
+    byId("balance-amount").textContent="Offen sind noch "+money(b.amount)+". Bar zahlen Sie am Tag des Ausflugs. Mit Karte oder PayPal können Sie sofort oder an dem Tag vor dem Einsteigen zahlen, über denselben Link auf Ihrem Handy.";
     for(const r of picker.querySelectorAll("input"))r.checked=r.value===b.method;
-    pickerNote.textContent=b.method?chosen[b.method]+" Sie können es hier ändern.":"";
+    cashRow.hidden=b.method!=="mixed";cashInput.max=b.amount-1;cashInput.value=b.cash||"";
+    // Lo que va en línea se puede pagar ya; en el enlace del saldo los botones de pago están arriba.
+    payNow.hidden=!b.link||!b.method||b.method==="cash"||!!latest?.balance_payment;
+    payNow.onclick=()=>{location.hash=b.link;location.reload()};
+    pickerNote.textContent=b.method==="mixed"?splitText(b):b.method?chosen[b.method]+" Sie können es hier ändern.":"";
   }
   pickerSave.onclick=async()=>{
     const method=picker.querySelector("input:checked")?.value;
     if(!method){pickerNote.textContent="Wählen Sie eine Zahlungsart.";return}
+    const cash=Number(cashInput.value);
+    if(method==="mixed"&&!(Number.isInteger(cash)&&cash>0&&cash<=Number(cashInput.max))){pickerNote.textContent="Geben Sie den Barbetrag ohne Cent ein, kleiner als der offene Gesamtbetrag.";return}
     pickerSave.disabled=true;pickerSave.setAttribute("aria-busy","true");pickerNote.textContent="Wird gespeichert…";
-    try{showChoice((await api({action:"balance",link,method})).balance)}
+    try{
+      showChoice((await api({action:"balance",link,method,...(method==="mixed"?{cash}:{})})).balance);
+      // En el enlace del saldo cambia el importe a pagar en línea.
+      if(latest?.balance_payment)await run("status");
+    }
     catch(e){pickerNote.textContent=e.name==="TimeoutError"||e.name==="TypeError"?"Speichern nicht möglich. Bitte erneut versuchen.":e.message}
     finally{pickerSave.disabled=false;pickerSave.removeAttribute("aria-busy")}
   };
   const view=d=>{
-    showChoice(d.payment==="paid"?null:d.balance);
     latest=d;
+    showChoice(d.payment==="paid"?null:d.balance);
     approved=d.approved||"";
     byId("booking-info").hidden=false;
     byId("reference").textContent=d.reference;
@@ -269,6 +282,7 @@
     if(d.reservation==="cancelled")return tell("Buchung storniert. Bei erfolgter Zahlung Beditours mit Referenz kontaktieren.");
     if(d.payment==="paid"&&d.turn&&d.turn!=="confirmed")return tell("Zahlung erhalten. Beditours bestätigt Ihren Termin oder schlägt einen anderen vor. Sehen Sie in Ihrer Anfrage nach.");
     if(d.payment==="paid")return tell("Buchung bestätigt und bezahlt. Buchungscode aufbewahren.");
+    if(d.balance?.paid&&d.balance.cash)return tell("Online-Zahlung erhalten. Noch bar zu zahlen, vor dem Einsteigen: "+money(d.balance.cash)+".");
     if(d.received)return tell("Buchung bestätigt. Anzahlung erhalten. Restbetrag: "+money(d.total-d.received)+". Code aufbewahren.");
     if(d.balance_payment&&!unresolved)return tell(d.can_pay?"Zahlen Sie hier die restlichen 60 % vor dem Einsteigen. Wählen Sie Karte oder PayPal, je nach Verfügbarkeit.":"Diese Zahlung ist nicht mehr verfügbar. Schreiben Sie uns per WhatsApp.");
     const limit=d.hold?.state==="waiting"&&d.hold.until?" "+(d.hold.held?"Ohne rechtzeitige Bestätigung wird das Geld zurückgegeben und der Ausflug kann nicht stattfinden.":"Ohne rechtzeitige Bestätigung wird nichts abgebucht und der Ausflug kann nicht stattfinden."):"";

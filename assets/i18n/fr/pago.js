@@ -208,24 +208,37 @@
   cardButton.addEventListener("click",startCard);
   // Después del anticipo de una privada, el cliente elige cómo pagará el 60 % restante.
   const picker=byId("balance-choice"),pickerNote=byId("balance-message"),pickerSave=byId("balance-save");
-  const chosen={cash:"Vous avez choisi les espèces. Vous réglez juste avant l’embarquement.",card:"Vous avez choisi la carte. Nous vous enverrons le lien de paiement à régler avant l’embarquement.",paypal:"Vous avez choisi PayPal. Nous vous enverrons le lien de paiement à régler avant l’embarquement."};
+  const chosen={cash:"Vous avez choisi les espèces. Vous réglez juste avant l’embarquement.",card:"Vous avez choisi la carte. Vous pouvez payer maintenant, ou le jour de l’excursion avant l’embarquement, depuis ce même lien sur votre téléphone.",paypal:"Vous avez choisi PayPal. Vous pouvez payer maintenant, ou le jour de l’excursion avant l’embarquement, depuis ce même lien sur votre téléphone."};
+  const cashRow=byId("balance-cash-row"),cashInput=byId("balance-cash"),payNow=byId("balance-pay");
+  picker.addEventListener("change",()=>{cashRow.hidden=picker.querySelector("input:checked")?.value!=="mixed"});
+  const splitText=b=>"En espèces, avant l’embarquement : "+money(b.cash)+". En ligne, par carte ou PayPal : "+money(b.amount-b.cash)+"."+" Vous pouvez payer maintenant, ou le jour de l’excursion avant l’embarquement, depuis ce même lien sur votre téléphone.";
   function showChoice(b){
     picker.hidden=!b?.open;if(!b)return;
-    byId("balance-amount").textContent="Il vous reste "+money(b.amount)+" à régler le jour de l’excursion, juste avant l’embarquement.";
+    byId("balance-amount").textContent="Il vous reste "+money(b.amount)+". En espèces, vous payez le jour de l’excursion. Par carte ou PayPal, vous pouvez payer tout de suite ou ce jour-là, avant l’embarquement, depuis ce même lien sur votre téléphone.";
     for(const r of picker.querySelectorAll("input"))r.checked=r.value===b.method;
-    pickerNote.textContent=b.method?chosen[b.method]+" Vous pouvez le modifier ici.":"";
+    cashRow.hidden=b.method!=="mixed";cashInput.max=b.amount-1;cashInput.value=b.cash||"";
+    // Lo que va en línea se puede pagar ya; en el enlace del saldo los botones de pago están arriba.
+    payNow.hidden=!b.link||!b.method||b.method==="cash"||!!latest?.balance_payment;
+    payNow.onclick=()=>{location.hash=b.link;location.reload()};
+    pickerNote.textContent=b.method==="mixed"?splitText(b):b.method?chosen[b.method]+" Vous pouvez le modifier ici.":"";
   }
   pickerSave.onclick=async()=>{
     const method=picker.querySelector("input:checked")?.value;
     if(!method){pickerNote.textContent="Choisissez un mode de paiement.";return}
+    const cash=Number(cashInput.value);
+    if(method==="mixed"&&!(Number.isInteger(cash)&&cash>0&&cash<=Number(cashInput.max))){pickerNote.textContent="Saisissez le montant en espèces, sans centimes et inférieur au reste à payer.";return}
     pickerSave.disabled=true;pickerSave.setAttribute("aria-busy","true");pickerNote.textContent="Enregistrement…";
-    try{showChoice((await api({action:"balance",link,method})).balance)}
+    try{
+      showChoice((await api({action:"balance",link,method,...(method==="mixed"?{cash}:{})})).balance);
+      // En el enlace del saldo cambia el importe a pagar en línea.
+      if(latest?.balance_payment)await run("status");
+    }
     catch(e){pickerNote.textContent=e.name==="TimeoutError"||e.name==="TypeError"?"Enregistrement impossible. Réessayez.":e.message}
     finally{pickerSave.disabled=false;pickerSave.removeAttribute("aria-busy")}
   };
   const view=d=>{
-    showChoice(d.payment==="paid"?null:d.balance);
     latest=d;
+    showChoice(d.payment==="paid"?null:d.balance);
     approved=d.approved||"";
     byId("booking-info").hidden=false;
     byId("reference").textContent=d.reference;
@@ -269,6 +282,7 @@
     if(d.reservation==="cancelled")return tell("Réservation annulée. Si vous avez payé, contactez Beditours avec la référence.");
     if(d.payment==="paid"&&d.turn&&d.turn!=="confirmed")return tell("Paiement reçu. Beditours confirmera votre créneau ou vous en proposera un autre. Revenez à votre demande pour le consulter.");
     if(d.payment==="paid")return tell("Réservation confirmée et payée. Gardez votre code.");
+    if(d.balance?.paid&&d.balance.cash)return tell("Paiement en ligne reçu. Reste à payer en espèces, avant l’embarquement : "+money(d.balance.cash)+".");
     if(d.received)return tell("Réservation confirmée. Acompte reçu. Solde : "+money(d.total-d.received)+". Conservez votre code.");
     if(d.balance_payment&&!unresolved)return tell(d.can_pay?"Réglez ici les 60 % restants avant l’embarquement. Choisissez carte ou PayPal, selon disponibilité.":"Ce paiement n’est plus disponible. Écrivez-nous sur WhatsApp.");
     const limit=d.hold?.state==="waiting"&&d.hold.until?" "+(d.hold.held?"Sans vérification à temps, l’argent est restitué et l’excursion ne pourra pas avoir lieu.":"Sans vérification à temps, rien ne sera débité et l’excursion ne pourra pas avoir lieu."):"";

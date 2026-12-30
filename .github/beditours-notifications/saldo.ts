@@ -5,7 +5,7 @@ import {INI,FIN,titulo,parrafos,boton,aire} from "./carta.ts";
 const clean=(s,n=120)=>String(s??"").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g," ").trim().slice(0,n);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 export const usd=n=>"US$"+Number(n).toLocaleString("en-US");
-export const methods={cash:"💵 Efectivo",card:"💳 Tarjeta",paypal:"🅿️ PayPal"};
+export const methods={cash:"💵 Efectivo",card:"💳 Tarjeta",paypal:"🅿️ PayPal",mixed:"💵+💳 Parte en efectivo"};
 const boats={"Lancha privada":{es:"Lancha privada",en:"Private speedboat",fr:"Bateau rapide privé",pt:"Lancha privativa",it:"Motoscafo privato",de:"Privates Schnellboot"},"Barco privado":{es:"Barco privado",en:"Private boat",fr:"Bateau privé",pt:"Barco privativo",it:"Barca privata",de:"Privates Boot"}};
 const T={
  es:["Paga el 60 % restante","Hola, {n}. Este es el enlace para pagar el 60 % restante ({a}) de tu excursión del {d}. Puedes pagar con tarjeta o PayPal antes de embarcar.","Pagar {a}","Pago completo","Hola, {n}. Recibimos el 60 % restante ({a}). Tu excursión del {d} está pagada por completo. ¡Buen viaje!"],
@@ -34,6 +34,8 @@ export function balanceButtons(ref,method){
 export function balanceTelegram(x){
  const info="🛥 "+clean(x.tour)+" · "+x.reference+"\nCliente: "+clean(x.customer)+"\nFecha: "+day(x.date)+(x.vessel?"\nEmbarcación: "+x.vessel:"");
  const see=[{text:"Ver reserva",callback_data:"pv:"+x.reference+":open"}];
+ const online=usd(x.amount-(x.cash||0));
+ if(x.kind==="balance_part")return {text:"💳 PAGO EN LÍNEA RECIBIDO · "+online+"\n\n"+info+"\n\nFalta cobrar en efectivo: "+usd(x.cash)+". Cuando lo recibas, confírmalo aquí.",reply_markup:{inline_keyboard:[[{text:"✅ Confirmar pago en efectivo",callback_data:"pv:"+x.reference+":cash"}],see]}};
  if(x.kind==="balance_paid")return {text:"💰 SALDO RECIBIDO · "+usd(x.amount)+"\n\n"+info+"\n\nPagada por completo: "+usd(x.total)+". Puede embarcar.",reply_markup:{inline_keyboard:[see]}};
- return {text:"El cliente pagará el 60 % con: "+methods[x.choice]+"\n\n"+info+"\nPor cobrar: "+usd(x.amount)+"\n\n"+(x.choice==="cash"?"Cuando recibas el efectivo, confírmalo aquí.":"El día de la excursión, envíale el enlace desde aquí."),reply_markup:{inline_keyboard:[...balanceButtons(x.reference,x.choice),see]}};
+ return {text:"El cliente pagará el 60 % con: "+methods[x.choice]+"\n\n"+info+"\nPor cobrar: "+usd(x.amount)+(x.choice==="mixed"?"\nEn efectivo: "+usd(x.cash)+" · En línea: "+online:"")+"\n\n"+(x.choice==="cash"?"Cuando recibas el efectivo, confírmalo aquí.":x.choice==="mixed"?"Primero paga la parte en línea; te aviso cuando llegue.":"El día de la excursión, envíale el enlace desde aquí."),reply_markup:{inline_keyboard:[...balanceButtons(x.reference,x.choice),see]}};
 }

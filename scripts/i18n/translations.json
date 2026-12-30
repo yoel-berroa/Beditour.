@@ -18173,6 +18173,27 @@
       "pt": "Catamarã privado saindo de Miches",
       "it": "Catamarano privato da Miches",
       "de": "Privater Katamaran ab Miches"
+    },
+    "Una parte en efectivo y otra en línea": {
+      "en": "Part in cash and part online",
+      "fr": "Une partie en espèces et une partie en ligne",
+      "pt": "Uma parte em dinheiro e outra online",
+      "it": "Una parte in contanti e una online",
+      "de": "Teils bar und teils online"
+    },
+    "Cantidad en efectivo (US$)": {
+      "en": "Cash amount (US$)",
+      "fr": "Montant en espèces (US$)",
+      "pt": "Valor em dinheiro (US$)",
+      "it": "Importo in contanti (US$)",
+      "de": "Barbetrag (US$)"
+    },
+    "Pagar ahora": {
+      "en": "Pay now",
+      "fr": "Payer maintenant",
+      "pt": "Pagar agora",
+      "it": "Paga ora",
+      "de": "Jetzt bezahlen"
     }
   },
   "dynamic": {
@@ -20430,33 +20451,12 @@
       "it": "Hai scelto i contanti. Paghi subito prima dell’imbarco.",
       "de": "Sie haben Barzahlung gewählt. Sie zahlen direkt vor dem Einsteigen."
     },
-    "Elegiste tarjeta. Te enviaremos el enlace de pago para completarlo antes de embarcar.": {
-      "en": "You chose card. We will send you the payment link to complete it before boarding.",
-      "fr": "Vous avez choisi la carte. Nous vous enverrons le lien de paiement à régler avant l’embarquement.",
-      "pt": "Você escolheu cartão. Enviaremos o link de pagamento para concluir antes do embarque.",
-      "it": "Hai scelto la carta. Ti invieremo il link di pagamento da completare prima dell’imbarco.",
-      "de": "Sie haben Karte gewählt. Wir senden Ihnen den Zahlungslink, den Sie vor dem Einsteigen nutzen."
-    },
-    "Elegiste PayPal. Te enviaremos el enlace de pago para completarlo antes de embarcar.": {
-      "en": "You chose PayPal. We will send you the payment link to complete it before boarding.",
-      "fr": "Vous avez choisi PayPal. Nous vous enverrons le lien de paiement à régler avant l’embarquement.",
-      "pt": "Você escolheu PayPal. Enviaremos o link de pagamento para concluir antes do embarque.",
-      "it": "Hai scelto PayPal. Ti invieremo il link di pagamento da completare prima dell’imbarco.",
-      "de": "Sie haben PayPal gewählt. Wir senden Ihnen den Zahlungslink, den Sie vor dem Einsteigen nutzen."
-    },
     "Te quedan por pagar ": {
       "en": "You still have ",
       "fr": "Il vous reste ",
       "pt": "Faltam pagar ",
       "it": "Restano da pagare ",
       "de": "Offen sind noch "
-    },
-    " el día de la excursión, justo antes de embarcar.": {
-      "en": " to pay on the day of the excursion, right before boarding.",
-      "fr": " à régler le jour de l’excursion, juste avant l’embarquement.",
-      "pt": " no dia do passeio, logo antes do embarque.",
-      "it": " il giorno dell’escursione, subito prima dell’imbarco.",
-      "de": ", zahlbar am Ausflugstag direkt vor dem Einsteigen."
     },
     " Puedes cambiarlo aquí.": {
       "en": " You can change it here.",
@@ -21220,6 +21220,62 @@
       "pt": "Processando seu pagamento. Não feche nem recarregue esta página.",
       "it": "Pagamento in corso. Non chiudere né ricaricare questa pagina.",
       "de": "Ihre Zahlung wird verarbeitet. Bitte diese Seite nicht schließen oder neu laden."
+    },
+    "En efectivo, antes de embarcar: ": {
+      "en": "In cash, before boarding: ",
+      "fr": "En espèces, avant l’embarquement : ",
+      "pt": "Em dinheiro, antes do embarque: ",
+      "it": "In contanti, prima dell’imbarco: ",
+      "de": "Bar, vor dem Einsteigen: "
+    },
+    ". En línea, con tarjeta o PayPal: ": {
+      "en": ". Online, by card or PayPal: ",
+      "fr": ". En ligne, par carte ou PayPal : ",
+      "pt": ". Online, com cartão ou PayPal: ",
+      "it": ". Online, con carta o PayPal: ",
+      "de": ". Online, mit Karte oder PayPal: "
+    },
+    "Escribe la cantidad en efectivo, sin centavos y menor que el total por pagar.": {
+      "en": "Enter the cash amount, without cents and lower than the total left to pay.",
+      "fr": "Saisissez le montant en espèces, sans centimes et inférieur au reste à payer.",
+      "pt": "Escreva o valor em dinheiro, sem centavos e menor que o total a pagar.",
+      "it": "Scrivi l’importo in contanti, senza centesimi e inferiore al totale da pagare.",
+      "de": "Geben Sie den Barbetrag ohne Cent ein, kleiner als der offene Gesamtbetrag."
+    },
+    "Pago en línea recibido. Te queda por pagar en efectivo, antes de embarcar: ": {
+      "en": "Online payment received. Left to pay in cash, before boarding: ",
+      "fr": "Paiement en ligne reçu. Reste à payer en espèces, avant l’embarquement : ",
+      "pt": "Pagamento online recebido. Falta pagar em dinheiro, antes do embarque: ",
+      "it": "Pagamento online ricevuto. Resta da pagare in contanti, prima dell’imbarco: ",
+      "de": "Online-Zahlung erhalten. Noch bar zu zahlen, vor dem Einsteigen: "
+    },
+    "Elegiste tarjeta. Puedes pagar ahora, o el día de la excursión antes de embarcar, desde este mismo enlace en tu teléfono.": {
+      "en": "You chose card. You can pay now, or on the day of the excursion before boarding, from this same link on your phone.",
+      "fr": "Vous avez choisi la carte. Vous pouvez payer maintenant, ou le jour de l’excursion avant l’embarquement, depuis ce même lien sur votre téléphone.",
+      "pt": "Você escolheu cartão. Você pode pagar agora, ou no dia do passeio antes do embarque, por este mesmo link no seu telefone.",
+      "it": "Hai scelto la carta. Puoi pagare ora, o il giorno dell’escursione prima dell’imbarco, da questo stesso link sul tuo telefono.",
+      "de": "Sie haben Karte gewählt. Sie können jetzt zahlen oder am Tag des Ausflugs vor dem Einsteigen, über denselben Link auf Ihrem Handy."
+    },
+    "Elegiste PayPal. Puedes pagar ahora, o el día de la excursión antes de embarcar, desde este mismo enlace en tu teléfono.": {
+      "en": "You chose PayPal. You can pay now, or on the day of the excursion before boarding, from this same link on your phone.",
+      "fr": "Vous avez choisi PayPal. Vous pouvez payer maintenant, ou le jour de l’excursion avant l’embarquement, depuis ce même lien sur votre téléphone.",
+      "pt": "Você escolheu PayPal. Você pode pagar agora, ou no dia do passeio antes do embarque, por este mesmo link no seu telefone.",
+      "it": "Hai scelto PayPal. Puoi pagare ora, o il giorno dell’escursione prima dell’imbarco, da questo stesso link sul tuo telefono.",
+      "de": "Sie haben PayPal gewählt. Sie können jetzt zahlen oder am Tag des Ausflugs vor dem Einsteigen, über denselben Link auf Ihrem Handy."
+    },
+    " Puedes pagar ahora, o el día de la excursión antes de embarcar, desde este mismo enlace en tu teléfono.": {
+      "en": " You can pay now, or on the day of the excursion before boarding, from this same link on your phone.",
+      "fr": " Vous pouvez payer maintenant, ou le jour de l’excursion avant l’embarquement, depuis ce même lien sur votre téléphone.",
+      "pt": " Você pode pagar agora, ou no dia do passeio antes do embarque, por este mesmo link no seu telefone.",
+      "it": " Puoi pagare ora, o il giorno dell’escursione prima dell’imbarco, da questo stesso link sul tuo telefono.",
+      "de": " Sie können jetzt zahlen oder am Tag des Ausflugs vor dem Einsteigen, über denselben Link auf Ihrem Handy."
+    },
+    ". En efectivo pagas el día de la excursión. Con tarjeta o PayPal puedes pagar ahora mismo o ese día, antes de embarcar, desde este mismo enlace en tu teléfono.": {
+      "en": ". In cash you pay on the day of the excursion. By card or PayPal you can pay right now or that day, before boarding, from this same link on your phone.",
+      "fr": ". En espèces, vous payez le jour de l’excursion. Par carte ou PayPal, vous pouvez payer tout de suite ou ce jour-là, avant l’embarquement, depuis ce même lien sur votre téléphone.",
+      "pt": ". Em dinheiro, você paga no dia do passeio. Com cartão ou PayPal, pode pagar agora mesmo ou nesse dia, antes do embarque, por este mesmo link no seu telefone.",
+      "it": ". In contanti paghi il giorno dell’escursione. Con carta o PayPal puoi pagare subito o quel giorno, prima dell’imbarco, da questo stesso link sul tuo telefono.",
+      "de": ". Bar zahlen Sie am Tag des Ausflugs. Mit Karte oder PayPal können Sie sofort oder an dem Tag vor dem Einsteigen zahlen, über denselben Link auf Ihrem Handy."
     }
   }
 }
