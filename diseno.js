@@ -61,7 +61,7 @@
   $('h2',box).textContent=W.que;
   filters.forEach(b=>{
    const first=data.find(d=>d.cat===b.dataset.filter),src=first?$('img',first.card):$('.hero img');
-   if(src){const i=new Image();i.src=(src.getAttribute('srcset')||'').split(' ')[0]||src.getAttribute('src');i.alt='';i.width=i.height=84;b.prepend(i)}
+   if(src){const i=new Image();const s=(src.getAttribute('srcset')||'').split(' ')[0]||src.getAttribute('src');i.onerror=()=>{i.onerror=null;i.src=s};i.src=s.replace('-480.webp','-168.webp');i.alt='';i.width=i.height=84;b.prepend(i)}
    b.onclick=()=>{cat=b.dataset.filter;open=false;draw()};
   });
   const count=make('h3','d-cuenta');grid.before(count);
@@ -86,6 +86,22 @@
 
  // Pregunta o apartado que se abre al tocarlo.
  const fold=(h,nodes)=>{const d=make('details','d-duda'+(h.dataset?.t?' d-'+h.dataset.t:'')),s=make('summary'),k=h.dataset?.f||{si:'escudo',no:'celular',ojo:'casco'}[h.dataset?.t];if(k)s.append(figure(k));s.append(make('span','',clean(h)));d.append(s,...nodes);return d};
+
+ // ── Ondas de agua al tocar, como un cristal mojado ──
+ // Solo se mueven transform y opacity (lo hace la tarjeta gráfica) y cada onda se borra al terminar. Apagadas si el
+ // teléfono tiene poca memoria o el visitante pidió menos movimiento.
+ function water(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.deviceMemory<=2||navigator.connection?.saveData)return;
+  let live=0,x=0,y=0;
+  const drop=(px,py,soft)=>{
+   if(live>=6)return;live++;
+   const w=make('span','d-onda'+(soft?' d-suave':''));w.setAttribute('aria-hidden','true');w.style.left=px+'px';w.style.top=py+'px';
+   w.append(make('i'),make('i'));(document.querySelector('dialog[open]')||document.body).append(w);
+   setTimeout(()=>{w.remove();live--},1150);
+  };
+  addEventListener('pointerdown',e=>{if(e.button||e.target.closest?.('input,select,textarea'))return;x=e.clientX;y=e.clientY;drop(x,y)},{passive:true});
+  addEventListener('touchmove',e=>{const t=e.touches[0];if(!t||e.touches.length>1||Math.hypot(t.clientX-x,t.clientY-y)<90)return;x=t.clientX;y=t.clientY;drop(x,y,true)},{passive:true});
+ }
 
  // ── Lo común a todas las páginas: barra de abajo, WhatsApp y pie ──
  const M={
@@ -435,7 +451,9 @@
   const controls=$('#saona')||$('#reserva');
   if(controls&&main)tour(main,controls);else{root.classList.add('d-guia');const a=$(':scope>article',main);if(a)article(a)}
  }
- common();
+ common();water();
+ // La página siguiente empieza a bajar cuando el dedo o el ratón se acerca al enlace: abre casi al instante.
+ if(HTMLScriptElement.supports?.('speculationrules')&&!navigator.connection?.saveData){const s=make('script');s.type='speculationrules';s.textContent=JSON.stringify({prefetch:[{where:{and:[{href_matches:'/*'},{not:{href_matches:'/(admin-reservas|pago|confirmar|foto|verificar)*'}}]},eagerness:'moderate'}]});document.head.append(s)}
  // Un enlace directo a una pregunta la abre.
  const hit=location.hash.length>1?document.getElementById(location.hash.slice(1)):null;if(hit?.matches('details'))hit.open=true;
  root.classList.add('d-lista');

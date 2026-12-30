@@ -109,6 +109,8 @@ def photos(raw,path):
   srcset=', '.join([f'{base}-{w}.webp {w}w' for w in small]+[f'{q[1]}{q[2]} {full}w'])
   # Pantallas muy densas: con el 70 % de los puntos se ve igual y pesa la mitad.
   s=f'(max-width:760px) and (min-resolution:2.5dppx) {round(vw*.7)}vw, (max-width:760px) {vw}vw, {px}px'
+  # La foto principal baja primero: las de más abajo ceden el paso.
+  if 'loading="lazy"' in t and 'fetchpriority' not in t:t=t.replace('loading="lazy"','loading="lazy" fetchpriority="low"',1)
   return t.replace(q[0],q[0]+f' srcset="{srcset}" sizes="{s}"',1)
  return re.sub(r'<img\b[^>]*>',one,raw)
 def alts(path):

@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T20:53:37-04:00
+- Fecha: 2026-12-29T21:15:59-04:00
 - Rama: main
-- Último commit base verificado: `26b0c2ea341458989fcd1c536e03c61ab1ce8e94` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Rama `pruebas` (orden del propietario): los videos del carrusel (Saona y Saona VIP) se ven arriba en grande, como las fotos.
+- Último commit base verificado: `40b44ecb08490aab4d2a492b38e7e0212e8a0ef4` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Rama `pruebas` (orden del propietario): ondas de agua al tocar; fotos medidas otra vez para el diseño nuevo (`scripts/fotos.py medir`), miniaturas de 168 px, caché de fotos y programas en `_headers`, prioridad a la foto principal y precarga del enlace que se va a tocar. Toda página nueva toma el diseño desde `build.py`.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/maps.ts, assets/i18n/de/salidas.js, assets/i18n/en/salidas.js, assets/i18n/fr/salidas.js, assets/i18n/it/salidas.js, assets/i18n/pt/salidas.js, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, … y 192 más
-- Avances anteriores: Rama `pruebas` (orden del propietario): «Embarque en Bayahíbe» también lleva el faro; el muelle queda para los demás embarques. | Rama `pruebas` (orden del propietario): tarjeta de reseñas del inicio (una corta que rota) y ventana con las 11 elegidas, «Reservar ahora» y enlace a Google Ma… | Rama `pruebas` (orden del propietario): guías por dentro (índice, figuritas, tablas en tarjetas, preguntas plegadas y buscador), barra inferior en el teléfono…
+- Archivos modificados: .devcore/CHANGELOG.md, _headers, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, … y 286 más
+- Avances anteriores: Rama `pruebas` (orden del propietario): los videos del carrusel (Saona y Saona VIP) se ven arriba en grande, como las fotos. | Rama `pruebas` (orden del propietario): «Embarque en Bayahíbe» también lleva el faro; el muelle queda para los demás embarques. | Rama `pruebas` (orden del propietario): tarjeta de reseñas del inicio (una corta que rota) y ventana con las 11 elegidas, «Reservar ahora» y enlace a Google Ma…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

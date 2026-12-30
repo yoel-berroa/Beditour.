@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-29 · Rama `pruebas` (orden del propietario): ondas de agua al tocar; fotos medidas otra vez para el diseño nuevo (`scripts/fotos.py medir`), miniaturas de 168 px, caché de fotos y programas en `_headers`, prioridad a la foto principal y precarga del enlace que se va a tocar. Toda página nueva toma el diseño desde `build.py`.
 - 2026-12-29 · Rama `pruebas` (orden del propietario): los videos del carrusel (Saona y Saona VIP) se ven arriba en grande, como las fotos.
 - 2026-12-29 · Rama `pruebas` (orden del propietario): «Embarque en Bayahíbe» también lleva el faro; el muelle queda para los demás embarques.
 - 2026-12-29 · Rama `pruebas` (orden del propietario): tarjeta de reseñas del inicio (una corta que rota) y ventana con las 11 elegidas, «Reservar ahora» y enlace a Google Maps en pestaña nueva. La nota de Google va en `NOTA` de `diseno.js` y no se enseña hasta que el propietario dé la real.

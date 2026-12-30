@@ -489,3 +489,11 @@ html.d-lee{overflow:hidden}
 .d figure.d-video>:not(video){display:none!important}
 .d figure.d-video>video{position:relative;display:block;width:100%!important;height:440px!important;max-width:none;max-height:none!important;margin:0!important;object-fit:contain;background:none;border-radius:0!important}
 @media(max-width:760px){.d figure.d-video>video{height:66.7vw!important}}
+
+/* Ondas de agua al tocar */
+.d-onda{position:fixed;z-index:2000;width:0;height:0;pointer-events:none;contain:layout style}
+.d-onda i{position:absolute;left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;opacity:0;transform:scale(.08);will-change:transform,opacity;background:radial-gradient(closest-side,rgba(76,201,195,.10) 0,rgba(76,201,195,0) 62%,rgba(255,255,255,.85) 74%,rgba(10,120,114,.34) 82%,rgba(255,255,255,.35) 89%,transparent 96%);animation:d-onda .95s cubic-bezier(.15,.6,.35,1)}
+.d-onda i+i{animation-delay:.16s;animation-duration:.85s}
+.d-onda.d-suave i{animation-name:d-onda-s}.d-onda.d-suave i+i{display:none}
+@keyframes d-onda{0%{opacity:.75;transform:scale(.08)}100%{opacity:0;transform:scale(1)}}
+@keyframes d-onda-s{0%{opacity:.4;transform:scale(.06)}100%{opacity:0;transform:scale(.6)}}

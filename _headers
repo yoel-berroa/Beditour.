@@ -68,6 +68,15 @@
   X-Robots-Tag: noindex, nofollow, noarchive
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
+# Velocidad: el teléfono guarda fotos y programas y no los vuelve a pedir en cada página. Los programas llevan ?v= y cambian de dirección al actualizarse.
+/assets/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+/*.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/figuras.svg
+  Cache-Control: public, max-age=2592000
 # bt-i18n-payment:start
 /en/pago
   X-Frame-Options: DENY
@@ -83,6 +92,15 @@
   X-Robots-Tag: noindex, nofollow, noarchive
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
+# Velocidad: el teléfono guarda fotos y programas y no los vuelve a pedir en cada página. Los programas llevan ?v= y cambian de dirección al actualizarse.
+/assets/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+/*.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/figuras.svg
+  Cache-Control: public, max-age=2592000
 /fr/pago
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
@@ -97,6 +115,15 @@
   X-Robots-Tag: noindex, nofollow, noarchive
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
+# Velocidad: el teléfono guarda fotos y programas y no los vuelve a pedir en cada página. Los programas llevan ?v= y cambian de dirección al actualizarse.
+/assets/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+/*.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/figuras.svg
+  Cache-Control: public, max-age=2592000
 /pt/pago
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
@@ -111,6 +138,15 @@
   X-Robots-Tag: noindex, nofollow, noarchive
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
+# Velocidad: el teléfono guarda fotos y programas y no los vuelve a pedir en cada página. Los programas llevan ?v= y cambian de dirección al actualizarse.
+/assets/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+/*.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/figuras.svg
+  Cache-Control: public, max-age=2592000
 /it/pago
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
@@ -125,6 +161,15 @@
   X-Robots-Tag: noindex, nofollow, noarchive
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
+# Velocidad: el teléfono guarda fotos y programas y no los vuelve a pedir en cada página. Los programas llevan ?v= y cambian de dirección al actualizarse.
+/assets/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+/*.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/figuras.svg
+  Cache-Control: public, max-age=2592000
 /de/pago
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
@@ -139,4 +184,13 @@
   X-Robots-Tag: noindex, nofollow, noarchive
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
+# Velocidad: el teléfono guarda fotos y programas y no los vuelve a pedir en cada página. Los programas llevan ?v= y cambian de dirección al actualizarse.
+/assets/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+/*.js
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/figuras.svg
+  Cache-Control: public, max-age=2592000
 # bt-i18n-payment:end
