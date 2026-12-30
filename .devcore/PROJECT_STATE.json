@@ -1,28 +1,14 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T12:54:41-04:00",
+  "updated_at": "2026-12-30T12:57:14-04:00",
   "rama": "main",
-  "baseline_commit": "26aba00e3dfd63390a67743669a375b140b97388",
-  "ultimo_avance": "Guía del día publicada desde la cola: Barco privado en Punta Cana: ¿lancha, barco o catamarán? (/guia-barco-privado-en-punta-cana). Búsqueda elegida: private catamaran punta cana. Quedan 4 preparadas.",
+  "baseline_commit": "2f6881a91e139f63f3ab21845897fc1dbcc05b36",
+  "ultimo_avance": "la consulta de fechas (saona-availability) acepta la web de pruebas; antes el calendario no dejaba elegir día allí.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
-    "assets/i18n/de/reservar.js",
-    "assets/i18n/en/reservar.js",
-    "assets/i18n/fr/reservar.js",
-    "assets/i18n/it/reservar.js",
-    "assets/i18n/pt/reservar.js",
-    "barco-privado.html",
-    "bavaro-adventure-park-punta-cana.html",
-    "buggy-vip-punta-cana.html",
-    "buggy.html",
-    "catamaran-privado-punta-cana.html",
-    "de/barco-privado.html",
-    "de/bavaro-adventure-park-punta-cana.html",
-    "de/buggy-vip-punta-cana.html",
-    "de/buggy.html",
-    "… y 271 más"
+    "supabase/functions/saona-availability/index.ts"
   ],
-  "cambios": "la guía del día no salió porque faltaba beautifulsoup4 en el programa (figuras.py). Herramientas en scripts/requirements-web.txt y comprobación nueva comprobar… | «Estoy en otro lugar» del formulario no sale a quien ya eligió una zona en el inicio. Recogida por coordinar publicada. | recogida por coordinar también en Saona y Catalina (formulario.js); solo se ofrece saliendo desde Punta Cana. Funciones desplegadas (operations, dispatch, crea…",
+  "cambios": "Guía del día publicada desde la cola: Barco privado en Punta Cana: ¿lancha, barco o catamarán? (/guia-barco-privado-en-punta-cana). Búsqueda elegida: private c… | la guía del día no salió porque faltaba beautifulsoup4 en el programa (figuras.py). Herramientas en scripts/requirements-web.txt y comprobación nueva comprobar… | «Estoy en otro lugar» del formulario no sale a quien ya eligió una zona en el inicio. Recogida por coordinar publicada.",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"

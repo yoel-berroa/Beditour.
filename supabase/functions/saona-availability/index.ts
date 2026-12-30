@@ -3,7 +3,8 @@ const catalog = {
  "samana": "Samaná", "buggy": "Buggy", "jet-ski-punta-cana": "Jet ski en Cañitas", "barco-privado": "Barco privado", "lancha-privada": "Lancha privada",
  "adventure-park": "Bávaro Adventure Park", "adventure-park-noche": "Adventure Park · Polaris de noche"
 };
-const siteOrigins=["https://beditours.com","https://beditour.yoelberroa59.workers.dev"];
+// La web de pruebas entra solo aquí (consulta de fechas, no crea reservas): sin esto su calendario no deja elegir día.
+const siteOrigins=["https://beditours.com","https://beditour.yoelberroa59.workers.dev","https://beditours-pruebas.yoelberroa59.workers.dev"];
 Deno.serve(async(req:Request)=>{
  const reqOrigin=req.headers.get("origin");
  if(reqOrigin && !siteOrigins.includes(reqOrigin)) return new Response(JSON.stringify({ok:false,message:"Origen no autorizado."}),{status:403,headers:{"Content-Type":"application/json; charset=utf-8","Vary":"Origin","Cache-Control":"no-store"}});
