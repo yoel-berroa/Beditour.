@@ -23,7 +23,7 @@ function rest(t,b,lang){
 export function owedText(c,lang,balance){
  const t=T[lang]||T.es,day=String(c.date||"").split("-").reverse().join("/"),total=Number(c.total),paid=Number(c.paid)||0,due=total-paid;
  const put=(s,x)=>s.replace("{x}",usd(x));
- return [t.hi.replace("{n}",()=>clean(c.customer).split(" ")[0]).replace("{t}",()=>clean(c.tour)).replace("{d}",day),"",put(t.total,total),
+ return [t.hi.replace("{n}",()=>clean(c.customer).split(" ")[0].replace(/^\p{Ll}/u,x=>x.toUpperCase())).replace("{t}",()=>clean(c.tour)).replace("{d}",day),"",put(t.total,total),
   ...(due<=0?[t.done]:[...(paid>0?[put(t.paid,paid)]:[]),put(t.due,due),...(balance?rest(t,balance,lang):c.method==="efectivo"?[t.cash]:paid>0?[]:[t.online])]),"",t.bye].join("\n");
 }
 // Respuesta del bot: el texto, para verlo, y el botón que abre WhatsApp.
