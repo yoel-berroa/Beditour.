@@ -153,7 +153,9 @@ Deno.serve(async(req:Request)=>{
    const pickupFinal=ownRanch?"Rancho de los buggies · https://maps.google.com/?q=18.735775,-68.547382":ownPier?(/^(Isla Saona|Saona Vip 4 playas|Isla Catalina)$/.test(price.excursion)?"Muelle · punto de encuentro (hora exacta por confirmar)":price.excursion==="Santo Domingo"?"Por su cuenta · Parque Nacional Los Tres Ojos, 10:20 a. m.":price.excursion.startsWith("Adventure Park")?"Bávaro Adventure Park (hora de llegada por confirmar) · https://maps.google.com/?q=18.608065,-68.386690":"Por su cuenta · punto y hora de encuentro por confirmar"):pickup;
    // El formulario ya no pide hotel a quien va por su cuenta; una página vieja en caché todavía puede mandarlo.
    const notesFinal=ownPier&&pickup!=="Muelle (por su cuenta)"?((notes?notes+" · ":"")+"Hotel indicado por el cliente: "+pickup):notes;
-   const info={...price,late_token,excursion_date,customer_name,email,whatsapp,pickup:pickupFinal,notes:notesFinal,payment_method};
+   // Se hospeda en otro lugar y quiere recogida: se guarda sin cobrar hasta que el titular fije el traslado.
+   const coordinate=b.coordinate===true&&b.transport==="pickup"&&price.origin==="Punta Cana"&&!boat&&!dolphin&&!jet;
+   const info={...(coordinate?{transfer_state:"pending"}:{}),...price,late_token,excursion_date,customer_name,email,whatsapp,pickup:pickupFinal,notes:notesFinal,payment_method};
    const replay=async()=>{
      const [saved]=await db({request_id:"eq."+request_id,select:"*",limit:"1"});
      if(!saved)return null;
@@ -174,7 +176,7 @@ Deno.serve(async(req:Request)=>{
    const limits:[string,string,number][]=[["whatsapp",whatsapp,5],["email",email,5],["rate_key",rate_key,20]];
    const exceeded=await Promise.all(limits.map(async([k,v,limit])=>(await db({select:"id",[k]:"eq."+v,created_at:"gte."+since,limit:String(limit)})).length>=limit));
    if(trial===null&&exceeded.some(Boolean))return json({ok:false,message:"Hay varias solicitudes recientes. Espera unos minutos o contacta con Beditours."},429);
-   const row={...info,...found(b),room:roomOf(b),transport:["own","pickup"].includes(b.transport)?b.transport:null,...(boat?{policy_accepted_at:new Date().toISOString(),policy_version:"privadas-2026-12-22"}:jet?{policy_accepted_at:new Date().toISOString(),policy_version:"jetski-2026-12-24"}:{}),request_id,rate_key,...(isPayPal&&!dolphin&&!jet?{paypal_link:crypto.randomUUID()}:{}),reservation_status:boat||dolphin||jet?"pending":"confirmed",payment_status:"pending",
+   const row={...info,...found(b),room:roomOf(b),transport:["own","pickup"].includes(b.transport)?b.transport:null,...(boat?{policy_accepted_at:new Date().toISOString(),policy_version:"privadas-2026-12-22"}:jet?{policy_accepted_at:new Date().toISOString(),policy_version:"jetski-2026-12-24"}:{}),request_id,rate_key,...(isPayPal&&!dolphin&&!jet&&!coordinate?{paypal_link:crypto.randomUUID()}:{}),reservation_status:boat||dolphin||jet?"pending":"confirmed",payment_status:"pending",
     whatsapp_opt_in_at:consent?new Date().toISOString():null,email_notice:"unconfigured",whatsapp_notice:consent?"unconfigured":"declined"};
    let saved;
    try{[saved]=trial!==null?await tryOut(row):await db({select:"tracking_key,availability,paypal_link,reference,total_usd,passenger_count,reservation_status,payment_status,email_notice,whatsapp_notice"},"POST",row)}

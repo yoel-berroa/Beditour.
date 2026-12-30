@@ -21556,6 +21556,20 @@
       "pt": "\\nEsperamos você no Bávaro Adventure Park. Enviaremos pelo WhatsApp o horário exato de chegada.\\nLocalização: https://maps.google.com/?q=18.608065,-68.386690",
       "it": "\\nTi aspettiamo al Bávaro Adventure Park. Ti daremo l’orario esatto di arrivo su WhatsApp.\\nPosizione: https://maps.google.com/?q=18.608065,-68.386690",
       "de": "\\nWir erwarten Sie im Bávaro Adventure Park. Die genaue Ankunftszeit schicken wir Ihnen per WhatsApp.\\nStandort: https://maps.google.com/?q=18.608065,-68.386690"
+    },
+    "Recogida por coordinar": {
+      "en": "Pickup to be arranged",
+      "fr": "Prise en charge à organiser",
+      "pt": "Transporte a combinar",
+      "it": "Trasferimento da organizzare",
+      "de": "Abholung noch zu vereinbaren"
+    },
+    "\\nTodavía no tienes que pagar nada. Te escribimos por WhatsApp para coordinar tu recogida.": {
+      "en": "\\nYou do not have to pay anything yet. We will message you on WhatsApp to arrange your pickup.",
+      "fr": "\\nVous n’avez encore rien à payer. Nous vous écrirons sur WhatsApp pour organiser votre prise en charge.",
+      "pt": "\\nVocê ainda não precisa pagar nada. Escreveremos pelo WhatsApp para combinar seu transporte.",
+      "it": "\\nNon devi ancora pagare nulla. Ti scriveremo su WhatsApp per organizzare il trasferimento.",
+      "de": "\\nSie müssen noch nichts bezahlen. Wir schreiben Ihnen per WhatsApp, um die Abholung zu vereinbaren."
     }
   }
 }

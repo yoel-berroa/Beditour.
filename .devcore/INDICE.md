@@ -134,6 +134,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `.github/beditours-notifications/saldo.ts` — Saldo del 60 % de las privadas
 - `.github/beditours-notifications/test.mjs` — Prueba de los avisos
 - `.github/beditours-notifications/titular.ts` — Pago sospechoso
+- `.github/beditours-notifications/traslado.ts` — Recogida por coordinar
 - `.github/beditours-notifications/unicas.ts` — Visitas únicas
 - `.github/beditours-notifications/verificacion.ts` — Confirmación del cliente el día de la excursión
 - `.github/beditours-notifications/visitas.ts` — Informe en vivo de Cloudflare Web Analytics (sin cookies)

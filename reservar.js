@@ -58,6 +58,18 @@
   addEventListener('pageshow',sync);
   try{if(sessionStorage.getItem('d-propio')){radios[1].checked=true;setTimeout(sync)}}catch{}
  })();
+  // Se hospeda en otro lugar: reserva sin pagar y coordinamos la recogida. Las privadas, delfines y jet ski tienen lo suyo.
+  const away=(()=>{
+    const first=document.querySelector('input[name="transport"]'),lang=document.documentElement.lang;
+    if(boat||jet||!first||tour==='delfines-punta-cana')return ()=>false;
+    const w=({"es":["Estoy en otro lugar: coordinar mi recogida","Escribe arriba dónde te hospedas. Te damos por WhatsApp el precio del traslado, si lo hay, y la hora. No pagas nada hasta entonces."],"en":["I am staying elsewhere: arrange my pickup","Write above where you are staying. We will send you the transfer price, if any, and the time on WhatsApp. You pay nothing until then."],"fr":["Je loge ailleurs : organiser ma prise en charge","Indiquez ci-dessus où vous logez. Nous vous enverrons par WhatsApp le prix du transfert, s’il y en a un, et l’heure. Vous ne payez rien avant."],"pt":["Estou em outro lugar: combinar meu transporte","Escreva acima onde você está hospedado. Enviaremos pelo WhatsApp o preço do traslado, se houver, e o horário. Você não paga nada até lá."],"it":["Alloggio altrove: organizzare il mio trasferimento","Scrivi sopra dove alloggi. Ti invieremo su WhatsApp il prezzo del trasferimento, se previsto, e l’orario. Fino ad allora non paghi nulla."],"de":["Ich wohne woanders: Abholung vereinbaren","Geben Sie oben an, wo Sie wohnen. Preis für den Transfer, falls einer anfällt, und Uhrzeit schicken wir per WhatsApp. Bis dahin zahlen Sie nichts."]})[lang];
+    if(!w)return ()=>false;
+    const box=first.closest('fieldset')||first.closest('label').parentElement,l=document.createElement('label'),r=document.createElement('input'),t=document.createElement('span'),note=document.createElement('p');
+    r.type='radio';r.name='transport';r.value='away';t.textContent=w[0];l.append(r,t);note.className='bf-note';note.textContent=w[1];note.hidden=true;box.append(l,note);
+    const sync=()=>{note.hidden=!r.checked};
+    form.addEventListener('change',sync);document.addEventListener('change',sync);
+    return ()=>r.checked&&quote().info.origin==='Punta Cana';
+  })();
   // Personas: solo se ofrecen las que caben en el grupo o en las unidades elegidas.
   function fillPeople(low,high){
     const range=low+'-'+high;if(people.dataset.range===range)return;
@@ -142,10 +154,11 @@
     const body={...info,invite:window.bookingInvite(),customer_name:$('bt-name').value.trim(),excursion_date:date.value,pickup:buggy&&window.btTransport?.()==='own'?'Rancho':pickup.value.trim(),
       email:$('bt-email').value.trim(),whatsapp:window.beditoursPhone ? window.beditoursPhone() : $('bt-phone').value.replace(/[\s().-]/g,''),
       notes:'Idioma: '+data.get('notice_lang')+(window.btTransportNote?window.btTransportNote():''),transport:window.btTransport?window.btTransport():undefined,whatsapp_opt_in:true,contact:'whatsapp', payment_method:boat||deposit?'request':data.get('payment_method'),website:data.get('website')};
+    if(away()){body.transport='pickup';body.coordinate=true;body.notes='Idioma: '+data.get('notice_lang')+'\nTransporte: recogida por coordinar (se hospeda en otro lugar).'}
     // Zonas sin recogida: el cliente recibe el punto de encuentro como lugar y su hotel queda en las observaciones.
-    const meeting=window.btMeeting?.(data.get('notice_lang'));
+    const meeting=body.coordinate?null:window.btMeeting?.(data.get('notice_lang'));
     if(meeting){body.notes=body.notes.replace('\nTransporte: recogida en el hotel.','\nTransporte: punto de encuentro, sin recogida en el hotel.')+'\nHotel del cliente: '+body.pickup;body.pickup=meeting}
-    const taxi=window.btTaxi?.();
+    const taxi=body.coordinate?null:window.btTaxi?.();
     if(taxi)body.notes+=taxi.note;
     const note=$('bt-status');
     if(!/^\+[1-9]\d{6,14}$/.test(body.whatsapp)){note.textContent='Incluye el código de país. Ejemplo: +1 809 000 0000.';$('bt-phone').focus();return}
@@ -169,7 +182,7 @@
       done=true;note.textContent='';
       $('bt-receipt').querySelector('h2,h3,strong')?.classList.toggle('bt-done',!saved.paypal_link||saved.payment_status==='paid');
       window.dispatchEvent(new CustomEvent("bt-registered",{detail:{proof:last.id,ref:saved.reference}}));
-      const status=saved.paypal_link&&saved.payment_status!=='paid'?'Pago pendiente':({pending:'Pendiente de confirmación',confirmed:'Confirmada',cancelled:'Cancelada',completed:'Completada'})[saved.reservation_status];
+      const status=body.coordinate?'Recogida por coordinar':saved.paypal_link&&saved.payment_status!=='paid'?'Pago pendiente':({pending:'Pendiente de confirmación',confirmed:'Confirmada',cancelled:'Cancelada',completed:'Completada'})[saved.reservation_status];
       const method=body.payment_method==='card'?'Tarjeta':body.payment_method==='paypal'?'PayPal':'Efectivo';
       $('bt-code').textContent=saved.reference;
       $('bt-detail').textContent=[tourName+' · '+body.excursion_date.split('-').reverse().join('/'), 'Personas: '+saved.passenger_count+' · '+usd(saved.total_usd),'Reserva: '+status,'Pago: '+method+' · '+(saved.payment_status==='paid'?'Ejecutado':'Pendiente')].join('\n');
@@ -192,6 +205,7 @@
         if(jet)$('bt-detail').textContent+='\nNo has pagado nada. Comprobamos la disponibilidad y te respondemos.';
         if(meeting)$('bt-detail').textContent+='\nPunto de encuentro: '+meeting+'\nMás adelante te daremos la hora exacta de encuentro.';
         if(taxi)$('bt-detail').textContent+='\n'+taxi.text;
+        if(body.coordinate)$('bt-detail').textContent+='\nTodavía no tienes que pagar nada. Te escribimos por WhatsApp para coordinar tu recogida.';
         if(buggy&&body.transport==='own')$('bt-detail').textContent+='\nVas directo al rancho. Hora de llegada: '+calc().range+'\nUbicación: '+'https://maps.google.com/?q=18.735775,-68.547382';
         else if(body.transport==='own')$('bt-detail').textContent+=tour==='santo-domingo'?'\nTe esperamos a las 10:20 a. m. en el Parque Nacional Los Tres Ojos.':['isla-saona','saona-vip-4-playas','isla-catalina'].includes(tour)?'\nElegiste ir por tu cuenta al muelle. Punto de encuentro: el muelle (te confirmamos la hora exacta).':park?'\nTe esperamos en Bávaro Adventure Park. Te escribimos por WhatsApp con la hora exacta de llegada.\nUbicación: https://maps.google.com/?q=18.608065,-68.386690':'\nElegiste ir por tu cuenta. Te escribimos por WhatsApp con el punto de encuentro y la hora.';
         const pp=$('bt-pay-online');
@@ -206,7 +220,7 @@
       form.hidden=true;$('bt-receipt').hidden=false;start.textContent=boat||jet?'Ver mi solicitud':'Ver mi reserva';
       show();
       if(direct)location.assign('/pago?paso=anticipo#'+saved.paypal_link);
-      if(!boat&&!jet&&['card','paypal'].includes(body.payment_method))window.btStartOnline?.(saved,body.payment_method);
+      if(!body.coordinate&&!boat&&!jet&&['card','paypal'].includes(body.payment_method))window.btStartOnline?.(saved,body.payment_method);
     }catch{note.textContent='No pudimos comprobar si la solicitud se guardó. Reintenta con los mismos datos para evitar duplicados.'}
     finally{busy=false;form.removeAttribute('aria-busy');submit.removeAttribute('aria-busy');enabled.forEach(n=>n.disabled=false);submit.textContent=buttonText();if(done){controls.querySelectorAll('input,button,select').forEach(n=>n.disabled=n!==start)}else updateAfterFailure()}
   });

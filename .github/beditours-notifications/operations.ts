@@ -11,6 +11,7 @@ import {rivalReport} from "./competencia.ts";
 import {email as reviewEmail,whatsappLink,videoLink} from "./reviews.ts";
 import {privates,parseDate,parseTime,weekday} from "./privadas.ts";
 import {sendPdf} from "./disputas.ts";
+import {transfers} from "./traslado.ts";
 import {payerWhatsapp,refusedWhatsapp} from "./titular.ts";
 import {pickupWhatsapp,pickupMail} from "./recogida.ts";
 import {cashButton,cashQuestion,cashBlocked} from "./recibo.ts";
@@ -54,6 +55,7 @@ const groups=[
  [["🚐 Chofer: enviadas y pendientes","drivers"]],
  [["🔒 Seguridad de la web","security"]],
  [["🛥 Reservas privadas","private"]],
+ [["🚐 Recogidas por coordinar","transfer"]],
  [["Nuevas de hoy","new"],["Hoy","today"],["Mañana","tomorrow"]],
  [["Próximas","next"],["Confirmadas","confirmed"],["Canceladas","cancelled"]],
  [["Sin contactar","uncontacted"],["Contactados","contacted"]],
@@ -75,6 +77,10 @@ const boats=privates({call:p=>db("private",{p}),say,cb,back,ask:async(text,key,r
  if(r.data.result?.message_id)await bot({op:"prompt",id:r.data.result.message_id,key,ref});
 }});
 const money=n=>"US$"+Number(n).toLocaleString("en-US");
+const rides=transfers({call:p=>db("transfer",{p}),say,cb,back,ask:async(text,key,ref)=>{
+ const r=await say(text,{force_reply:true});
+ if(r.data.result?.message_id)await bot({op:"prompt",id:r.data.result.message_id,key,ref});
+}});
 const date=s=>s?.split("-").reverse().join("/");
 const time=s=>s?new Date(s).toLocaleString("es-DO",{timeZone:"America/Santo_Domingo"}):"Sin registro";
 function allowed(u){
@@ -469,6 +475,7 @@ async function handle(u){
   const target=await bot({op:"answer",id:m.reply_to_message.message_id});
   if(!target)return say("La solicitud de edición venció. Vuelve a pulsar el botón de la reserva.");
   if(["vessel","vessela","newdate"].includes(target.op))return boats.answer(target.ref,m.text,target.op);
+  if(target.op==="transfer")return rides.answer(target.ref,m.text);
   if(target.op==="dfdate")return dolphinDay(target.ref,parseDate(m.text));
   try{
    if(target.op==="time"){
@@ -491,7 +498,7 @@ async function handle(u){
   }catch{return say("No se guardó. Pulsa otra vez el botón y verifica el formato de la hora o del punto de encuentro.")}
  }
  const command=(m.text||"").split(/[ @]/)[0].toLowerCase();
- const [k,arg,extra]=String(q?.data||({"/verificados":"checkin","/hora":"missing","/visitas":"traffic","/chofer":"drivers","/seguridad":"security","/canales":"found","/competencia":"rivals","/privadas":"private","/trafico":"traffic","/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore","/control":"control"})[command]||"menu").split(":");
+ const [k,arg,extra]=String(q?.data||({"/verificados":"checkin","/hora":"missing","/visitas":"traffic","/chofer":"drivers","/seguridad":"security","/canales":"found","/competencia":"rivals","/privadas":"private","/coordinar":"transfer","/trafico":"traffic","/hoy":"today","/manana":"tomorrow","/estado":"stats","/seo":"seo","/social":"social","/devcore":"devcore","/control":"control"})[command]||"menu").split(":");
  if(k==="df"&&/^BED-[A-F0-9]{12}$/.test(arg)&&/^(approve|reject|list|slot[1235]|yes[1235]|confirm|close|days|write|d20\d{6}[1235B]?|y20\d{6}[1235B])[.][0-9]{1,8}$/.test(extra||"")){
   const [action,revision]=extra.split("."),rev=Number(revision);
   const run=(op,slot=null)=>db("dolphin",{p:{op,slot,rev,ref:arg}});
@@ -532,6 +539,7 @@ async function handle(u){
   }catch{return say("No se pudo verificar la acción. Revisa el estado de "+arg+" en el panel antes de reintentar.")}
  }
  if(["private","pv","pvu","pva","pvd","pvgo"].includes(k))return boats.handle(k,arg,extra);
+ if(["transfer","tr"].includes(k))return rides.handle(k,arg,extra);
  if(k==="rv"&&/^BED-[A-F0-9]{12}$/.test(arg)&&["mail","wa","done","no"].includes(extra)){
   try{
    const x=await db("review",{p:{op:"choose",ref:arg,choice:extra}});

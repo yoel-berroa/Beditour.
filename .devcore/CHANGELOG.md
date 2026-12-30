@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-30: Recogida por coordinar (otro lugar): reserva sin pago, aviso urgente y «Fijar traslado» en Telegram; base y funciones activas, formulario solo en la web de pruebas.
 - 2026-12-30: Parque de aventuras yendo por su cuenta: el punto de encuentro es el parque, con un punto en el mapa sin la ficha (sin teléfono); la hora la damos nosotros.
 - 2026-12-30: Santo Domingo yendo por su cuenta: encuentro fijo a las 10:20 a. m. en el Parque Nacional Los Tres Ojos.
 - 2026-12-30: Todas las excursiones dejan ir por su cuenta (punto y hora por WhatsApp donde no hay muelle) y sin cargo de taxi o transporte; el inicio pregunta «Estoy o estaré en otro lugar». Migración 20261230200000.

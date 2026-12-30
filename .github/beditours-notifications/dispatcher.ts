@@ -90,7 +90,7 @@ function dolphinPickup(x){
 function whatsapp(x){
  const l=dictionaries[x.lang]||dictionaries.es;
  if(!/^\+[1-9]\d{6,14}$/.test(x.phone))return null;
- const w=pal(x.lang),meet=jetMeeting(x),cab=taxiStop(x),park=parkPickup(x)||dolphinPickup(x),people=x.size||x.people;
+ const w=pal(x.lang),meet=jetMeeting(x),cab=taxiStop(x),park=riding(x)?null:parkPickup(x)||dolphinPickup(x),people=x.size||x.people;
  // Una idea por renglón y una línea en blanco entre bloques.
  const datos=["🏝️ *"+tour(x,l)+"*","📅 "+semana(x.date,x.lang)+" "+day(x.date,x.lang),...(people?["👥 "+l[5]+": "+people]:[]),...(meet||park||!x.pickup?[]:["📍 "+clean(x.pickup,200)]),"💵 "+l[7]+": "+money(x.total),"🔖 "+x.reference];
  const hora=park?["🕐 "+park.line]:meet?["📍 "+meet.line,...(meet.later?["🕐 "+meet.later]:[])]:["🕐 "+w[6]];
@@ -110,6 +110,18 @@ const buggyPickup={1:"7:10 – 8:10 AM",2:"10:10 – 11:10 AM",3:"1:10 – 2:10 
 const newDay={es:"Acepta o rechaza el nuevo día",en:"Accept or decline the new day",fr:"Acceptez ou refusez le nouveau jour",pt:"Aceite ou recuse o novo dia",it:"Accetta o rifiuta il nuovo giorno",de:"Neuen Tag annehmen oder ablehnen"};
 const clock=t=>{const [h,m]=String(t).split(":");return (h%12||12)+":"+m+(h<12?" AM":" PM")};
 const foundNames={facebook:"Facebook",instagram:"Instagram",tiktok:"TikTok",friend:"Recomendación de un amigo",google:"Búsqueda en Google",maps:"Google Maps",chatgpt:"Recomendación de ChatGPT",claude:"Recomendación de Claude",perplexity:"Recomendación de Perplexity",gemini:"Recomendación de Gemini",copilot:"Recomendación de Copilot",grok:"Recomendación de Grok",metaai:"Recomendación de Meta AI",other:"Otra opción"};
+// Recogida por coordinar (se hospeda en otro lugar): [título, estado, qué pasa ahora].
+const ride={
+ es:["Reserva recibida · Falta coordinar tu recogida","Recogida por coordinar","Te escribiremos por WhatsApp con el precio del traslado, si lo hay, y la hora de recogida. Todavía no tienes que pagar nada."],
+ en:["Booking received · Pickup to be arranged","Pickup to be arranged","We will message you on WhatsApp with the transfer price, if any, and the pickup time. You do not have to pay anything yet."],
+ fr:["Réservation reçue · Prise en charge à organiser","Prise en charge à organiser","Nous vous écrirons sur WhatsApp avec le prix du transfert, s’il y en a un, et l’heure de prise en charge. Vous n’avez encore rien à payer."],
+ pt:["Reserva recebida · Transporte a combinar","Transporte a combinar","Escreveremos pelo WhatsApp com o preço do traslado, se houver, e o horário. Você ainda não precisa pagar nada."],
+ it:["Prenotazione ricevuta · Trasferimento da organizzare","Trasferimento da organizzare","Ti scriveremo su WhatsApp con il prezzo del trasferimento, se previsto, e l’orario. Non devi ancora pagare nulla."],
+ de:["Buchung erhalten · Abholung noch zu vereinbaren","Abholung noch zu vereinbaren","Wir schreiben Ihnen per WhatsApp den Preis für den Transfer, falls einer anfällt, und die Abholzeit. Sie müssen noch nichts bezahlen."]};
+const riding=x=>x.transfer==="pending";
+const soon=x=>String(x.date)<=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santo_Domingo"}).format(new Date(Date.now()+864e5));
+const rideTitle=x=>(soon(x)?"🚨 URGENTE · ":"🚐 ")+"RECOGIDA POR COORDINAR"+(soon(x)?" · es para hoy o mañana":"");
+const rideButton=x=>[{text:"🚐 Fijar traslado",callback_data:"tr:"+x.reference+":ask"}];
 const roomRow=(x,admin)=>admin&&x.room?[["Habitación",clean(x.room,20)]]:[];
 const foundRow=(x,admin)=>admin&&foundNames[x.found]?[["Cómo nos encontró",foundNames[x.found]+(x.foundNote?": "+clean(x.foundNote,120):"")]]:[];
 function dolphinDetails(x,admin,l){
@@ -145,7 +157,7 @@ function details(x,admin){
  ...parkRows(x.park,admin||!dictionaries[x.lang]?"es":x.lang),
  ...(x.shift?[...buggyUnits(x,admin),[l[6],x.shift+" · "+(jetMeeting(x)?.time||buggyPickup[x.shift]||"")]]:[]),
  [l[7],money(x.total)],[l[8],money(x.availability?x.deposit:0)],[l[9],money(Math.max(0,x.total-x.received))],
- [l[10],x.method==="online"?"PayPal":x.method==="card"?l[13]:l[12]],...(admin&&!x.park&&["approved","secured"].includes(x.availability)?[["Embarcación",x.vessel||"⚠️ Sin asignar"]]:[]),[l[23],x.paid==="paid"?l[24]:l[25]],[l[11],l[status]],
+ [l[10],x.method==="online"?"PayPal":x.method==="card"?l[13]:l[12]],...(admin&&!x.park&&["approved","secured"].includes(x.availability)?[["Embarcación",x.vessel||"⚠️ Sin asignar"]]:[]),[l[23],x.paid==="paid"?l[24]:l[25]],[l[11],riding(x)?(ride[admin?"es":x.lang]||ride.es)[1]:l[status]],
  ...foundRow(x,admin),...(admin?[["Observaciones",clean(x.notes,500)||"—"],["Registro (RD)",rd(x.created)]]:[])];
  return {rows,l};
 }
@@ -184,7 +196,7 @@ function buttons(x){
    ...(wa?[[{text:"Contactar por WhatsApp",url:wa}]]:[]),
    [{text:"Ver detalles",url:link(ref)}],[{text:"Marcar como contactado",callback_data:"contact:"+ref}]]};
  }
- return {inline_keyboard:[...(x.jet&&x.status==="pending"?jetButtons(ref):[]),...(["approved","secured"].includes(x.availability)&&!x.vessel&&!x.park?[[{text:"🛥 Asignar embarcación",callback_data:"pv:"+ref+":assign"}]]:[]),...(x.availability==="requested"?[[{text:"✅ Aprobar",callback_data:"pv:"+ref+":approve"},{text:"❌ Rechazar",callback_data:"pv:"+ref+":reject"}],[{text:"📅 Proponer otra fecha",callback_data:"pv:"+ref+":date"}]]:[]),...(wa?[[{text:"💬 Contactar cliente por WhatsApp",url:wa}]]:[]),
+ return {inline_keyboard:[...(riding(x)?[rideButton(x)]:[]),...(x.jet&&x.status==="pending"?jetButtons(ref):[]),...(["approved","secured"].includes(x.availability)&&!x.vessel&&!x.park?[[{text:"🛥 Asignar embarcación",callback_data:"pv:"+ref+":assign"}]]:[]),...(x.availability==="requested"?[[{text:"✅ Aprobar",callback_data:"pv:"+ref+":approve"},{text:"❌ Rechazar",callback_data:"pv:"+ref+":reject"}],[{text:"📅 Proponer otra fecha",callback_data:"pv:"+ref+":date"}]]:[]),...(wa?[[{text:"💬 Contactar cliente por WhatsApp",url:wa}]]:[]),
  [{text:"📋 Ver reserva completa",url:link(ref)}],
  [{text:"✅ Marcar como contactado",callback_data:"contact:"+ref}],
  [{text:"🕐 Poner o cambiar hora de recogida",callback_data:"time:"+ref}],
@@ -194,9 +206,9 @@ function buttons(x){
 const payDeposit={es:["Paga el anticipo para confirmar tu reserva","Pagar anticipo del 40 %"],en:["Pay the deposit to confirm your booking","Pay the 40% deposit"],fr:["Réglez l’acompte pour confirmer votre réservation","Régler l’acompte de 40 %"],pt:["Pague o sinal para confirmar sua reserva","Pagar o sinal de 40%"],it:["Paga l’acconto per confermare la prenotazione","Paga l’acconto del 40%"],de:["Anzahlung zahlen und Buchung bestätigen","40 % Anzahlung zahlen"]};
 const byEmail={es:"Nuestro equipo te escribirá a este correo para comunicarte la hora exacta de recogida.",en:"Our team will email you at this address with the exact pickup time.",fr:"Notre équipe vous écrira à cette adresse e-mail pour vous communiquer l’heure exacte de prise en charge.",pt:"Nossa equipe escreverá para este e-mail para informar o horário exato de saída.",it:"Il nostro team ti scriverà a questo indirizzo e-mail per comunicarti l’orario esatto del prelievo.",de:"Unser Team schreibt Ihnen an diese E-Mail-Adresse, um Ihnen die genaue Abholzeit mitzuteilen."};
 function envelope(x,admin,to){
- const report=details(x,admin),{rows,l}=report,direct=!admin&&x.link?payDeposit[x.lang]||payDeposit.es:null,title=report.title||(admin?"Nueva reserva":direct?direct[0]:l[21]);
+ const report=details(x,admin),{rows,l}=report,direct=!admin&&x.link?payDeposit[x.lang]||payDeposit.es:null,title=report.title||(riding(x)?admin?rideTitle(x):(ride[x.lang]||ride.es)[0]:admin?"Nueva reserva":direct?direct[0]:l[21]);
  const intro=admin?"Beditours":l[0]+", "+clean(x.customer)+".";
- const note=admin?x.consent?"Escríbele al cliente. El botón abre WhatsApp con el mensaje listo y tú lo envías.":"Este cliente no usa WhatsApp. Escríbele a su correo: "+clean(x.email,254):x.dolphin?dolphinPickup(x)?.line||details(x,false).title:x.jet&&x.status==="pending"?jetNote[x.lang]||jetNote.es:parkPickup(x)?parkPickup(x).line:x.consent?jetMeeting(x)?.text(l[19])||l[19]:jetMeeting(x)?.own?jetMeeting(x).later:byEmail[x.lang]||byEmail.es,cab=!admin&&taxiStop(x),later=cab?cab.line:!admin&&jetMeeting(x)?.mail;
+ const note=riding(x)&&!admin?(ride[x.lang]||ride.es)[2]:admin?x.consent?"Escríbele al cliente. El botón abre WhatsApp con el mensaje listo y tú lo envías.":"Este cliente no usa WhatsApp. Escríbele a su correo: "+clean(x.email,254):x.dolphin?dolphinPickup(x)?.line||details(x,false).title:x.jet&&x.status==="pending"?jetNote[x.lang]||jetNote.es:parkPickup(x)?parkPickup(x).line:x.consent?jetMeeting(x)?.text(l[19])||l[19]:jetMeeting(x)?.own?jetMeeting(x).later:byEmail[x.lang]||byEmail.es,cab=!admin&&taxiStop(x),later=riding(x)?null:cab?cab.line:!admin&&jetMeeting(x)?.mail;
  const actions=admin?[["Contactar por WhatsApp",whatsapp(x)],["Ver reserva completa",link(x.reference)]]:[["WhatsApp · +1 829 977 2410","https://wa.me/18299772410"],["beditours.com",site]];
  const parts=actions.filter(a=>a[1]&&(!admin||x.consent||a[0]!=="Contactar por WhatsApp"));if(x.dolphin?.route.own&&!admin)parts.unshift([(dolphinOwn[x.lang]||dolphinOwn.es)[5],parkSpot]);if(x.dolphin&&!admin)parts.unshift(report.action);if(!admin&&jetMeeting(x))parts.unshift(jetMeeting(x).button);if(cab?.button)parts.unshift(cab.button);if(direct)parts.unshift([direct[1],site+(["en","fr","pt","it","de"].includes(x.lang)?"/"+x.lang:"")+"/pago#"+x.link]);
  const g=grupos(x,admin,report),sigue=pal(admin?"es":x.lang)[3];
@@ -207,7 +219,7 @@ function envelope(x,admin,to){
 }
 // Aviso de reserva: arriba lo que se necesita de un vistazo y después cada bloque con su título.
 function reservaTelegram(x){
- const g=grupos(x,true,details(x,true)),cabeza=(x.customer==="Prueba Controlada"?"🧪 PRUEBA SIN COBRO\n":"")+(x.dolphin?"🐬 "+details(x,true).title:x.availability==="secured"?"💰 ANTICIPO RECIBIDO · "+money(x.deposit):x.instant&&x.availability==="approved"?"🔔 NUEVA RESERVA · falta el anticipo":x.jet&&x.status==="pending"?"🌊 SOLICITUD DE JET SKI · consulta la disponibilidad":"🔔 NUEVA RESERVA");
+ const g=grupos(x,true,details(x,true)),cabeza=(x.customer==="Prueba Controlada"?"🧪 PRUEBA SIN COBRO\n":"")+(riding(x)?rideTitle(x):x.dolphin?"🐬 "+details(x,true).title:x.availability==="secured"?"💰 ANTICIPO RECIBIDO · "+money(x.deposit):x.instant&&x.availability==="approved"?"🔔 NUEVA RESERVA · falta el anticipo":x.jet&&x.status==="pending"?"🌊 SOLICITUD DE JET SKI · consulta la disponibilidad":"🔔 NUEVA RESERVA");
  return aviso(cabeza,[["🔖 "+g.codigo,[["",g.estado]]],...g.lista.map(([i,t,f])=>[i+" "+t.toUpperCase(),f])]).slice(0,4000);
 }
 async function sendOne(lane,email){
