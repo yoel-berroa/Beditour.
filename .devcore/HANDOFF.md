@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T20:27:52-04:00
+- Fecha: 2026-12-29T20:30:35-04:00
 - Rama: main
-- Último commit base verificado: `27bcbc2f2dad7dae30cb6531a3eb6dcda114140a` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Rama `pruebas` (orden del propietario): tarjeta de reseñas del inicio (una corta que rota) y ventana con las 11 elegidas, «Reservar ahora» y enlace a Google Maps en pestaña nueva. La nota de Google va en `NOTA` de `diseno.js` y no se enseña hasta que el propietario dé la real.
+- Último commit base verificado: `573739b3c0fc2f7f4d53209f21136f6bd3dab2dd` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Rama `pruebas` (orden del propietario): «Embarque en Bayahíbe» también lleva el faro; el muelle queda para los demás embarques.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 258 más
-- Avances anteriores: Rama `pruebas` (orden del propietario): guías por dentro (índice, figuritas, tablas en tarjetas, preguntas plegadas y buscador), barra inferior en el teléfono… | Rama `pruebas` (orden del propietario): guías con tarjeta propia (foto, tema, figurita y botón), filtro por tema en `/guias` y las tres del inicio con foto. Un… | Rama `pruebas` (orden del propietario): la figurita de Bayahíbe es su faro, en el inicio y en la reserva. Falta confirmar los colores.
+- Archivos modificados: .devcore/CHANGELOG.md, de/isla-saona-desde-bayahibe.html, de/isla-saona-desde-santo-domingo.html, de/isla-saona.html, de/saona-vip-4-playas.html, de/saona-vip-desde-bayahibe.html, de/saona-vip-desde-santo-domingo.html, en/isla-saona-desde-bayahibe.html, en/isla-saona-desde-santo-domingo.html, en/isla-saona.html, en/saona-vip-4-playas.html, en/saona-vip-desde-bayahibe.html, en/saona-vip-desde-santo-domingo.html, fr/isla-saona-desde-bayahibe.html, fr/isla-saona-desde-santo-domingo.html, … y 23 más
+- Avances anteriores: Rama `pruebas` (orden del propietario): tarjeta de reseñas del inicio (una corta que rota) y ventana con las 11 elegidas, «Reservar ahora» y enlace a Google Ma… | Rama `pruebas` (orden del propietario): guías por dentro (índice, figuritas, tablas en tarjetas, preguntas plegadas y buscador), barra inferior en el teléfono… | Rama `pruebas` (orden del propietario): guías con tarjeta propia (foto, tema, figurita y botón), filtro por tema en `/guias` y las tres del inicio con foto. Un…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

@@ -10,7 +10,7 @@ FIG=set(re.findall(r'symbol id="(\w+)"',(R/'figuras.svg').read_text()))
 REGLAS=[(re.compile(a,re.I),f) for a,f in [
  (r'^¿?a qu[eé] hora','reloj'),(r'^efectivo (paga|$)','billete'),(r'^tarjeta','tarjeta'),(r'^paypal','cartera'),
  (r'experiencia de noche','luna'),(r'^(primer|segundo|tercer) turno|^por la mañana','reloj'),
- (r'^us\$|: us\$|no pagan\.$','billete'),(r'^salimos','calendario'),(r'^embarcamos','muelle'),
+ (r'^us\$|: us\$|no pagan\.$','billete'),(r'^salimos','calendario'),(r'^embarcamos','muelle'),(r'^embarque en bayah','faro'),
  (r'no hay m[ií]nimo|menos de 6|hacen falta','grupo'),(r'c[oó]mo llego|^traslado|^rec[oó]geme','bus'),
  (r'bebidas en el','vaso'),(r'^\+ catamar','cat'),(r'^animaci[oó]n y','nota'),(r'entrada al parque','boleto'),
  (r'^adultos','adulto'),(r'^hay que saber nadar','nadar'),(r'cami[oó]n','camion'),(r'^frutas','fruta'),(r'full access\?|hacer en el parque','guia'),
