@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T23:39:37-04:00
+- Fecha: 2026-12-29T23:48:31-04:00
 - Rama: main
-- Último commit base verificado: `e9ff3ca497bdcd5770861dbd8dad351decb5b90c` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Rama `pruebas` (orden del propietario): en el inicio se ocultan las categorías sin excursiones desde el lugar elegido (en Miches quedan Todas, Aventura y Privadas); diseno.js v=22, diseno.css v=17.
+- Último commit base verificado: `063217f88780ea3bcf435b2b8d9ca45b2bb19866` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: página /excursiones-desde-miches (6 idiomas), tarjeta de acceso al elegir Miches y enlace en el pie del inicio. En pruebas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 258 más
-- Avances anteriores: Rama `pruebas` (orden del propietario): cuarto botón «Miches» en «¿Dónde te hospedas?» con figurita de montaña y columpio; muestra las siete actividades de día… | inicio: con «Todas» se muestran todas las excursiones del lugar elegido (se quitó el límite de seis y el botón para ver el resto); diseno.js v=20. | `social-cycle` puede corregir el texto de un video ya publicado en Facebook (`pie`); Saona VIP todos los días también en redes y videos.
+- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 267 más
+- Avances anteriores: Rama `pruebas` (orden del propietario): en el inicio se ocultan las categorías sin excursiones desde el lugar elegido (en Miches quedan Todas, Aventura y Priva… | Rama `pruebas` (orden del propietario): cuarto botón «Miches» en «¿Dónde te hospedas?» con figurita de montaña y columpio; muestra las siete actividades de día… | inicio: con «Todas» se muestran todas las excursiones del lugar elegido (se quitó el límite de seis y el botón para ver el resto); diseno.js v=20.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

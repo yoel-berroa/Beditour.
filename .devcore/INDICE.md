@@ -34,6 +34,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `diseno.css` — Diseño nuevo
 - `diseno.js` — Diseño por pasos
 - `encuentro.js` — Cap Cana
+- `excursiones-desde-miches.html` — Excursiones desde Miches con recogida en tu hotel | Beditours
 - `formulario.css` — Formulario de reserva por pasos
 - `formulario.js` — Lugar de salida y cómo llega el cliente (recogida o por su cuenta al muelle).
 - `foto.html` — Foto de la excursión | Beditours

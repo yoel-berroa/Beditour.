@@ -6,7 +6,7 @@ import {providers,compareOffer} from "./sources.ts";
 // No generative API or writes to public pages, orders, inventory, or payment functions.
 const site="https://beditours.com";
 const env=(k:string)=>Deno.env.get(k)||"";
-const routes=["/",...excursionPages,"/guias","/guia-saona-o-catalina","/guia-excursiones-punta-cana-en-familia","/guia-que-ver-en-santo-domingo","/guia-recogida-punta-cana-bayahibe","/guia-samana-o-santo-domingo"];
+const routes=["/excursiones-desde-miches","/",...excursionPages,"/guias","/guia-saona-o-catalina","/guia-excursiones-punta-cana-en-familia","/guia-que-ver-en-santo-domingo","/guia-recogida-punta-cana-bayahibe","/guia-samana-o-santo-domingo"];
 const localeCodes=["en","fr","pt","it","de"];
 
 const places=["Punta Cana","Bávaro","Bayahíbe","La Romana","Santo Domingo","Samaná","Isla Saona","Isla Catalina","Macao"];

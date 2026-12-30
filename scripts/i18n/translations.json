@@ -17914,6 +17914,216 @@
       "pt": "Se escolher a Ilha Saona: entrada no parque nacional",
       "it": "Se scegli l’isola Saona: ingresso al parco nazionale",
       "de": "Bei Insel Saona: Nationalparkeintritt"
+    },
+    "Excursiones desde Miches con recogida en tu hotel": {
+      "en": "Excursions from Miches with hotel pick-up",
+      "fr": "Excursions depuis Miches avec prise en charge à l’hôtel",
+      "pt": "Passeios saindo de Miches com busca no hotel",
+      "it": "Escursioni da Miches con ritiro in hotel",
+      "de": "Ausflüge ab Miches mit Hotelabholung"
+    },
+    "Excursiones desde Miches con recogida en tu hotel | Beditours": {
+      "en": "Excursions from Miches with hotel pick-up | Beditours",
+      "fr": "Excursions depuis Miches avec prise en charge à l’hôtel | Beditours",
+      "pt": "Passeios saindo de Miches com busca no hotel | Beditours",
+      "it": "Escursioni da Miches con ritiro in hotel | Beditours",
+      "de": "Ausflüge ab Miches mit Hotelabholung | Beditours"
+    },
+    "Buggy, Polaris, zip line, caballo, Sacred River y catamarán con recogida en Secrets, Dreams y Club Med Miches. Mira horarios, transporte y reserva.": {
+      "en": "Buggy, Polaris, zip line, horseback riding, Sacred River and catamaran with pick-up at Secrets, Dreams and Club Med Miches. See times, transport and book.",
+      "fr": "Buggy, Polaris, tyrolienne, cheval, Sacred River et catamaran avec prise en charge au Secrets, Dreams et Club Med Miches. Horaires, transport et réservation.",
+      "pt": "Buggy, Polaris, tirolesa, cavalo, Sacred River e catamarã com busca no Secrets, Dreams e Club Med Miches. Veja horários, transporte e reserve.",
+      "it": "Buggy, Polaris, zip line, cavallo, Sacred River e catamarano con ritiro al Secrets, Dreams e Club Med Miches. Orari, trasporto e prenotazione.",
+      "de": "Buggy, Polaris, Zipline, Reiten, Sacred River und Katamaran mit Abholung am Secrets, Dreams und Club Med Miches. Zeiten, Transport und Buchung."
+    },
+    "Excursiones desde Miches": {
+      "en": "Excursions from Miches",
+      "fr": "Excursions depuis Miches",
+      "pt": "Passeios saindo de Miches",
+      "it": "Escursioni da Miches",
+      "de": "Ausflüge ab Miches"
+    },
+    "Si te hospedas en Miches, te recogemos en tu hotel para pasar el día en Bávaro Adventure Park, en Punta Cana, o navegar en catamarán privado.": {
+      "en": "If you are staying in Miches, we pick you up at your hotel for a day at Bávaro Adventure Park in Punta Cana, or a private catamaran trip.",
+      "fr": "Si vous logez à Miches, nous venons vous chercher à votre hôtel pour une journée à Bávaro Adventure Park, à Punta Cana, ou une sortie en catamaran privé.",
+      "pt": "Se você está hospedado em Miches, buscamos você no hotel para um dia no Bávaro Adventure Park, em Punta Cana, ou um passeio de catamarã privado.",
+      "it": "Se alloggi a Miches, veniamo a prenderti in hotel per una giornata al Bávaro Adventure Park, a Punta Cana, o per un’uscita in catamarano privato.",
+      "de": "Wenn Sie in Miches wohnen, holen wir Sie am Hotel ab – für einen Tag im Bávaro Adventure Park in Punta Cana oder eine private Katamaranfahrt."
+    },
+    "Hoteles y hora de recogida": {
+      "en": "Hotels and pick-up time",
+      "fr": "Hôtels et heure de prise en charge",
+      "pt": "Hotéis e horário de busca",
+      "it": "Hotel e orario di ritiro",
+      "de": "Hotels und Abholzeit"
+    },
+    "Lo que debes saber": {
+      "en": "What you should know",
+      "fr": "Ce qu’il faut savoir",
+      "pt": "O que você precisa saber",
+      "it": "Cosa sapere",
+      "de": "Gut zu wissen"
+    },
+    "Desde Miches solo hay recogida en el primer turno.": {
+      "en": "From Miches, pick-up is only available for the first time slot.",
+      "fr": "Depuis Miches, la prise en charge n’existe que pour le premier créneau.",
+      "pt": "Saindo de Miches, a busca é só no primeiro turno.",
+      "it": "Da Miches il ritiro è disponibile solo nel primo turno.",
+      "de": "Ab Miches gibt es die Abholung nur im ersten Zeitfenster."
+    },
+    "El transporte se suma aparte: US$180 por cada grupo de hasta 10 personas.": {
+      "en": "Transport is added separately: US$180 per group of up to 10 people.",
+      "fr": "Le transport s’ajoute : US$180 par groupe de 10 personnes maximum.",
+      "pt": "O transporte é somado à parte: US$180 por grupo de até 10 pessoas.",
+      "it": "Il trasporto si aggiunge a parte: US$180 per gruppo fino a 10 persone.",
+      "de": "Der Transport kommt hinzu: US$180 pro Gruppe bis 10 Personen."
+    },
+    "El catamarán privado es para grupos de 15 a 70 personas y sale solo por la mañana.": {
+      "en": "The private catamaran is for groups of 15 to 70 people and leaves only in the morning.",
+      "fr": "Le catamaran privé est réservé aux groupes de 15 à 70 personnes et part uniquement le matin.",
+      "pt": "O catamarã privado é para grupos de 15 a 70 pessoas e sai só pela manhã.",
+      "it": "Il catamarano privato è per gruppi da 15 a 70 persone e parte solo al mattino.",
+      "de": "Der private Katamaran ist für Gruppen von 15 bis 70 Personen und fährt nur morgens."
+    },
+    "Qué puedes hacer desde Miches": {
+      "en": "What you can do from Miches",
+      "fr": "Que faire depuis Miches",
+      "pt": "O que fazer saindo de Miches",
+      "it": "Cosa fare da Miches",
+      "de": "Was Sie ab Miches erleben können"
+    },
+    "Ver y reservar": {
+      "en": "See and book",
+      "fr": "Voir et réserver",
+      "pt": "Ver e reservar",
+      "it": "Vedi e prenota",
+      "de": "Ansehen und buchen"
+    },
+    "Bávaro Adventure Park Full Access": {
+      "en": "Bávaro Adventure Park Full Access",
+      "fr": "Bávaro Adventure Park Full Access",
+      "pt": "Bávaro Adventure Park Full Access",
+      "it": "Bávaro Adventure Park Full Access",
+      "de": "Bávaro Adventure Park Full Access"
+    },
+    "Buggy o Polaris, zip line, caballo y Sacred River en un día.": {
+      "en": "Buggy or Polaris, zip line, horseback riding and Sacred River in one day.",
+      "fr": "Buggy ou Polaris, tyrolienne, cheval et Sacred River en une journée.",
+      "pt": "Buggy ou Polaris, tirolesa, cavalo e Sacred River em um dia.",
+      "it": "Buggy o Polaris, zip line, cavallo e Sacred River in un giorno.",
+      "de": "Buggy oder Polaris, Zipline, Reiten und Sacred River an einem Tag."
+    },
+    "Ruta todoterreno, cenote y piscina con cascada.": {
+      "en": "Off-road route, cenote and waterfall pool.",
+      "fr": "Parcours tout-terrain, cénote et piscine à cascade.",
+      "pt": "Trilha off-road, cenote e piscina com cascata.",
+      "it": "Percorso fuoristrada, cenote e piscina con cascata.",
+      "de": "Offroad-Strecke, Cenote und Pool mit Wasserfall."
+    },
+    "Selva y pista en Polaris, con cenote y piscina.": {
+      "en": "Jungle and track by Polaris, with cenote and pool.",
+      "fr": "Jungle et piste en Polaris, avec cénote et piscine.",
+      "pt": "Selva e pista de Polaris, com cenote e piscina.",
+      "it": "Giungla e pista in Polaris, con cenote e piscina.",
+      "de": "Dschungel und Piste im Polaris, mit Cenote und Pool."
+    },
+    "Seis líneas, puente colgante y final en el agua.": {
+      "en": "Six lines, a hanging bridge and a water landing.",
+      "fr": "Six lignes, un pont suspendu et une arrivée dans l’eau.",
+      "pt": "Seis linhas, ponte suspensa e chegada na água.",
+      "it": "Sei linee, ponte sospeso e arrivo in acqua.",
+      "de": "Sechs Seilbahnen, Hängebrücke und Landung im Wasser."
+    },
+    "Senderos, cenote y piscina.": {
+      "en": "Trails, cenote and pool.",
+      "fr": "Sentiers, cénote et piscine.",
+      "pt": "Trilhas, cenote e piscina.",
+      "it": "Sentieri, cenote e piscina.",
+      "de": "Wege, Cenote und Pool."
+    },
+    "Sacred River, Jungle River y cenote Blue Lagoon.": {
+      "en": "Sacred River, Jungle River and Blue Lagoon cenote.",
+      "fr": "Sacred River, Jungle River et cénote Blue Lagoon.",
+      "pt": "Sacred River, Jungle River e cenote Blue Lagoon.",
+      "it": "Sacred River, Jungle River e cenote Blue Lagoon.",
+      "de": "Sacred River, Jungle River und Cenote Blue Lagoon."
+    },
+    "Snorkel, playa y barra libre, solo para tu grupo.": {
+      "en": "Snorkelling, beach and open bar, just for your group.",
+      "fr": "Snorkeling, plage et open bar, rien que pour votre groupe.",
+      "pt": "Snorkel, praia e open bar, só para o seu grupo.",
+      "it": "Snorkeling, spiaggia e open bar, solo per il tuo gruppo.",
+      "de": "Schnorcheln, Strand und Open Bar, nur für Ihre Gruppe."
+    },
+    "¿Hay excursiones a Isla Saona desde Miches?": {
+      "en": "Are there Saona Island tours from Miches?",
+      "fr": "Y a-t-il des excursions à l’île Saona depuis Miches ?",
+      "pt": "Há passeios à Ilha Saona saindo de Miches?",
+      "it": "Ci sono escursioni all’isola Saona da Miches?",
+      "de": "Gibt es Ausflüge zur Insel Saona ab Miches?"
+    },
+    "Por ahora no tenemos recogida en Miches para Isla Saona. Desde Miches salen las actividades de esta página.": {
+      "en": "For now we have no pick-up in Miches for Saona Island. From Miches we offer the activities on this page.",
+      "fr": "Pour l’instant, nous n’avons pas de prise en charge à Miches pour l’île Saona. Depuis Miches, nous proposons les activités de cette page.",
+      "pt": "Por enquanto não temos busca em Miches para a Ilha Saona. De Miches saem as atividades desta página.",
+      "it": "Per ora non abbiamo il ritiro a Miches per l’isola Saona. Da Miches partono le attività di questa pagina.",
+      "de": "Zurzeit gibt es in Miches keine Abholung für die Insel Saona. Ab Miches bieten wir die Aktivitäten dieser Seite an."
+    },
+    "¿Me recogen si mi hotel de Miches no está en la lista?": {
+      "en": "Can you pick me up if my Miches hotel is not listed?",
+      "fr": "Venez-vous me chercher si mon hôtel de Miches n’est pas dans la liste ?",
+      "pt": "Vocês me buscam se meu hotel em Miches não estiver na lista?",
+      "it": "Venite a prendermi se il mio hotel di Miches non è in elenco?",
+      "de": "Holen Sie mich ab, wenn mein Hotel in Miches nicht aufgeführt ist?"
+    },
+    "Escríbenos por WhatsApp con el nombre de tu hotel y lo confirmamos antes de que reserves.": {
+      "en": "Message us on WhatsApp with your hotel name and we will confirm before you book.",
+      "fr": "Écrivez-nous sur WhatsApp avec le nom de votre hôtel et nous confirmerons avant votre réservation.",
+      "pt": "Escreva para nós no WhatsApp com o nome do hotel e confirmamos antes de você reservar.",
+      "it": "Scrivici su WhatsApp il nome del tuo hotel e te lo confermiamo prima della prenotazione.",
+      "de": "Schreiben Sie uns per WhatsApp den Hotelnamen, und wir bestätigen es vor Ihrer Buchung."
+    },
+    "¿Puedo ir de noche desde Miches?": {
+      "en": "Can I go at night from Miches?",
+      "fr": "Puis-je y aller le soir depuis Miches ?",
+      "pt": "Posso ir à noite saindo de Miches?",
+      "it": "Posso andare di sera da Miches?",
+      "de": "Kann ich ab Miches abends teilnehmen?"
+    },
+    "No. Polaris de noche y Sacred River de noche no tienen recogida en Miches.": {
+      "en": "No. Night Polaris and night Sacred River have no pick-up in Miches.",
+      "fr": "Non. Le Polaris de nuit et le Sacred River de nuit n’ont pas de prise en charge à Miches.",
+      "pt": "Não. Polaris à noite e Sacred River à noite não têm busca em Miches.",
+      "it": "No. Polaris di notte e Sacred River di notte non hanno il ritiro a Miches.",
+      "de": "Nein. Für Polaris bei Nacht und Sacred River bei Nacht gibt es keine Abholung in Miches."
+    },
+    "Club Med Miches": {
+      "en": "Club Med Miches",
+      "fr": "Club Med Miches",
+      "pt": "Club Med Miches",
+      "it": "Club Med Miches",
+      "de": "Club Med Miches"
+    },
+    "Dreams Miches": {
+      "en": "Dreams Miches",
+      "fr": "Dreams Miches",
+      "pt": "Dreams Miches",
+      "it": "Dreams Miches",
+      "de": "Dreams Miches"
+    },
+    "Polaris": {
+      "en": "Polaris",
+      "fr": "Polaris",
+      "pt": "Polaris",
+      "it": "Polaris",
+      "de": "Polaris"
+    },
+    "Secrets Miches": {
+      "en": "Secrets Miches",
+      "fr": "Secrets Miches",
+      "pt": "Secrets Miches",
+      "it": "Secrets Miches",
+      "de": "Secrets Miches"
     }
   },
   "dynamic": {
