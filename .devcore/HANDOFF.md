@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T18:53:43-04:00
+- Fecha: 2026-12-30T19:07:01-04:00
 - Rama: main
-- Último commit base verificado: `c344f082bf49955ec3494d597c06908eb7cbc01f` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Corrección de redacción en español: aviso de punto de encuentro y hora, «bufé», datos de salida en guías y frases confusas.
+- Último commit base verificado: `25823b8571240aa2e0e8d413ae796c9f62a8f222` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: barco y lancha privados anuncian recogida incluida en el precio desde cualquier lugar, sin extra (orden del propietario).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/jetski.ts, de/isla-catalina-desde-bayahibe.html, de/isla-catalina-desde-santo-domingo.html, de/isla-catalina.html, de/isla-saona-desde-bayahibe.html, de/isla-saona-desde-santo-domingo.html, de/isla-saona.html, de/jet-ski-punta-cana.html, de/santo-domingo-desde-bayahibe.html, de/santo-domingo.html, de/saona-vip-4-playas.html, de/saona-vip-desde-bayahibe.html, de/saona-vip-desde-santo-domingo.html, en/isla-catalina-desde-bayahibe.html, … y 62 más
-- Avances anteriores: Al corregir el hotel se quitan el aviso anterior de abajo y la nota de cambio de salida. | Hotel de la lista o «no está en la lista» (recogida por coordinar, sin pagar); hotel de otra salida no deja enviar y lleva a la salida correcta con los datos p… | quien elige otro lugar ve «…, tú eliges cómo llegar» y el punto de salida (muelle de Bayahíbe o La Romana; jet ski tras confirmar disponibilidad); aviso de sup…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, … y 271 más
+- Avances anteriores: Corrección de redacción en español: aviso de punto de encuentro y hora, «bufé», datos de salida en guías y frases confusas. | Al corregir el hotel se quitan el aviso anterior de abajo y la nota de cambio de salida. | Hotel de la lista o «no está en la lista» (recogida por coordinar, sin pagar); hotel de otra salida no deja enviar y lleva a la salida correcta con los datos p…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

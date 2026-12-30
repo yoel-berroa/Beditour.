@@ -17840,12 +17840,12 @@
       "it": "Escursione privata a Saona o Catalina da Punta Cana | Beditours",
       "de": "Privater Ausflug nach Saona oder Catalina ab Punta Cana | Beditours"
     },
-    "Lancha privada para grupos de 2 a 16 personas, con recogida en tu hotel de Punta Cana y embarque en Bayahíbe. Almuerzo, bebidas y snorkeling incluidos.": {
-      "en": "Private speedboat for groups of 2 to 16, with pickup at your Punta Cana hotel and boarding in Bayahíbe. Lunch, drinks and snorkeling included.",
-      "fr": "Bateau rapide privé pour groupes de 2 à 16 personnes, prise en charge à votre hôtel de Punta Cana et embarquement à Bayahíbe. Déjeuner, boissons et snorkeling inclus.",
-      "pt": "Lancha privada para grupos de 2 a 16 pessoas, com busca no seu hotel em Punta Cana e embarque em Bayahíbe. Almoço, bebidas e snorkel incluídos.",
-      "it": "Motoscafo privato per gruppi da 2 a 16 persone, con prelievo nel tuo hotel di Punta Cana e imbarco a Bayahíbe. Pranzo, bevande e snorkeling inclusi.",
-      "de": "Privates Schnellboot für Gruppen von 2 bis 16 Personen, mit Abholung an Ihrem Hotel in Punta Cana und Einschiffung in Bayahíbe. Mittagessen, Getränke und Schnorcheln inklusive."
+    "Lancha privada para grupos de 2 a 16 personas, con recogida incluida desde cualquier lugar y embarque en Bayahíbe. Almuerzo, bebidas y snorkeling incluidos.": {
+      "en": "Private speedboat for groups of 2 to 16, with pickup included from anywhere and boarding in Bayahíbe. Lunch, drinks and snorkeling included.",
+      "fr": "Bateau rapide privé pour groupes de 2 à 16 personnes, prise en charge incluse où que vous soyez et embarquement à Bayahíbe. Déjeuner, boissons et snorkeling inclus.",
+      "pt": "Lancha privada para grupos de 2 a 16 pessoas, com busca incluída de qualquer lugar e embarque em Bayahíbe. Almoço, bebidas e snorkel incluídos.",
+      "it": "Motoscafo privato per gruppi da 2 a 16 persone, con ritiro incluso da qualsiasi luogo e imbarco a Bayahíbe. Pranzo, bevande e snorkeling inclusi.",
+      "de": "Privates Schnellboot für Gruppen von 2 bis 16 Personen, mit Abholung von überall inklusive und Einschiffung in Bayahíbe. Mittagessen, Getränke und Schnorcheln inklusive."
     },
     "¿Cuántas personas caben en el catamarán privado?": {
       "en": "How many people can go on the private catamaran?",
@@ -18351,19 +18351,19 @@
       "it": "Conferma la tua scelta",
       "de": "Bestätigen Sie Ihre Wahl"
     },
-    "Embarque en Bayahibe. Transporte terrestre privado incluido desde Punta Cana, Bayahíbe, Santo Domingo y Miches; desde otro lugar puede haber un extra.": {
-      "en": "Board in Bayahíbe. Private ground transport is included from Punta Cana, Bayahíbe, Santo Domingo and Miches; from anywhere else there may be an extra charge.",
-      "fr": "Embarquement à Bayahíbe. Transport terrestre privé inclus depuis Punta Cana, Bayahíbe, Santo Domingo et Miches ; depuis un autre endroit, il peut y avoir un supplément.",
-      "pt": "Embarque em Bayahíbe. Transporte terrestre privado incluído de Punta Cana, Bayahíbe, Santo Domingo e Miches; de outro lugar pode haver um valor extra.",
-      "it": "Imbarco a Bayahíbe. Trasporto privato incluso da Punta Cana, Bayahíbe, Santo Domingo e Miches; da un altro posto può esserci un supplemento.",
-      "de": "Abfahrt in Bayahíbe. Privater Landtransfer inklusive ab Punta Cana, Bayahíbe, Santo Domingo und Miches; von anderen Orten kann ein Aufpreis anfallen."
+    "Embarque en Bayahibe. La recogida está incluida en el precio, desde cualquier lugar.": {
+      "en": "Board in Bayahíbe. Pickup is included in the price, from anywhere.",
+      "fr": "Embarquement à Bayahíbe. La prise en charge est incluse dans le prix, où que vous soyez.",
+      "pt": "Embarque em Bayahíbe. O transporte até o embarque está incluído no preço, de qualquer lugar.",
+      "it": "Imbarco a Bayahíbe. Il ritiro è incluso nel prezzo, da qualsiasi luogo.",
+      "de": "Abfahrt in Bayahíbe. Die Abholung ist im Preis inbegriffen, von überall."
     },
-    "Sí, transporte terrestre privado incluido desde Punta Cana, Bayahíbe, Santo Domingo y Miches. Desde otro lugar puede haber un extra. Se embarca en Bayahíbe.": {
-      "en": "Yes, private ground transport is included from Punta Cana, Bayahíbe, Santo Domingo and Miches. From anywhere else there may be an extra charge. Boarding is in Bayahíbe.",
-      "fr": "Oui, transport terrestre privé inclus depuis Punta Cana, Bayahíbe, Santo Domingo et Miches. Depuis un autre endroit, il peut y avoir un supplément. Embarquement à Bayahíbe.",
-      "pt": "Sim, transporte terrestre privado incluído de Punta Cana, Bayahíbe, Santo Domingo e Miches. De outro lugar pode haver um valor extra. O embarque é em Bayahíbe.",
-      "it": "Sì, trasporto privato incluso da Punta Cana, Bayahíbe, Santo Domingo e Miches. Da un altro posto può esserci un supplemento. Imbarco a Bayahíbe.",
-      "de": "Ja, privater Landtransfer ist ab Punta Cana, Bayahíbe, Santo Domingo und Miches inklusive. Von anderen Orten kann ein Aufpreis anfallen. Einschiffung in Bayahíbe."
+    "Sí. La recogida está incluida en el precio, desde cualquier lugar. Se embarca en Bayahíbe.": {
+      "en": "Yes. Pickup is included in the price, from anywhere. Boarding is in Bayahíbe.",
+      "fr": "Oui. La prise en charge est incluse dans le prix, où que vous soyez. Embarquement à Bayahíbe.",
+      "pt": "Sim. O transporte até o embarque está incluído no preço, de qualquer lugar. O embarque é em Bayahíbe.",
+      "it": "Sì. Il ritiro è incluso nel prezzo, da qualsiasi luogo. Imbarco a Bayahíbe.",
+      "de": "Ja. Die Abholung ist im Preis inbegriffen, von überall. Einschiffung in Bayahíbe."
     },
     "Barco privado en Punta Cana: ¿lancha, barco o catamarán?": {
       "en": "Private boat in Punta Cana: speedboat, boat or catamaran?",

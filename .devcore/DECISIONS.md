@@ -71,6 +71,8 @@ Lancha y barco privado: en el formulario el cliente solo elige Isla Saona o Isla
 
 Privadas incluyen (orden del propietario, 21/12/2026): transporte terrestre privado, guía turístico, almuerzo bufé privado, champaña, ron dominicano, vodka, cerveza a elección, frutas, agua y refrescos; fotógrafo profesional todo el día (fotos opcionales, no incluidas). Descripción: el cliente elige salida, regreso y tiempo por lugar (se coordina por WhatsApp/en la excursión, nunca en formulario).
 
+Recogida en barco y lancha privados (propietario, 30/12/2026): incluida en el precio desde cualquier lugar, sin extra. No anunciar suplemento de transporte en estas dos excursiones; sustituye para ellas el aviso de extra fuera de las cuatro zonas.
+
 ## Lancha privada: pago directo (22-dic-2026, propietario)
 
 Siempre hay lanchas, así que desde pasado mañana el cliente paga el 40 % sin pedir disponibilidad. Para el día siguiente se mantiene la aprobación manual. El barco privado sigue siempre con aprobación.
