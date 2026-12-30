@@ -1,4 +1,5 @@
 import {parkName} from "./parque.ts";
+import {INI,FIN,titulo,parrafos,semana,pal} from "./carta.ts";
 // Mensaje al cliente con la hora exacta de recogida, nueva o cambiada, en su idioma.
 const clean=(s,n=120)=>String(s??"").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g," ").trim().slice(0,n);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -13,15 +14,22 @@ const T={
  de:["Ihre Abholzeit","Hallo {n}, hier ist Beditours. Ihre Abholung für {t} am {d} ist um {h}.","Ihre Abholzeit hat sich geändert","Hallo {n}, hier ist Beditours. Die Abholzeit für {t} am {d} hat sich geändert: Die neue Zeit ist {h} statt {o}.","Ort: {p}. Bitte seien Sie ein paar Minuten früher bereit."]};
 const spots={lobby:{es:"en el lobby",en:"in the lobby",fr:"dans le lobby",pt:"no lobby",it:"nella lobby",de:"in der Lobby"},entrance:{es:"en la entrada principal",en:"at the main entrance",fr:"à l’entrée principale",pt:"na entrada principal",it:"all’ingresso principale",de:"am Haupteingang"}};
 const lang=x=>Object.hasOwn(T,x.lang||"")?x.lang:"es";
+const before={es:"antes:",en:"before:",fr:"avant :",pt:"antes:",it:"prima:",de:"vorher:"};
 export const clock=t=>{const [h,m]=String(t).split(":");return (h%12||12)+":"+m+(h<12?" AM":" PM")};
 const changed=x=>!!x.old&&x.old.slice(0,5)!==x.time.slice(0,5);
-export const pickupText=x=>{const w=T[lang(x)];return (w[changed(x)?3:1]+(x.place?" "+w[4]:"")).replace(/\{([ntdhop])\}/g,(_,k)=>({n:clean(x.customer,80),t:(parkName(x.tour,lang(x))||boats[x.tour]?.[lang(x)])||clean(x.tour),d:x.date.split("-").reverse().join("/"),h:clock(x.time),o:x.old?clock(x.old):"",p:clean(x.place,200)+(spots[x.spot]?", "+spots[x.spot][lang(x)]:"")})[k])};
+// Un dato por renglón: la hora primero, que es lo que el cliente busca.
+export const pickupText=x=>{
+ const l=lang(x),w=T[l],[place,wait]=w[4].split("{p}. "),tour=(parkName(x.tour,l)||boats[x.tour]?.[l])||clean(x.tour);
+ return [pal(l)[4].replace("{n}",()=>clean(x.customer,80)),(changed(x)?"🔄 ":"")+w[changed(x)?2:0]+" · *Beditours*",
+  ["🕐 *"+clock(x.time)+"*"+(changed(x)?" ("+before[l]+" "+clock(x.old)+")":""),"📅 "+semana(x.date,l)+" "+x.date.split("-").reverse().join("/"),...(x.place?["📍 "+place+clean(x.place,200)+(spots[x.spot]?", "+spots[x.spot][l]:"")]:[]),"🏝️ "+tour].join("\n"),
+  ...(x.place?["⏱️ "+wait]:[])].join("\n\n");
+};
 export function pickupWhatsapp(x){
  const d=String(x.phone||"").replace(/\D/g,"");
  return x.consent&&d.length>=8&&d.length<=15?"https://wa.me/"+d+"?text="+encodeURIComponent(pickupText(x)):null;
 }
 export function pickupMail(x,from){
  const w=T[lang(x)],title=w[changed(x)?2:0],body=pickupText(x);
- return {from,to:[x.email],subject:"Beditours · "+title+" · "+x.reference,text:title+"\n\n"+body+"\n\n"+x.reference,
-  html:'<div style="font:16px/1.5 Arial,sans-serif;color:#143c42;max-width:560px;margin:auto"><h2>Beditours</h2><h3>'+esc(title)+"</h3><p>"+esc(body)+"</p><p>"+esc(x.reference)+"</p></div>"};
+ return {from,to:[x.email],subject:"Beditours · "+title+" · "+x.reference,text:title+"\n\n"+body.replaceAll("*","")+"\n\n"+x.reference,
+  html:INI+titulo(title)+parrafos(body.replaceAll("*",""))+parrafos("🔖 "+x.reference)+FIN};
 }

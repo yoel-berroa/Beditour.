@@ -24,7 +24,7 @@ import {evidencePdf,jpegSize} from "../.github/beditours-notifications/disputas.
 import {readFileSync,writeFileSync} from "node:fs";
 const g=(tour,n,extra={})=>({...x,tour,customer:n,reference:"BED-"+n.toUpperCase().padEnd(12,"0"),guide:"22222222-2222-4222-8222-22222222222"+tour.length,...extra}),dia=[g("Saona","Aa",{confirmed:done.confirmed,selfie:done.confirmed}),g("Saona","Bb"),g("Buggy","Cc",{group:done.confirmed})];
 assert(steps(dia[0]).includes("✅ Check-in · 8:12")&&steps(dia[0]).includes("✅ Selfie del cliente · 8:12")&&steps(dia[0]).includes("⏳ Foto del guía"));
-const gb=guideButtons(dia).flat();assert(gb.length===2&&gb[0].text.includes("Aa")&&new URL(gb[0].url).searchParams.get("text").includes("Cliente: Aa (5 personas)")&&new URL(gb[0].url).searchParams.get("text").endsWith("/foto#"+dia[0].guide),"solo las reservas que faltan");
+const gb=guideButtons(dia).flat();assert(gb.length===2&&gb[0].text.includes("Aa")&&new URL(gb[0].url).searchParams.get("text").includes("👤 Aa (5 personas)")&&new URL(gb[0].url).searchParams.get("text").endsWith("/foto#"+dia[0].guide),"solo las reservas que faltan");
 assert(guideButtons([x]).length===0);
 const st=status(x.date,dia);assert(st.length===2&&st[0].text.includes("Selfies: 1 de 3 · Con foto del guía: 1 de 3")&&st[1].text.includes("⏳ Bb (5 personas) · Saona")&&!st[1].text.includes("Cc"));
 for(const m of morning(x.date,many,many.map(r=>({...r,guide:x.link,customer:"Ñandú ".repeat(20),tour:"Excursión á".repeat(9)}))))assert(m.text.length<4000&&JSON.stringify(m.reply_markup).length<9000);

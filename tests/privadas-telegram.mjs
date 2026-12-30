@@ -48,7 +48,7 @@ r=await send({text:"@@",reply:prompt.id});assert.match(r.text,/solo admite letra
 vessels=[{code:"A".repeat(40),busy:false},{code:"LANCHA2",busy:true}];
 r=await send({data:"pv:"+R+":approve"});assert.match(r.text,/Ocupadas ese día: LANCHA2/);assert(!r.keys.includes("pvu:"+R+":LANCHA2"));
 r=await send({data:"pvu:"+R+":LANCHA1"});assert.deepEqual(r.ops,["prepare"]);
-r=await send({data:"pvgo:"+I});assert.match(r.text,/✅ Aprobada/);const wa=new URL(r.m.reply_markup.inline_keyboard[0][0].url);assert.equal(wa.pathname,"/18095550101");assert.match(wa.searchParams.get("text"),/private speedboat.*US\$420[\s\S]*\/en\/pago#1111/);
+r=await send({data:"pvgo:"+I});assert.match(r.text,/✅ Aprobada/);const wa=new URL(r.m.reply_markup.inline_keyboard[0][0].url);assert.equal(wa.pathname,"/18095550101");assert.match(wa.searchParams.get("text"),/private speedboat[\s\S]*US\$420[\s\S]*\/en\/pago#1111/);
 mode="again";r=await send({data:"pvgo:"+I});assert.match(r.text,/Ya estaba hecho/);
 mode="occupied";r=await send({data:"pvgo:"+I});assert.match(r.text,/ya está apartada/);
 r=await send({data:"pv:"+R+":reject"});assert.match(r.text,/CONFIRMAR RECHAZO/);assert.deepEqual(r.ops,["prepare"]);

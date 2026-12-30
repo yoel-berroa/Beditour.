@@ -1,4 +1,5 @@
 // Recibo de pago para el cliente (seis idiomas) y aviso de pago para el propietario.
+import {INI,FIN,titulo,parrafos,boton,bloque} from "./carta.ts";
 import {day} from "./fecha.ts";
 import {parkName} from "./parque.ts";
 import {jetMeeting} from "./jetski.ts";
@@ -32,9 +33,7 @@ const hello=x=>T[lang(x)][1].replace("{n}",()=>clean(x.customer,80));
 export function receiptMail(x,from){
  const w=T[lang(x)],r=rows(x);
  return {from,to:[x.email],subject:"Beditours · "+title(x)+" · "+x.reference,text:[title(x),hello(x),r.map(([k,v])=>k+": "+v).join("\n"),w[13],"WhatsApp +1 829 977 2410 · https://beditours.com"].join("\n\n"),
-  html:'<div style="background:#eff8f6;padding:14px;font:16px/1.5 Arial,sans-serif;color:#143c42"><div style="max-width:560px;margin:auto;background:white;border-radius:16px;overflow:hidden"><div style="background:#064e52;color:white;padding:20px;font-weight:bold;font-size:25px"><span style="color:#f6ce76">☀</span> Beditours</div><div style="padding:20px"><h2>✅ '+esc(title(x))+"</h2><p>"+esc(hello(x))+'</p><table style="width:100%;border-collapse:collapse">'
-   +r.map(([k,v])=>'<tr><td style="padding:8px 4px;border-bottom:1px solid #dcebe8;color:#4d6b6f">'+esc(k)+'</td><td style="padding:8px 4px;border-bottom:1px solid #dcebe8;text-align:right;font-weight:bold">'+esc(v)+"</td></tr>").join("")
-   +"</table><p>"+esc(w[13])+'</p><p><a href="https://wa.me/18299772410">WhatsApp +1 829 977 2410</a> · <a href="https://beditours.com">beditours.com</a></p></div></div></div>'};
+  html:INI+titulo("✅ "+title(x))+parrafos(hello(x))+bloque("🏝️",w[3],r.slice(2,r.findIndex(q=>q[0]===w[7])).map((q,i)=>i?q:["",q[1]]))+bloque("💵",w[7]+" · "+usd(x.amount),r.slice(r.findIndex(q=>q[0]===w[7])+1))+bloque("🔖",w[2],r.slice(0,2))+parrafos(w[13])+boton("WhatsApp · +1 829 977 2410","https://wa.me/18299772410",false)+FIN};
 }
 // Copia idéntica para el propietario, para guardarla como prueba.
 export function receiptCopy(x,from,owner){
@@ -43,7 +42,7 @@ export function receiptCopy(x,from,owner){
 }
 export function receiptWhatsapp(x){
  const d=String(x.phone||"").replace(/\D/g,"");
- return x.consent&&d.length>=8&&d.length<=15?"https://wa.me/"+d+"?text="+encodeURIComponent("🧾 "+title(x)+" · Beditours\n"+hello(x)+"\n\n"+rows(x).map(([k,v])=>k+": "+v).join("\n")):null;
+ return x.consent&&d.length>=8&&d.length<=15?"https://wa.me/"+d+"?text="+encodeURIComponent("🧾 *"+title(x)+"* · Beditours\n\n"+hello(x)+"\n\n"+rows(x).map(([k,v],i,a)=>(a[i][0]===T[lang(x)][7]?"\n":"")+k+": *"+v+"*").join("\n")):null;
 }
 const how={cash:"💵 Efectivo",card:"💳 Tarjeta",paypal:"🅿️ PayPal"};
 export function receiptTelegram(x){

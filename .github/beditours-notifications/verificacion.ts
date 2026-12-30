@@ -1,5 +1,6 @@
 import {day} from "./fecha.ts";
 import {parkName} from "./parque.ts";
+import {INI,FIN,titulo,parrafos,boton,aire} from "./carta.ts";
 // Confirmación del cliente el día de la excursión: correo, borrador de WhatsApp, avisos y prueba para una reclamación.
 const clean=(s,n=120)=>String(s??"").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g," ").trim().slice(0,n);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -14,16 +15,16 @@ const T={
  de:["Bestätigen Sie Ihre Teilnahme am Ausflug","Hallo {n}, heute ist Ihr Ausflug: {t}. Sobald Sie bei uns sind, öffnen Sie diesen Link und bestätigen Sie Ihre Teilnahme.","Meinen Ausflug bestätigen"]};
 const lang=x=>Object.hasOwn(T,x.lang||"")?x.lang:"es";
 const tour=x=>(parkName(x.tour,lang(x))||boats[x.tour]?.[lang(x)])||clean(x.tour);
-const body=x=>T[lang(x)][1].replace(/\{([nt])\}/g,(_,k)=>k==="n"?clean(x.customer,80):tour(x));
+const body=x=>aire(T[lang(x)][1]).replace(/\{([nt])\}/g,(_,k)=>k==="n"?clean(x.customer,80):tour(x));
 export const checkinLink=x=>"https://beditours.com/confirmar?l="+lang(x)+"#"+x.link;
 export function checkinWhatsapp(x){
  const phone=String(x.phone||"").replace(/\D/g,"");
- return x.consent&&phone.length>=8&&phone.length<=15?"https://wa.me/"+phone+"?text="+encodeURIComponent(body(x)+"\n"+checkinLink(x)):null;
+ return x.consent&&phone.length>=8&&phone.length<=15?"https://wa.me/"+phone+"?text="+encodeURIComponent(body(x)+"\n\n👉 "+checkinLink(x)):null;
 }
 export function checkinMail(x,from){
  const w=T[lang(x)],summary=[tour(x),day(x.date,lang(x)),x.reference].join(" · "),link=checkinLink(x);
  return {from,to:[x.email],subject:"Beditours · "+w[0]+" · "+x.reference,text:[w[0],summary,body(x),link].join("\n\n"),
-  html:'<div style="font:16px/1.5 Arial,sans-serif;color:#143c42;max-width:560px;margin:auto"><h2>Beditours</h2><h3>'+esc(w[0])+"</h3><p><b>"+esc(summary)+"</b></p><p>"+esc(body(x))+'</p><p><a href="'+esc(link)+'" style="display:inline-block;background:#087567;color:white;border-radius:10px;padding:14px 20px;text-decoration:none">'+esc(w[2])+"</a></p></div>"};
+  html:INI+titulo(w[0])+parrafos(summary.split(" · ").join("\n"))+parrafos(body(x))+boton(w[2],link)+FIN};
 }
 const line=x=>clean(x.customer,40)+" · "+clean(x.tour,40)+" · "+x.reference;
 const total=rows=>rows.reduce((n,x)=>n+(Number(x.people)||0),0),persons=n=>n===1?"1 persona":n+" personas";
@@ -43,7 +44,7 @@ export const guideLink=t=>"https://beditours.com/foto#"+t;
 const people=x=>x.people?" ("+x.people+(x.people===1?" persona":" personas")+")":"";
 // Un botón por reserva: abre WhatsApp con el mensaje listo y el propietario elige al guía. El guía no marca a nadie.
 export function guideButtons(rows){
- return rows.filter(x=>x.guide&&!x.group&&!cash(x)).map(x=>[{text:"📤 Al guía · "+clean(x.customer,24)+" · "+clean(x.tour,20)+(x.opened?" (ya lo abrió)":""),url:"https://wa.me/?text="+encodeURIComponent("📸 Beditours · "+clean(x.tour,60)+" · "+day(x.date)+"\nCliente: "+clean(x.customer,60)+people(x)+"\nCuando estén en el lugar de la excursión, tómales una foto donde se les vea bien y súbela aquí:\n"+guideLink(x.guide))}]);
+ return rows.filter(x=>x.guide&&!x.group&&!cash(x)).map(x=>[{text:"📤 Al guía · "+clean(x.customer,24)+" · "+clean(x.tour,20)+(x.opened?" (ya lo abrió)":""),url:"https://wa.me/?text="+encodeURIComponent("📸 *Beditours* · Foto de la excursión\n\n🏝️ "+clean(x.tour,60)+"\n📅 "+day(x.date)+"\n👤 "+clean(x.customer,60)+people(x)+"\n\nCuando estén en el lugar de la excursión, tómales una foto donde se les vea bien.\n\n👉 Súbela aquí:\n"+guideLink(x.guide))}]);
 }
 const again=[{text:"↻ Actualizar",callback_data:"checkin"},{text:"‹ Menú",callback_data:"menu"}];
 export function photoNote(s){

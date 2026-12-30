@@ -1,4 +1,5 @@
 import {day as fecha} from "../../../.github/beditours-notifications/fecha.ts";
+import {INI,FIN,parrafos,boton,aire} from "../../../.github/beditours-notifications/carta.ts";
 // The database posts an opaque one-use ticket after commit. Only the worker can resolve it.
 const env=(k:string)=>Deno.env.get(k)?.trim()||"";
 async function rpc(name:string,body:object){
@@ -22,7 +23,6 @@ const words:Record<string,Words>={
 };
 const choice:Record<string,string[]>={"es": ["Elegir cómo pagar el resto", " Dinos si lo pagarás en efectivo, con tarjeta o con PayPal."], "en": ["Choose how to pay the rest", " Tell us whether you will pay it in cash, by card or with PayPal."], "fr": ["Choisir comment payer le solde", " Dites-nous si vous le réglerez en espèces, par carte ou avec PayPal."], "pt": ["Escolher como pagar o restante", " Diga se vai pagar em dinheiro, com cartão ou pelo PayPal."], "it": ["Scegli come pagare il saldo", " Dicci se lo pagherai in contanti, con carta o con PayPal."], "de": ["Zahlungsart für den Rest wählen", " Sagen Sie uns, ob Sie bar, mit Karte oder mit PayPal zahlen."]};
 const events=["requested","proposed","approved","rejected","secured"];
-const esc=(s:string)=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]!));
 export function compose(n:any){
  const lang=Object.hasOwn(words,n.lang||"")?n.lang:"es",w=words[lang],day=fecha(n.date,n.event==="requested"?"es":lang);
  if(n.event==="requested")return {summary:[n.tour,day,n.reference].join(" · "),message:"Nueva solicitud de disponibilidad. Revisa los datos y asigna una embarcación en el panel.",link:"https://beditours.com/admin-reservas",button:"Abrir panel",hello:""};
@@ -31,7 +31,7 @@ export function compose(n:any){
   link:pay||choose?"https://beditours.com"+(lang==="es"?"":"/"+lang)+"/pago#"+n.link:"https://wa.me/18299772410?text="+encodeURIComponent("Beditours · "+n.reference+(n.event==="proposed"?" · "+day:"")),button:pay?w.pay:choose?choice[lang][0]:w.write,
   hello:w.hello+(n.customer?", "+String(n.customer).replace(/[\u0000-\u001f\u007f]+/g," ").trim().slice(0,100):"")+"."};
 }
-const html=(c:ReturnType<typeof compose>)=>'<div style="font:16px/1.5 Arial,sans-serif;color:#143c42;max-width:560px;margin:auto"><h2>Beditours</h2>'+(c.hello?"<p>"+esc(c.hello)+"</p>":"")+"<p><b>"+esc(c.summary)+"</b></p><p>"+esc(c.message)+'</p><p><a href="'+esc(c.link)+'" style="display:inline-block;background:#087567;color:white;border-radius:10px;padding:14px 20px;text-decoration:none">'+esc(c.button)+"</a></p></div>";
+const html=(c:ReturnType<typeof compose>)=>INI+(c.hello?parrafos(c.hello):"")+parrafos(c.summary.split(" · ").join("\n"))+parrafos(aire(c.message))+boton(c.button,c.link)+FIN;
 async function deliver(url:string,headers:Record<string,string>,body:object,channel:string){
  try{
   const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json",...headers},

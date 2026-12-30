@@ -1,5 +1,6 @@
 import {parkName,parkRows,parkPickup,waHello} from "./parque.ts";
 import {day} from "./fecha.ts";
+import {INI,FIN,titulo,parrafos,boton,bloque,recuadro,pal,semana,aviso} from "./carta.ts";
 import {question} from "./reviews.ts";
 import {bookingReport} from "./embudo.ts";
 import {aiLines} from "./ia.ts";
@@ -87,7 +88,11 @@ function dolphinPickup(x){
 function whatsapp(x){
  const l=dictionaries[x.lang]||dictionaries.es;
  if(!/^\+[1-9]\d{6,14}$/.test(x.phone))return null;
- const meet=jetMeeting(x),cab=taxiStop(x),park=parkPickup(x)||dolphinPickup(x),msg=(park?park.hello:meet?meet.text(l[20]):l[20]).replace(/\{([ntd])\}/g,(_,k)=>({n:clean(x.customer),t:tour(x,l),d:day(x.date,x.lang)})[k])+(park?"\n"+park.line:"")+(meet?"\n"+meet.line+"\n"+meet.later:"")+(cab?"\n"+cab.line+(cab.url?" "+cab.url:""):"");
+ const w=pal(x.lang),meet=jetMeeting(x),cab=taxiStop(x),park=parkPickup(x)||dolphinPickup(x),people=x.size||x.people;
+ // Una idea por renglón y una línea en blanco entre bloques.
+ const datos=["🏝️ *"+tour(x,l)+"*","📅 "+semana(x.date,x.lang)+" "+day(x.date,x.lang),...(people?["👥 "+l[5]+": "+people]:[]),...(meet||park||!x.pickup?[]:["📍 "+clean(x.pickup,200)]),"💵 "+l[7]+": "+money(x.total),"🔖 "+x.reference];
+ const hora=park?["🕐 "+park.line]:meet?["📍 "+meet.line,...(meet.later?["🕐 "+meet.later]:[])]:["🕐 "+w[6]];
+ const msg=[w[4].replace("{n}",()=>clean(x.customer)),w[5],datos.join("\n"),...hora,...(cab?["🚕 "+cab.line+(cab.url?"\n"+cab.url:"")]:[]),w[7]].join("\n\n");
  return "https://wa.me/"+x.phone.slice(1)+"?text="+encodeURIComponent(msg);
 }
 const dolphinText={
@@ -143,6 +148,30 @@ function details(x,admin){
  return {rows,l};
 }
 const plain=rows=>rows.map(([k,v])=>k+": "+v).join("\n");
+// Reparte los datos de la reserva en bloques cortos: excursión, recogida, pago y, para el propietario, cliente y otros datos.
+function grupos(x,admin,{rows,l}){
+ const w=pal(admin?"es":x.lang),dw=dolphinText[admin?"es":x.lang]||dolphinText.es,own=dolphinOwn[admin?"es":x.lang]||dolphinOwn.es,g={e:[],r:[],p:[],c:[],m:[],x:[]};
+ const de=(keys,k)=>keys.includes(k),priv=!!x.availability,parte=Number(x.received)>0;
+ let estado="",codigo="";
+ for(const [k,v] of rows){
+  if(k===l[1]){codigo=v;continue}
+  if(k===l[11]){estado=v;continue}
+  if(k===l[8]&&priv&&!parte){g.p.push([w[8],v]);continue}
+  if(k==="Adultos y niños de 9+"&&Number(v)===Number(x.people))continue;
+  if(k===l[8]&&!priv||k===l[9]&&!priv&&!parte)continue;
+  if(["Adultos y niños de 9+","Niños 4–8","Niños 0–3"].includes(k)&&!Number(v))continue;
+  if(x.dolphin&&v===0)continue;
+  if(k==="Observaciones"){const n=String(v).replace(/^Idioma: *[a-z]{2}\b\s*/,"").trim();if(n&&n!=="—")g.x.push([k,n]);continue}
+  if(k==="Idioma"){g.c.push([k,({es:"Español",en:"Inglés",fr:"Francés",pt:"Portugués",it:"Italiano",de:"Alemán"})[v]||v]);continue}
+  if(admin&&de(["Cliente","WhatsApp","Correo","Contacto"],k))g.c.push([k,v]);
+  else if(de([l[4],"Habitación","Zona","Embarcación",dw[7],own[3],own[4],...(!admin&&jetMeeting(x)?[jetMeeting(x).label]:[])],k))g.r.push([k,v]);
+  else if(de([l[7],l[8],l[9],l[10],l[23]],k))g.p.push([k,v]);
+  else if(admin&&/^(Costo del proveedor|Suplemento|Margen|Beneficio)/.test(k))g.m.push([k,v]);
+  else if(admin&&de(["Cómo nos encontró","Registro (RD)","Horario"],k))g.x.push([k,v]);
+  else g.e.push([k,k===l[3]?semana(x.date,admin?"es":x.lang)+" "+v:v]);
+ }
+ return {codigo,estado,lista:[...(admin?[["👤","Cliente",g.c]]:[]),["🏝️",admin?"Excursión":w[0],g.e],["📍",admin?"Recogida":w[1],g.r],["💵",admin?"Pago":w[2],g.p],...(admin?[["📊","Tus números",g.m],["📝","Otros datos",g.x]]:[])].filter(b=>b[2].length)};
+}
 function buttons(x){
  const ref=x.reference,wa=x.consent?whatsapp(x):null;
  if(x.dolphin){
@@ -165,11 +194,19 @@ const byEmail={es:"Nuestro equipo te escribirá a este correo para comunicarte l
 function envelope(x,admin,to){
  const report=details(x,admin),{rows,l}=report,direct=!admin&&x.link?payDeposit[x.lang]||payDeposit.es:null,title=report.title||(admin?"Nueva reserva":direct?direct[0]:l[21]);
  const intro=admin?"Beditours":l[0]+", "+clean(x.customer)+".";
- const note=admin?x.consent?"WhatsApp abre un borrador que envías tú.":"Este cliente no usa WhatsApp. Escríbele a su correo: "+clean(x.email,254):x.dolphin?"Dolphin Explorer · Punta Cana":x.jet&&x.status==="pending"?jetNote[x.lang]||jetNote.es:parkPickup(x)?parkPickup(x).line:x.consent?jetMeeting(x)?.text(l[19])||l[19]:jetMeeting(x)?.own?jetMeeting(x).later:byEmail[x.lang]||byEmail.es,cab=!admin&&taxiStop(x),later=cab?cab.line:!admin&&jetMeeting(x)?.mail;
+ const note=admin?x.consent?"Escríbele al cliente. El botón abre WhatsApp con el mensaje listo y tú lo envías.":"Este cliente no usa WhatsApp. Escríbele a su correo: "+clean(x.email,254):x.dolphin?dolphinPickup(x)?.line||details(x,false).title:x.jet&&x.status==="pending"?jetNote[x.lang]||jetNote.es:parkPickup(x)?parkPickup(x).line:x.consent?jetMeeting(x)?.text(l[19])||l[19]:jetMeeting(x)?.own?jetMeeting(x).later:byEmail[x.lang]||byEmail.es,cab=!admin&&taxiStop(x),later=cab?cab.line:!admin&&jetMeeting(x)?.mail;
  const actions=admin?[["Contactar por WhatsApp",whatsapp(x)],["Ver reserva completa",link(x.reference)]]:[["WhatsApp · +1 829 977 2410","https://wa.me/18299772410"],["beditours.com",site]];
  const parts=actions.filter(a=>a[1]&&(!admin||x.consent||a[0]!=="Contactar por WhatsApp"));if(x.dolphin?.route.own&&!admin)parts.unshift([(dolphinOwn[x.lang]||dolphinOwn.es)[5],parkSpot]);if(x.dolphin&&!admin)parts.unshift(report.action);if(!admin&&jetMeeting(x))parts.unshift(jetMeeting(x).button);if(cab?.button)parts.unshift(cab.button);if(direct)parts.unshift([direct[1],site+(["en","fr","pt","it","de"].includes(x.lang)?"/"+x.lang:"")+"/pago#"+x.link]);
- const html='<div style="background:#eff8f6;padding:14px;font:16px/1.5 Arial,sans-serif;color:#143c42"><div style="max-width:560px;margin:auto;background:white;border-radius:16px;overflow:hidden"><div style="background:#064e52;color:white;padding:20px;font-weight:bold;font-size:25px"><span style="color:#f6ce76">☀</span> Beditours</div><div style="padding:20px"><h2>'+esc(title)+'</h2><p>'+esc(intro)+'</p><table style="border-collapse:collapse;width:100%;font-size:15px">'+rows.map(([k,v])=>'<tr><td style="padding:7px 4px;border-bottom:1px solid #deeeea">'+esc(k)+'</td><td style="padding:7px 4px;border-bottom:1px solid #deeeea;overflow-wrap:anywhere"><b>'+esc(v)+'</b></td></tr>').join("")+'</table><p>'+esc(note)+'</p>'+(later?'<p><b>'+esc(later)+'</b></p>':'')+parts.map(([k,v])=>'<a style="text-decoration:none;display:inline-block;color:white;background:#087567;border-radius:10px;padding:12px;margin:4px" href="'+esc(v)+'">'+esc(k)+'</a>').join("")+'</div></div></div>';
- return {from:sender,to:[to],subject:(x.customer==="Prueba Controlada"?"[PRUEBA] ":"")+"Beditours · "+title+" · "+x.reference,html,text:[title,intro,plain(rows),note,...(later?[later]:[]),...parts.map(a=>a.join(" "))].join("\n\n")};
+ const g=grupos(x,admin,report),sigue=pal(admin?"es":x.lang)[3];
+ const html=INI+titulo(title)+(admin?"":parrafos(intro))+'<p style="margin:0 0 16px;font-size:15px;color:#486765">🔖 '+esc(l[1])+": <b>"+esc(g.codigo)+"</b>"+(g.estado&&g.estado!==title?"<br>"+esc(l[11])+": <b>"+esc(g.estado)+"</b>":"")+"</p>"
+  +g.lista.map(b=>bloque(...b)).join("")+recuadro(sigue,note+(later?"\n\n"+later:""))+parts.map(([k,v],i)=>boton(k,v,!i)).join("")+FIN;
+ return {from:sender,to:[to],subject:(x.customer==="Prueba Controlada"?"[PRUEBA] ":"")+"Beditours · "+title+" · "+x.reference,html,
+  text:[title,intro,l[1]+": "+g.codigo+(g.estado?"\n"+l[11]+": "+g.estado:""),...g.lista.map(([i,t,f])=>i+" "+t.toUpperCase()+"\n"+plain(f)),"👉 "+sigue.toUpperCase()+"\n"+note,...(later?[later]:[]),...parts.map(a=>a.join("\n"))].join("\n\n")};
+}
+// Aviso de reserva: arriba lo que se necesita de un vistazo y después cada bloque con su título.
+function reservaTelegram(x){
+ const g=grupos(x,true,details(x,true)),cabeza=(x.customer==="Prueba Controlada"?"🧪 PRUEBA SIN COBRO\n":"")+(x.dolphin?"🐬 "+details(x,true).title:x.availability==="secured"?"💰 ANTICIPO RECIBIDO · "+money(x.deposit):x.instant&&x.availability==="approved"?"🔔 NUEVA RESERVA · falta el anticipo":x.jet&&x.status==="pending"?"🌊 SOLICITUD DE JET SKI · consulta la disponibilidad":"🔔 NUEVA RESERVA");
+ return aviso(cabeza,[["🔖 "+g.codigo,[["",g.estado]]],...g.lista.map(([i,t,f])=>[i+" "+t.toUpperCase(),f])]).slice(0,4000);
 }
 async function sendOne(lane,email){
  const j=await db("claim",{lane});if(!j)return false;
@@ -177,7 +214,7 @@ async function sendOne(lane,email){
  const valid=t?token&&chat:/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(to||"");
  const res=!valid?{status:422,data:{}}:x.kind?t?
   await tg("sendMessage",{chat_id:chat,...(x.kind==="receipt"?receiptTelegram(x):/^(payer|id)_/.test(x.kind)?payerTelegram(x):balanceTelegram(x)),link_preview_options:{is_disabled:true},protect_content:true}):await mail("emails",x.kind==="receipt"?admin?receiptCopy(x,sender,to):receiptMail(x,sender):x.kind==="checkin"?checkinMail(x,sender):/^jet_/.test(x.kind)?jetMail(x,sender):/^(payer|id)_/.test(x.kind)?payerMail(x,sender):balanceMail(x,sender),j.key):t?
-  await tg("sendMessage",{chat_id:chat,text:(x.customer==="Prueba Controlada"?"🧪 PRUEBA SIN COBRO\n":"")+(x.dolphin?"🐬 "+details(x,true).title:x.availability==="secured"?"💰 ANTICIPO RECIBIDO · "+money(x.deposit):x.instant&&x.availability==="approved"?"🔔 NUEVA RESERVA · falta el anticipo":x.jet&&x.status==="pending"?"🌊 SOLICITUD DE JET SKI · consulta la disponibilidad":"🔔 NUEVA RESERVA")+" — BEDITOURS\n\n"+plain(details(x,true).rows),reply_markup:buttons(x),link_preview_options:{is_disabled:true},protect_content:true}):
+  await tg("sendMessage",{chat_id:chat,text:reservaTelegram(x),parse_mode:"HTML",reply_markup:buttons(x),link_preview_options:{is_disabled:true},protect_content:true}):
   await mail("emails",envelope(x,admin,to),j.key);
  const provider=t?res.data.result?.message_id:res.data.id;
  const success=!!(res.ok&&provider),uncertain=!res.status||res.status>=500||res.ok&&!provider;

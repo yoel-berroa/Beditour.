@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T21:15:59-04:00
+- Fecha: 2026-12-29T21:21:53-04:00
 - Rama: main
-- Último commit base verificado: `40b44ecb08490aab4d2a492b38e7e0212e8a0ef4` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Rama `pruebas` (orden del propietario): ondas de agua al tocar; fotos medidas otra vez para el diseño nuevo (`scripts/fotos.py medir`), miniaturas de 168 px, caché de fotos y programas en `_headers`, prioridad a la foto principal y precarga del enlace que se va a tocar. Toda página nueva toma el diseño desde `build.py`.
+- Último commit base verificado: `a15750d824f08d4bbc35ad696b3be3e6955f7c3f` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: mensajes más fáciles de leer (correos, Telegram y WhatsApp): estilo común en `carta.ts`, datos por bloques, un renglón por dato y anticipo sin pagar ya no figura como recibido.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, _headers, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, … y 286 más
-- Avances anteriores: Rama `pruebas` (orden del propietario): los videos del carrusel (Saona y Saona VIP) se ven arriba en grande, como las fotos. | Rama `pruebas` (orden del propietario): «Embarque en Bayahíbe» también lleva el faro; el muelle queda para los demás embarques. | Rama `pruebas` (orden del propietario): tarjeta de reseñas del inicio (una corta que rota) y ventana con las 11 elegidas, «Reservar ahora» y enlace a Google Ma…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/INDICE.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, .github/beditours-notifications/carta.ts, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/jetski.ts, .github/beditours-notifications/operations.ts, .github/beditours-notifications/privadas.ts, .github/beditours-notifications/recibo.ts, .github/beditours-notifications/recogida.ts, .github/beditours-notifications/reviews.ts, .github/beditours-notifications/saldo.ts, … y 12 más
+- Avances anteriores: Rama `pruebas` (orden del propietario): ondas de agua al tocar; fotos medidas otra vez para el diseño nuevo (`scripts/fotos.py medir`), miniaturas de 168 px, c… | Rama `pruebas` (orden del propietario): los videos del carrusel (Saona y Saona VIP) se ven arriba en grande, como las fotos. | Rama `pruebas` (orden del propietario): «Embarque en Bayahíbe» también lleva el faro; el muelle queda para los demás embarques.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

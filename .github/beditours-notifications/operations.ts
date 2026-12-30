@@ -698,7 +698,7 @@ async function handle(u){
   if(k==="contact"){await manage({op:"contact",ref:arg});return say("✅ Contacto registrado · "+arg)}
   if(k==="detail"){
    const [data,due,p]=await Promise.all([manage({op:"record",ref:arg}),db("cash",{p:{op:"read",ref:arg}}).catch(()=>null),db("pickup",{p:{ref:arg}}).catch(()=>null)]),c=data.contact;
-   return say([arg,"Contacto: "+time(c?.contacted),"Recogida: "+(c?.pickup_time?clock(c.pickup_time):"pendiente"),"Lugar: "+([spotName[c?.pickup_spot],c?.meeting].filter(Boolean).join(" · ")||"sin indicar"),"Habitación: "+(p?.room||"sin indicar"),...(due?.state==="jetski"?["🌊 Falta confirmar la disponibilidad"]:[]),...(due?.state==="due"?["💵 Falta cobrar: "+money(due.total)]:due?.state==="paid"?["✅ Pagada"]:[])].join("\n"),[...(due?.state==="jetski"?jetButtons(arg):[]),...(due?.state==="due"?[[cashButton(due)]]:[]),...(c?.pickup_time?[[driverButton(arg)]]:[]),...spotButtons(arg,c?.pickup_spot,c?.meeting),[roomButton(arg,p?.room)],[{text:"Ver reserva completa",url:panel+"?reserva="+arg}],[cb("Contactado","contact:"+arg),cb(c?.pickup_time?"Cambiar hora":"Poner hora","time:"+arg)],[cb("🧾 Prueba de servicio","proof:"+arg)],back]);
+   return say(["🔖 "+arg,...(p?["👤 "+p.customer+"\n🏝️ "+p.tour+"\n📅 "+date(p.date)]:[]),"📍 RECOGIDA\nHora: "+(c?.pickup_time?clock(c.pickup_time):"pendiente")+"\nHotel: "+(p?.place||"sin indicar")+"\nLugar: "+([spotName[c?.pickup_spot],c?.meeting].filter(Boolean).join(" · ")||"sin indicar")+"\nHabitación: "+(p?.room||"sin indicar"),"💬 Le escribiste: "+(c?.contacted?time(c.contacted):"todavía no"),...(due?.state==="jetski"?["🌊 Falta confirmar la disponibilidad"]:[]),...(due?.state==="due"?["💵 Falta cobrar: "+money(due.total)]:due?.state==="paid"?["✅ Pagada"]:[])].join("\n\n"),[...(due?.state==="jetski"?jetButtons(arg):[]),...(due?.state==="due"?[[cashButton(due)]]:[]),...(c?.pickup_time?[[driverButton(arg)]]:[]),...spotButtons(arg,c?.pickup_spot,c?.meeting),[roomButton(arg,p?.room)],[{text:"Ver reserva completa",url:panel+"?reserva="+arg}],[cb("Contactado","contact:"+arg),cb(c?.pickup_time?"Cambiar hora":"Poner hora","time:"+arg)],[cb("🧾 Prueba de servicio","proof:"+arg)],back]);
   }
   if(k==="time"){
    const x=await db("dolphin",{p:{op:"details",ref:arg}}).catch(()=>null),d=x?.details,slot=d&&(d.final||d.offer||d.requested);
@@ -727,8 +727,8 @@ async function handle(u){
  const rows=await bot({op:"list",key:k,offset});
  const keys=rows.slice(0,6).map(r=>[cb(date(r.excursion_date)+" · "+r.customer_name.slice(0,32)+" · "+r.reference,"detail:"+r.reference)]);
  const nav=[];if(offset>0)nav.push(cb("Anterior",k+":"+Math.max(0,offset-6)));if(rows.length>6)nav.push(cb("Siguiente",k+":"+(offset+6)));if(nav.length)keys.push(nav);
- const lines=rows.slice(0,6).map(r=>r.reference+" · "+r.excursion+" · "+(r.pickup_time?.slice(0,5)||"sin hora")+" · saldo "+money(r.balance));
- return say(labels[k]+"\n"+(lines.join("\n")||"Sin resultados."),[...keys,back]);
+ const lines=rows.slice(0,6).map(r=>"👤 "+r.customer_name+"\n🏝️ "+r.excursion+" · "+date(r.excursion_date)+"\n🕐 "+(r.pickup_time?clock(r.pickup_time):"sin hora")+" · 💵 saldo "+money(r.balance)+"\n🔖 "+r.reference);
+ return say(labels[k]+"\n"+"\n"+(lines.join("\n\n")||"Sin resultados."),[...keys,back]);
 }
 async function receiveMail(req){
  const fail=()=>new Response(null,{status:403});

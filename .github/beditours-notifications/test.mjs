@@ -2,10 +2,11 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {jetMeeting,taxiStop} from './jetski.ts';
 import {day} from './fecha.ts';
+import * as K from './carta.ts';
 import {parkName,parkRows,parkPickup,waHello} from './parque.ts';
 const live=fs.readFileSync('dispatcher.ts','utf8');
 const t=live.slice(live.indexOf('const site='),live.indexOf('async function sendOne'));
-const {whatsapp,details,envelope,buttons,dictionaries}=new Function('jetMeeting','taxiStop','parkName','parkRows','parkPickup','waHello','day','const sender="test@example.com";'+t+';return {whatsapp,details,envelope,buttons,dictionaries}')(jetMeeting,taxiStop,parkName,parkRows,parkPickup,waHello,day);
+const {whatsapp,details,envelope,buttons,dictionaries,reservaTelegram}=new Function('jetMeeting','taxiStop','parkName','parkRows','parkPickup','waHello','day','K','const {INI,FIN,titulo,parrafos,boton,bloque,recuadro,pal,semana,aviso}=K;const sender="test@example.com";'+t+';return {whatsapp,details,envelope,buttons,dictionaries,reservaTelegram}')(jetMeeting,taxiStop,parkName,parkRows,parkPickup,waHello,day,K);
 for(const lang of Object.keys(dictionaries)){
  for(const tour of ['Isla Saona','Isla Catalina','Santo Domingo','Samaná','Buggy','Lancha privada','Barco privado','Adventure Park · Polaris de noche']){
   const x={lang,tour,reference:'BED-AAAAAAAAAAAA',customer:'Juan <script>',consent:true,phone:'+18095550127',email:'test@example.com',date:'2026-12-28',method:'cash',status:'confirmed',total:175,received:0,paid:'pending',created:new Date(),people:3,origin:'Punta Cana',adults:2,children:1,infants:0,pickup:'Hotel & Spa',notes:'<img src=a>',deposit:0};
@@ -19,10 +20,13 @@ for(const lang of Object.keys(dictionaries)){
   assert(!msg.html.includes('<script>'));assert(!admin.html.includes('<img'));assert(!msg.text.includes('undefined'));assert(msg.text.includes(dictionaries[lang][19]));
   if(x.availability)assert(msg.text.includes(dictionaries[lang][14]));
   if(x.shift)assert(msg.text.includes(dictionaries[lang][6]+': 2 · 10:10 – 11:10 AM')&&/ATV[^:]*: 1/.test(msg.text)&&!msg.text.includes('Kayo'));
-  if(lang==='es')assert.equal(url.searchParams.get('text').replace(/\.$/,''),'Hola, Juan <script>. Te contactamos de Beditours con relación a tu reserva para '+tour+' del día 28/12/2026. Queremos coordinar la hora exacta de recogida desde tu hotel o punto de encuentro');
+  {const t=url.searchParams.get('text'),bloques=t.split('\n\n');assert(bloques.length>=5&&bloques.every(b=>b.length<330)&&!/undefined|\{n\}/.test(t),t);if(lang==='es')assert(t.startsWith('Hola, Juan <script> 👋\n\nTe escribimos de *Beditours* por tu reserva:\n\n🏝️ *'+tour+'*\n📅 lunes 28/12/2026\n'),t)}
+  {const g=reservaTelegram(x);assert(g.length<4000&&/<b>👤 CLIENTE<\/b>/.test(g)&&/<b>💵 PAGO<\/b>/.test(g)&&g.includes('Juan &lt;script&gt;')&&!g.includes('<script>')&&!/undefined/.test(g),g)}
+  // Ningún dato de la reserva se pierde al repartirlo en bloques.
+  for(const [k,v] of details(x,false).rows)if(![dictionaries[lang][8],dictionaries[lang][9]].includes(k)&&v!==0)assert(msg.text.includes(String(v)),lang+tour+k);
   assert.equal(whatsapp({...x,phone:'invalid'}),null);
   {const spot='United Petroleum · https://maps.app.goo.gl/yWowsPHGBg8uKm9B6',y={...x,pickup:spot},m=envelope(y,false,x.email);
-   assert(new URL(whatsapp(y)).searchParams.get('text').includes(spot)&&m.text.includes(spot)&&m.html.includes('href="https://maps.app.goo.gl/yWowsPHGBg8uKm9B6"')&&!msg.text.includes('maps.app'));const later=jetMeeting(y).later;assert(!/h[oô]tel/i.test(new URL(whatsapp(y)).searchParams.get('text')+m.text));const mail=jetMeeting(y).mail;assert(m.text.includes(mail)&&m.html.includes(mail)&&whatsapp(y).includes(encodeURIComponent(later))&&!msg.text.includes(later)&&!envelope(y,true,x.email).text.includes(later))}
+   assert(new URL(whatsapp(y)).searchParams.get('text').includes(spot)&&m.text.includes(spot)&&m.html.includes('href="https://maps.app.goo.gl/yWowsPHGBg8uKm9B6"')&&!msg.text.includes('maps.app'));const later=jetMeeting(y).later;{const q=new URL(whatsapp(y)).searchParams.get("text")+m.text;assert(!/h[oô]tel/i.test(q),q)}const mail=jetMeeting(y).mail;assert(m.text.includes(mail)&&m.html.includes(mail)&&whatsapp(y).includes(encodeURIComponent(later))&&!msg.text.includes(later)&&!envelope(y,true,x.email).text.includes(later))}
   {const y={...x,origin:'Bayahibe'},url=taxiStop(y)?.url,m=envelope(y,false,x.email),w=new URL(whatsapp(y)).searchParams.get('text'),yes=['Isla Catalina','Santo Domingo'].includes(tour);
    assert.equal(!!url,yes);assert.equal(!!taxiStop(y),yes||['Isla Saona','Samaná'].includes(tour));if(tour==='Samaná')assert(m.text.includes(taxiStop(y).line)&&w.includes(taxiStop(y).line)&&!m.text.includes('maps.app')&&!m.text.includes('Benerito'));if(tour==='Isla Saona')assert(m.text.includes(taxiStop(y).line)&&w.includes(taxiStop(y).line)&&!m.text.includes('maps.app'));if(yes)assert(m.text.includes(url)&&m.text.includes('Hotel & Spa')&&w.includes(url)&&m.html.includes('href="'+url+'"'));assert.equal(taxiStop({...y,pickup:'Muelle · punto de encuentro'}),null);assert.equal(taxiStop(x),null)}
   const quiet={...x,consent:false},soft=envelope(quiet,false,x.email).text;assert(!JSON.stringify(buttons(quiet)).includes('wa.me/18095550127')&&envelope(quiet,true,'a@example.com').text.includes('no usa WhatsApp')&&!soft.includes(dictionaries[lang][19])&&!soft.includes('undefined'));

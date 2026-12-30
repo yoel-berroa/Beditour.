@@ -1,3 +1,4 @@
+import {INI,FIN,titulo,parrafos,boton,aire} from "../../../.github/beditours-notifications/carta.ts";
 // Recuperar la contraseña del panel sin depender de las URL de Supabase Auth. Solo escribe al correo administrador.
 const env=(k:string)=>Deno.env.get(k)?.trim()||"";
 const site="https://beditours.com";
@@ -25,7 +26,7 @@ Deno.serve(async(req:Request)=>{
   const warn="Si no lo pediste tú, no hagas nada: tu contraseña sigue igual. No reenvíes este correo a nadie.";
   const sent=await fetch("https://api.resend.com/emails",{method:"POST",headers:{Authorization:"Bearer "+env("RESEND_API_KEY"),"Content-Type":"application/json"},signal:AbortSignal.timeout(9000),
    body:JSON.stringify({from:"Beditours <reservas@beditours.com>",to:[email],subject:"Beditours · Cambia la contraseña de tu panel",text:[text,url,warn].join("\n\n"),
-    html:'<div style="font:16px/1.5 Arial,sans-serif;color:#143c42;max-width:560px;margin:auto"><h2>Beditours</h2><p>'+text+'</p><p><a href="'+url+'" style="display:inline-block;background:#087567;color:white;border-radius:10px;padding:14px 20px;text-decoration:none">Elegir contraseña nueva</a></p><p>'+warn+"</p></div>"})});
+    html:INI+titulo("Cambia tu contraseña")+parrafos(aire(text))+boton("Elegir contraseña nueva",url)+parrafos(aire(warn))+FIN})});
   if(!sent.ok)throw Error("mail");
   return reply(200);
  }catch{return reply(503)}
