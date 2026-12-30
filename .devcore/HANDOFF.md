@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T17:41:26-04:00
+- Fecha: 2026-12-30T18:01:57-04:00
 - Rama: main
-- Último commit base verificado: `f87190889ee3ea34d821e31b8c0bb1cf627ed7e6` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Al corregir el hotel se quitan el aviso anterior de abajo y la nota de cambio de salida.
+- Último commit base verificado: `3da468f04c6f9faa19836fd7839f7188ff055f45` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Corrección de redacción en español: aviso de punto de encuentro y hora, «bufé», datos de salida en guías y frases confusas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 270 más
-- Avances anteriores: Hotel de la lista o «no está en la lista» (recogida por coordinar, sin pagar); hotel de otra salida no deja enviar y lleva a la salida correcta con los datos p… | quien elige otro lugar ve «…, tú eliges cómo llegar» y el punto de salida (muelle de Bayahíbe o La Romana; jet ski tras confirmar disponibilidad); aviso de sup… | delfines, se quita la hora de inicio del programa de correos, WhatsApp, Telegram, preguntas frecuentes y panel; queda solo la hora de llegada.
+- Archivos modificados: .devcore/CHANGELOG.md, assets/i18n/de/reservar.js, assets/i18n/en/reservar.js, assets/i18n/fr/reservar.js, assets/i18n/it/reservar.js, assets/i18n/pt/reservar.js, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, … y 282 más
+- Avances anteriores: Al corregir el hotel se quitan el aviso anterior de abajo y la nota de cambio de salida. | Hotel de la lista o «no está en la lista» (recogida por coordinar, sin pagar); hotel de otra salida no deja enviar y lleva a la salida correcta con los datos p… | quien elige otro lugar ve «…, tú eliges cómo llegar» y el punto de salida (muelle de Bayahíbe o La Romana; jet ski tras confirmar disponibilidad); aviso de sup…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

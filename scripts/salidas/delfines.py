@@ -16,7 +16,7 @@ if len(sys.argv)==3:
  VF.write_text(json.dumps(VD,ensure_ascii=False,indent=1)+'\n')
 BASE='delfines-punta-cana'
 ALT={'beso-bajo-agua':'Una visitante recibe el beso de un delfín','salto-grupo':'Un delfín salta delante de un grupo','salto-palmeras':'Salto de un delfín frente a la playa','beso-delfin':'Beso de un delfín','paseo-aleta':'Paseo agarrada de la aleta de un delfín','paseo-vientre':'Una visitante pasea sobre un delfín','baile':'Una visitante baila con un delfín','dos-delfines':'Dos delfines empujan a dos nadadoras por los pies','empuje-pies':'Nadadora impulsada por los delfines','empuje-velocidad':'Una visitante cruza el agua impulsada por los delfines','bajo-el-agua':'Delfines y nadadores vistos bajo el agua'}
-SALUD=['Si tienes una condición de salud o una discapacidad, escríbenos antes de reservar.','Si usas protector solar, que sea biodegradable: cuida a los delfines y el mar.']
+SALUD=['Si tienes una condición de salud o una discapacidad, escríbenos antes de reservar.','Si usas protector solar, que sea biodegradable: así cuidas a los delfines y el mar.']
 NADAR=['Hay que saber nadar, con nivel intermedio o superior: niños y adultos.','Estatura mínima: 1 metro.','Embarazo: no se permite en este programa.']
 NADAR_FAQ=[['¿Hay que saber nadar?','Sí. Niños y adultos deben saber nadar, con nivel intermedio o superior. Si alguien no sabe nadar, el programa indicado es Funtastic.'],['¿Cuál es la estatura mínima?','1 metro. Los niños que miden menos participan en Funtastic.'],['¿Pueden participar embarazadas en este programa?','No. Con embarazo, la opción es Funtastic, hasta los 6 meses.']]
 P={

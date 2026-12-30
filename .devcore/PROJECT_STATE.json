@@ -1,11 +1,16 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T17:41:26-04:00",
+  "updated_at": "2026-12-30T18:01:57-04:00",
   "rama": "main",
-  "baseline_commit": "f87190889ee3ea34d821e31b8c0bb1cf627ed7e6",
-  "ultimo_avance": "Al corregir el hotel se quitan el aviso anterior de abajo y la nota de cambio de salida.",
+  "baseline_commit": "3da468f04c6f9faa19836fd7839f7188ff055f45",
+  "ultimo_avance": "Corrección de redacción en español: aviso de punto de encuentro y hora, «bufé», datos de salida en guías y frases confusas.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
+    "assets/i18n/de/reservar.js",
+    "assets/i18n/en/reservar.js",
+    "assets/i18n/fr/reservar.js",
+    "assets/i18n/it/reservar.js",
+    "assets/i18n/pt/reservar.js",
     "barco-privado.html",
     "bavaro-adventure-park-punta-cana.html",
     "buggy-vip-punta-cana.html",
@@ -15,14 +20,9 @@
     "de/bavaro-adventure-park-punta-cana.html",
     "de/buggy-vip-punta-cana.html",
     "de/buggy.html",
-    "de/catamaran-privado-punta-cana.html",
-    "de/delfines-explorer-punta-cana.html",
-    "de/delfines-funtastic-punta-cana.html",
-    "de/delfines-punta-cana.html",
-    "de/delfines-royal-excellence-punta-cana.html",
-    "… y 270 más"
+    "… y 282 más"
   ],
-  "cambios": "Hotel de la lista o «no está en la lista» (recogida por coordinar, sin pagar); hotel de otra salida no deja enviar y lleva a la salida correcta con los datos p… | quien elige otro lugar ve «…, tú eliges cómo llegar» y el punto de salida (muelle de Bayahíbe o La Romana; jet ski tras confirmar disponibilidad); aviso de sup… | delfines, se quita la hora de inicio del programa de correos, WhatsApp, Telegram, preguntas frecuentes y panel; queda solo la hora de llegada.",
+  "cambios": "Al corregir el hotel se quitan el aviso anterior de abajo y la nota de cambio de salida. | Hotel de la lista o «no está en la lista» (recogida por coordinar, sin pagar); hotel de otra salida no deja enviar y lleva a la salida correcta con los datos p… | quien elige otro lugar ve «…, tú eliges cómo llegar» y el punto de salida (muelle de Bayahíbe o La Romana; jet ski tras confirmar disponibilidad); aviso de sup…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"

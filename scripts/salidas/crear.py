@@ -8,20 +8,20 @@ from PIL import Image
 R=Path(__file__).resolve().parents[2];S='https://beditours.com'
 SIN=lambda t:__import__('re').sub(r' data-[ft]="[a-z]+"','',t) # las figuritas las vuelve a poner scripts/figuras.py en el build
 import video # videos de videos-rutas.json
-OWN=['¿Puedo ir por mi cuenta al muelle?','Sí. Marca «Prefiero ir por mi cuenta al muelle» y no se cobra el taxi. Te daremos el punto y la hora de encuentro.']
+OWN=['¿Puedo ir por mi cuenta al muelle?','Sí. Marca «Prefiero ir por mi cuenta al muelle» y no se cobra el taxi. Te enviaremos el punto de encuentro exacto y la hora exacta de encuentro.']
 NINOS='US$65 por adulto y US$45 de 4 a 8 años. De 0 a 3 años no pagan.'
 P={
 'isla-saona-desde-santo-domingo':dict(base='isla-saona',origen='Santo Domingo',ver='Santo Domingo',otras=[('isla-saona','Punta Cana'),('isla-saona-desde-bayahibe','Bayahíbe')],
- video=dict(id='9jyWh8Dpjb0',portada='assets/saona/video-paso-a-paso-santo-domingo.webp',subido='2026-12-27T22:12:00-04:00',dura='PT3M13S',cuenta='recogida en Santo Domingo, viaje por carretera a Bayahíbe, piscina natural, playa, almuerzo buffet, regreso, qué incluye, mínimo de personas y qué llevar'),
+ video=dict(id='9jyWh8Dpjb0',portada='assets/saona/video-paso-a-paso-santo-domingo.webp',subido='2026-12-27T22:12:00-04:00',dura='PT3M13S',cuenta='recogida en Santo Domingo, viaje por carretera a Bayahíbe, piscina natural, playa, almuerzo bufé, regreso, qué incluye, mínimo de personas y qué llevar'),
  h1='Excursión a Isla Saona desde Santo Domingo',adulto=95,nino=65,cuantos=6,foto='saona/originales/playa-palmeras',alt='Playa de arena blanca y palmeras',
  desc='Excursión a Isla Saona desde Santo Domingo con recogida, piscina natural y almuerzo. US$95 por adulto desde 6 personas, o US$65 si vas por tu cuenta al muelle.',
- intro='Sal desde la capital y pasa el día en Isla Saona, con navegación, piscina natural, playa y almuerzo buffet.',
+ intro='Sal desde la capital y pasa el día en Isla Saona, con navegación, piscina natural, playa y almuerzo bufé.',
  reglas=['Te recogemos en tu hotel o dirección de Santo Domingo y al final te llevamos de regreso.','Con recogida: US$95 por adulto y US$65 de 4 a 8 años, con un mínimo de 6 pasajeros de pago.','Si vas por tu cuenta al muelle de Bayahíbe: US$65 por adulto y US$45 de 4 a 8 años, desde 1 persona.','De 0 a 3 años no pagan.'],
  ida=('Recogida en Santo Domingo','Te recogemos en tu hotel o dirección de Santo Domingo y vamos por carretera a Bayahíbe.'),vuelta=('Regreso a Santo Domingo','Al llegar a Bayahíbe te llevamos por carretera a Santo Domingo.'),
  faq=[['¿Cuántas personas hacen falta para salir desde Santo Domingo?','Con recogida en Santo Domingo, un mínimo de 6 pasajeros de pago. Los niños de 0 a 3 años no cuentan, porque no pagan.'],['¿Y si somos menos de 6?','Puedes ir por tu cuenta al muelle de Bayahíbe. Ahí no hay mínimo: reservas desde 1 persona y pagas US$65 por adulto y US$45 de 4 a 8 años.']],quita=['¿Qué diferencia tiene Isla Saona VIP?'],cambios=[('<a href="/saona-vip-4-playas">','<a href="/saona-vip-desde-santo-domingo">')]),
 'isla-saona-desde-bayahibe':dict(base='isla-saona',origen='Bayahibe',ver='Bayahíbe',otras=[('isla-saona','Punta Cana'),('isla-saona-desde-santo-domingo','Santo Domingo')],
- h1='Excursión a Isla Saona desde Bayahíbe',adulto=65,nino=45,cuantos=2,video=dict(id='goceDchIjuY',portada='assets/saona/video-paso-a-paso-bayahibe.webp',subido='2026-12-27T21:52:00-04:00',dura='PT2M56S',cuenta='taxi del hotel al muelle, catamarán o motomarán, piscina natural, playa, almuerzo buffet, regreso, qué incluye y qué llevar'),foto='saona/originales/catamaran-costa',alt='Catamarán en el Caribe',
- desc='Excursión a Isla Saona desde Bayahíbe con piscina natural, playa y almuerzo. Taxi de tu hotel al muelle, o llega por tu cuenta. Desde US$65 por adulto.',
+ h1='Excursión a Isla Saona desde Bayahíbe',adulto=65,nino=45,cuantos=2,video=dict(id='goceDchIjuY',portada='assets/saona/video-paso-a-paso-bayahibe.webp',subido='2026-12-27T21:52:00-04:00',dura='PT2M56S',cuenta='taxi del hotel al muelle, catamarán o motomarán, piscina natural, playa, almuerzo bufé, regreso, qué incluye y qué llevar'),foto='saona/originales/catamaran-costa',alt='Catamarán en el Caribe',
+ desc='Excursión a Isla Saona desde Bayahíbe con piscina natural, playa y almuerzo. Taxi de tu hotel al muelle, o llegas por tu cuenta. Desde US$65 por adulto.',
  intro='Si te hospedas en Bayahíbe, el muelle te queda cerca: un taxi te lleva desde tu hotel, o llegas por tu cuenta.',
  reglas=[NINOS,'Un taxi de ida y vuelta te lleva de tu hotel al muelle. Se suman US$30 por cada grupo de hasta 10 pasajeros de pago.','Si vas por tu cuenta al muelle, no pagas taxi.'],
  ida=('Taxi al muelle de Bayahíbe','Un taxi te recoge en tu hotel de Bayahíbe y te lleva al muelle. Si lo prefieres, puedes llegar por tu cuenta.'),vuelta=('Regreso a tu hotel','Al llegar al muelle, el taxi te lleva de vuelta a tu hotel.'),
@@ -50,7 +50,7 @@ P={
  cambios=[('<a href="/isla-saona">','<a href="/isla-saona-desde-santo-domingo">')]),
 'saona-vip-desde-bayahibe':dict(base='saona-vip-4-playas',origen='Bayahibe',ver='Bayahíbe',otras=[('saona-vip-4-playas','Punta Cana'),('saona-vip-desde-santo-domingo','Santo Domingo')],
  h1='Isla Saona VIP desde Bayahíbe: 4 playas y snorkeling',adulto=105,nino=70,cuantos=2,foto='saona-vip/1430655',alt='Vista aérea de Canto de la Playa',
- desc='Isla Saona VIP desde Bayahíbe: 4 playas, snorkeling, Mano Juan, almuerzo y bebidas ilimitadas. Taxi de tu hotel al muelle, o llega por tu cuenta. Desde US$105 por adulto.',
+ desc='Isla Saona VIP desde Bayahíbe: 4 playas, snorkeling, Mano Juan, almuerzo y bebidas ilimitadas. Taxi de tu hotel al muelle, o llegas por tu cuenta. Desde US$105 por adulto.',
  intro='Si te hospedas en Bayahíbe, el muelle te queda cerca. Recorre cuatro playas de Saona, con snorkeling, Mano Juan, manglares y piscina natural, almuerzo y bebidas ilimitadas.',
  reglas=['US$105 por adulto y US$70 de 4 a 8 años. De 0 a 3 años no pagan.','Un taxi de ida y vuelta te lleva de tu hotel al muelle. Se suman US$30 por cada grupo de hasta 10 pasajeros de pago.','Si vas por tu cuenta al muelle, no pagas taxi.','Salimos todos los días.'],
  ida=('Taxi al muelle de Bayahíbe','Un taxi te recoge en tu hotel de Bayahíbe y te lleva al muelle. Si lo prefieres, puedes llegar por tu cuenta.'),vuelta=('Regreso a tu hotel','Al llegar al muelle, el taxi te lleva de vuelta a tu hotel.'),
