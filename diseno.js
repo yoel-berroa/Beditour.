@@ -435,6 +435,8 @@
   const sum=make('div','d-total'),sumT=make('span','',W.total),sumN=make('strong'),next=button('d-coral',W.seguir,advance);
   sum.append(sumT,sumN);foot.append(sum,next);
   const say=make('p','d-aviso');say.setAttribute('role','status');foot.prepend(say);
+  // Al corregir lo escrito se quita el aviso de abajo.
+  wiz.addEventListener('input',()=>{say.textContent=''});
   if(!/-desde-/.test(location.pathname))wiz.classList.add('d-una');
   wiz.append(head,body,foot);wiz.hidden=true;($('#shop')||main).append(wiz);
 

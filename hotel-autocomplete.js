@@ -180,7 +180,9 @@
    const origin = byId('origin'), known = window.beditoursHotel(input.value);
    // Un hotel de otra zona movió la salida; si ya no está escrito, vuelve la de esta página.
    if (known) flipped = true;
-   else if (flipped && !own()) { flipped = false; if (page && origin && origin.value !== page) { origin.value = page; origin.dispatchEvent(new Event('change', { bubbles: true })); } }
+   else if (flipped && !own()) { flipped = false; if (page && origin && origin.value !== page) { origin.value = page; origin.dispatchEvent(new Event('change', { bubbles: true })); }
+    document.querySelectorAll('input[name="bf-origin"]').forEach(c => { c.checked = c.value === origin?.value; });
+    document.querySelectorAll('[data-bf-zone]').forEach(n => { n.hidden = true; }); }
    const now = window.beditoursHotelError();
    if (now) input.setCustomValidity(now);
    else if (error && input.validationMessage === error) input.setCustomValidity('');
