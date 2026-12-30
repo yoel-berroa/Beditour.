@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-30 Los seis videos en inglés quedan aprobados y con subida programada.
 - 2026-12-30 Seis videos en inglés creados (tanda 1), por aprobar.
 - 2026-12-30 Videos en inglés: frases y pronunciación ajustadas tras escuchar la voz.
 - 2026-12-30 Guiones en inglés de Saona VIP (3 salidas), Santo Domingo desde Bayahíbe, buggy a Macao y Catalina desde Punta Cana.

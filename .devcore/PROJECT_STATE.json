@@ -1,13 +1,12 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T05:42:51-04:00",
+  "updated_at": "2026-12-30T07:35:30-04:00",
   "rama": "main",
-  "baseline_commit": "e484775e02f1d16c40ca1c9bfa26832b6ac577eb",
+  "baseline_commit": "3e537e51f1ca62b2192d9679d2988569b512891a",
   "ultimo_avance": "Siete videos explicativos en YouTube y en su página (aprobados por el propietario): Saona VIP e Isla Catalina desde sus tres salidas y Samaná desde Punta Cana. Los de Saona VIP ya dicen «todos los días». Quedan siete en español para la noche del 31-dic.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
-    "scripts/video/explicativos/PENDIENTES.md",
-    "scripts/video/explicativos/en_base.py"
+    "scripts/video/explicativos/PENDIENTES.md"
   ],
   "cambios": "el recorrido de botones sigue los cuatro pasos del diseño nuevo y puede correr como iPhone, Android o computadora (`prueba-equipos.yml`). | preparado (sin desplegar) el aviso por Telegram de un pago aprobado en PayPal sin terminar: `aprobado.ts`, migración y `tests/aprobado.mjs`; solo lee PayPal, n… | tests/parque.py reserva por los pasos del diseño nuevo («Reservar» → Seguir). Solo pruebas.",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
