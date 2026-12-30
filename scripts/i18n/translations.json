@@ -18048,13 +18048,6 @@
       "it": "Ci sono escursioni all’isola Saona da Miches?",
       "de": "Gibt es Ausflüge zur Insel Saona ab Miches?"
     },
-    "Por ahora no tenemos recogida en Miches para Isla Saona. Desde Miches salen las actividades de esta página.": {
-      "en": "For now we have no pick-up in Miches for Saona Island. From Miches we offer the activities on this page.",
-      "fr": "Pour l’instant, nous n’avons pas de prise en charge à Miches pour l’île Saona. Depuis Miches, nous proposons les activités de cette page.",
-      "pt": "Por enquanto não temos busca em Miches para a Ilha Saona. De Miches saem as atividades desta página.",
-      "it": "Per ora non abbiamo il ritiro a Miches per l’isola Saona. Da Miches partono le attività di questa pagina.",
-      "de": "Zurzeit gibt es in Miches keine Abholung für die Insel Saona. Ab Miches bieten wir die Aktivitäten dieser Seite an."
-    },
     "¿Me recogen si mi hotel de Miches no está en la lista?": {
       "en": "Can you pick me up if my Miches hotel is not listed?",
       "fr": "Venez-vous me chercher si mon hôtel de Miches n’est pas dans la liste ?",
@@ -18803,6 +18796,13 @@
       "pt": "O premium navega por mais tempo e soma um bar melhor, foto de grupo e brinde. Custa US$129 por pessoa, contra US$89 do regular.",
       "it": "Il premium naviga più a lungo e aggiunge un bar migliore, foto di gruppo e brindisi. Costa US$129 a persona, contro US$89 del regular.",
       "de": "Premium ist länger unterwegs und bietet eine bessere Bar, Gruppenfoto und Anstoßen. Er kostet 129 US$ pro Person, Regular 89 US$."
+    },
+    "Sí. No tenemos recogida fija en Miches para Isla Saona, pero puedes reservarla y coordinamos tu recogida: te confirmamos por WhatsApp la hora y el precio del traslado, si lo hay.": {
+      "en": "Yes. We have no fixed pick-up in Miches for Saona Island, but you can book it and we arrange your pick-up: we confirm the time and the transfer price, if any, on WhatsApp.",
+      "fr": "Oui. Nous n’avons pas de prise en charge fixe à Miches pour l’île Saona, mais vous pouvez la réserver et nous organisons votre prise en charge : nous confirmons par WhatsApp l’heure et le prix du transfert, s’il y en a un.",
+      "pt": "Sim. Não temos busca fixa em Miches para a Ilha Saona, mas você pode reservar e combinamos sua busca: confirmamos pelo WhatsApp o horário e o preço do traslado, se houver.",
+      "it": "Sì. A Miches non abbiamo un prelievo fisso per l’Isola Saona, ma puoi prenotarla e organizziamo il tuo prelievo: ti confermiamo su WhatsApp l’orario e il prezzo del trasferimento, se previsto.",
+      "de": "Ja. In Miches haben wir keine feste Abholung für die Insel Saona, aber Sie können den Ausflug buchen und wir vereinbaren Ihre Abholung: Uhrzeit und gegebenenfalls den Transferpreis bestätigen wir per WhatsApp."
     }
   },
   "dynamic": {

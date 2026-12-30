@@ -1,8 +1,8 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T13:33:56-04:00",
+  "updated_at": "2026-12-30T14:04:02-04:00",
   "rama": "main",
-  "baseline_commit": "6e9c06f2ca19425d81236e12900d28c1d900b79a",
+  "baseline_commit": "1a0014a3ff26b60ca30ba38fadf299e608b14fa8",
   "ultimo_avance": "quien entra directo a una excursión desde otra zona va a la salida de su zona.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
@@ -20,7 +20,7 @@
     "de/delfines-funtastic-punta-cana.html",
     "de/delfines-punta-cana.html",
     "de/delfines-royal-excellence-punta-cana.html",
-    "… y 263 más"
+    "… y 271 más"
   ],
   "cambios": "la consulta de fechas (saona-availability) acepta la web de pruebas; antes el calendario no dejaba elegir día allí. | Guía del día publicada desde la cola: Barco privado en Punta Cana: ¿lancha, barco o catamarán? (/guia-barco-privado-en-punta-cana). Búsqueda elegida: private c… | la guía del día no salió porque faltaba beautifulsoup4 en el programa (figuras.py). Herramientas en scripts/requirements-web.txt y comprobación nueva comprobar…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",

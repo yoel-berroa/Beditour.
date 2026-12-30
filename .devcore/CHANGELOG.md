@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-30 (web de pruebas): sección de lugares a los que se puede ir coordinando la recogida, en el inicio y en la página de Miches.
 - 2026-12-30: quien entra directo a una excursión desde otra zona va a la salida de su zona.
 - 2026-12-30 (web de pruebas): donde no hay recogida, el botón dice siempre «Coordinar mi recogida».
 - 2026-12-30 (web de pruebas): el aviso de zona sin recogida explica cómo es la coordinación.

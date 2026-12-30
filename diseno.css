@@ -545,3 +545,4 @@ html.d-lee{overflow:hidden}
 .d-mizona[hidden]{display:none}
 .d-mizona button{padding:6px;border:0;background:none;color:var(--verde);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .d .d-lugar.d-nohay>p{margin:0 0 12px}
+.d .d-mas-lugares{margin:30px 0 0;padding:22px 0 0;border-top:3px solid var(--verde)}.d .d-mas-lugares[hidden]{display:none}.d .d-mas-lugares h3{hyphens:manual;text-wrap:balance;margin:0 0 6px;font-size:20px;line-height:1.25}.d .d-mas-lugares>p{margin:0 0 16px;font-size:15px}

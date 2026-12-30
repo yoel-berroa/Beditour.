@@ -133,6 +133,22 @@
   return inside;
  }
 
+ // Encabezado del bloque de excursiones sin recogida en su zona (inicio y página de Miches).
+ const COORDINA={es:['Lugares a los que puedes ir coordinando la recogida','No pagas nada al reservar. Te confirmamos por WhatsApp la hora y el precio del traslado, si lo hay.'],en:['Places you can visit by arranging your pick-up','You pay nothing when booking. We confirm the time and the transfer price, if any, on WhatsApp.'],fr:['Endroits accessibles en organisant votre prise en charge','Vous ne payez rien à la réservation. Nous confirmons par WhatsApp l’heure et le prix du transfert, s’il y en a un.'],pt:['Lugares aonde você pode ir combinando a busca','Você não paga nada ao reservar. Confirmamos pelo WhatsApp o horário e o preço do traslado, se houver.'],it:['Posti che puoi visitare organizzando il prelievo','Non paghi nulla alla prenotazione. Ti confermiamo su WhatsApp l’orario e il prezzo del trasferimento, se previsto.'],de:['Ausflüge, die mit vereinbarter Abholung möglich sind','Bei der Buchung zahlen Sie nichts. Uhrzeit und gegebenenfalls den Transferpreis bestätigen wir per WhatsApp.']};
+
+ // ── Página de Miches: debajo de las que recogen allí, las demás ──
+ async function miches(){
+  let doc;try{doc=new DOMParser().parseFromString(await (await fetch((lang==='es'?'':'/'+lang)+'/')).text(),'text/html')}catch{return}
+  const C=COORDINA[lang],box=$('#mi-tarjetas'),mas=make('section','d-mas-lugares'),grid=make('div','grid');
+  $$('.tour',doc).forEach(card=>{const {go}=salidasDe(card);if(go.mi)return;
+   const link=make('a','d-card-link',W.ver),foot=make('div','d-card-pie');link.href=go.pc.href;
+   foot.append($('.tour-price',card),link);$('.info',card).append(foot);$('.sal-card',card)?.prepend(figure('calendario'));grid.append(document.adoptNode(card))});
+  if(!grid.children.length)return;
+  // Quien elige una desde aquí se hospeda en Miches: la ficha le ofrece coordinar.
+  grid.addEventListener('click',e=>{if(e.target.closest('a'))try{localStorage.setItem('d-lugar','mi')}catch{}},true);
+  mas.append(make('h3','',C[0]),make('p','',C[1]),grid);box.append(mas);
+ }
+
  // ── Inicio ──
  function home(){
   const box=$('#excursiones'),cards=$$('.tour',box),filters=$$('.filter',box),grid=$('.grid',box);
@@ -161,6 +177,9 @@
   });
   const count=make('h3','d-cuenta');grid.before(count);
   const miLink=make('a','d-miches');miLink.hidden=true;miLink.href=(g=>(g==='es'?'':'/'+g)+'/excursiones-desde-miches')(document.documentElement.lang.slice(0,2));miLink.append(figure('columpio'),make('span','',W.verMiches));grid.after(miLink);
+  // Las que no recogen en su zona también se ofrecen, aparte: la recogida se coordina al reservar.
+  const C=COORDINA[lang];
+  const mas=make('section','d-mas-lugares'),masGrid=make('div','grid');mas.append(make('h3','',C[0]),make('p','',C[1]),masGrid);miLink.after(mas);
   const easy=make('section','d-facil');easy.append(make('h2','',W.facil));
   const ol=make('ol');[[W.p1,'calendario'],[W.p2,'cartera'],[W.p3,'celular']].forEach(([t,f])=>{const li=make('li');li.append(figure(f),make('span','',t));ol.append(li)});easy.append(ol,make('p','',W.nota));
   box.after(easy);
@@ -200,15 +219,20 @@
    other.setAttribute('aria-pressed',chosen&&place==='otro');
    filters.forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===cat));
    // Solo se ven las categorías que tienen excursiones desde ese lugar.
-   filters.forEach(b=>{b.hidden=b.dataset.filter!=='Todas'&&!data.some(d=>d.go[place]&&d.cat===b.dataset.filter)});
+   const todas=chosen&&place!=='otro';
+   filters.forEach(b=>{b.hidden=b.dataset.filter!=='Todas'&&!data.some(d=>(todas||d.go[place])&&d.cat===b.dataset.filter)});
    tip.textContent=!chosen?W.pideZona:place==='otro'?W.otroAviso:place==='mi'?W.miches:W.aviso+(place==='bay'?' '+W.taxi:'');
    miLink.hidden=place!=='mi';help.hidden=!chosen||place!=='otro';
    const list=data.filter(d=>d.go[place]&&(cat==='Todas'||d.cat===cat));
-   data.forEach(d=>{d.card.hidden=!list.includes(d)});
+   const resto=todas?data.filter(d=>!d.go[place]&&(cat==='Todas'||d.cat===cat)):[];
+   // Cada tarjeta va a su bloque, en el orden de siempre.
+   data.forEach(d=>{(resto.includes(d)?masGrid:grid).append(d.card);d.card.hidden=!list.includes(d)&&!resto.includes(d)});
+   mas.hidden=!resto.length;
+   resto.forEach(d=>{d.link.href=d.go.pc.href;if(d.price)d.price.textContent=d.base});
    list.forEach(d=>{const t=d.go[place];d.link.href=t.href;if(d.price)d.price.textContent=/US\$/.test(t.price||'')&&d.card.querySelector('.salidas')&&(t!==d.go.pc||!d.card.dataset.bay)?t.price:d.base});
    count.hidden=!chosen;count.textContent=(place==='otro'?W.porCuenta:W.desde+' '+names[place])+' · '+list.length;
    // En una categoría sin salidas desde ese lugar, se vuelve a «Todas».
-   if(!list.length&&cat!=='Todas'){cat='Todas';draw()}
+   if(!list.length&&!resto.length&&cat!=='Todas'){cat='Todas';draw()}
   }
   draw();
  }
@@ -586,6 +610,7 @@
 
  const main=$('main');if(!main)return;
  figures();guides();
+ if($('#mi-tarjetas'))miches();
  if($('.tour',main)&&$('.filters',main)){home();document.readyState==='complete'?reviews():addEventListener('DOMContentLoaded',reviews)}
  else{
   const controls=$('#saona')||$('#reserva');
