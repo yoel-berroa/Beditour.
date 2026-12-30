@@ -34,34 +34,62 @@
   $$('h2[data-t]').forEach(h=>{const u=h.nextElementSibling?.matches('ul')?h.nextElementSibling:$('ul',h.closest('section')||h.parentElement);if(u&&!u.dataset.t&&(h.compareDocumentPosition(u)&4))u.dataset.t=h.dataset.t});
  }
 
+ function salidasDe(card){
+  const all=$$('a[href]',card).map(a=>({href:a.getAttribute('href'),price:$('b',a)?.textContent}));
+  const at=s=>all.find(a=>a.href.includes(s));
+  const boat=/\/(lancha|barco)-privad/.test(all[0].href),dolphin=all.some(a=>/\/delfines-punta-cana/.test(a.href)),main=dolphin?at('delfines-punta-cana'):all[0];
+  const go={pc:main};
+  // Desde Miches solo se recoge para las actividades de día de Bávaro Adventure Park.
+  if(/\/(bavaro-adventure-park|buggy-vip|polaris|zip-line|paseo-a-caballo|sacred-river|catamaran-privado)-punta-cana(\.html)?$/.test(main.href))go.mi=main;
+  if(at('desde-bayahibe'))go.bay=at('desde-bayahibe');
+  if(at('desde-santo-domingo'))go.sd=at('desde-santo-domingo');
+  if(boat)go.bay=go.sd=main;
+  // Quien está en otro sitio ve todas y elige: cuadrar la recogida por WhatsApp o ir por su cuenta.
+  go.otro=main;const own=true;
+  if(card.dataset.bay)go.bay={href:main.href,price:card.dataset.bay};
+  return {go,own,boat};
+ }
+ const figs={pc:'palmera',bay:'faro',sd:'monumento',mi:'columpio'},zonas={pc:'Punta Cana',bay:'Bayahíbe',sd:'Santo Domingo',mi:'Miches'};
+ // Solo en la web de pruebas: «?nuevo» olvida la zona para verla como un cliente que entra por primera vez.
+ if(location.hostname.startsWith('beditours-pruebas.')&&new URLSearchParams(location.search).has('nuevo'))try{localStorage.removeItem('d-lugar');sessionStorage.removeItem('d-lugar')}catch{}
+
+ // ── Ficha sin zona elegida: se pregunta ahí mismo ──
+ function preguntaZona(main){
+  try{if(localStorage.getItem('d-lugar')||sessionStorage.getItem('d-lugar'))return}catch{return}
+  const panel=make('section','d-lugar'),row=make('div','d-lugares'),say=make('p');say.setAttribute('role','status');
+  const page=h=>new URL(h,location.href).pathname.replace(/\.html$/,''),home=(lang==='es'?'':'/'+lang)+'/';
+  const pick=async k=>{
+   try{localStorage.setItem('d-lugar',k);sessionStorage.removeItem('d-propio')}catch{}
+   let to=null;
+   if(k!=='otro')try{
+    const doc=new DOMParser().parseFromString(await (await fetch(home)).text(),'text/html');
+    const card=$$('.tour',doc).find(c=>$$('a[href]',c).some(a=>page(a.getAttribute('href'))===page(location.href)));
+    if(card){const go=salidasDe(card).go[k];
+     if(!go){const a=make('a','',W.verSi+zonas[k]);a.href=home;say.textContent=W.noSale+zonas[k]+'. ';say.append(a);return}
+     to=go.href}
+   }catch{}
+   if(to&&page(to)!==page(location.href))location.href=to;else location.reload();
+  };
+  Object.entries(zonas).forEach(([k,n])=>{const b=button('',n,()=>pick(k));b.prepend(figure(figs[k]));row.append(b)});
+  panel.append(make('h2','',W.donde),make('p','d-empieza',W.empieza),row,button('d-otro',W.otroSitio,()=>pick('otro')),say);
+  const at=$('.bt-top-review',main)||$('h1',main)?.nextElementSibling;
+  if(at)at.before(panel);else main.prepend(panel);
+ }
+
  // ── Inicio ──
  function home(){
   const box=$('#excursiones'),cards=$$('.tour',box),filters=$$('.filter',box),grid=$('.grid',box);
   root.classList.add('d-home');
-  const names={pc:'Punta Cana',bay:'Bayahíbe',sd:'Santo Domingo',mi:'Miches'};
+  const names=zonas;
   const data=cards.map(card=>{
-   const all=$$('a[href]',card).map(a=>({href:a.getAttribute('href'),price:$('b',a)?.textContent}));
-   const at=s=>all.find(a=>a.href.includes(s));
-   const boat=/\/(lancha|barco)-privad/.test(all[0].href),dolphin=all.some(a=>/\/delfines-punta-cana/.test(a.href)),main=dolphin?at('delfines-punta-cana'):all[0];
-   const go={pc:main};
-   // Desde Miches solo se recoge para las actividades de día de Bávaro Adventure Park.
-   if(/\/(bavaro-adventure-park|buggy-vip|polaris|zip-line|paseo-a-caballo|sacred-river|catamaran-privado)-punta-cana(\.html)?$/.test(main.href))go.mi=main;
-   if(at('desde-bayahibe'))go.bay=at('desde-bayahibe');
-   if(at('desde-santo-domingo'))go.sd=at('desde-santo-domingo');
-   if(boat)go.bay=go.sd=main;
-   // Quien está en otro sitio ve todas y elige: cuadrar la recogida por WhatsApp o ir por su cuenta.
-   go.otro=main;const own=true;
-   if(card.dataset.bay)go.bay={href:main.href,price:card.dataset.bay};
+   const {go,own,boat}=salidasDe(card);
    const price=$('.tour-price strong',card),link=make('a','d-card-link',W.ver);
    const foot=make('div','d-card-pie');foot.append($('.tour-price',card),link);$('.info',card).append(foot);$('.sal-card',card)?.prepend(figure('calendario'));
    return {card,go,own,boat,price,base:price?.textContent,link,cat:card.dataset.category};
   });
   let place='pc',cat='Todas',chosen=false;
   // La zona elegida se recuerda: la próxima visita entra directo.
-  // Solo en la web de pruebas: «?nuevo» olvida la zona para verla como un cliente que entra por primera vez.
-  if(location.hostname.startsWith('beditours-pruebas.')&&new URLSearchParams(location.search).has('nuevo'))try{localStorage.removeItem('d-lugar');sessionStorage.removeItem('d-lugar')}catch{}
   try{const s=localStorage.getItem('d-lugar')||sessionStorage.getItem('d-lugar');if(names[s]||s==='otro'){place=s;chosen=true}}catch{}
-  const figs={pc:'palmera',bay:'faro',sd:'monumento',mi:'columpio'};
   const pick=k=>{place=k;chosen=true;try{sessionStorage.removeItem('d-propio')}catch{}try{localStorage.setItem('d-lugar',k)}catch{}draw()};
   const panel=make('section','d-lugar'),h=make('h2','',W.donde),row=make('div','d-lugares'),tip=make('p');
   const places=Object.entries(names).map(([k,n])=>{const b=button('',n,()=>pick(k));b.dataset.k=k;b.prepend(figure(figs[k]));row.append(b);return b});
@@ -500,7 +528,7 @@
  if($('.tour',main)&&$('.filters',main)){home();document.readyState==='complete'?reviews():addEventListener('DOMContentLoaded',reviews)}
  else{
   const controls=$('#saona')||$('#reserva');
-  if(controls&&main)tour(main,controls);else{root.classList.add('d-guia');const a=$(':scope>article',main);if(a)article(a)}
+  if(controls&&main){tour(main,controls);preguntaZona(main)}else{root.classList.add('d-guia');const a=$(':scope>article',main);if(a)article(a)}
  }
  common();water();
  // La página siguiente empieza a bajar cuando el dedo o el ratón se acerca al enlace: abre casi al instante.

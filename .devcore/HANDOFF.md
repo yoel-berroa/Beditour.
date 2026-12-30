@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T12:29:33-04:00
+- Fecha: 2026-12-30T12:34:07-04:00
 - Rama: main
-- Último commit base verificado: `e91cd3b1ceed5d025cd0d7f9ffbb09077c88ea46` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `0961aff0771e807640f27ab4fb6823b5e0bc393c` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: Guía del día publicada desde la cola: Barco privado en Punta Cana: ¿lancha, barco o catamarán? (/guia-barco-privado-en-punta-cana). Búsqueda elegida: private catamaran punta cana. Quedan 4 preparadas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/GUIAS_SEMANA.md, de/guias.html, en/guias.html, fr/guias.html, guias.html, it/guias.html, pt/guias.html, scripts/guias/cola/guia-barco-privado-en-punta-cana.html, scripts/guias/cola/guia-barco-privado-en-punta-cana.json, scripts/guias/precios.json, scripts/i18n/publicaciones.json, scripts/i18n/translations.json, scripts/video/guias.json, sitemap.xml, … y 6 más
+- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 264 más
 - Avances anteriores: la guía del día no salió porque faltaba beautifulsoup4 en el programa (figuras.py). Herramientas en scripts/requirements-web.txt y comprobación nueva comprobar… | «Estoy en otro lugar» del formulario no sale a quien ya eligió una zona en el inicio. Recogida por coordinar publicada. | recogida por coordinar también en Saona y Catalina (formulario.js); solo se ofrece saliendo desde Punta Cana. Funciones desplegadas (operations, dispatch, crea…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
