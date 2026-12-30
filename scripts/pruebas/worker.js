@@ -19,6 +19,8 @@ function simulador() {
     if (f === 'saona-availability') return b.calendar
       ? da({ ok: true, clock: rd(), cutoff: '23:59', blocked: [], special: null, full: [] })
       : da({ ok: true, configured: true, sales_open: true, available: 60 });
+    // Página del enlace de Instagram y TikTok: publicaciones de ejemplo.
+    if (f === 'hoy') return da([{ ruta: '/isla-saona' }, { ruta: '/buggy' }, { ruta: '/guia-que-llevar-a-punta-cana' }]);
     if (f === 'paypal-live') return b.action === 'config' ? da({ ok: true, enabled: true, client_id: 'prueba' }) : da({ ok: false });
     if (f === 'create-reservation') {
       if (b.action) return da({ ok: true, reference: ultima?.reference || 'PRUEBA', date: ultima?.date || rd().slice(0, 10), hotel: ultima?.hotel || '', total: ultima?.total || 0, paid: false, link: ultima?.link || '', details: ultima?.details || {} });
@@ -57,7 +59,7 @@ export default {
     const base = { 'X-Robots-Tag': 'noindex, nofollow, noarchive', 'Cache-Control': 'no-store', 'Content-Security-Policy': CSP };
     if (/^(\/(en|fr|pt|it|de))?\/pago(\.html)?$/.test(u.pathname)) return new Response(pago, { headers: { ...base, 'Content-Type': 'text/html; charset=utf-8' } });
     // El panel, la confirmación de asistencia y las fotos trabajan con datos reales: aquí no existen.
-    if (/^\/(admin-reservas|confirmar|foto|verificar|hoy)(\.html)?$/.test(u.pathname)) return Response.redirect(u.origin + '/', 302);
+    if (/^\/(admin-reservas|confirmar|foto|verificar)(\.html)?$/.test(u.pathname)) return Response.redirect(u.origin + '/', 302);
     const r = await env.ASSETS.fetch(request), h = new Headers(r.headers);
     for (const [k, v] of Object.entries(base)) h.set(k, v);
     const sale = new Response(r.body, { status: r.status, headers: h });
