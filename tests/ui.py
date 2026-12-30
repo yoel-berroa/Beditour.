@@ -84,13 +84,13 @@ def run(browser):
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),slug
    if saona:
     p.wait_for_function("document.getElementById('date-availability').innerText.includes('disponibles')")
-    for k,v in dict(customer_name='Prueba Interna',email='qa@example.invalid',whatsapp='+18095550123',pickup='Hotel prueba').items():p.fill('[name='+k+']',v)
+    for k,v in dict(customer_name='Prueba Interna',email='qa@example.invalid',whatsapp='+18095550123',pickup='Majestic Mirage').items():p.fill('[name='+k+']',v)
     p.click('#booking-submit');assert not calls,'sin forma de pago no se envía';p.check('input[value=cash]');p.click('#booking-submit')
     p.wait_for_function("document.body.innerText.includes('BED-TEST')")
    else:
     if boat or slug=='buggy':p.select_option('#bt-count','2')
     if slug=='buggy':assert p.locator('#bt-count option').count()==3;p.check('input[name="turno"][value="2"]')
-    p.fill('#hotel' if boat else '#bt-pickup','Hotel prueba')
+    p.fill('#hotel' if boat else '#bt-pickup','Majestic Mirage')
     p.fill('#bt-phone','+18095550123');p.fill('#bt-email','qa@example.invalid');p.fill('#bt-name','Prueba Interna')
     if not boat:p.check('input[value=cash]')
     else:assert not p.locator('input[name=payment_method]').count()

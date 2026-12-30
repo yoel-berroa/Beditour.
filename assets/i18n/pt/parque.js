@@ -9,10 +9,14 @@ const alone=el('pq-alone');
 // Bayahibe y Miches: transporte con suplemento por cada 10 personas, solo en el primer turno.
 const fare={Bayahibe:100,Miches:180};
 const zone=()=>{
+ // Sitio fuera de la lista: precio sin transporte; el traslado se fija al coordinar la recogida (el catamarán privado no pasa por ahí).
+ if(el('bt-panel').dataset.tour!=='adventure-park-privado'&&window.beditoursFree?.())return 'Punta Cana';
  const v=el('bt-pickup').value,known=window.beditoursHotelZone?.(v);
  if(known)return fare[known]?known:'Punta Cana';
- return /miches|esmeralda/i.test(v)&&!/leyend|pr[ií]ncipe/i.test(v)?'Miches':/bayah[ií]be|dominicus|la romana|viva (palace|beach)|iberostar hacienda/i.test(v)?'Bayahibe':'Punta Cana';
+ return /miches|esmeralda/i.test(v.normalize('NFD').replace(/[\u0300-\u036f]/g,''))&&!/leyend|pr[ií]ncipe/i.test(v)?'Miches':/bayah[ií]be|dominicus|la romana|viva (palace|beach)|iberostar hacienda/i.test(v)?'Bayahibe':'Punta Cana';
 };
+// Miches o Bayahibe escritos a mano: su suplemento ya es conocido y se cobra como siempre.
+window.btZoneKnown=()=>zone()!=='Punta Cana';
 function calc(){
  const p=chosen().dataset,solo=Number(p.solo),origin=zone(),usd=Number(p.usd);
  const single=solo?riding():0,trip=(fare[origin]||0)*Math.ceil(people/10);
@@ -70,7 +74,7 @@ function shifts(){
  const note=el('pq-zona'),trip=(fare[zone()]||0)*Math.ceil(people/10);
  note.hidden=!far;
  note.textContent=!far?'':max===4?"Dessa região não há transporte para a experiência noturna. Fale conosco pelo WhatsApp.":"O transporte da sua região soma "+money(trip)+" pelo grupo.";
- el('bt-pickup').setCustomValidity(open?'':"Dessa região não há transporte para a experiência noturna. Fale conosco pelo WhatsApp.");
+ el('bt-pickup').setCustomValidity(open?window.beditoursHotelError?.()||'':"Dessa região não há transporte para a experiência noturna. Fale conosco pelo WhatsApp.");
 }
 function refresh(){vehicles();photos();shifts();calc()}
 document.querySelectorAll('.qty-btn').forEach(b=>b.addEventListener('click',()=>{people=Math.min(high,Math.max(low,people+Number(b.dataset.delta)));refresh()}));

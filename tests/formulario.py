@@ -44,11 +44,15 @@ with sync_playwright() as pw:
   p.fill(hotel,'Majestic Mirage');assert chosen()=='Punta Cana' and total()==f'Total: US${base}';assert p.is_visible('[data-bf-zone="Punta Cana"]') and not p.is_visible('#taxi-aviso')
   origin('Bayahibe');assert p.input_value(hotel)=='' and total()==f'Total: US${base+taxi}' and not p.is_visible('[data-bf-zone="Punta Cana"]')
   origin('Punta Cana');p.fill(hotel,'Sunscape Dominicus');assert chosen()=='Bayahibe' and total()==f'Total: US${base+taxi}' and p.is_visible('#taxi-aviso')
-  x=send(t,None,s);assert x['origin']=='Bayahibe' and x['whatsapp_opt_in'] is True and x['contact']=='whatsapp' and 'Taxi:' in x['notes'] and x['adults']==2,x
+  # Ese hotel es de otra salida: se reserva en su página.
+  assert p.eval_on_selector(hotel,'e=>e.validity.customError');go({'saona-vip-4-playas':'saona-vip'}.get(t,t)+'-desde-bayahibe');p.click(start)
+  x=send(t,'Sunscape Dominicus',s);assert x['origin']=='Bayahibe' and x['whatsapp_opt_in'] is True and x['contact']=='whatsapp' and 'Taxi:' in x['notes'] and x['adults']==2,x
   if t!='santo-domingo':assert x['transport']=='pickup'
   print(t,'ok',flush=True)
  go('isla-catalina');how('own');p.click('#bt-start');assert not p.is_visible('#bt-pickup');x=send('own',None);assert x['transport']=='own' and x['pickup']=='Muelle (por su cuenta)' and 'por su cuenta' in x['notes'],x
- go('isla-catalina');origin('Bayahibe');p.click('#bt-start');x=send('fuera de lista','Villa sin lista');assert x['origin']=='Bayahibe' and 'Benerito' in x['notes'],x
+ # Fuera de la lista: no se envía hasta tocar la última opción; entonces va por coordinar, sin taxi ni pago en línea.
+ go('isla-catalina-desde-bayahibe');p.click('#bt-start');p.fill('#bt-pickup','Villa sin lista');p.click('#bt-submit');assert p.eval_on_selector('#bt-pickup','e=>e.validationMessage')
+ p.focus('#bt-pickup');p.locator('.bt-hotel-no').click();x=send('fuera de lista','Villa sin lista');assert x['coordinate'] is True and x['pickup']=='Villa sin lista' and x['origin']=='Punta Cana' and 'Salida elegida: Bayahibe' in x['notes'] and total()=='Total: US$130',x
  go('isla-saona');origin('Santo Domingo');p.click('#reserve');assert '6 pasajeros' in p.inner_text('#bf-need') and not p.is_visible('#booking')
  for _ in range(4):p.click('[data-group=adult][data-delta="1"]')
  assert total()=='Total: US$570';p.click('#reserve');p.select_option('select[name=found_via]','google');x=send('sd','Hotel Jaragua',True);assert x['origin']=='Santo Domingo' and x['adults']==6 and x['found_via']=='google',x
@@ -71,5 +75,5 @@ with sync_playwright() as pw:
   x=send('buggy',None);assert '8:30 AM' in x['notes'] and '8:30 AM' in p.inner_text('#bt-detail') and x['transport']=='own' and x['pickup']=='Rancho' and 'directo al rancho' in x['notes'] and x['buggy_shift']==1,x
   assert {'':'directo al rancho','/en':'straight to the ranch','/de':'direkt zur Ranch'}[l] in p.inner_text('#bt-detail') and 'https://maps.google.com/?q=18.735775,-68.547382' in p.inner_text('#bt-detail')
  for lang in ['/en','/fr','/pt','/it','/de']:
-  go('isla-catalina',lang);origin('Bayahibe');p.click('#bt-start');x=send(lang,'Sunscape Dominicus');assert x['origin']=='Bayahibe' and 'Idioma: '+lang[1:] in x['notes'],x
+  go('isla-catalina-desde-bayahibe',lang);p.click('#bt-start');x=send(lang,'Sunscape Dominicus');assert x['origin']=='Bayahibe' and 'Idioma: '+lang[1:] in x['notes'],x
  assert not errors,errors;b.close();print('Formulario por pasos OK')

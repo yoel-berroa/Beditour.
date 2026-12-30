@@ -17,6 +17,8 @@
   function buttonText(){
     if(deposit||(boat&&directDay()))return 'Reservar y pagar el 40 %';
     if(boat||jet)return 'Enviar solicitud';
+    // Con la recogida por coordinar no se paga todavía.
+    if(away())return 'Confirmar reserva';
     const method=form.querySelector('input[name="payment_method"]:checked')?.value;
     return method==='card'?'Reservar y pagar con tarjeta':method==='paypal'?'Reservar y continuar a PayPal':'Confirmar reserva';
   }
@@ -61,10 +63,12 @@
   // Se hospeda en otro lugar: reserva sin pagar y coordinamos la recogida. Las privadas, delfines y jet ski tienen lo suyo.
   const away=(()=>{
     if(document.getElementById('bf-own'))return ()=>window.btAway?.()===true;
+    const free=()=>window.beditoursFree?.()===true;
     const first=document.querySelector('input[name="transport"]'),lang=document.documentElement.lang;
-    if(boat||jet||!first||tour==='delfines-punta-cana')return ()=>false;
+    if(boat||jet||deposit)return ()=>false;
+    if(!first)return free;
     const w=({"es":["Estoy en otro lugar: coordinar mi recogida","Escribe arriba dónde te hospedas. Te damos por WhatsApp el precio del traslado, si lo hay, y la hora. No pagas nada hasta entonces."],"en":["I am staying elsewhere: arrange my pickup","Write above where you are staying. We will send you the transfer price, if any, and the time on WhatsApp. You pay nothing until then."],"fr":["Je loge ailleurs : organiser ma prise en charge","Indiquez ci-dessus où vous logez. Nous vous enverrons par WhatsApp le prix du transfert, s’il y en a un, et l’heure. Vous ne payez rien avant."],"pt":["Estou em outro lugar: combinar meu transporte","Escreva acima onde você está hospedado. Enviaremos pelo WhatsApp o preço do traslado, se houver, e o horário. Você não paga nada até lá."],"it":["Alloggio altrove: organizzare il mio trasferimento","Scrivi sopra dove alloggi. Ti invieremo su WhatsApp il prezzo del trasferimento, se previsto, e l’orario. Fino ad allora non paghi nulla."],"de":["Ich wohne woanders: Abholung vereinbaren","Geben Sie oben an, wo Sie wohnen. Preis für den Transfer, falls einer anfällt, und Uhrzeit schicken wir per WhatsApp. Bis dahin zahlen Sie nichts."]})[lang];
-    if(!w)return ()=>false;
+    if(!w)return free;
     const box=first.closest('fieldset')||first.closest('label').parentElement,l=document.createElement('label'),r=document.createElement('input'),t=document.createElement('span'),note=document.createElement('p');
     r.type='radio';r.name='transport';r.value='away';t.textContent=w[0];l.append(r,t);note.className='bf-note';note.textContent=w[1];note.hidden=true;box.append(l,note);
     const from=document.getElementById('origin');
@@ -73,7 +77,7 @@
     const sync=()=>{const offered=(!known||window.btSinRecogida)&&(!from||from.value==='Punta Cana');l.hidden=!offered;note.hidden=!offered||!r.checked};
     sync();
     form.addEventListener('change',sync);document.addEventListener('change',sync);document.addEventListener('bt-zona',sync);
-    return ()=>(!known||window.btSinRecogida)&&r.checked&&quote().info.origin==='Punta Cana';
+    return ()=>free()||(!known||window.btSinRecogida)&&r.checked&&quote().info.origin==='Punta Cana';
   })();
   // Personas: solo se ofrecen las que caben en el grupo o en las unidades elegidas.
   function fillPeople(low,high){
@@ -159,7 +163,8 @@
     const body={...info,invite:window.bookingInvite(),customer_name:$('bt-name').value.trim(),excursion_date:date.value,pickup:buggy&&window.btTransport?.()==='own'?'Rancho':pickup.value.trim(),
       email:$('bt-email').value.trim(),whatsapp:window.beditoursPhone ? window.beditoursPhone() : $('bt-phone').value.replace(/[\s().-]/g,''),
       notes:'Idioma: '+data.get('notice_lang')+(window.btTransportNote?window.btTransportNote():''),transport:window.btTransport?window.btTransport():undefined,whatsapp_opt_in:true,contact:'whatsapp', payment_method:boat||deposit?'request':data.get('payment_method'),website:data.get('website')};
-    if(away()){body.transport='pickup';body.coordinate=true;body.notes='Idioma: '+data.get('notice_lang')+'\nTransporte: recogida por coordinar (se hospeda en otro lugar).'}
+    if(away()){body.transport='pickup';body.coordinate=true;body.notes='Idioma: '+data.get('notice_lang')+'\nTransporte: recogida por coordinar ('+(window.beditoursFree?.()?'hotel o dirección fuera de la lista':'se hospeda en otro lugar')+').'+(info.origin==='Punta Cana'?'':'\nSalida elegida: '+info.origin+'. El total no incluye el transporte desde allí.');body.origin='Punta Cana'}
+    else if(window.beditoursFree?.())body.notes+='\nTransporte: hotel fuera de la lista; recogida por coordinar por WhatsApp.';
     // Zonas sin recogida: el cliente recibe el punto de encuentro como lugar y su hotel queda en las observaciones.
     const meeting=body.coordinate?null:window.btMeeting?.(data.get('notice_lang'));
     if(meeting){body.notes=body.notes.replace('\nTransporte: recogida en el hotel.','\nTransporte: punto de encuentro, sin recogida en el hotel.')+'\nHotel del cliente: '+body.pickup;body.pickup=meeting}

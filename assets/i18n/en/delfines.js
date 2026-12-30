@@ -29,6 +29,10 @@
  const OWN='Dolphin Explorer (va por su cuenta)',parkMap='https://maps.google.com/?q=18.648560,-68.355780';
  const arrive="You need to be at the park at ";
  const turnText=(route,n)=>route.own?arrive+clock(route.slots[n][0]):pickupTime(route.slots[n]);
+ // Hotel fuera de la lista: la hora sale de la hoja del parque, así que se coordina por WhatsApp antes de reservar.
+ const F=({"es":["Mi hotel no está en la lista o es una dirección","Escríbenos por WhatsApp con tu hotel o dirección y coordinamos la recogida antes de reservar. También puedes elegir «Voy al parque por mi cuenta».","Escribir por WhatsApp","Hola, Beditours. Quiero ir a los delfines y mi hotel no está en la lista: "],"en":["My hotel is not on the list or it is an address","Message us on WhatsApp with your hotel or address and we will arrange the pickup before you book. You can also choose to go to the park on your own.","Message us on WhatsApp","Hello, Beditours. I would like to visit the dolphins and my hotel is not on the list: "],"fr":["Mon hôtel n’est pas dans la liste ou c’est une adresse","Écrivez-nous sur WhatsApp avec votre hôtel ou adresse et nous organiserons la prise en charge avant la réservation. Vous pouvez aussi choisir d’aller au parc par vos propres moyens.","Écrire sur WhatsApp","Bonjour, Beditours. Je voudrais voir les dauphins et mon hôtel n’est pas dans la liste : "],"pt":["Meu hotel não está na lista ou é um endereço","Escreva para nós no WhatsApp com seu hotel ou endereço e combinamos a busca antes de reservar. Você também pode escolher ir ao parque por conta própria.","Escrever no WhatsApp","Olá, Beditours. Quero ir aos golfinhos e meu hotel não está na lista: "],"it":["Il mio hotel non è nella lista o è un indirizzo","Scrivici su WhatsApp con il tuo hotel o indirizzo e organizziamo il prelievo prima di prenotare. Puoi anche scegliere di andare al parco per conto tuo.","Scrivici su WhatsApp","Ciao, Beditours. Vorrei andare dai delfini e il mio hotel non è nella lista: "],"de":["Mein Hotel steht nicht auf der Liste oder es ist eine Adresse","Schreiben Sie uns per WhatsApp Ihr Hotel oder Ihre Adresse, dann vereinbaren wir die Abholung vor der Buchung. Sie können auch selbst zum Park kommen.","Per WhatsApp schreiben","Hallo, Beditours. Ich möchte zu den Delfinen und mein Hotel steht nicht auf der Liste: "]})[lang]||null;
+ const outside=document.createElement('p'),chatLink=document.createElement('a');
+ if(F){outside.className='bf-note';outside.hidden=true;outside.setAttribute('role','status');chatLink.textContent=F[2];chatLink.target='_blank';chatLink.rel='noopener noreferrer';outside.append(F[1]+' ',chatLink);$('df-hotel').append(outside)}
  const tokenRE=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
  let track=new URLSearchParams(location.hash.slice(1)).get('solicitud'),last,locked=false;
  async function follow(action='track',offer=null){
@@ -96,10 +100,15 @@
  function showHotel(){
   const own=isOwn(),query=clean(hotel.value),names=Object.keys(routes).filter(h=>h!==OWN),name=own?OWN:names.find(h=>[h,...(routes[h].aliases||[])].some(a=>clean(a)===query));
   hotel.disabled=$('room').disabled=own;$('df-hotel').hidden=$('room').closest('label').hidden=own;$('df-own').hidden=!own;$('df-where').textContent=own?"How to get to the park":'¿Dónde te hospedas?';
-  $('matches').replaceChildren();hotel.setCustomValidity(name?'':choose);
+  $('matches').replaceChildren();outside.hidden=true;hotel.setCustomValidity(name?'':choose);
   if(!name&&query)for(const h of names.filter(h=>query.split(' ').every(k=>clean(h+' '+routes[h].zone).includes(k))).slice(0,6)){
    const b=document.createElement('button');b.type='button';b.textContent=h+' · '+routes[h].zone;
    b.onclick=()=>{hotel.value=h;showHotel()};$('matches').append(b);
+  }
+  // La última opción de la lista.
+  if(F&&!name){
+   const b=document.createElement('button');b.type='button';b.textContent=F[0];
+   b.onclick=()=>{$('matches').replaceChildren();chatLink.href='https://wa.me/18299772410?text='+encodeURIComponent(F[3]+hotel.value.trim());outside.hidden=false};$('matches').append(b);
   }
   if(name===current)return;
   current=name;selected='';$('slots').replaceChildren();
@@ -227,6 +236,6 @@
   routes[OWN]={own:true,zone:'Va por su cuenta',meeting:'Cabeza de Toro, Punta Cana',starts:{1:'09:30',3:'11:30',5:'14:45'},slots:{1:['08:30'],3:['10:30'],5:['13:10']}};
   $('fields').disabled=false;showHotel();
   // Si en la portada eligió ir por su cuenta, ya viene marcado.
-  try{const own=origins.find(o=>o.value==='own');if(own&&sessionStorage.getItem('d-propio'))own.click()}catch{}
+  try{const own=origins.find(o=>o.value==='own');if(own&&sessionStorage.getItem('d-propio'))own.click();}catch{}
  }).catch(()=>{$('error').textContent=again});
 })();

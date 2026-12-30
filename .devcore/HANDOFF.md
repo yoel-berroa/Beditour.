@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T17:07:15-04:00
+- Fecha: 2026-12-30T17:23:05-04:00
 - Rama: main
-- Último commit base verificado: `591cb7719eb81be8b769bb83d78782b8abcfc428` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: quien elige otro lugar ve «…, tú eliges cómo llegar» y el punto de salida (muelle de Bayahíbe o La Romana; jet ski tras confirmar disponibilidad); aviso de suplemento de transporte en delfines desde Bayahíbe.
+- Último commit base verificado: `0cbe711315e03b138a03fd9cec9be88f9238adf0` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Hotel de la lista o «no está en la lista» (recogida por coordinar, sin pagar); hotel de otra salida no deja enviar y lleva a la salida correcta con los datos puestos.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, assets/i18n/de/reservar.js, assets/i18n/en/reservar.js, assets/i18n/fr/reservar.js, assets/i18n/it/reservar.js, assets/i18n/pt/reservar.js, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, … y 279 más
-- Avances anteriores: delfines, se quita la hora de inicio del programa de correos, WhatsApp, Telegram, preguntas frecuentes y panel; queda solo la hora de llegada. | delfines, quien va por su cuenta ve solo la hora de llegada al parque en el formulario (sin la hora en que empieza el programa). | «otro lugar» (y zonas sin recogida): se elige una sola vez cómo llegar; queda una línea con «Cambiar» y la reserva no lo pregunta de nuevo.
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, assets/i18n/de/delfines.js, assets/i18n/de/parque.js, assets/i18n/de/reservar.js, assets/i18n/en/delfines.js, assets/i18n/en/parque.js, assets/i18n/en/reservar.js, assets/i18n/fr/delfines.js, assets/i18n/fr/parque.js, assets/i18n/fr/reservar.js, assets/i18n/it/delfines.js, assets/i18n/it/parque.js, assets/i18n/it/reservar.js, assets/i18n/pt/delfines.js, … y 297 más
+- Avances anteriores: quien elige otro lugar ve «…, tú eliges cómo llegar» y el punto de salida (muelle de Bayahíbe o La Romana; jet ski tras confirmar disponibilidad); aviso de sup… | delfines, se quita la hora de inicio del programa de correos, WhatsApp, Telegram, preguntas frecuentes y panel; queda solo la hora de llegada. | delfines, quien va por su cuenta ve solo la hora de llegada al parque en el formulario (sin la hora en que empieza el programa).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

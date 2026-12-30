@@ -51,6 +51,10 @@ with sync_playwright() as pw:
   aviso=p.locator('#taxi-aviso');assert aviso.is_visible()==(origin=='Bayahibe' and not own),slug
   if aviso.is_visible():assert ('Benerito' in aviso.inner_text())==(not sa and not vip and not sam),slug
   if sam and aviso.is_visible():assert '160' in p.inner_text('#taxi') or delta==9 and '320' in p.inner_text('#taxi'),p.inner_text('#taxi')
+  # Hotel de otra salida: el total se enseña, pero no se puede enviar desde aquí.
+  mia='Bayahibe' if 'desde-bayahibe' in slug else 'Santo Domingo' if '-desde-santo-domingo' in slug else 'Punta Cana'
+  cruzado=not own and hotel in(BAY,PC) and origin!=mia;assert p.eval_on_selector(hot,'e=>e.validity.customError')==cruzado,(slug,hotel)
+  if cruzado:print(slug,'bloqueado',hotel);continue
   p.fill('[data-salidas] input[type=date]','2027-01-06');p.wait_for_timeout(250);p.fill(name,'Prueba Interna');p.fill(tel,'+18095550123');p.fill(mail,'qa@example.invalid')
   p.locator('label:has(input[name=payment_method][value=cash])').first.click()
   if sa:p.wait_for_function("!document.querySelector('#booking-submit').disabled")

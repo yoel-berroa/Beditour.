@@ -38,7 +38,7 @@ with sync_playwright() as pw:
      if to:assert btn.get_attribute('href').endswith('/'+to),(slug,hotel,btn.get_attribute('href'))
    # Sugerencias: solo de la salida.
    for q in('dreams','iberostar','catalonia','be live'):
-    p.fill(h,'');p.type(h,q);z=set(p.locator('.bt-hotel-opt small').all_inner_texts())
+    p.fill(h,'');p.type(h,q);z=set(p.locator('.bt-hotel-opt:not(.bt-hotel-no) small').all_inner_texts())
     assert (not z) if i==2 else z=={'Bayahibe'} if i==1 else z and 'Bayahibe' not in z,(slug,q,z)
     assert not av.is_visible(),(slug,q)
    p.fill(h,'');p.type(h,'majestic');assert av.is_visible()==(i==1),slug
@@ -62,8 +62,9 @@ with sync_playwright() as pw:
   if a=='isla-saona':p.screenshot(path='/tmp/zona2.png')
   n=len(calls);p.click('#booking-submit' if sa else '#bt-submit');p.wait_for_timeout(400);assert len(calls)==n+1,(z,p.inner_text('#booking-status' if sa else '#bt-status'))
   c=calls[-1];assert c['origin']==origin and c['whatsapp']=='+34612345678' and c['adults']==adults and c['children']==1 and c['payment_method']=='cash' and c.get('room')=='204',c
- # Es una recomendación: si no pulsa el botón, puede reservar igual.
+ # Con otra salida a la que ir no se puede reservar hasta cambiar de salida o de hotel.
  abre('samana');h,name,tel,mail,room,date=sel('samana');p.fill(h,BAY);p.fill(date,'2027-01-06');p.fill(name,'Prueba Interna');p.fill(tel,'+18095550123');p.fill(mail,'qa@example.invalid');p.locator('label:has(input[name=payment_method][value=cash])').first.click()
- p.clock.run_for(1500);n=len(calls);p.click('#bt-submit');p.wait_for_timeout(400);assert len(calls)==n+1
+ p.clock.run_for(1500);n=len(calls);p.click('#bt-submit');p.wait_for_timeout(400);assert len(calls)==n and p.eval_on_selector(h,'e=>e.validationMessage')
+ p.fill(h,PC);p.click('#bt-submit');p.wait_for_timeout(400);assert len(calls)==n+1
  assert not errors,errors;b.close()
 print('Hotel por salida OK')

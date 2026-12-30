@@ -15,7 +15,8 @@ def handle(route):
  if host=='beditours.com':
   if u.path.startswith('/cdn-cgi/rum'):return route.abort()
   if not LOCAL:return route.continue_()
-  f=ROOT/((u.path[1:] or 'index')+('' if '.' in u.path else '.html'))
+  ruta=u.path.strip('/');ruta=ruta+'/index' if ruta in('en','fr','pt','it','de') else ruta or 'index'
+  f=ROOT/(ruta+('' if '.' in ruta else '.html'))
   if BREAK and f.name==BREAK:return route.fulfill(status=200,content_type='text/javascript',body='')
   return route.fulfill(path=f) if f.is_file() else route.fulfill(status=204)
  if not host.endswith('.supabase.co'):return route.abort()
@@ -52,6 +53,12 @@ def paso(p,k):
  tap(p,'.d-res-pie button.d-coral')
  try:p.wait_for_selector(f'.d-res[data-paso="{k}"]',timeout=6000)
  except Exception:raise AssertionError(f'no pasa al paso {k}: '+p.inner_text('.d-res-pie')[:90])
+def zona(p,k):
+ # «¿Dónde te hospedas?» es la primera pregunta de la reserva: se contesta y la página vuelve con la reserva abierta.
+ q=p.locator('.d-res .d-lugar:not(.d-nohay) .d-lugares button')
+ if not q.count():return
+ tap(p,f'.d-res .d-lugar .d-lugares button:nth-child({["pc","bay","sd","mi"].index(k)+1})')
+ p.wait_for_selector('.d-res .d-mizona',timeout=15000);p.wait_for_selector('.d-res:not([hidden])')
 def foto(p,name):
  if os.getenv('FOTOS'):p.wait_for_timeout(700);p.screenshot(path=f"{os.environ['FOTOS']}/{os.getenv('DISPOSITIVO','telefono')}-{name}.jpg",type='jpeg',quality=60)
 def calendar(p,trigger):
@@ -73,7 +80,7 @@ def tour(p,slug,pay='cash',origin=None,lang='',pack=None,own=False):
  p.wait_for_function("!!document.querySelector('[data-salidas].sal-ready')||!!document.querySelector('[data-salidas] button:not([hidden])')")
  if slug.endswith('-desde-bayahibe'):origin='Bayahibe'
  if slug=='isla-saona' and not lang:foto(p,'1-excursion')
- abrir(p)
+ abrir(p);zona(p,'bay' if origin=='Bayahibe' else 'sd' if slug.endswith('-desde-santo-domingo') else 'pc')
  if slug=='isla-saona' and not lang:foto(p,'2-reserva')
  if origin and not slug.endswith('-desde-bayahibe'):p.check(f'input[name="bf-origin"][value="{origin}"]')
  if boat:p.check('input[name=destino][value="Isla Catalina"]');p.check('input[name="group-size"][value="0"]')
@@ -87,7 +94,7 @@ def tour(p,slug,pay='cash',origin=None,lang='',pack=None,own=False):
  hotel='#hotel' if boat else '#customer-pickup' if saona else '#bt-pickup'
  need(own or p.is_visible(hotel),'el botón «Reservar» no abre el formulario')
  if ownpick:p.check('input[name=transport][value=own]:visible')
- elif not own:p.fill(hotel,'Sunscape Dominicus' if origin=='Bayahibe' else 'Majestic Mirage')
+ elif not own:p.fill(hotel,'Sunscape Dominicus' if origin=='Bayahibe' else 'Hotel Embajador' if slug.endswith('-desde-santo-domingo') else 'Majestic Mirage')
  calendar(p,'[data-salidas] button')
  if slug in('buggy','jet-ski-punta-cana'):p.check('input[name=turno][value="2"]')
  if park:p.locator('label:not([hidden]):has(input[name=turno])').first.click()
@@ -110,7 +117,8 @@ def tour(p,slug,pay='cash',origin=None,lang='',pack=None,own=False):
  return sent[-1],shown
 def dolphin(p,pay,origin,solo=None):
  p.wait_for_function("!document.getElementById('fields').disabled")
- abrir(p);[p.fill(q,'1') for q in((solo,) if solo else ('#q0','#q1'))]
+ abrir(p);zona(p,'bay' if origin=='Bayahibe' else 'pc');p.wait_for_function("!document.getElementById('fields').disabled")
+ [p.fill(q,'1') for q in((solo,) if solo else ('#q0','#q1'))]
  if origin=='own' and p.locator('input[name="bf-origin"][value=own]:visible').count():p.check('input[name="bf-origin"][value=own]')
  paso(p,2);need(origin=='own' or p.is_visible('#hotel'),'el botón «Reservar» no abre el formulario')
  if origin=='own':

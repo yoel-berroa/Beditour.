@@ -464,7 +464,7 @@
     if(!seen(e))continue;
     if(e.type==='date'&&(!e.value||e.validity.customError)){say.textContent=e.validationMessage&&e.value?e.validationMessage:W.elige;e.scrollIntoView({block:'center'});return false}
     // El aviso del navegador a veces no se ve en el teléfono: se dice también abajo, junto al botón.
-    if(!e.checkValidity()){const l=clean(e.closest('label')).split('*')[0].trim();say.textContent={es:'Te falta completar',en:'Please fill in',fr:'Il manque',pt:'Falta preencher',it:'Manca',de:'Bitte ausfüllen'}[lang]+(l?': '+l:'.');e.scrollIntoView({block:'center'});e.reportValidity();return false}
+    if(!e.checkValidity()){const l=clean(e.closest('label')).split('*')[0].trim();say.textContent=e.validity.customError?e.validationMessage:{es:'Te falta completar',en:'Please fill in',fr:'Il manque',pt:'Falta preencher',it:'Manca',de:'Bitte ausfüllen'}[lang]+(l?': '+l:'.');e.scrollIntoView({block:'center'});e.reportValidity();return false}
    }
    const bad=$('.bf-card[data-d="'+k+'"] #date-availability.error',form);
    if(bad&&clean(bad)){say.textContent=clean(bad);return false}

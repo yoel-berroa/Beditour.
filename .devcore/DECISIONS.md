@@ -93,3 +93,4 @@ La web es la biblioteca de guías y videos; si una guía necesita más contenido
 
 ## Redes, plan diario (propietario, 29/12/2026)
 Sustituye a lunes/miércoles/viernes. Hora RD: historia 8:00, foto 12:30, video 19:30, historia 20:30. Un mes con un video al día y después se valora dos. Primero los temas más buscados en Google y Bing. Por Telegram solo lo que él sube a su estado de WhatsApp y el aviso de cada publicación que no sale, con la hora y la red. YouTube no entra hasta terminar los videos explicativos (salidas e idiomas).
+- 30-dic-2026 · Reserva: el cliente elige su hotel de la lista. Si no está o es una dirección, toca «no está en la lista» y la recogida queda por coordinar sin pagar (barcos y jet ski siguen con solicitud). Un hotel de otra salida no deja enviar y ofrece la salida correcta.

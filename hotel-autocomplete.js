@@ -2,9 +2,8 @@
  'use strict';
  // Sugerencias de hotel para el formulario de reserva general.
  // Reutiliza la lista de hoteles (sin horas de recogida; esas las fija el operador al contactar).
- // Es aditivo y seguro: el texto libre siempre se permite (direcciones, hoteles fuera de lista);
- // si la lista no carga, los campos siguen funcionando como texto normal.
- // No incluye textos traducibles: los nombres de hotel y zona son nombres propios, iguales en todos los idiomas.
+ // El cliente elige su hotel de la lista. La última opción, «no está en la lista o es una dirección», deja escribir
+ // cualquier sitio y la recogida queda por coordinar. Si la lista no carga, los campos siguen como texto normal.
  const byId = id => document.getElementById(id);
  const fields = [];
  for (const id of ['bt-pickup', 'customer-pickup']) {
@@ -29,10 +28,26 @@
   '.bt-hotel-opt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;text-align:left;' +
   'border:0;background:none;border-radius:8px;padding:10px 12px;cursor:pointer;color:#143b40;font:inherit}' +
   '.bt-hotel-opt:hover,.bt-hotel-opt[aria-selected="true"]{background:#edf5f2}' +
-  '.bt-hotel-opt small{color:#52706b;font-size:12px;white-space:nowrap}';
+  '.bt-hotel-opt small{color:#52706b;font-size:12px;white-space:nowrap}' +
+  '.bt-hotel-no{position:sticky;bottom:-4px;background:#fff;border-top:1px solid #c6dcd6;border-radius:0 0 8px 8px;color:#075c57;font-weight:650}' +
+  '.bt-hotel-help{grid-column:1/-1;background:#e7f4ee;border-radius:12px;padding:12px 14px;margin:8px 0 0;font-size:15px;font-weight:400;line-height:1.5;color:#143b40}' +
+  '.bt-hotel-help[hidden]{display:none}' +
+  '.bt-hotel-help button{display:block;min-height:44px;margin-top:6px;padding:0;border:0;background:none;color:#075c57;font:inherit;font-weight:650;text-align:left;text-decoration:underline;cursor:pointer}';
  document.head.appendChild(style);
 
- let routes = {};
+ // [opción, ayuda del campo, ayuda al escribir una dirección, recogida por coordinar sin pagar, recogida por WhatsApp, volver, error]
+ const W = {
+  es: ['Mi hotel no está en la lista o es una dirección', 'Busca tu hotel', 'Nombre del sitio o dirección completa', 'Escribe arriba el nombre del sitio o la dirección completa. La recogida queda por coordinar: te damos por WhatsApp el precio del traslado, si lo hay, y la hora. No pagas nada hasta entonces.', 'Escribe arriba el nombre del sitio o la dirección completa. Coordinamos la recogida por WhatsApp y puede tener un extra.', 'Volver a la lista de hoteles', 'Elige tu hotel de la lista. Si no aparece, toca «Mi hotel no está en la lista o es una dirección».'],
+  en: ['My hotel is not on the list or it is an address', 'Search for your hotel', 'Name of the place or full address', 'Write the name of the place or the full address above. Your pickup will be arranged: we send you the transfer price, if any, and the time on WhatsApp. You pay nothing until then.', 'Write the name of the place or the full address above. We arrange the pickup on WhatsApp and it may have an extra charge.', 'Back to the hotel list', 'Choose your hotel from the list. If it is not there, tap “My hotel is not on the list or it is an address”.'],
+  fr: ['Mon hôtel n’est pas dans la liste ou c’est une adresse', 'Cherchez votre hôtel', 'Nom du lieu ou adresse complète', 'Écrivez ci-dessus le nom du lieu ou l’adresse complète. La prise en charge reste à organiser : nous vous envoyons par WhatsApp le prix du transfert, s’il y en a un, et l’heure. Vous ne payez rien avant.', 'Écrivez ci-dessus le nom du lieu ou l’adresse complète. Nous organisons la prise en charge par WhatsApp et elle peut entraîner un supplément.', 'Revenir à la liste des hôtels', 'Choisissez votre hôtel dans la liste. S’il n’y est pas, touchez « Mon hôtel n’est pas dans la liste ou c’est une adresse ».'],
+  pt: ['Meu hotel não está na lista ou é um endereço', 'Busque seu hotel', 'Nome do lugar ou endereço completo', 'Escreva acima o nome do lugar ou o endereço completo. A busca fica a combinar: enviamos pelo WhatsApp o preço do traslado, se houver, e o horário. Você não paga nada até lá.', 'Escreva acima o nome do lugar ou o endereço completo. Combinamos a busca pelo WhatsApp e pode haver um valor extra.', 'Voltar à lista de hotéis', 'Escolha seu hotel na lista. Se ele não aparecer, toque em “Meu hotel não está na lista ou é um endereço”.'],
+  it: ['Il mio hotel non è nella lista o è un indirizzo', 'Cerca il tuo hotel', 'Nome del posto o indirizzo completo', 'Scrivi sopra il nome del posto o l’indirizzo completo. Il prelievo resta da organizzare: ti inviamo su WhatsApp il prezzo del trasferimento, se previsto, e l’orario. Fino ad allora non paghi nulla.', 'Scrivi sopra il nome del posto o l’indirizzo completo. Organizziamo il prelievo su WhatsApp e può avere un supplemento.', 'Torna alla lista degli hotel', 'Scegli il tuo hotel dalla lista. Se non c’è, tocca «Il mio hotel non è nella lista o è un indirizzo».'],
+  de: ['Mein Hotel steht nicht auf der Liste oder es ist eine Adresse', 'Hotel suchen', 'Name der Unterkunft oder vollständige Adresse', 'Geben Sie oben den Namen der Unterkunft oder die vollständige Adresse ein. Die Abholung wird noch vereinbart: Preis für den Transfer, falls einer anfällt, und Uhrzeit schicken wir per WhatsApp. Bis dahin zahlen Sie nichts.', 'Geben Sie oben den Namen der Unterkunft oder die vollständige Adresse ein. Wir vereinbaren die Abholung per WhatsApp; dafür kann ein Aufpreis anfallen.', 'Zurück zur Hotelliste', 'Wählen Sie Ihr Hotel aus der Liste. Falls es fehlt, tippen Sie auf „Mein Hotel steht nicht auf der Liste oder es ist eine Adresse“.']
+ };
+ const w = W[document.documentElement.lang] || W.es;
+ // Barcos, catamarán privado y jet ski no admiten la reserva «por coordinar»: siguen su solicitud y la recogida se habla por WhatsApp.
+ const byChat = /^(lancha-privada|barco-privado|jet-ski-punta-cana|adventure-park-privado)$/.test(byId('bt-panel')?.dataset.tour || '');
+ let routes = {}, chosen = false;
  // Zona de un hotel ya elegido (coincidencia exacta de nombre o alias); null si no se reconoce.
  // La usa el cotizador de Catalina y Santo Domingo para el taxi de Bayahíbe.
  window.beditoursHotel = value => {
@@ -54,6 +69,23 @@
   return q.split(' ').every(k => hay.includes(k));
  });
  window.beditoursPage = page;
+ // Salida de Santo Domingo: se recoge en cualquier hotel o dirección de allí, así que no hay lista que exigir.
+ const anywhere = () => page === 'Santo Domingo' || byId('origin')?.value === 'Santo Domingo';
+ const input0 = fields[0];
+ const away = () => Array.from(document.querySelectorAll('input[name="transport"][value="away"]:checked,.bf-how input[value="away"]:checked')).some(r => !r.closest('label')?.hidden);
+ // Sitio fuera de la lista con la recogida por coordinar. Cap Cana tiene su punto de encuentro fijo y no entra aquí.
+ window.beditoursFree = () => !own() && !window.beditoursHotel(input0.value) && !!clean(input0.value) &&
+  // City tour con dirección en la capital: no hay traslado que coordinar.
+  !(/\/santo-domingo(-desde-bayahibe)?(\.html)?$/.test(location.pathname) && window.beditoursElsewhere(input0.value) === 'Santo Domingo') &&
+  (away() || chosen && !anywhere() && !window.btMeeting?.());
+ // Por qué no se puede enviar con lo escrito; '' si vale.
+ window.beditoursHotelError = () => {
+  if (own() || !clean(input0.value) || !Object.keys(routes).length) return '';
+  const zone = window.btZoneBlock?.();
+  if (zone) return zone;
+  return window.beditoursHotel(input0.value) || window.beditoursFree() || anywhere() || window.btMeeting?.() || window.btZoneKnown?.() ? '' : w[6];
+ };
+ window.beditoursOutside = on => { if (on !== undefined) chosen = !!on; return chosen; };
  // Lugar de salida que le toca al hotel escrito cuando no es el de esta página; '' si coincide o no se sabe.
  window.beditoursElsewhere = value => {
   const q = clean(value || '');
@@ -76,6 +108,13 @@
 
  function attach(input) {
   const names = () => Object.keys(routes);
+  const near = q => {
+   const all = hits(q).filter(offered);
+   if (all.length) return all;
+   // «Dreams Macao Beach Resort»: el nombre de la lista, entero, está dentro de lo escrito.
+   const typed = q.split(' ');
+   return names().filter(offered).filter(h => [h, ...(routes[h].aliases || [])].some(a => { const k = clean(a).split(' '); return k.join('').length > 4 && k.every(x => typed.includes(x)); }));
+  };
   const wrap = document.createElement('div');
   wrap.className = 'bt-hotel-wrap';
   input.parentNode.insertBefore(wrap, input);
@@ -89,17 +128,18 @@
   input.setAttribute('aria-autocomplete', 'list');
   let opts = [], active = -1;
 
-  function hide() { list.hidden = true; active = -1; }
+  function hide() { list.hidden = true; list.replaceChildren(); opts = []; active = -1; }
 
   function render() {
    const q = clean(input.value);
    list.replaceChildren(); opts = []; active = -1;
-   if (!q) { hide(); return; }
    const all = names();
-   const exact = all.find(h => [h, ...(routes[h].aliases || [])].some(a => clean(a) === q));
-   if (exact) { hide(); return; }
-   const matches = hits(q).filter(offered).slice(0, 8);
-   if (!matches.length) { hide(); return; }
+   const exact = q && all.find(h => [h, ...(routes[h].aliases || [])].some(a => clean(a) === q));
+   if (exact || chosen || own()) { hide(); return; }
+   // Sin escribir nada sale la lista entera, por orden; al escribir, solo lo que coincide.
+   const matches = q ? near(q).slice(0, 8) : all.filter(offered).sort((a, b) => a.localeCompare(b));
+   const other = !anywhere() && !away();
+   if (!matches.length && !other) { hide(); return; }
    for (const h of matches) {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'bt-hotel-opt'; b.setAttribute('role', 'option');
@@ -115,12 +155,55 @@
     });
     list.append(b); opts.push(b);
    }
+   if (other) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'bt-hotel-opt bt-hotel-no'; b.setAttribute('role', 'option'); b.textContent = w[0];
+    b.addEventListener('mousedown', e => { e.preventDefault(); outside(true); });
+    list.append(b); opts.push(b);
+   }
    list.hidden = false;
   }
 
+  const help = document.createElement('div'), say = document.createElement('span'), change = document.createElement('button');
+  help.className = 'bt-hotel-help'; help.hidden = true; help.setAttribute('role', 'status'); change.type = 'button';
+  help.append(say, change); (input.closest('label') || wrap).after(help);
+  function outside(on) {
+   chosen = on; hide();
+   if (!on) input.value = '';
+   input.dispatchEvent(new Event('input', { bubbles: true }));
+   input.dispatchEvent(new Event('change', { bubbles: true }));
+   input.focus();
+  }
+  change.addEventListener('click', () => outside(!chosen));
+  let error = '', flipped = false;
+  function check() {
+   const origin = byId('origin'), known = window.beditoursHotel(input.value);
+   // Un hotel de otra zona movió la salida; si ya no está escrito, vuelve la de esta página.
+   if (known) flipped = true;
+   else if (flipped && !own()) { flipped = false; if (page && origin && origin.value !== page) { origin.value = page; origin.dispatchEvent(new Event('change', { bubbles: true })); } }
+   const now = window.beditoursHotelError();
+   if (now) input.setCustomValidity(now);
+   else if (error && input.validationMessage === error) input.setCustomValidity('');
+   error = now;
+   input.placeholder = anywhere() ? plain : chosen || away() ? w[2] : w[1];
+   const free = chosen && !known && !anywhere() && !away() && !window.btMeeting?.(), missing = now === w[6] && document.activeElement !== input;
+   help.hidden = own() || !free && !missing;
+   const t = free ? w[byChat ? 4 : 3] : w[6], b = chosen ? w[5] : w[0];
+   if (say.textContent !== t) say.textContent = t;
+   if (change.textContent !== b) change.textContent = b;
+  }
+  const plain = input.placeholder;
+  for (const type of ['input', 'change', 'focus', 'blur']) input.addEventListener(type, () => setTimeout(check));
+  for (const type of ['input', 'change']) input.addEventListener(type, check);
+  document.addEventListener('change', e => { if (e.target !== input) setTimeout(check); });
+  // La salida elegida a mano no la movió el hotel.
+  document.addEventListener('change', e => { if (e.target.name === 'bf-origin') flipped = false; }, true);
+  document.addEventListener('bt-zona', () => setTimeout(check));
+  input.form?.addEventListener('submit', check, true);
+  setTimeout(check);
   input.addEventListener('input', render);
   input.addEventListener('focus', render);
-  input.addEventListener('blur', () => setTimeout(hide, 150));
+  input.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== input) hide(); }, 150));
   input.addEventListener('keydown', e => {
    if (list.hidden || !opts.length) return;
    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {

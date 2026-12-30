@@ -58,14 +58,14 @@ with sync_playwright() as pw:
  assert day('25').is_disabled()
  day('23').click()
  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
- page.fill('#bt-pickup','Hotel prueba')
+ page.fill('#bt-pickup','Majestic Mirage')
  page.fill('#bt-phone','+18095550123')
  page.fill('#bt-email','qa@example.invalid')
  page.fill('#bt-name','Prueba Interna')
  page.check('input[value=cash]')
  page.click('#bt-submit')
  page.wait_for_selector('#bt-receipt')
- assert calls[-1]['tour']==slug and calls[-1]['origin']=='Bayahibe'
+ assert calls[-1]['tour']==slug and calls[-1]['origin']=='Punta Cana'
  assert [calls[-1][n] for n in ('adults','children','infants')]==[1,1,1]
  assert calls[-1]['excursion_date']=='2026-12-23'
  assert not errors,errors

@@ -45,7 +45,7 @@
  return box;
  };
  const cap = notice('cap-cana-aviso', text[1], link), taxi = notice('taxi-aviso', taxiText, meets ? taxiStop : '');
- // Hotel de otra salida: recomienda elegir uno de esta o pasar a la página que le toca, con los datos ya puestos. No bloquea la reserva.
+ // Hotel de otra salida: no se puede enviar hasta elegir uno de esta o pasar a la página que le toca, con los datos ya puestos.
  // [aviso, recomendación, botón]; {a} es la salida de esta página y {b} la del hotel.
  const zoneWords = {
   es: ['Elegiste la salida desde {a}. Elige un hotel de {a}.', 'Para tu hotel te recomendamos la salida desde {b}.', 'Ir a la salida desde {b}'],
@@ -55,10 +55,24 @@
   it: ['Hai scelto la partenza da {a}. Scegli un hotel di {a}.', 'Per il tuo hotel ti consigliamo la partenza da {b}.', 'Vai alla partenza da {b}'],
   de: ['Sie haben die Abfahrt ab {a} gewählt. Bitte wählen Sie ein Hotel in {a}.', 'Für Ihr Hotel empfehlen wir die Abfahrt ab {b}.', 'Zur Abfahrt ab {b}']
  }[document.documentElement.lang] || null;
+ // City tour: quien está en Santo Domingo no necesita traslado; se une al grupo en Los Tres Ojos. [aviso, botón]
+ const cityWords = {
+  es: ['Esta excursión se hace en Santo Domingo. Si te hospedas allí, te unes al grupo por tu cuenta en el Parque Nacional Los Tres Ojos, a las 10:20 a. m.', 'Voy por mi cuenta a Los Tres Ojos'],
+  en: ['This tour takes place in Santo Domingo. If you are staying there, you join the group on your own at Los Tres Ojos National Park at 10:20 a.m.', 'I will go to Los Tres Ojos on my own'],
+  fr: ['Cette excursion se déroule à Saint-Domingue. Si vous y logez, vous rejoignez le groupe par vos propres moyens au parc national Los Tres Ojos à 10 h 20.', 'Je vais à Los Tres Ojos par mes propres moyens'],
+  pt: ['Este passeio acontece em Santo Domingo. Se você está hospedado lá, encontra o grupo por conta própria no Parque Nacional Los Tres Ojos, às 10:20.', 'Vou a Los Tres Ojos por conta própria'],
+  it: ['Questa escursione si svolge a Santo Domingo. Se alloggi lì, ti unisci al gruppo per conto tuo al Parco Nazionale Los Tres Ojos alle 10:20.', 'Vado a Los Tres Ojos per conto mio'],
+  de: ['Dieser Ausflug findet in Santo Domingo statt. Wenn Sie dort wohnen, treffen Sie die Gruppe selbst um 10:20 Uhr am Nationalpark Los Tres Ojos.', 'Ich komme selbst nach Los Tres Ojos']
+ }[document.documentElement.lang] || null;
+ const inCity = to => tour === 'santo-domingo' && to === 'Santo Domingo' && !!cityWords;
  const KEY = 'bt-cambio-salida', form = input.form;
  const zoneBox = notice('zona-aviso', '', ''), zoneText = document.createElement('span'), zoneGo = document.createElement('a');
  zoneGo.style.cssText = 'display:block;width:fit-content;margin-top:10px;padding:12px 18px;border-radius:12px;background:#075c57;color:#fff;font-weight:650;text-decoration:none';
- zoneBox.replaceChildren(zoneText, zoneGo);
+ const cityGo = document.createElement('button');
+ cityGo.type = 'button'; cityGo.textContent = cityWords?.[1] || '';
+ cityGo.style.cssText = 'margin-top:10px;padding:12px 18px;min-height:44px;border:0;border-radius:12px;background:#075c57;color:#fff;font:inherit;font-weight:650;cursor:pointer';
+ cityGo.addEventListener('click', () => document.querySelector('input[name="transport"][value="own"]')?.click());
+ zoneBox.replaceChildren(zoneText, zoneGo, cityGo);
  const named = x => x.replace('Bayahibe', 'Bayahíbe');
  const target = to => Array.from(document.querySelectorAll('.bf-salidas a')).find(a => {
   const m = a.pathname.match(/-desde-(bayahibe|santo-domingo)$/);
@@ -66,19 +80,29 @@
  });
  const zoneCheck = () => {
   const to = zoneWords && window.beditoursElsewhere?.(input.value) || '';
-  zoneBox.hidden = !to;
-  if (!to) return;
-  const link = target(to), put = t => t.replaceAll('{a}', named(window.beditoursPage)).replaceAll('{b}', named(to));
+  const link = to && target(to);
+  const city = inCity(to);
+  zoneBox.hidden = !to || !city && !link && !!window.beditoursFree?.();
+  cityGo.hidden = !city; zoneGo.style.display = 'none';
+  if (zoneBox.hidden) return;
+  if (city) { zoneText.textContent = cityWords[0]; return; }
+  const put = t => t.replaceAll('{a}', named(window.beditoursPage)).replaceAll('{b}', named(to));
   zoneText.textContent = put(zoneWords[0]) + (link ? ' ' + put(zoneWords[1]) : '');
   zoneGo.hidden = !link; zoneGo.style.display = link ? 'block' : 'none';
   if (link) { zoneGo.href = link.href; zoneGo.textContent = put(zoneWords[2]); }
   // Este aviso ya explica el cambio: no se repite el de «actualizamos la salida».
   document.querySelectorAll('[data-bf-zone]').forEach(n => { n.hidden = true; });
  };
+ // Con otra salida a la que ir, el hotel de otra zona no deja enviar. Una dirección por coordinar sí: la salida solo se recomienda.
+ window.btZoneBlock = () => {
+  if (inCity(window.beditoursElsewhere?.(input.value))) return cityWords[0];
+  const to = zoneWords && !window.beditoursFree?.() && window.beditoursElsewhere?.(input.value) || '';
+  return to && target(to) ? (zoneWords[0] + ' ' + zoneWords[1]).replaceAll('{a}', named(window.beditoursPage)).replaceAll('{b}', named(to)) : '';
+ };
  // Los datos pasan a la otra página solo en esta pestaña y se borran al leerlos.
  const fields = () => Array.from(form.elements).filter(e => (e.id || e.name) && e.name !== 'website' && !/^(button|submit)$/.test(e.type));
  zoneGo.addEventListener('click', () => {
-  const data = { at: Date.now(), to: zoneGo.pathname, own: own(), sam: document.querySelector('input[name="sam-version"]:checked')?.value || '', counts: {}, values: {}, pay: '' };
+  const data = { at: Date.now(), to: zoneGo.pathname, own: own(), fuera: !!window.beditoursOutside?.(), sam: document.querySelector('input[name="sam-version"]:checked')?.value || '', counts: {}, values: {}, pay: '' };
   for (const id of ['adult', 'child', 'baby']) data.counts[id] = Number(document.getElementById(id)?.textContent) || 0;
   for (const e of fields()) {
    if (e.type === 'radio') { if (e.checked && e.name === 'payment_method') data.pay = e.value; }
@@ -91,6 +115,7 @@
   let data = null;
   try { data = JSON.parse(sessionStorage.getItem(KEY)); sessionStorage.removeItem(KEY); } catch {}
   if (!data || data.to !== location.pathname.replace(/\.html$/, '') || Date.now() - data.at > 300000) return;
+  if (data.fuera) window.beditoursOutside?.(true);
   const mine = document.getElementById('bf-own');
   if (data.own && mine) { mine.checked = true; fire(mine, 'change'); }
   const sam = data.sam && document.querySelector('input[name="sam-version"][value="' + data.sam + '"]');
@@ -115,7 +140,7 @@
   pay();
   (document.getElementById('bt-start') || document.getElementById('reserve'))?.click();
  }
- const refresh = () => { cap.hidden = !applies(); taxi.hidden = !byTaxi(); zoneCheck(); };
+ const refresh = () => { cap.hidden = !applies(); taxi.hidden = !byTaxi() || !!window.beditoursFree?.(); zoneCheck(); };
  window.addEventListener('bt-hoteles', refresh);
  if (document.readyState === 'complete') restore(); else window.addEventListener('load', restore);
  for (const type of ['input', 'change']) input.addEventListener(type, refresh);

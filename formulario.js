@@ -48,7 +48,7 @@
  // Si en el inicio eligió una zona, ya sabemos dónde está: solo se ofrece a quien eligió «otro lugar» o no eligió.
  let zone=null;try{zone=localStorage.getItem('d-lugar')||sessionStorage.getItem('d-lugar')}catch{}
  const known = !!zone && zone !== 'otro';
- window.btAway = () => elsewhere && !own.checked && (!from || from.value === 'Punta Cana');
+ window.btAway = () => !own.checked && (elsewhere && (!from || from.value === 'Punta Cana') || !!window.beditoursFree?.());
  const question = (name, title) => {
   const box = document.createElement('fieldset');
   box.className = 'bf-how';
@@ -79,9 +79,10 @@
  summary.className = 'bf-resumen'; summary.setAttribute('role', 'status');
  const send = document.getElementById('booking-submit') || document.getElementById('bt-submit');
  send?.before(summary);
+ const toArrange = ({ es: 'Recogida por coordinar: ', en: 'Pickup to be arranged: ', fr: 'Prise en charge à organiser : ', pt: 'Busca a combinar: ', it: 'Prelievo da organizzare: ', de: 'Abholung noch zu vereinbaren: ' })[document.documentElement.lang];
  const tellPlan = () => {
   const meet = window.btMeeting?.(document.documentElement.lang), place = hotel.value.trim();
-  summary.textContent = own.checked ? w[6] : meet ? w[5] + meet.split(' · ')[0] : place && place !== PIER ? w[4] + place : '';
+  summary.textContent = own.checked ? w[6] : window.btAway() && place ? toArrange + place : meet ? w[5] + meet.split(' · ')[0] : place && place !== PIER ? w[4] + place : '';
   summary.hidden = !summary.textContent;
  };
  let typed = '';
