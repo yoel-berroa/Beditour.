@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T10:26:15-04:00
+- Fecha: 2026-12-30T10:31:41-04:00
 - Rama: main
-- Último commit base verificado: `ab7b64835b96007191515babe8f7a337792246f7` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Web de pruebas, «?nuevo» olvida la zona guardada para ver la portada como cliente nuevo.
+- Último commit base verificado: `5f722a724795387e8ee5263a84252478c75a04a3` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Inicio, destello que cruza las cuatro zonas mientras no se ha elegido (web de pruebas).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
 - Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 257 más
-- Avances anteriores: Inicio, la pregunta de la zona pasa a «¿Dónde te hospedas o te vas a hospedar?» en seis idiomas (web de pruebas). | inicio, la zona de hospedaje: botones que laten, «Estoy en otro lugar» (solo las que admiten ir por su cuenta), excursiones apagadas hasta elegir, se recuerda,… | publicada beditours.com/hoy con el diseño nuevo (tarjeta grande con figuritas y botón coral, el resto en dos columnas).
+- Avances anteriores: Web de pruebas, «?nuevo» olvida la zona guardada para ver la portada como cliente nuevo. | Inicio, la pregunta de la zona pasa a «¿Dónde te hospedas o te vas a hospedar?» en seis idiomas (web de pruebas). | inicio, la zona de hospedaje: botones que laten, «Estoy en otro lugar» (solo las que admiten ir por su cuenta), excursiones apagadas hasta elegir, se recuerda,…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

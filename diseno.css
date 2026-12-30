@@ -506,6 +506,13 @@ html.d-lee{overflow:hidden}
 .d-sin-lugar .d-empieza{display:block}
 .d-sin-lugar .d-lugar>.d-lugares button{border-color:#0b66b2;animation:d-late 2s ease-in-out infinite}
 @keyframes d-late{0%,40%,100%{scale:1;box-shadow:0 0 0 0 #0b66b280}8%,24%{scale:1.06}16%{scale:1}40%{box-shadow:0 0 0 10px #0b66b200}}
+.d-sin-lugar .d-lugar>.d-lugares button{position:relative;overflow:hidden}
+.d-sin-lugar .d-lugar>.d-lugares button::after{content:'';position:absolute;top:0;bottom:0;left:0;width:70%;pointer-events:none;background:linear-gradient(90deg,#3ba7ff00,#3ba7ff66 35%,#fff 50%,#3ba7ff66 65%,#3ba7ff00);mix-blend-mode:multiply;translate:-170% 0;rotate:12deg;scale:1 1.4;animation:d-destello 2s ease-in-out infinite both}
+.d-sin-lugar .d-lugar>.d-lugares button:nth-child(2)::after{animation-delay:.14s}
+.d-sin-lugar .d-lugar>.d-lugares button:nth-child(3)::after{animation-delay:.28s}
+.d-sin-lugar .d-lugar>.d-lugares button:nth-child(4)::after{animation-delay:.42s}
+@keyframes d-destello{0%,20%{translate:-170% 0}55%,100%{translate:250% 0}}
+@media(prefers-reduced-motion:reduce){.d-sin-lugar .d-lugar>.d-lugares button::after{display:none}}
 @media(prefers-reduced-motion:reduce){.d-sin-lugar .d-lugar>.d-lugares button{animation:none;box-shadow:0 0 0 3px #0b66b2}}
 .d .d-otro{display:block;width:100%;min-height:44px;margin:10px 0 0;border:1.5px dashed var(--suave);border-radius:14px;background:none;color:var(--suave);font-size:15px;font-weight:700;cursor:pointer}
 .d .d-otro[aria-pressed=true]{border-style:solid;border-color:var(--verde);background:var(--verde);color:#fff}

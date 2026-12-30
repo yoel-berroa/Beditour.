@@ -1,9 +1,9 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T10:26:15-04:00",
+  "updated_at": "2026-12-30T10:31:41-04:00",
   "rama": "main",
-  "baseline_commit": "ab7b64835b96007191515babe8f7a337792246f7",
-  "ultimo_avance": "Web de pruebas, «?nuevo» olvida la zona guardada para ver la portada como cliente nuevo.",
+  "baseline_commit": "5f722a724795387e8ee5263a84252478c75a04a3",
+  "ultimo_avance": "Inicio, destello que cruza las cuatro zonas mientras no se ha elegido (web de pruebas).",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
     "barco-privado.html",
@@ -22,7 +22,7 @@
     "de/delfines-royal-excellence-punta-cana.html",
     "… y 257 más"
   ],
-  "cambios": "Inicio, la pregunta de la zona pasa a «¿Dónde te hospedas o te vas a hospedar?» en seis idiomas (web de pruebas). | inicio, la zona de hospedaje: botones que laten, «Estoy en otro lugar» (solo las que admiten ir por su cuenta), excursiones apagadas hasta elegir, se recuerda,… | publicada beditours.com/hoy con el diseño nuevo (tarjeta grande con figuritas y botón coral, el resto en dos columnas).",
+  "cambios": "Web de pruebas, «?nuevo» olvida la zona guardada para ver la portada como cliente nuevo. | Inicio, la pregunta de la zona pasa a «¿Dónde te hospedas o te vas a hospedar?» en seis idiomas (web de pruebas). | inicio, la zona de hospedaje: botones que laten, «Estoy en otro lugar» (solo las que admiten ir por su cuenta), excursiones apagadas hasta elegir, se recuerda,…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"
