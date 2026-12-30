@@ -101,6 +101,12 @@
    const card=$$('.tour',doc).find(c=>$$('a[href]',c).some(a=>page(a.getAttribute('href'))===page(location.href)));
    if(!card)return null;go=salidasDe(card).go;
   }catch{return null}
+  // Las otras salidas de esta misma excursión. Si el cliente toca una, esa pasa a ser su zona.
+  document.addEventListener('click',e=>{const h=e.target.closest?.('a[href]')?.getAttribute('href');if(!h)return;
+   const v=['pc','bay','sd'].find(z=>go[z]&&page(go[z].href)===page(h)&&page(h)!==page(location.href));
+   if(v)try{localStorage.setItem('d-lugar',v);sessionStorage.removeItem('d-modo')}catch{}},true);
+  // Entró directo a otra salida (un enlace, un anuncio): se le lleva a la de su zona.
+  if(go[k]&&page(go[k].href)!==page(location.href)){const u=new URL(go[k].href,location.href);u.search=location.search;u.hash=location.hash;location.replace(u.href);return null}
   if(go[k])return linea();
   window.btSinRecogida=true;document.dispatchEvent(new Event('bt-zona'));
   const radio=v=>$('.bf-how input[value="'+v+'"]',document)||$('input[name="transport"][value="'+v+'"]',document);
