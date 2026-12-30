@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-30: en iPhone, el primer toque en «Continuar» del paso de datos ya no se pierde.
 - 2026-12-30 · Siete videos explicativos en YouTube y en su página (aprobados por el propietario): Saona VIP e Isla Catalina desde sus tres salidas y Samaná desde Punta Cana. Los de Saona VIP ya dicen «todos los días». Quedan siete en español para la noche del 31-dic.
 - 2026-12-30: el recorrido de botones sigue los cuatro pasos del diseño nuevo y puede correr como iPhone, Android o computadora (`prueba-equipos.yml`).
 - 2026-12-30: preparado (sin desplegar) el aviso por Telegram de un pago aprobado en PayPal sin terminar: `aprobado.ts`, migración y `tests/aprobado.mjs`; solo lee PayPal, nunca cobra.

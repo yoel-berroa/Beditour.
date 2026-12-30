@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T01:19:32-04:00
+- Fecha: 2026-12-30T02:06:53-04:00
 - Rama: main
-- Último commit base verificado: `3eebe3e501488fd48994b332e2c23760388d058d` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Siete videos explicativos en YouTube y en su página (aprobados por el propietario): Saona VIP e Isla Catalina desde sus tres salidas y Samaná desde Punta Cana. Los de Saona VIP ya dicen «todos los días». Quedan siete en español para la noche del 31-dic.
+- Último commit base verificado: `2a365c29cf9d7f959a87fdb016faba3fd6fb3581` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: en iPhone, el primer toque en «Continuar» del paso de datos ya no se pierde.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/INDICE.md, .devcore/METRICS.json
-- Avances anteriores: el recorrido de botones sigue los cuatro pasos del diseño nuevo y puede correr como iPhone, Android o computadora (`prueba-equipos.yml`). | preparado (sin desplegar) el aviso por Telegram de un pago aprobado en PayPal sin terminar: `aprobado.ts`, migración y `tests/aprobado.mjs`; solo lee PayPal, n… | tests/parque.py reserva por los pasos del diseño nuevo («Reservar» → Seguir). Solo pruebas.
+- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 258 más
+- Avances anteriores: Siete videos explicativos en YouTube y en su página (aprobados por el propietario): Saona VIP e Isla Catalina desde sus tres salidas y Samaná desde Punta Cana.… | el recorrido de botones sigue los cuatro pasos del diseño nuevo y puede correr como iPhone, Android o computadora (`prueba-equipos.yml`). | preparado (sin desplegar) el aviso por Telegram de un pago aprobado en PayPal sin terminar: `aprobado.ts`, migración y `tests/aprobado.mjs`; solo lee PayPal, n…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

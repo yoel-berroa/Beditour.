@@ -291,7 +291,9 @@
   let step=1,done=false;
   const total=$('#total',controls)||$('#sum');
   const amount=()=>(clean(total).match(/US\$[\d.,]+/)||[''])[0];
-  const paint=()=>{const a=amount();sumN.textContent=a;sum.style.visibility=a?'':'hidden';if(step===4){next.textContent=clean(submit);next.disabled=submit.disabled}else{next.textContent=W.seguir;next.disabled=false}};
+  // Solo se reescribe lo que cambia: en iPhone, cambiar el texto del botón en mitad de un toque hacía que se perdiera.
+  const write=(e,t)=>{if(e.textContent!==t)e.textContent=t};
+  const paint=()=>{const a=amount();write(sumN,a);sum.style.visibility=a?'':'hidden';if(step===4){write(next,clean(submit));next.disabled=submit.disabled}else{write(next,W.seguir);next.disabled=false}};
   const watch=new MutationObserver(paint);
   watch.observe(total,{childList:true,characterData:true,subtree:true});
   watch.observe(submit,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['disabled']});
