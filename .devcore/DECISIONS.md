@@ -73,6 +73,8 @@ Privadas incluyen (orden del propietario, 21/12/2026): transporte terrestre priv
 
 Recogida en barco y lancha privados (propietario, 30/12/2026): incluida en el precio desde cualquier lugar, sin extra. No anunciar suplemento de transporte en estas dos excursiones; sustituye para ellas el aviso de extra fuera de las cuatro zonas.
 
+Sin opción «Estoy o estaré en otro lugar» (propietario, 30/12/2026): se quitó del inicio, de las fichas y de la ventana de elegir zona, sin reemplazo. Sustituye las reglas anteriores sobre esa opción. Solo se ofrecen Punta Cana, Bayahíbe, Santo Domingo y Miches. «Coordinar mi recogida» queda únicamente cuando la zona elegida no tiene recogida para la excursión.
+
 ## Lancha privada: pago directo (22-dic-2026, propietario)
 
 Siempre hay lanchas, así que desde pasado mañana el cliente paga el 40 % sin pedir disponibilidad. Para el día siguiente se mantiene la aprobación manual. El barco privado sigue siempre con aprobación.

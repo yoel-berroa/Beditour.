@@ -236,6 +236,5 @@
   routes[OWN]={own:true,zone:'Va por su cuenta',meeting:'Cabeza de Toro, Punta Cana',starts:{1:'09:30',3:'11:30',5:'14:45'},slots:{1:['08:30'],3:['10:30'],5:['13:10']}};
   $('fields').disabled=false;showHotel();
   // Si en la portada eligió ir por su cuenta, ya viene marcado.
-  try{const own=origins.find(o=>o.value==='own');if(own&&sessionStorage.getItem('d-propio'))own.click();}catch{}
  }).catch(()=>{$('error').textContent=again});
 })();

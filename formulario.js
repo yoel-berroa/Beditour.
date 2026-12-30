@@ -41,13 +41,10 @@
  const dock = /catalina/.test(location.pathname) ? 'La Romana' : 'Bayahíbe';
  for (const i of [3, 6]) w[i] = w[i].replace(/al muelle|the pier|le quai|ao cais|(il|al) molo|zum Anleger/, m => ({ 'al muelle': 'al muelle de ' + dock, 'the pier': 'the ' + dock + ' pier', 'le quai': 'le quai de ' + dock, 'ao cais': 'ao cais de ' + dock, 'il molo': 'il molo di ' + dock, 'al molo': 'al molo di ' + dock, 'zum Anleger': 'zum Anleger in ' + dock })[m]);
  const radios = [];
- // Se hospeda en otro lugar: reserva sin pagar y coordinamos la recogida. Solo saliendo desde Punta Cana.
- const away = ({"es":["Estoy en otro lugar: coordinar mi recogida","Escribe arriba dónde te hospedas. Te damos por WhatsApp el precio del traslado, si lo hay, y la hora. No pagas nada hasta entonces."],"en":["I am staying elsewhere: arrange my pickup","Write above where you are staying. We will send you the transfer price, if any, and the time on WhatsApp. You pay nothing until then."],"fr":["Je loge ailleurs : organiser ma prise en charge","Indiquez ci-dessus où vous logez. Nous vous enverrons par WhatsApp le prix du transfert, s’il y en a un, et l’heure. Vous ne payez rien avant."],"pt":["Estou em outro lugar: combinar meu transporte","Escreva acima onde você está hospedado. Enviaremos pelo WhatsApp o preço do traslado, se houver, e o horário. Você não paga nada até lá."],"it":["Alloggio altrove: organizzare il mio trasferimento","Scrivi sopra dove alloggi. Ti invieremo su WhatsApp il prezzo del trasferimento, se previsto, e l’orario. Fino ad allora non paghi nulla."],"de":["Ich wohne woanders: Abholung vereinbaren","Geben Sie oben an, wo Sie wohnen. Preis für den Transfer, falls einer anfällt, und Uhrzeit schicken wir per WhatsApp. Bis dahin zahlen Sie nichts."]})[document.documentElement.lang];
+ // Zona sin recogida: reserva sin pagar y coordinamos la recogida. Solo saliendo desde Punta Cana.
+ const away = ({"es":["Coordinar mi recogida","Escribe arriba dónde te hospedas. Te damos por WhatsApp el precio del traslado, si lo hay, y la hora. No pagas nada hasta entonces."],"en":["Arrange my pickup","Write above where you are staying. We will send you the transfer price, if any, and the time on WhatsApp. You pay nothing until then."],"fr":["Organiser ma prise en charge","Indiquez ci-dessus où vous logez. Nous vous enverrons par WhatsApp le prix du transfert, s’il y en a un, et l’heure. Vous ne payez rien avant."],"pt":["Combinar minha busca","Escreva acima onde você está hospedado. Enviaremos pelo WhatsApp o preço do traslado, se houver, e o horário. Você não paga nada até lá."],"it":["Organizzare il mio prelievo","Scrivi sopra dove alloggi. Ti invieremo su WhatsApp il prezzo del trasferimento, se previsto, e l’orario. Fino ad allora non paghi nulla."],"de":["Abholung vereinbaren","Geben Sie oben an, wo Sie wohnen. Preis für den Transfer, falls einer anfällt, und Uhrzeit schicken wir per WhatsApp. Bis dahin zahlen Sie nichts."]})[document.documentElement.lang];
  let elsewhere = false;
  const from = document.getElementById('origin');
- // Si en el inicio eligió una zona, ya sabemos dónde está: solo se ofrece a quien eligió «otro lugar» o no eligió.
- let zone=null;try{zone=localStorage.getItem('d-lugar')||sessionStorage.getItem('d-lugar')}catch{}
- const known = !!zone && zone !== 'otro';
  window.btAway = () => !own.checked && (elsewhere && (!from || from.value === 'Punta Cana') || !!window.beditoursFree?.());
  const question = (name, title) => {
   const box = document.createElement('fieldset');
@@ -89,7 +86,7 @@
  const sync = () => {
   const alone = own.checked;
   radios.forEach(r => { r.checked = r.value === (alone ? 'own' : elsewhere ? 'away' : 'pickup'); });
-  const offered = (!known || window.btSinRecogida) && (!from || from.value === 'Punta Cana');
+  const offered = !!window.btSinRecogida && (!from || from.value === 'Punta Cana');
   radios.forEach(r => { if (r.value === 'away') r.parentNode.hidden = !offered; if (!offered && r.value === 'pickup' && elsewhere && !alone) r.checked = true; });
   later.hidden = alone || !elsewhere || !offered;
   document.querySelector('input[name="transport"][value="' + (alone ? 'own' : 'pickup') + '"]').checked = true;
@@ -107,7 +104,6 @@
  };
  const cash = document.querySelector('input[name="payment_method"][value="cash"]')?.closest('label')?.querySelector('small'), usual = cash?.textContent;
  const paying = ({"es": "Paga el día de la excursión, en el punto de encuentro.", "en": "Pay on the day of the excursion, at the meeting point.", "fr": "Payez le jour de l’excursion, au point de rendez-vous.", "pt": "Pague no dia do passeio, no ponto de encontro.", "it": "Paga il giorno dell’escursione, al punto di incontro.", "de": "Zahlen Sie am Tag des Ausflugs am Treffpunkt."})[document.documentElement.lang];
- try { if (sessionStorage.getItem('d-propio')) own.checked = true; } catch {}
  own.addEventListener('change', sync);
  from?.addEventListener('change', sync);
  document.addEventListener('bt-zona', sync);

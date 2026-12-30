@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T19:07:01-04:00
+- Fecha: 2026-12-30T19:13:08-04:00
 - Rama: main
-- Último commit base verificado: `25823b8571240aa2e0e8d413ae796c9f62a8f222` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: barco y lancha privados anuncian recogida incluida en el precio desde cualquier lugar, sin extra (orden del propietario).
+- Último commit base verificado: `295495577b26bd9463531d43c64ff3b9f294df4b` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: se quitó la opción «Estoy o estaré en otro lugar» del inicio, fichas, ventana de zona y formularios (orden del propietario).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, … y 271 más
-- Avances anteriores: Corrección de redacción en español: aviso de punto de encuentro y hora, «bufé», datos de salida en guías y frases confusas. | Al corregir el hotel se quitan el aviso anterior de abajo y la nota de cambio de salida. | Hotel de la lista o «no está en la lista» (recogida por coordinar, sin pagar); hotel de otra salida no deja enviar y lleva a la salida correcta con los datos p…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, assets/i18n/de/delfines.js, assets/i18n/de/reservar.js, assets/i18n/en/delfines.js, assets/i18n/en/reservar.js, assets/i18n/fr/delfines.js, assets/i18n/fr/reservar.js, assets/i18n/it/delfines.js, assets/i18n/it/reservar.js, assets/i18n/pt/delfines.js, assets/i18n/pt/reservar.js, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, … y 284 más
+- Avances anteriores: barco y lancha privados anuncian recogida incluida en el precio desde cualquier lugar, sin extra (orden del propietario). | Corrección de redacción en español: aviso de punto de encuentro y hora, «bufé», datos de salida en guías y frases confusas. | Al corregir el hotel se quitan el aviso anterior de abajo y la nota de cambio de salida.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

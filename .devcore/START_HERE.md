@@ -2,16 +2,16 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-30T19:07:01-04:00
-- Último avance: barco y lancha privados anuncian recogida incluida en el precio desde cualquier lugar, sin extra (orden del propietario).
+- Memoria: 2026-12-30T19:13:08-04:00
+- Último avance: se quitó la opción «Estoy o estaré en otro lugar» del inicio, fichas, ventana de zona y formularios (orden del propietario).
 - Avances anteriores (detalle en CHANGELOG.md):
+  - 2026-12-30 · barco y lancha privados anuncian recogida incluida en el precio desde cualquier lugar, sin extra (orden del p…
   - 2026-12-30 · Corrección de redacción en español: aviso de punto de encuentro y hora, «bufé», datos de salida en guías y fr…
   - 2026-12-30 · Al corregir el hotel se quitan el aviso anterior de abajo y la nota de cambio de salida.
   - 2026-12-30 · Hotel de la lista o «no está en la lista» (recogida por coordinar, sin pagar); hotel de otra salida no deja e…
   - 2026-12-30 · quien elige otro lugar ve «…, tú eliges cómo llegar» y el punto de salida (muelle de Bayahíbe o La Romana; je…
   - 2026-12-30 · delfines, se quita la hora de inicio del programa de correos, WhatsApp, Telegram, preguntas frecuentes y pane…
-  - 2026-12-30 · delfines, quien va por su cuenta ve solo la hora de llegada al parque en el formulario (sin la hora en que em…
-- Base Git comprobada: `25823b8571240aa2e0e8d413ae796c9f62a8f222` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `295495577b26bd9463531d43c64ff3b9f294df4b` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.
