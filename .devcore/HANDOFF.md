@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T12:58:38-04:00
+- Fecha: 2026-12-30T13:11:28-04:00
 - Rama: main
-- Último commit base verificado: `bb0e4df4875eb4d56eec4aa8ad01c56a6b171e4a` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `8fe923323915d5651d718db7c9cbd7a1a2b88db0` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: la consulta de fechas (saona-availability) acepta la web de pruebas; antes el calendario no dejaba elegir día allí.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 264 más
+- Archivos modificados: .devcore/CHANGELOG.md
 - Avances anteriores: Guía del día publicada desde la cola: Barco privado en Punta Cana: ¿lancha, barco o catamarán? (/guia-barco-privado-en-punta-cana). Búsqueda elegida: private c… | la guía del día no salió porque faltaba beautifulsoup4 en el programa (figuras.py). Herramientas en scripts/requirements-web.txt y comprobación nueva comprobar… | «Estoy en otro lugar» del formulario no sale a quien ya eligió una zona en el inicio. Recogida por coordinar publicada.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
