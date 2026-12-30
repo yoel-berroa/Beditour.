@@ -1,9 +1,9 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T10:17:49-04:00",
+  "updated_at": "2026-12-30T10:20:00-04:00",
   "rama": "main",
-  "baseline_commit": "65c1e1e9c5d695e3859ac0d2ae6ea5fcfdc2c317",
-  "ultimo_avance": "inicio, la zona de hospedaje: botones que laten, «Estoy en otro lugar» (solo las que admiten ir por su cuenta), excursiones apagadas hasta elegir, se recuerda, preguntita «¿Desde dónde sales?» al tocar sin elegir y aviso si no recoge en esa zona; en la web de pruebas.",
+  "baseline_commit": "c0f692559e9cb89b9fdc51fc1e18a66601f1a9ed",
+  "ultimo_avance": "Inicio, la pregunta de la zona pasa a «¿Dónde te hospedas o te vas a hospedar?» en seis idiomas (web de pruebas).",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
     "barco-privado.html",
@@ -20,9 +20,9 @@
     "de/delfines-funtastic-punta-cana.html",
     "de/delfines-punta-cana.html",
     "de/delfines-royal-excellence-punta-cana.html",
-    "… y 258 más"
+    "… y 257 más"
   ],
-  "cambios": "publicada beditours.com/hoy con el diseño nuevo (tarjeta grande con figuritas y botón coral, el resto en dos columnas). | privadas, «Pagar el resto» por pasos (cuándo, cómo y confirmar), pago combinado efectivo + en línea y mensaje de WhatsApp propio desde esa pantalla. | (rama saldo-mixto, sin activar) el resto de una privada puede pagarse parte en efectivo y parte en línea; falta probar la migración en la base.",
+  "cambios": "inicio, la zona de hospedaje: botones que laten, «Estoy en otro lugar» (solo las que admiten ir por su cuenta), excursiones apagadas hasta elegir, se recuerda,… | publicada beditours.com/hoy con el diseño nuevo (tarjeta grande con figuritas y botón coral, el resto en dos columnas). | privadas, «Pagar el resto» por pasos (cuándo, cómo y confirmar), pago combinado efectivo + en línea y mensaje de WhatsApp propio desde esa pantalla.",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"
