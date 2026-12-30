@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-29 · Rama `pruebas` (orden del propietario): los videos del carrusel (Saona y Saona VIP) se ven arriba en grande, como las fotos.
 - 2026-12-29 · Rama `pruebas` (orden del propietario): «Embarque en Bayahíbe» también lleva el faro; el muelle queda para los demás embarques.
 - 2026-12-29 · Rama `pruebas` (orden del propietario): tarjeta de reseñas del inicio (una corta que rota) y ventana con las 11 elegidas, «Reservar ahora» y enlace a Google Maps en pestaña nueva. La nota de Google va en `NOTA` de `diseno.js` y no se enseña hasta que el propietario dé la real.
 - 2026-12-29 · Rama `pruebas` (orden del propietario): guías por dentro (índice, figuritas, tablas en tarjetas, preguntas plegadas y buscador), barra inferior en el teléfono con WhatsApp dentro, pie nuevo, reseñas, fotos del carrusel completas y con vuelta a la portada, y sin desbordes de 320 a 1280 px. `scripts/figuras.py` también cubre las guías.

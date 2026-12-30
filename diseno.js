@@ -379,6 +379,12 @@
     strip.classList.add('d-tira');strip.tabIndex=0;strip.setAttribute('aria-label',W.foto);
     wrap.append(strip,prev,next);cover.after(wrap);
     if(dolphin)$$('.story>.arrows',main).forEach(e=>e.hidden=true);else if(old)old.hidden=true;
+    // Un video sale en la tira como su foto con el botón de reproducir; al tocarlo se ve arriba, en grande.
+    const films=new Map();let film=null;
+    const cut=()=>{if(film){film.pause();film.remove();film=null}cover.classList.remove('d-video')};
+    [...strip.children].forEach(f=>{const v=$('video',f);if(!v)return;
+     const i=new Image();i.src=v.getAttribute('poster');i.alt=v.getAttribute('aria-label')||'';i.loading='lazy';v.replaceWith(i);v.className='';films.set(f,v);
+     f.classList.add('d-film');f.tabIndex=0;f.setAttribute('role','button');f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();i.click()}})});
     // Tocar una foto la pone grande en la portada, sin salir de la página.
     strip.addEventListener('click',e=>{
      const small=$('img',e.target.closest('.d-tira>*')||document.createElement('i')),big=$('img',cover);
@@ -386,8 +392,9 @@
      e.preventDefault();e.stopPropagation();
      // La portada original vuelve a la tira, para poder regresar a ella.
      if(first0&&!first0.isConnected){strip.prepend(first0);strip.scrollLeft+=first0.offsetWidth+parseFloat(getComputedStyle(strip).columnGap||0)}
-     big.removeAttribute('srcset');const set=small.getAttribute('srcset');if(set)big.setAttribute('srcset',set);
-     big.src=small.getAttribute('src');big.alt=small.alt;cover.classList.add('d-completa');cover.style.setProperty('--foto','url("'+new URL(set?set.split(' ')[0]:small.getAttribute('src'),document.baseURI).href+'")');const link=$('a[href]',cover),to=small.closest('a[href]');if(link&&to)link.href=to.href;
+     cut();const now=films.get(small.closest('.d-tira>*'));
+     if(now){film=now;cover.append(now);cover.classList.add('d-video');now.play()?.catch(()=>{})}
+     else big.removeAttribute('srcset');const set=small.getAttribute('srcset');if(!now){if(set)big.setAttribute('srcset',set);big.src=small.getAttribute('src');big.alt=small.alt}cover.classList.add('d-completa');cover.style.setProperty('--foto','url("'+new URL(set?set.split(' ')[0]:small.getAttribute('src'),document.baseURI).href+'")');const link=$('a[href]',cover),to=small.closest('a[href]');if(link&&to)link.href=to.href;
      $$('.d-vista',strip).forEach(x=>x.classList.remove('d-vista'));small.closest('.d-tira>*').classList.add('d-vista');
      if(cover.getBoundingClientRect().top<60)cover.scrollIntoView({block:'start'});
     },true);

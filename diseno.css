@@ -481,3 +481,11 @@ html.d-lee{overflow:hidden}
 .d .d-r-pie{display:grid;gap:4px;padding:12px 20px calc(8px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid var(--linea)}
 .d .d-r-pie a{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--verde);font-size:14.5px;font-weight:650;text-underline-offset:3px}
 @media(max-width:640px){.d .d-r-ventana{margin:auto 0 0;width:100vw;height:90dvh;border-radius:24px 24px 0 0}}
+
+/* Video del carrusel: en la tira, su foto con el botón de reproducir; arriba, el video completo */
+.d .d-tira>.d-film{position:relative;cursor:pointer}
+.d .d-tira>.d-film::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;background:var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.500l9 5.500-9 5.500z' fill='%230d2b2f'/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 2px 10px rgba(6,38,42,.4)}
+.d .d-tira>.d-film:focus-visible{outline:3px solid #168c82;outline-offset:-3px}
+.d figure.d-video>:not(video){display:none!important}
+.d figure.d-video>video{position:relative;display:block;width:100%!important;height:440px!important;max-width:none;max-height:none!important;margin:0!important;object-fit:contain;background:none;border-radius:0!important}
+@media(max-width:760px){.d figure.d-video>video{height:66.7vw!important}}
