@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T10:48:13-04:00
+- Fecha: 2026-12-30T10:53:46-04:00
 - Rama: main
-- Último commit base verificado: `7780adb67319cfdc170d8590457dbffc2c5aa38a` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Inicio, «Estoy en otro lugar» muestra todas las excursiones y ofrece cuadrar la recogida por WhatsApp (web de pruebas).
+- Último commit base verificado: `f7b0aa21a19672a386a9897f69292efaa99ae536` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Inicio, en «otro lugar» lancha y barco privados abren directo porque incluyen recogida en cualquier hotel (web de pruebas).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 258 más
-- Avances anteriores: Inicio, «Empieza aquí» pasa a texto suave, separado y con flecha hacia las zonas (web de pruebas). | Inicio, destello que cruza las cuatro zonas mientras no se ha elegido (web de pruebas). | Web de pruebas, «?nuevo» olvida la zona guardada para ver la portada como cliente nuevo.
+- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 257 más
+- Avances anteriores: Inicio, «Estoy en otro lugar» muestra todas las excursiones y ofrece cuadrar la recogida por WhatsApp (web de pruebas). | Inicio, «Empieza aquí» pasa a texto suave, separado y con flecha hacia las zonas (web de pruebas). | Inicio, destello que cruza las cuatro zonas mientras no se ha elegido (web de pruebas).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

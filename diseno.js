@@ -49,8 +49,8 @@
    if(at('desde-bayahibe'))go.bay=at('desde-bayahibe');
    if(at('desde-santo-domingo'))go.sd=at('desde-santo-domingo');
    if(boat)go.bay=go.sd=main;
-   // Quien está en otro sitio ve todas; en las que no admiten ir por su cuenta, primero cuadra la recogida por WhatsApp.
-   go.otro=main;const own=/\/(isla-saona|saona-vip-4-playas|isla-catalina|buggy|delfines-[a-z-]+)(\.html)?$/.test(main.href);
+   // Quien está en otro sitio ve todas; en las que no admiten ir por su cuenta (salvo lancha y barco privados, que ya recogen en cualquier hotel), primero cuadra la recogida por WhatsApp.
+   go.otro=main;const own=boat||/\/(isla-saona|saona-vip-4-playas|isla-catalina|buggy|delfines-[a-z-]+)(\.html)?$/.test(main.href);
    if(card.dataset.bay)go.bay={href:main.href,price:card.dataset.bay};
    const price=$('.tour-price strong',card),link=make('a','d-card-link',W.ver);
    const foot=make('div','d-card-pie');foot.append($('.tour-price',card),link);$('.info',card).append(foot);$('.sal-card',card)?.prepend(figure('calendario'));
