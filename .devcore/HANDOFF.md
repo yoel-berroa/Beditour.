@@ -1,8 +1,8 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T09:45:03-04:00
+- Fecha: 2026-12-30T09:41:27-04:00
 - Rama: main
-- Último commit base verificado: `31efeb5131320d3c53662bb6b3a368e23453da5d` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: beditours.com/hoy con el diseño nuevo (tarjeta grande con figuritas y botón coral, el resto en dos columnas y «Ver todas» las abre ahí mismo); en la web de pruebas.
+- Último commit base verificado: `726e29fdb7de092dc32d7d09ec02410bcf4473c2` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: beditours.com/hoy con el diseño nuevo (tarjeta grande con figuritas y botón coral, el resto en dos columnas); en la web de pruebas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
 - Archivos modificados: .devcore/CHANGELOG.md, hoy.html, hoy.js

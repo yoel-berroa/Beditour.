@@ -2,8 +2,8 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-30T09:45:03-04:00
-- Último avance: beditours.com/hoy con el diseño nuevo (tarjeta grande con figuritas y botón coral, el resto en dos columnas y «Ver todas» las abre ahí mismo); en la web de pruebas.
+- Memoria: 2026-12-30T09:41:27-04:00
+- Último avance: beditours.com/hoy con el diseño nuevo (tarjeta grande con figuritas y botón coral, el resto en dos columnas); en la web de pruebas.
 - Avances anteriores (detalle en CHANGELOG.md):
   - 2026-12-30 · privadas, «Pagar el resto» por pasos (cuándo, cómo y confirmar), pago combinado efectivo + en línea y mensaje…
   - 2026-12-30 · (rama saldo-mixto, sin activar) el resto de una privada puede pagarse parte en efectivo y parte en línea; fal…
@@ -11,7 +11,7 @@ Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español 
   - 2026-12-30 · el recibo del abono del 40 % trae el botón «Pagar el resto» con el enlace directo.
   - 2026-12-30 · «Enviarle cuánto paga» en privadas: dice el resto y, si no eligió cómo pagarlo, se lo pregunta (efectivo o ta…
   - 2026-12-30 · botón «Enviarle cuánto paga» en la ficha del bot: mensaje en el idioma del cliente para mandarlo por WhatsApp.
-- Base Git comprobada: `31efeb5131320d3c53662bb6b3a368e23453da5d` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `726e29fdb7de092dc32d7d09ec02410bcf4473c2` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.
