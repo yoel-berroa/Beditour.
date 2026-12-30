@@ -35,4 +35,9 @@ const ph=[{id:dia[0].guide,kind:"selfie",taken:done.confirmed,sha:"a".repeat(64)
 const txt=Buffer.from(pdf).toString("latin1"),kids=txt.match(/\/Kids \[([^\]]*)\]/)[1].match(/\d+ 0 R/g);assert(kids.length===Number(txt.match(/\/Count (\d+)/)[1])&&(txt.match(/DCTDecode/g)||[]).length===2);
 if(process.env.PDF)writeFileSync(process.env.PDF,pdf);
 assert(proof({...p,photos:ph}).includes("SELFIE DEL CLIENTE")&&proof(p).includes("Sin fotos de asistencia"));
+// En efectivo solo hay check-in: ni selfie ni foto del guía.
+{const e={...dia[0],photos:false,selfie:null,group:null},o={...dia[1],photos:true};
+assert(steps(e).includes("Check-in")&&steps(e).includes("no hacen falta fotos")&&!steps(e).includes("Selfie"));
+const m=JSON.stringify(status(x.date,[e]));assert(!m.includes("Al guía")&&!m.includes("FALTA LA FOTO")&&m.includes("Todos pagan en efectivo"));
+const m2=JSON.stringify(status(x.date,[e,o]));assert(m2.includes("Selfies: 0 de 1")||m2.includes("Selfies: 1 de 1"));}
 console.log("Verificación: seis idiomas, WhatsApp con permiso, conteos, avisos y prueba OK");

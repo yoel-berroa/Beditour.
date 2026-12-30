@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T19:32:34-04:00
+- Fecha: 2026-12-29T20:18:15-04:00
 - Rama: main
-- Último commit base verificado: `f6b9090164655fc6ceec2b4239bdb2edbaaf0cd2` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Rama `pruebas` (orden del propietario): guías con tarjeta propia (foto, tema, figurita y botón), filtro por tema en `/guias` y las tres del inicio con foto. Una guía nueva toma el diseño sola (`GUIA` en `diseno.js`).
+- Último commit base verificado: `775b1418945e606e11f1ad66e04b2f69dcb24d44` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Rama `pruebas` (orden del propietario): guías por dentro (índice, figuritas, tablas en tarjetas, preguntas plegadas y buscador), barra inferior en el teléfono con WhatsApp dentro, pie nuevo, reseñas, fotos del carrusel completas y con vuelta a la portada, y sin desbordes de 320 a 1280 px. `scripts/figuras.py` también cubre las guías.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 258 más
-- Avances anteriores: Rama `pruebas` (orden del propietario): la figurita de Bayahíbe es su faro, en el inicio y en la reserva. Falta confirmar los colores. | Rama `pruebas` (orden del propietario): figurita y texto juntos en itinerario, listas, precios, reserva y preguntas; `scripts/figuras.py` une cada texto en esp… | Rama `pruebas` (órdenes del propietario): tarjetas del inicio con el tamaño de la web real; figuritas propias (`figuras.svg`) de lo que incluye cada excursión…
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/verificacion.ts, supabase/migrations/20261230001500_beditours_recogida_hotel_y_fotos_en_linea.sql, tests/verificacion.mjs
+- Avances anteriores: Rama `pruebas` (orden del propietario): guías con tarjeta propia (foto, tema, figurita y botón), filtro por tema en `/guias` y las tres del inicio con foto. Un… | Rama `pruebas` (orden del propietario): la figurita de Bayahíbe es su faro, en el inicio y en la reserva. Falta confirmar los colores. | Rama `pruebas` (orden del propietario): figurita y texto juntos en itinerario, listas, precios, reserva y preguntas; `scripts/figuras.py` une cada texto en esp…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
