@@ -29,6 +29,8 @@
   const a=el('a');a.className='t'+(grande?' g':'')+(x.foto?'':' sola');a.href=ruta(x.ruta)+marca;
   if(x.foto){const i=el('img');i.src=x.foto;i.alt=x.alt||'';i.decoding='async';if(!grande)i.loading='lazy';a.append(i)}
   const s=el('span');s.append(el('b',x.nombre));
+  // Las figuritas de lo que incluye, las mismas del inicio; solo en la tarjeta grande.
+  if(grande&&x.figs?.length){const f=el('span');f.className='figs';f.append(...x.figs.map(([k,t])=>{const c=el('span'),n='http://www.w3.org/2000/svg',v=document.createElementNS(n,'svg'),u=document.createElementNS(n,'use');c.title=t;v.setAttribute('viewBox','0 0 48 48');v.setAttribute('role','img');v.setAttribute('aria-label',t);u.setAttribute('href','/figuras.svg?v=4#'+k);v.append(u);c.append(v);return c}));s.append(f)}
   if(x.dias)s.append(el('small',x.dias));
   if(x.precio)s.append(el('i',x.precio));
   if(grande)s.append(el('em',x.guia?T[L][6]:T[L][5]));
@@ -39,7 +41,7 @@
   const m={};
   for(const c of doc.querySelectorAll('article.tour')){
    const img=c.querySelector('img'),chica=(img?.getAttribute('srcset')||'').match(/(\S+-700\.webp)\s/)?.[1];
-   const base={nombre:c.querySelector('h3')?.textContent.trim()||'',dias:c.querySelector('.sal-card b')?.textContent.trim()||'',precio:precio(c),foto:local(chica?(chica.startsWith('/')?chica:'/'+chica):img?.getAttribute('src')&&'/'+img.getAttribute('src').replace(/^\//,'')),alt:img?.alt};
+   const base={nombre:c.querySelector('h3')?.textContent.trim()||'',dias:c.querySelector('.sal-card b')?.textContent.trim()||'',precio:precio(c),foto:local(chica?(chica.startsWith('/')?chica:'/'+chica):img?.getAttribute('src')&&'/'+img.getAttribute('src').replace(/^\//,'')),alt:img?.alt,figs:[...c.querySelectorAll('.d-figs li[data-f]')].map(li=>[li.dataset.f,li.textContent.trim()]).filter(([k])=>/^[a-z0-9-]+$/i.test(k))};
    if(base.nombre)for(const a of c.querySelectorAll('a[href]')){const r=sinIdioma(a.getAttribute('href'));if(!m[r])m[r]={...base,ruta:r}}
   }
   return m;
@@ -55,7 +57,9 @@
   $('wa').href='https://wa.me/18299772410?text='+encodeURIComponent(saluda+GEN[L]);
   for(const b of $('idiomas').children)b.setAttribute('aria-pressed',String(b.dataset.l===L));
   const [inicio,visto]=await Promise.all([leer(ruta('/')).then(catalogo).catch(()=>null),
-   fetch('https://hgiiutdstgqdorvdoyww.supabase.co/functions/v1/hoy',{credentials:'omit',signal:AbortSignal.timeout(6000)}).then(r=>r.ok?r.json():[]).catch(()=>[])]);
+   fetch('https://hgiiutdstgqdorvdoyww.supabase.co/functions/v1/hoy',{credentials:'omit',signal:AbortSignal.timeout(6000)}).then(r=>r.ok?r.json():[]).catch(()=>
+    // La web de pruebas no puede leer lo publicado hoy: enseña Saona de ejemplo para ver el diseño.
+    location.hostname.startsWith('beditours-pruebas.')?[{ruta:'/isla-saona'}]:[])]);
   if(n!==turno)return;
   const vistas=(await Promise.all((Array.isArray(visto)?visto:[]).filter(x=>/^\/[a-z0-9-]+$/.test(x?.ruta)).slice(0,3).map(async x=>inicio?.[x.ruta]||await otra(x.ruta).catch(()=>null)))).filter(Boolean);
   if(n!==turno)return;

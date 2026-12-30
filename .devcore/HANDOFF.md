@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T09:26:26-04:00
+- Fecha: 2026-12-30T09:41:27-04:00
 - Rama: main
-- Último commit base verificado: `bc24ae243dc61ec38300297e8fafd931264065b8` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: privadas, «Pagar el resto» por pasos (cuándo, cómo y confirmar), pago combinado efectivo + en línea y mensaje de WhatsApp propio desde esa pantalla.
+- Último commit base verificado: `726e29fdb7de092dc32d7d09ec02410bcf4473c2` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: beditours.com/hoy con el diseño nuevo (tarjeta grande con figuritas y botón coral, el resto en dos columnas); en la web de pruebas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md
-- Avances anteriores: (rama saldo-mixto, sin activar) el resto de una privada puede pagarse parte en efectivo y parte en línea; falta probar la migración en la base. | el WhatsApp de «cuánto paga» lleva el enlace del resto también si eligió efectivo. | el recibo del abono del 40 % trae el botón «Pagar el resto» con el enlace directo.
+- Archivos modificados: .devcore/CHANGELOG.md, hoy.html, hoy.js
+- Avances anteriores: privadas, «Pagar el resto» por pasos (cuándo, cómo y confirmar), pago combinado efectivo + en línea y mensaje de WhatsApp propio desde esa pantalla. | (rama saldo-mixto, sin activar) el resto de una privada puede pagarse parte en efectivo y parte en línea; falta probar la migración en la base. | el WhatsApp de «cuánto paga» lleva el enlace del resto también si eligió efectivo.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
