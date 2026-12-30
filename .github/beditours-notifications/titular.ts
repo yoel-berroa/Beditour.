@@ -1,3 +1,4 @@
+import {INI,FIN,titulo,parrafos,boton,aire} from "./carta.ts";
 import {day} from "./fecha.ts";
 import {parkName} from "./parque.ts";
 // Pago sospechoso: aviso al titular del negocio, petición de identidad al cliente y resultado.
@@ -52,19 +53,19 @@ const T={
 const borrowed=x=>(x.reasons||[]).some(r=>["friend","family","partner","other"].includes(r));
 const lang=x=>Object.hasOwn(T,x.lang||"")?x.lang:"es";
 const words=x=>T[lang(x)][x.kind==="id_request"||x.kind==="id_hold"?(borrowed(x)?"friend":x.need_photo===false?"agree":x.held?"request":"request0"):x.kind]||T[lang(x)].payer_ok;
-const body=x=>words(x)[1].replace(/\{([nru])\}/g,(_,k)=>k==="n"?clean(x.customer,80):k==="r"?x.reference:when(x.until,lang(x)));
+const body=x=>aire(words(x)[1]).replace(/\{([nru])\}/g,(_,k)=>k==="n"?clean(x.customer,80):k==="r"?x.reference:when(x.until,lang(x)));
 export const identityLink=x=>site+"/verificar?l="+lang(x)+"#"+x.token;
 const link=x=>x.kind==="id_request"||x.kind==="id_hold"?identityLink(x):site+(lang(x)==="es"?"":"/"+lang(x))+"/pago#"+x.link;
 const wa=(x,text)=>{const d=String(x.phone||"").replace(/\D/g,"");return x.consent&&d.length>=8&&d.length<=15?"https://wa.me/"+d+(text?"?text="+encodeURIComponent(text):""):null};
 // Pago rechazado o vencido: el titular lo envía desde su WhatsApp.
 const boats={"Jet ski en Cañitas":{es:"Jet ski en Cañitas",en:"Jet ski in Cañitas",fr:"Jet ski à Cañitas",pt:"Jet ski em Cañitas",it:"Moto d’acqua a Cañitas",de:"Jetski in Cañitas"},"Lancha privada":{en:"Private speedboat",fr:"Bateau rapide privé",pt:"Lancha privativa",it:"Motoscafo privato",de:"Privates Schnellboot"},"Barco privado":{en:"Private boat",fr:"Bateau privé",pt:"Barco privativo",it:"Barca privata",de:"Privates Boot"},"Delfines en Punta Cana":{es:"Dolphin Explorer",en:"Dolphin Explorer",fr:"Dolphin Explorer",pt:"Dolphin Explorer",it:"Dolphin Explorer",de:"Dolphin Explorer"}};
 const refused={"es": "Hola, {n}. Te escribimos de Beditours. No pudimos verificar el pago de la reserva {r} ({t}, {d}). No se te cobró; si había dinero retenido, se te devuelve y tu banco puede tardar unos días en mostrarlo. Sin un pago verificado no se puede hacer la excursión. Si necesitas ayuda, respóndenos por aquí.", "en": "Hi {n}, this is Beditours. We could not verify the payment for booking {r} ({t}, {d}). You were not charged; any money on hold is returned to you, and your bank may take a few days to show it. The excursion cannot take place without a verified payment. If you need help, just reply here.", "fr": "Bonjour {n}, ici Beditours. Nous n’avons pas pu vérifier le paiement de la réservation {r} ({t}, {d}). Rien n’a été débité ; toute somme bloquée vous est restituée et votre banque peut mettre quelques jours à l’afficher. Sans paiement vérifié, l’excursion ne peut pas avoir lieu. Si besoin, répondez-nous ici.", "pt": "Olá, {n}. Aqui é a Beditours. Não conseguimos verificar o pagamento da reserva {r} ({t}, {d}). Nada foi cobrado; se havia dinheiro retido, ele é devolvido e o banco pode levar alguns dias para mostrar. Sem um pagamento verificado, o passeio não pode ser feito. Se precisar de ajuda, responda por aqui.", "it": "Ciao {n}, siamo Beditours. Non abbiamo potuto verificare il pagamento della prenotazione {r} ({t}, {d}). Non ti è stato addebitato nulla; l’eventuale denaro bloccato ti viene restituito e la banca può impiegare qualche giorno a mostrarlo. Senza un pagamento verificato l’escursione non si può fare. Se hai bisogno, rispondici qui.", "de": "Hallo {n}, hier ist Beditours. Wir konnten die Zahlung für die Buchung {r} ({t}, {d}) nicht bestätigen. Es wurde nichts abgebucht; zurückgehaltenes Geld erhalten Sie zurück, die Anzeige bei Ihrer Bank kann einige Tage dauern. Ohne bestätigte Zahlung kann der Ausflug nicht stattfinden. Bei Fragen antworten Sie einfach hier."};
-export const refusedWhatsapp=x=>wa(x,refused[lang(x)].replace(/\{([nrtd])\}/g,(_,k)=>({n:clean(x.customer,80),r:x.reference,t:(parkName(x.tour,lang(x))||boats[x.tour]?.[lang(x)])||clean(x.tour),d:day(x.date,lang(x))})[k]));
-export const payerWhatsapp=x=>wa(x,body(x)+"\n"+link(x));
+export const refusedWhatsapp=x=>wa(x,aire(refused[lang(x)]).replace(/\{([nrtd])\}/g,(_,k)=>({n:clean(x.customer,80),r:x.reference,t:(parkName(x.tour,lang(x))||boats[x.tour]?.[lang(x)])||clean(x.tour),d:day(x.date,lang(x))})[k]));
+export const payerWhatsapp=x=>wa(x,body(x)+"\n\n👉 "+link(x));
 export function payerMail(x,from){
  const w=words(x);
  return {from,to:[x.email],subject:"Beditours · "+w[0]+" · "+x.reference,text:[w[0],body(x),link(x)].join("\n\n"),
-  html:'<div style="font:16px/1.5 Arial,sans-serif;color:#143c42;max-width:560px;margin:auto"><h2>Beditours</h2><h3>'+esc(w[0])+"</h3><p>"+esc(body(x))+'</p><p><a href="'+esc(link(x))+'" style="display:inline-block;background:#087567;color:white;border-radius:10px;padding:14px 20px;text-decoration:none">'+esc(w[2])+"</a></p></div>"};
+  html:INI+titulo(w[0])+parrafos(body(x))+boton(w[2],link(x))+FIN};
 }
 const why={friend:"dice que paga con la tarjeta de un amigo",family:"dice que paga con la tarjeta de un familiar",partner:"dice que paga con la tarjeta de su pareja",other:"dice que paga con la tarjeta de otra persona",name:"el nombre de quien paga no coincide con la reserva",soon:"reserva de US$500 o más para hoy o mañana",several:"intentos de pago con nombres distintos",before:"ya se rechazó un pago de esta reserva"};
 export const reasons=x=>(x.reasons||[]).map(r=>"• "+(why[r]||r)).join("\n");

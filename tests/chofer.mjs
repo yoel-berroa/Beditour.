@@ -9,7 +9,7 @@ assert(m.protect_content===false&&m.text.includes('<code>RECOGIDA')&&m.text.incl
 const url=new URL(m.reply_markup.inline_keyboard[0][0].url);assert(url.origin+url.pathname==='https://wa.me/'&&url.searchParams.get('text')===x.text);
 assert(JSON.stringify(driverMessage({...x,spot:null}).reply_markup).includes('spot:'+ref+':entrance')&&!JSON.stringify(driverMessage({...x,spot:null,dolphin:true}).reply_markup).includes('spot:'));
 assert(!JSON.stringify(driverMessage({...x,text:'ñ'.repeat(1200)}).reply_markup).includes('wa.me'));
-for(const lang of ['es','en','fr','pt','it','de'])for(const spot of ['lobby','entrance',null]){const t=pickupText({lang,spot,customer:'Ana',tour:'Isla Saona',date:'2027-02-01',time:'07:15:00',place:'Hotel Riu'});assert(!/undefined|null|\{/.test(t)&&t.includes('Hotel Riu'+(spot?', ':'.')))}
+for(const lang of ['es','en','fr','pt','it','de'])for(const spot of ['lobby','entrance',null]){const t=pickupText({lang,spot,customer:'Ana',tour:'Isla Saona',date:'2027-02-01',time:'07:15:00',place:'Hotel Riu'});assert(!/undefined|null|\{/.test(t)&&t.includes('📍 ')&&t.includes('Hotel Riu'+(spot?', ':'\n'))&&t.includes('🕐 *7:15 AM*'))}
 const one=(status,customer,time='7:15 AM')=>({ref,status,check:{...x.check,customer,time}}),list={rows:[one('yes','Ana'),one('no','Luis',null),one('changed','Eva')],total:3,waiting:1};
 m=driverList(list);assert(/FALTA ENVIAR \(1\)\n• 01\/02 · sin hora · Luis[^]*ENVIAR DE NUEVO \(1\)\n[^\n]*Eva[^]*YA LO TIENE EL CHOFER \(1\)\n[^\n]*Ana/.test(m.text)&&m.text.includes('1 reserva sin confirmar')&&m.keys.length===3);
 assert(driverList({rows:Array(40).fill(one('no','N'.repeat(60))),total:50,waiting:0}).text.length<4000);
@@ -43,7 +43,7 @@ m=await press('detail:'+ref);assert(JSON.stringify(m.reply_markup).includes('drv
 // Punto exacto: texto o ubicación compartida; quita lobby o entrada y va al cliente.
 const answer=async extra=>{log.length=0;const from={id:123456789,is_bot:false};await handler(new Request('https://project.invalid/x',{method:'POST',headers:{'X-Telegram-Bot-Api-Secret-Token':auth},body:JSON.stringify({update_id:++i,message:{message_id:9,chat:{type:'private',id:123456789},from,reply_to_message:{message_id:8,from:{is_bot:true}},...extra}})}));return log.find(([u])=>u.endsWith('/sendMessage'))?.[1]};
 m=await press('meeting:'+ref);assert(m.reply_markup.force_reply&&m.text.includes('punto de encuentro exacto'));
-m=await answer({text:'Calle 5, frente al colmado'});assert.equal(spot,null);assert(m.text.includes('📌 Calle 5')&&!m.text.includes('¿Dónde lo recogen')&&decodeURIComponent(JSON.stringify(m.reply_markup)).includes('Place: Calle 5, frente al colmado.')&&JSON.stringify(m.reply_markup).includes('✅ Punto de encuentro exacto'));
+m=await answer({text:'Calle 5, frente al colmado'});assert.equal(spot,null);assert(m.text.includes('📌 Calle 5')&&!m.text.includes('¿Dónde lo recogen')&&decodeURIComponent(JSON.stringify(m.reply_markup)).includes('📍 Place: Calle 5, frente al colmado')&&JSON.stringify(m.reply_markup).includes('✅ Punto de encuentro exacto'));
 m=await answer({location:{latitude:18.5,longitude:-68.37}});assert.equal(exact,'https://maps.google.com/?q=18.500000,-68.370000');assert(m.text.includes(exact));
 m=await press('room:'+ref);assert(m.reply_markup.force_reply&&m.text.includes('número de habitación'));
 prompt='room';m=await answer({text:' 12-04\nB '});assert.equal(room,'12-04 B');assert(m.text.includes('Habitación guardada: 12-04 B')&&JSON.stringify(m.reply_markup).includes('drv:'+ref));

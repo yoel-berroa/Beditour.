@@ -1,3 +1,4 @@
+import {aire} from "./carta.ts";
 import {day} from "./fecha.ts";
 import {isPark} from "./parque.ts";
 // Aprobar o rechazar reservas privadas desde el chat del titular. Las reglas viven en la base (manage_core); aquí solo hay pantallas.
@@ -51,7 +52,7 @@ export const payLink=x=>x.link?"https://beditours.com"+(["en","fr","pt","it","de
 export function clientWhatsapp(x){
  const url=payLink(x),proposal=x.state==="proposed";if(x.consent===false||!url&&!proposal||!/^\+[1-9]\d{6,14}$/.test(x.phone||""))return null;
  const lang=approvedText[x.lang]?x.lang:"es",values={n:clean(x.customer),o:day(x.asked,lang),t:boats[x.tour]?.[lang]||clean(x.tour),d:day(x.date,lang),a:usd(x.deposit)};
- return "https://wa.me/"+x.phone.slice(1)+"?text="+encodeURIComponent((proposal?proposedText:approvedText)[lang].replace(/\{([ntdao])\}/g,(_,k)=>values[k])+(proposal?"":"\n"+url));
+ return "https://wa.me/"+x.phone.slice(1)+"?text="+encodeURIComponent(aire((proposal?proposedText:approvedText)[lang]).replace(/\{([ntdao])\}/g,(_,k)=>values[k])+(proposal?"":"\n\n👉 "+url));
 }
 const debt=x=>({...x,amount:x.balance?.amount,link:x.balance?.link});
 const card=x=>["🛥 "+x.tour+" · "+x.ref,"Cliente: "+clean(x.customer)+" · "+x.people+" personas","Fecha: "+day(x.date)+(x.state==="proposed"&&x.asked!==x.date?" (propuesta) · pidió "+day(x.asked):""),"Recogida: "+clean(x.pickup),...(x.consent===false?["Contacto: solo por correo · "+clean(x.email)]:[]),"Total: "+usd(x.total)+" · Anticipo 40 %: "+usd(x.deposit),"Estado: "+(x.instant&&x.state==="approved"?"Reserva directa · falta el anticipo":states[x.state]||x.state),...(["approved","secured"].includes(x.state)?["Embarcación: "+(x.vessel||"⚠️ sin asignar")]:[]),...(x.paid?["Pago: completo ✅"]:x.state==="secured"&&x.balance?["Por cobrar (60 %): "+money(x.balance.amount)+" · "+(methods[x.balance.method]||"el cliente aún no eligió cómo")]:[]),...(x.instant&&x.state==="approved"&&x.payable===false&&!x.vessel?["Ya es para mañana y no ha pagado: asígnale una lancha disponible para que pueda pagar."]:[])].join("\n");

@@ -104,6 +104,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `.github/beditours-notifications/README.md` — Avisos de Beditours
 - `.github/beditours-notifications/busquedas.ts` — Qué se busca mucho
 - `.github/beditours-notifications/canales.ts` — Resumen de «¿Cómo nos encontraste?»
+- `.github/beditours-notifications/carta.ts` — Estilo común de lo que lee la gente
 - `.github/beditours-notifications/chofer.ts` — Datos de la reserva para el chofer
 - `.github/beditours-notifications/competencia.ts` — Competencia
 - `.github/beditours-notifications/dispatcher.ts` — Bot de Telegram: envía avisos y reparte tareas (función beditours-dispatch)
