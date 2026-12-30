@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-30 · Siete videos explicativos en YouTube y en su página (aprobados por el propietario): Saona VIP e Isla Catalina desde sus tres salidas y Samaná desde Punta Cana. Los de Saona VIP ya dicen «todos los días». Quedan siete en español para la noche del 31-dic.
 - 2026-12-30: preparado (sin desplegar) el aviso por Telegram de un pago aprobado en PayPal sin terminar: `aprobado.ts`, migración y `tests/aprobado.mjs`; solo lee PayPal, nunca cobra.
 - 2026-12-30: tests/parque.py reserva por los pasos del diseño nuevo («Reservar» → Seguir). Solo pruebas.
 - 2026-12-30: rendimiento: sin saltos al cargar (diseno.js blocking=render), fotos de 320 px para las miniaturas y portada móvil a 900 px. En pruebas.

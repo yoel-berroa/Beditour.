@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T00:44:40-04:00
+- Fecha: 2026-12-30T01:17:01-04:00
 - Rama: main
-- Último commit base verificado: `2a509c496f7bc2d0a68a5e0391397902b7765090` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: preparado (sin desplegar) el aviso por Telegram de un pago aprobado en PayPal sin terminar: `aprobado.ts`, migración y `tests/aprobado.mjs`; solo lee PayPal, nunca cobra.
+- Último commit base verificado: `03e54e95e0ddb0ab332dab503e05afc5f8a65fc4` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Siete videos explicativos en YouTube y en su página (aprobados por el propietario): Saona VIP e Isla Catalina desde sus tres salidas y Samaná desde Punta Cana. Los de Saona VIP ya dicen «todos los días». Quedan siete en español para la noche del 31-dic.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/aprobado.ts, supabase/migrations/20261230010000_beditours_aviso_pago_aprobado.sql, tests/aprobado.mjs
-- Avances anteriores: tests/parque.py reserva por los pasos del diseño nuevo («Reservar» → Seguir). Solo pruebas. | rendimiento: sin saltos al cargar (diseno.js blocking=render), fotos de 320 px para las miniaturas y portada móvil a 900 px. En pruebas. | página de Miches: tarjetas iguales a las del inicio (miches.css). En pruebas.
+- Archivos modificados: .devcore/CHANGELOG.md, isla-catalina-desde-bayahibe.html, isla-catalina-desde-santo-domingo.html, isla-catalina.html, samana.html, saona-vip-4-playas.html, saona-vip-desde-bayahibe.html, saona-vip-desde-santo-domingo.html, scripts/i18n/fotos.json, scripts/salidas/videos-rutas.json, scripts/video/explicativos/PENDIENTES.md, assets/m/catalina_video-bayahibe-es-320.webp, assets/m/catalina_video-bayahibe-es-480.webp, assets/m/catalina_video-bayahibe-es-700.webp, assets/m/catalina_video-punta-cana-es-320.webp, … y 17 más
+- Avances anteriores: preparado (sin desplegar) el aviso por Telegram de un pago aprobado en PayPal sin terminar: `aprobado.ts`, migración y `tests/aprobado.mjs`; solo lee PayPal, n… | tests/parque.py reserva por los pasos del diseño nuevo («Reservar» → Seguir). Solo pruebas. | rendimiento: sin saltos al cargar (diseno.js blocking=render), fotos de 320 px para las miniaturas y portada móvil a 900 px. En pruebas.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
