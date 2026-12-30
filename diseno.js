@@ -84,6 +84,83 @@
   draw();
  }
 
+ // Pregunta o apartado que se abre al tocarlo.
+ const fold=(h,nodes)=>{const d=make('details','d-duda'+(h.dataset?.t?' d-'+h.dataset.t:'')),s=make('summary'),k=h.dataset?.f||{si:'escudo',no:'celular',ojo:'casco'}[h.dataset?.t];if(k)s.append(figure(k));s.append(make('span','',clean(h)));d.append(s,...nodes);return d};
+
+ // ── Lo común a todas las páginas: barra de abajo, WhatsApp y pie ──
+ const M={
+  es:{exc:'Excursiones',guias:'Guías',preg:'Preguntas',faq:'Preguntas frecuentes',lema:'Excursiones en Punta Cana y toda República Dominicana. Te recogemos en tu hotel.',ayuda:'Escríbenos por WhatsApp',indice:'En esta guía',busca:'Busca tu pregunta',ej:'Ejemplo: niños, pago, lluvia',nada:'No encontramos esa pregunta. Escríbenos por WhatsApp y te la respondemos.',menu:'Menú'},
+  en:{exc:'Excursions',guias:'Guides',preg:'Questions',faq:'Frequently asked questions',lema:'Excursions in Punta Cana and across the Dominican Republic. We pick you up at your hotel.',ayuda:'Message us on WhatsApp',indice:'In this guide',busca:'Search your question',ej:'Example: children, payment, rain',nada:'We could not find that question. Message us on WhatsApp and we will answer it.',menu:'Menu'},
+  fr:{exc:'Excursions',guias:'Guides',preg:'Questions',faq:'Questions fréquentes',lema:'Excursions à Punta Cana et dans toute la République dominicaine. Nous venons vous chercher à votre hôtel.',ayuda:'Écrivez-nous sur WhatsApp',indice:'Dans ce guide',busca:'Cherchez votre question',ej:'Exemple : enfants, paiement, pluie',nada:'Nous n’avons pas trouvé cette question. Écrivez-nous sur WhatsApp et nous y répondrons.',menu:'Menu'},
+  pt:{exc:'Passeios',guias:'Guias',preg:'Perguntas',faq:'Perguntas frequentes',lema:'Passeios em Punta Cana e em toda a República Dominicana. Buscamos você no seu hotel.',ayuda:'Escreva para nós no WhatsApp',indice:'Neste guia',busca:'Busque sua pergunta',ej:'Exemplo: crianças, pagamento, chover',nada:'Não encontramos essa pergunta. Escreva para nós no WhatsApp e respondemos.',menu:'Menu'},
+  it:{exc:'Escursioni',guias:'Guide',preg:'Domande',faq:'Domande frequenti',lema:'Escursioni a Punta Cana e in tutta la Repubblica Dominicana. Veniamo a prenderti al tuo hotel.',ayuda:'Scrivici su WhatsApp',indice:'In questa guida',busca:'Cerca la tua domanda',ej:'Esempio: bambini, pagamento, pioggia',nada:'Non abbiamo trovato questa domanda. Scrivici su WhatsApp e ti rispondiamo.',menu:'Menu'},
+  de:{exc:'Ausflüge',guias:'Reiseführer',preg:'Fragen',faq:'Häufige Fragen',lema:'Ausflüge in Punta Cana und der ganzen Dominikanischen Republik. Wir holen Sie an Ihrem Hotel ab.',ayuda:'Schreiben Sie uns auf WhatsApp',indice:'In diesem Reiseführer',busca:'Suchen Sie Ihre Frage',ej:'Beispiel: Kinder, Zahlung, Regen',nada:'Wir haben diese Frage nicht gefunden. Schreiben Sie uns auf WhatsApp, wir antworten Ihnen.',menu:'Menü'}
+ }[lang];
+ const base=lang==='es'?'':'/'+lang,RUTAS=[[M.exc,(base||'')+'/#excursiones','estrella'],[M.guias,base+'/guias','guia'],[M.preg,base+'/guia-preguntas-frecuentes','pregunta']];
+ function common(){
+  const wa=$('body>.bt-whatsapp'),head=$('body>header'),tour=root.classList.contains('d-tour'),wide=matchMedia('(min-width:980px)');
+  let tabs=null;
+  if(!tour){
+   tabs=make('nav','d-tabs');tabs.setAttribute('aria-label',M.menu);
+   const here=location.pathname.replace(/\/$/,'').replace(/\.html$/,'');
+   RUTAS.forEach(([t,u,f],i)=>{const a=make('a');a.href=u;a.append(figure(f),make('span','',t));
+    const on=[here===base,/\/guia/.test(here)&&!/preguntas/.test(here),/preguntas/.test(here)][i];if(on)a.setAttribute('aria-current','page');tabs.append(a)});
+   document.body.append(tabs);
+  }
+  // En computadora WhatsApp va en la cabecera; en el teléfono, en la barra de abajo. Así nunca tapa nada.
+  if(wa&&head){
+   const spot=document.createComment('');wa.before(spot);
+   const put=()=>{if(wide.matches)($('.bt-language',head)||head.lastElementChild).before(wa);else if(tabs)tabs.append(wa);else spot.after(wa)};
+   put();wide.addEventListener('change',put);
+  }
+  const foot=$('body>footer');
+  if(foot){
+   const old=[...foot.childNodes].filter(n=>n.nodeType===3||n.matches?.('a')||n.tagName==='P'&&!n.id);old.forEach(n=>n.remove());
+   const box=make('div','d-pie'),who=make('div'),links=make('nav');links.setAttribute('aria-label','Beditours');
+   who.append(make('strong','','Beditours'),make('p','',M.lema));
+   [[M.exc,RUTAS[0][1]],[M.guias,RUTAS[1][1]],[M.faq,RUTAS[2][1]]].forEach(([t,u])=>{const a=make('a','',t);a.href=u;links.append(a)});
+   if(wa){const a=make('a','',M.ayuda);a.href=wa.href;a.target='_blank';a.rel='noopener noreferrer';links.append(a)}
+   box.append(who,links);foot.prepend(box);
+  }
+ }
+
+ // ── Una guía por dentro ──
+ function article(a){
+  root.classList.add('d-articulo');
+  const path=location.pathname,[,tema,f]=GUIA.find(g=>g[0].test(path))||[0,3,'guia'],title=$('h1',a),cover=$(':scope>figure',a);
+  const tag=make('p','d-g-tema',TEMAS[tema]);tag.prepend(figure(f));title.before(tag);
+  if(cover){cover.classList.add('d-g-portada');a.prepend(cover)}
+  $$('.bt-resumen ul',a).forEach(u=>u.dataset.t='si');
+  // Tablas de cuatro columnas o más: en el teléfono, una tarjeta por fila.
+  $$('table',a).forEach(t=>{const th=$$('thead th',t).map(clean);$$('tbody tr',t).forEach(r=>[...r.children].forEach((c,i)=>c.dataset.l=th[i]||''));if(th.length>3)t.classList.add('d-t-fichas')});
+  const all=/preguntas/.test(path),zone=all?a:$('.bt-faq',a);
+  if(zone)$$(':scope>h3',zone).forEach(h=>{const rest=[];let e=h.nextElementSibling;while(e&&/^(P|UL|OL)$/.test(e.tagName)){rest.push(e);e=e.nextElementSibling}const d=fold(h,rest);if(h.id)d.id=h.id;h.replaceWith(d)});
+  // Índice de la guía.
+  const heads=$$(':scope>h2,.bt-faq>h2',a);heads.forEach((h,i)=>{if(!h.id)h.id='s'+(i+1)});
+  const list=()=>{const o=make('ol');heads.forEach(h=>{const li=make('li'),l=make('a','',clean(h));l.href='#'+h.id;li.append(l);o.append(li)});return o};
+  if(heads.length>2){
+   const d=make('details','d-indice'),s=make('summary');s.append(figure('guia'),make('span','',M.indice));d.append(s,list());d.addEventListener('click',e=>{if(e.target.closest('a'))d.open=false});
+   const after=$('.bt-resumen',a)||$('.lead',a)||title;after.after(d);if(all)d.open=true;
+   const side=make('aside','d-lado'),nav=make('nav');nav.setAttribute('aria-label',M.indice);nav.append(make('strong','',M.indice),list());side.append(nav);
+   const go=$('.related a',a);if(go){const c=make('a','d-coral',clean(go));c.href=go.getAttribute('href');side.append(c)}
+   a.after(side);a.parentElement.classList.add('d-dos');
+  }
+  if(all){
+   const form=make('div','d-busca'),label=make('label','',M.busca),input=make('input'),none=make('p','',M.nada),norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+   input.type='search';input.placeholder=M.ej;input.autocomplete='off';label.append(input);none.hidden=true;none.setAttribute('role','status');form.append(label,none);
+   ($('.d-indice',a)||$('.lead',a)).before(form);
+   const items=$$('.d-duda',a).map(d=>({d,t:norm(clean(d))}));
+   input.addEventListener('input',()=>{
+    const words=norm(input.value).split(/\s+/).filter(w=>w.length>1);let n=0;
+    // Si la palabra exacta no está, basta con que empiece igual: «lluvia» encuentra «llueve».
+    const root3=w=>' '+w.slice(0,3),look=f=>{n=0;items.forEach(x=>{const ok=words.every(w=>f(x.t,w));x.d.hidden=!ok;n+=ok})};
+    look((t,w)=>t.includes(w));if(!n)look((t,w)=>w.length>3&&(' '+t.replace(/[^a-z0-9]+/g,' ')).includes(root3(w)));
+    none.hidden=n>0;const idx=$('.d-indice',a);if(idx)idx.hidden=words.length>0;
+    heads.forEach(h=>{let e=h.nextElementSibling,any=false;while(e&&e.tagName!=='H2'){if(e.matches('.d-duda')&&!e.hidden)any=true;e=e.nextElementSibling}h.hidden=!any});
+   });
+  }
+ }
+
  // ── Guías: una tarjeta por guía, con su foto, su tema y su figurita ──
  // Una guía nueva sin regla propia sale en «Organiza tu viaje».
  const TEMAS={"es":["Todas","Mar e islas","Aventura y cultura","Organiza tu viaje"],"en":["All","Sea and islands","Adventure and culture","Plan your trip"],"fr":["Tous","Mer et îles","Aventure et culture","Préparez votre voyage"],"pt":["Todos","Mar e ilhas","Aventura e cultura","Organize sua viagem"],"it":["Tutte","Mare e isole","Avventura e cultura","Organizza il viaggio"],"de":["Alle","Meer und Inseln","Abenteuer und Kultur","Reise planen"]}[lang];
@@ -256,7 +333,7 @@
    if(dolphin){cover=make('figure','d-portada');cover.append(strip.firstElementChild.cloneNode(true));$('#shop').prepend(cover)}
    if(cover){
     const items=[...strip.children],first=file($('img',cover)),same=items.find(f=>file($('img',f))===first);
-    if(same&&items.length>2)same.remove();
+    const first0=same&&items.length>2?same:null;first0?.remove();
     const wrap=make('div','d-fotos'),old=strip.closest('section');
     const move=(d,sign)=>{const b=button('d-flecha '+d,'',()=>strip.scrollBy({left:sign*strip.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));b.setAttribute('aria-label',W.foto+(sign<0?' ←':' →'));b.append(icon(sign<0?I.atras:'M9 5l7 7l-7 7'));return b};
     const prev=move('izq',-1),next=move('der',1);
@@ -268,8 +345,10 @@
      const small=$('img',e.target.closest('.d-tira>*')||document.createElement('i')),big=$('img',cover);
      if(!small||!big||e.ctrlKey||e.metaKey)return;
      e.preventDefault();e.stopPropagation();
+     // La portada original vuelve a la tira, para poder regresar a ella.
+     if(first0&&!first0.isConnected){strip.prepend(first0);strip.scrollLeft+=first0.offsetWidth+parseFloat(getComputedStyle(strip).columnGap||0)}
      big.removeAttribute('srcset');const set=small.getAttribute('srcset');if(set)big.setAttribute('srcset',set);
-     big.src=small.getAttribute('src');big.alt=small.alt;const link=$('a[href]',cover),to=small.closest('a[href]');if(link&&to)link.href=to.href;
+     big.src=small.getAttribute('src');big.alt=small.alt;cover.classList.add('d-completa');cover.style.setProperty('--foto','url("'+new URL(set?set.split(' ')[0]:small.getAttribute('src'),document.baseURI).href+'")');const link=$('a[href]',cover),to=small.closest('a[href]');if(link&&to)link.href=to.href;
      $$('.d-vista',strip).forEach(x=>x.classList.remove('d-vista'));small.closest('.d-tira>*').classList.add('d-vista');
      if(cover.getBoundingClientRect().top<60)cover.scrollIntoView({block:'start'});
     },true);
@@ -286,7 +365,6 @@
    steps[0].parentElement.after(b);
   }
   if(day&&!dolphin)anchor.before(day);
-  const fold=(h,nodes)=>{const d=make('details','d-duda'+(h.dataset?.t?' d-'+h.dataset.t:'')),s=make('summary'),k=h.dataset?.f||{si:'escudo',no:'celular',ojo:'casco'}[h.dataset?.t];if(k)s.append(figure(k));s.append(make('span','',clean(h)));d.append(s,...nodes);return d};
   const lists=$$('.jet-list,.experience-section',main).filter(s=>s.id!=='itinerario'&&!s.querySelector('h3')&&$('h2',s)&&$('ul',s));
   const faq=$('.bt-faq,.pq-faq,.jet-list:has(h3)',main);
   if(lists.length){
@@ -309,7 +387,10 @@
  if($('.tour',main)&&$('.filters',main))home();
  else{
   const controls=$('#saona')||$('#reserva');
-  if(controls&&main)tour(main,controls);else root.classList.add('d-guia');
+  if(controls&&main)tour(main,controls);else{root.classList.add('d-guia');const a=$(':scope>article',main);if(a)article(a)}
  }
+ common();
+ // Un enlace directo a una pregunta la abre.
+ const hit=location.hash.length>1?document.getElementById(location.hash.slice(1)):null;if(hit?.matches('details'))hit.open=true;
  root.classList.add('d-lista');
 })();

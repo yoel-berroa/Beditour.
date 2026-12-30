@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-29 · Rama `pruebas` (orden del propietario): guías por dentro (índice, figuritas, tablas en tarjetas, preguntas plegadas y buscador), barra inferior en el teléfono con WhatsApp dentro, pie nuevo, reseñas, fotos del carrusel completas y con vuelta a la portada, y sin desbordes de 320 a 1280 px. `scripts/figuras.py` también cubre las guías.
 - 2026-12-29 · Rama `pruebas` (orden del propietario): guías con tarjeta propia (foto, tema, figurita y botón), filtro por tema en `/guias` y las tres del inicio con foto. Una guía nueva toma el diseño sola (`GUIA` en `diseno.js`).
 - 2026-12-29 · Rama `pruebas` (orden del propietario): la figurita de Bayahíbe es su faro, en el inicio y en la reserva. Falta confirmar los colores.
 - 2026-12-29 · Rama `pruebas` (orden del propietario): figurita y texto juntos en itinerario, listas, precios, reserva y preguntas; `scripts/figuras.py` une cada texto en español con su figurita (repetir al cambiar una ficha y luego build.py). Falta su aprobación.

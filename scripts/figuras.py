@@ -108,7 +108,24 @@ def inicio():
   return c.replace('<div class="tour-price">',u+'<div class="tour-price">',1)
  s=re.sub(r'<article[^>]*class="tour".*?</article>',tarjeta,s,flags=re.S)
  if s!=o:p.write_text(s)
+PREG=[(r'con tarjeta','tarjeta'),(r'cu[aá]nto (cuesta|vale|sale)|pagar|m[aá]s barat|precio','billete'),(r'un domingo|diciembre|cu[aá]ntos d[ií]as|c[oó]mo reservo|qu[eé] mes|cu[aá]ndo','calendario'),(r'coche|carro','bus')]
+def guia(p):
+ """Guías: figurita en cada pregunta y, si todos los puntos de una lista la tienen, también en la lista."""
+ s=o=p.read_text();i=s.find('<article');j=s.find('</article>',i);c=s[i:j]
+ def h3(m):
+  t=limpio(m[2]);f=next((v for r,v in PREG if re.search(r,t,re.I)),None) or cual(t) or 'pregunta';return re.sub(r' data-f="[^"]*"','',m[1])[:-1]+f' data-f="{f}">'+m[2]+'</h3>'
+ c=re.sub(r'(<h3[^>]*>)((?:(?!</h3>).)*)</h3>',h3,c,flags=re.S)
+ def lista(m):
+  L=re.findall(r'<li[^>]*>(.*?)</li>',m[0],flags=re.S);b=[re.search(r'<(?:b|strong)>(.*?)</(?:b|strong)>',x) for x in L]
+  F=[cual(limpio(y[1])) if y else None or cual(limpio(x)) for x,y in zip(L,b)]
+  if 'bt-resumen' in c[max(0,m.start()-120):m.start()] or not all(F):return re.sub(r'(<li[^>]*?) data-f="[^"]*"',r'\1',m[0])
+  k=iter(F);return re.sub(r'<li[^>]*>',lambda x:re.sub(r' data-f="[^"]*"','',x[0])[:-1]+f' data-f="{next(k)}">',m[0])
+ c=re.sub(r'<ul[^>]*>(?:(?!<ul).)*?</ul>',lista,c,flags=re.S)
+ s=s[:i]+c+s[j:]
+ if s!=o:p.write_text(s);return 1
+ return 0
+g=sum(guia(p) for p in sorted(R.glob('guia-*.html')))
 n=sum(ficha(p) for p in sorted(R.glob('*.html')) if p.name!='index.html' and not p.name.startswith('guia') and 'diseno.js' in p.read_text() and re.search('id="(saona|reserva)"',p.read_text()))
-inicio();print(n,'fichas con cambios;',len(falta),'textos sin figurita')
+inicio();print(g,'guías y',n,'fichas con cambios;',len(falta),'textos sin figurita')
 if '--falta' in sys.argv:
  for t,d in falta.items():print(' ·',t,'|',d)
