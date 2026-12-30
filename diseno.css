@@ -534,3 +534,13 @@ html.d-lee{overflow:hidden}
 .d-tour .d-lugar .d-otro{width:100%;margin-top:8px}
 .d .d-res .d-lugar{margin:0 0 14px;width:auto;box-shadow:none;border:2px solid var(--linea)}
 .d .d-res .d-lugar[hidden]{display:none}
+.d-nohay h2{color:#a33b14}
+.d .d-res .d-lugar.d-nohay{border-color:#f0a27c;background:#fff7f2}
+.d-opciones{display:grid;gap:8px;margin-bottom:10px}
+.d-opciones>*{width:100%;margin:0;box-sizing:border-box;text-align:center}
+.d-opciones button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#fff}
+.d-nohay .d-cambia{display:block;margin-top:10px;padding:0;border:0;background:none;color:var(--suave);text-decoration:underline;font-size:14px;cursor:pointer}
+.d-mizona{margin:10px 14px;text-align:center;font-size:14px;color:var(--suave)}
+.d .d-res .d-mizona{margin:0 0 12px}
+.d-mizona[hidden]{display:none}
+.d-mizona button{padding:6px;border:0;background:none;color:var(--verde);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}

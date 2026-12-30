@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-30 (web de pruebas): aviso cuando la zona elegida no tiene recogida (coordinar, ir por su cuenta, cambiar zona), línea «Te hospedas en… · Cambiar» y «Continuar» dice qué falta.
 - 2026-12-30 (web de pruebas): la pregunta de zona es también la primera de la reserva; no se avanza sin contestarla.
 - 2026-12-30 (web de pruebas): la ficha de excursión pregunta «¿Dónde te hospedas?» a quien no tiene zona elegida (diseno.js).
 - 2026-12-30 · Guía del día publicada desde la cola: Barco privado en Punta Cana: ¿lancha, barco o catamarán? (/guia-barco-privado-en-punta-cana). Búsqueda elegida: private catamaran punta cana. Quedan 4 preparadas.

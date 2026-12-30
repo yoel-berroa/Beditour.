@@ -70,10 +70,10 @@
     const from=document.getElementById('origin');
     let zone=null;try{zone=localStorage.getItem('d-lugar')||sessionStorage.getItem('d-lugar')}catch{}
     const known=!!zone&&zone!=='otro';
-    const sync=()=>{const offered=!known&&(!from||from.value==='Punta Cana');l.hidden=!offered;note.hidden=!offered||!r.checked};
+    const sync=()=>{const offered=(!known||window.btSinRecogida)&&(!from||from.value==='Punta Cana');l.hidden=!offered;note.hidden=!offered||!r.checked};
     sync();
-    form.addEventListener('change',sync);document.addEventListener('change',sync);
-    return ()=>!known&&r.checked&&quote().info.origin==='Punta Cana';
+    form.addEventListener('change',sync);document.addEventListener('change',sync);document.addEventListener('bt-zona',sync);
+    return ()=>(!known||window.btSinRecogida)&&r.checked&&quote().info.origin==='Punta Cana';
   })();
   // Personas: solo se ofrecen las que caben en el grupo o en las unidades elegidas.
   function fillPeople(low,high){

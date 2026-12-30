@@ -1,11 +1,16 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T12:46:01-04:00",
+  "updated_at": "2026-12-30T12:54:41-04:00",
   "rama": "main",
-  "baseline_commit": "0183caca14de9654c6bd14f3dc85feaeb2dc3e2a",
+  "baseline_commit": "26aba00e3dfd63390a67743669a375b140b97388",
   "ultimo_avance": "Guía del día publicada desde la cola: Barco privado en Punta Cana: ¿lancha, barco o catamarán? (/guia-barco-privado-en-punta-cana). Búsqueda elegida: private catamaran punta cana. Quedan 4 preparadas.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
+    "assets/i18n/de/reservar.js",
+    "assets/i18n/en/reservar.js",
+    "assets/i18n/fr/reservar.js",
+    "assets/i18n/it/reservar.js",
+    "assets/i18n/pt/reservar.js",
     "barco-privado.html",
     "bavaro-adventure-park-punta-cana.html",
     "buggy-vip-punta-cana.html",
@@ -15,12 +20,7 @@
     "de/bavaro-adventure-park-punta-cana.html",
     "de/buggy-vip-punta-cana.html",
     "de/buggy.html",
-    "de/catamaran-privado-punta-cana.html",
-    "de/delfines-explorer-punta-cana.html",
-    "de/delfines-funtastic-punta-cana.html",
-    "de/delfines-punta-cana.html",
-    "de/delfines-royal-excellence-punta-cana.html",
-    "… y 264 más"
+    "… y 271 más"
   ],
   "cambios": "la guía del día no salió porque faltaba beautifulsoup4 en el programa (figuras.py). Herramientas en scripts/requirements-web.txt y comprobación nueva comprobar… | «Estoy en otro lugar» del formulario no sale a quien ya eligió una zona en el inicio. Recogida por coordinar publicada. | recogida por coordinar también en Saona y Catalina (formulario.js); solo se ofrece saliendo desde Punta Cana. Funciones desplegadas (operations, dispatch, crea…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",

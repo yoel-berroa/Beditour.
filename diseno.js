@@ -65,9 +65,8 @@
    if(k!=='otro')try{
     const doc=new DOMParser().parseFromString(await (await fetch(home)).text(),'text/html');
     const card=$$('.tour',doc).find(c=>$$('a[href]',c).some(a=>page(a.getAttribute('href'))===page(location.href)));
-    if(card){const go=salidasDe(card).go[k];
-     if(!go){panel.dataset.ok='1';const a=make('a','',W.verSi+zonas[k]);a.href=home;say.textContent=W.noSale+zonas[k]+'. ';say.append(a);return}
-     to=go.href}
+    // Sin recogida en su zona: a la salida principal, donde se le avisa y se le ofrecen opciones.
+    if(card){const g=salidasDe(card).go;to=(g[k]||g.pc)?.href}
    }catch{}
    // Desde la reserva, la página vuelve a abrirse con la reserva abierta.
    const u=new URL(to||location.href,location.href);if(enReserva)u.hash='reservar';
@@ -78,6 +77,52 @@
   const at=!enReserva&&($('.bt-top-review',main)||$('h1',main)?.nextElementSibling);
   if(at)at.before(panel);else main.prepend(panel);
   return panel;
+ }
+
+ // ── La zona elegida no tiene recogida para esta excursión ──
+ // Se dice claro, en la ficha y en la reserva, y se ofrece qué hacer. En la reserva no se avanza sin elegir.
+ async function sinRecogida(main,body){
+  let k=null;try{k=localStorage.getItem('d-lugar')||sessionStorage.getItem('d-lugar')}catch{}
+  if(!k)return null;
+  // Con zona elegida y recogida: una línea pequeña para poder corregirla.
+  const cambiar=()=>{try{localStorage.removeItem('d-lugar');sessionStorage.removeItem('d-lugar');sessionStorage.removeItem('d-modo')}catch{}if(!$('.d-res:not([hidden])',document))location.reload();else{history.replaceState(null,'','#reservar');location.reload()}};
+  const linea=()=>{const L={es:['Te hospedas en','Cambiar'],en:['You are staying in','Change'],fr:['Vous logez à','Changer'],pt:['Você se hospeda em','Mudar'],it:['Alloggi a','Cambia'],de:['Ihre Unterkunft','Ändern']}[lang];
+   const nueva=()=>{const p=make('p','d-mizona');p.dataset.ok='1';p.append(make('span','',L[0]+': '+(zonas[k]||W.porCuenta)+' · '),button('',L[1],cambiar));return p};
+   const top=nueva(),at=$('.bt-top-review',main)||$('h1',main)?.nextElementSibling;if(at)at.before(top);else main.prepend(top);
+   const inside=nueva();body.prepend(inside);return inside};
+  if(!zonas[k])return linea();
+  const T={es:['En # no tenemos recogida para esta excursión.','Coordinar mi recogida','Cambiar mi zona'],en:['We have no pick-up in # for this excursion.','Arrange my pick-up','Change my area'],fr:['Nous n’avons pas de prise en charge à # pour cette excursion.','Organiser ma prise en charge','Changer ma zone'],pt:['Não temos busca em # para este passeio.','Combinar minha busca','Mudar minha região'],it:['Per questa escursione non abbiamo il prelievo a #.','Organizzare il mio prelievo','Cambiare zona'],de:['Für diesen Ausflug gibt es keine Abholung in #.','Abholung vereinbaren','Gegend ändern']}[lang];
+  const page=h=>new URL(h,location.href).pathname.replace(/\.html$/,''),home=(lang==='es'?'':'/'+lang)+'/';
+  let go;
+  try{
+   const doc=new DOMParser().parseFromString(await (await fetch(home)).text(),'text/html');
+   const card=$$('.tour',doc).find(c=>$$('a[href]',c).some(a=>page(a.getAttribute('href'))===page(location.href)));
+   if(!card)return null;go=salidasDe(card).go;
+  }catch{return null}
+  if(go[k])return linea();
+  window.btSinRecogida=true;document.dispatchEvent(new Event('bt-zona'));
+  const radio=v=>$('.bf-how input[value="'+v+'"]',document)||$('input[name="transport"][value="'+v+'"]',document);
+  // «Recógeme en mi hotel» no se ofrece: en su zona no hay.
+  $$('.bf-how input[value=pickup],input[name=transport][value=pickup]').forEach(r=>{const l=r.closest('label');if(l)l.style.display='none'});
+  const away=radio('away'),offered=away&&!away.parentNode.hidden,other=!offered&&go.pc&&page(go.pc.href)!==page(location.href);
+  const panels=[],marks={};
+  const choose=(v,on)=>{const r=radio(v);if(r&&on!==false)r.click();panels.forEach(p=>{p.dataset.ok='1';$$('button[data-v]',p).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))});try{sessionStorage.setItem('d-modo',page(location.href)+' '+v)}catch{}};
+  const build=()=>{
+   const p=make('section','d-lugar d-nohay'),opts=make('div','d-opciones');p.setAttribute('role','status');
+   const add=(v,text,fn)=>{const b=button('d-mas',text,fn);if(v){b.dataset.v=v;b.setAttribute('aria-pressed','false')}opts.append(b)};
+   if(offered)add('away',T[1],()=>choose('away'));
+   else if(other)add('',T[1],()=>{const u=new URL(go.pc.href,location.href);u.hash='reservar';try{sessionStorage.setItem('d-modo',page(u.href)+' away')}catch{}location.href=u.href});
+   else{const a=make('a','d-wa',W.escribir);a.target='_blank';a.rel='noopener';a.href='https://wa.me/18299772410?text='+encodeURIComponent(W.mensaje+': '+clean($('h1'))+' ('+zonas[k]+') (RECOGIDA)');a.addEventListener('click',()=>choose('wa',false));opts.append(a)}
+   if(radio('own'))add('own',W.voySolo,()=>choose('own'));
+   const see=make('a','',W.verSi+zonas[k]);see.href=home;
+   const change=button('d-cambia',T[2],cambiar);
+   p.append(make('h2','',T[0].replace('#',zonas[k])),opts,see,change);panels.push(p);return p;
+  };
+  const top=build(),at=$('.bt-top-review',main)||$('h1',main)?.nextElementSibling;
+  if(at)at.before(top);else main.prepend(top);
+  const inside=build();body.prepend(inside);
+  try{const [where,v]=(sessionStorage.getItem('d-modo')||'').split(' ');if(where===page(location.href)&&v&&radio(v))choose(v)}catch{}
+  return inside;
  }
 
  // ── Inicio ──
@@ -369,7 +414,8 @@
   const watch=new MutationObserver(paint);
   watch.observe(total,{childList:true,characterData:true,subtree:true});
   watch.observe(submit,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['disabled']});
-  const zona=preguntaZona(body,true);
+  let zona=preguntaZona(body,true);
+  if(!zona)sinRecogida(main,body).then(p=>{zona=p;if(p)p.hidden=step!==1});
   function show(k){
    step=k;wiz.dataset.paso=k;say.textContent='';if(zona)zona.hidden=k!==1;
    where.textContent=k>4?W.listo:W.paso.replace('#',k)+' · '+W['t'+k];
@@ -382,7 +428,8 @@
    for(const e of $$(`.bf-card[data-d="${k}"] :is(input,select,textarea)`,form)){
     if(!seen(e))continue;
     if(e.type==='date'&&(!e.value||e.validity.customError)){say.textContent=e.validationMessage&&e.value?e.validationMessage:W.elige;e.scrollIntoView({block:'center'});return false}
-    if(!e.checkValidity()){e.reportValidity();return false}
+    // El aviso del navegador a veces no se ve en el teléfono: se dice también abajo, junto al botón.
+    if(!e.checkValidity()){const l=clean(e.closest('label')).split('*')[0].trim();say.textContent={es:'Te falta completar',en:'Please fill in',fr:'Il manque',pt:'Falta preencher',it:'Manca',de:'Bitte ausfüllen'}[lang]+(l?': '+l:'.');e.scrollIntoView({block:'center'});e.reportValidity();return false}
    }
    const bad=$('.bf-card[data-d="'+k+'"] #date-availability.error',form);
    if(bad&&clean(bad)){say.textContent=clean(bad);return false}
@@ -390,7 +437,7 @@
   }
   function advance(){
    if(step===1){
-    if(zona&&!zona.dataset.ok){say.textContent=W.pideZona;body.scrollTop=0;return}
+    if(zona&&!zona.dataset.ok){say.textContent=zona.classList.contains('d-nohay')?$('h2',zona).textContent:W.pideZona;body.scrollTop=0;return}
     start.click();
     const locked=panel.hidden||form.hidden;
     if(locked){say.textContent=clean($('#bf-need'))||clean($('#minimum'))||clean($('#df-need'))||'';return}

@@ -85,7 +85,7 @@
  const sync = () => {
   const alone = own.checked;
   radios.forEach(r => { r.checked = r.value === (alone ? 'own' : elsewhere ? 'away' : 'pickup'); });
-  const offered = !known && (!from || from.value === 'Punta Cana');
+  const offered = (!known || window.btSinRecogida) && (!from || from.value === 'Punta Cana');
   radios.forEach(r => { if (r.value === 'away') r.parentNode.hidden = !offered; if (!offered && r.value === 'pickup' && elsewhere && !alone) r.checked = true; });
   later.hidden = alone || !elsewhere || !offered;
   document.querySelector('input[name="transport"][value="' + (alone ? 'own' : 'pickup') + '"]').checked = true;
@@ -106,6 +106,7 @@
  try { if (sessionStorage.getItem('d-propio')) own.checked = true; } catch {}
  own.addEventListener('change', sync);
  from?.addEventListener('change', sync);
+ document.addEventListener('bt-zona', sync);
  for (const type of ['input', 'change']) hotel.addEventListener(type, tellPlan);
  // Al volver atrás el navegador puede recordar la casilla o el texto.
  addEventListener('pageshow', sync);
