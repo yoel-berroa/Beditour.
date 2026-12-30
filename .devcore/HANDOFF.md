@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T04:02:37-04:00
+- Fecha: 2026-12-30T04:22:20-04:00
 - Rama: main
-- Último commit base verificado: `2a365c29cf9d7f959a87fdb016faba3fd6fb3581` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `e379bccaf544f80a2fee5b5706e3be420e9fd73c` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: Siete videos explicativos en YouTube y en su página (aprobados por el propietario): Saona VIP e Isla Catalina desde sus tres salidas y Samaná desde Punta Cana. Los de Saona VIP ya dicen «todos los días». Quedan siete en español para la noche del 31-dic.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, scripts/video/explicativos/en_base.py, scripts/video/explicativos/guiones/catalina_punta_cana_en.py, scripts/video/explicativos/guiones/ciudad_bayahibe_en.py, scripts/video/explicativos/guiones/macao_en.py, scripts/video/explicativos/guiones/saona_vip_bayahibe_en.py, scripts/video/explicativos/guiones/saona_vip_punta_cana_en.py, scripts/video/explicativos/guiones/saona_vip_santo_domingo_en.py
+- Archivos modificados: .devcore/CHANGELOG.md, scripts/video/explicativos/en_base.py
 - Avances anteriores: el recorrido de botones sigue los cuatro pasos del diseño nuevo y puede correr como iPhone, Android o computadora (`prueba-equipos.yml`). | preparado (sin desplegar) el aviso por Telegram de un pago aprobado en PayPal sin terminar: `aprobado.ts`, migración y `tests/aprobado.mjs`; solo lee PayPal, n… | tests/parque.py reserva por los pasos del diseño nuevo («Reservar» → Seguir). Solo pruebas.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.

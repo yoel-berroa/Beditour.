@@ -242,7 +242,7 @@ T={
 "Tercer turno: por la tarde": "Third: in the afternoon",
 "Elige tu vehículo": "Choose your vehicle",
 "Se paga por vehículo": "The price is per vehicle",
-"Tú eliges el vehículo. Para dos personas hay ATV, buggy clásico de tubos y buggy Kayo.": "You choose the vehicle. For two people there are ATVs, classic tube-frame buggies and Kayo buggies.",
+"Tú eliges el vehículo. Para dos personas hay ATV, buggy clásico de tubos y buggy Kayo.": "You choose the vehicle. For two people, there is the quad bike, the classic tube-frame car, and the Kayo.",
 "Para cuatro, están el familiar de tubos y el Kayo familiar. Y pagas por vehículo, no por persona.": "For four people, there are the family tube-frame buggy and the Kayo family. And you pay per vehicle, not per person.",
 "Para 2 personas": "For 2 people",
 "Para 4 personas": "For 4 people",
@@ -258,9 +258,9 @@ T={
 "Tener licencia de conducir": "Have a driver's license",
 "Está incluido el transporte de ida y vuelta, el buggy por tres horas, la charla de seguridad, y las visitas a Playa Macao y al Cenote Taíno.": "Round-trip transport, three hours in the buggy, the safety briefing, and the visits to Macao Beach and Cenote Taíno are all included.",
 "Buggy por 3 horas": "Buggy for 3 hours",
-"Trae ropa que no te importe ensuciar, con el traje de baño debajo. También calzado cerrado, gafas, un pañuelo para el polvo, toalla y una muda.": "Wear clothes you don't mind getting dirty, with your swimsuit underneath. Also bring closed shoes, goggles, a bandana for the dust, a towel and a change of clothes.",
+"Trae ropa que no te importe ensuciar, con el traje de baño debajo. También calzado cerrado, gafas, un pañuelo para el polvo, toalla y una muda.": "Wear clothes you don't mind getting dirty, with your swimsuit underneath. Also bring closed-toe shoes, goggles, a bandana for the dust, a towel and a change of clothes.",
 "Ropa que se pueda ensuciar": "Clothes that can get dirty",
-"Calzado cerrado": "Closed shoes",
+"Calzado cerrado": "Closed-toe shoes",
 "Gafas": "Goggles",
 "Pañuelo para el polvo": "Bandana for the dust",
 "Toalla y una muda": "Towel and a change of clothes",
@@ -277,7 +277,7 @@ T={
 "En La Romana subimos al barco, y salimos hacia Isla Catalina.": "In La Romana we board the boat, and we set sail to Catalina Island.",
 "Snorkel en los arrecifes": "Snorkeling on the reefs",
 "Antes de llegar a la playa": "Before reaching the beach",
-"Antes de llegar a la playa, hacemos una parada para hacer snorkel en los arrecifes.": "Before reaching the beach, we make a stop to snorkel on the reefs.",
+"Antes de llegar a la playa, hacemos una parada para hacer snorkel en los arrecifes.": "On the way to the beach, we make a stop to snorkel on the reefs.",
 "Aquí exploras los arrecifes, y ves peces tropicales y corales, en agua cristalina.": "Here you explore the reefs, and see tropical fish and coral, in crystal-clear water.",
 "Peces y corales": "Fish and coral",
 "Isla Catalina": "Catalina Island",
@@ -305,7 +305,8 @@ T={
 }
 ROTULOS={"Piscina natural": "Natural pool", "Isla Saona": "Saona Island", "Isla Catalina": "Catalina Island", "Por carretera": "By road", "Por mar": "By sea", "Mapa ilustrativo": "Illustrative map", "Dibujo ilustrativo": "Illustrative drawing", "PASO ": "STEP ", "Manglares": "Mangroves", "Muelle": "Dock", "Tu hotel": "Your hotel", "En taxi": "By taxi", "Entrada": "City entrance", "Cruce de Benerito": "Benerito junction", "Faro a Colón": "Columbus Lighthouse", "Palacio Nacional": "National Palace", "Zona Colonial": "Colonial Zone", "Rancho": "Ranch", "Playa Macao": "Macao Beach", "Muelle de Cañitas": "Cañitas dock", "Arrecifes": "Reefs", "Ballenas": "Whales", "Cayo de los Pájaros": "Bird Cay", "Río Catalina": "Catalina River", "1 hora aprox.": "About 1 hour", "2 horas aprox.": "About 2 hours", "1 h 20 min aprox.": "About 1 h 20 min", "20 minutos aprox.": "About 20 minutes", "15 a 20 minutos": "15 to 20 minutes", "10 min aprox.": "About 10 min", "10 minutos aprox. en taxi": "About 10 minutes by taxi", "1 hora aprox. por carretera": "About 1 hour by road", "2 horas aprox. por carretera": "About 2 hours by road", "La hora varía según tu hotel": "The time varies by hotel", "Transporte incluido": "Transport included", "Taxi de ida y vuelta": "Round-trip taxi", "Excursiones en República Dominicana": "Excursions in the Dominican Republic", "¡Te espero en Saona!": "See you on Saona!", "Salimos todos los días": "We go every day", "¿Y si cambias de planes?": "What if your plans change?", "¿Y si hace mal tiempo?": "What if the weather is bad?", "Si estás embarazada": "If you are pregnant", "Avisa 24 horas antes": "Tell us 24 hours before", "Otra fecha o tu dinero": "New date or your money back", "Por tu seguridad": "For your safety", "Embarque": "Boarding", "en catamarán": "catamaran", "en motomarán": "motor catamaran"}
 # Nombres que la voz inglesa pronuncia mal: lo que se dice en voz alta.
-VOZ=(('Alcázar de Colón','Alcázar de Koh-lone'),('Diego Colón','Diego Koh-lone'))
+VOZ=(('Alcázar de Colón','Alcázar de Koh-lone'),('Diego Colón','Diego Koh-lone'),('Mano Juan','Mah-no Wahn'),('Playa Abanico','Playa Ah-bah-neeko'),
+ ('Los Tres Ojos','Loss Trace O-hoss'),('Kayo','K.O.'))
 def pasar(nombre):
  g=importlib.import_module(nombre);G=copy.deepcopy(g.G)
  def t(s):return T[s] if s else s
