@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T18:44:53-04:00
+- Fecha: 2026-12-30T18:53:43-04:00
 - Rama: main
-- Último commit base verificado: `1aed3401001f5d87f84851e843e282602a91dd33` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `c344f082bf49955ec3494d597c06908eb7cbc01f` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: Corrección de redacción en español: aviso de punto de encuentro y hora, «bufé», datos de salida en guías y frases confusas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/jetski.ts
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/jetski.ts, de/isla-catalina-desde-bayahibe.html, de/isla-catalina-desde-santo-domingo.html, de/isla-catalina.html, de/isla-saona-desde-bayahibe.html, de/isla-saona-desde-santo-domingo.html, de/isla-saona.html, de/jet-ski-punta-cana.html, de/santo-domingo-desde-bayahibe.html, de/santo-domingo.html, de/saona-vip-4-playas.html, de/saona-vip-desde-bayahibe.html, de/saona-vip-desde-santo-domingo.html, en/isla-catalina-desde-bayahibe.html, … y 62 más
 - Avances anteriores: Al corregir el hotel se quitan el aviso anterior de abajo y la nota de cambio de salida. | Hotel de la lista o «no está en la lista» (recogida por coordinar, sin pagar); hotel de otra salida no deja enviar y lleva a la salida correcta con los datos p… | quien elige otro lugar ve «…, tú eliges cómo llegar» y el punto de salida (muelle de Bayahíbe o La Romana; jet ski tras confirmar disponibilidad); aviso de sup…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.

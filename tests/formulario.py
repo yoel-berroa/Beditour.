@@ -61,7 +61,7 @@ with sync_playwright() as pw:
  assert p.is_disabled('[data-vehicle=double][data-delta="1"]') and 'Capacidad máxima: 7 personas' in p.inner_text('#units')
  p.click('#bt-start');p.fill('#bt-pickup','Majestic Mirage');p.check('input[name=turno][value="2"]');assert p.is_visible('#bf-later')
  p.fill('#bt-pickup','Secrets Cap Cana');assert p.is_visible('#jet-zone') and not p.is_visible('#bf-later')
- p.check('#bt-policy');x=send('jet',None);assert (x['jetski_shift'],x['jetski_single'],x['jetski_double'])==(2,3,2) and 'Sunix' in x['pickup'],x
+ p.check('#bt-policy');x=send('jet',None);assert (x['jetski_shift'],x['jetski_single'],x['jetski_double'])==(2,3,2) and x['pickup'].startswith('Por su cuenta'),x
  go('buggy');p.click('[data-vehicle=kayo_family][data-delta="1"]');p.click('#bt-start');p.select_option('#bt-count','4');p.click('[data-vehicle=kayo_family][data-delta="-1"]');p.click('[data-vehicle=kayo][data-delta="1"]');assert p.input_value('#bt-count')==''
  p.select_option('#bt-count','2');p.check('input[name=turno][value="3"]');x=send('buggy','Majestic Mirage');assert (x['group_size'],x['buggy_shift'],x['buggy_kayo'],x['buggy_kayo_family'])==(2,3,1,0),x
  # Directo al rancho: sin hotel ni habitación, mismo precio y sin horarios de recogida en el resumen. Al volver, se pide el hotel.

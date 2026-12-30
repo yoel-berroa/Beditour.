@@ -82,7 +82,7 @@
  const toArrange = ({ es: 'Recogida por coordinar: ', en: 'Pickup to be arranged: ', fr: 'Prise en charge à organiser : ', pt: 'Busca a combinar: ', it: 'Prelievo da organizzare: ', de: 'Abholung noch zu vereinbaren: ' })[document.documentElement.lang];
  const tellPlan = () => {
   const meet = window.btMeeting?.(document.documentElement.lang), place = hotel.value.trim();
-  summary.textContent = own.checked ? w[6] : window.btAway() && place ? toArrange + place : meet ? w[5] + meet.split(' · ')[0] : place && place !== PIER ? w[4] + place : '';
+  summary.textContent = own.checked ? w[6] : window.btAway() && place ? toArrange + place : meet ? w[5] + (meet.startsWith('Por su cuenta') ? ({ es: 'se confirma por WhatsApp', en: 'we will confirm it on WhatsApp', fr: 'confirmé par WhatsApp', pt: 'confirmado pelo WhatsApp', it: 'confermato su WhatsApp', de: 'wird per WhatsApp bestätigt' })[document.documentElement.lang] : meet.split(' · ')[0]) : place && place !== PIER ? w[4] + place : '';
   summary.hidden = !summary.textContent;
  };
  let typed = '';
