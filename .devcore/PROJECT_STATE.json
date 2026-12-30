@@ -1,12 +1,18 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T01:19:32-04:00",
+  "updated_at": "2026-12-30T04:02:37-04:00",
   "rama": "main",
-  "baseline_commit": "3eebe3e501488fd48994b332e2c23760388d058d",
+  "baseline_commit": "2a365c29cf9d7f959a87fdb016faba3fd6fb3581",
   "ultimo_avance": "Siete videos explicativos en YouTube y en su página (aprobados por el propietario): Saona VIP e Isla Catalina desde sus tres salidas y Samaná desde Punta Cana. Los de Saona VIP ya dicen «todos los días». Quedan siete en español para la noche del 31-dic.",
   "archivos_modificados": [
-    ".devcore/INDICE.md",
-    ".devcore/METRICS.json"
+    ".devcore/CHANGELOG.md",
+    "scripts/video/explicativos/en_base.py",
+    "scripts/video/explicativos/guiones/catalina_punta_cana_en.py",
+    "scripts/video/explicativos/guiones/ciudad_bayahibe_en.py",
+    "scripts/video/explicativos/guiones/macao_en.py",
+    "scripts/video/explicativos/guiones/saona_vip_bayahibe_en.py",
+    "scripts/video/explicativos/guiones/saona_vip_punta_cana_en.py",
+    "scripts/video/explicativos/guiones/saona_vip_santo_domingo_en.py"
   ],
   "cambios": "el recorrido de botones sigue los cuatro pasos del diseño nuevo y puede correr como iPhone, Android o computadora (`prueba-equipos.yml`). | preparado (sin desplegar) el aviso por Telegram de un pago aprobado en PayPal sin terminar: `aprobado.ts`, migración y `tests/aprobado.mjs`; solo lee PayPal, n… | tests/parque.py reserva por los pasos del diseño nuevo («Reservar» → Seguir). Solo pruebas.",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",

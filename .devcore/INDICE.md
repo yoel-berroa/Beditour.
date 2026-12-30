@@ -190,6 +190,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/explicativos/PENDIENTES.md` — Videos explicativos por crear (español)
 - `scripts/video/explicativos/armar.py` — Voz, subtítulos, música y tiempos de un video explicativo
 - `scripts/video/explicativos/delfines_base.py` — Partes comunes de los videos de delfines (Dolphin Explorer)
+- `scripts/video/explicativos/en_base.py` — Versión en inglés de un guion aprobado en español
 - `scripts/video/explicativos/escena-bayahibe.js` — Lienzo horizontal 1920x1080
 - `scripts/video/explicativos/escena-delfines-dibujos.js` — Delfines
 - `scripts/video/explicativos/escena-parque-dibujos.js` — Dibujos de cada actividad del parque
@@ -202,9 +203,11 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/explicativos/guiones/buggy_es.py` — Buggy VIP en Bávaro Adventure Park.
 - `scripts/video/explicativos/guiones/caballo_es.py` — Paseo a caballo en Bávaro Adventure Park.
 - `scripts/video/explicativos/guiones/catalina_bayahibe_es.py` — Isla Catalina desde Bayahíbe.
+- `scripts/video/explicativos/guiones/catalina_punta_cana_en.py` — catalina_punta_cana, en inglés
 - `scripts/video/explicativos/guiones/catalina_punta_cana_es.py` — Isla Catalina desde Punta Cana.
 - `scripts/video/explicativos/guiones/catalina_santo_domingo_es.py` — Isla Catalina desde Santo Domingo.
 - `scripts/video/explicativos/guiones/catamaran_es.py` — Catamarán privado en Punta Cana (Adventure Explorer).
+- `scripts/video/explicativos/guiones/ciudad_bayahibe_en.py` — ciudad_bayahibe, en inglés
 - `scripts/video/explicativos/guiones/ciudad_bayahibe_es.py` — Santo Domingo desde Bayahíbe.
 - `scripts/video/explicativos/guiones/ciudad_punta_cana_en.py` — Santo Domingo desde Punta Cana, en inglés
 - `scripts/video/explicativos/guiones/ciudad_punta_cana_es.py` — Santo Domingo desde Punta Cana.
@@ -214,6 +217,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/explicativos/guiones/full_es.py` — Full Access
 - `scripts/video/explicativos/guiones/jetski_es.py` — Jet ski en Cañitas.
 - `scripts/video/explicativos/guiones/lancha_es.py` — Lancha privada.
+- `scripts/video/explicativos/guiones/macao_en.py` — macao, en inglés
 - `scripts/video/explicativos/guiones/macao_es.py` — Buggy a Playa Macao.
 - `scripts/video/explicativos/guiones/polaris_es.py` — Polaris VIP en Bávaro Adventure Park.
 - `scripts/video/explicativos/guiones/polaris_noche_es.py` — Polaris de noche en Bávaro Adventure Park.
@@ -225,8 +229,11 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/explicativos/guiones/saona_bayahibe_en.py` — Isla Saona desde Bayahíbe, en inglés
 - `scripts/video/explicativos/guiones/saona_punta_cana_en.py` — Isla Saona desde Punta Cana, en inglés
 - `scripts/video/explicativos/guiones/saona_santo_domingo_en.py` — Isla Saona desde Santo Domingo, en inglés
+- `scripts/video/explicativos/guiones/saona_vip_bayahibe_en.py` — saona_vip_bayahibe, en inglés
 - `scripts/video/explicativos/guiones/saona_vip_bayahibe_es.py` — Isla Saona VIP desde bayahibe.
+- `scripts/video/explicativos/guiones/saona_vip_punta_cana_en.py` — saona_vip_punta_cana, en inglés
 - `scripts/video/explicativos/guiones/saona_vip_punta_cana_es.py` — Isla Saona VIP desde punta-cana.
+- `scripts/video/explicativos/guiones/saona_vip_santo_domingo_en.py` — saona_vip_santo_domingo, en inglés
 - `scripts/video/explicativos/guiones/saona_vip_santo_domingo_es.py` — Isla Saona VIP desde santo-domingo.
 - `scripts/video/explicativos/guiones/zipline_es.py` — Zip line en Punta Cana (Bávaro Adventure Park)
 - `scripts/video/explicativos/hacer.sh` — Video completo
