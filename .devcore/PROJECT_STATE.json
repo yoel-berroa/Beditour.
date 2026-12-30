@@ -1,9 +1,9 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T11:04:42-04:00",
+  "updated_at": "2026-12-30T11:09:56-04:00",
   "rama": "main",
-  "baseline_commit": "a5d8bd1f136936bc8f18fe7e34c10f6ae07dc4aa",
-  "ultimo_avance": "Inicio, lancha y barco privados desde «otro lugar» avisan del extra y dejan reservar o escribir (web de pruebas).",
+  "baseline_commit": "91f2821a3c89a862e81e7ad35d575d6a5658a096",
+  "ultimo_avance": "Inicio, desde «otro lugar» todas las excursiones avisan que la recogida puede tener un extra (web de pruebas).",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
     "barco-privado.html",
@@ -20,9 +20,9 @@
     "de/delfines-funtastic-punta-cana.html",
     "de/delfines-punta-cana.html",
     "de/delfines-royal-excellence-punta-cana.html",
-    "… y 258 más"
+    "… y 257 más"
   ],
-  "cambios": "Inicio, desde «otro lugar» todas (salvo barco privado) ofrecen cuadrar el traslado; donde se puede, también ir por su cuenta (web de pruebas). | Inicio, en «otro lugar» lancha y barco privados abren directo porque incluyen recogida en cualquier hotel (web de pruebas). | Inicio, «Estoy en otro lugar» muestra todas las excursiones y ofrece cuadrar la recogida por WhatsApp (web de pruebas).",
+  "cambios": "Inicio, lancha y barco privados desde «otro lugar» avisan del extra y dejan reservar o escribir (web de pruebas). | Inicio, desde «otro lugar» todas (salvo barco privado) ofrecen cuadrar el traslado; donde se puede, también ir por su cuenta (web de pruebas). | Inicio, en «otro lugar» lancha y barco privados abren directo porque incluyen recogida en cualquier hotel (web de pruebas).",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"
