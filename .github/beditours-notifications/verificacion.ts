@@ -33,16 +33,17 @@ export function counts(rows){
  const n=rows.filter(x=>x.confirmed).length,left=rows.length-n;
  return "Verificados: "+n+" de "+rows.length+" · "+(left?"Faltan: "+left+(total(rows.filter(x=>!x.confirmed))?" ("+persons(total(rows.filter(x=>!x.confirmed)))+")":""):"No falta ninguno");
 }
-// Los tres pasos de cada reserva: check-in, selfie del cliente y foto que sube el guía.
+// Los pasos de cada reserva: check-in y, solo si pagó en línea, selfie del cliente y foto que sube el guía.
+const cash=x=>x.photos===false;
 const hour=s=>s?" · "+when(s):"";
-export const steps=x=>(x.confirmed?"✅":"⏳")+" Check-in"+hour(x.confirmed)+"\n"+(x.selfie?"✅":"⏳")+" Selfie del cliente"+hour(x.selfie)+"\n"+(x.group?"✅":"⏳")+" Foto del guía"+hour(x.group);
-const short=x=>(x.selfie?"✅":"⏳")+" selfie · "+(x.group?"✅":"⏳")+" foto del guía";
-export function photoCounts(rows){const n=k=>rows.filter(x=>x[k]).length;return "Selfies: "+n("selfie")+" de "+rows.length+" · Con foto del guía: "+n("group")+" de "+rows.length}
+export const steps=x=>(x.confirmed?"✅":"⏳")+" Check-in"+hour(x.confirmed)+"\n"+(cash(x)?"💵 Paga en efectivo: no hacen falta fotos":(x.selfie?"✅":"⏳")+" Selfie del cliente"+hour(x.selfie)+"\n"+(x.group?"✅":"⏳")+" Foto del guía"+hour(x.group));
+const short=x=>cash(x)?"💵 efectivo, sin fotos":(x.selfie?"✅":"⏳")+" selfie · "+(x.group?"✅":"⏳")+" foto del guía";
+export function photoCounts(all){const rows=all.filter(x=>!cash(x));if(!rows.length&&all.length)return "💵 Todos pagan en efectivo: no hacen falta fotos";const n=k=>rows.filter(x=>x[k]).length;return "Selfies: "+n("selfie")+" de "+rows.length+" · Con foto del guía: "+n("group")+" de "+rows.length}
 export const guideLink=t=>"https://beditours.com/foto#"+t;
 const people=x=>x.people?" ("+x.people+(x.people===1?" persona":" personas")+")":"";
 // Un botón por reserva: abre WhatsApp con el mensaje listo y el propietario elige al guía. El guía no marca a nadie.
 export function guideButtons(rows){
- return rows.filter(x=>x.guide&&!x.group).map(x=>[{text:"📤 Al guía · "+clean(x.customer,24)+" · "+clean(x.tour,20)+(x.opened?" (ya lo abrió)":""),url:"https://wa.me/?text="+encodeURIComponent("📸 Beditours · "+clean(x.tour,60)+" · "+day(x.date)+"\nCliente: "+clean(x.customer,60)+people(x)+"\nCuando estén en el lugar de la excursión, tómales una foto donde se les vea bien y súbela aquí:\n"+guideLink(x.guide))}]);
+ return rows.filter(x=>x.guide&&!x.group&&!cash(x)).map(x=>[{text:"📤 Al guía · "+clean(x.customer,24)+" · "+clean(x.tour,20)+(x.opened?" (ya lo abrió)":""),url:"https://wa.me/?text="+encodeURIComponent("📸 Beditours · "+clean(x.tour,60)+" · "+day(x.date)+"\nCliente: "+clean(x.customer,60)+people(x)+"\nCuando estén en el lugar de la excursión, tómales una foto donde se les vea bien y súbela aquí:\n"+guideLink(x.guide))}]);
 }
 const again=[{text:"↻ Actualizar",callback_data:"checkin"},{text:"‹ Menú",callback_data:"menu"}];
 export function photoNote(s){
@@ -52,7 +53,7 @@ export function photoNote(s){
 }
 // Los enlaces para el guía van en su propio mensaje, ocho por mensaje.
 function guideParts(rows){
- const left=rows.filter(x=>x.guide&&!x.group),out=[];
+ const left=rows.filter(x=>x.guide&&!x.group&&!cash(x)),out=[];
  for(let i=0;i<left.length;i+=8)out.push({text:(i?"(continuación)":"📸 FALTA LA FOTO DEL GUÍA\nToca el nombre y mándale el enlace al guía de ese grupo.")+"\n\n"+left.slice(i,i+8).map(x=>"⏳ "+clean(x.customer,40)+people(x)+" · "+clean(x.tour,40)).join("\n"),reply_markup:{inline_keyboard:[...guideButtons(left.slice(i,i+8)),again]}});
  return out;
 }

@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T18:19:45-04:00
+- Fecha: 2026-12-29T20:13:13-04:00
 - Rama: main
-- Último commit base verificado: `d3daba872c6d71febfd21bcf4d3cb6a098c5e7d5` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Samaná desde Punta Cana: video explicativo en inglés hecho (guion `samana_punta_cana_en`), mismos datos y escenas que el español. Aprobado por el propietario; se sube el 1 de enero y va en `/en/samana`.
+- Último commit base verificado: `89081888650420cb4bf29e4d7278b9d25b5b2686` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Recogida corregida por el propietario: al elegir lobby o entrada principal en una reserva «por su cuenta al muelle», la reserva pasa a recogida en el hotel (el nombre sale del punto exacto o del hotel que dio el cliente) y el texto del chofer ya no dice muelle; el precio no cambia. Selfie y foto del guía solo si se pagó en línea (tarjeta o PayPal); en efectivo, solo check-in. Migración `20261230001500`, `verificacion.ts`.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, scripts/i18n/build.py, scripts/i18n/videos.json, scripts/video/explicativos/PENDIENTES.md
-- Avances anteriores: Bot, informe de visitas: si Cloudflare contesta vacío, se vuelve a preguntar hasta tres veces y, si sigue igual, lo dice en vez de «Sin visitas registradas». | SEO: la revisión ya no toma por error la ficha del video explicativo de una página (falsa alarma en Isla Saona desde el 27-dic, que dejaba sin renovar los dato… | Una excursión nueva entra sola en el SEO (orden del propietario): `scripts/seo/excursiones.py` saca la lista de las páginas con reserva en cada build, y la usa…
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/verificacion.ts, tests/verificacion.mjs, supabase/migrations/20261230001500_beditours_recogida_hotel_y_fotos_en_linea.sql
+- Avances anteriores: Samaná desde Punta Cana: video explicativo en inglés hecho (guion `samana_punta_cana_en`), mismos datos y escenas que el español. Aprobado por el propietario;… | Bot, informe de visitas: si Cloudflare contesta vacío, se vuelve a preguntar hasta tres veces y, si sigue igual, lo dice en vez de «Sin visitas registradas». | SEO: la revisión ya no toma por error la ficha del video explicativo de una página (falsa alarma en Isla Saona desde el 27-dic, que dejaba sin renovar los dato…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

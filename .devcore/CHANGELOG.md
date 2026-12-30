@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-29 · Recogida corregida por el propietario: al elegir lobby o entrada principal en una reserva «por su cuenta al muelle», la reserva pasa a recogida en el hotel (el nombre sale del punto exacto o del hotel que dio el cliente) y el texto del chofer ya no dice muelle; el precio no cambia. Selfie y foto del guía solo si se pagó en línea (tarjeta o PayPal); en efectivo, solo check-in. Migración `20261230001500`, `verificacion.ts`.
 - 2026-12-29 · Samaná desde Punta Cana: video explicativo en inglés hecho (guion `samana_punta_cana_en`), mismos datos y escenas que el español. Aprobado por el propietario; se sube el 1 de enero y va en `/en/samana`.
 - 2026-12-29 · Bot, informe de visitas: si Cloudflare contesta vacío, se vuelve a preguntar hasta tres veces y, si sigue igual, lo dice en vez de «Sin visitas registradas».
 - 2026-12-29 · SEO: la revisión ya no toma por error la ficha del video explicativo de una página (falsa alarma en Isla Saona desde el 27-dic, que dejaba sin renovar los datos de Google del estudio).
