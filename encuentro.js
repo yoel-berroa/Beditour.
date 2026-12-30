@@ -140,7 +140,7 @@
   pay();
   (document.getElementById('bt-start') || document.getElementById('reserve'))?.click();
  }
- const refresh = () => { cap.hidden = !applies(); taxi.hidden = !byTaxi() || !!window.beditoursFree?.(); zoneCheck(); };
+ const refresh = () => { cap.hidden = !applies(); taxi.hidden = !byTaxi() || !!window.beditoursFree?.(); zoneCheck(); if (window.btZoneBlock?.()) taxi.hidden = true; };
  window.addEventListener('bt-hoteles', refresh);
  if (document.readyState === 'complete') restore(); else window.addEventListener('load', restore);
  for (const type of ['input', 'change']) input.addEventListener(type, refresh);

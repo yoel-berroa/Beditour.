@@ -48,7 +48,7 @@ with sync_playwright() as pw:
   if own:assert not p.is_visible(hot) and not p.is_visible('[name=room]') and p.is_visible('.bf-pier') and p.is_checked('input[name=bf-how][value=own]'),slug
   else:p.fill(hot,hotel)
   p.wait_for_timeout(150);assert total()==want,(slug,delta,own,hotel,total(),want)
-  aviso=p.locator('#taxi-aviso');assert aviso.is_visible()==(origin=='Bayahibe' and not own),slug
+  aviso=p.locator('#taxi-aviso');assert aviso.is_visible()==(origin=='Bayahibe' and not own and not p.locator('#zona-aviso').is_visible()),slug
   if aviso.is_visible():assert ('Benerito' in aviso.inner_text())==(not sa and not vip and not sam),slug
   if sam and aviso.is_visible():assert '160' in p.inner_text('#taxi') or delta==9 and '320' in p.inner_text('#taxi'),p.inner_text('#taxi')
   # Hotel de otra salida: el total se enseña, pero no se puede enviar desde aquí.

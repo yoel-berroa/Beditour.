@@ -197,7 +197,7 @@ html.d-abierto,html.d-abierto body{overflow:hidden}
 /* Lista de hoteles con el teclado abierto */
 .d .d-res.d-escribe .d-res-pie,.d .d-res.d-teclado .d-barras{display:none}
 .d .d-res.d-escribe .d-res-cuerpo::after{content:"";display:block;height:70vh}
-.d .d-res .bt-hotel-suggest{max-height:min(340px,var(--hueco,300px));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.d .d-res .bt-hotel-suggest{position:static;max-height:min(340px,var(--hueco,300px));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .d .d-res .bt-hotel-opt{min-height:48px;font-size:16px;align-items:center}.d .d-res .bt-hotel-opt small{font-size:14px}
 .d .d-res.d-escribe #matches:not(:empty){max-height:var(--hueco,300px);overflow-y:auto;overscroll-behavior:contain}
 .d .d-res #matches button{min-height:48px}
@@ -251,7 +251,7 @@ html.d-abierto,html.d-abierto body{overflow:hidden}
 .d .d-lugares button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:92px;padding:10px 4px}
 .d .d-lugares .d-fig{width:40px;height:40px;padding:4px;box-sizing:content-box;border-radius:14px;background:#eef6f3}
 .d-home #excursiones .tour .sal-card .d-fig{width:26px;height:26px}
-.d .d-res.d-escribe:not(:has(.bt-hotel-suggest:not([hidden]),#matches:not(:empty))) .d-res-pie{display:grid}
+.d .d-res.d-escribe:not(:has(.bt-hotel-suggest:not([hidden]),#matches:not(:empty),#zona-aviso:not([hidden]),.zona-aviso:not([hidden]))) .d-res-pie{display:grid}
 
 /* Tarjetas de guías: la foto de lado a lado, el tema, y toda la tarjeta se puede tocar */
 .d .d-guia-card{position:relative;display:flex;flex-direction:column;padding:0;background:#fff;border:1px solid #e1ebe8;border-radius:20px;overflow:hidden;box-shadow:0 2px 6px rgba(7,60,57,.06),0 10px 24px rgba(7,60,57,.07);transition:box-shadow .2s,transform .2s}
@@ -557,3 +557,5 @@ html.d-lee{overflow:hidden}
 .d-lugar .d-punto{width:100%;margin:8px 0 0;font-weight:600}
 .d-lugar.d-nohay.d-listo p.d-punto:not([hidden]){display:block!important}
 .d-res .d-lugar p.d-punto{display:none!important}
+/* Teléfono acostado: al escribir el hotel no sobra alto para la cabecera. */
+@media(max-height:500px){.d .d-res.d-escribe.d-teclado{grid-template-rows:minmax(0,1fr) auto}.d .d-res.d-escribe.d-teclado .d-res-cab{display:none}}

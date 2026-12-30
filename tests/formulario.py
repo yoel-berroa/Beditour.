@@ -43,7 +43,7 @@ with sync_playwright() as pw:
   # El hotel manda: uno de Punta Cana cambia la salida y avisa; volver a Bayahibe borra ese hotel.
   p.fill(hotel,'Majestic Mirage');assert chosen()=='Punta Cana' and total()==f'Total: US${base}';assert p.is_visible('[data-bf-zone="Punta Cana"]') and not p.is_visible('#taxi-aviso')
   origin('Bayahibe');assert p.input_value(hotel)=='' and total()==f'Total: US${base+taxi}' and not p.is_visible('[data-bf-zone="Punta Cana"]')
-  origin('Punta Cana');p.fill(hotel,'Sunscape Dominicus');assert chosen()=='Bayahibe' and total()==f'Total: US${base+taxi}' and p.is_visible('#taxi-aviso')
+  origin('Punta Cana');p.fill(hotel,'Sunscape Dominicus');assert chosen()=='Bayahibe' and total()==f'Total: US${base+taxi}' and p.is_visible('#zona-aviso') and not p.is_visible('#taxi-aviso')
   # Ese hotel es de otra salida: se reserva en su página.
   assert p.eval_on_selector(hotel,'e=>e.validity.customError');go({'saona-vip-4-playas':'saona-vip'}.get(t,t)+'-desde-bayahibe');p.click(start)
   x=send(t,'Sunscape Dominicus',s);assert x['origin']=='Bayahibe' and x['whatsapp_opt_in'] is True and x['contact']=='whatsapp' and 'Taxi:' in x['notes'] and x['adults']==2,x
