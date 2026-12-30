@@ -21528,6 +21528,13 @@
       "pt": "Confirmar combinado",
       "it": "Conferma combinato",
       "de": "Kombination bestätigen"
+    },
+    "Hola, Beditours. Estoy pagando el resto de mi reserva y necesito ayuda o información.": {
+      "en": "Hello, Beditours. I am paying the rest of my booking and I need help or information.",
+      "fr": "Bonjour Beditours. Je suis en train de payer le reste de ma réservation et j’ai besoin d’aide ou d’informations.",
+      "pt": "Olá, Beditours. Estou pagando o restante da minha reserva e preciso de ajuda ou informação.",
+      "it": "Ciao Beditours. Sto pagando il resto della mia prenotazione e ho bisogno di aiuto o informazioni.",
+      "de": "Hallo Beditours. Ich bezahle gerade den Rest meiner Buchung und brauche Hilfe oder Informationen."
     }
   }
 }

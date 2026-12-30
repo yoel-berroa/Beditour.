@@ -291,7 +291,9 @@
     byId("receipt").hidden=!d.received;
     byId("received").textContent=money(d.received);
     const wa=document.querySelector(".bt-whatsapp");
-    if(wa)wa.href="https://wa.me/18299772410?text="+encodeURIComponent("Salve, Beditours. Ho una domanda sul pagamento della mia prenotazione "+d.reference+".");
+    // Mientras falta el resto, el mensaje avisa de que escriben desde ahí; la marca final va siempre en español.
+    const rest=d.balance?.open&&d.payment!=="paid";
+    if(wa)wa.href="https://wa.me/18299772410?text="+encodeURIComponent(rest?"Ciao Beditours. Sto pagando il resto della mia prenotazione e ho bisogno di aiuto o informazioni."+" (PAGAR EL RESTO · "+d.reference+")":"Salve, Beditours. Ho una domanda sul pagamento della mia prenotazione "+d.reference+".");
     const complete=d.payment==="paid"||d.received>0;
     info.classList.toggle("bt-done",complete&&d.reservation!=="cancelled");
     const unresolved=["capturing","pending","review"].includes(d.state);
