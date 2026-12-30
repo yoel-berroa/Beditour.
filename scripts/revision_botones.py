@@ -51,7 +51,9 @@ def abrir(p):
 def paso(p,k):
  tap(p,'.d-res-pie button.d-coral')
  try:p.wait_for_selector(f'.d-res[data-paso="{k}"]',timeout=6000)
- except Exception:raise AssertionError(f'no pasa al paso {k}: '+p.inner_text('.d-res-pie')[:90])
+ except Exception:
+  why=p.evaluate("[...document.querySelectorAll('.d-res input,.d-res select,.d-res textarea')].filter(e=>e.offsetParent&&!e.checkValidity()).map(e=>(e.id||e.name)+'='+JSON.stringify(e.value)+' '+e.validationMessage+(e.pattern?' /'+e.pattern+'/':'')).join('; ')")
+  raise AssertionError(f'no pasa al paso {k}: '+(why or p.inner_text('.d-res-pie'))[:160])
 def foto(p,name):
  if os.getenv('FOTOS'):p.wait_for_timeout(700);p.screenshot(path=f"{os.environ['FOTOS']}/{os.getenv('DISPOSITIVO','telefono')}-{name}.jpg",type='jpeg',quality=60)
 def calendar(p,trigger):
@@ -151,7 +153,7 @@ def main(out):
   b=getattr(pw,engine).launch(**({'executable_path':os.environ['CHROME']} if os.getenv('CHROME') and engine=='chromium' else {}))
   extra=dict(pw.devices[device]) if device else {'viewport':{'width':390,'height':830},'has_touch':True}
   extra.pop('default_browser_type',None)
-  for name,run in CASES:
+  for name,run in [c for c in CASES if not os.getenv('SOLO') or c[0] in os.environ['SOLO'].split(',')]:
    err=got=None
    for attempt in range(2):
     ctx=b.new_context(locale='es-DO',timezone_id='America/Santo_Domingo',**extra);p=ctx.new_page()
@@ -164,7 +166,7 @@ def main(out):
     except AssertionError as e:err=str(e)
     except Exception as e:
      m=re.search(r'locator\("([^"]+)"\)|selector "([^"]+)"',str(e));err='un botón o campo no respondió'+(' ('+(m[1] or m[2])+')' if m else '')
-     if os.getenv('DETALLE'):print(e)
+     if os.getenv('DETALLE'):print(str(e)[:1500])
     if err and js:err+=' · error de la página: '+js[0][:80]
     ctx.close()
     if not err:break

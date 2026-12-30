@@ -4,7 +4,7 @@ name: Prueba en iPhone, Android y computadora
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, diag-equipos]
     paths: ['scripts/revision_botones.py','.github/workflows/prueba-equipos.yml']
 permissions:
   contents: write
@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v6
         with: {python-version: '3.12'}
       - run: pip install -q playwright==1.66.1 && playwright install --with-deps chromium webkit
-      - run: mkdir salida && DISPOSITIVO=${{ matrix.equipo }} FOTOS=salida python -u scripts/revision_botones.py salida/${{ matrix.equipo }}.json
+      - run: mkdir salida && DISPOSITIVO=${{ matrix.equipo }} FOTOS=salida DETALLE=1 SOLO="$([ "$GITHUB_REF_NAME" = diag-equipos ] && echo 'Saona VIP,Catamarán privado,Lancha privada')" python -u scripts/revision_botones.py salida/${{ matrix.equipo }}.json
       - uses: actions/upload-artifact@v4
         with: {name: 'equipo-${{ matrix.equipo }}', path: salida}
   publicar:
