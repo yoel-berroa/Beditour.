@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-30: tests/parque.py reserva por los pasos del diseño nuevo («Reservar» → Seguir). Solo pruebas.
 - 2026-12-30: rendimiento: sin saltos al cargar (diseno.js blocking=render), fotos de 320 px para las miniaturas y portada móvil a 900 px. En pruebas.
 - 2026-12-29: página de Miches: tarjetas iguales a las del inicio (miches.css). En pruebas.
 - 2026-12-29: página de Miches: cada excursión lleva «desde Miches» en su título (6 idiomas). En pruebas.

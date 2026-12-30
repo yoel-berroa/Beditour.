@@ -2,16 +2,16 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-30T00:18:40-04:00
-- Último avance: rendimiento: sin saltos al cargar (diseno.js blocking=render), fotos de 320 px para las miniaturas y portada móvil a 900 px. En pruebas.
+- Memoria: 2026-12-30T00:27:58-04:00
+- Último avance: tests/parque.py reserva por los pasos del diseño nuevo («Reservar» → Seguir). Solo pruebas.
 - Avances anteriores (detalle en CHANGELOG.md):
+  - 2026-12-30 · rendimiento: sin saltos al cargar (diseno.js blocking=render), fotos de 320 px para las miniaturas y portada…
   - 2026-12-29 · página de Miches: tarjetas iguales a las del inicio (miches.css). En pruebas.
   - 2026-12-29 · página de Miches: cada excursión lleva «desde Miches» en su título (6 idiomas). En pruebas.
   - 2026-12-29 · página /excursiones-desde-miches (6 idiomas), tarjeta de acceso al elegir Miches y enlace en el pie del inici…
   - 2026-12-29 · Rama `pruebas` (orden del propietario): en el inicio se ocultan las categorías sin excursiones desde el lugar…
   - 2026-12-29 · Rama `pruebas` (orden del propietario): cuarto botón «Miches» en «¿Dónde te hospedas?» con figurita de montañ…
-  - 2026-12-29 · inicio: con «Todas» se muestran todas las excursiones del lugar elegido (se quitó el límite de seis y el botó…
-- Base Git comprobada: `c462a6b8f8e04cd2a394c87cace33e17504d653f` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `1881122ff81cafec8998eb8703bd3a6780991467` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.

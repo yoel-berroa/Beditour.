@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T00:18:40-04:00
+- Fecha: 2026-12-30T00:27:58-04:00
 - Rama: main
-- Último commit base verificado: `c462a6b8f8e04cd2a394c87cace33e17504d653f` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: rendimiento: sin saltos al cargar (diseno.js blocking=render), fotos de 320 px para las miniaturas y portada móvil a 900 px. En pruebas.
+- Último commit base verificado: `1881122ff81cafec8998eb8703bd3a6780991467` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: tests/parque.py reserva por los pasos del diseño nuevo («Reservar» → Seguir). Solo pruebas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 516 más
-- Avances anteriores: página de Miches: tarjetas iguales a las del inicio (miches.css). En pruebas. | página de Miches: cada excursión lleva «desde Miches» en su título (6 idiomas). En pruebas. | página /excursiones-desde-miches (6 idiomas), tarjeta de acceso al elegir Miches y enlace en el pie del inicio. En pruebas.
+- Archivos modificados: .devcore/CHANGELOG.md, tests/parque.py
+- Avances anteriores: rendimiento: sin saltos al cargar (diseno.js blocking=render), fotos de 320 px para las miniaturas y portada móvil a 900 px. En pruebas. | página de Miches: tarjetas iguales a las del inicio (miches.css). En pruebas. | página de Miches: cada excursión lleva «desde Miches» en su título (6 idiomas). En pruebas.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

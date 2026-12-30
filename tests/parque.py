@@ -21,22 +21,26 @@ with sync_playwright() as pw:
  p.on('pageerror',lambda e:errors.append(str(e)));p.route('**/*',mock);p.clock.set_fixed_time('2026-12-26T10:30:00-04:00')
  def go(t):
   p.goto('https://beditours.com/'+t);p.wait_for_function("document.body.innerText.length>500 && !!window.beditoursHotelZone?.('Be Live Canoa')")
+ def abrir():
+  # El diseño nuevo reserva por pasos: primero se toca «Reservar», como un cliente.
+  p.locator('.tour-fixed a').click();p.locator('.d-res').wait_for()
+ def seguir():p.locator('.d-res-pie .d-coral').click();p.wait_for_timeout(300)
  total=lambda:p.inner_text('#total')
  pick=lambda c:p.locator(f'label:has(input[name=paquete][value={c}])').click()
  note=[]
  shifts=lambda:p.evaluate("[...document.querySelectorAll('input[name=turno]')].filter(r=>!r.disabled).map(r=>r.value).join('')")
  def book(t,code,hotel,shift,day='2027-01-06'):
-  go(t);pick(code)
+  go(t);abrir();pick(code)
   assert p.evaluate("document.querySelector('input[name=pq-own]:checked').value")=='no'
-  p.click('#bt-start');p.fill('#bt-pickup',hotel);p.wait_for_timeout(100);got=shifts()
+  seguir();p.fill('#bt-pickup',hotel);p.wait_for_timeout(100);got=shifts()
   p.fill('[data-salidas] input[type=date]',day);p.wait_for_timeout(200)
   p.locator(f'label:has(input[name=turno][value="{shift}"])').click()
-  note.append(p.inner_text('#pq-recogida'))
-  p.fill('#bt-name','Prueba Interna');p.fill('#bt-phone','+18095550123');p.fill('#bt-email','qa@example.invalid')
+  note.append(p.inner_text('#pq-recogida'));seguir()
+  p.fill('#bt-name','Prueba Interna');p.fill('#bt-phone','+18095550123');p.fill('#bt-email','qa@example.invalid');seguir()
   pay={'p':'cash','mr':'request','s':'card'}.get(code,'paypal')
   if code!='mr':p.locator(f'#bt-panel label:has(input[value={pay}])').click()
   if code=='mr':p.check('#bt-policy')
-  n=len(calls);p.click('#bt-submit');p.wait_for_timeout(400);assert len(calls)==n+1,(t,p.inner_text('#bt-status'))
+  n=len(calls);seguir();p.wait_for_timeout(200);assert len(calls)==n+1,(t,p.inner_text('#bt-status'))
   c=calls[-1];assert (code!='mr') or c['policy_accepted'] is True;assert c['payment_method']==pay;return got,total(),c
  for t,code,hotel,s,want,usd,origin in [
   ('bavaro-adventure-park-punta-cana','pzcs','Barceló Bávaro Palace',2,'12',398,'Punta Cana'),
@@ -58,13 +62,13 @@ with sync_playwright() as pw:
  import json
  hotels=json.loads(next(root.glob('assets/parque/hoteles.json')).read_text());hotels=hotels.get('routes',hotels);assert len(hotels)==96 and all(any(v['turnos']) for v in hotels.values())
  for h in ('Viva Palace','Viva Beach','Iberostar Hacienda','Dreams Dominicus','Secrets La Romana','Alma Bayahibe','Dreams La Romana','Catalonia Royal La Romana','Palmera Bayahibe','Sunscape Dominicus'):
-  assert h not in hotels;go('zip-line-punta-cana');p.click('#bt-start');p.fill('#bt-pickup',h);assert total()=='Total: US$298',(h,total());assert shifts()=='1'
+  assert h not in hotels;go('zip-line-punta-cana');abrir();seguir();p.fill('#bt-pickup',h);assert total()=='Total: US$298',(h,total());assert shifts()=='1'
  p.fill('#bt-pickup','Be Live Canoa');p.locator('label:has(input[name=turno][value="1"])').click();assert p.inner_text('#pq-recogida')=='Te recogemos a las 7:05 AM · Be Live Canoa'
  # Buggy y Polaris nunca se ofrecen en la misma página, y las fotos siguen al paquete.
  for t,no in [('buggy-vip-punta-cana','p'),('polaris-punta-cana','b')]:
   go(t);codes=p.evaluate("[...document.querySelectorAll('input[name=paquete]')].map(x=>x.value)");assert not any(no in c for c in codes),codes
- go('buggy-vip-punta-cana');pick('bz');assert p.locator('#pq-fotos figure:visible').count()==2;pick('bzcs');assert p.locator('#pq-fotos figure:visible').count()==5
- go('bavaro-adventure-park-punta-cana');assert p.evaluate("[...document.querySelectorAll('input[name=paquete]')].map(x=>x.value).join()")=='bzcs,pzcs';assert p.locator('#pq-fotos figure:visible').count()==5
+ go('buggy-vip-punta-cana');abrir();pick('bz');assert p.locator('#pq-fotos figure:visible').count()==2;pick('bzcs');assert p.locator('#pq-fotos figure:visible').count()==5
+ go('bavaro-adventure-park-punta-cana');abrir();assert p.evaluate("[...document.querySelectorAll('input[name=paquete]')].map(x=>x.value).join()")=='bzcs,pzcs';assert p.locator('#pq-fotos figure:visible').count()==5
  # Manejar solo: No = precio normal; Sí = se elige cuántas personas y se suma US$30 en buggy o US$50 en Polaris.
  yn=lambda v:p.locator(f'label:has(input[name=pq-own][value={v}])').click()
  assert not p.locator('#pq-alone').is_visible();p.click('.qty-btn[data-delta="1"]');pick('bzcs');yn('si')
