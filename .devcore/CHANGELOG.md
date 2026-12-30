@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-30: seis pruebas de reservas puestas al día con el diseño actual (formulario sin la capa por pasos, pregunta «¿Cómo quieres llegar?»). No cambia la página.
 - 2026-12-30 Los seis videos en inglés quedan aprobados y con subida programada.
 - 2026-12-30 Seis videos en inglés creados (tanda 1), por aprobar.
 - 2026-12-30 Videos en inglés: frases y pronunciación ajustadas tras escuchar la voz.

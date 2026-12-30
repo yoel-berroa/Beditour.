@@ -1,6 +1,7 @@
 """Targeted offline browser test; never sends real bookings or payments."""
 from pathlib import Path
 from urllib.parse import urlparse
+# Se prueba el formulario sin la capa de diseño por pasos; esa la toca scripts/revision_botones.py en cinco equipos.
 from playwright.sync_api import sync_playwright
 import os
 root=Path(__file__).resolve().parents[1]
@@ -12,6 +13,7 @@ with sync_playwright() as pw:
  calls=[];errors=[]
  page.on('pageerror',lambda e:errors.append(str(e)))
  def mock(route):
+  if '/diseno.' in route.request.url:return route.fulfill(status=204)
   req=route.request; u=urlparse(req.url); p=u.path
   if u.hostname=='beditours.com':
    f=root/(p[1:]+('' if '.' in p else '.html'))

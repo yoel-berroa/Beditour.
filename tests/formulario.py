@@ -1,4 +1,5 @@
 """Formulario por pasos: salida, taxi, muelle y datos que se envían. Sin red: todo se intercepta."""
+# Se prueba el formulario sin la capa de diseño por pasos; esa la toca scripts/revision_botones.py en cinco equipos.
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 from urllib.parse import urlparse
@@ -6,6 +7,7 @@ root=Path(__file__).resolve().parents[1];calls=[]
 H={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'}
 def mock(route):
  u=urlparse(route.request.url)
+ if u.path.startswith('/diseno.'):return route.fulfill(status=204)
  if u.hostname=='beditours.com':
   f=root/(u.path[1:]+('' if '.' in u.path else '.html'))
   return route.fulfill(path=f) if f.is_file() else route.fulfill(status=204)
@@ -24,6 +26,7 @@ with sync_playwright() as pw:
   p.goto('https://beditours.com'+lang+'/'+t);p.wait_for_function("document.body.innerText.length>500 && !!window.beditoursHotelZone?.('Sunscape Dominicus')")
  origin=lambda v:p.eval_on_selector(f'input[name="bf-origin"][value="{v}"]','r=>r.click()')
  chosen=lambda:p.locator('input[name="bf-origin"]:checked').get_attribute('value')
+ how=lambda v:p.check(f'input[name=bf-how-top][value={v}]')  # «¿Cómo quieres llegar?»
  def send(t,hotel,saona=False):
   if hotel:p.fill('#customer-pickup' if saona else '#bt-pickup',hotel)
   p.fill('[data-salidas] input[type=date]','2027-01-06');p.wait_for_timeout(200)
@@ -35,7 +38,7 @@ with sync_playwright() as pw:
   go(t);assert total()==f'Total: US${base}',total()
   origin('Bayahibe');assert total()==f'Total: US${base+taxi}',(t,total())
   if t!='santo-domingo':
-   p.check('#bf-own');assert total()==f'Total: US${base}';p.uncheck('#bf-own');assert total()==f'Total: US${base+taxi}'
+   how('own');assert total()==f'Total: US${base}';how('pickup');assert total()==f'Total: US${base+taxi}'
   p.click(start)
   # El hotel manda: uno de Punta Cana cambia la salida y avisa; volver a Bayahibe borra ese hotel.
   p.fill(hotel,'Majestic Mirage');assert chosen()=='Punta Cana' and total()==f'Total: US${base}';assert p.is_visible('[data-bf-zone="Punta Cana"]') and not p.is_visible('#taxi-aviso')
@@ -44,7 +47,7 @@ with sync_playwright() as pw:
   x=send(t,None,s);assert x['origin']=='Bayahibe' and x['whatsapp_opt_in'] is True and x['contact']=='whatsapp' and 'Taxi:' in x['notes'] and x['adults']==2,x
   if t!='santo-domingo':assert x['transport']=='pickup'
   print(t,'ok',flush=True)
- go('isla-catalina');p.check('#bf-own');p.click('#bt-start');x=send('own','Sunscape Dominicus');assert x['transport']=='own' and 'por su cuenta' in x['notes'],x
+ go('isla-catalina');how('own');p.click('#bt-start');assert not p.is_visible('#bt-pickup');x=send('own',None);assert x['transport']=='own' and x['pickup']=='Muelle (por su cuenta)' and 'por su cuenta' in x['notes'],x
  go('isla-catalina');origin('Bayahibe');p.click('#bt-start');x=send('fuera de lista','Villa sin lista');assert x['origin']=='Bayahibe' and 'Benerito' in x['notes'],x
  go('isla-saona');origin('Santo Domingo');p.click('#reserve');assert '6 pasajeros' in p.inner_text('#bf-need') and not p.is_visible('#booking')
  for _ in range(4):p.click('[data-group=adult][data-delta="1"]')

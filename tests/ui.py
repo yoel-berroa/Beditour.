@@ -1,4 +1,5 @@
 """Offline mobile browser tests. No booking or payment calls leave this browser."""
+# Se prueba el formulario sin la capa de diseño por pasos; esa la toca scripts/revision_botones.py en cinco equipos.
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 from urllib.parse import urlparse
@@ -20,6 +21,7 @@ def run(browser):
  rules={'hours':{'Isla Saona':'23:59','Barco privado':'22:00'},'blocks':[],'vessels':[]}
  def mock(route):
   req=route.request;u=urlparse(req.url);path=u.path
+  if path.startswith('/diseno.'):return route.fulfill(status=204)
   if u.hostname=='beditours.com':
    file=root/(path[1:]+('' if '.' in path else '.html'))
    if file.is_file():return route.fulfill(path=file)

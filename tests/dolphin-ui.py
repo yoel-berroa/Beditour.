@@ -1,4 +1,5 @@
 """Run against local files with Playwright + Chromium. Every request is intercepted."""
+# Se prueba el formulario sin la capa de diseño por pasos; esa la toca scripts/revision_botones.py en cinco equipos.
 from playwright.sync_api import sync_playwright
 from urllib.parse import urlsplit
 from pathlib import Path
@@ -20,6 +21,7 @@ track,link=str(uuid.uuid4()),str(uuid.uuid4())
 d={'qty':[1,1,1,1,2],'requested':'3','method':'card','route':hotels['Majestic Mirage'],'state':'requested','rev':0}
 calls=[]
 def handle(route):
+ if '/diseno.' in route.request.url:return route.fulfill(status=204)
  u=urlsplit(route.request.url)
  if u.hostname=='beditours.com':
   file=(root/u.path[1:]).resolve()

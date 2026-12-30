@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T07:48:56-04:00
+- Fecha: 2026-12-30T08:12:46-04:00
 - Rama: main
-- Último commit base verificado: `5631d30d8ec671b63e6e33549fa9991e407acd6e` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: en iPhone, el primer toque en «Continuar» del paso de datos ya no se pierde.
+- Último commit base verificado: `7d0529793b8034397b3f67bf94fc6d37c4c07962` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: seis pruebas de reservas puestas al día con el diseño actual (formulario sin la capa por pasos, pregunta «¿Cómo quieres llegar?»). No cambia la página.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/INDICE.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, … y 263 más
-- Avances anteriores: Siete videos explicativos en YouTube y en su página (aprobados por el propietario): Saona VIP e Isla Catalina desde sus tres salidas y Samaná desde Punta Cana.… | el recorrido de botones sigue los cuatro pasos del diseño nuevo y puede correr como iPhone, Android o computadora (`prueba-equipos.yml`). | preparado (sin desplegar) el aviso por Telegram de un pago aprobado en PayPal sin terminar: `aprobado.ts`, migración y `tests/aprobado.mjs`; solo lee PayPal, n…
+- Archivos modificados: .devcore/CHANGELOG.md, tests/dolphin-ui.py, tests/formulario.py, tests/salidas-hotel.py, tests/salidas.py, tests/saona-vip.py, tests/ui.py
+- Avances anteriores: en iPhone, el primer toque en «Continuar» del paso de datos ya no se pierde. | Siete videos explicativos en YouTube y en su página (aprobados por el propietario): Saona VIP e Isla Catalina desde sus tres salidas y Samaná desde Punta Cana.… | el recorrido de botones sigue los cuatro pasos del diseño nuevo y puede correr como iPhone, Android o computadora (`prueba-equipos.yml`).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
