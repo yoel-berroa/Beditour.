@@ -1,13 +1,13 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T09:26:26-04:00",
+  "updated_at": "2026-12-30T09:48:39-04:00",
   "rama": "main",
-  "baseline_commit": "bc24ae243dc61ec38300297e8fafd931264065b8",
-  "ultimo_avance": "privadas, «Pagar el resto» por pasos (cuándo, cómo y confirmar), pago combinado efectivo + en línea y mensaje de WhatsApp propio desde esa pantalla.",
+  "baseline_commit": "f0e8d91053db68a7bb01ba3b12ef4ab80f7c35db",
+  "ultimo_avance": "publicada beditours.com/hoy con el diseño nuevo (tarjeta grande con figuritas y botón coral, el resto en dos columnas).",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md"
   ],
-  "cambios": "(rama saldo-mixto, sin activar) el resto de una privada puede pagarse parte en efectivo y parte en línea; falta probar la migración en la base. | el WhatsApp de «cuánto paga» lleva el enlace del resto también si eligió efectivo. | el recibo del abono del 40 % trae el botón «Pagar el resto» con el enlace directo.",
+  "cambios": "privadas, «Pagar el resto» por pasos (cuándo, cómo y confirmar), pago combinado efectivo + en línea y mensaje de WhatsApp propio desde esa pantalla. | (rama saldo-mixto, sin activar) el resto de una privada puede pagarse parte en efectivo y parte en línea; falta probar la migración en la base. | el WhatsApp de «cuánto paga» lleva el enlace del resto también si eligió efectivo.",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"
