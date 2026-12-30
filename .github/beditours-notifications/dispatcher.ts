@@ -15,6 +15,7 @@ import {balanceTelegram,balanceMail} from "./saldo.ts";
 import {readDisputes,disputeMessage,sendPdf} from "./disputas.ts";
 import {jetMail,jetName,jetShift,jetUnits,jetNote,jetButtons,jetMeeting,taxiStop} from "./jetski.ts";
 import {payerMail,payerTelegram} from "./titular.ts";
+import {readApproved,approvedMessage} from "./aprobado.ts";
 import {checkinMail,morning,confirmed,status} from "./verificacion.ts";
 const env=k=>Deno.env.get(k)?.trim()||"";
 const rawToken=env("TELEGRAM_BOT_TOKEN"),rawChat=env("TELEGRAM_CHAT_ID");
@@ -374,6 +375,18 @@ async function disputes(){
  await purgePhotos().catch(()=>{});
  return {sent};
 }
+// Pagos aprobados en PayPal que el cliente no terminó: solo lectura y un aviso.
+async function approvedPending(){
+ const orders=await db("approved",{p:{op:"list"}});if(!orders.length)return {checked:0};
+ const found=await readApproved(env("PAYPAL_LIVE_CLIENT_ID"),env("PAYPAL_LIVE_CLIENT_SECRET"),orders);
+ if(found.error)return {failed:found.error};
+ let sent=0;
+ for(const s of found.items){
+  const x=await db("approved",{p:{op:"seen",...s}});if(!x)continue;
+  if(await tellOwner([{text:approvedMessage(x)}]))sent++;else await db("approved",{p:{op:"release",order:s.order}});
+ }
+ return {checked:found.items.length,sent};
+}
 // Cobra o suelta los pagos retenidos ya decididos; la función de cobro lee la decisión en la base.
 async function settleHeld(){
  const links=await db("payer",{p:{op:"unsettled"}}),key=env("SUPABASE_SERVICE_ROLE_KEY");
@@ -390,6 +403,7 @@ async function work(job){
  if(job.kind==="security")return sendSecurity();
  if(job.kind==="idsettle")return settleHeld();
  if(job.kind==="disputes")return disputes();
+ if(job.kind==="approved")return approvedPending();
  if(job.kind==="checkin")return checkins();
  if(job.kind==="checkin_close")return closeCheckins();
  if(job.kind==="funnel")return sendFunnel();

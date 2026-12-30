@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T00:27:58-04:00
+- Fecha: 2026-12-30T00:44:40-04:00
 - Rama: main
-- Último commit base verificado: `1881122ff81cafec8998eb8703bd3a6780991467` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: tests/parque.py reserva por los pasos del diseño nuevo («Reservar» → Seguir). Solo pruebas.
+- Último commit base verificado: `2a509c496f7bc2d0a68a5e0391397902b7765090` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: preparado (sin desplegar) el aviso por Telegram de un pago aprobado en PayPal sin terminar: `aprobado.ts`, migración y `tests/aprobado.mjs`; solo lee PayPal, nunca cobra.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, tests/parque.py
-- Avances anteriores: rendimiento: sin saltos al cargar (diseno.js blocking=render), fotos de 320 px para las miniaturas y portada móvil a 900 px. En pruebas. | página de Miches: tarjetas iguales a las del inicio (miches.css). En pruebas. | página de Miches: cada excursión lleva «desde Miches» en su título (6 idiomas). En pruebas.
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/aprobado.ts, supabase/migrations/20261230010000_beditours_aviso_pago_aprobado.sql, tests/aprobado.mjs
+- Avances anteriores: tests/parque.py reserva por los pasos del diseño nuevo («Reservar» → Seguir). Solo pruebas. | rendimiento: sin saltos al cargar (diseno.js blocking=render), fotos de 320 px para las miniaturas y portada móvil a 900 px. En pruebas. | página de Miches: tarjetas iguales a las del inicio (miches.css). En pruebas.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
