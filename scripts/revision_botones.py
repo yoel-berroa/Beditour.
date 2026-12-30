@@ -168,7 +168,7 @@ def main(out):
     try:
      got=run(p);err=None
      if os.getenv('DISPOSITIVO'):
-      p.wait_for_load_state()
+      p.wait_for_timeout(2500);p.wait_for_load_state()
       wide=p.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
       need(wide<=2,f'la página se sale {wide} px por el lado')
     except AssertionError as e:err=str(e)[:700]

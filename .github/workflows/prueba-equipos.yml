@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-python@v6
         with: {python-version: '3.12'}
       - run: pip install -q playwright==1.66.1 && playwright install --with-deps chromium webkit
-      - run: mkdir salida && DISPOSITIVO=${{ matrix.equipo }} FOTOS=salida DETALLE=1 SOLO="$([ "$GITHUB_REF_NAME" = diag-equipos ] && echo 'Saona VIP,Catamarán privado,Lancha privada')" python -u scripts/revision_botones.py salida/${{ matrix.equipo }}.json
+      - run: mkdir salida && DISPOSITIVO=${{ matrix.equipo }} FOTOS=salida DETALLE=1 LOCAL="$([ "$GITHUB_REF_NAME" = diag-equipos ] && echo 1)" SOLO="$([ "$GITHUB_REF_NAME" = diag-equipos ] && echo 'Saona VIP,Isla Catalina,Buggy,Catamarán privado,Lancha privada,Isla Catalina en de')" python -u scripts/revision_botones.py salida/${{ matrix.equipo }}.json
       - uses: actions/upload-artifact@v4
         with: {name: 'equipo-${{ matrix.equipo }}', path: salida}
   publicar:
