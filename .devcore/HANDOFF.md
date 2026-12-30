@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T11:09:56-04:00
+- Fecha: 2026-12-30T11:10:49-04:00
 - Rama: main
-- Último commit base verificado: `91f2821a3c89a862e81e7ad35d575d6a5658a096` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Inicio, desde «otro lugar» todas las excursiones avisan que la recogida puede tener un extra (web de pruebas).
+- Último commit base verificado: `a1f25a632fc26322d0a4490b1e6d69a989793cf5` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Lancha y barco privados, el transporte incluido se anuncia desde las cuatro zonas, con posible extra desde otro lugar (web de pruebas).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 257 más
-- Avances anteriores: Inicio, lancha y barco privados desde «otro lugar» avisan del extra y dejan reservar o escribir (web de pruebas). | Inicio, desde «otro lugar» todas (salvo barco privado) ofrecen cuadrar el traslado; donde se puede, también ir por su cuenta (web de pruebas). | Inicio, en «otro lugar» lancha y barco privados abren directo porque incluyen recogida en cualquier hotel (web de pruebas).
+- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, de/barco-privado.html, de/guia-preguntas-frecuentes.html, de/lancha-privada.html, en/barco-privado.html, en/guia-preguntas-frecuentes.html, en/lancha-privada.html, fr/barco-privado.html, fr/guia-preguntas-frecuentes.html, fr/lancha-privada.html, guia-preguntas-frecuentes.html, it/barco-privado.html, it/guia-preguntas-frecuentes.html, it/lancha-privada.html, … y 5 más
+- Avances anteriores: Inicio, desde «otro lugar» todas las excursiones avisan que la recogida puede tener un extra (web de pruebas). | Inicio, lancha y barco privados desde «otro lugar» avisan del extra y dejan reservar o escribir (web de pruebas). | Inicio, desde «otro lugar» todas (salvo barco privado) ofrecen cuadrar el traslado; donde se puede, también ir por su cuenta (web de pruebas).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

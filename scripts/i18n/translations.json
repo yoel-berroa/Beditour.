@@ -399,13 +399,6 @@
       "it": "Calcola il tuo viaggio privato",
       "de": "Berechnen Sie Ihren Privatausflug"
     },
-    "Embarque en Bayahibe. Recogida en cualquier hotel con transporte terrestre privado incluido.": {
-      "en": "Board in Bayahíbe. Private ground transport from any hotel included.",
-      "fr": "Embarquement à Bayahíbe. Transfert terrestre privé depuis tout hôtel inclus.",
-      "pt": "Embarque em Bayahíbe. Traslado terrestre privado de qualquer hotel incluído.",
-      "it": "Imbarco a Bayahíbe. Trasferimento privato da qualsiasi hotel incluso.",
-      "de": "Abfahrt in Bayahíbe. Privater Hoteltransfer ab jedem Hotel inklusive."
-    },
     "Selecciona el tamaño de tu grupo": {
       "en": "Select your group size",
       "fr": "Choisissez la taille de votre groupe",
@@ -7531,13 +7524,6 @@
       "pt": "Os passeios privativos incluem transporte?",
       "it": "Le escursioni private includono il trasporto?",
       "de": "Ist bei privaten Ausflügen der Transport inbegriffen?"
-    },
-    "Sí, transporte terrestre privado desde cualquier hotel. Se embarca en Bayahíbe.": {
-      "en": "Yes, private ground transport from any hotel. Boarding is in Bayahíbe.",
-      "fr": "Oui, transport terrestre privé depuis n’importe quel hôtel. Embarquement à Bayahíbe.",
-      "pt": "Sim, transporte terrestre privado desde qualquer hotel. O embarque é em Bayahíbe.",
-      "it": "Sì, trasporto terrestre privato da qualsiasi hotel. Imbarco a Bayahíbe.",
-      "de": "Ja, privater Landtransfer von jedem Hotel. Einschiffung in Bayahíbe."
     },
     "¿Cómo se reserva y se paga una excursión privada?": {
       "en": "How do you book and pay for a private excursion?",
@@ -18362,6 +18348,20 @@
       "pt": "Confirme sua escolha",
       "it": "Conferma la tua scelta",
       "de": "Bestätigen Sie Ihre Wahl"
+    },
+    "Embarque en Bayahibe. Transporte terrestre privado incluido desde Punta Cana, Bayahíbe, Santo Domingo y Miches; desde otro lugar puede haber un extra.": {
+      "en": "Board in Bayahíbe. Private ground transport is included from Punta Cana, Bayahíbe, Santo Domingo and Miches; from anywhere else there may be an extra charge.",
+      "fr": "Embarquement à Bayahíbe. Transport terrestre privé inclus depuis Punta Cana, Bayahíbe, Santo Domingo et Miches ; depuis un autre endroit, il peut y avoir un supplément.",
+      "pt": "Embarque em Bayahíbe. Transporte terrestre privado incluído de Punta Cana, Bayahíbe, Santo Domingo e Miches; de outro lugar pode haver um valor extra.",
+      "it": "Imbarco a Bayahíbe. Trasporto privato incluso da Punta Cana, Bayahíbe, Santo Domingo e Miches; da un altro posto può esserci un supplemento.",
+      "de": "Abfahrt in Bayahíbe. Privater Landtransfer inklusive ab Punta Cana, Bayahíbe, Santo Domingo und Miches; von anderen Orten kann ein Aufpreis anfallen."
+    },
+    "Sí, transporte terrestre privado incluido desde Punta Cana, Bayahíbe, Santo Domingo y Miches. Desde otro lugar puede haber un extra. Se embarca en Bayahíbe.": {
+      "en": "Yes, private ground transport is included from Punta Cana, Bayahíbe, Santo Domingo and Miches. From anywhere else there may be an extra charge. Boarding is in Bayahíbe.",
+      "fr": "Oui, transport terrestre privé inclus depuis Punta Cana, Bayahíbe, Santo Domingo et Miches. Depuis un autre endroit, il peut y avoir un supplément. Embarquement à Bayahíbe.",
+      "pt": "Sim, transporte terrestre privado incluído de Punta Cana, Bayahíbe, Santo Domingo e Miches. De outro lugar pode haver um valor extra. O embarque é em Bayahíbe.",
+      "it": "Sì, trasporto privato incluso da Punta Cana, Bayahíbe, Santo Domingo e Miches. Da un altro posto può esserci un supplemento. Imbarco a Bayahíbe.",
+      "de": "Ja, privater Landtransfer ist ab Punta Cana, Bayahíbe, Santo Domingo und Miches inklusive. Von anderen Orten kann ein Aufpreis anfallen. Einschiffung in Bayahíbe."
     }
   },
   "dynamic": {

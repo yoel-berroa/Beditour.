@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-30: Lancha y barco privados, el transporte incluido se anuncia desde las cuatro zonas, con posible extra desde otro lugar (web de pruebas).
 - 2026-12-30: Inicio, desde «otro lugar» todas las excursiones avisan que la recogida puede tener un extra (web de pruebas).
 - 2026-12-30: Inicio, lancha y barco privados desde «otro lugar» avisan del extra y dejan reservar o escribir (web de pruebas).
 - 2026-12-30: Inicio, desde «otro lugar» todas (salvo barco privado) ofrecen cuadrar el traslado; donde se puede, también ir por su cuenta (web de pruebas).
