@@ -4,6 +4,7 @@ Precios y combinaciones: PAQUETES. La base los comprueba (beditour_private.park_
 import json,re,html
 from pathlib import Path
 R=Path(__file__).resolve().parents[2];S=json.loads((Path(__file__).parent/'fotos.json').read_text());e=html.escape
+SIN=lambda t:__import__('re').sub(r' data-[ft]="[a-z]+"','',t) # las figuritas las vuelve a poner scripts/figuras.py en el build
 # código: (nombre, precio por persona, suplemento por ir solo, turnos: 3, 2, 1 o 4 = noche)
 PAQUETES={'b':('Buggy VIP',99,30,3),'p':('Polaris VIP',149,50,3),'z':('Zip Line',99,0,3),'c':('Paseo a caballo',99,0,3),'s':('Sacred River y Jungle River',99,0,3),
  'bz':('Buggy VIP + Zip Line',139,30,3),'bc':('Buggy VIP + Paseo a caballo',139,30,3),'bs':('Buggy VIP + Sacred River y Jungle River',139,30,3),
@@ -65,7 +66,7 @@ P={ # página: actividad, título, h1, entrada, precio, fotos, pasos propios, co
  intro='Un catamarán solo para tu grupo por la costa de Punta Cana, con snorkel, parada en una playa semivirgen y barra libre.',fotos=['catamaran-grupo','catamaran'],
  paso=('Navegación por la costa','Zarpas con tu grupo por la costa de Punta Cana, con música y animación a bordo.','catamaran'),
  mas=('¿Puedo reservar el catamarán para una pareja?','El catamarán privado es para grupos de 15 personas o más. Si son menos, puedes combinar el catamarán con buggy, Polaris o zip line en su página.'))}
-base=re.sub(r'<!-- bt-i18n-(head|nav):start -->[\s\S]*?<!-- bt-i18n-\1:end -->','',(R/'jet-ski-punta-cana.html').read_text())
+base=re.sub(r'<!-- bt-i18n-(head|nav):start -->[\s\S]*?<!-- bt-i18n-\1:end -->','',SIN((R/'jet-ski-punta-cana.html').read_text()))
 usd=lambda n:f'US${n}'
 def img(n,extra=''):
  w,h=S[n];return f'<img src="assets/parque/{n}.webp" alt="{e(FOTO[n][0])}" width="{w}" height="{h}" loading="lazy" decoding="async"{extra}>'
@@ -153,7 +154,7 @@ def pagina(slug,p):
  if mar:
   f=re.sub(r'<fieldset class="bt-payment">.*?</fieldset>',f'<p class="bf-note">{ABONO}</p>',f,count=1,flags=re.S).replace('¿Cómo quieres pagar?','Pago')
   f=re.sub(r'<a id="bt-pay-online".*?</a>','<a id="bt-track" class="bt-pay-link" hidden>Pagar el anticipo</a>',f,count=1,flags=re.S).replace('<h3>Reserva registrada</h3>','<h3 id="bt-receipt-title">Falta pagar el anticipo</h3>')
-  pol=re.search(r'<p class="bt-policy".*?</label>',(R/'lancha-privada.html').read_text(),re.S)[0]
+  pol=re.search(r'<p class="bt-policy".*?</label>',SIN((R/'lancha-privada.html').read_text()),re.S)[0]
   f=re.sub(r'<p class="bt-policy".*?</p>(<p class="bt-foto".*?</p>)?',lambda m:pol,f,count=1,flags=re.S)
  b+=f
  if night:

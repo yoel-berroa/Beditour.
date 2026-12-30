@@ -71,9 +71,10 @@
 
 .bf-how{grid-column:1/-1;border:0;margin:8px 0 0;padding:0;min-width:0}
 .bf-how legend{font-weight:700;margin:0 0 6px;padding:0;font-size:15px}
-.bf-how label{display:flex;flex-direction:row;align-items:center;gap:10px;min-height:48px;margin:0 0 8px;padding:8px 14px;border:1px solid #cfe0dc;border-radius:12px;background:#fff;font-size:15px;font-weight:600;cursor:pointer}
-.bf-how label:has(input:checked){border-color:#075c57;background:#eaf6ef}
-.bf-how input{width:22px;height:22px;min-height:0;margin:0;padding:0;flex:none;accent-color:#075c57}
+/* :not(#_) da prioridad sobre las reglas «#saona label» de cada ficha. */
+.bf-how:not(#_) label{width:auto;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:10px;min-height:48px;margin:0 0 8px;padding:8px 14px;border:1px solid #cfe0dc;border-radius:12px;background:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.bf-how:not(#_) label:has(input:checked){border-color:#075c57;background:#eaf6ef}
+.bf-how:not(#_) input{width:22px;height:22px;min-height:0;margin:0;padding:0;flex:none;accent-color:#075c57}
 .bf-pier{grid-column:1/-1}
 .bf-resumen{margin:10px 0;padding:12px 14px;border-radius:12px;background:#eaf6ef;color:#075c57;font-weight:650}
 label[hidden],.bf-pier[hidden],.bf-resumen[hidden]{display:none!important}

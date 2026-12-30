@@ -8,6 +8,7 @@ import re,json,sys,datetime
 from pathlib import Path
 from PIL import Image
 R=Path(__file__).resolve().parents[2];S='https://beditours.com';sys.path[:0]=[str(R/'scripts/i18n'),str(R/'scripts/parque')]
+SIN=lambda t:__import__('re').sub(r' data-[ft]="[a-z]+"','',t) # las figuritas las vuelve a poner scripts/figuras.py en el build
 import build,videos
 VF=R/'scripts/salidas/videos-delfines.json';VD=json.loads(VF.read_text())
 if len(sys.argv)==3:
@@ -49,7 +50,7 @@ def img(n,primera=False):
 def cambia(patron,nuevo,t,n=1):
  t,k=re.subn(patron,lambda m:nuevo(m) if callable(nuevo) else nuevo,t,flags=re.S);assert k==n,(patron,k);return t
 def li(x):return ''.join(f'<li>{i}</li>' for i in x)
-raw=build.clean_source((R/(BASE+'.html')).read_text())
+raw=build.clean_source(SIN((R/(BASE+'.html')).read_text()))
 for slug,p in P.items():
  t=raw;u=f'{S}/{slug}';n=p['n']
  for q,precio in((p['q'][0],p['precio']),):assert re.search(rf'<label for="q{q}">{n}<small>US\${precio}</small>',t),(slug,'precio distinto en la ficha')

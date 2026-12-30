@@ -5,3 +5,6 @@ AGENTS.md
 .devcore/
 scripts/
 .github/
+.git/
+.wrangler/
+node_modules/

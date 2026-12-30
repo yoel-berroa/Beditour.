@@ -109,6 +109,8 @@ def photos(raw,path):
   srcset=', '.join([f'{base}-{w}.webp {w}w' for w in small]+[f'{q[1]}{q[2]} {full}w'])
   # Pantallas muy densas: con el 70 % de los puntos se ve igual y pesa la mitad.
   s=f'(max-width:760px) and (min-resolution:2.5dppx) {round(vw*.7)}vw, (max-width:760px) {vw}vw, {px}px'
+  # La foto principal baja primero: las de más abajo ceden el paso.
+  if 'loading="lazy"' in t and 'fetchpriority' not in t:t=t.replace('loading="lazy"','loading="lazy" fetchpriority="low"',1)
   return t.replace(q[0],q[0]+f' srcset="{srcset}" sizes="{s}"',1)
  return re.sub(r'<img\b[^>]*>',one,raw)
 def alts(path):
@@ -269,7 +271,17 @@ def con_video(out,raw,path,lang):
  b=re.sub(r'<img [^>]*>',lambda m:re.sub(r'\s(?:srcset|sizes)="[^"]*"','',m[0]),b)
  b=b.replace(viejo,v['id']);g=re.findall(r'<section(?: class="[\w-]*gallery"[^>]*| aria-labelledby="jet-gallery-title")>',out);assert len(g)==1,path;k=g[0]
  return out.replace(k,b+k)
+def diseno():
+ # Toda página nueva (guía de la cola, excursión o salida) toma sola el diseño y sus figuritas.
+ quita=re.search(r'<script>document\.documentElement\.classList\.add\("d"\)</script>.*?<script defer src="/diseno\.js\?v=\d+"></script>|<link rel="stylesheet" href="/diseno\.css\?v=\d+">.*?<script defer src="/diseno\.js\?v=\d+"></script>',(ROOT/'index.html').read_text(),re.S)
+ if not quita:return
+ for p in PAGES:
+  t=p.read_text()
+  if p.stem!='pago' and 'diseno.js' not in t and '<main' in t:p.write_text(t.replace('</head>',quita[0]+'</head>',1))
+ import subprocess
+ subprocess.run([sys.executable,str(ROOT/'scripts/figuras.py')],check=True,stdout=subprocess.DEVNULL)
 def main():
+ diseno()
  all_missing={}
  for path,p in PATHS.items():
   raw=clean_source(p.read_text())

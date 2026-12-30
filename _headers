@@ -1,3 +1,13 @@
+# Velocidad: el teléfono guarda fotos y programas y no los vuelve a pedir en cada página. Los programas llevan ?v= y cambian de dirección al actualizarse.
+/assets/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+/*.js
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/*.css
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/figuras.svg
+  Cache-Control: public, max-age=2592000
 /admin-reservas
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff

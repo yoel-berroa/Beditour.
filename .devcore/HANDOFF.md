@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T21:20:32-04:00
+- Fecha: 2026-12-29T21:28:48-04:00
 - Rama: main
-- Último commit base verificado: `114bdc035e6eb963f3e6879a49dac8661ab3b3ec` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: mensajes más fáciles de leer (correos, Telegram y WhatsApp): estilo común en `carta.ts`, datos por bloques, un renglón por dato y anticipo sin pagar ya no figura como recibido.
+- Último commit base verificado: `56bccb043303d2a96c000fd29147f27eaae06d2d` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: diseño nuevo publicado en beditours.com con autorización del propietario (inicio, excursiones, guías, reseñas, efecto de agua leve y fotos más ligeras).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/jetski.ts, .github/beditours-notifications/operations.ts, .github/beditours-notifications/privadas.ts, .github/beditours-notifications/recibo.ts, .github/beditours-notifications/recogida.ts, .github/beditours-notifications/reviews.ts, .github/beditours-notifications/saldo.ts, .github/beditours-notifications/test.mjs, .github/beditours-notifications/titular.ts, .github/beditours-notifications/verificacion.ts, admin-reservas.html, supabase/functions/booking-notices/index.ts, supabase/functions/panel-recovery/index.ts, … y 7 más
-- Avances anteriores: Saona VIP 4 playas sale todos los días (orden del propietario; antes lunes, miércoles y viernes), en las tres salidas, seis idiomas, guías publicadas y en cola… | Recogida corregida por el propietario: al elegir lobby o entrada principal en una reserva «por su cuenta al muelle», la reserva pasa a recogida en el hotel (el… | Samaná desde Punta Cana: video explicativo en inglés hecho (guion `samana_punta_cana_en`), mismos datos y escenas que el español. Aprobado por el propietario;…
+- Archivos modificados: .assetsignore, .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/INDICE.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, _headers, assets/m/buggy_buggy-aventura-168.webp, assets/m/delfines_video-explorer-es-480.webp, assets/m/delfines_video-explorer-es-700.webp, assets/m/delfines_video-funtastic-es-480.webp, assets/m/delfines_video-funtastic-es-700.webp, assets/m/delfines_video-royal-es-480.webp, assets/m/delfines_video-royal-es-700.webp, … y 302 más
+- Avances anteriores: mensajes más fáciles de leer (correos, Telegram y WhatsApp): estilo común en `carta.ts`, datos por bloques, un renglón por dato y anticipo sin pagar ya no figu… | Rama `pruebas` (orden del propietario): ondas de agua al tocar; fotos medidas otra vez para el diseño nuevo (`scripts/fotos.py medir`), miniaturas de 168 px, c… | Rama `pruebas` (orden del propietario): los videos del carrusel (Saona y Saona VIP) se ven arriba en grande, como las fotos.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
