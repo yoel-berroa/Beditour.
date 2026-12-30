@@ -28,7 +28,7 @@ TAGS={'General':'#PuntaCana #ConsejosDeViaje #RepublicaDominicana'}
 def texto(s):return re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>','',s))).strip()
 def preguntas(l):
  s=(web/('en/' if l=='en' else '')/'guia-preguntas-frecuentes.html').read_text()
- return [(texto(a),texto(b)) for a,b in re.findall(r'<h3>(.*?)</h3>\s*<p>(.*?)</p>',s,re.S)]
+ return [(texto(a),texto(b)) for a,b in re.findall(r'<h3[^>]*>(.*?)</h3>\s*<p>(.*?)</p>',s,re.S)]
 PRECIO=re.compile(r'US\$|RD\$|\$\s*\d|\d\s*(?:d[oó]lares|dollars|pesos|USD|DOP)\b',re.I)
 def sin_precios(q,a):
  """Los videos no dicen precios (propietario, 27-dic-2026). Quita las frases con un importe; None si la pregunta es sobre el precio."""

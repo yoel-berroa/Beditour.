@@ -99,7 +99,7 @@
   "es": {
    "verifica": [
     "sale todos los días",
-    "lunes, miércoles y viernes",
+    "todos los días",
     "tú decides los horarios"
    ],
    "caption": "Clásica, VIP o privada: tres formas de ir a Isla Saona 🏝️ Te cuento para quién es cada una.",
@@ -118,8 +118,8 @@
     {
      "escena": "arrecife",
      "titulo": "La VIP",
-     "texto": "Lunes, miércoles y viernes",
-     "voz": "La Saona VIP añade snorkel, el pueblo de Mano Juan y los manglares. Sale los lunes, miércoles y viernes."
+     "texto": "Todos los días",
+     "voz": "La Saona VIP añade snorkel, el pueblo de Mano Juan y los manglares. Sale todos los días."
     },
     {
      "escena": "lancha",
@@ -153,8 +153,8 @@
     {
      "escena": "arrecife",
      "titulo": "The VIP",
-     "texto": "Mon, Wed and Fri",
-     "voz": "Saona VIP adds snorkeling, the village of Mano Juan and the mangroves. It runs on Mondays, Wednesdays and Fridays."
+     "texto": "Every day",
+     "voz": "Saona VIP adds snorkeling, the village of Mano Juan and the mangroves. It runs every day."
     },
     {
      "escena": "lancha",

@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T20:36:56-04:00
+- Fecha: 2026-12-29T20:53:37-04:00
 - Rama: main
-- Último commit base verificado: `bc1f4798778b7c64ac2e2480a128b865578caa4d` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `26b0c2ea341458989fcd1c536e03c61ab1ce8e94` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: Rama `pruebas` (orden del propietario): los videos del carrusel (Saona y Saona VIP) se ven arriba en grande, como las fotos.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 258 más
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/maps.ts, assets/i18n/de/salidas.js, assets/i18n/en/salidas.js, assets/i18n/fr/salidas.js, assets/i18n/it/salidas.js, assets/i18n/pt/salidas.js, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, … y 192 más
 - Avances anteriores: Rama `pruebas` (orden del propietario): «Embarque en Bayahíbe» también lleva el faro; el muelle queda para los demás embarques. | Rama `pruebas` (orden del propietario): tarjeta de reseñas del inicio (una corta que rota) y ventana con las 11 elegidas, «Reservar ahora» y enlace a Google Ma… | Rama `pruebas` (orden del propietario): guías por dentro (índice, figuritas, tablas en tarjetas, preguntas plegadas y buscador), barra inferior en el teléfono…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.

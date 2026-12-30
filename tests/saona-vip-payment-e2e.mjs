@@ -35,8 +35,7 @@ globalThis.fetch=async(url,opts={})=>{
  const obj=opts.body?.startsWith('{')?JSON.parse(opts.body):undefined;
  if(u.origin==='https://database.invalid'){
   if(u.pathname.endsWith('/rpc/beditour_window')){
-   const dow=new Date(obj.p_date+'T00:00:00Z').getUTCDay();
-   return response({reason:available&&[1,3,5].includes(dow)?null:'schedule'});
+   return response({reason:available&&!obj.p_date.endsWith('12-25')?null:'schedule'});
   }
   if(u.pathname.endsWith('/rpc/beditour_payer'))return Response.json({allow:true});
   if(u.pathname.endsWith('/rpc/beditour_payable')){
@@ -83,7 +82,7 @@ assert.equal((await call(booking,req)).body.reference,res.body.reference);assert
 assert.equal((await call(booking,{...req,adults:2})).status,409);
 assert.equal((await call(booking,make('card',{total_usd:1}))).status,400);
 assert.equal((await call(booking,make('card',{origin:'Santo Domingo'}))).status,400);
-assert.equal((await call(booking,make('card',{excursion_date:'2099-02-03'}))).status,409);
+assert.equal((await call(booking,make('card',{excursion_date:'2099-12-25'}))).status,409);
 assert.equal((await call(booking,make('cash',{adults:1000}))).status,400);
 forceFull=true;assert.equal((await call(booking,make('cash'))).status,409);forceFull=false;
 console.log('1. Reserva efectivo, total US$205, 3 pasajeros, reenvío sin duplicar, tarifa/origen/fecha/cupos inválidos rechazados.');

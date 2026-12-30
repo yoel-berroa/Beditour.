@@ -52,8 +52,8 @@ with sync_playwright() as pw:
  page.wait_for_function("document.body.innerText.includes('Cierre el día anterior')")
  page.locator('[data-salidas] button').first.click()
  day=lambda d:page.locator(f'[data-day="2026-12-{d}"]')
- for d in ('21','23','28','30'):assert day(d).is_enabled(),d
- for d in ('22','24','25','26','27','29','31'):assert day(d).is_disabled(),d
+ for d in ('21','22','23','24','26','27','28','29','30','31'):assert day(d).is_enabled(),d
+ assert day('25').is_disabled()
  day('23').click()
  assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+2')
  page.fill('#bt-pickup','Hotel prueba')
