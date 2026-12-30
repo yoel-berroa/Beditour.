@@ -546,3 +546,9 @@ html.d-lee{overflow:hidden}
 .d-mizona button{padding:6px;border:0;background:none;color:var(--verde);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .d .d-lugar.d-nohay>p{margin:0 0 12px}
 .d .d-mas-lugares{margin:30px 0 0;padding:22px 0 0;border-top:3px solid var(--verde)}.d .d-mas-lugares[hidden]{display:none}.d .d-mas-lugares h3{hyphens:manual;text-wrap:balance;margin:0 0 6px;font-size:20px;line-height:1.25}.d .d-mas-lugares>p{margin:0 0 16px;font-size:15px}
+.d-nohay .d-elegido-l{display:none}
+.d .d-res .d-lugar.d-nohay.d-listo,.d .d-lugar.d-nohay.d-listo{padding-top:12px;padding-bottom:12px}
+.d .d-lugar.d-nohay.d-listo>:not(.d-elegido-l){display:none}
+.d .d-lugar.d-nohay.d-listo>.d-elegido-l{display:block;margin:0;font-weight:700}
+.d-elegido-l button{padding:8px 0;border:0;background:none;color:var(--verde);text-decoration:underline;font:inherit;cursor:pointer}
+.d-elegido .bf-how :is(legend,label){display:none!important}

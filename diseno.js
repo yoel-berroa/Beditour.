@@ -117,17 +117,23 @@
   $$('.bf-how input[value=pickup],input[name=transport][value=pickup]').forEach(r=>{const l=r.closest('label');if(l)l.style.display='none'});
   const away=radio('away'),offered=away&&!away.parentNode.hidden,other=!offered&&go.pc&&page(go.pc.href)!==page(location.href);
   const panels=[],marks={};
-  const choose=(v,on)=>{const r=radio(v);if(r&&on!==false)r.click();panels.forEach(p=>{p.dataset.ok='1';$$('button[data-v]',p).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))});try{sessionStorage.setItem('d-modo',page(location.href)+' '+v)}catch{}};
+  const YA={es:['Vas por tu cuenta','Coordinamos tu transporte'],en:['You get there on your own','We arrange your transport'],fr:['Vous venez par vos propres moyens','Nous organisons votre transport'],pt:['Você vai por conta própria','Combinamos seu transporte'],it:['Arrivi per conto tuo','Organizziamo il tuo trasporto'],de:['Sie reisen selbst an','Wir organisieren Ihren Transport']}[lang];
+  // Una vez elegido no se pregunta de nuevo: queda una línea con «Cambiar», también dentro de la reserva.
+  const listo=v=>{const si=v==='own'||v==='away';root.classList.toggle('d-elegido',si);panels.forEach(p=>{p.classList.toggle('d-listo',si);if(si)$('.d-elegido-t',p).textContent=YA[v==='own'?0:1]+' · '})};
+  const otraVez=()=>{listo('');try{sessionStorage.removeItem('d-modo');sessionStorage.removeItem('d-propio')}catch{}};
+  const choose=(v,on)=>{const r=radio(v);if(r&&on!==false)r.click();panels.forEach(p=>{p.dataset.ok='1';$$('button[data-v]',p).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))});listo(v);try{sessionStorage.setItem('d-modo',page(location.href)+' '+v)}catch{}};
   const build=()=>{
    const p=make('section','d-lugar d-nohay'),opts=make('div','d-opciones');p.setAttribute('role','status');
    const add=(v,text,fn)=>{const b=button('d-mas',text,fn);if(v){b.dataset.v=v;b.setAttribute('aria-pressed','false')}opts.append(b)};
-   if(offered)add('away',T[1],()=>choose('away'));
-   else if(other)add('',T[1],()=>{const u=new URL(go.pc.href,location.href);u.hash='reservar';try{sessionStorage.setItem('d-modo',page(u.href)+' away')}catch{}location.href=u.href});
-   else{const a=make('a','d-wa',T[1]);a.target='_blank';a.rel='noopener';a.href='https://wa.me/18299772410?text='+encodeURIComponent(W.mensaje+': '+clean($('h1'))+' ('+(zonas[k]||W.porCuenta)+') (RECOGIDA)');a.addEventListener('click',()=>choose('wa',false));opts.append(a)}
+   const coord=k==='otro'?W.coordinar:T[1];
+   if(offered)add('away',coord,()=>choose('away'));
+   else if(other)add('',coord,()=>{const u=new URL(go.pc.href,location.href);u.hash='reservar';try{sessionStorage.setItem('d-modo',page(u.href)+' away')}catch{}location.href=u.href});
+   else{const a=make('a','d-wa',coord);a.target='_blank';a.rel='noopener';a.href='https://wa.me/18299772410?text='+encodeURIComponent(W.mensaje+': '+clean($('h1'))+' ('+(zonas[k]||W.porCuenta)+') (RECOGIDA)');a.addEventListener('click',()=>choose('wa',false));opts.append(a)}
    if(radio('own'))add('own',W.voySolo,()=>choose('own'));
    const see=make('a','',W.verSi+zonas[k]);see.href=home;see.hidden=k==='otro';
    const change=button('d-cambia',T[2],cambiar);
-   p.append(make('h2','',k==='otro'?W.comoLlegas:T[0].replace('#',zonas[k])));if(offered||other)p.append(make('p','',como));p.append(opts,see,change);panels.push(p);return p;
+   p.append(make('h2','',k==='otro'?W.comoLlegas:T[0].replace('#',zonas[k])));if(offered||other)p.append(make('p','',como));const ya=make('p','d-elegido-l');ya.append(make('span','d-elegido-t'),button('',{es:'Cambiar',en:'Change',fr:'Changer',pt:'Mudar',it:'Cambia',de:'Ändern'}[lang],otraVez));
+   p.append(opts,see,change,ya);panels.push(p);return p;
   };
   const top=build(),at=$('.bt-top-review',main)||$('h1',main)?.nextElementSibling;
   if(at)at.before(top);else main.prepend(top);

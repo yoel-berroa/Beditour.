@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-30: «otro lugar» (y zonas sin recogida): se elige una sola vez cómo llegar; queda una línea con «Cambiar» y la reserva no lo pregunta de nuevo.
 - 2026-12-30: cada zona ve solo sus excursiones (sin bloque de recogida por coordinar); «otro lugar» ve todas y elige coordinar transporte o ir por su cuenta; los programas de delfines ya no se redirigen.
 - 2026-12-30 (web de pruebas): sección de lugares a los que se puede ir coordinando la recogida, en el inicio y en la página de Miches.
 - 2026-12-30: quien entra directo a una excursión desde otra zona va a la salida de su zona.

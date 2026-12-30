@@ -1,9 +1,9 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T16:01:13-04:00",
+  "updated_at": "2026-12-30T16:26:03-04:00",
   "rama": "main",
-  "baseline_commit": "7b6b6acc9ff6f10494670e51c6e60f1b05f5e2b8",
-  "ultimo_avance": "cada zona ve solo sus excursiones (sin bloque de recogida por coordinar); «otro lugar» ve todas y elige coordinar transporte o ir por su cuenta; los programas de delfines ya no se redirigen.",
+  "baseline_commit": "3790415d01739ee4f33f661aa2b60f11110a21ba",
+  "ultimo_avance": "«otro lugar» (y zonas sin recogida): se elige una sola vez cómo llegar; queda una línea con «Cambiar» y la reserva no lo pregunta de nuevo.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
     "barco-privado.html",
@@ -20,9 +20,9 @@
     "de/delfines-funtastic-punta-cana.html",
     "de/delfines-punta-cana.html",
     "de/delfines-royal-excellence-punta-cana.html",
-    "… y 269 más"
+    "… y 270 más"
   ],
-  "cambios": "quien entra directo a una excursión desde otra zona va a la salida de su zona. | la consulta de fechas (saona-availability) acepta la web de pruebas; antes el calendario no dejaba elegir día allí. | Guía del día publicada desde la cola: Barco privado en Punta Cana: ¿lancha, barco o catamarán? (/guia-barco-privado-en-punta-cana). Búsqueda elegida: private c…",
+  "cambios": "cada zona ve solo sus excursiones (sin bloque de recogida por coordinar); «otro lugar» ve todas y elige coordinar transporte o ir por su cuenta; los programas… | quien entra directo a una excursión desde otra zona va a la salida de su zona. | la consulta de fechas (saona-availability) acepta la web de pruebas; antes el calendario no dejaba elegir día allí.",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"
