@@ -689,10 +689,10 @@ async function handle(u){
  if(k==="owe"&&/^BED-[A-F0-9]{12}$/.test(arg)){
   const see=[cb("Ver reserva","detail:"+arg),cb("‹ Menú","menu")];
   try{
-   const [x,info]=await Promise.all([db("driver",{p:{ref:arg}}),db("pickup",{p:{ref:arg}})]);
+   const [x,info,boat]=await Promise.all([db("driver",{p:{ref:arg}}),db("pickup",{p:{ref:arg}}),db("private",{p:{op:"read",ref:arg}})]);
    if(!x)return say("No encontré esa reserva.");
    if(x.cancelled)return say("Esta reserva está cancelada: no hay nada que cobrar.\n"+arg,[see]);
-   const m=owedReply(x,info);return say(m.text,m.keys);
+   const m=owedReply(x,info,boat);return say(m.text,m.keys);
   }catch{return say("No se pudo preparar el mensaje. Vuelve a pulsar el botón.",[see])}
  }
  if(["cash","cashok"].includes(k)&&/^BED-[A-F0-9]{12}$/.test(arg)){

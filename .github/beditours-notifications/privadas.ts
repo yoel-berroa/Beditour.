@@ -2,6 +2,7 @@ import {aire} from "./carta.ts";
 import {day} from "./fecha.ts";
 import {isPark} from "./parque.ts";
 // Aprobar o rechazar reservas privadas desde el chat del titular. Las reglas viven en la base (manage_core); aquí solo hay pantallas.
+import {owedButton} from "./cuanto.ts";
 import {balanceButtons,balanceLink,balanceWhatsapp,methods,usd as money} from "./saldo.ts";
 export const reference=/^BED-[A-F0-9]{12}$/;
 const uuid=/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
@@ -64,6 +65,7 @@ export function privates({call,say,ask,cb,back}){
   const keys=[];
   if(["requested","proposed"].includes(x.state))keys.push([cb(x.state==="proposed"?"✅ Aceptó: aprobar "+day(x.date):"✅ Aprobar","pv:"+ref+":approve")],[cb("📅 Proponer otra fecha","pv:"+ref+":date"),cb("❌ Rechazar","pv:"+ref+":reject")]);
   if(x.balance?.open)keys.push(...balanceButtons(ref,x.balance.method));
+  if(["approved","secured"].includes(x.state))keys.push([owedButton(ref)]);
   if(["approved","secured"].includes(x.state)&&!x.vessel&&!isPark(x.tour))keys.push([cb("🛥 Asignar embarcación","pv:"+ref+":assign")]);
   if(x.state==="approved")keys.push([cb(x.instant?"❌ Cancelar reserva":"❌ Cancelar aprobación","pv:"+ref+":reject")]);
   const wa=clientWhatsapp(x);if(wa)keys.push([{text:x.state==="proposed"?"💬 Preguntar por WhatsApp":"💬 Enviar enlace de pago por WhatsApp",url:wa}]);

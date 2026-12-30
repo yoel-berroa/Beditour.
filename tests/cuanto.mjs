@@ -6,6 +6,12 @@ assert(owedText({...c,paid:130,method:"PayPal"},"en").includes("nothing else to 
 const part=owedText({...c,total:1050,paid:420,method:"PayPal"},"de");assert(part.includes("US$420")&&part.includes("US$630")&&!part.includes("bar am"));
 assert(owedText({...c,method:"tarjeta"},"fr").includes("en ligne"));
 for(const l of ["es","en","fr","pt","it","de","xx",undefined])assert(!/undefined|\{/.test(owedText(c,l)));
+const boat={amount:630,method:null,open:true,link:"00000000-0000-4000-8000-000000000000"},priv={...c,total:1050,paid:420,method:"PayPal"};
+const ask=owedText(priv,"es",boat);assert(ask.includes("US$630")&&ask.includes("en efectivo o con tarjeta?")&&!ask.includes("/pago"));
+assert(owedText(priv,"es",{...boat,method:"cash"}).includes("en efectivo, antes de embarcar"));
+assert(owedText(priv,"en",{...boat,method:"card"}).includes("https://beditours.com/en/pago#00000000"));
+for(const l of ["es","en","fr","pt","it","de"])for(const method of [null,"cash","card","paypal"])assert(!/undefined|\{/.test(owedText(priv,l,{...boat,method})));
+assert(owedReply({reference:"BED-AAAAAAAAAAAA",check:priv,warn:[]},{lang:"es"},{state:"secured",balance:boat}).text.includes("tarjeta?"));
 const r=owedReply({reference:"BED-AAAAAAAAAAAA",check:c,warn:[]},{lang:"en",consent:true,phone:c.phone});
 assert(r.keys[0][0].url.startsWith("https://wa.me/18095550127?text=Hi%20Ana")&&r.text.includes("Amount left to pay"));
 const n=owedReply({reference:"BED-AAAAAAAAAAAA",check:c,warn:[]},{lang:"es",consent:false});
