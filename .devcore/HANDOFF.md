@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T12:07:18-04:00
+- Fecha: 2026-12-30T12:24:12-04:00
 - Rama: main
-- Último commit base verificado: `a02794b3a5379abb9c9bec04a1cbbe00e1d8bc84` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: recogida por coordinar también en Saona y Catalina (formulario.js); solo se ofrece saliendo desde Punta Cana. Funciones desplegadas (operations, dispatch, create-reservation); formulario solo en pruebas.
+- Último commit base verificado: `a3de4a42490debe5ceee900e1183ddbdb2e5c9c0` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: «Estoy en otro lugar» del formulario no sale a quien ya eligió una zona en el inicio. Recogida por coordinar publicada.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, assets/i18n/de/reservar.js, assets/i18n/en/reservar.js, assets/i18n/fr/reservar.js, assets/i18n/it/reservar.js, assets/i18n/pt/reservar.js, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, … y 150 más
-- Avances anteriores: Recogida por coordinar (otro lugar): reserva sin pago, aviso urgente y «Fijar traslado» en Telegram; base y funciones activas, formulario solo en la web de pru… | Parque de aventuras yendo por su cuenta: el punto de encuentro es el parque, con un punto en el mapa sin la ficha (sin teléfono); la hora la damos nosotros. | Santo Domingo yendo por su cuenta: encuentro fijo a las 10:20 a. m. en el Parque Nacional Los Tres Ojos.
+- Archivos modificados: .devcore/CHANGELOG.md, assets/i18n/de/reservar.js, assets/i18n/en/reservar.js, assets/i18n/fr/reservar.js, assets/i18n/it/reservar.js, assets/i18n/pt/reservar.js, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, … y 149 más
+- Avances anteriores: recogida por coordinar también en Saona y Catalina (formulario.js); solo se ofrece saliendo desde Punta Cana. Funciones desplegadas (operations, dispatch, crea… | Recogida por coordinar (otro lugar): reserva sin pago, aviso urgente y «Fijar traslado» en Telegram; base y funciones activas, formulario solo en la web de pru… | Parque de aventuras yendo por su cuenta: el punto de encuentro es el parque, con un punto en el mapa sin la ficha (sin teléfono); la hora la damos nosotros.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

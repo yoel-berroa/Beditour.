@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-30: «Estoy en otro lugar» del formulario no sale a quien ya eligió una zona en el inicio. Recogida por coordinar publicada.
 - 2026-12-30: recogida por coordinar también en Saona y Catalina (formulario.js); solo se ofrece saliendo desde Punta Cana. Funciones desplegadas (operations, dispatch, create-reservation); formulario solo en pruebas.
 - 2026-12-30: Recogida por coordinar (otro lugar): reserva sin pago, aviso urgente y «Fijar traslado» en Telegram; base y funciones activas, formulario solo en la web de pruebas.
 - 2026-12-30: Parque de aventuras yendo por su cuenta: el punto de encuentro es el parque, con un punto en el mapa sin la ficha (sin teléfono); la hora la damos nosotros.

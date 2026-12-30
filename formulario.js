@@ -42,6 +42,9 @@
  const away = ({"es":["Estoy en otro lugar: coordinar mi recogida","Escribe arriba dónde te hospedas. Te damos por WhatsApp el precio del traslado, si lo hay, y la hora. No pagas nada hasta entonces."],"en":["I am staying elsewhere: arrange my pickup","Write above where you are staying. We will send you the transfer price, if any, and the time on WhatsApp. You pay nothing until then."],"fr":["Je loge ailleurs : organiser ma prise en charge","Indiquez ci-dessus où vous logez. Nous vous enverrons par WhatsApp le prix du transfert, s’il y en a un, et l’heure. Vous ne payez rien avant."],"pt":["Estou em outro lugar: combinar meu transporte","Escreva acima onde você está hospedado. Enviaremos pelo WhatsApp o preço do traslado, se houver, e o horário. Você não paga nada até lá."],"it":["Alloggio altrove: organizzare il mio trasferimento","Scrivi sopra dove alloggi. Ti invieremo su WhatsApp il prezzo del trasferimento, se previsto, e l’orario. Fino ad allora non paghi nulla."],"de":["Ich wohne woanders: Abholung vereinbaren","Geben Sie oben an, wo Sie wohnen. Preis für den Transfer, falls einer anfällt, und Uhrzeit schicken wir per WhatsApp. Bis dahin zahlen Sie nichts."]})[document.documentElement.lang];
  let elsewhere = false;
  const from = document.getElementById('origin');
+ // Si en el inicio eligió una zona, ya sabemos dónde está: solo se ofrece a quien eligió «otro lugar» o no eligió.
+ let zone=null;try{zone=localStorage.getItem('d-lugar')||sessionStorage.getItem('d-lugar')}catch{}
+ const known = !!zone && zone !== 'otro';
  window.btAway = () => elsewhere && !own.checked && (!from || from.value === 'Punta Cana');
  const question = (name, title) => {
   const box = document.createElement('fieldset');
@@ -82,7 +85,7 @@
  const sync = () => {
   const alone = own.checked;
   radios.forEach(r => { r.checked = r.value === (alone ? 'own' : elsewhere ? 'away' : 'pickup'); });
-  const offered = !from || from.value === 'Punta Cana';
+  const offered = !known && (!from || from.value === 'Punta Cana');
   radios.forEach(r => { if (r.value === 'away') r.parentNode.hidden = !offered; if (!offered && r.value === 'pickup' && elsewhere && !alone) r.checked = true; });
   later.hidden = alone || !elsewhere || !offered;
   document.querySelector('input[name="transport"][value="' + (alone ? 'own' : 'pickup') + '"]').checked = true;

@@ -68,10 +68,12 @@
     const box=first.closest('fieldset')||first.closest('label').parentElement,l=document.createElement('label'),r=document.createElement('input'),t=document.createElement('span'),note=document.createElement('p');
     r.type='radio';r.name='transport';r.value='away';t.textContent=w[0];l.append(r,t);note.className='bf-note';note.textContent=w[1];note.hidden=true;box.append(l,note);
     const from=document.getElementById('origin');
-    const sync=()=>{const offered=!from||from.value==='Punta Cana';l.hidden=!offered;note.hidden=!offered||!r.checked};
+    let zone=null;try{zone=localStorage.getItem('d-lugar')||sessionStorage.getItem('d-lugar')}catch{}
+    const known=!!zone&&zone!=='otro';
+    const sync=()=>{const offered=!known&&(!from||from.value==='Punta Cana');l.hidden=!offered;note.hidden=!offered||!r.checked};
     sync();
     form.addEventListener('change',sync);document.addEventListener('change',sync);
-    return ()=>r.checked&&quote().info.origin==='Punta Cana';
+    return ()=>!known&&r.checked&&quote().info.origin==='Punta Cana';
   })();
   // Personas: solo se ofrecen las que caben en el grupo o en las unidades elegidas.
   function fillPeople(low,high){
