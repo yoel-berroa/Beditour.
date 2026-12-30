@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-29 · Rama `pruebas` (orden del propietario): en el inicio se ocultan las categorías sin excursiones desde el lugar elegido (en Miches quedan Todas, Aventura y Privadas); diseno.js v=22, diseno.css v=17.
 - 2026-12-29 · Rama `pruebas` (orden del propietario): cuarto botón «Miches» en «¿Dónde te hospedas?» con figurita de montaña y columpio; muestra las siete actividades de día del parque con el aviso de primer turno, suplemento y hoteles (seis idiomas); diseno.js v=21, diseno.css v=16, figuras.svg v=4.
 - 2026-12-29: inicio: con «Todas» se muestran todas las excursiones del lugar elegido (se quitó el límite de seis y el botón para ver el resto); diseno.js v=20.
 - 2026-12-29: `social-cycle` puede corregir el texto de un video ya publicado en Facebook (`pie`); Saona VIP todos los días también en redes y videos.

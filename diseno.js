@@ -73,6 +73,8 @@
   function draw(){
    places.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===place));
    filters.forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===cat));
+   // Solo se ven las categorías que tienen excursiones desde ese lugar.
+   filters.forEach(b=>{b.hidden=b.dataset.filter!=='Todas'&&!data.some(d=>d.go[place]&&d.cat===b.dataset.filter)});
    tip.textContent=place==='mi'?W.miches:W.aviso+(place==='bay'?' '+W.taxi:'');
    const list=data.filter(d=>d.go[place]&&(cat==='Todas'||d.cat===cat));
    data.forEach(d=>{d.card.hidden=!list.includes(d)});
