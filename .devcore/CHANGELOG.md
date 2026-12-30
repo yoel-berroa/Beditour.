@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-29: inicio: con «Todas» se muestran todas las excursiones del lugar elegido (se quitó el límite de seis y el botón para ver el resto); diseno.js v=20.
 - 2026-12-29: `social-cycle` puede corregir el texto de un video ya publicado en Facebook (`pie`); Saona VIP todos los días también en redes y videos.
 - 2026-12-29: diseño nuevo publicado en beditours.com con autorización del propietario (inicio, excursiones, guías, reseñas, efecto de agua leve y fotos más ligeras).
 - 2026-12-29: mensajes más fáciles de leer (correos, Telegram y WhatsApp): estilo común en `carta.ts`, datos por bloques, un renglón por dato y anticipo sin pagar ya no figura como recibido.

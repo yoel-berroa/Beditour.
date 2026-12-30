@@ -52,20 +52,19 @@
    const foot=make('div','d-card-pie');foot.append($('.tour-price',card),link);$('.info',card).append(foot);$('.sal-card',card)?.prepend(figure('calendario'));
    return {card,go,price,base:price?.textContent,link,cat:card.dataset.category};
   });
-  let place='pc',cat='Todas',open=false;
+  let place='pc',cat='Todas';
   try{const s=sessionStorage.getItem('d-lugar');if(names[s])place=s}catch{}
   const panel=make('section','d-lugar'),h=make('h2','',W.donde),row=make('div','d-lugares'),tip=make('p');
-  const places=Object.entries(names).map(([k,n])=>{const b=button('',n,()=>{place=k;open=false;try{sessionStorage.setItem('d-lugar',k)}catch{}draw()});b.dataset.k=k;b.prepend(figure({pc:'palmera',bay:'faro',sd:'monumento'}[k]));row.append(b);return b});
+  const places=Object.entries(names).map(([k,n])=>{const b=button('',n,()=>{place=k;try{sessionStorage.setItem('d-lugar',k)}catch{}draw()});b.dataset.k=k;b.prepend(figure({pc:'palmera',bay:'faro',sd:'monumento'}[k]));row.append(b);return b});
   panel.append(h,row,tip);
   const review=$('.bt-top-review');(review||box).before(panel);
   $('h2',box).textContent=W.que;
   filters.forEach(b=>{
    const first=data.find(d=>d.cat===b.dataset.filter),src=first?$('img',first.card):$('.hero img');
    if(src){const i=new Image();const s=(src.getAttribute('srcset')||'').split(' ')[0]||src.getAttribute('src');i.onerror=()=>{i.onerror=null;i.src=s};i.src=s.replace('-480.webp','-168.webp');i.alt='';i.width=i.height=84;b.prepend(i)}
-   b.onclick=()=>{cat=b.dataset.filter;open=false;draw()};
+   b.onclick=()=>{cat=b.dataset.filter;draw()};
   });
   const count=make('h3','d-cuenta');grid.before(count);
-  const more=button('d-mas','',()=>{open=true;draw()});grid.after(more);
   const easy=make('section','d-facil');easy.append(make('h2','',W.facil));
   const ol=make('ol');[[W.p1,'calendario'],[W.p2,'cartera'],[W.p3,'celular']].forEach(([t,f])=>{const li=make('li');li.append(figure(f),make('span','',t));ol.append(li)});easy.append(ol,make('p','',W.nota));
   box.after(easy);
@@ -73,11 +72,10 @@
    places.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===place));
    filters.forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===cat));
    tip.textContent=W.aviso+(place==='bay'?' '+W.taxi:'');
-   const list=data.filter(d=>d.go[place]&&(cat==='Todas'||d.cat===cat)),short=cat==='Todas'&&!open&&list.length>7;
-   data.forEach(d=>{d.card.hidden=!list.includes(d)||short&&list.indexOf(d)>5});
+   const list=data.filter(d=>d.go[place]&&(cat==='Todas'||d.cat===cat));
+   data.forEach(d=>{d.card.hidden=!list.includes(d)});
    list.forEach(d=>{const t=d.go[place];d.link.href=t.href;if(d.price)d.price.textContent=/US\$/.test(t.price||'')&&d.card.querySelector('.salidas')&&(t!==d.go.pc||!d.card.dataset.bay)?t.price:d.base});
    count.textContent=W.desde+' '+names[place]+' · '+list.length;
-   more.hidden=!short;more.textContent=W.todas.replace('#',list.length);
    // En una categoría sin salidas desde ese lugar, se vuelve a «Todas».
    if(!list.length&&cat!=='Todas'){cat='Todas';draw()}
   }
