@@ -552,3 +552,8 @@ html.d-lee{overflow:hidden}
 .d .d-lugar.d-nohay.d-listo>.d-elegido-l{display:block;margin:0;font-weight:700}
 .d-elegido-l button{padding:8px 0;border:0;background:none;color:var(--verde);text-decoration:underline;font:inherit;cursor:pointer}
 .d-elegido .bf-how :is(legend,label){display:none!important}
+
+.d-otro .bf-card:has(.bf-salidas){display:none!important}
+.d-lugar .d-punto{width:100%;margin:8px 0 0;font-weight:600}
+.d-lugar.d-nohay.d-listo p.d-punto:not([hidden]){display:block!important}
+.d-res .d-lugar p.d-punto{display:none!important}

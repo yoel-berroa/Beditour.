@@ -81,6 +81,21 @@
 
  // ── La zona elegida no tiene recogida para esta excursión ──
  // Se dice claro, en la ficha y en la reserva, y se ofrece qué hacer. En la reserva no se avanza sin elegir.
+ // Quien está en otro lugar no ve «desde Punta Cana»: la excursión se llama «…, tú eliges cómo llegar».
+ function otroNombre(card){
+  const h1=$('h1'),t=$('h3',card);if(!h1||!t)return;
+  let n=clean(t).split(/\s*:/)[0].replace(/\s+(en|à|em|a|in|desde|from|depuis|saindo de|da|ab)\s+Punta Cana.*$/i,'').replace(/^(Excursión a |Excursion à l[’']|Passeio à |Escursione all[’']|Ausflug zur )/i,'').replace(/ excursion$/i,'').replace(/\s+(con|with|avec|com|mit)\s+(snorkeling|Schnorcheln)$/i,'');
+  if(n==='Buggy')n='Buggy Macao';
+  const antes=clean(h1),nuevo=n.charAt(0).toUpperCase()+n.slice(1)+', '+{es:'tú eliges cómo llegar',en:'you choose how to get there',fr:'vous choisissez comment venir',pt:'você escolhe como chegar',it:'scegli tu come arrivare',de:'Sie entscheiden, wie Sie anreisen'}[lang];
+  h1.textContent=nuevo;root.classList.add('d-otro');$$('.d-res-tit strong').forEach(s=>{if(s.textContent===antes)s.textContent=nuevo});
+ }
+ // Punto de salida de quien va por su cuenta, donde Yoel lo fijó.
+ function puntoSalida(){
+  const p=location.pathname,boatDock=/isla-catalina/.test(p)?'La Romana':/isla-saona|saona-vip/.test(p)?'Bayahíbe':'';
+  if(/jet-ski/.test(p))return {es:'El punto y la hora de encuentro te los damos después de confirmar la disponibilidad.',en:'We give you the meeting point and time after confirming availability.',fr:'Nous vous donnons le point et l’heure de rendez-vous après avoir confirmé la disponibilité.',pt:'Informamos o ponto e o horário de encontro depois de confirmar a disponibilidade.',it:'Ti diamo il punto e l’orario di incontro dopo aver confermato la disponibilità.',de:'Treffpunkt und Uhrzeit nennen wir Ihnen, nachdem wir die Verfügbarkeit bestätigt haben.'}[lang];
+  if(!boatDock)return '';
+  return {es:'Salida desde el muelle de #. El punto exacto y la hora te los damos por WhatsApp después de reservar.',en:'Departure from the # pier. We send you the exact spot and time on WhatsApp after you book.',fr:'Départ du quai de #. Nous vous envoyons le point et l’heure exacts par WhatsApp après la réservation.',pt:'Saída do cais de #. Enviamos o ponto e o horário exatos pelo WhatsApp depois da reserva.',it:'Partenza dal molo di #. Ti mandiamo il punto e l’orario esatti su WhatsApp dopo la prenotazione.',de:'Abfahrt am Anleger von #. Den genauen Ort und die Uhrzeit schicken wir Ihnen nach der Buchung per WhatsApp.'}[lang].replace('#',boatDock);
+ }
  async function sinRecogida(main,body){
   let k=null;try{k=localStorage.getItem('d-lugar')||sessionStorage.getItem('d-lugar')}catch{}
   if(!k)return null;
@@ -100,6 +115,7 @@
    const doc=new DOMParser().parseFromString(await (await fetch(home)).text(),'text/html');
    const card=$$('.tour',doc).find(c=>$$('a[href]',c).some(a=>page(a.getAttribute('href'))===page(location.href)));
    if(!card)return null;go=salidasDe(card).go;
+   if(k==='otro')otroNombre(card);
   }catch{return null}
   // Las otras salidas de esta misma excursión. Si el cliente toca una, esa pasa a ser su zona.
   document.addEventListener('click',e=>{const h=e.target.closest?.('a[href]')?.getAttribute('href');if(!h)return;
@@ -119,7 +135,7 @@
   const panels=[],marks={};
   const YA={es:['Vas por tu cuenta','Coordinamos tu transporte'],en:['You get there on your own','We arrange your transport'],fr:['Vous venez par vos propres moyens','Nous organisons votre transport'],pt:['Você vai por conta própria','Combinamos seu transporte'],it:['Arrivi per conto tuo','Organizziamo il tuo trasporto'],de:['Sie reisen selbst an','Wir organisieren Ihren Transport']}[lang];
   // Una vez elegido no se pregunta de nuevo: queda una línea con «Cambiar», también dentro de la reserva.
-  const listo=v=>{const si=v==='own'||v==='away';root.classList.toggle('d-elegido',si);panels.forEach(p=>{p.classList.toggle('d-listo',si);if(si)$('.d-elegido-t',p).textContent=YA[v==='own'?0:1]+' · '})};
+  const listo=v=>{const si=v==='own'||v==='away';root.classList.toggle('d-elegido',si);panels.forEach(p=>{p.classList.toggle('d-listo',si);if(si)$('.d-elegido-t',p).textContent=YA[v==='own'?0:1]+' · ';const s=$('.d-punto',p);if(s)s.hidden=v!=='own'})};
   const otraVez=()=>{listo('');try{sessionStorage.removeItem('d-modo');sessionStorage.removeItem('d-propio')}catch{}};
   const choose=(v,on)=>{const r=radio(v);if(r&&on!==false)r.click();panels.forEach(p=>{p.dataset.ok='1';$$('button[data-v]',p).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))});listo(v);try{sessionStorage.setItem('d-modo',page(location.href)+' '+v)}catch{}};
   const build=()=>{
@@ -133,7 +149,7 @@
    const see=make('a','',W.verSi+zonas[k]);see.href=home;see.hidden=k==='otro';
    const change=button('d-cambia',T[2],cambiar);
    p.append(make('h2','',k==='otro'?W.comoLlegas:T[0].replace('#',zonas[k])));if(offered||other)p.append(make('p','',como));const ya=make('p','d-elegido-l');ya.append(make('span','d-elegido-t'),button('',{es:'Cambiar',en:'Change',fr:'Changer',pt:'Mudar',it:'Cambia',de:'Ändern'}[lang],otraVez));
-   p.append(opts,see,change,ya);panels.push(p);return p;
+   p.append(opts,see,change,ya);const punto=k==='otro'&&puntoSalida();if(punto){const s=make('p','d-punto',punto);s.hidden=true;p.append(s)}panels.push(p);return p;
   };
   const top=build(),at=$('.bt-top-review',main)||$('h1',main)?.nextElementSibling;
   if(at)at.before(top);else main.prepend(top);

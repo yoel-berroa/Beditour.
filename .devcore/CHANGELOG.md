@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-30: quien elige otro lugar ve «…, tú eliges cómo llegar» y el punto de salida (muelle de Bayahíbe o La Romana; jet ski tras confirmar disponibilidad); aviso de suplemento de transporte en delfines desde Bayahíbe.
 - 2026-12-30: delfines, se quita la hora de inicio del programa de correos, WhatsApp, Telegram, preguntas frecuentes y panel; queda solo la hora de llegada.
 - 2026-12-30: delfines, quien va por su cuenta ve solo la hora de llegada al parque en el formulario (sin la hora en que empieza el programa).
 - 2026-12-30: «otro lugar» (y zonas sin recogida): se elige una sola vez cómo llegar; queda una línea con «Cambiar» y la reserva no lo pregunta de nuevo.

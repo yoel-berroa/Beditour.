@@ -2,16 +2,16 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-30T16:49:33-04:00
-- Último avance: delfines, se quita la hora de inicio del programa de correos, WhatsApp, Telegram, preguntas frecuentes y panel; queda solo la hora de llegada.
+- Memoria: 2026-12-30T17:07:15-04:00
+- Último avance: quien elige otro lugar ve «…, tú eliges cómo llegar» y el punto de salida (muelle de Bayahíbe o La Romana; jet ski tras confirmar disponibilidad); aviso de suplemento de transporte en delfines desde Bayahíbe.
 - Avances anteriores (detalle en CHANGELOG.md):
+  - 2026-12-30 · delfines, se quita la hora de inicio del programa de correos, WhatsApp, Telegram, preguntas frecuentes y pane…
   - 2026-12-30 · delfines, quien va por su cuenta ve solo la hora de llegada al parque en el formulario (sin la hora en que em…
   - 2026-12-30 · «otro lugar» (y zonas sin recogida): se elige una sola vez cómo llegar; queda una línea con «Cambiar» y la re…
   - 2026-12-30 · cada zona ve solo sus excursiones (sin bloque de recogida por coordinar); «otro lugar» ve todas y elige coord…
   - 2026-12-30 · quien entra directo a una excursión desde otra zona va a la salida de su zona.
   - 2026-12-30 · la consulta de fechas (saona-availability) acepta la web de pruebas; antes el calendario no dejaba elegir día…
-  - 2026-12-30 · Guía del día publicada desde la cola: Barco privado en Punta Cana: ¿lancha, barco o catamarán? (/guia-barco-p…
-- Base Git comprobada: `58bc86bce6ed588151e9c188c53eb7364eb91dbe` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `591cb7719eb81be8b769bb83d78782b8abcfc428` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.
