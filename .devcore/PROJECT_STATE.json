@@ -1,13 +1,11 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T11:57:34-04:00",
+  "updated_at": "2026-12-30T12:07:18-04:00",
   "rama": "main",
-  "baseline_commit": "1235fe6b48623c9301b5e3e77034821ffb2bea1e",
-  "ultimo_avance": "Recogida por coordinar (otro lugar): reserva sin pago, aviso urgente y «Fijar traslado» en Telegram; base y funciones activas, formulario solo en la web de pruebas.",
+  "baseline_commit": "a02794b3a5379abb9c9bec04a1cbbe00e1d8bc84",
+  "ultimo_avance": "recogida por coordinar también en Saona y Catalina (formulario.js); solo se ofrece saliendo desde Punta Cana. Funciones desplegadas (operations, dispatch, create-reservation); formulario solo en pruebas.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
-    ".github/beditours-notifications/dispatcher.ts",
-    ".github/beditours-notifications/operations.ts",
     "assets/i18n/de/reservar.js",
     "assets/i18n/en/reservar.js",
     "assets/i18n/fr/reservar.js",
@@ -20,9 +18,11 @@
     "catamaran-privado-punta-cana.html",
     "de/barco-privado.html",
     "de/bavaro-adventure-park-punta-cana.html",
-    "… y 136 más"
+    "de/buggy-vip-punta-cana.html",
+    "de/buggy.html",
+    "… y 150 más"
   ],
-  "cambios": "Parque de aventuras yendo por su cuenta: el punto de encuentro es el parque, con un punto en el mapa sin la ficha (sin teléfono); la hora la damos nosotros. | Santo Domingo yendo por su cuenta: encuentro fijo a las 10:20 a. m. en el Parque Nacional Los Tres Ojos. | Todas las excursiones dejan ir por su cuenta (punto y hora por WhatsApp donde no hay muelle) y sin cargo de taxi o transporte; el inicio pregunta «Estoy o esta…",
+  "cambios": "Recogida por coordinar (otro lugar): reserva sin pago, aviso urgente y «Fijar traslado» en Telegram; base y funciones activas, formulario solo en la web de pru… | Parque de aventuras yendo por su cuenta: el punto de encuentro es el parque, con un punto en el mapa sin la ficha (sin teléfono); la hora la damos nosotros. | Santo Domingo yendo por su cuenta: encuentro fijo a las 10:20 a. m. en el Parque Nacional Los Tres Ojos.",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"

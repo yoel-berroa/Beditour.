@@ -38,14 +38,19 @@
  const w = ({"es": ["¿Cómo quieres llegar?", "Recógeme en mi hotel", "Voy por mi cuenta al muelle", "No te recogeremos en el hotel: llegas por tu cuenta al muelle. Te escribiremos con el punto y la hora exacta.", "Te recogemos en: ", "Punto de encuentro: ", "Llegas por tu cuenta al muelle. No hay recogida en el hotel."], "en": ["How will you get there?", "Pick me up at my hotel", "I will get to the pier on my own", "We will not pick you up at your hotel: you get to the pier on your own. We will message you the exact spot and time.", "We pick you up at: ", "Meeting point: ", "You get to the pier on your own. There is no hotel pickup."], "fr": ["Comment souhaitez-vous venir ?", "Venez me chercher à mon hôtel", "Je rejoins le quai par mes propres moyens", "Nous ne viendrons pas vous chercher à l’hôtel : vous rejoignez le quai par vos propres moyens. Nous vous enverrons le point et l’heure exacts.", "Nous venons vous chercher à : ", "Point de rencontre : ", "Vous rejoignez le quai par vos propres moyens. Pas de prise en charge à l’hôtel."], "pt": ["Como você quer chegar?", "Busquem-me no meu hotel", "Vou ao cais por conta própria", "Não vamos buscar você no hotel: você chega ao cais por conta própria. Enviaremos o ponto e o horário exatos.", "Buscamos você em: ", "Ponto de encontro: ", "Você chega ao cais por conta própria. Não há busca no hotel."], "it": ["Come vuoi arrivare?", "Venite a prendermi in hotel", "Raggiungo il molo per conto mio", "Non passeremo a prenderti in hotel: raggiungi il molo per conto tuo. Ti scriveremo il punto e l’orario esatti.", "Passiamo a prenderti a: ", "Punto di incontro: ", "Raggiungi il molo per conto tuo. Non c’è prelievo in hotel."], "de": ["Wie möchten Sie anreisen?", "Holen Sie mich am Hotel ab", "Ich komme selbst zum Anleger", "Wir holen Sie nicht am Hotel ab: Sie kommen selbst zum Anleger. Den genauen Ort und die Uhrzeit schicken wir Ihnen.", "Wir holen Sie ab: ", "Treffpunkt: ", "Sie kommen selbst zum Anleger. Keine Abholung am Hotel."]})[document.documentElement.lang] || null;
  if (!w || !hotel) return;
  const radios = [];
+ // Se hospeda en otro lugar: reserva sin pagar y coordinamos la recogida. Solo saliendo desde Punta Cana.
+ const away = ({"es":["Estoy en otro lugar: coordinar mi recogida","Escribe arriba dónde te hospedas. Te damos por WhatsApp el precio del traslado, si lo hay, y la hora. No pagas nada hasta entonces."],"en":["I am staying elsewhere: arrange my pickup","Write above where you are staying. We will send you the transfer price, if any, and the time on WhatsApp. You pay nothing until then."],"fr":["Je loge ailleurs : organiser ma prise en charge","Indiquez ci-dessus où vous logez. Nous vous enverrons par WhatsApp le prix du transfert, s’il y en a un, et l’heure. Vous ne payez rien avant."],"pt":["Estou em outro lugar: combinar meu transporte","Escreva acima onde você está hospedado. Enviaremos pelo WhatsApp o preço do traslado, se houver, e o horário. Você não paga nada até lá."],"it":["Alloggio altrove: organizzare il mio trasferimento","Scrivi sopra dove alloggi. Ti invieremo su WhatsApp il prezzo del trasferimento, se previsto, e l’orario. Fino ad allora non paghi nulla."],"de":["Ich wohne woanders: Abholung vereinbaren","Geben Sie oben an, wo Sie wohnen. Preis für den Transfer, falls einer anfällt, und Uhrzeit schicken wir per WhatsApp. Bis dahin zahlen Sie nichts."]})[document.documentElement.lang];
+ let elsewhere = false;
+ const from = document.getElementById('origin');
+ window.btAway = () => elsewhere && !own.checked && (!from || from.value === 'Punta Cana');
  const question = (name, title) => {
   const box = document.createElement('fieldset');
   box.className = 'bf-how';
   if (title) { const l = document.createElement('legend'); l.textContent = w[0]; box.append(l); } else box.setAttribute('aria-label', w[0]);
-  for (const value of ['pickup', 'own']) {
+  for (const value of away ? ['pickup', 'own', 'away'] : ['pickup', 'own']) {
    const label = document.createElement('label'), r = document.createElement('input'), t = document.createElement('span');
-   r.type = 'radio'; r.name = name; r.value = value; t.textContent = w[value === 'own' ? 2 : 1];
-   r.addEventListener('change', () => { if (!r.checked) return; own.checked = value === 'own'; own.dispatchEvent(new Event('change', { bubbles: true })); });
+   r.type = 'radio'; r.name = name; r.value = value; t.textContent = value === 'away' ? away[0] : w[value === 'own' ? 2 : 1];
+   r.addEventListener('change', () => { if (!r.checked) return; elsewhere = value === 'away'; own.checked = value === 'own'; own.dispatchEvent(new Event('change', { bubbles: true })); });
    label.append(r, t); box.append(label); radios.push(r);
   }
   return box;
@@ -61,6 +66,9 @@
  const note = document.createElement('p');
  note.className = 'bf-note bf-pier'; note.setAttribute('role', 'status'); note.textContent = w[3];
  hotelLabel.before(note);
+ const later = document.createElement('p');
+ later.className = 'bf-note'; later.textContent = away?.[1] || ''; later.hidden = true;
+ hotelLabel.after(later);
  const summary = document.createElement('p');
  summary.className = 'bf-resumen'; summary.setAttribute('role', 'status');
  const send = document.getElementById('booking-submit') || document.getElementById('bt-submit');
@@ -73,7 +81,10 @@
  let typed = '';
  const sync = () => {
   const alone = own.checked;
-  radios.forEach(r => { r.checked = r.value === (alone ? 'own' : 'pickup'); });
+  radios.forEach(r => { r.checked = r.value === (alone ? 'own' : elsewhere ? 'away' : 'pickup'); });
+  const offered = !from || from.value === 'Punta Cana';
+  radios.forEach(r => { if (r.value === 'away') r.parentNode.hidden = !offered; if (!offered && r.value === 'pickup' && elsewhere && !alone) r.checked = true; });
+  later.hidden = alone || !elsewhere || !offered;
   document.querySelector('input[name="transport"][value="' + (alone ? 'own' : 'pickup') + '"]').checked = true;
   if (alone) { if (hotel.value !== PIER) typed = hotel.value; hotel.value = PIER; }
   else if (hotel.value === PIER) hotel.value = typed;
@@ -91,6 +102,7 @@
  const paying = ({"es": "Paga el día de la excursión, en el punto de encuentro.", "en": "Pay on the day of the excursion, at the meeting point.", "fr": "Payez le jour de l’excursion, au point de rendez-vous.", "pt": "Pague no dia do passeio, no ponto de encontro.", "it": "Paga il giorno dell’escursione, al punto di incontro.", "de": "Zahlen Sie am Tag des Ausflugs am Treffpunkt."})[document.documentElement.lang];
  try { if (sessionStorage.getItem('d-propio')) own.checked = true; } catch {}
  own.addEventListener('change', sync);
+ from?.addEventListener('change', sync);
  for (const type of ['input', 'change']) hotel.addEventListener(type, tellPlan);
  // Al volver atrás el navegador puede recordar la casilla o el texto.
  addEventListener('pageshow', sync);
