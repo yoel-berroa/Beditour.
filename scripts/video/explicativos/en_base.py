@@ -289,7 +289,7 @@ T={
 "Almuerzo buffet": "Buffet lunch",
 "También tienes almuerzo buffet, de comida dominicana, con opciones para vegetarianos.": "You also have a buffet lunch of Dominican food, with options for vegetarians.",
 "De vuelta a La Romana": "Back to La Romana",
-"Entre 4:00 y 4:30 p. m.": "Between 4:00 and 4:30 p. m.",
+"Entre 4:00 y 4:30 p. m.": "Between 4:00 and 4:30 p.m.",
 "Después, el barco nos lleva de vuelta a La Romana. Normalmente llegamos entre las cuatro y las cuatro y media de la tarde.": "After that, the boat takes us back to La Romana. We usually arrive between four and four thirty in the afternoon.",
 "Y de ahí te llevamos de regreso a tu hotel.": "And from there we take you back to your hotel.",
 "Está incluido el transporte de ida y vuelta, el paseo en barco, la parada de snorkel, el tiempo libre en la playa y el almuerzo buffet.": "Round-trip transport, the boat ride, the snorkeling stop, free time on the beach and the buffet lunch are all included.",
