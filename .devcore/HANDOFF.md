@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T08:36:23-04:00
+- Fecha: 2026-12-30T08:45:32-04:00
 - Rama: main
-- Último commit base verificado: `a074f2fc8ed6ba9d2046e4554c8e7ec1a28a55a9` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: «Enviarle cuánto paga» en privadas: dice el resto y, si no eligió cómo pagarlo, se lo pregunta (efectivo o tarjeta); también en la ficha de privadas.
+- Último commit base verificado: `70be62ebb3fe6c007e1782d5bc9d99630024797f` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: el recibo del abono del 40 % trae el botón «Pagar el resto» con el enlace directo.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/cuanto.ts, .github/beditours-notifications/operations.ts, .github/beditours-notifications/privadas.ts, tests/cuanto.mjs
-- Avances anteriores: botón «Enviarle cuánto paga» en la ficha del bot: mensaje en el idioma del cliente para mandarlo por WhatsApp. | pagos devueltos en PayPal: aviso por Telegram, «reembolsado» en la ficha del bot y ventas descontadas; solo lee PayPal. | seis pruebas de reservas puestas al día con el diseño actual (formulario sin la capa por pasos, pregunta «¿Cómo quieres llegar?»). No cambia la página.
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/recibo.ts, tests/recibo.mjs
+- Avances anteriores: «Enviarle cuánto paga» en privadas: dice el resto y, si no eligió cómo pagarlo, se lo pregunta (efectivo o tarjeta); también en la ficha de privadas. | botón «Enviarle cuánto paga» en la ficha del bot: mensaje en el idioma del cliente para mandarlo por WhatsApp. | pagos devueltos en PayPal: aviso por Telegram, «reembolsado» en la ficha del bot y ventas descontadas; solo lee PayPal.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

@@ -11,7 +11,7 @@ import {rivalReport} from "./competencia.ts";
 import {receiptMail,receiptCopy,receiptTelegram,cashButton} from "./recibo.ts";
 import {collect,excursions} from "./busquedas.ts";
 import {pick,messages} from "./maps.ts";
-import {balanceTelegram,balanceMail} from "./saldo.ts";
+import {balanceTelegram,balanceMail,balanceLink} from "./saldo.ts";
 import {readDisputes,disputeMessage,sendPdf} from "./disputas.ts";
 import {jetMail,jetName,jetShift,jetUnits,jetNote,jetButtons,jetMeeting,taxiStop} from "./jetski.ts";
 import {payerMail,payerTelegram} from "./titular.ts";
@@ -214,6 +214,11 @@ async function sendOne(lane,email){
  const j=await db("claim",{lane});if(!j)return false;
  const x=j.data,t=j.channel==="telegram",admin=j.channel==="admin",to=admin?email:x.email;
  const valid=t?token&&chat:/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(to||"");
+ // Recibo del abono: se le pone el enlace para pagar el resto.
+ if(x.kind==="receipt"&&x.part==="deposit"&&j.channel==="client"){
+  const b=(await db("private",{p:{op:"read",ref:x.reference}}).catch(()=>null))?.balance;
+  if(b?.open&&b.link)x.restLink=balanceLink({lang:x.lang,link:b.link});
+ }
  const res=!valid?{status:422,data:{}}:x.kind?t?
   await tg("sendMessage",{chat_id:chat,...(x.kind==="receipt"?receiptTelegram(x):/^(payer|id)_/.test(x.kind)?payerTelegram(x):balanceTelegram(x)),link_preview_options:{is_disabled:true},protect_content:true}):await mail("emails",x.kind==="receipt"?admin?receiptCopy(x,sender,to):receiptMail(x,sender):x.kind==="checkin"?checkinMail(x,sender):/^jet_/.test(x.kind)?jetMail(x,sender):/^(payer|id)_/.test(x.kind)?payerMail(x,sender):balanceMail(x,sender),j.key):t?
   await tg("sendMessage",{chat_id:chat,text:reservaTelegram(x),parse_mode:"HTML",reply_markup:buttons(x),link_preview_options:{is_disabled:true},protect_content:true}):

@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-30: el recibo del abono del 40 % trae el botón «Pagar el resto» con el enlace directo.
 - 2026-12-30: «Enviarle cuánto paga» en privadas: dice el resto y, si no eligió cómo pagarlo, se lo pregunta (efectivo o tarjeta); también en la ficha de privadas.
 - 2026-12-30: botón «Enviarle cuánto paga» en la ficha del bot: mensaje en el idioma del cliente para mandarlo por WhatsApp.
 - 2026-12-30: pagos devueltos en PayPal: aviso por Telegram, «reembolsado» en la ficha del bot y ventas descontadas; solo lee PayPal.

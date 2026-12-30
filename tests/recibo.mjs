@@ -9,4 +9,7 @@ assert.match(receiptMail(x,"b").text,/Número de recibo: REC-AAAAAAAAAAAA\nCódi
 const t=receiptTelegram(x);assert.match(t.text,/PAGO RECIBIDO · US\$130[\s\S]*Efectivo[\s\S]*Pendiente: US\$0/);assert(t.reply_markup.inline_keyboard[0][0].url.length<2000);
 assert.match(receiptTelegram({...x,email:null}).text,/No dejó correo/);assert.equal(receiptWhatsapp({...x,consent:false}),null);
 {const c=receiptCopy(x,"b","o@example.invalid");assert.deepEqual(c.to,["o@example.invalid"]);assert(c.text.includes("a@example.invalid")&&c.html.includes("Recibo de pago")&&!c.html.includes("<b>"))}
-assert(cashButton(x).callback_data.length<=64);assert.match(cashQuestion(x),/US\$130/);{const m=receiptMail({...x,pickup:"United Petroleum · https://maps.app.goo.gl/yWowsPHGBg8uKm9B6"},"b").text;assert(m.includes("Punto de encuentro: United")&&!/hotel/i.test(m))}console.log("Recibos correctos");
+assert(cashButton(x).callback_data.length<=64);assert.match(cashQuestion(x),/US\$130/);{const m=receiptMail({...x,pickup:"United Petroleum · https://maps.app.goo.gl/yWowsPHGBg8uKm9B6"},"b").text;assert(m.includes("Punto de encuentro: United")&&!/hotel/i.test(m))}for(const lang of ["es","en","fr","pt","it","de"]){const m=receiptMail({...x,lang,tour:"Lancha privada",amount:52,part:"deposit",restLink:"https://beditours.com/pago#abc"},"b");assert(m.html.includes('href="https://beditours.com/pago#abc"')&&m.text.includes("https://beditours.com/pago#abc"))}
+assert(!receiptMail({...x,restLink:"https://beditours.com/pago#abc"},"b").html.includes("pago#abc"));
+assert(receiptMail({...x,part:"deposit",restLink:"https://beditours.com/pago#abc"},"b").text.includes("Pagar el resto: https"));
+console.log("Recibos correctos");
