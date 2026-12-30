@@ -2,16 +2,16 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-30T07:35:30-04:00
-- Último avance: Siete videos explicativos en YouTube y en su página (aprobados por el propietario): Saona VIP e Isla Catalina desde sus tres salidas y Samaná desde Punta Cana. Los de Saona VIP ya dicen «todos los días». Quedan siete en español para la noche del 31-dic.
+- Memoria: 2026-12-30T07:37:27-04:00
+- Último avance: en iPhone, el primer toque en «Continuar» del paso de datos ya no se pierde.
 - Avances anteriores (detalle en CHANGELOG.md):
+  - 2026-12-30 · Siete videos explicativos en YouTube y en su página (aprobados por el propietario): Saona VIP e Isla Catalina…
   - 2026-12-30 · el recorrido de botones sigue los cuatro pasos del diseño nuevo y puede correr como iPhone, Android o computa…
   - 2026-12-30 · preparado (sin desplegar) el aviso por Telegram de un pago aprobado en PayPal sin terminar: `aprobado.ts`, mi…
   - 2026-12-30 · tests/parque.py reserva por los pasos del diseño nuevo («Reservar» → Seguir). Solo pruebas.
   - 2026-12-30 · rendimiento: sin saltos al cargar (diseno.js blocking=render), fotos de 320 px para las miniaturas y portada…
   - 2026-12-29 · página de Miches: tarjetas iguales a las del inicio (miches.css). En pruebas.
-  - 2026-12-29 · página de Miches: cada excursión lleva «desde Miches» en su título (6 idiomas). En pruebas.
-- Base Git comprobada: `3e537e51f1ca62b2192d9679d2988569b512891a` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `c9c44020be4b7cd6d254554f3e4290c98957c56e` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.
