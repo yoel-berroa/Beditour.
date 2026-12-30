@@ -104,7 +104,7 @@ def photos(raw,path):
   t=re.sub(r'\s(?:srcset|sizes)="[^"]*"','',m[0])
   q=re.search(r'\ssrc="(/?)(assets/[^"]+)"',t)
   if not q or q[2] not in FOTOS.get('_',{}):return t
-  full,small=FOTOS['_'][q[2]];vw,px=sizes.get(q[2],[100,800])
+  full,small=FOTOS['_'][q[2]];vw,px=sizes.get(q[2],[100,800]);vw=min(vw,100)
   base=q[1]+'assets/m/'+re.sub(r'\.\w+$','',q[2][7:]).replace('/','_')
   srcset=', '.join([f'{base}-{w}.webp {w}w' for w in small]+[f'{q[1]}{q[2]} {full}w'])
   # Pantallas muy densas: con el 70 % de los puntos se ve igual y pesa la mitad.
@@ -273,7 +273,7 @@ def con_video(out,raw,path,lang):
  return out.replace(k,b+k)
 def diseno():
  # Toda página nueva (guía de la cola, excursión o salida) toma sola el diseño y sus figuritas.
- quita=re.search(r'<script>document\.documentElement\.classList\.add\("d"\)</script>.*?<script defer src="/diseno\.js\?v=\d+"></script>|<link rel="stylesheet" href="/diseno\.css\?v=\d+">.*?<script defer src="/diseno\.js\?v=\d+"></script>',(ROOT/'index.html').read_text(),re.S)
+ quita=re.search(r'<script>document\.documentElement\.classList\.add\("d"\)</script>.*?<script defer src="/diseno\.js\?v=\d+"[^>]*></script>|<link rel="stylesheet" href="/diseno\.css\?v=\d+">.*?<script defer src="/diseno\.js\?v=\d+"[^>]*></script>',(ROOT/'index.html').read_text(),re.S)
  if not quita:return
  for p in PAGES:
   t=p.read_text()

@@ -4,7 +4,7 @@
 scripts/i18n/build.py pone solo el srcset de cada foto que tenga versiones. Después de añadir fotos nuevas: este programa y el build."""
 import re,sys,json,glob
 from pathlib import Path
-R=Path(__file__).resolve().parents[1];J=R/'scripts/i18n/fotos.json';ANCHOS=(480,700,900)
+R=Path(__file__).resolve().parents[1];J=R/'scripts/i18n/fotos.json';ANCHOS=(320,480,700,900)
 def nombre(src,w):return 'assets/m/'+re.sub(r'\.\w+$','',src.removeprefix('assets/')).replace('/','_')+f'-{w}.webp'
 def paginas():return [f for f in sorted(R.glob('*.html')) if f.stem not in('admin-reservas','confirmar','verificar','pago','hoy','foto')]
 def usadas():
