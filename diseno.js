@@ -161,6 +161,45 @@
   }
  }
 
+ // ── Reseñas en el inicio: una corta que va cambiando y una ventana para leerlas sin salir de la página ──
+ // Nota real de la ficha de Google, puesta a mano: {nota:'4,9',total:120}. Mientras sea null no se enseña ninguna nota.
+ const NOTA=null;
+ const R={"es":["Reseñas de Google","Ver más reseñas","Lo que dicen nuestros clientes","Una selección de opiniones de 5 estrellas en Google, en el idioma en que las escribieron.","Reservar ahora","Ver todas en Google Maps","Cerrar","reseñas"],"en":["Google reviews","See more reviews","What our guests say","A selection of 5-star reviews on Google, in the language they were written.","Book now","See all on Google Maps","Close","reviews"],"fr":["Avis Google","Voir plus d’avis","Ce que disent nos clients","Une sélection d’avis 5 étoiles sur Google, dans leur langue d’origine.","Réserver maintenant","Voir tous les avis sur Google Maps","Fermer","avis"],"pt":["Avaliações do Google","Ver mais avaliações","O que dizem nossos clientes","Uma seleção de avaliações de 5 estrelas no Google, no idioma em que foram escritas.","Reservar agora","Ver todas no Google Maps","Fechar","avaliações"],"it":["Recensioni Google","Vedi altre recensioni","Cosa dicono i nostri clienti","Una selezione di recensioni a 5 stelle su Google, nella lingua in cui sono state scritte.","Prenota ora","Vedi tutte su Google Maps","Chiudi","recensioni"],"de":["Google-Bewertungen","Mehr Bewertungen ansehen","Das sagen unsere Gäste","Eine Auswahl von 5-Sterne-Bewertungen bei Google, in der Originalsprache.","Jetzt buchen","Alle auf Google Maps ansehen","Schließen","Bewertungen"]}[lang];
+ function reviews(){
+  const card=$('.bt-top-review'),maps=$('#resenas a[href*="maps"]');if(!card)return;
+  const list=$$('.bt-track .bt-review').map(r=>({name:clean($('figcaption',r)).replace(/ · Google$/,''),text:$('blockquote',r).textContent,lang:$('blockquote',r).lang}));
+  if(list.length<2)return;
+  const stars=()=>{const s=make('span','bt-stars','★★★★★');s.setAttribute('role','img');s.setAttribute('aria-label','5/5');return s};
+  const face=x=>{const f=make('span','d-r-cara',x.name.charAt(0).toUpperCase());f.setAttribute('aria-hidden','true');return f};
+  const quote=x=>{const q=make('blockquote','',x.text);q.lang=x.lang;return q};
+  const top=make('div','d-r-top');if(NOTA)top.append(make('strong','d-r-nota',NOTA.nota));top.append(stars(),make('span','d-r-de',NOTA?R[0]+' · '+NOTA.total:R[0]));
+  const one=make('div','d-r-una'),more=button('d-r-mas',R[1],()=>open());
+  card.classList.add('d-resena');card.replaceChildren(top,one,more);
+  let i=0,stop=false,win=null;
+  const paint=()=>{const x=list[i],b=make('div','d-r-texto');b.append(quote(x),make('span','d-r-nombre',x.name));one.replaceChildren(face(x),b)};paint();
+  for(const [on,off,t] of [['pointerenter','pointerleave',0],['focusin','focusout',0],['touchstart','touchend',8000]]){card.addEventListener(on,()=>stop=true,{passive:true});card.addEventListener(off,()=>setTimeout(()=>stop=false,t),{passive:true})}
+  let seen=false;new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(card);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(seen&&!stop&&!document.hidden&&!win?.open){i=(i+1)%list.length;paint()}},6500);
+  let after=null;
+  function open(){
+   if(!win){
+    win=make('dialog','d-r-ventana');win.setAttribute('aria-labelledby','d-r-t');
+    const head=make('div','d-r-cab'),t=make('div'),h=make('h2','',R[2]);h.id='d-r-t';t.append(h,make('p','',R[3]));
+    const x=button('d-ico-b','',()=>win.close());x.setAttribute('aria-label',R[6]);x.append(icon(I.cerrar));head.append(t,x);
+    const all=make('div','d-r-lista');all.tabIndex=0;list.forEach(r=>{const f=make('figure'),c=make('figcaption'),n=make('span','',r.name);c.append(face(r),n,stars());f.append(c,quote(r));all.append(f)});
+    const foot=make('div','d-r-pie'),go=button('d-coral',R[4],()=>{after=()=>$('#excursiones').scrollIntoView({block:'start'});win.close()});foot.append(go);
+    if(maps){const a=make('a','',R[5]);a.href=maps.href;a.target='_blank';a.rel='noopener noreferrer';foot.append(a)}
+    win.append(head,all,foot);document.body.append(win);
+    win.addEventListener('click',e=>{if(e.target===win)win.close()});
+    win.addEventListener('close',()=>{root.classList.remove('d-lee');if(history.state?.r)history.back();else end()});
+    const end=()=>{const f=after;after=null;if(f)requestAnimationFrame(f)};
+    addEventListener('popstate',()=>{if(win.open)win.close();else end()});
+   }
+   win.showModal();root.classList.add('d-lee');$('.d-r-lista',win).scrollTop=0;
+   try{history.pushState({r:1},'')}catch{}
+  }
+ }
+
  // ── Guías: una tarjeta por guía, con su foto, su tema y su figurita ──
  // Una guía nueva sin regla propia sale en «Organiza tu viaje».
  const TEMAS={"es":["Todas","Mar e islas","Aventura y cultura","Organiza tu viaje"],"en":["All","Sea and islands","Adventure and culture","Plan your trip"],"fr":["Tous","Mer et îles","Aventure et culture","Préparez votre voyage"],"pt":["Todos","Mar e ilhas","Aventura e cultura","Organize sua viagem"],"it":["Tutte","Mare e isole","Avventura e cultura","Organizza il viaggio"],"de":["Alle","Meer und Inseln","Abenteuer und Kultur","Reise planen"]}[lang];
@@ -384,7 +423,7 @@
 
  const main=$('main');if(!main)return;
  figures();guides();
- if($('.tour',main)&&$('.filters',main))home();
+ if($('.tour',main)&&$('.filters',main)){home();document.readyState==='complete'?reviews():addEventListener('DOMContentLoaded',reviews)}
  else{
   const controls=$('#saona')||$('#reserva');
   if(controls&&main)tour(main,controls);else{root.classList.add('d-guia');const a=$(':scope>article',main);if(a)article(a)}
