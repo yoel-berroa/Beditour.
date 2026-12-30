@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T22:27:50-04:00
+- Fecha: 2026-12-29T23:32:45-04:00
 - Rama: main
-- Último commit base verificado: `77af72cf417f08142abc87810d502ede1619f5c4` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: inicio: con «Todas» se muestran todas las excursiones del lugar elegido (se quitó el límite de seis y el botón para ver el resto); diseno.js v=20.
+- Último commit base verificado: `ed6508bcab30bd4ac291c06a1620969a02143b10` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Rama `pruebas` (orden del propietario): cuarto botón «Miches» en «¿Dónde te hospedas?» con figurita de montaña y columpio; muestra las siete actividades de día del parque con el aviso de primer turno, suplemento y hoteles (seis idiomas); diseno.js v=21, diseno.css v=16, figuras.svg v=4.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 257 más
-- Avances anteriores: `social-cycle` puede corregir el texto de un video ya publicado en Facebook (`pie`); Saona VIP todos los días también en redes y videos. | diseño nuevo publicado en beditours.com con autorización del propietario (inicio, excursiones, guías, reseñas, efecto de agua leve y fotos más ligeras). | mensajes más fáciles de leer (correos, Telegram y WhatsApp): estilo común en `carta.ts`, datos por bloques, un renglón por dato y anticipo sin pagar ya no figu…
+- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 259 más
+- Avances anteriores: inicio: con «Todas» se muestran todas las excursiones del lugar elegido (se quitó el límite de seis y el botón para ver el resto); diseno.js v=20. | `social-cycle` puede corregir el texto de un video ya publicado en Facebook (`pie`); Saona VIP todos los días también en redes y videos. | diseño nuevo publicado en beditours.com con autorización del propietario (inicio, excursiones, guías, reseñas, efecto de agua leve y fotos más ligeras).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
