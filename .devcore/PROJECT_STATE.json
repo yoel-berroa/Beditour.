@@ -1,16 +1,15 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T08:45:32-04:00",
+  "updated_at": "2026-12-30T08:46:28-04:00",
   "rama": "main",
-  "baseline_commit": "70be62ebb3fe6c007e1782d5bc9d99630024797f",
-  "ultimo_avance": "el recibo del abono del 40 % trae el botón «Pagar el resto» con el enlace directo.",
+  "baseline_commit": "d20c146fd0c46cd38df0ccb4b095ef03a767964f",
+  "ultimo_avance": "el WhatsApp de «cuánto paga» lleva el enlace del resto también si eligió efectivo.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
-    ".github/beditours-notifications/dispatcher.ts",
-    ".github/beditours-notifications/recibo.ts",
-    "tests/recibo.mjs"
+    ".github/beditours-notifications/cuanto.ts",
+    "tests/cuanto.mjs"
   ],
-  "cambios": "«Enviarle cuánto paga» en privadas: dice el resto y, si no eligió cómo pagarlo, se lo pregunta (efectivo o tarjeta); también en la ficha de privadas. | botón «Enviarle cuánto paga» en la ficha del bot: mensaje en el idioma del cliente para mandarlo por WhatsApp. | pagos devueltos en PayPal: aviso por Telegram, «reembolsado» en la ficha del bot y ventas descontadas; solo lee PayPal.",
+  "cambios": "el recibo del abono del 40 % trae el botón «Pagar el resto» con el enlace directo. | «Enviarle cuánto paga» en privadas: dice el resto y, si no eligió cómo pagarlo, se lo pregunta (efectivo o tarjeta); también en la ficha de privadas. | botón «Enviarle cuánto paga» en la ficha del bot: mensaje en el idioma del cliente para mandarlo por WhatsApp.",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"

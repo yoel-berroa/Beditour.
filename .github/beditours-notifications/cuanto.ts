@@ -16,7 +16,7 @@ const T={
 function rest(t,b,lang){
  const link=b.open&&b.link?balanceLink({lang,link:b.link}):null;
  if(!b.method)return [t.ask,...(link?[t.either+" "+link]:[])];
- if(b.method==="cash")return [t.restCash];
+ if(b.method==="cash")return [t.restCash,...(link?[t.either+" "+link]:[])];
  return [t.restOnline.replace("{m}",b.method==="paypal"?"PayPal":t.card),...(link?[t.here+" "+link]:[])];
 }
 // c: check de bt_notify_driver. lang: idioma del cliente. balance: saldo de una privada con el anticipo pagado.

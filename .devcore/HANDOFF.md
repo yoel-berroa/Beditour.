@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T08:45:32-04:00
+- Fecha: 2026-12-30T08:46:28-04:00
 - Rama: main
-- Último commit base verificado: `70be62ebb3fe6c007e1782d5bc9d99630024797f` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: el recibo del abono del 40 % trae el botón «Pagar el resto» con el enlace directo.
+- Último commit base verificado: `d20c146fd0c46cd38df0ccb4b095ef03a767964f` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: el WhatsApp de «cuánto paga» lleva el enlace del resto también si eligió efectivo.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/recibo.ts, tests/recibo.mjs
-- Avances anteriores: «Enviarle cuánto paga» en privadas: dice el resto y, si no eligió cómo pagarlo, se lo pregunta (efectivo o tarjeta); también en la ficha de privadas. | botón «Enviarle cuánto paga» en la ficha del bot: mensaje en el idioma del cliente para mandarlo por WhatsApp. | pagos devueltos en PayPal: aviso por Telegram, «reembolsado» en la ficha del bot y ventas descontadas; solo lee PayPal.
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/cuanto.ts, tests/cuanto.mjs
+- Avances anteriores: el recibo del abono del 40 % trae el botón «Pagar el resto» con el enlace directo. | «Enviarle cuánto paga» en privadas: dice el resto y, si no eligió cómo pagarlo, se lo pregunta (efectivo o tarjeta); también en la ficha de privadas. | botón «Enviarle cuánto paga» en la ficha del bot: mensaje en el idioma del cliente para mandarlo por WhatsApp.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
