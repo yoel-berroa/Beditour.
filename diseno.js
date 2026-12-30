@@ -54,7 +54,8 @@
  if(location.hostname.startsWith('beditours-pruebas.')&&new URLSearchParams(location.search).has('nuevo'))try{localStorage.removeItem('d-lugar');sessionStorage.removeItem('d-lugar')}catch{}
 
  // ── Ficha sin zona elegida: se pregunta ahí mismo ──
- function preguntaZona(main){
+ // También va como primera pregunta dentro de la reserva (enReserva): allí no se avanza sin contestarla.
+ function preguntaZona(main,enReserva){
   try{if(localStorage.getItem('d-lugar')||sessionStorage.getItem('d-lugar'))return}catch{return}
   const panel=make('section','d-lugar'),row=make('div','d-lugares'),say=make('p');say.setAttribute('role','status');
   const page=h=>new URL(h,location.href).pathname.replace(/\.html$/,''),home=(lang==='es'?'':'/'+lang)+'/';
@@ -65,15 +66,18 @@
     const doc=new DOMParser().parseFromString(await (await fetch(home)).text(),'text/html');
     const card=$$('.tour',doc).find(c=>$$('a[href]',c).some(a=>page(a.getAttribute('href'))===page(location.href)));
     if(card){const go=salidasDe(card).go[k];
-     if(!go){const a=make('a','',W.verSi+zonas[k]);a.href=home;say.textContent=W.noSale+zonas[k]+'. ';say.append(a);return}
+     if(!go){panel.dataset.ok='1';const a=make('a','',W.verSi+zonas[k]);a.href=home;say.textContent=W.noSale+zonas[k]+'. ';say.append(a);return}
      to=go.href}
    }catch{}
-   if(to&&page(to)!==page(location.href))location.href=to;else location.reload();
+   // Desde la reserva, la página vuelve a abrirse con la reserva abierta.
+   const u=new URL(to||location.href,location.href);if(enReserva)u.hash='reservar';
+   if(page(u.href)!==page(location.href))location.href=u.href;else{if(enReserva)history.replaceState(null,'',u.href);location.reload()}
   };
   Object.entries(zonas).forEach(([k,n])=>{const b=button('',n,()=>pick(k));b.prepend(figure(figs[k]));row.append(b)});
   panel.append(make('h2','',W.donde),make('p','d-empieza',W.empieza),row,button('d-otro',W.otroSitio,()=>pick('otro')),say);
-  const at=$('.bt-top-review',main)||$('h1',main)?.nextElementSibling;
+  const at=!enReserva&&($('.bt-top-review',main)||$('h1',main)?.nextElementSibling);
   if(at)at.before(panel);else main.prepend(panel);
+  return panel;
  }
 
  // ── Inicio ──
@@ -365,8 +369,9 @@
   const watch=new MutationObserver(paint);
   watch.observe(total,{childList:true,characterData:true,subtree:true});
   watch.observe(submit,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['disabled']});
+  const zona=preguntaZona(body,true);
   function show(k){
-   step=k;wiz.dataset.paso=k;say.textContent='';
+   step=k;wiz.dataset.paso=k;say.textContent='';if(zona)zona.hidden=k!==1;
    where.textContent=k>4?W.listo:W.paso.replace('#',k)+' · '+W['t'+k];
    [...bars.children].forEach((b,i)=>b.classList.toggle('on',i<k));
    foot.hidden=k>4;back.style.visibility=k>1&&k<5?'':'hidden';
@@ -385,6 +390,7 @@
   }
   function advance(){
    if(step===1){
+    if(zona&&!zona.dataset.ok){say.textContent=W.pideZona;body.scrollTop=0;return}
     start.click();
     const locked=panel.hidden||form.hidden;
     if(locked){say.textContent=clean($('#bf-need'))||clean($('#minimum'))||clean($('#df-need'))||'';return}

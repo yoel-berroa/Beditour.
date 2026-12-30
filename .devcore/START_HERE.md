@@ -2,7 +2,7 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-30T12:34:07-04:00
+- Memoria: 2026-12-30T12:46:01-04:00
 - Último avance: Guía del día publicada desde la cola: Barco privado en Punta Cana: ¿lancha, barco o catamarán? (/guia-barco-privado-en-punta-cana). Búsqueda elegida: private catamaran punta cana. Quedan 4 preparadas.
 - Avances anteriores (detalle en CHANGELOG.md):
   - 2026-12-30 · la guía del día no salió porque faltaba beautifulsoup4 en el programa (figuras.py). Herramientas en scripts/r…
@@ -11,7 +11,7 @@ Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español 
   - 2026-12-30 · Recogida por coordinar (otro lugar): reserva sin pago, aviso urgente y «Fijar traslado» en Telegram; base y f…
   - 2026-12-30 · Parque de aventuras yendo por su cuenta: el punto de encuentro es el parque, con un punto en el mapa sin la f…
   - 2026-12-30 · Santo Domingo yendo por su cuenta: encuentro fijo a las 10:20 a. m. en el Parque Nacional Los Tres Ojos.
-- Base Git comprobada: `0961aff0771e807640f27ab4fb6823b5e0bc393c` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `0183caca14de9654c6bd14f3dc85feaeb2dc3e2a` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.

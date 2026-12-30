@@ -532,3 +532,5 @@ html.d-lee{overflow:hidden}
 .d .d-pregunta p.d-extra{margin:0;font-size:16px;line-height:1.45;text-align:center}
 .d-tour .d-lugar{margin:14px auto;width:calc(100% - 28px)}
 .d-tour .d-lugar .d-otro{width:100%;margin-top:8px}
+.d .d-res .d-lugar{margin:0 0 14px;width:auto;box-shadow:none;border:2px solid var(--linea)}
+.d .d-res .d-lugar[hidden]{display:none}

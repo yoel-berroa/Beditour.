@@ -1,8 +1,8 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T12:34:07-04:00",
+  "updated_at": "2026-12-30T12:46:01-04:00",
   "rama": "main",
-  "baseline_commit": "0961aff0771e807640f27ab4fb6823b5e0bc393c",
+  "baseline_commit": "0183caca14de9654c6bd14f3dc85feaeb2dc3e2a",
   "ultimo_avance": "Guía del día publicada desde la cola: Barco privado en Punta Cana: ¿lancha, barco o catamarán? (/guia-barco-privado-en-punta-cana). Búsqueda elegida: private catamaran punta cana. Quedan 4 preparadas.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",

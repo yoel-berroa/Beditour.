@@ -1,7 +1,7 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T12:34:07-04:00
+- Fecha: 2026-12-30T12:46:01-04:00
 - Rama: main
-- Último commit base verificado: `0961aff0771e807640f27ab4fb6823b5e0bc393c` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `0183caca14de9654c6bd14f3dc85feaeb2dc3e2a` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: Guía del día publicada desde la cola: Barco privado en Punta Cana: ¿lancha, barco o catamarán? (/guia-barco-privado-en-punta-cana). Búsqueda elegida: private catamaran punta cana. Quedan 4 preparadas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
