@@ -114,7 +114,7 @@
    const add=(v,text,fn)=>{const b=button('d-mas',text,fn);if(v){b.dataset.v=v;b.setAttribute('aria-pressed','false')}opts.append(b)};
    if(offered)add('away',T[1],()=>choose('away'));
    else if(other)add('',T[1],()=>{const u=new URL(go.pc.href,location.href);u.hash='reservar';try{sessionStorage.setItem('d-modo',page(u.href)+' away')}catch{}location.href=u.href});
-   else{const a=make('a','d-wa',W.escribir);a.target='_blank';a.rel='noopener';a.href='https://wa.me/18299772410?text='+encodeURIComponent(W.mensaje+': '+clean($('h1'))+' ('+zonas[k]+') (RECOGIDA)');a.addEventListener('click',()=>choose('wa',false));opts.append(a)}
+   else{const a=make('a','d-wa',T[1]);a.target='_blank';a.rel='noopener';a.href='https://wa.me/18299772410?text='+encodeURIComponent(W.mensaje+': '+clean($('h1'))+' ('+zonas[k]+') (RECOGIDA)');a.addEventListener('click',()=>choose('wa',false));opts.append(a)}
    if(radio('own'))add('own',W.voySolo,()=>choose('own'));
    const see=make('a','',W.verSi+zonas[k]);see.href=home;
    const change=button('d-cambia',T[2],cambiar);

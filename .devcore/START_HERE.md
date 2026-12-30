@@ -2,7 +2,7 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-30T13:11:28-04:00
+- Memoria: 2026-12-30T13:12:35-04:00
 - Último avance: la consulta de fechas (saona-availability) acepta la web de pruebas; antes el calendario no dejaba elegir día allí.
 - Avances anteriores (detalle en CHANGELOG.md):
   - 2026-12-30 · Guía del día publicada desde la cola: Barco privado en Punta Cana: ¿lancha, barco o catamarán? (/guia-barco-p…
@@ -11,7 +11,7 @@ Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español 
   - 2026-12-30 · recogida por coordinar también en Saona y Catalina (formulario.js); solo se ofrece saliendo desde Punta Cana.…
   - 2026-12-30 · Recogida por coordinar (otro lugar): reserva sin pago, aviso urgente y «Fijar traslado» en Telegram; base y f…
   - 2026-12-30 · Parque de aventuras yendo por su cuenta: el punto de encuentro es el parque, con un punto en el mapa sin la f…
-- Base Git comprobada: `8fe923323915d5651d718db7c9cbd7a1a2b88db0` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `f435778f837656379337187fa322096d0bbe9108` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.
