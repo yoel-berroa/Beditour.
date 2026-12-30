@@ -2,7 +2,7 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-30T01:18:11-04:00
+- Memoria: 2026-12-30T01:19:32-04:00
 - Último avance: Siete videos explicativos en YouTube y en su página (aprobados por el propietario): Saona VIP e Isla Catalina desde sus tres salidas y Samaná desde Punta Cana. Los de Saona VIP ya dicen «todos los días». Quedan siete en español para la noche del 31-dic.
 - Avances anteriores (detalle en CHANGELOG.md):
   - 2026-12-30 · el recorrido de botones sigue los cuatro pasos del diseño nuevo y puede correr como iPhone, Android o computa…
@@ -11,7 +11,7 @@ Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español 
   - 2026-12-30 · rendimiento: sin saltos al cargar (diseno.js blocking=render), fotos de 320 px para las miniaturas y portada…
   - 2026-12-29 · página de Miches: tarjetas iguales a las del inicio (miches.css). En pruebas.
   - 2026-12-29 · página de Miches: cada excursión lleva «desde Miches» en su título (6 idiomas). En pruebas.
-- Base Git comprobada: `62c6d91570c82be6313b72db8517467c0e257290` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `3eebe3e501488fd48994b332e2c23760388d058d` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.
