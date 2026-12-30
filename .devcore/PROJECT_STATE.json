@@ -1,9 +1,9 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T10:53:46-04:00",
+  "updated_at": "2026-12-30T10:59:06-04:00",
   "rama": "main",
-  "baseline_commit": "f7b0aa21a19672a386a9897f69292efaa99ae536",
-  "ultimo_avance": "Inicio, en «otro lugar» lancha y barco privados abren directo porque incluyen recogida en cualquier hotel (web de pruebas).",
+  "baseline_commit": "c2f049947114c7f1f821a9dc64b89e2bcf4dc813",
+  "ultimo_avance": "Inicio, desde «otro lugar» todas (salvo barco privado) ofrecen cuadrar el traslado; donde se puede, también ir por su cuenta (web de pruebas).",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
     "barco-privado.html",
@@ -22,7 +22,7 @@
     "de/delfines-royal-excellence-punta-cana.html",
     "… y 257 más"
   ],
-  "cambios": "Inicio, «Estoy en otro lugar» muestra todas las excursiones y ofrece cuadrar la recogida por WhatsApp (web de pruebas). | Inicio, «Empieza aquí» pasa a texto suave, separado y con flecha hacia las zonas (web de pruebas). | Inicio, destello que cruza las cuatro zonas mientras no se ha elegido (web de pruebas).",
+  "cambios": "Inicio, en «otro lugar» lancha y barco privados abren directo porque incluyen recogida en cualquier hotel (web de pruebas). | Inicio, «Estoy en otro lugar» muestra todas las excursiones y ofrece cuadrar la recogida por WhatsApp (web de pruebas). | Inicio, «Empieza aquí» pasa a texto suave, separado y con flecha hacia las zonas (web de pruebas).",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"
