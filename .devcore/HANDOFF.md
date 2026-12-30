@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T23:48:31-04:00
+- Fecha: 2026-12-29T23:56:45-04:00
 - Rama: main
-- Último commit base verificado: `063217f88780ea3bcf435b2b8d9ca45b2bb19866` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: página /excursiones-desde-miches (6 idiomas), tarjeta de acceso al elegir Miches y enlace en el pie del inicio. En pruebas.
+- Último commit base verificado: `8acfb00b8f6d6e9248c9c26a961103918d281811` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: página de Miches: cada excursión lleva «desde Miches» en su título (6 idiomas). En pruebas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 267 más
-- Avances anteriores: Rama `pruebas` (orden del propietario): en el inicio se ocultan las categorías sin excursiones desde el lugar elegido (en Miches quedan Todas, Aventura y Priva… | Rama `pruebas` (orden del propietario): cuarto botón «Miches» en «¿Dónde te hospedas?» con figurita de montaña y columpio; muestra las siete actividades de día… | inicio: con «Todas» se muestran todas las excursiones del lugar elegido (se quitó el límite de seis y el botón para ver el resto); diseno.js v=20.
+- Archivos modificados: .devcore/CHANGELOG.md, de/excursiones-desde-miches.html, en/excursiones-desde-miches.html, excursiones-desde-miches.html, fr/excursiones-desde-miches.html, it/excursiones-desde-miches.html, pt/excursiones-desde-miches.html, scripts/i18n/translations.json
+- Avances anteriores: página /excursiones-desde-miches (6 idiomas), tarjeta de acceso al elegir Miches y enlace en el pie del inicio. En pruebas. | Rama `pruebas` (orden del propietario): en el inicio se ocultan las categorías sin excursiones desde el lugar elegido (en Miches quedan Todas, Aventura y Priva… | Rama `pruebas` (orden del propietario): cuarto botón «Miches» en «¿Dónde te hospedas?» con figurita de montaña y columpio; muestra las siete actividades de día…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

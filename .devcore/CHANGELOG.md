@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-29: página de Miches: cada excursión lleva «desde Miches» en su título (6 idiomas). En pruebas.
 - 2026-12-29: página /excursiones-desde-miches (6 idiomas), tarjeta de acceso al elegir Miches y enlace en el pie del inicio. En pruebas.
 - 2026-12-29 · Rama `pruebas` (orden del propietario): en el inicio se ocultan las categorías sin excursiones desde el lugar elegido (en Miches quedan Todas, Aventura y Privadas); diseno.js v=22, diseno.css v=17.
 - 2026-12-29 · Rama `pruebas` (orden del propietario): cuarto botón «Miches» en «¿Dónde te hospedas?» con figurita de montaña y columpio; muestra las siete actividades de día del parque con el aviso de primer turno, suplemento y hoteles (seis idiomas); diseno.js v=21, diseno.css v=16, figuras.svg v=4.
