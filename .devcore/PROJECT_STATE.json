@@ -1,11 +1,10 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T09:41:27-04:00",
+  "updated_at": "2026-12-30T09:48:46-04:00",
   "rama": "main",
-  "baseline_commit": "726e29fdb7de092dc32d7d09ec02410bcf4473c2",
-  "ultimo_avance": "beditours.com/hoy con el diseño nuevo (tarjeta grande con figuritas y botón coral, el resto en dos columnas); en la web de pruebas.",
+  "baseline_commit": "6a62b6d2428bc5b2dce996d7320ac2533a025aae",
+  "ultimo_avance": "publicada beditours.com/hoy con el diseño nuevo (tarjeta grande con figuritas y botón coral, el resto en dos columnas).",
   "archivos_modificados": [
-    ".devcore/CHANGELOG.md",
     "hoy.html",
     "hoy.js"
   ],

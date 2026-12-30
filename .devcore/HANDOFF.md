@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T09:41:27-04:00
+- Fecha: 2026-12-30T09:48:46-04:00
 - Rama: main
-- Último commit base verificado: `726e29fdb7de092dc32d7d09ec02410bcf4473c2` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: beditours.com/hoy con el diseño nuevo (tarjeta grande con figuritas y botón coral, el resto en dos columnas); en la web de pruebas.
+- Último commit base verificado: `6a62b6d2428bc5b2dce996d7320ac2533a025aae` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: publicada beditours.com/hoy con el diseño nuevo (tarjeta grande con figuritas y botón coral, el resto en dos columnas).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, hoy.html, hoy.js
+- Archivos modificados: hoy.html, hoy.js
 - Avances anteriores: privadas, «Pagar el resto» por pasos (cuándo, cómo y confirmar), pago combinado efectivo + en línea y mensaje de WhatsApp propio desde esa pantalla. | (rama saldo-mixto, sin activar) el resto de una privada puede pagarse parte en efectivo y parte en línea; falta probar la migración en la base. | el WhatsApp de «cuánto paga» lleva el enlace del resto también si eligió efectivo.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
