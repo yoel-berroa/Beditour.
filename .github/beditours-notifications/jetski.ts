@@ -32,6 +32,13 @@ const M={es:["Punto de encuentro","Más adelante te daremos la hora exacta de en
 // Con punto de encuentro no se menciona el hotel (orden del propietario).
 const noHotel={es:["desde tu hotel o punto de encuentro","desde el punto de encuentro"],en:["at your hotel or meeting point","at the meeting point"],fr:["à votre hôtel ou au point de rencontre","au point de rencontre"],pt:["de saída do hotel ou ponto de encontro","de saída do ponto de encontro"],it:["in hotel o al punto di incontro","al punto di incontro"],de:["am Hotel oder Treffpunkt","am Treffpunkt"]};
 const mailLater={es:"Te vamos a suministrar la hora exacta de recogida en el punto de encuentro.",en:"We will provide you with the exact pickup time at the meeting point.",fr:"Nous vous communiquerons l’heure exacte de prise en charge au point de rencontre.",pt:"Vamos informar o horário exato de saída do ponto de encontro.",it:"Ti forniremo l’orario esatto del prelievo al punto di incontro.",de:"Wir teilen dir die genaue Abholzeit am Treffpunkt mit."};
+const OWN={
+ es:{pier:"Muelle de {m}",city:"Parque Nacional Los Tres Ojos",own:"Por confirmar",later:"Te enviaremos por WhatsApp el punto de encuentro exacto y la hora exacta de encuentro.",cityLater:"Te unes al grupo a las 10:20 a. m.",parkLater:"Te enviaremos por WhatsApp la hora exacta de llegada."},
+ en:{pier:"{m} pier",city:"Los Tres Ojos National Park",own:"To be confirmed",later:"We will send you the exact meeting point and the exact meeting time on WhatsApp.",cityLater:"You join the group at 10:20 a.m.",parkLater:"We will send you the exact arrival time on WhatsApp."},
+ fr:{pier:"Embarcadère de {m}",city:"Parc national Los Tres Ojos",own:"À confirmer",later:"Nous vous enverrons sur WhatsApp le point de rencontre exact et l’heure exacte du rendez-vous.",cityLater:"Vous rejoignez le groupe à 10 h 20.",parkLater:"Nous vous enverrons sur WhatsApp l’heure exacte d’arrivée."},
+ pt:{pier:"Cais de {m}",city:"Parque Nacional Los Tres Ojos",own:"A confirmar",later:"Enviaremos pelo WhatsApp o ponto de encontro exato e o horário exato do encontro.",cityLater:"Você encontra o grupo às 10:20.",parkLater:"Enviaremos pelo WhatsApp o horário exato de chegada."},
+ it:{pier:"Molo di {m}",city:"Parco Nazionale Los Tres Ojos",own:"Da confermare",later:"Ti invieremo su WhatsApp il punto di incontro esatto e l’orario esatto dell’incontro.",cityLater:"Ti unisci al gruppo alle 10:20.",parkLater:"Ti invieremo su WhatsApp l’orario esatto di arrivo."},
+ de:{pier:"Anleger {m}",city:"Nationalpark Los Tres Ojos",own:"Wird noch bestätigt",later:"Wir senden Ihnen per WhatsApp den genauen Treffpunkt und die genaue Treffzeit.",cityLater:"Sie treffen die Gruppe um 10:20 Uhr.",parkLater:"Wir senden Ihnen per WhatsApp die genaue Ankunftszeit."}};
 // Buggy por cuenta propia: el punto de encuentro es el rancho y la hora de llegada depende del turno.
 // [lugar, WhatsApp, llegada]
 const ranchSpot="https://maps.google.com/?q=18.735775,-68.547382",ranchTime={1:"8:30 AM",2:"11:30 AM",3:"2:30 PM"},ranch={
@@ -46,6 +53,14 @@ export const jetMeeting=x=>{
  if(String(x.pickup||"").startsWith("Rancho de los buggies")){
   const [name,hello,arrive]=ranch[l],time=ranchTime[x.shift]||"",place=name+" · "+ranchSpot,later=time?arrive.replace("{h}",time):w[1];
   return {own:true,time,place,line:w[0]+": "+place,later,button:[w[2],ranchSpot],label:w[0],mail:"",text:s=>s.includes("{t}")?hello:later};
+ }
+ // Quien va por su cuenta al muelle, a la ciudad o al parque: no hay recogida ni se habla del hotel.
+ const p=String(x.pickup||""),kind=p.startsWith("Muelle")?"pier":p.startsWith("Por su cuenta · Parque Nacional Los Tres Ojos")?"city":p.startsWith("Bávaro Adventure Park")?"park":p.startsWith("Por su cuenta")?"own":"";
+ if(kind){
+  const o=OWN[l],pier=p.includes("La Romana")?"La Romana":"Bayahíbe",park=p.match(/https:\/\/\S+/)?.[0]||"";
+  const place=kind==="pier"?o.pier.replace("{m}",pier):kind==="city"?o.city:kind==="park"?"Bávaro Adventure Park"+(park?" · "+park:""):o.own;
+  const later=kind==="city"?o.cityLater:kind==="park"?o.parkLater:o.later;
+  return {own:true,place,line:w[0]+": "+place,later,label:w[0],mail:"",...(park?{button:[w[2],park]}:{}),text:s=>s.includes("{t}")?s.replace(...noHotel[l]):later};
  }
  const spot=spots.find(u=>String(x.pickup||"").includes(u));if(!spot)return null;
  return {place:clean(x.pickup,200),line:w[0]+": "+clean(x.pickup,200),later:w[1],button:[w[2],spot],label:w[0],mail:mailLater[l],text:s=>s.replace(...noHotel[l])};
