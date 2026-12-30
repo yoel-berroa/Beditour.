@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T09:48:46-04:00
+- Fecha: 2026-12-30T10:36:48-04:00
 - Rama: main
-- Último commit base verificado: `6a62b6d2428bc5b2dce996d7320ac2533a025aae` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: publicada beditours.com/hoy con el diseño nuevo (tarjeta grande con figuritas y botón coral, el resto en dos columnas).
+- Último commit base verificado: `2b4782cde709bfc5ce7352cd3bce2834a523880b` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Telegram, el aviso de reseña añade «✅ Ya se la pedí» (queda anotado, no envía nada).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: hoy.html, hoy.js
-- Avances anteriores: privadas, «Pagar el resto» por pasos (cuándo, cómo y confirmar), pago combinado efectivo + en línea y mensaje de WhatsApp propio desde esa pantalla. | (rama saldo-mixto, sin activar) el resto de una privada puede pagarse parte en efectivo y parte en línea; falta probar la migración en la base. | el WhatsApp de «cuánto paga» lleva el enlace del resto también si eligió efectivo.
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/operations.ts, .github/beditours-notifications/reviews.ts, tests/resenas.mjs, supabase/migrations/20261230190000_beditours_resena_ya_pedida.sql
+- Avances anteriores: publicada beditours.com/hoy con el diseño nuevo (tarjeta grande con figuritas y botón coral, el resto en dos columnas). | privadas, «Pagar el resto» por pasos (cuándo, cómo y confirmar), pago combinado efectivo + en línea y mensaje de WhatsApp propio desde esa pantalla. | (rama saldo-mixto, sin activar) el resto de una privada puede pagarse parte en efectivo y parte en línea; falta probar la migración en la base.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

@@ -532,10 +532,11 @@ async function handle(u){
   }catch{return say("No se pudo verificar la acción. Revisa el estado de "+arg+" en el panel antes de reintentar.")}
  }
  if(["private","pv","pvu","pva","pvd","pvgo"].includes(k))return boats.handle(k,arg,extra);
- if(k==="rv"&&/^BED-[A-F0-9]{12}$/.test(arg)&&["mail","wa","no"].includes(extra)){
+ if(k==="rv"&&/^BED-[A-F0-9]{12}$/.test(arg)&&["mail","wa","done","no"].includes(extra)){
   try{
    const x=await db("review",{p:{op:"choose",ref:arg,choice:extra}});
    if(!x)return say("Ya habías respondido sobre "+arg+".");
+   if(extra==="done")return say("✅ Anotado: ya le pediste la reseña · "+arg);
    if(extra==="no")return say("De acuerdo, no se le pedirá reseña · "+arg);
    if(extra==="wa"){
     const url=whatsappLink(x);

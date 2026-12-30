@@ -1,14 +1,17 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T09:48:46-04:00",
+  "updated_at": "2026-12-30T10:36:48-04:00",
   "rama": "main",
-  "baseline_commit": "6a62b6d2428bc5b2dce996d7320ac2533a025aae",
-  "ultimo_avance": "publicada beditours.com/hoy con el diseño nuevo (tarjeta grande con figuritas y botón coral, el resto en dos columnas).",
+  "baseline_commit": "2b4782cde709bfc5ce7352cd3bce2834a523880b",
+  "ultimo_avance": "Telegram, el aviso de reseña añade «✅ Ya se la pedí» (queda anotado, no envía nada).",
   "archivos_modificados": [
-    "hoy.html",
-    "hoy.js"
+    ".devcore/CHANGELOG.md",
+    ".github/beditours-notifications/operations.ts",
+    ".github/beditours-notifications/reviews.ts",
+    "tests/resenas.mjs",
+    "supabase/migrations/20261230190000_beditours_resena_ya_pedida.sql"
   ],
-  "cambios": "privadas, «Pagar el resto» por pasos (cuándo, cómo y confirmar), pago combinado efectivo + en línea y mensaje de WhatsApp propio desde esa pantalla. | (rama saldo-mixto, sin activar) el resto de una privada puede pagarse parte en efectivo y parte en línea; falta probar la migración en la base. | el WhatsApp de «cuánto paga» lleva el enlace del resto también si eligió efectivo.",
+  "cambios": "publicada beditours.com/hoy con el diseño nuevo (tarjeta grande con figuritas y botón coral, el resto en dos columnas). | privadas, «Pagar el resto» por pasos (cuándo, cómo y confirmar), pago combinado efectivo + en línea y mensaje de WhatsApp propio desde esa pantalla. | (rama saldo-mixto, sin activar) el resto de una privada puede pagarse parte en efectivo y parte en línea; falta probar la migración en la base.",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"
