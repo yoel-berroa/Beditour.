@@ -1,9 +1,9 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T10:41:37-04:00",
+  "updated_at": "2026-12-30T10:48:13-04:00",
   "rama": "main",
-  "baseline_commit": "00d9b4285b67248a9557c28f491161849adb02ba",
-  "ultimo_avance": "Inicio, «Empieza aquí» pasa a texto suave, separado y con flecha hacia las zonas (web de pruebas).",
+  "baseline_commit": "7780adb67319cfdc170d8590457dbffc2c5aa38a",
+  "ultimo_avance": "Inicio, «Estoy en otro lugar» muestra todas las excursiones y ofrece cuadrar la recogida por WhatsApp (web de pruebas).",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
     "barco-privado.html",
@@ -20,9 +20,9 @@
     "de/delfines-funtastic-punta-cana.html",
     "de/delfines-punta-cana.html",
     "de/delfines-royal-excellence-punta-cana.html",
-    "… y 257 más"
+    "… y 258 más"
   ],
-  "cambios": "Inicio, destello que cruza las cuatro zonas mientras no se ha elegido (web de pruebas). | Web de pruebas, «?nuevo» olvida la zona guardada para ver la portada como cliente nuevo. | Inicio, la pregunta de la zona pasa a «¿Dónde te hospedas o te vas a hospedar?» en seis idiomas (web de pruebas).",
+  "cambios": "Inicio, «Empieza aquí» pasa a texto suave, separado y con flecha hacia las zonas (web de pruebas). | Inicio, destello que cruza las cuatro zonas mientras no se ha elegido (web de pruebas). | Web de pruebas, «?nuevo» olvida la zona guardada para ver la portada como cliente nuevo.",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"

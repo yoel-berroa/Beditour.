@@ -526,3 +526,6 @@ html.d-lee{overflow:hidden}
 .d .d-pregunta p{margin:0}
 .d .d-pregunta .d-mas[hidden],.d .d-pregunta .d-lugares[hidden]{display:none}
 .d .d-pregunta h2{hyphens:manual}
+
+.d .d-wa{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:14px 0 0;padding:10px 14px;border-radius:16px;background:#067a55;color:#fff;font-size:16px;font-weight:800;text-align:center;text-decoration:none}
+.d .d-wa[hidden]{display:none}

@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T10:41:37-04:00
+- Fecha: 2026-12-30T10:48:13-04:00
 - Rama: main
-- Último commit base verificado: `00d9b4285b67248a9557c28f491161849adb02ba` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Inicio, «Empieza aquí» pasa a texto suave, separado y con flecha hacia las zonas (web de pruebas).
+- Último commit base verificado: `7780adb67319cfdc170d8590457dbffc2c5aa38a` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Inicio, «Estoy en otro lugar» muestra todas las excursiones y ofrece cuadrar la recogida por WhatsApp (web de pruebas).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 257 más
-- Avances anteriores: Inicio, destello que cruza las cuatro zonas mientras no se ha elegido (web de pruebas). | Web de pruebas, «?nuevo» olvida la zona guardada para ver la portada como cliente nuevo. | Inicio, la pregunta de la zona pasa a «¿Dónde te hospedas o te vas a hospedar?» en seis idiomas (web de pruebas).
+- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 258 más
+- Avances anteriores: Inicio, «Empieza aquí» pasa a texto suave, separado y con flecha hacia las zonas (web de pruebas). | Inicio, destello que cruza las cuatro zonas mientras no se ha elegido (web de pruebas). | Web de pruebas, «?nuevo» olvida la zona guardada para ver la portada como cliente nuevo.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

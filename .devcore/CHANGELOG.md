@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-30: Inicio, «Estoy en otro lugar» muestra todas las excursiones y ofrece cuadrar la recogida por WhatsApp (web de pruebas).
 - 2026-12-30: Inicio, «Empieza aquí» pasa a texto suave, separado y con flecha hacia las zonas (web de pruebas).
 - 2026-12-30: Inicio, destello que cruza las cuatro zonas mientras no se ha elegido (web de pruebas).
 - 2026-12-30: Web de pruebas, «?nuevo» olvida la zona guardada para ver la portada como cliente nuevo.
