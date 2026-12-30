@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T02:06:53-04:00
+- Fecha: 2026-12-30T09:26:26-04:00
 - Rama: main
-- Último commit base verificado: `2a365c29cf9d7f959a87fdb016faba3fd6fb3581` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: en iPhone, el primer toque en «Continuar» del paso de datos ya no se pierde.
+- Último commit base verificado: `bc24ae243dc61ec38300297e8fafd931264065b8` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: privadas, «Pagar el resto» por pasos (cuándo, cómo y confirmar), pago combinado efectivo + en línea y mensaje de WhatsApp propio desde esa pantalla.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 258 más
-- Avances anteriores: Siete videos explicativos en YouTube y en su página (aprobados por el propietario): Saona VIP e Isla Catalina desde sus tres salidas y Samaná desde Punta Cana.… | el recorrido de botones sigue los cuatro pasos del diseño nuevo y puede correr como iPhone, Android o computadora (`prueba-equipos.yml`). | preparado (sin desplegar) el aviso por Telegram de un pago aprobado en PayPal sin terminar: `aprobado.ts`, migración y `tests/aprobado.mjs`; solo lee PayPal, n…
+- Archivos modificados: .devcore/CHANGELOG.md
+- Avances anteriores: (rama saldo-mixto, sin activar) el resto de una privada puede pagarse parte en efectivo y parte en línea; falta probar la migración en la base. | el WhatsApp de «cuánto paga» lleva el enlace del resto también si eligió efectivo. | el recibo del abono del 40 % trae el botón «Pagar el resto» con el enlace directo.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

@@ -2,16 +2,16 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-30T02:06:53-04:00
-- Último avance: en iPhone, el primer toque en «Continuar» del paso de datos ya no se pierde.
+- Memoria: 2026-12-30T09:26:26-04:00
+- Último avance: privadas, «Pagar el resto» por pasos (cuándo, cómo y confirmar), pago combinado efectivo + en línea y mensaje de WhatsApp propio desde esa pantalla.
 - Avances anteriores (detalle en CHANGELOG.md):
-  - 2026-12-30 · Siete videos explicativos en YouTube y en su página (aprobados por el propietario): Saona VIP e Isla Catalina…
-  - 2026-12-30 · el recorrido de botones sigue los cuatro pasos del diseño nuevo y puede correr como iPhone, Android o computa…
-  - 2026-12-30 · preparado (sin desplegar) el aviso por Telegram de un pago aprobado en PayPal sin terminar: `aprobado.ts`, mi…
-  - 2026-12-30 · tests/parque.py reserva por los pasos del diseño nuevo («Reservar» → Seguir). Solo pruebas.
-  - 2026-12-30 · rendimiento: sin saltos al cargar (diseno.js blocking=render), fotos de 320 px para las miniaturas y portada…
-  - 2026-12-29 · página de Miches: tarjetas iguales a las del inicio (miches.css). En pruebas.
-- Base Git comprobada: `2a365c29cf9d7f959a87fdb016faba3fd6fb3581` (el commit de memoria es posterior, comprobar diff).
+  - 2026-12-30 · (rama saldo-mixto, sin activar) el resto de una privada puede pagarse parte en efectivo y parte en línea; fal…
+  - 2026-12-30 · el WhatsApp de «cuánto paga» lleva el enlace del resto también si eligió efectivo.
+  - 2026-12-30 · el recibo del abono del 40 % trae el botón «Pagar el resto» con el enlace directo.
+  - 2026-12-30 · «Enviarle cuánto paga» en privadas: dice el resto y, si no eligió cómo pagarlo, se lo pregunta (efectivo o ta…
+  - 2026-12-30 · botón «Enviarle cuánto paga» en la ficha del bot: mensaje en el idioma del cliente para mandarlo por WhatsApp.
+  - 2026-12-30 · pagos devueltos en PayPal: aviso por Telegram, «reembolsado» en la ficha del bot y ventas descontadas; solo l…
+- Base Git comprobada: `bc24ae243dc61ec38300297e8fafd931264065b8` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.

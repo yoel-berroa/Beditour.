@@ -2,6 +2,7 @@ import {aire} from "./carta.ts";
 import {day} from "./fecha.ts";
 import {isPark} from "./parque.ts";
 // Aprobar o rechazar reservas privadas desde el chat del titular. Las reglas viven en la base (manage_core); aquí solo hay pantallas.
+import {owedButton} from "./cuanto.ts";
 import {balanceButtons,balanceLink,balanceWhatsapp,methods,usd as money} from "./saldo.ts";
 export const reference=/^BED-[A-F0-9]{12}$/;
 const uuid=/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
@@ -54,8 +55,12 @@ export function clientWhatsapp(x){
  const lang=approvedText[x.lang]?x.lang:"es",values={n:clean(x.customer),o:day(x.asked,lang),t:boats[x.tour]?.[lang]||clean(x.tour),d:day(x.date,lang),a:usd(x.deposit)};
  return "https://wa.me/"+x.phone.slice(1)+"?text="+encodeURIComponent(aire((proposal?proposedText:approvedText)[lang]).replace(/\{([ntdao])\}/g,(_,k)=>values[k])+(proposal?"":"\n\n👉 "+url));
 }
+// Saldo mixto: con la parte en línea ya pagada solo queda el efectivo.
+const onlineDone=b=>b?.method==="mixed"&&b.state==="paid";
+const toCollect=b=>onlineDone(b)?b.cash_part:b.amount;
+const split=b=>b.method!=="mixed"?(methods[b.method]||"el cliente aún no eligió cómo"):onlineDone(b)?"en línea ya pagó "+money(b.amount-b.cash_part):money(b.cash_part)+" en efectivo y "+money(b.amount-b.cash_part)+" en línea";
 const debt=x=>({...x,amount:x.balance?.amount,link:x.balance?.link});
-const card=x=>["🛥 "+x.tour+" · "+x.ref,"Cliente: "+clean(x.customer)+" · "+x.people+" personas","Fecha: "+day(x.date)+(x.state==="proposed"&&x.asked!==x.date?" (propuesta) · pidió "+day(x.asked):""),"Recogida: "+clean(x.pickup),...(x.consent===false?["Contacto: solo por correo · "+clean(x.email)]:[]),"Total: "+usd(x.total)+" · Anticipo 40 %: "+usd(x.deposit),"Estado: "+(x.instant&&x.state==="approved"?"Reserva directa · falta el anticipo":states[x.state]||x.state),...(["approved","secured"].includes(x.state)?["Embarcación: "+(x.vessel||"⚠️ sin asignar")]:[]),...(x.paid?["Pago: completo ✅"]:x.state==="secured"&&x.balance?["Por cobrar (60 %): "+money(x.balance.amount)+" · "+(methods[x.balance.method]||"el cliente aún no eligió cómo")]:[]),...(x.instant&&x.state==="approved"&&x.payable===false&&!x.vessel?["Ya es para mañana y no ha pagado: asígnale una lancha disponible para que pueda pagar."]:[])].join("\n");
+const card=x=>["🛥 "+x.tour+" · "+x.ref,"Cliente: "+clean(x.customer)+" · "+x.people+" personas","Fecha: "+day(x.date)+(x.state==="proposed"&&x.asked!==x.date?" (propuesta) · pidió "+day(x.asked):""),"Recogida: "+clean(x.pickup),...(x.consent===false?["Contacto: solo por correo · "+clean(x.email)]:[]),"Total: "+usd(x.total)+" · Anticipo 40 %: "+usd(x.deposit),"Estado: "+(x.instant&&x.state==="approved"?"Reserva directa · falta el anticipo":states[x.state]||x.state),...(["approved","secured"].includes(x.state)?["Embarcación: "+(x.vessel||"⚠️ sin asignar")]:[]),...(x.paid?["Pago: completo ✅"]:x.state==="secured"&&x.balance?["Por cobrar (60 %): "+money(toCollect(x.balance))+" · "+split(x.balance)]:[]),...(x.instant&&x.state==="approved"&&x.payable===false&&!x.vessel?["Ya es para mañana y no ha pagado: asígnale una lancha disponible para que pueda pagar."]:[])].join("\n");
 export function privates({call,say,ask,cb,back}){
  const again=ref=>[cb("Ver reserva","pv:"+ref+":open"),cb("Privadas","private")];
  const fail=(x,ref)=>say("⚠️ "+(problems[x.error]||"No se pudo completar. Revisa la reserva en el panel antes de repetir."),[again(x.ref||ref),back]);
@@ -64,6 +69,8 @@ export function privates({call,say,ask,cb,back}){
   const keys=[];
   if(["requested","proposed"].includes(x.state))keys.push([cb(x.state==="proposed"?"✅ Aceptó: aprobar "+day(x.date):"✅ Aprobar","pv:"+ref+":approve")],[cb("📅 Proponer otra fecha","pv:"+ref+":date"),cb("❌ Rechazar","pv:"+ref+":reject")]);
   if(x.balance?.open)keys.push(...balanceButtons(ref,x.balance.method));
+  else if(!x.paid&&onlineDone(x.balance)&&!x.balance.cash)keys.push([cb("✅ Confirmar pago en efectivo","pv:"+ref+":cash")]);
+  if(["approved","secured"].includes(x.state))keys.push([owedButton(ref)]);
   if(["approved","secured"].includes(x.state)&&!x.vessel&&!isPark(x.tour))keys.push([cb("🛥 Asignar embarcación","pv:"+ref+":assign")]);
   if(x.state==="approved")keys.push([cb(x.instant?"❌ Cancelar reserva":"❌ Cancelar aprobación","pv:"+ref+":reject")]);
   const wa=clientWhatsapp(x);if(wa)keys.push([{text:x.state==="proposed"?"💬 Preguntar por WhatsApp":"💬 Enviar enlace de pago por WhatsApp",url:wa}]);
@@ -110,7 +117,7 @@ export function privates({call,say,ask,cb,back}){
  }
  async function confirmCash(ref){
   const x=await call({op:"prepare",ref,action:"cash"});if(x.error)return fail(x,ref);
-  return say("CONFIRMAR PAGO EN EFECTIVO\n\n"+card(x)+"\n\n¿Ya tienes en la mano "+money(x.balance.amount)+"? La reserva quedará pagada por completo y el cliente recibirá un correo.\nVálido 10 minutos.",[[cb("✅ Sí, recibí "+money(x.balance.amount),"pvgo:"+x.intent)],[cb("Todavía no","pv:"+ref+":open")]]);
+  return say("CONFIRMAR PAGO EN EFECTIVO\n\n"+card(x)+"\n\n¿Ya tienes en la mano "+money(toCollect(x.balance))+"? La reserva quedará pagada por completo y el cliente recibirá un correo.\nVálido 10 minutos.",[[cb("✅ Sí, recibí "+money(toCollect(x.balance)),"pvgo:"+x.intent)],[cb("Todavía no","pv:"+ref+":open")]]);
  }
  async function sendLink(ref){
   const x=await call({op:"balance_link",ref});if(x.error)return fail(x,ref);
@@ -120,7 +127,7 @@ export function privates({call,say,ask,cb,back}){
  async function go(id){
   const x=await call({op:"confirm",id});if(x.error)return fail(x,x.ref);
   if(x.again)return say("Ya estaba hecho · "+x.ref+" · "+(states[x.state]||x.state)+".",[again(x.ref),back]);
-  if(x.action==="cash")return say("✅ PAGADA POR COMPLETO · "+x.ref+"\nEfectivo recibido: "+money(x.balance.amount)+" · Total: "+money(x.total)+"\nPuede embarcar.",[again(x.ref),back]);
+  if(x.action==="cash")return say("✅ PAGADA POR COMPLETO · "+x.ref+"\nEfectivo recibido: "+money(toCollect(x.balance))+" · Total: "+money(x.total)+"\nPuede embarcar.",[again(x.ref),back]);
   if(x.action==="assign")return say("🛥 Asignada · "+x.ref+" · "+x.vessel+" · "+day(x.date),[again(x.ref),back]);
   if(x.state==="proposed"){
    const wa=clientWhatsapp(x);

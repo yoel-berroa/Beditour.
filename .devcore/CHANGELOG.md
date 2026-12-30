@@ -1,5 +1,17 @@
 # Historial DEV CORE
 
+- 2026-12-30: privadas, «Pagar el resto» por pasos (cuándo, cómo y confirmar), pago combinado efectivo + en línea y mensaje de WhatsApp propio desde esa pantalla.
+- 2026-12-30: (rama saldo-mixto, sin activar) el resto de una privada puede pagarse parte en efectivo y parte en línea; falta probar la migración en la base.
+- 2026-12-30: el WhatsApp de «cuánto paga» lleva el enlace del resto también si eligió efectivo.
+- 2026-12-30: el recibo del abono del 40 % trae el botón «Pagar el resto» con el enlace directo.
+- 2026-12-30: «Enviarle cuánto paga» en privadas: dice el resto y, si no eligió cómo pagarlo, se lo pregunta (efectivo o tarjeta); también en la ficha de privadas.
+- 2026-12-30: botón «Enviarle cuánto paga» en la ficha del bot: mensaje en el idioma del cliente para mandarlo por WhatsApp.
+- 2026-12-30: pagos devueltos en PayPal: aviso por Telegram, «reembolsado» en la ficha del bot y ventas descontadas; solo lee PayPal.
+- 2026-12-30: seis pruebas de reservas puestas al día con el diseño actual (formulario sin la capa por pasos, pregunta «¿Cómo quieres llegar?»). No cambia la página.
+- 2026-12-30 Los seis videos en inglés quedan aprobados y con subida programada.
+- 2026-12-30 Seis videos en inglés creados (tanda 1), por aprobar.
+- 2026-12-30 Videos en inglés: frases y pronunciación ajustadas tras escuchar la voz.
+- 2026-12-30 Guiones en inglés de Saona VIP (3 salidas), Santo Domingo desde Bayahíbe, buggy a Macao y Catalina desde Punta Cana.
 - 2026-12-30: en iPhone, el primer toque en «Continuar» del paso de datos ya no se pierde.
 - 2026-12-30 · Siete videos explicativos en YouTube y en su página (aprobados por el propietario): Saona VIP e Isla Catalina desde sus tres salidas y Samaná desde Punta Cana. Los de Saona VIP ya dicen «todos los días». Quedan siete en español para la noche del 31-dic.
 - 2026-12-30: el recorrido de botones sigue los cuatro pasos del diseño nuevo y puede correr como iPhone, Android o computadora (`prueba-equipos.yml`).

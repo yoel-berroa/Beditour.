@@ -27,6 +27,15 @@ Orden del propietario, 28-dic-2026: crear los de todas las excursiones que falta
 8. Barco privado (Saona o Catalina)
    - [ ] Embarque en Bayahíbe · `barco-privado` — hecho, en la rama `videos-youtube` (`Barco-privado-Saona-o-Catalina.mp4`), clave `barco-es`; aprobado por el propietario el 28-dic; subida programada
 
+## En inglés, tanda 1 (30-dic): aprobados por el propietario el 30-dic; en la lista de YouTube, subida programada para el 1-ene
+En la rama `videos-youtube` (mp4, jpg, webp y srt con el mismo nombre):
+- [ ] `saona-vip-punta-cana-en` · `Saona-VIP-from-Punta-Cana`
+- [ ] `saona-vip-bayahibe-en` · `Saona-VIP-from-Bayahibe`
+- [ ] `saona-vip-santo-domingo-en` · `Saona-VIP-from-Santo-Domingo`
+- [ ] `ciudad-bayahibe-en` · `Santo-Domingo-from-Bayahibe`
+- [ ] `macao-en` · `Buggy-Macao-Beach`
+- [ ] `catalina-punta-cana-en` · `Catalina-Island-from-Punta-Cana`
+
 ## Subida
 Las 14 filas ya están en `bt_social.youtube_videos` (estado `listo`). Con cada uno subido: `python3 scripts/salidas/video.py <página> <id de YouTube>`, que lo pone en su página y pasa las comprobaciones. No más de 7 por noche.
 

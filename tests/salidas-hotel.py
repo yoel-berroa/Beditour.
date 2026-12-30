@@ -1,9 +1,11 @@
 """Hotel de otra salida: sugerencias solo de la zona, aviso con botón y paso a la otra página con los datos puestos. Sin red ni reservas."""
 from pathlib import Path
+# Se prueba el formulario sin la capa de diseño por pasos; esa la toca scripts/revision_botones.py en cinco equipos.
 from playwright.sync_api import sync_playwright
 import re
 R=Path(__file__).resolve().parents[1];H={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'};calls=[]
 def mock(route):
+ if '/diseno.' in route.request.url:return route.fulfill(status=204)
  u=route.request.url.split('?')[0].split('#')[0]
  if u.startswith('https://beditours.com/'):
   p=u[22:];f=R/(p+('' if '.' in p.split('/')[-1] else '.html'));return route.fulfill(path=str(f)) if f.is_file() else route.fulfill(status=204)

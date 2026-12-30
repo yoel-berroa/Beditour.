@@ -112,6 +112,8 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `.github/beditours-notifications/carta.ts` — Estilo común de lo que lee la gente
 - `.github/beditours-notifications/chofer.ts` — Datos de la reserva para el chofer
 - `.github/beditours-notifications/competencia.ts` — Competencia
+- `.github/beditours-notifications/cuanto.ts` — «¿Cuánto tengo que pagar?»
+- `.github/beditours-notifications/devoluciones.ts` — Pagos devueltos desde PayPal
 - `.github/beditours-notifications/dispatcher.ts` — Bot de Telegram: envía avisos y reparte tareas (función beditours-dispatch)
 - `.github/beditours-notifications/disputas.ts` — Reclamaciones de PayPal
 - `.github/beditours-notifications/embudo.ts` — Reservas empezadas y no enviadas, por excursión
@@ -190,6 +192,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/explicativos/PENDIENTES.md` — Videos explicativos por crear (español)
 - `scripts/video/explicativos/armar.py` — Voz, subtítulos, música y tiempos de un video explicativo
 - `scripts/video/explicativos/delfines_base.py` — Partes comunes de los videos de delfines (Dolphin Explorer)
+- `scripts/video/explicativos/en_base.py` — Versión en inglés de un guion aprobado en español
 - `scripts/video/explicativos/escena-bayahibe.js` — Lienzo horizontal 1920x1080
 - `scripts/video/explicativos/escena-delfines-dibujos.js` — Delfines
 - `scripts/video/explicativos/escena-parque-dibujos.js` — Dibujos de cada actividad del parque
@@ -202,9 +205,11 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/explicativos/guiones/buggy_es.py` — Buggy VIP en Bávaro Adventure Park.
 - `scripts/video/explicativos/guiones/caballo_es.py` — Paseo a caballo en Bávaro Adventure Park.
 - `scripts/video/explicativos/guiones/catalina_bayahibe_es.py` — Isla Catalina desde Bayahíbe.
+- `scripts/video/explicativos/guiones/catalina_punta_cana_en.py` — catalina_punta_cana, en inglés
 - `scripts/video/explicativos/guiones/catalina_punta_cana_es.py` — Isla Catalina desde Punta Cana.
 - `scripts/video/explicativos/guiones/catalina_santo_domingo_es.py` — Isla Catalina desde Santo Domingo.
 - `scripts/video/explicativos/guiones/catamaran_es.py` — Catamarán privado en Punta Cana (Adventure Explorer).
+- `scripts/video/explicativos/guiones/ciudad_bayahibe_en.py` — ciudad_bayahibe, en inglés
 - `scripts/video/explicativos/guiones/ciudad_bayahibe_es.py` — Santo Domingo desde Bayahíbe.
 - `scripts/video/explicativos/guiones/ciudad_punta_cana_en.py` — Santo Domingo desde Punta Cana, en inglés
 - `scripts/video/explicativos/guiones/ciudad_punta_cana_es.py` — Santo Domingo desde Punta Cana.
@@ -214,6 +219,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/explicativos/guiones/full_es.py` — Full Access
 - `scripts/video/explicativos/guiones/jetski_es.py` — Jet ski en Cañitas.
 - `scripts/video/explicativos/guiones/lancha_es.py` — Lancha privada.
+- `scripts/video/explicativos/guiones/macao_en.py` — macao, en inglés
 - `scripts/video/explicativos/guiones/macao_es.py` — Buggy a Playa Macao.
 - `scripts/video/explicativos/guiones/polaris_es.py` — Polaris VIP en Bávaro Adventure Park.
 - `scripts/video/explicativos/guiones/polaris_noche_es.py` — Polaris de noche en Bávaro Adventure Park.
@@ -225,8 +231,11 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/explicativos/guiones/saona_bayahibe_en.py` — Isla Saona desde Bayahíbe, en inglés
 - `scripts/video/explicativos/guiones/saona_punta_cana_en.py` — Isla Saona desde Punta Cana, en inglés
 - `scripts/video/explicativos/guiones/saona_santo_domingo_en.py` — Isla Saona desde Santo Domingo, en inglés
+- `scripts/video/explicativos/guiones/saona_vip_bayahibe_en.py` — saona_vip_bayahibe, en inglés
 - `scripts/video/explicativos/guiones/saona_vip_bayahibe_es.py` — Isla Saona VIP desde bayahibe.
+- `scripts/video/explicativos/guiones/saona_vip_punta_cana_en.py` — saona_vip_punta_cana, en inglés
 - `scripts/video/explicativos/guiones/saona_vip_punta_cana_es.py` — Isla Saona VIP desde punta-cana.
+- `scripts/video/explicativos/guiones/saona_vip_santo_domingo_en.py` — saona_vip_santo_domingo, en inglés
 - `scripts/video/explicativos/guiones/saona_vip_santo_domingo_es.py` — Isla Saona VIP desde santo-domingo.
 - `scripts/video/explicativos/guiones/zipline_es.py` — Zip line en Punta Cana (Bávaro Adventure Park)
 - `scripts/video/explicativos/hacer.sh` — Video completo
@@ -329,13 +338,13 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 
 ## Pruebas
 
-aprobado.mjs · aviso-redes.py · aviso-redes.sql · avisos-rafaga.mjs · borrado-redes.py · borrado-redes.sql · botones.py · busquedas.mjs · canales.mjs · catalog.py · chofer.mjs · como-nos-encontro.mjs · competencia.mjs · competencia.sql · control-browser.py · control-telegram.mjs · control-ui.mjs · deno-shim.mjs · devcore-sync.mjs · devcore-telegram.mjs · devcore-ui.mjs · devcore.py · dolphin-ui.py · dolphin.mjs · dolphin.sql · embudo.mjs · facebook-boton-video.sql · fecha.mjs · formulario.py · fotos-asistencia.py · growth-controller.ts · growth-optimizer.ts · growth.sql · growth_ui.py · guia.mjs · guias_cola.py · guias_precios.py · hotel-autocomplete.mjs · hoy.py · ia.mjs · indice.py · jetski.mjs · jetski.sql · llaves.py · maps.mjs · panel-permisos.mjs · parque.mjs · parque.py · parque.sql · partes-formulario.sql · payments.mjs · plano.py · privadas-telegram.mjs · recibo.mjs · recibo.sql · resenas.mjs · reservas.sql · revision-reservas.mjs · saldo.mjs · salidas-hotel.py · salidas.py · saona-seo.py · saona-vip-payment-e2e.mjs · saona-vip-quote.mjs · saona-vip.py · seguridad-audit.mjs · seguridad-fuzz.mjs · seo-ai-branding.py · social-boton.mjs · social-creative.mjs · social-delivery.mjs · social-telegram.mjs · social-video.mjs · social.mjs · studio-panel.mjs · studio-ui.py · tiktok.mjs · titular-bot.mjs · titular.mjs · titular.sql · ui.py · unicas.mjs · verificacion.mjs · verificacion.sql · videos_demanda.py · videos_fotos.py · visitas-cloudflare.mjs · visitas.py · youtube.mjs
+aprobado.mjs · aviso-redes.py · aviso-redes.sql · avisos-rafaga.mjs · borrado-redes.py · borrado-redes.sql · botones.py · busquedas.mjs · canales.mjs · catalog.py · chofer.mjs · como-nos-encontro.mjs · competencia.mjs · competencia.sql · control-browser.py · control-telegram.mjs · control-ui.mjs · cuanto.mjs · deno-shim.mjs · devcore-sync.mjs · devcore-telegram.mjs · devcore-ui.mjs · devcore.py · devoluciones.mjs · dolphin-ui.py · dolphin.mjs · dolphin.sql · embudo.mjs · facebook-boton-video.sql · fecha.mjs · formulario.py · fotos-asistencia.py · growth-controller.ts · growth-optimizer.ts · growth.sql · growth_ui.py · guia.mjs · guias_cola.py · guias_precios.py · hotel-autocomplete.mjs · hoy.py · ia.mjs · indice.py · jetski.mjs · jetski.sql · llaves.py · maps.mjs · panel-permisos.mjs · parque.mjs · parque.py · parque.sql · partes-formulario.sql · payments.mjs · plano.py · privadas-telegram.mjs · recibo.mjs · recibo.sql · resenas.mjs · reservas.sql · revision-reservas.mjs · saldo.mjs · salidas-hotel.py · salidas.py · saona-seo.py · saona-vip-payment-e2e.mjs · saona-vip-quote.mjs · saona-vip.py · seguridad-audit.mjs · seguridad-fuzz.mjs · seo-ai-branding.py · social-boton.mjs · social-creative.mjs · social-delivery.mjs · social-telegram.mjs · social-video.mjs · social.mjs · studio-panel.mjs · studio-ui.py · tiktok.mjs · titular-bot.mjs · titular.mjs · titular.sql · ui.py · unicas.mjs · verificacion.mjs · verificacion.sql · videos_demanda.py · videos_fotos.py · visitas-cloudflare.mjs · visitas.py · youtube.mjs
 
 ## Tablas de la base de datos
 
 - **beditour_private**: blocks, cutoffs, dolphin_rates, dolphin_routes, last_minutes, notifications, park_packages, recoveries, vessels
 - **bt_devcore**: snapshot
 - **bt_growth**: attribution, checkpoints, config, form_steps, google_keywords, gsc_links, hits, index_history, keywords, log, observations, pages, readings, rival_gaps, rival_reports, rivals, runs, sessions, tasks, usage
-- **bt_notify**: approved_orders, booking_checks, checkins, consents, disputes, guide_links, guide_pulls, guide_reports, payer_checks, private_intents, rate_notices, reviews, trip_photo_bookings, trip_photos
+- **bt_notify**: approved_orders, booking_checks, checkins, consents, disputes, guide_links, guide_pulls, guide_reports, payer_checks, private_intents, rate_notices, refunds, reviews, trip_photo_bookings, trip_photos
 - **bt_social**: aprendizaje, audit, comentarios, config, connections, creative_jobs, delivery_claims, drafts, editorial_config, editorial_topics, media, metrics, post_attribution, post_metrics, research_snapshots, runs, telegram_intents, tiktok_config, tiktok_posts, youtube_links, youtube_videos
 - **public**: beditour_balances

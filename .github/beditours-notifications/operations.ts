@@ -1,3 +1,5 @@
+import {owedButton,owedReply} from "./cuanto.ts";
+import {refundLine} from "./devoluciones.ts";
 import {jetAction,jetButtons} from "./jetski.ts";
 import {read,report,periods,MissingToken} from "./visitas.ts";
 import {bookingLines,bookingReport} from "./embudo.ts";
@@ -431,7 +433,7 @@ async function pickupSaved(ref){
  await say((was?"🔄 Hora cambiada: "+clock(x.old)+" → "+clock(x.time):"✅ Recogida registrada: "+clock(x.time))+"\n"+x.customer+" · "+x.tour+" · "+date(x.date)+"\n"+ref+(spotName[x.spot]?"\n📍 "+spotName[x.spot]:x.exact&&!x.dolphin?"\n📌 "+x.exact:"")+(x.room?"\n🛏 Habitación "+x.room:"")
   +(x.cancelled?"\n⚠️ Esta reserva está cancelada.":x.past?"\n⚠️ La fecha de esta excursión ya pasó.":"")
   +(x.dolphin||x.spot||x.exact?"":"\n\n¿Dónde lo recogen? Si no está en un hotel, pon el punto exacto.")+"\n\nEl cliente todavía no lo sabe: envíaselo.",
-  [...(x.dolphin||x.spot||x.exact?[]:spotButtons(ref)),...(url?[[{text:"💬 Enviarle la hora por WhatsApp",url}]]:[]),...(!url&&x.email?[[cb("✉️ Enviarle la hora por correo","hm:"+ref)]]:[]),[driverButton(ref)],...(!x.dolphin&&(x.spot||x.exact)?spotButtons(ref,x.spot,x.exact):[]),[roomButton(ref,x.room)],[cb("🕐 Cambiar la hora","time:"+ref)],back]);
+  [...(x.dolphin||x.spot||x.exact?[]:spotButtons(ref)),...(url?[[{text:"💬 Enviarle la hora por WhatsApp",url}]]:[]),...(!url&&x.email?[[cb("✉️ Enviarle la hora por correo","hm:"+ref)]]:[]),...(x.cancelled?[]:[[owedButton(ref)]]),[driverButton(ref)],...(!x.dolphin&&(x.spot||x.exact)?spotButtons(ref,x.spot,x.exact):[]),[roomButton(ref,x.room)],[cb("🕐 Cambiar la hora","time:"+ref)],back]);
  return driverUpdate(ref);
 }
 async function dolphinDay(ref,day,rev=null,slot=null){
@@ -684,6 +686,15 @@ async function handle(u){
   try{const m=await jetAction(arg,extra,p=>db("jetski",{p}));return say(m.text,m.keys)}
   catch{return say("No se pudo guardar. Vuelve a pulsar el botón.",[[cb("Ver reserva","detail:"+arg)],back])}
  }
+ if(k==="owe"&&/^BED-[A-F0-9]{12}$/.test(arg)){
+  const see=[cb("Ver reserva","detail:"+arg),cb("‹ Menú","menu")];
+  try{
+   const [x,info,boat]=await Promise.all([db("driver",{p:{ref:arg}}),db("pickup",{p:{ref:arg}}),db("private",{p:{op:"read",ref:arg}})]);
+   if(!x)return say("No encontré esa reserva.");
+   if(x.cancelled)return say("Esta reserva está cancelada: no hay nada que cobrar.\n"+arg,[see]);
+   const m=owedReply(x,info,boat);return say(m.text,m.keys);
+  }catch{return say("No se pudo preparar el mensaje. Vuelve a pulsar el botón.",[see])}
+ }
  if(["cash","cashok"].includes(k)&&/^BED-[A-F0-9]{12}$/.test(arg)){
   const see=[cb("Ver reserva","detail:"+arg),cb("‹ Menú","menu")];
   try{
@@ -697,8 +708,8 @@ async function handle(u){
  if(["contact","time","meeting","room","detail"].includes(k)&&/^BED-[A-F0-9]{12}$/.test(arg)){
   if(k==="contact"){await manage({op:"contact",ref:arg});return say("✅ Contacto registrado · "+arg)}
   if(k==="detail"){
-   const [data,due,p]=await Promise.all([manage({op:"record",ref:arg}),db("cash",{p:{op:"read",ref:arg}}).catch(()=>null),db("pickup",{p:{ref:arg}}).catch(()=>null)]),c=data.contact;
-   return say(["🔖 "+arg,...(p?["👤 "+p.customer+"\n🏝️ "+p.tour+"\n📅 "+date(p.date)]:[]),"📍 RECOGIDA\nHora: "+(c?.pickup_time?clock(c.pickup_time):"pendiente")+"\nHotel: "+(p?.place||"sin indicar")+"\nLugar: "+([spotName[c?.pickup_spot],c?.meeting].filter(Boolean).join(" · ")||"sin indicar")+"\nHabitación: "+(p?.room||"sin indicar"),"💬 Le escribiste: "+(c?.contacted?time(c.contacted):"todavía no"),...(due?.state==="jetski"?["🌊 Falta confirmar la disponibilidad"]:[]),...(due?.state==="due"?["💵 Falta cobrar: "+money(due.total)]:due?.state==="paid"?["✅ Pagada"]:[])].join("\n\n"),[...(due?.state==="jetski"?jetButtons(arg):[]),...(due?.state==="due"?[[cashButton(due)]]:[]),...(c?.pickup_time?[[driverButton(arg)]]:[]),...spotButtons(arg,c?.pickup_spot,c?.meeting),[roomButton(arg,p?.room)],[{text:"Ver reserva completa",url:panel+"?reserva="+arg}],[cb("Contactado","contact:"+arg),cb(c?.pickup_time?"Cambiar hora":"Poner hora","time:"+arg)],[cb("🧾 Prueba de servicio","proof:"+arg)],back]);
+   const [data,due,p]=await Promise.all([manage({op:"record",ref:arg}),db("cash",{p:{op:"read",ref:arg}}).catch(()=>null),db("pickup",{p:{ref:arg}}).catch(()=>null)]),c=data.contact,back=await db("refund",{p:{op:"card",ref:arg}}).catch(()=>null);
+   return say(["🔖 "+arg,...(p?["👤 "+p.customer+"\n🏝️ "+p.tour+"\n📅 "+date(p.date)]:[]),...(back?.state?[refundLine(back)]:[]),"📍 RECOGIDA\nHora: "+(c?.pickup_time?clock(c.pickup_time):"pendiente")+"\nHotel: "+(p?.place||"sin indicar")+"\nLugar: "+([spotName[c?.pickup_spot],c?.meeting].filter(Boolean).join(" · ")||"sin indicar")+"\nHabitación: "+(p?.room||"sin indicar"),"💬 Le escribiste: "+(c?.contacted?time(c.contacted):"todavía no"),...(due?.state==="jetski"?["🌊 Falta confirmar la disponibilidad"]:[]),...(due?.state==="due"?["💵 Falta cobrar: "+money(due.total)]:due?.state==="paid"?["✅ Pagada"]:[])].join("\n\n"),[...(due?.state==="jetski"?jetButtons(arg):[]),...(due?.state==="due"?[[cashButton(due)]]:[]),...(due&&due.state!=="cancelled"?[[owedButton(arg)]]:[]),...(c?.pickup_time?[[driverButton(arg)]]:[]),...spotButtons(arg,c?.pickup_spot,c?.meeting),[roomButton(arg,p?.room)],[{text:"Ver reserva completa",url:panel+"?reserva="+arg}],[cb("Contactado","contact:"+arg),cb(c?.pickup_time?"Cambiar hora":"Poner hora","time:"+arg)],[cb("🧾 Prueba de servicio","proof:"+arg)],back]);
   }
   if(k==="time"){
    const x=await db("dolphin",{p:{op:"details",ref:arg}}).catch(()=>null),d=x?.details,slot=d&&(d.final||d.offer||d.requested);
