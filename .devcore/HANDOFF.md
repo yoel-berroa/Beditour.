@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T21:28:48-04:00
+- Fecha: 2026-12-29T21:36:36-04:00
 - Rama: main
-- Último commit base verificado: `56bccb043303d2a96c000fd29147f27eaae06d2d` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: diseño nuevo publicado en beditours.com con autorización del propietario (inicio, excursiones, guías, reseñas, efecto de agua leve y fotos más ligeras).
+- Último commit base verificado: `a689a756c6114044ee657adddc81351b14f6932d` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: `social-cycle` puede corregir el texto de un video ya publicado en Facebook (`pie`); Saona VIP todos los días también en redes y videos.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .assetsignore, .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/INDICE.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, _headers, assets/m/buggy_buggy-aventura-168.webp, assets/m/delfines_video-explorer-es-480.webp, assets/m/delfines_video-explorer-es-700.webp, assets/m/delfines_video-funtastic-es-480.webp, assets/m/delfines_video-funtastic-es-700.webp, assets/m/delfines_video-royal-es-480.webp, assets/m/delfines_video-royal-es-700.webp, … y 302 más
-- Avances anteriores: mensajes más fáciles de leer (correos, Telegram y WhatsApp): estilo común en `carta.ts`, datos por bloques, un renglón por dato y anticipo sin pagar ya no figu… | Rama `pruebas` (orden del propietario): ondas de agua al tocar; fotos medidas otra vez para el diseño nuevo (`scripts/fotos.py medir`), miniaturas de 168 px, c… | Rama `pruebas` (orden del propietario): los videos del carrusel (Saona y Saona VIP) se ven arriba en grande, como las fotos.
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, .devcore/modules/reservations.md, supabase/functions/social-cycle/index.ts
+- Avances anteriores: diseño nuevo publicado en beditours.com con autorización del propietario (inicio, excursiones, guías, reseñas, efecto de agua leve y fotos más ligeras). | mensajes más fáciles de leer (correos, Telegram y WhatsApp): estilo común en `carta.ts`, datos por bloques, un renglón por dato y anticipo sin pagar ya no figu… | Rama `pruebas` (orden del propietario): ondas de agua al tocar; fotos medidas otra vez para el diseño nuevo (`scripts/fotos.py medir`), miniaturas de 168 px, c…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

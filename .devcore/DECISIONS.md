@@ -24,7 +24,7 @@ SEO: motor autónomo existente, coordinado por Supabase Cron; frecuencia efectiv
 DEV CORE: memoria persistente, contexto selectivo, sin segundo coordinador, exactitud superior al ahorro. Repositorio público: exclusivamente información técnica no sensible; panel y bot protegidos.
 
 ## Saona Vip 4 playas (20/12/2026)
-Nombre exacto; Punta Cana y Bayahibe; 0–3 gratis, 4–8 US$70, 9+ US$105. Lunes/miércoles/viernes; 999 plazas independientes por salida; 23:59 día anterior, sin 25/12 ni 1/1. Reserva directa y mismas opciones de pago regular. Itinerario y fotos/video del propietario, almuerzo y bebidas ilimitadas; alcohol solo adultos. No suplemento de origen. Confirmado expresamente por propietario.
+Nombre exacto; Punta Cana y Bayahibe; 0–3 gratis, 4–8 US$70, 9+ US$105. Todos los días (desde el 29-dic-2026); 999 plazas independientes por salida; 23:59 día anterior, sin 25/12 ni 1/1. Reserva directa y mismas opciones de pago regular. Itinerario y fotos/video del propietario, almuerzo y bebidas ilimitadas; alcohol solo adultos. No suplemento de origen. Confirmado expresamente por propietario.
 
 - 2026-12-20T20:24:04-04:00 · Autorización del propietario para publicar nuevas guías automáticamente. Hasta una guía por día RD con sus seis idiomas al superar controles editoriales. Se conserva reserva semanal para mejoras de guías anteriores. Procedimiento de altas en supabase/GROWTH.md.
 

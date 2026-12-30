@@ -81,6 +81,13 @@ async function graphWrite(path:string,params:Record<string,string>,token:string,
  let d;try{d=await r.json()}catch{throw new GraphError(r.status,null)}
  if(!r.ok||d?.error)throw new GraphError(r.status,d?.error);return d;
 }
+// Corrige el texto de un video ya publicado en Facebook (Instagram y TikTok no lo permiten por su sistema). Solo con boleto de la base.
+async function corregirPie(x:any){
+ const pid=id(x?.id),t=typeof x?.texto==="string"?x.texto.trim():"",token=env("META_PAGE_ACCESS_TOKEN");
+ if(!pid||t.length<20||t.length>2000)return [{test:"pie",status:"failed",failure:{error:"datos"}}];
+ try{await graphWrite("/"+pid,{description:t},token);const z=await graph("/"+pid,{fields:"description"},token);return [{test:"pie",status:String(z.description||"").trim()===t?"passed":"failed",id:pid,texto:String(z.description||"").slice(0,300)}]}
+ catch(e){return [{test:"pie",status:"failed",id:pid,failure:safeErr(e)}]}
+}
 async function checkContainer(cid:string,token:string,veces=15){
  for(let i=0;i<veces;i++){
    const a=await graph("/"+cid,{fields:"status_code"},token);
@@ -501,7 +508,7 @@ Deno.serve(async (req:Request)=>{
   const solo=input.solo===true; // turno a su hora: publica y no se entretiene en crear
   const qaCycle=input.qa!==true&&input.renderOnly!==true&&!solo?await dueQA(ticket):null;
   const connections=(claim.probe||input.qa===true||qaCycle)?await readProbe():[];
-  const tests=input.qa===true?(Array.isArray(input.copy)?await Promise.all(input.copy.slice(0,6).map(async(x:any)=>({test:"copyable_text",status:await sendCopyable(String(x.caption||""),String(x.title||"").slice(0,200)||undefined)?"passed":"failed"}))):input.button===true?await buttonTests(connections):typeof input.real==="string"?await realTests(input.real):Array.isArray(input.medir)?await Promise.all(input.medir.slice(0,3).filter(providerID).map(async(x:string)=>{const detalle:any[]=[];return {test:"medir",status:"passed",id:x,m:await facebookMetrics(x,env("META_PAGE_ACCESS_TOKEN"),detalle),detalle}})):input.comentarios===true?await (async()=>{const errores:any[]=[],l=await readComments(errores);return [{test:"comentarios",status:errores.length?"failed":"passed",errores,total:l.length,muestra:l.filter((x:any,i:number)=>x.n>0||i%20===0).slice(0,12)}]})():input.creativeQa===true?await creativePrivateTests(connections,input.format,input.sample===true):await privateTests(connections)):qaCycle==="legacy"?await privateTests(connections):qaCycle?await creativePrivateTests(connections,qaCycle):[];
+  const tests=input.qa===true?(Array.isArray(input.copy)?await Promise.all(input.copy.slice(0,6).map(async(x:any)=>({test:"copyable_text",status:await sendCopyable(String(x.caption||""),String(x.title||"").slice(0,200)||undefined)?"passed":"failed"}))):input.button===true?await buttonTests(connections):typeof input.real==="string"?await realTests(input.real):input.pie?await corregirPie(input.pie):Array.isArray(input.medir)?await Promise.all(input.medir.slice(0,3).filter(providerID).map(async(x:string)=>{const detalle:any[]=[];return {test:"medir",status:"passed",id:x,m:await facebookMetrics(x,env("META_PAGE_ACCESS_TOKEN"),detalle),detalle}})):input.comentarios===true?await (async()=>{const errores:any[]=[],l=await readComments(errores);return [{test:"comentarios",status:errores.length?"failed":"passed",errores,total:l.length,muestra:l.filter((x:any,i:number)=>x.n>0||i%20===0).slice(0,12)}]})():input.creativeQa===true?await creativePrivateTests(connections,input.format,input.sample===true):await privateTests(connections)):qaCycle==="legacy"?await privateTests(connections):qaCycle?await creativePrivateTests(connections,qaCycle):[];
   // Antes de crear, para liberar espacio.
   const purged=input.qa===true||solo?0:await cleanupPublished(ticket);
   let creative:any={status:"idle"};if(input.qa!==true&&!qaCycle&&!solo){try{await editorialRPC(ticket,"research");creative=await animatedVideo(ticket);if(creative.status==="idle")creative=await createNext(ticket);await collectPostInsights(ticket)}catch{creative={status:"review"}}}
