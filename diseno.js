@@ -43,7 +43,7 @@
   if(/\/(bavaro-adventure-park|buggy-vip|polaris|zip-line|paseo-a-caballo|sacred-river|catamaran-privado)-punta-cana(\.html)?$/.test(main.href))go.mi=main;
   if(at('desde-bayahibe'))go.bay=at('desde-bayahibe');
   if(at('desde-santo-domingo'))go.sd=at('desde-santo-domingo');
-  if(boat)go.bay=go.sd=main;
+  if(boat)go.bay=go.sd=go.mi=main;
   if(card.dataset.bay)go.bay={href:main.href,price:card.dataset.bay};
   return {go};
  }
@@ -91,9 +91,7 @@
    const top=nueva(),at=$('.bt-top-review',main)||$('h1',main)?.nextElementSibling;if(at)at.before(top);else main.prepend(top);
    const inside=nueva();body.prepend(inside);return inside};
   if(!zonas[k])return linea();
-  const T={es:['En # no tenemos recogida para esta excursión.','Coordinar mi recogida','Cambiar mi zona'],en:['We have no pick-up in # for this excursion.','Arrange my pick-up','Change my area'],fr:['Nous n’avons pas de prise en charge à # pour cette excursion.','Organiser ma prise en charge','Changer ma zone'],pt:['Não temos busca em # para este passeio.','Combinar minha busca','Mudar minha região'],it:['Per questa escursione non abbiamo il prelievo a #.','Organizzare il mio prelievo','Cambiare zona'],de:['Für diesen Ausflug gibt es keine Abholung in #.','Abholung vereinbaren','Gegend ändern']}[lang];
-  // Cómo es coordinar, en una frase, antes de elegir.
-  const como={es:'Si la coordinamos, te damos por WhatsApp el precio del traslado, si lo hay, y la hora. No pagas nada hasta entonces.',en:'If we arrange it, we send you the transfer price, if any, and the time on WhatsApp. You pay nothing until then.',fr:'Si nous l’organisons, nous vous envoyons par WhatsApp le prix du transfert, s’il y en a un, et l’heure. Vous ne payez rien avant.',pt:'Se combinarmos, enviamos pelo WhatsApp o preço do traslado, se houver, e o horário. Você não paga nada até lá.',it:'Se lo organizziamo, ti inviamo su WhatsApp il prezzo del trasferimento, se previsto, e l’orario. Fino ad allora non paghi nulla.',de:'Wenn wir sie vereinbaren, schicken wir Ihnen per WhatsApp den Transferpreis, falls einer anfällt, und die Uhrzeit. Bis dahin zahlen Sie nichts.'}[lang];
+  const T={es:['En # no tenemos recogida para esta excursión.','Cambiar mi zona'],en:['We have no pick-up in # for this excursion.','Change my area'],fr:['Nous n’avons pas de prise en charge à # pour cette excursion.','Changer ma zone'],pt:['Não temos busca em # para este passeio.','Mudar minha região'],it:['Per questa escursione non abbiamo il prelievo a #.','Cambiare zona'],de:['Für diesen Ausflug gibt es keine Abholung in #.','Gegend ändern']}[lang];
   const page=h=>new URL(h,location.href).pathname.replace(/\.html$/,''),home=(lang==='es'?'':'/'+lang)+'/';
   let go;
   try{
@@ -110,27 +108,22 @@
   if(go[k]&&Object.values(go).some(g=>page(g.href)===page(location.href))&&page(go[k].href)!==page(location.href)){const u=new URL(go[k].href,location.href);u.search=location.search;u.hash=location.hash;location.replace(u.href);return null}
   if(go[k])return linea();
   window.btSinRecogida=true;document.dispatchEvent(new Event('bt-zona'));
-  const radio=v=>$('.bf-how input[value="'+v+'"]',document)||$('input[name="transport"][value="'+v+'"]',document);
+  const radio=v=>$('.bf-how input[value="'+v+'"]',document)||$('input[name="transport"][value="'+v+'"]',document)||$('input[name="bf-origin"][value="'+v+'"]',document);
   // «Recógeme en mi hotel» no se ofrece: en su zona no hay.
   $$('.bf-how input[value=pickup],input[name=transport][value=pickup]').forEach(r=>{const l=r.closest('label');if(l)l.style.display='none'});
-  const away=radio('away'),offered=away&&!away.parentNode.hidden,other=!offered&&go.pc&&page(go.pc.href)!==page(location.href);
   const panels=[],marks={};
-  const YA={es:['Vas por tu cuenta','Coordinamos tu transporte'],en:['You get there on your own','We arrange your transport'],fr:['Vous venez par vos propres moyens','Nous organisons votre transport'],pt:['Você vai por conta própria','Combinamos seu transporte'],it:['Arrivi per conto tuo','Organizziamo il tuo trasporto'],de:['Sie reisen selbst an','Wir organisieren Ihren Transport']}[lang];
+  const YA={es:'Vas por tu cuenta',en:'You get there on your own',fr:'Vous venez par vos propres moyens',pt:'Você vai por conta própria',it:'Arrivi per conto tuo',de:'Sie reisen selbst an'}[lang];
   // Una vez elegido no se pregunta de nuevo: queda una línea con «Cambiar», también dentro de la reserva.
-  const listo=v=>{const si=v==='own'||v==='away';root.classList.toggle('d-elegido',si);panels.forEach(p=>{p.classList.toggle('d-listo',si);if(si)$('.d-elegido-t',p).textContent=YA[v==='own'?0:1]+' · '})};
+  const listo=v=>{const si=v==='own';root.classList.toggle('d-elegido',si);panels.forEach(p=>{p.classList.toggle('d-listo',si);if(si)$('.d-elegido-t',p).textContent=YA+' · '})};
   const otraVez=()=>{listo('');try{sessionStorage.removeItem('d-modo');sessionStorage.removeItem('d-propio')}catch{}};
   const choose=(v,on)=>{const r=radio(v);if(r&&on!==false)r.click();panels.forEach(p=>{p.dataset.ok='1';$$('button[data-v]',p).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))});listo(v);try{sessionStorage.setItem('d-modo',page(location.href)+' '+v)}catch{}};
   const build=()=>{
    const p=make('section','d-lugar d-nohay'),opts=make('div','d-opciones');p.setAttribute('role','status');
    const add=(v,text,fn)=>{const b=button('d-mas',text,fn);if(v){b.dataset.v=v;b.setAttribute('aria-pressed','false')}opts.append(b)};
-   const coord=T[1];
-   if(offered)add('away',coord,()=>choose('away'));
-   else if(other)add('',coord,()=>{const u=new URL(go.pc.href,location.href);u.hash='reservar';try{sessionStorage.setItem('d-modo',page(u.href)+' away')}catch{}location.href=u.href});
-   else{const a=make('a','d-wa',coord);a.target='_blank';a.rel='noopener';a.href='https://wa.me/18299772410?text='+encodeURIComponent(W.mensaje+': '+clean($('h1'))+' ('+(zonas[k])+') (RECOGIDA)');a.addEventListener('click',()=>choose('wa',false));opts.append(a)}
    if(radio('own'))add('own',W.voySolo,()=>choose('own'));
    const see=make('a','',W.verSi+zonas[k]);see.href=home;
-   const change=button('d-cambia',T[2],cambiar);
-   p.append(make('h2','',T[0].replace('#',zonas[k])));if(offered||other)p.append(make('p','',como));const ya=make('p','d-elegido-l');ya.append(make('span','d-elegido-t'),button('',{es:'Cambiar',en:'Change',fr:'Changer',pt:'Mudar',it:'Cambia',de:'Ändern'}[lang],otraVez));
+   const change=button('d-cambia',T[1],cambiar);
+   p.append(make('h2','',T[0].replace('#',zonas[k])));const ya=make('p','d-elegido-l');ya.append(make('span','d-elegido-t'),button('',{es:'Cambiar',en:'Change',fr:'Changer',pt:'Mudar',it:'Cambia',de:'Ändern'}[lang],otraVez));
    p.append(opts,see,change,ya);panels.push(p);return p;
   };
   const top=build(),at=$('.bt-top-review',main)||$('h1',main)?.nextElementSibling;

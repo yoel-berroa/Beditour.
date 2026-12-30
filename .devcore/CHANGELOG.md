@@ -3,6 +3,7 @@
 - 30-dic-2026: al escribir el hotel en el teléfono, la lista ya no tapa el aviso de otra salida, «Continuar» no tapa su botón y no sale el aviso de taxi que lo contradecía.
 - 30-dic-2026: WhatsApp y correo: quien va por su cuenta (muelle, Los Tres Ojos, parque u otro) ya no lee «hora de recogida desde tu hotel», sino su punto de encuentro, en seis idiomas.
 - 30-dic-2026: jet ski, zonas sin recogida (Cap Cana y Cabeza de Toro): ya no se indica la estación Sunix; el punto y la hora de encuentro se confirman por WhatsApp.
+- 2026-12-30: se quitó «Coordinar mi recogida»; lancha y barco privados también salen para Miches (orden del propietario).
 - 2026-12-30: se quitó la opción «Estoy o estaré en otro lugar» del inicio, fichas, ventana de zona y formularios (orden del propietario).
 - 2026-12-30: barco y lancha privados anuncian recogida incluida en el precio desde cualquier lugar, sin extra (orden del propietario).
 - 2026-12-30: Corrección de redacción en español: aviso de punto de encuentro y hora, «bufé», datos de salida en guías y frases confusas.

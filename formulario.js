@@ -41,19 +41,17 @@
  const dock = /catalina/.test(location.pathname) ? 'La Romana' : 'Bayahíbe';
  for (const i of [3, 6]) w[i] = w[i].replace(/al muelle|the pier|le quai|ao cais|(il|al) molo|zum Anleger/, m => ({ 'al muelle': 'al muelle de ' + dock, 'the pier': 'the ' + dock + ' pier', 'le quai': 'le quai de ' + dock, 'ao cais': 'ao cais de ' + dock, 'il molo': 'il molo di ' + dock, 'al molo': 'al molo di ' + dock, 'zum Anleger': 'zum Anleger in ' + dock })[m]);
  const radios = [];
- // Zona sin recogida: reserva sin pagar y coordinamos la recogida. Solo saliendo desde Punta Cana.
- const away = ({"es":["Coordinar mi recogida","Escribe arriba dónde te hospedas. Te damos por WhatsApp el precio del traslado, si lo hay, y la hora. No pagas nada hasta entonces."],"en":["Arrange my pickup","Write above where you are staying. We will send you the transfer price, if any, and the time on WhatsApp. You pay nothing until then."],"fr":["Organiser ma prise en charge","Indiquez ci-dessus où vous logez. Nous vous enverrons par WhatsApp le prix du transfert, s’il y en a un, et l’heure. Vous ne payez rien avant."],"pt":["Combinar minha busca","Escreva acima onde você está hospedado. Enviaremos pelo WhatsApp o preço do traslado, se houver, e o horário. Você não paga nada até lá."],"it":["Organizzare il mio prelievo","Scrivi sopra dove alloggi. Ti invieremo su WhatsApp il prezzo del trasferimento, se previsto, e l’orario. Fino ad allora non paghi nulla."],"de":["Abholung vereinbaren","Geben Sie oben an, wo Sie wohnen. Preis für den Transfer, falls einer anfällt, und Uhrzeit schicken wir per WhatsApp. Bis dahin zahlen Sie nichts."]})[document.documentElement.lang];
- let elsewhere = false;
  const from = document.getElementById('origin');
- window.btAway = () => !own.checked && (elsewhere && (!from || from.value === 'Punta Cana') || !!window.beditoursFree?.());
+ // Hotel o dirección fuera de la lista: la recogida se coordina.
+ window.btAway = () => !own.checked && !!window.beditoursFree?.();
  const question = (name, title) => {
   const box = document.createElement('fieldset');
   box.className = 'bf-how';
   if (title) { const l = document.createElement('legend'); l.textContent = w[0]; box.append(l); } else box.setAttribute('aria-label', w[0]);
-  for (const value of away ? ['pickup', 'own', 'away'] : ['pickup', 'own']) {
+  for (const value of ['pickup', 'own']) {
    const label = document.createElement('label'), r = document.createElement('input'), t = document.createElement('span');
-   r.type = 'radio'; r.name = name; r.value = value; t.textContent = value === 'away' ? away[0] : w[value === 'own' ? 2 : 1];
-   r.addEventListener('change', () => { if (!r.checked) return; elsewhere = value === 'away'; own.checked = value === 'own'; own.dispatchEvent(new Event('change', { bubbles: true })); });
+   r.type = 'radio'; r.name = name; r.value = value; t.textContent = w[value === 'own' ? 2 : 1];
+   r.addEventListener('change', () => { if (!r.checked) return; own.checked = value === 'own'; own.dispatchEvent(new Event('change', { bubbles: true })); });
    label.append(r, t); box.append(label); radios.push(r);
   }
   return box;
@@ -69,9 +67,6 @@
  const note = document.createElement('p');
  note.className = 'bf-note bf-pier'; note.setAttribute('role', 'status'); note.textContent = w[3];
  hotelLabel.before(note);
- const later = document.createElement('p');
- later.className = 'bf-note'; later.textContent = away?.[1] || ''; later.hidden = true;
- hotelLabel.after(later);
  const summary = document.createElement('p');
  summary.className = 'bf-resumen'; summary.setAttribute('role', 'status');
  const send = document.getElementById('booking-submit') || document.getElementById('bt-submit');
@@ -85,10 +80,7 @@
  let typed = '';
  const sync = () => {
   const alone = own.checked;
-  radios.forEach(r => { r.checked = r.value === (alone ? 'own' : elsewhere ? 'away' : 'pickup'); });
-  const offered = !!window.btSinRecogida && (!from || from.value === 'Punta Cana');
-  radios.forEach(r => { if (r.value === 'away') r.parentNode.hidden = !offered; if (!offered && r.value === 'pickup' && elsewhere && !alone) r.checked = true; });
-  later.hidden = alone || !elsewhere || !offered;
+  radios.forEach(r => { r.checked = r.value === (alone ? 'own' : 'pickup'); });
   document.querySelector('input[name="transport"][value="' + (alone ? 'own' : 'pickup') + '"]').checked = true;
   if (alone) { if (hotel.value !== PIER) typed = hotel.value; hotel.value = PIER; }
   else if (hotel.value === PIER) hotel.value = typed;
