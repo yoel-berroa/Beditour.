@@ -5,7 +5,8 @@ for(const lang of ["es","en","fr","pt","it","de"]){
  const m=email({...x,lang},"a@example.invalid");
  assert(m.text.includes(reviewLink)&&!m.html.includes("<b>")&&!m.text.includes("{")&&m.text.includes("Samaná"));
 }
-assert.equal(question(x).reply_markup.inline_keyboard.flat().length,3);
+assert.equal(question(x).reply_markup.inline_keyboard.flat().length,4);
+assert(question({...x,email:"",consent:false}).reply_markup.inline_keyboard.flat().some(b=>b.callback_data==="rv:"+x.reference+":done"));
 assert(!JSON.stringify(question({...x,consent:false})).includes(":wa"));
 assert.equal(whatsappLink({...x,consent:false}),null);
 assert(whatsappLink(x).startsWith("https://wa.me/18095550101?text="));

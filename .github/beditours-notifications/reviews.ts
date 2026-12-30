@@ -32,5 +32,5 @@ export function question(x){
  const row=[];if(/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(x.email||""))row.push({text:"✉️ Por correo",callback_data:"rv:"+x.reference+":mail"});
  if(phoneDigits(x))row.push({text:"💬 Por WhatsApp",callback_data:"rv:"+x.reference+":wa"});
  return {text:"⭐ ¿Deseas pedirle una reseña a este cliente?\n\n"+clean(x.customer)+"\n"+clean(x.tour)+" · "+day+"\n"+x.reference+"\n\nResponde «No» si al final no hizo la excursión.",
-  reply_markup:{inline_keyboard:[row,[{text:"No",callback_data:"rv:"+x.reference+":no"}]].filter(r=>r.length)}};
+  reply_markup:{inline_keyboard:[row,[{text:"✅ Ya se la pedí",callback_data:"rv:"+x.reference+":done"},{text:"No",callback_data:"rv:"+x.reference+":no"}]].filter(r=>r.length)}};
 }
