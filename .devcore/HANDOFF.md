@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T23:56:45-04:00
+- Fecha: 2026-12-29T23:59:49-04:00
 - Rama: main
-- Último commit base verificado: `8acfb00b8f6d6e9248c9c26a961103918d281811` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: página de Miches: cada excursión lleva «desde Miches» en su título (6 idiomas). En pruebas.
+- Último commit base verificado: `7ef1983dde484ad99fe1c7d42f2869f3985bdeab` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: página de Miches: tarjetas iguales a las del inicio (miches.css). En pruebas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, de/excursiones-desde-miches.html, en/excursiones-desde-miches.html, excursiones-desde-miches.html, fr/excursiones-desde-miches.html, it/excursiones-desde-miches.html, pt/excursiones-desde-miches.html, scripts/i18n/translations.json
-- Avances anteriores: página /excursiones-desde-miches (6 idiomas), tarjeta de acceso al elegir Miches y enlace en el pie del inicio. En pruebas. | Rama `pruebas` (orden del propietario): en el inicio se ocultan las categorías sin excursiones desde el lugar elegido (en Miches quedan Todas, Aventura y Priva… | Rama `pruebas` (orden del propietario): cuarto botón «Miches» en «¿Dónde te hospedas?» con figurita de montaña y columpio; muestra las siete actividades de día…
+- Archivos modificados: .devcore/CHANGELOG.md, de/excursiones-desde-miches.html, en/excursiones-desde-miches.html, excursiones-desde-miches.html, fr/excursiones-desde-miches.html, it/excursiones-desde-miches.html, pt/excursiones-desde-miches.html, miches.css
+- Avances anteriores: página de Miches: cada excursión lleva «desde Miches» en su título (6 idiomas). En pruebas. | página /excursiones-desde-miches (6 idiomas), tarjeta de acceso al elegir Miches y enlace en el pie del inicio. En pruebas. | Rama `pruebas` (orden del propietario): en el inicio se ocultan las categorías sin excursiones desde el lugar elegido (en Miches quedan Todas, Aventura y Priva…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

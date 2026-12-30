@@ -69,6 +69,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `jet-ski-punta-cana.html` — Jet ski en Cañitas desde Punta Cana, 2 horas en mar abierto | Beditours
 - `lancha-privada.html` — Lancha privada a Saona o Catalina desde Punta Cana | Beditours
 - `medicion.js` — Estadísticas propias de visitas
+- `miches.css` — Tarjetas de /excursiones-desde-miches
 - `opciones-pago.css` — Payment choices in regular booking forms
 - `pago.html` — Pago de tu reserva | Beditours
 - `pago.js` — Página de pago
