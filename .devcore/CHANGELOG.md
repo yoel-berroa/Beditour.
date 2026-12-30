@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-30 (web de pruebas): el aviso de zona sin recogida explica cómo es la coordinación.
 - 2026-12-30: la consulta de fechas (saona-availability) acepta la web de pruebas; antes el calendario no dejaba elegir día allí.
 - 2026-12-30 (web de pruebas): aviso cuando la zona elegida no tiene recogida (coordinar, ir por su cuenta, cambiar zona), línea «Te hospedas en… · Cambiar» y «Continuar» dice qué falta.
 - 2026-12-30 (web de pruebas): la pregunta de zona es también la primera de la reserva; no se avanza sin contestarla.

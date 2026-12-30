@@ -92,6 +92,8 @@
    const inside=nueva();body.prepend(inside);return inside};
   if(!zonas[k])return linea();
   const T={es:['En # no tenemos recogida para esta excursión.','Coordinar mi recogida','Cambiar mi zona'],en:['We have no pick-up in # for this excursion.','Arrange my pick-up','Change my area'],fr:['Nous n’avons pas de prise en charge à # pour cette excursion.','Organiser ma prise en charge','Changer ma zone'],pt:['Não temos busca em # para este passeio.','Combinar minha busca','Mudar minha região'],it:['Per questa escursione non abbiamo il prelievo a #.','Organizzare il mio prelievo','Cambiare zona'],de:['Für diesen Ausflug gibt es keine Abholung in #.','Abholung vereinbaren','Gegend ändern']}[lang];
+  // Cómo es coordinar, en una frase, antes de elegir.
+  const como={es:'Si la coordinamos, te damos por WhatsApp el precio del traslado, si lo hay, y la hora. No pagas nada hasta entonces.',en:'If we arrange it, we send you the transfer price, if any, and the time on WhatsApp. You pay nothing until then.',fr:'Si nous l’organisons, nous vous envoyons par WhatsApp le prix du transfert, s’il y en a un, et l’heure. Vous ne payez rien avant.',pt:'Se combinarmos, enviamos pelo WhatsApp o preço do traslado, se houver, e o horário. Você não paga nada até lá.',it:'Se lo organizziamo, ti inviamo su WhatsApp il prezzo del trasferimento, se previsto, e l’orario. Fino ad allora non paghi nulla.',de:'Wenn wir sie vereinbaren, schicken wir Ihnen per WhatsApp den Transferpreis, falls einer anfällt, und die Uhrzeit. Bis dahin zahlen Sie nichts.'}[lang];
   const page=h=>new URL(h,location.href).pathname.replace(/\.html$/,''),home=(lang==='es'?'':'/'+lang)+'/';
   let go;
   try{
@@ -116,7 +118,7 @@
    if(radio('own'))add('own',W.voySolo,()=>choose('own'));
    const see=make('a','',W.verSi+zonas[k]);see.href=home;
    const change=button('d-cambia',T[2],cambiar);
-   p.append(make('h2','',T[0].replace('#',zonas[k])),opts,see,change);panels.push(p);return p;
+   p.append(make('h2','',T[0].replace('#',zonas[k])));if(offered||other)p.append(make('p','',como));p.append(opts,see,change);panels.push(p);return p;
   };
   const top=build(),at=$('.bt-top-review',main)||$('h1',main)?.nextElementSibling;
   if(at)at.before(top);else main.prepend(top);

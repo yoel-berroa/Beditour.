@@ -544,3 +544,4 @@ html.d-lee{overflow:hidden}
 .d .d-res .d-mizona{margin:0 0 12px}
 .d-mizona[hidden]{display:none}
 .d-mizona button{padding:6px;border:0;background:none;color:var(--verde);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.d .d-lugar.d-nohay>p{margin:0 0 12px}
