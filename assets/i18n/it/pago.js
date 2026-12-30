@@ -209,33 +209,72 @@
   // Después del anticipo de una privada, el cliente elige cómo pagará el 60 % restante.
   const picker=byId("balance-choice"),pickerNote=byId("balance-message"),pickerSave=byId("balance-save");
   const chosen={cash:"Hai scelto i contanti. Paghi subito prima dell’imbarco.",card:"Hai scelto la carta. Puoi pagare ora, o il giorno dell’escursione prima dell’imbarco, da questo stesso link sul tuo telefono.",paypal:"Hai scelto PayPal. Puoi pagare ora, o il giorno dell’escursione prima dell’imbarco, da questo stesso link sul tuo telefono."};
-  const cashRow=byId("balance-cash-row"),cashInput=byId("balance-cash"),payNow=byId("balance-pay");
-  picker.addEventListener("change",()=>{cashRow.hidden=picker.querySelector("input:checked")?.value!=="mixed"});
+  const cashRow=byId("balance-cash-row"),cashInput=byId("balance-cash"),later=byId("balance-later"),back=byId("bc-back"),resume=byId("bc-resume");
   const splitText=b=>"In contanti, prima dell’imbarco: "+money(b.cash)+". Online, con carta o PayPal: "+money(b.amount-b.cash)+"."+" Puoi pagare ora, o il giorno dell’escursione prima dell’imbarco, da questo stesso link sul tuo telefono.";
-  function showChoice(b){
-    picker.hidden=!b?.open;if(!b)return;
-    byId("balance-amount").textContent="Restano da pagare "+money(b.amount)+". In contanti paghi il giorno dell’escursione. Con carta o PayPal puoi pagare subito o quel giorno, prima dell’imbarco, da questo stesso link sul tuo telefono.";
-    for(const r of picker.querySelectorAll("input"))r.checked=r.value===b.method;
-    cashRow.hidden=b.method!=="mixed";cashInput.max=b.amount-1;cashInput.value=b.cash||"";
-    // Lo que va en línea se puede pagar ya; en el enlace del saldo los botones de pago están arriba.
-    payNow.hidden=!b.link||!b.method||b.method==="cash"||!!latest?.balance_payment;
-    payNow.onclick=()=>{location.hash=b.link;location.reload()};
-    pickerNote.textContent=b.method==="mixed"?splitText(b):b.method?chosen[b.method]+" Puoi cambiarlo qui.":"";
+  // Una pregunta por paso: cuándo, cómo y confirmar. Lo ya guardado se abre en el último paso.
+  let current=null,step=1,when="",how="",online=false;
+  const cashOK=()=>{const n=Number(cashInput.value);return Number.isInteger(n)&&n>0&&n<=Number(cashInput.max)?n:0};
+  function paint(){
+    for(const n of [1,2,3])byId("bc-"+n).hidden=n!==step;
+    byId("bc-stepno").textContent=step;byId("bc-prog").style.width=Math.round(step*100/3)+"%";back.hidden=step===1;
+    for(const l of picker.querySelectorAll("label[data-when]"))l.hidden=l.dataset.when!==when;
+    for(const r of picker.querySelectorAll("input[name=cuando]"))r.checked=r.value===when;
+    for(const r of picker.querySelectorAll("input[name=saldo]"))r.checked=r.value===how;
+    // En el enlace del saldo, los botones de pago salen solo cuando ya eligió pagar en línea.
+    const stored=current&&current.method===(how==="later"?"card":how)&&(how!=="mixed"||current.cash===cashOK());
+    picker.parentElement.classList.toggle("bt-choosing",online&&!(step===3&&how!=="cash"&&stored));
+    if(step<3||!current)return;
+    const all=money(current.amount),n=cashOK(),rest=n?money(current.amount-n):"";
+    cashRow.hidden=how!=="mixed";later.hidden=how!=="mixed"||!n;
+    resume.textContent=how==="cash"?"In contanti, il giorno dell’escursione: "+all:how==="later"?"Con carta o PayPal, il giorno dell’escursione: "+all:how==="card"?"Con carta, ora: "+all:how==="paypal"?"Con PayPal, ora: "+all:n?"In contanti: "+money(n)+" · Con carta o PayPal: "+rest:"";
+    pickerSave.textContent=how==="cash"?"Conferma contanti":how==="later"?"Conferma carta quel giorno":how==="mixed"?"Conferma combinato":"Paga ora: "+all;
+    later.textContent="Paga ora: "+rest;
   }
-  pickerSave.onclick=async()=>{
-    const method=picker.querySelector("input:checked")?.value;
-    if(!method){pickerNote.textContent="Scegli un metodo di pagamento.";return}
-    const cash=Number(cashInput.value);
-    if(method==="mixed"&&!(Number.isInteger(cash)&&cash>0&&cash<=Number(cashInput.max))){pickerNote.textContent="Scrivi l’importo in contanti, senza centesimi e inferiore al totale da pagare.";return}
-    pickerSave.disabled=true;pickerSave.setAttribute("aria-busy","true");pickerNote.textContent="Salvataggio…";
+  const go=n=>{step=n;pickerNote.textContent="";paint()};
+  picker.addEventListener("click",e=>{
+    const r=e.target.closest("input[type=radio]");if(!r)return;
+    if(r.name==="cuando"){if(when!==r.value)how="";when=r.value;go(2)}else{how=r.value;go(3)}
+  });
+  back.onclick=()=>go(step-1);cashInput.addEventListener("input",()=>{pickerNote.textContent="";paint()});
+  function showChoice(b){
+    picker.hidden=!b?.open;byId("amounts").hidden=!picker.hidden;
+    if(!b?.open){picker.parentElement.classList.remove("bt-choosing");return}
+    const same=current&&current.method===b.method&&current.cash===b.cash&&current.amount===b.amount;
+    current=b;online=!!latest?.balance_payment&&!latest.approved&&!latest.hold;
+    const total=latest.total,paid=total-b.amount;
+    byId("bc-total").textContent=money(total);byId("bc-paid").textContent=money(paid);
+    byId("bc-bar").style.width=Math.round(paid*100/total)+"%";
+    byId("balance-amount").textContent=money(b.amount);
+    cashInput.max=b.amount-1;
+    if(same){paint();return}
+    cashInput.value=b.cash||"";
+    if(b.method){
+      how=b.method==="cash"||b.method==="mixed"?b.method:latest?.balance_payment?b.method:"later";
+      when=how==="card"||how==="paypal"?"now":"day";step=3;
+      pickerNote.textContent=b.method==="mixed"?splitText(b):chosen[b.method]+" Puoi cambiarlo qui.";
+    }else pickerNote.textContent="";
+    paint();
+  }
+  // Guarda la elección y, si toca pagar ya, lleva a los botones de pago.
+  async function choose(pay){
+    const cash=cashOK();
+    if(!how){go(2);return}
+    if(how==="mixed"&&!cash){pickerNote.textContent="Scrivi l’importo in contanti, senza centesimi e inferiore al totale da pagare.";return}
+    const picked=how,method=how==="later"?"card":how;
+    pickerSave.disabled=later.disabled=true;pickerSave.setAttribute("aria-busy","true");pickerNote.textContent="Salvataggio…";
     try{
-      showChoice((await api({action:"balance",link,method,...(method==="mixed"?{cash}:{})})).balance);
+      const saved=(await api({action:"balance",link,method,...(method==="mixed"?{cash}:{})})).balance;
+      showChoice(saved);how=picked;when=picked==="card"||picked==="paypal"?"now":"day";step=3;
+      pickerNote.textContent=method==="mixed"?splitText(saved):chosen[method]+" Puoi cambiarlo qui.";paint();
       // En el enlace del saldo cambia el importe a pagar en línea.
-      if(latest?.balance_payment)await run("status");
+      if(latest?.balance_payment){await run("status");if(pay)byId("payment-options").scrollIntoView({behavior:"smooth",block:"center"})}
+      else if(pay&&saved.link){location.hash=saved.link;location.reload()}
     }
     catch(e){pickerNote.textContent=e.name==="TimeoutError"||e.name==="TypeError"?"Impossibile salvare. Riprova.":e.message}
-    finally{pickerSave.disabled=false;pickerSave.removeAttribute("aria-busy")}
-  };
+    finally{pickerSave.disabled=later.disabled=false;pickerSave.removeAttribute("aria-busy")}
+  }
+  pickerSave.onclick=()=>choose(how==="card"||how==="paypal");
+  later.onclick=()=>choose(true);
   const view=d=>{
     latest=d;
     showChoice(d.payment==="paid"?null:d.balance);

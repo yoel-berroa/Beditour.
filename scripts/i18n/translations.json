@@ -18194,6 +18194,174 @@
       "pt": "Pagar agora",
       "it": "Paga ora",
       "de": "Jetzt bezahlen"
+    },
+    "Ya pagado": {
+      "en": "Already paid",
+      "fr": "Déjà payé",
+      "pt": "Já pago",
+      "it": "Già pagato",
+      "de": "Bereits bezahlt"
+    },
+    "Te falta": {
+      "en": "Left to pay",
+      "fr": "Reste à payer",
+      "pt": "Falta pagar",
+      "it": "Ti resta",
+      "de": "Noch offen"
+    },
+    "El día de la excursión": {
+      "en": "On the day of the excursion",
+      "fr": "Le jour de l’excursion",
+      "pt": "No dia do passeio",
+      "it": "Il giorno dell’escursione",
+      "de": "Am Tag des Ausflugs"
+    },
+    "Tarjeta el día de la excursión": {
+      "en": "Card on the day of the excursion",
+      "fr": "Carte le jour de l’excursion",
+      "pt": "Cartão no dia do passeio",
+      "it": "Carta il giorno dell’escursione",
+      "de": "Karte am Tag des Ausflugs"
+    },
+    "Desde este enlace, en tu teléfono": {
+      "en": "From this link, on your phone",
+      "fr": "Depuis ce lien, sur votre téléphone",
+      "pt": "Por este link, no seu telefone",
+      "it": "Da questo link, sul tuo telefono",
+      "de": "Über diesen Link, auf Ihrem Handy"
+    },
+    "Con tarjeta o PayPal": {
+      "en": "By card or PayPal",
+      "fr": "Par carte ou PayPal",
+      "pt": "Com cartão ou PayPal",
+      "it": "Con carta o PayPal",
+      "de": "Mit Karte oder PayPal"
+    },
+    "Combinar": {
+      "en": "Combine",
+      "fr": "Combiner",
+      "pt": "Combinar",
+      "it": "Combina",
+      "de": "Kombinieren"
+    },
+    "Parte efectivo, parte tarjeta": {
+      "en": "Part cash, part card",
+      "fr": "En partie espèces, en partie carte",
+      "pt": "Parte dinheiro, parte cartão",
+      "it": "Parte contanti, parte carta",
+      "de": "Teils bar, teils Karte"
+    },
+    "En tarjeta": {
+      "en": "By card",
+      "fr": "Par carte",
+      "pt": "No cartão",
+      "it": "Con carta",
+      "de": "Per Karte"
+    },
+    "Elige una forma de pago": {
+      "en": "Choose how to pay",
+      "fr": "Choisissez un moyen de paiement",
+      "pt": "Escolha como pagar",
+      "it": "Scegli come pagare",
+      "de": "Zahlungsart wählen"
+    },
+    "Pagar la tarjeta ese día": {
+      "en": "Pay the card part that day",
+      "fr": "Payer la part par carte ce jour-là",
+      "pt": "Pagar a parte do cartão nesse dia",
+      "it": "Pagare la parte con carta quel giorno",
+      "de": "Kartenanteil an dem Tag zahlen"
+    },
+    "Con tarjeta, o entrando en tu cuenta PayPal": {
+      "en": "By card, or by logging in to your PayPal account",
+      "fr": "Par carte, ou en vous connectant à votre compte PayPal",
+      "pt": "Com cartão, ou entrando na sua conta PayPal",
+      "it": "Con carta, o accedendo al tuo conto PayPal",
+      "de": "Mit Karte oder über Ihr PayPal-Konto (mit Anmeldung)"
+    },
+    "Paso": {
+      "en": "Step",
+      "fr": "Étape",
+      "pt": "Passo",
+      "it": "Passo",
+      "de": "Schritt"
+    },
+    "de 3": {
+      "en": "of 3",
+      "fr": "sur 3",
+      "pt": "de 3",
+      "it": "di 3",
+      "de": "von 3"
+    },
+    "‹ Atrás": {
+      "en": "‹ Back",
+      "fr": "‹ Retour",
+      "pt": "‹ Voltar",
+      "it": "‹ Indietro",
+      "de": "‹ Zurück"
+    },
+    "¿Cuándo quieres pagar el resto?": {
+      "en": "When would you like to pay the rest?",
+      "fr": "Quand souhaitez-vous payer le reste ?",
+      "pt": "Quando você quer pagar o restante?",
+      "it": "Quando vuoi pagare il resto?",
+      "de": "Wann möchten Sie den Rest bezahlen?"
+    },
+    "Ahora": {
+      "en": "Now",
+      "fr": "Maintenant",
+      "pt": "Agora",
+      "it": "Ora",
+      "de": "Jetzt"
+    },
+    "Antes de embarcar": {
+      "en": "Before boarding",
+      "fr": "Avant l’embarquement",
+      "pt": "Antes do embarque",
+      "it": "Prima dell’imbarco",
+      "de": "Vor dem Einsteigen"
+    },
+    "¿Cómo quieres pagar el resto?": {
+      "en": "How would you like to pay the rest?",
+      "fr": "Comment souhaitez-vous payer le reste ?",
+      "pt": "Como você quer pagar o restante?",
+      "it": "Come vuoi pagare il resto?",
+      "de": "Wie möchten Sie den Rest bezahlen?"
+    },
+    "Crédito o débito": {
+      "en": "Credit or debit",
+      "fr": "Crédit ou débit",
+      "pt": "Crédito ou débito",
+      "it": "Credito o debito",
+      "de": "Kredit- oder Debitkarte"
+    },
+    "Entrando en tu cuenta PayPal": {
+      "en": "By logging in to your PayPal account",
+      "fr": "En vous connectant à votre compte PayPal",
+      "pt": "Entrando na sua conta PayPal",
+      "it": "Accedendo al tuo conto PayPal",
+      "de": "Mit Anmeldung in Ihrem PayPal-Konto"
+    },
+    "Tarjeta o PayPal": {
+      "en": "Card or PayPal",
+      "fr": "Carte ou PayPal",
+      "pt": "Cartão ou PayPal",
+      "it": "Carta o PayPal",
+      "de": "Karte oder PayPal"
+    },
+    "Combinado": {
+      "en": "Combined",
+      "fr": "Combiné",
+      "pt": "Combinado",
+      "it": "Combinato",
+      "de": "Kombiniert"
+    },
+    "Confirma tu elección": {
+      "en": "Confirm your choice",
+      "fr": "Confirmez votre choix",
+      "pt": "Confirme sua escolha",
+      "it": "Conferma la tua scelta",
+      "de": "Bestätigen Sie Ihre Wahl"
     }
   },
   "dynamic": {
@@ -21276,6 +21444,90 @@
       "pt": ". Em dinheiro, você paga no dia do passeio. Com cartão ou PayPal, pode pagar agora mesmo ou nesse dia, antes do embarque, por este mesmo link no seu telefone.",
       "it": ". In contanti paghi il giorno dell’escursione. Con carta o PayPal puoi pagare subito o quel giorno, prima dell’imbarco, da questo stesso link sul tuo telefono.",
       "de": ". Bar zahlen Sie am Tag des Ausflugs. Mit Karte oder PayPal können Sie sofort oder an dem Tag vor dem Einsteigen zahlen, über denselben Link auf Ihrem Handy."
+    },
+    "Confirmar efectivo": {
+      "en": "Confirm cash",
+      "fr": "Confirmer les espèces",
+      "pt": "Confirmar dinheiro",
+      "it": "Conferma contanti",
+      "de": "Barzahlung bestätigen"
+    },
+    "Confirmar tarjeta ese día": {
+      "en": "Confirm card on that day",
+      "fr": "Confirmer la carte ce jour-là",
+      "pt": "Confirmar cartão nesse dia",
+      "it": "Conferma carta quel giorno",
+      "de": "Karte an dem Tag bestätigen"
+    },
+    "Pagar ahora: ": {
+      "en": "Pay now: ",
+      "fr": "Payer maintenant : ",
+      "pt": "Pagar agora: ",
+      "it": "Paga ora: ",
+      "de": "Jetzt bezahlen: "
+    },
+    "Pagar ahora": {
+      "en": "Pay now",
+      "fr": "Payer maintenant",
+      "pt": "Pagar agora",
+      "it": "Paga ora",
+      "de": "Jetzt bezahlen"
+    },
+    "Elige una forma de pago": {
+      "en": "Choose how to pay",
+      "fr": "Choisissez un moyen de paiement",
+      "pt": "Escolha como pagar",
+      "it": "Scegli come pagare",
+      "de": "Zahlungsart wählen"
+    },
+    "En efectivo, el día de la excursión: ": {
+      "en": "In cash, on the day of the excursion: ",
+      "fr": "En espèces, le jour de l’excursion : ",
+      "pt": "Em dinheiro, no dia do passeio: ",
+      "it": "In contanti, il giorno dell’escursione: ",
+      "de": "Bar, am Tag des Ausflugs: "
+    },
+    "Con tarjeta o PayPal, el día de la excursión: ": {
+      "en": "By card or PayPal, on the day of the excursion: ",
+      "fr": "Par carte ou PayPal, le jour de l’excursion : ",
+      "pt": "Com cartão ou PayPal, no dia do passeio: ",
+      "it": "Con carta o PayPal, il giorno dell’escursione: ",
+      "de": "Mit Karte oder PayPal, am Tag des Ausflugs: "
+    },
+    "Con tarjeta, ahora: ": {
+      "en": "By card, now: ",
+      "fr": "Par carte, maintenant : ",
+      "pt": "Com cartão, agora: ",
+      "it": "Con carta, ora: ",
+      "de": "Mit Karte, jetzt: "
+    },
+    "Con PayPal, ahora: ": {
+      "en": "With PayPal, now: ",
+      "fr": "Avec PayPal, maintenant : ",
+      "pt": "Com PayPal, agora: ",
+      "it": "Con PayPal, ora: ",
+      "de": "Mit PayPal, jetzt: "
+    },
+    "En efectivo: ": {
+      "en": "In cash: ",
+      "fr": "En espèces : ",
+      "pt": "Em dinheiro: ",
+      "it": "In contanti: ",
+      "de": "Bar: "
+    },
+    " · Con tarjeta o PayPal: ": {
+      "en": " · By card or PayPal: ",
+      "fr": " · Par carte ou PayPal : ",
+      "pt": " · Com cartão ou PayPal: ",
+      "it": " · Con carta o PayPal: ",
+      "de": " · Mit Karte oder PayPal: "
+    },
+    "Confirmar combinado": {
+      "en": "Confirm combined",
+      "fr": "Confirmer le paiement combiné",
+      "pt": "Confirmar combinado",
+      "it": "Conferma combinato",
+      "de": "Kombination bestätigen"
     }
   }
 }
