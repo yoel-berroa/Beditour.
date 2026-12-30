@@ -4,7 +4,6 @@ Lista automática de lo que va a salir, una por mañana (`scripts/guias/publicar
 
 | Día previsto | Guía | Por qué |
 |---|---|---|
-| 30/12/2026 | Barco privado en Punta Cana: ¿lancha, barco o catamarán? | Hay turistas que buscan alquilar un barco o un catamarán en Punta Cana: compara tu lancha, tu barco y tu catamarán según cuántos van. |
 | 31/12/2026 | Cascadas cerca de Punta Cana: cuál visitar en un día | En Google buscan excursiones a cascadas desde Punta Cana y ninguna página tuya lo contestaba: explica cómo llegar a El Limón contigo y compara las demás. |
 | 01/01/2027 | Excursiones desde Santo Domingo: Saona y Catalina en un día | Buscan excursiones de un día desde Santo Domingo y Google todavía no conoce tus salidas desde la capital: esta guía las reúne y las enlaza. |
 | 02/01/2027 | Cenotes en Punta Cana: dónde bañarte y cómo visitarlos | Muchos buscan cenotes en Punta Cana y ahí mandan blogs de hoteles: compara cuatro y dice en cuáles te bañas con tus excursiones. |

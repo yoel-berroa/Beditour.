@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T12:28:08-04:00
+- Fecha: 2026-12-30T12:29:33-04:00
 - Rama: main
-- Último commit base verificado: `5e7c5af74a1cc673f92553ebc6b4c292e876d031` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: la guía del día no salió porque faltaba beautifulsoup4 en el programa (figuras.py). Herramientas en scripts/requirements-web.txt y comprobación nueva comprobar-guias.yml en cada cambio.
+- Último commit base verificado: `e91cd3b1ceed5d025cd0d7f9ffbb09077c88ea46` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Guía del día publicada desde la cola: Barco privado en Punta Cana: ¿lancha, barco o catamarán? (/guia-barco-privado-en-punta-cana). Búsqueda elegida: private catamaran punta cana. Quedan 4 preparadas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/workflows/guias.yml, .github/workflows/precios-guias.yml, .github/workflows/comprobar-guias.yml, scripts/requirements-web.txt
-- Avances anteriores: «Estoy en otro lugar» del formulario no sale a quien ya eligió una zona en el inicio. Recogida por coordinar publicada. | recogida por coordinar también en Saona y Catalina (formulario.js); solo se ofrece saliendo desde Punta Cana. Funciones desplegadas (operations, dispatch, crea… | Recogida por coordinar (otro lugar): reserva sin pago, aviso urgente y «Fijar traslado» en Telegram; base y funciones activas, formulario solo en la web de pru…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/GUIAS_SEMANA.md, de/guias.html, en/guias.html, fr/guias.html, guias.html, it/guias.html, pt/guias.html, scripts/guias/cola/guia-barco-privado-en-punta-cana.html, scripts/guias/cola/guia-barco-privado-en-punta-cana.json, scripts/guias/precios.json, scripts/i18n/publicaciones.json, scripts/i18n/translations.json, scripts/video/guias.json, sitemap.xml, … y 6 más
+- Avances anteriores: la guía del día no salió porque faltaba beautifulsoup4 en el programa (figuras.py). Herramientas en scripts/requirements-web.txt y comprobación nueva comprobar… | «Estoy en otro lugar» del formulario no sale a quien ya eligió una zona en el inicio. Recogida por coordinar publicada. | recogida por coordinar también en Saona y Catalina (formulario.js); solo se ofrece saliendo desde Punta Cana. Funciones desplegadas (operations, dispatch, crea…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

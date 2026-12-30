@@ -187,5 +187,24 @@
    "polaris-punta-cana:Polaris VIP*2",
    "buggy:Buggy familiar de tubos, 4 asientos"
   ]
+ },
+ "guia-barco-privado-en-punta-cana": {
+  "precios": [
+   "lancha-privada:Grupo de 2 a 4 personas",
+   "barco-privado:Grupo de 1 a 10 personas",
+   "lancha-privada:Grupo de 5 a 8 personas",
+   "barco-privado:Grupo de 1 a 10 personas",
+   "lancha-privada:Grupo de 9 a 12 personas",
+   "barco-privado:Grupo de 11 a 20 personas",
+   "lancha-privada:Grupo de 13 a 16 personas",
+   "barco-privado:Grupo de 11 a 20 personas",
+   "catamaran-privado-punta-cana:Catamarán privado",
+   "barco-privado:Grupo de 21 a 30 personas",
+   "catamaran-privado-punta-cana:Catamarán privado",
+   "barco-privado:Grupo de 41 a 50 personas",
+   "catamaran-privado-punta-cana:Catamarán privado",
+   "catamaran-privado-punta-cana:Catamarán privado premium",
+   "catamaran-privado-punta-cana:Catamarán privado"
+  ]
  }
 }

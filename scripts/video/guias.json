@@ -873,5 +873,83 @@
     }
    ]
   }
+ },
+ "guia-barco-privado-en-punta-cana": {
+  "tour": "General",
+  "ruta": "/",
+  "tags": "#BarcoPrivado #Catamaran #PuntaCana #IslaSaona",
+  "es": {
+   "verifica": [
+    "es para grupos de 15 personas o más",
+    "ocupan plaza en el grupo"
+   ],
+   "caption": "¿Lancha, barco o catamarán privado? ⛵ Elige según cuántos son y adónde quieren ir.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "¿Qué barco privado elegir?",
+     "voz": "¡Hola! ¿Quieres un barco solo para tu grupo? Empieza por dos preguntas: cuántos son y adónde quieren ir."
+    },
+    {
+     "escena": "lancha",
+     "titulo": "Lancha privada",
+     "texto": "Hasta 16 personas",
+     "voz": "La lancha privada lleva hasta dieciséis personas, a Isla Saona o a Isla Catalina."
+    },
+    {
+     "escena": "lancha",
+     "titulo": "Barco privado",
+     "texto": "Hasta 60 personas",
+     "voz": "Si el grupo es grande, el barco privado lleva hasta sesenta personas a las mismas islas."
+    },
+    {
+     "escena": "lancha",
+     "titulo": "Catamarán privado",
+     "texto": "Desde 15 personas",
+     "voz": "El catamarán privado navega por la costa de Punta Cana, con música y snorkel. Es para quince personas o más."
+    },
+    {
+     "escena": "calendario",
+     "titulo": "Antes de reservar",
+     "texto": "Cuenta a los bebés",
+     "voz": "Antes de reservar, cuenta a todos, también a los bebés, y piensa en una segunda fecha por si el mar no acompaña."
+    }
+   ]
+  },
+  "en": {
+   "verifica": [],
+   "caption": "Speedboat, boat or private catamaran? ⛵ Choose by group size and where you want to go.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Which private boat?",
+     "voz": "Hi! Want a boat just for your group? Start with two questions: how many are you, and where do you want to go?"
+    },
+    {
+     "escena": "lancha",
+     "titulo": "Private speedboat",
+     "texto": "Up to 16 people",
+     "voz": "The private speedboat takes up to sixteen people, to Saona Island or Catalina Island."
+    },
+    {
+     "escena": "lancha",
+     "titulo": "Private boat",
+     "texto": "Up to 60 people",
+     "voz": "For a big group, the private boat takes up to sixty people to the same islands."
+    },
+    {
+     "escena": "lancha",
+     "titulo": "Private catamaran",
+     "texto": "From 15 people",
+     "voz": "The private catamaran sails along the Punta Cana coast, with music and snorkeling. It is for fifteen people or more."
+    },
+    {
+     "escena": "calendario",
+     "titulo": "Before you book",
+     "texto": "Count the babies",
+     "voz": "Before you book, count everyone, babies too, and think of a second date in case the sea is rough."
+    }
+   ]
+  }
  }
 }

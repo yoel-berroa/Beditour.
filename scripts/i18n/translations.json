@@ -18362,6 +18362,447 @@
       "pt": "Sim, transporte terrestre privado incluído de Punta Cana, Bayahíbe, Santo Domingo e Miches. De outro lugar pode haver um valor extra. O embarque é em Bayahíbe.",
       "it": "Sì, trasporto privato incluso da Punta Cana, Bayahíbe, Santo Domingo e Miches. Da un altro posto può esserci un supplemento. Imbarco a Bayahíbe.",
       "de": "Ja, privater Landtransfer ist ab Punta Cana, Bayahíbe, Santo Domingo und Miches inklusive. Von anderen Orten kann ein Aufpreis anfallen. Einschiffung in Bayahíbe."
+    },
+    "Barco privado en Punta Cana: ¿lancha, barco o catamarán?": {
+      "en": "Private boat in Punta Cana: speedboat, boat or catamaran?",
+      "fr": "Bateau privé à Punta Cana : vedette, bateau ou catamaran ?",
+      "pt": "Barco privado em Punta Cana: lancha, barco ou catamarã?",
+      "it": "Barca privata a Punta Cana: motoscafo, barca o catamarano?",
+      "de": "Privatboot in Punta Cana: Schnellboot, Boot oder Katamaran?"
+    },
+    "Qué embarcación privada elegir según cuántos son, adónde quieren ir y si prefieren pagar por grupo o por persona.": {
+      "en": "Which private boat to choose depending on how many you are, where you want to go and whether you prefer to pay per group or per person.",
+      "fr": "Quel bateau privé choisir selon votre nombre, votre destination et votre préférence entre prix par groupe et prix par personne.",
+      "pt": "Qual embarcação privada escolher conforme o tamanho do grupo, o destino e se prefere pagar por grupo ou por pessoa.",
+      "it": "Quale imbarcazione privata scegliere in base a quanti siete, dove volete andare e se preferite pagare a gruppo o a persona.",
+      "de": "Welches Privatboot passt: je nach Gruppengröße, Ziel und ob ihr lieber pro Gruppe oder pro Person zahlt."
+    },
+    "Barco privado en Punta Cana: cuál elegir | Beditours": {
+      "en": "Private boat or catamaran in Punta Cana | Beditours",
+      "fr": "Bateau ou catamaran privé à Punta Cana | Beditours",
+      "pt": "Barco ou catamarã privado em Punta Cana | Beditours",
+      "it": "Barca o catamarano privato a Punta Cana | Beditours",
+      "de": "Privatboot oder Katamaran in Punta Cana | Beditours"
+    },
+    "Hasta 16 personas y con Saona o Catalina como destino: lancha privada.": {
+      "en": "Up to 16 people, heading to Saona or Catalina: private speedboat.",
+      "fr": "Jusqu’à 16 personnes, vers Saona ou Catalina : bateau rapide privé.",
+      "pt": "Até 16 pessoas, com destino a Saona ou Catalina: lancha privada.",
+      "it": "Fino a 16 persone, verso Saona o Catalina: motoscafo privato.",
+      "de": "Bis 16 Personen mit Ziel Saona oder Catalina: privates Schnellboot."
+    },
+    "Grupos de hasta 60 personas hacia las mismas islas: barco privado.": {
+      "en": "Groups of up to 60 to the same islands: private boat.",
+      "fr": "Groupes jusqu’à 60 personnes vers les mêmes îles : bateau privé.",
+      "pt": "Grupos de até 60 pessoas para as mesmas ilhas: barco privado.",
+      "it": "Gruppi fino a 60 persone verso le stesse isole: barca privata.",
+      "de": "Gruppen bis 60 Personen zu denselben Inseln: Privatboot."
+    },
+    "Fiesta en el mar sin ir a una isla, desde 15 personas: catamarán privado por la costa de Punta Cana.": {
+      "en": "A party at sea without going to an island, from 15 people: private catamaran along the Punta Cana coast.",
+      "fr": "Fête en mer sans aller sur une île, dès 15 personnes : catamaran privé le long de la côte de Punta Cana.",
+      "pt": "Festa no mar sem ir a uma ilha, a partir de 15 pessoas: catamarã privado pela costa de Punta Cana.",
+      "it": "Festa in mare senza andare su un’isola, da 15 persone: catamarano privato lungo la costa di Punta Cana.",
+      "de": "Feiern auf See ohne Inselbesuch, ab 15 Personen: privater Katamaran entlang der Küste von Punta Cana."
+    },
+    "Para alquilar un barco privado en Punta Cana, empieza por dos preguntas: cuántos son y si quieren llegar a una isla. La lancha y el barco privados van a Isla Saona o a Isla Catalina y se pagan por grupo. El catamarán privado navega por la costa de Punta Cana y se paga por persona. En los tres, la embarcación es solo para tu grupo.": {
+      "en": "To book a private boat in Punta Cana, start with two questions: how many of you are there, and do you want to reach an island? The private speedboat and the private boat go to Saona Island or Catalina Island and are priced per group. The private catamaran sails along the Punta Cana coast and is priced per person. On all three, the vessel is for your group only.",
+      "fr": "Pour louer un bateau privé à Punta Cana, commencez par deux questions : combien êtes-vous, et voulez-vous rejoindre une île ? Le bateau rapide et le bateau privés vont à l’île de Saona ou à l’île Catalina et se paient par groupe. Le catamaran privé longe la côte de Punta Cana et se paie par personne. Dans les trois cas, l’embarcation est réservée à votre groupe.",
+      "pt": "Para alugar um barco privado em Punta Cana, comece por duas perguntas: quantos vocês são e se querem chegar a uma ilha. A lancha e o barco privados vão à Ilha Saona ou à Ilha Catalina e são pagos por grupo. O catamarã privado navega pela costa de Punta Cana e é pago por pessoa. Nos três, a embarcação é só para o seu grupo.",
+      "it": "Per noleggiare una barca privata a Punta Cana, parti da due domande: quanti siete e se volete raggiungere un’isola. Il motoscafo e la barca privati vanno a Isola Saona o a Isola Catalina e si pagano a gruppo. Il catamarano privato naviga lungo la costa di Punta Cana e si paga a persona. In tutti e tre l’imbarcazione è solo per il tuo gruppo.",
+      "de": "Wer in Punta Cana ein Privatboot mieten will, beginnt mit zwei Fragen: Wie viele seid ihr, und wollt ihr auf eine Insel? Schnellboot und Privatboot fahren zur Insel Saona oder zur Insel Catalina und kosten pro Gruppe. Der private Katamaran fährt die Küste von Punta Cana entlang und kostet pro Person. Bei allen dreien ist das Boot nur für eure Gruppe da."
+    },
+    "¿En qué se diferencian la lancha, el barco y el catamarán?": {
+      "en": "How do the speedboat, the boat and the catamaran differ?",
+      "fr": "Quelles différences entre le bateau rapide, le bateau et le catamaran ?",
+      "pt": "O que muda entre a lancha, o barco e o catamarã?",
+      "it": "Che differenza c’è tra motoscafo, barca e catamarano?",
+      "de": "Was unterscheidet Schnellboot, Boot und Katamaran?"
+    },
+    "Las tres opciones privadas, lado a lado": {
+      "en": "The three private options, side by side",
+      "fr": "Les trois options privées, côte à côte",
+      "pt": "As três opções privadas, lado a lado",
+      "it": "Le tre opzioni private a confronto",
+      "de": "Die drei privaten Optionen im Vergleich"
+    },
+    "Tamaño del grupo": {
+      "en": "Group size",
+      "fr": "Taille du groupe",
+      "pt": "Tamanho do grupo",
+      "it": "Dimensione del gruppo",
+      "de": "Gruppengröße"
+    },
+    "De 2 a 16 personas": {
+      "en": "2 to 16 people",
+      "fr": "De 2 à 16 personnes",
+      "pt": "De 2 a 16 pessoas",
+      "it": "Da 2 a 16 persone",
+      "de": "2 bis 16 Personen"
+    },
+    "De 1 a 60 personas": {
+      "en": "1 to 60 people",
+      "fr": "De 1 à 60 personnes",
+      "pt": "De 1 a 60 pessoas",
+      "it": "Da 1 a 60 persone",
+      "de": "1 bis 60 Personen"
+    },
+    "De 15 a 70 personas": {
+      "en": "15 to 70 people",
+      "fr": "De 15 à 70 personnes",
+      "pt": "De 15 a 70 pessoas",
+      "it": "Da 15 a 70 persone",
+      "de": "15 bis 70 Personen"
+    },
+    "Adónde va": {
+      "en": "Where it goes",
+      "fr": "Destination",
+      "pt": "Para onde vai",
+      "it": "Dove va",
+      "de": "Ziel"
+    },
+    "Isla Saona o Isla Catalina": {
+      "en": "Saona Island or Catalina Island",
+      "fr": "Île de Saona ou île Catalina",
+      "pt": "Ilha Saona ou Ilha Catalina",
+      "it": "Isola Saona o Isola Catalina",
+      "de": "Insel Saona oder Insel Catalina"
+    },
+    "Costa de Punta Cana y playa semivirgen": {
+      "en": "Punta Cana coast and a semi-virgin beach",
+      "fr": "Côte de Punta Cana et plage semi-vierge",
+      "pt": "Costa de Punta Cana e praia semivirgem",
+      "it": "Costa di Punta Cana e spiaggia semivergine",
+      "de": "Küste von Punta Cana und naturnaher Strand"
+    },
+    "Almuerzo bufé, bebidas y frutas": {
+      "en": "Buffet lunch, drinks and fruit",
+      "fr": "Déjeuner buffet, boissons et fruits",
+      "pt": "Almoço bufê, bebidas e frutas",
+      "it": "Pranzo a buffet, bevande e frutta",
+      "de": "Mittagsbuffet, Getränke und Obst"
+    },
+    "Barra libre y aperitivos": {
+      "en": "Open bar and snacks",
+      "fr": "Bar à volonté et amuse-bouches",
+      "pt": "Open bar e petiscos",
+      "it": "Open bar e stuzzichini",
+      "de": "Freie Getränke und Snacks"
+    },
+    "Quién marca los tiempos": {
+      "en": "Who sets the pace",
+      "fr": "Qui fixe le rythme",
+      "pt": "Quem define o ritmo",
+      "it": "Chi decide i tempi",
+      "de": "Wer das Tempo bestimmt"
+    },
+    "Tú: horas y paradas": {
+      "en": "You: times and stops",
+      "fr": "Vous : horaires et arrêts",
+      "pt": "Você: horários e paradas",
+      "it": "Tu: orari e soste",
+      "de": "Du: Zeiten und Stopps"
+    },
+    "Recorrido fijo, por la mañana": {
+      "en": "Set route, in the morning",
+      "fr": "Parcours fixe, le matin",
+      "pt": "Roteiro fixo, pela manhã",
+      "it": "Percorso fisso, al mattino",
+      "de": "Feste Route am Vormittag"
+    },
+    "Por grupo": {
+      "en": "Per group",
+      "fr": "Par groupe",
+      "pt": "Por grupo",
+      "it": "A gruppo",
+      "de": "Pro Gruppe"
+    },
+    "¿Cuánto cuesta según cuántos van?": {
+      "en": "How much does it cost for your group size?",
+      "fr": "Combien cela coûte-t-il selon votre nombre ?",
+      "pt": "Quanto custa conforme o tamanho do grupo?",
+      "it": "Quanto costa in base a quanti siete?",
+      "de": "Was kostet es je nach Gruppengröße?"
+    },
+    "Precio de cada embarcación por tamaño de grupo": {
+      "en": "Price of each vessel by group size",
+      "fr": "Prix de chaque embarcation selon la taille du groupe",
+      "pt": "Preço de cada embarcação por tamanho do grupo",
+      "it": "Prezzo di ogni imbarcazione per dimensione del gruppo",
+      "de": "Preis je Boot und Gruppengröße"
+    },
+    "Son": {
+      "en": "Your group",
+      "fr": "Vous êtes",
+      "pt": "Vocês são",
+      "it": "Siete",
+      "de": "Ihr seid"
+    },
+    "US$1,050 por el grupo": {
+      "en": "US$1,050 for the group",
+      "fr": "1 050 US$ pour le groupe",
+      "pt": "US$1.050 pelo grupo",
+      "it": "US$1.050 per il gruppo",
+      "de": "1.050 US$ für die Gruppe"
+    },
+    "US$2,565 por el grupo": {
+      "en": "US$2,565 for the group",
+      "fr": "2 565 US$ pour le groupe",
+      "pt": "US$2.565 pelo grupo",
+      "it": "US$2.565 per il gruppo",
+      "de": "2.565 US$ für die Gruppe"
+    },
+    "No disponible": {
+      "en": "Not available",
+      "fr": "Non disponible",
+      "pt": "Não disponível",
+      "it": "Non disponibile",
+      "de": "Nicht möglich"
+    },
+    "8 personas": {
+      "en": "8 people",
+      "fr": "8 personnes",
+      "pt": "8 pessoas",
+      "it": "8 persone",
+      "de": "8 Personen"
+    },
+    "US$1,995 por el grupo": {
+      "en": "US$1,995 for the group",
+      "fr": "1 995 US$ pour le groupe",
+      "pt": "US$1.995 pelo grupo",
+      "it": "US$1.995 per il gruppo",
+      "de": "1.995 US$ für die Gruppe"
+    },
+    "12 personas": {
+      "en": "12 people",
+      "fr": "12 personnes",
+      "pt": "12 pessoas",
+      "it": "12 persone",
+      "de": "12 Personen"
+    },
+    "US$2,995 por el grupo": {
+      "en": "US$2,995 for the group",
+      "fr": "2 995 US$ pour le groupe",
+      "pt": "US$2.995 pelo grupo",
+      "it": "US$2.995 per il gruppo",
+      "de": "2.995 US$ für die Gruppe"
+    },
+    "US$3,675 por el grupo": {
+      "en": "US$3,675 for the group",
+      "fr": "3 675 US$ pour le groupe",
+      "pt": "US$3.675 pelo grupo",
+      "it": "US$3.675 per il gruppo",
+      "de": "3.675 US$ für die Gruppe"
+    },
+    "16 personas": {
+      "en": "16 people",
+      "fr": "16 personnes",
+      "pt": "16 pessoas",
+      "it": "16 persone",
+      "de": "16 Personen"
+    },
+    "US$3,995 por el grupo": {
+      "en": "US$3,995 for the group",
+      "fr": "3 995 US$ pour le groupe",
+      "pt": "US$3.995 pelo grupo",
+      "it": "US$3.995 per il gruppo",
+      "de": "3.995 US$ für die Gruppe"
+    },
+    "US$89 por persona": {
+      "en": "US$89 per person",
+      "fr": "89 US$ par personne",
+      "pt": "US$89 por pessoa",
+      "it": "US$89 a persona",
+      "de": "89 US$ pro Person"
+    },
+    "30 personas": {
+      "en": "30 people",
+      "fr": "30 personnes",
+      "pt": "30 pessoas",
+      "it": "30 persone",
+      "de": "30 Personen"
+    },
+    "US$4,785 por el grupo": {
+      "en": "US$4,785 for the group",
+      "fr": "4 785 US$ pour le groupe",
+      "pt": "US$4.785 pelo grupo",
+      "it": "US$4.785 per il gruppo",
+      "de": "4.785 US$ für die Gruppe"
+    },
+    "50 personas": {
+      "en": "50 people",
+      "fr": "50 personnes",
+      "pt": "50 pessoas",
+      "it": "50 persone",
+      "de": "50 Personen"
+    },
+    "US$6,995 por el grupo": {
+      "en": "US$6,995 for the group",
+      "fr": "6 995 US$ pour le groupe",
+      "pt": "US$6.995 pelo grupo",
+      "it": "US$6.995 per il gruppo",
+      "de": "6.995 US$ für die Gruppe"
+    },
+    "Divide el precio del grupo entre todos para compararlo con el del catamarán. Y cuenta también a los bebés: en la lancha y en el barco ocupan plaza en el grupo, aunque tengan menos de cuatro años.": {
+      "en": "Divide the group price by everyone to compare it with the catamaran. And count babies too: on the speedboat and the boat they take up a place in the group, even under the age of four.",
+      "fr": "Divisez le prix du groupe par le nombre de personnes pour le comparer au catamaran. Comptez aussi les bébés : sur le bateau rapide et le bateau, ils occupent une place, même avant quatre ans.",
+      "pt": "Divida o preço do grupo por todos para comparar com o do catamarã. E conte também os bebês: na lancha e no barco eles ocupam lugar no grupo, mesmo com menos de quatro anos.",
+      "it": "Dividi il prezzo del gruppo per tutti per confrontarlo con quello del catamarano. E conta anche i neonati: su motoscafo e barca occupano un posto nel gruppo, anche sotto i quattro anni.",
+      "de": "Teile den Gruppenpreis durch alle, um ihn mit dem Katamaran zu vergleichen. Zähl auch Babys mit: Auf Schnellboot und Boot belegen sie einen Platz, auch unter vier Jahren."
+    },
+    "¿Cuál va mejor con tu plan?": {
+      "en": "Which one fits your plan?",
+      "fr": "Lequel convient à votre projet ?",
+      "pt": "Qual combina com o seu plano?",
+      "it": "Quale si adatta al tuo programma?",
+      "de": "Was passt zu eurem Plan?"
+    },
+    "Pareja o familia que quiere Saona sin grupo ajeno: la lancha. Es la opción con menos personas a bordo.": {
+      "en": "Couple or family who want Saona without strangers: the speedboat. It is the option with the fewest people on board.",
+      "fr": "Couple ou famille qui veut Saona sans autres voyageurs : le bateau rapide, l’option avec le moins de monde à bord.",
+      "pt": "Casal ou família que quer Saona sem outras pessoas: a lancha. É a opção com menos gente a bordo.",
+      "it": "Coppia o famiglia che vuole Saona senza estranei: il motoscafo. È l’opzione con meno persone a bordo.",
+      "de": "Paar oder Familie, die Saona ohne Fremde will: das Schnellboot, die Option mit den wenigsten Leuten an Bord."
+    },
+    "Cumpleaños, empresa o familia grande que quiere pasar el día en la isla: el barco, que tiene terraza y zonas de sombra.": {
+      "en": "Birthday, company or big family wanting a day on the island: the boat, which has an upper deck and shaded areas.",
+      "fr": "Anniversaire, entreprise ou grande famille pour une journée sur l’île : le bateau, avec terrasse et zones d’ombre.",
+      "pt": "Aniversário, empresa ou família grande que quer passar o dia na ilha: o barco, que tem terraço e áreas de sombra.",
+      "it": "Compleanno, azienda o famiglia numerosa che vuole passare la giornata sull’isola: la barca, con terrazza e zone d’ombra.",
+      "de": "Geburtstag, Firma oder große Familie für einen Tag auf der Insel: das Boot mit Oberdeck und Schattenplätzen."
+    },
+    "Despedida o grupo de amigos que quiere música, snorkel y barra libre en el mar: el catamarán, que sale solo por la mañana.": {
+      "en": "Bachelor party or group of friends who want music, snorkeling and an open bar at sea: the catamaran, which runs only in the morning.",
+      "fr": "Enterrement de vie de célibataire ou groupe d’amis qui veut musique, snorkeling et bar à volonté en mer : le catamaran, qui part uniquement le matin.",
+      "pt": "Despedida ou grupo de amigos que quer música, snorkel e open bar no mar: o catamarã, que sai só pela manhã.",
+      "it": "Addio al celibato o gruppo di amici che vuole musica, snorkeling e open bar in mare: il catamarano, che parte solo al mattino.",
+      "de": "Junggesellenabschied oder Freundesgruppe mit Lust auf Musik, Schnorcheln und freie Getränke auf See: der Katamaran, der nur vormittags fährt."
+    },
+    "¿Saona o Catalina para un día privado?": {
+      "en": "Saona or Catalina for a private day?",
+      "fr": "Saona ou Catalina pour une journée privée ?",
+      "pt": "Saona ou Catalina para um dia privado?",
+      "it": "Saona o Catalina per una giornata privata?",
+      "de": "Saona oder Catalina für einen privaten Tag?"
+    },
+    "Elige Saona si lo principal es la playa y Catalina si les importa más el fondo marino. Saona está dentro del Parque Nacional Cotubanamá, cuyas playas son el lugar de anidación de tortugas más importante del país, según el": {
+      "en": "Choose Saona if the beach comes first and Catalina if the seabed matters more to you. Saona lies inside Cotubanamá National Park, whose beaches are the country’s most important turtle-nesting site, according to the",
+      "fr": "Choisissez Saona si la plage passe avant tout, et Catalina si les fonds marins comptent davantage. Saona se trouve dans le parc national Cotubanamá, dont les plages sont le principal site de ponte des tortues du pays, selon le",
+      "pt": "Escolha Saona se o principal é a praia e Catalina se o fundo do mar importa mais. Saona fica dentro do Parque Nacional Cotubanamá, cujas praias são o local de desova de tartarugas mais importante do país, segundo o",
+      "it": "Scegli Saona se conta soprattutto la spiaggia e Catalina se ti interessa di più il fondale. Saona si trova nel Parco nazionale Cotubanamá, le cui spiagge sono il sito di nidificazione delle tartarughe più importante del Paese, secondo il",
+      "de": "Nimm Saona, wenn es vor allem um den Strand geht, und Catalina, wenn euch die Unterwasserwelt wichtiger ist. Saona liegt im Nationalpark Cotubanamá, dessen Strände, wie das"
+    },
+    ". La comparación completa está en": {
+      "en": ". The full comparison is in",
+      "fr": ". La comparaison complète est dans",
+      "pt": ". A comparação completa está em",
+      "it": ". Il confronto completo è in",
+      "de": "schreibt, der wichtigste Nistplatz für Schildkröten im Land sind. Den ganzen Vergleich findest du unter"
+    },
+    "El snorkel está incluido en las tres opciones. En la lancha y el barco se hace en Catuano si eliges Isla Saona, o en los arrecifes de coral si eliges Isla Catalina.": {
+      "en": "Snorkeling is included in all three options. On the speedboat and the boat, it takes place in Catuano if you choose Saona Island, or at the coral reefs if you choose Catalina Island.",
+      "fr": "Le snorkeling est compris dans les trois options. Avec le bateau rapide et le bateau, il se fait à Catuano si vous choisissez l’île de Saona, ou sur les récifs coralliens si vous choisissez l’île Catalina.",
+      "pt": "O snorkel está incluído nas três opções. Na lancha e no barco, é em Catuano se você escolher a Ilha Saona, ou nos recifes de coral se escolher a Ilha Catalina.",
+      "it": "Lo snorkeling è incluso in tutte e tre le opzioni. Con il motoscafo e la barca si fa a Catuano se scegli l’Isola Saona, o presso i reef corallini se scegli l’Isola Catalina.",
+      "de": "Schnorcheln ist bei allen drei Optionen inklusive. Mit Schnellboot und Boot wird in Catuano geschnorchelt, wenn du die Insel Saona wählst, oder an den Korallenriffen, wenn du die Insel Catalina wählst."
+    },
+    "¿Qué preparar antes de reservar?": {
+      "en": "What should you have ready before booking?",
+      "fr": "Que préparer avant de réserver ?",
+      "pt": "O que preparar antes de reservar?",
+      "it": "Cosa preparare prima di prenotare?",
+      "de": "Was solltet ihr vor der Buchung klären?"
+    },
+    "El número exacto de personas, con niños y bebés: en la lancha y el barco decide el precio.": {
+      "en": "The exact number of people, including children and babies: on the speedboat and the boat it sets the price.",
+      "fr": "Le nombre exact de personnes, enfants et bébés compris : pour le bateau rapide et le bateau, il détermine le prix.",
+      "pt": "O número exato de pessoas, com crianças e bebês: na lancha e no barco ele define o preço.",
+      "it": "Il numero esatto di persone, bambini e neonati compresi: per motoscafo e barca determina il prezzo.",
+      "de": "Die genaue Personenzahl mit Kindern und Babys: Bei Schnellboot und Boot bestimmt sie den Preis."
+    },
+    "El hotel de cada familia, si no se alojan todos en el mismo.": {
+      "en": "Each family’s hotel, if you are not all staying at the same one.",
+      "fr": "L’hôtel de chaque famille, si vous n’êtes pas tous au même endroit.",
+      "pt": "O hotel de cada família, se nem todos estão no mesmo.",
+      "it": "L’hotel di ogni famiglia, se non alloggiate tutti nello stesso.",
+      "de": "Das Hotel jeder Familie, falls ihr nicht alle im selben wohnt."
+    },
+    "Una segunda fecha posible, por si el mar no acompaña.": {
+      "en": "A second possible date, in case the sea does not cooperate.",
+      "fr": "Une deuxième date possible, au cas où la mer serait agitée.",
+      "pt": "Uma segunda data possível, caso o mar não ajude.",
+      "it": "Una seconda data possibile, se il mare non è favorevole.",
+      "de": "Einen Ausweichtermin, falls das Meer nicht mitspielt."
+    },
+    "Las condiciones de cancelación, que en las excursiones privadas son distintas: están en cada página.": {
+      "en": "The cancellation terms, which are different for private tours: they are on each page.",
+      "fr": "Les conditions d’annulation, différentes pour les excursions privées : elles figurent sur chaque page.",
+      "pt": "As condições de cancelamento, que nos passeios privados são diferentes: estão em cada página.",
+      "it": "Le condizioni di cancellazione, diverse per le escursioni private: sono in ogni pagina.",
+      "de": "Die Stornobedingungen, die bei privaten Ausflügen anders sind: Sie stehen auf jeder Seite."
+    },
+    "Ver la lancha privada": {
+      "en": "See the private speedboat",
+      "fr": "Voir le bateau rapide privé",
+      "pt": "Ver a lancha privada",
+      "it": "Vedi il motoscafo privato",
+      "de": "Privates Schnellboot ansehen"
+    },
+    "Ver el barco privado": {
+      "en": "See the private boat",
+      "fr": "Voir le bateau privé",
+      "pt": "Ver o barco privado",
+      "it": "Vedi la barca privata",
+      "de": "Privatboot ansehen"
+    },
+    "Ver el catamarán privado": {
+      "en": "See the private catamaran",
+      "fr": "Voir le catamaran privé",
+      "pt": "Ver o catamarã privado",
+      "it": "Vedi il catamarano privato",
+      "de": "Privaten Katamaran ansehen"
+    },
+    "¿Se puede alquilar un catamarán privado para dos personas?": {
+      "en": "Can two people book a private catamaran?",
+      "fr": "Peut-on louer un catamaran privé pour deux ?",
+      "pt": "Dá para alugar um catamarã privado para duas pessoas?",
+      "it": "Si può noleggiare un catamarano privato per due persone?",
+      "de": "Kann man einen privaten Katamaran zu zweit mieten?"
+    },
+    "El nuestro es para grupos de 15 personas o más. Para una pareja, la opción privada es la lancha.": {
+      "en": "Ours is for groups of 15 or more. For a couple, the private option is the speedboat.",
+      "fr": "Le nôtre est réservé aux groupes de 15 personnes ou plus. Pour un couple, l’option privée est le bateau rapide.",
+      "pt": "O nosso é para grupos de 15 pessoas ou mais. Para um casal, a opção privada é a lancha.",
+      "it": "Il nostro è per gruppi di almeno 15 persone. Per una coppia, l’opzione privata è il motoscafo.",
+      "de": "Unserer ist für Gruppen ab 15 Personen. Für ein Paar ist das Schnellboot die private Option."
+    },
+    "¿Desde dónde sale el barco privado?": {
+      "en": "Where does the private boat leave from?",
+      "fr": "D’où part le bateau privé ?",
+      "pt": "De onde sai o barco privado?",
+      "it": "Da dove parte la barca privata?",
+      "de": "Wo legt das Privatboot ab?"
+    },
+    "La lancha y el barco salen de Bayahíbe, con transporte privado desde tu hotel incluido. El catamarán navega por la costa de Punta Cana.": {
+      "en": "The speedboat and the boat leave from Bayahíbe, with private transport from your hotel included. The catamaran sails along the Punta Cana coast.",
+      "fr": "Le bateau rapide et le bateau partent de Bayahíbe, transport privé depuis votre hôtel compris. Le catamaran navigue le long de la côte de Punta Cana.",
+      "pt": "A lancha e o barco saem de Bayahíbe, com transporte privado do seu hotel incluído. O catamarã navega pela costa de Punta Cana.",
+      "it": "Il motoscafo e la barca partono da Bayahíbe, con trasporto privato dal tuo hotel incluso. Il catamarano naviga lungo la costa di Punta Cana.",
+      "de": "Schnellboot und Boot legen in Bayahíbe ab, der private Transfer ab Hotel ist inklusive. Der Katamaran fährt entlang der Küste von Punta Cana."
+    },
+    "¿Qué cambia entre el catamarán regular y el premium?": {
+      "en": "What is the difference between the regular and premium catamaran?",
+      "fr": "Quelle différence entre le catamaran regular et le premium ?",
+      "pt": "O que muda entre o catamarã regular e o premium?",
+      "it": "Che differenza c’è tra il catamarano regular e il premium?",
+      "de": "Was unterscheidet den Regular- vom Premium-Katamaran?"
+    },
+    "El premium navega más tiempo y añade mejor barra, foto de grupo y brindis. Cuesta US$129 por persona, frente a US$89 del regular.": {
+      "en": "Premium sails for longer and adds a better bar, a group photo and a toast. It costs US$129 per person, versus US$89 for regular.",
+      "fr": "Le premium navigue plus longtemps et ajoute un meilleur bar, une photo de groupe et un toast. Il coûte 129 US$ par personne, contre 89 US$ pour le regular.",
+      "pt": "O premium navega por mais tempo e soma um bar melhor, foto de grupo e brinde. Custa US$129 por pessoa, contra US$89 do regular.",
+      "it": "Il premium naviga più a lungo e aggiunge un bar migliore, foto di gruppo e brindisi. Costa US$129 a persona, contro US$89 del regular.",
+      "de": "Premium ist länger unterwegs und bietet eine bessere Bar, Gruppenfoto und Anstoßen. Er kostet 129 US$ pro Person, Regular 89 US$."
     }
   },
   "dynamic": {
