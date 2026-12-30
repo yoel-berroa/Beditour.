@@ -27,8 +27,8 @@
  const routeOrigin=r=>r?.zone==='Bayahibe'?'Bayahibe':'Punta Cana';
  // Quien va por su cuenta: la «ruta» es el parque, sin transporte. La hora de cada turno es la de estar en el parque para el check-in.
  const OWN='Dolphin Explorer (va por su cuenta)',parkMap='https://maps.google.com/?q=18.648560,-68.355780';
- const arrive="Sie müssen im Park sein um ",begins="Das Programm beginnt um ",tip="Check-in im Park: ";
- const turnText=(route,n)=>route.own?begins+clock(route.starts[n])+' · '+tip+clock(route.slots[n][0]):pickupTime(route.slots[n]);
+ const arrive="Sie müssen im Park sein um ";
+ const turnText=(route,n)=>route.own?arrive+clock(route.slots[n][0]):pickupTime(route.slots[n]);
  const tokenRE=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
  let track=new URLSearchParams(location.hash.slice(1)).get('solicitud'),last,locked=false;
  async function follow(action='track',offer=null){
@@ -82,7 +82,7 @@
  function pickNote(){
   const route=routes[current],pair=route?.slots[selected];
   $('df-pick').hidden=!pair;
-  if(pair)$('df-pick').textContent=route.own?arrive+clock(pair[0])+'. '+begins+clock(route.starts[selected])+'.':"Wir holen Sie ab um "+clock(pair[0])+' · '+current+' · '+route.meeting;
+  if(pair)$('df-pick').textContent=route.own?arrive+clock(pair[0])+'.':"Wir holen Sie ab um "+clock(pair[0])+' · '+current+' · '+route.meeting;
  }
  for(const o of origins)o.onchange=()=>{
   zoneNote('');
@@ -110,10 +110,10 @@
   $('df-turn').textContent=name&&Object.keys(routes[name].slots).length===1?"Ihre Uhrzeit":"Welche Uhrzeit bevorzugen Sie?";
   if(!name){$('slots').textContent=choose;checkDay();price();return}
   for(const [n,pair] of Object.entries(routes[name].slots)){
-   const label=document.createElement('label'),input=document.createElement('input'),txt=document.createElement('div'),hint=document.createElement('small');
+   const label=document.createElement('label'),input=document.createElement('input'),txt=document.createElement('div');
    input.type='radio';input.name='turn';input.value=n;input.required=true;
-   input.onchange=()=>{selected=n;pickNote()};txt.textContent=own?clock(routes[name].starts[n]):pickupTime(pair);hint.textContent=own?tip+clock(pair[0]):'';
-   txt.append(hint);label.append(input,txt);$('slots').append(label);
+   input.onchange=()=>{selected=n;pickNote()};txt.textContent=own?clock(pair[0]):pickupTime(pair);
+   label.append(input,txt);$('slots').append(label);
   }
   checkDay();price();
  }

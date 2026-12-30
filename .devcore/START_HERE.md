@@ -2,16 +2,16 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-30T16:26:03-04:00
-- Último avance: «otro lugar» (y zonas sin recogida): se elige una sola vez cómo llegar; queda una línea con «Cambiar» y la reserva no lo pregunta de nuevo.
+- Memoria: 2026-12-30T16:45:42-04:00
+- Último avance: delfines, quien va por su cuenta ve solo la hora de llegada al parque en el formulario (sin la hora en que empieza el programa).
 - Avances anteriores (detalle en CHANGELOG.md):
+  - 2026-12-30 · «otro lugar» (y zonas sin recogida): se elige una sola vez cómo llegar; queda una línea con «Cambiar» y la re…
   - 2026-12-30 · cada zona ve solo sus excursiones (sin bloque de recogida por coordinar); «otro lugar» ve todas y elige coord…
   - 2026-12-30 · quien entra directo a una excursión desde otra zona va a la salida de su zona.
   - 2026-12-30 · la consulta de fechas (saona-availability) acepta la web de pruebas; antes el calendario no dejaba elegir día…
   - 2026-12-30 · Guía del día publicada desde la cola: Barco privado en Punta Cana: ¿lancha, barco o catamarán? (/guia-barco-p…
   - 2026-12-30 · la guía del día no salió porque faltaba beautifulsoup4 en el programa (figuras.py). Herramientas en scripts/r…
-  - 2026-12-30 · «Estoy en otro lugar» del formulario no sale a quien ya eligió una zona en el inicio. Recogida por coordinar…
-- Base Git comprobada: `3790415d01739ee4f33f661aa2b60f11110a21ba` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `e99bf39ca68b7c7e58fdbae772660aa1459bb1db` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.
