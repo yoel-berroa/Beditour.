@@ -49,10 +49,14 @@ def abrir(p):
  tap(p,'.tour-fixed a:visible' if p.locator('.tour-fixed a:visible').count() else '.d-caja button.d-coral:visible')
  p.wait_for_selector('.d-res:not([hidden])')
 def paso(p,k):
+ p.evaluate("(()=>{window.__ev=[];for(const t of ['touchstart','touchend','pointerdown','pointerup','mousedown','mouseup','click','focusout','invalid'])document.addEventListener(t,e=>{const b=document.querySelector('.d-res-pie .d-coral').getBoundingClientRect();__ev.push(t+':'+(e.target.id||e.target.className||e.target.tagName)+'@'+Math.round(b.y))},true)})()")
+ activo=p.evaluate("document.activeElement&&(document.activeElement.id||document.activeElement.tagName)")
  tap(p,'.d-res-pie button.d-coral')
  try:p.wait_for_selector(f'.d-res[data-paso="{k}"]',timeout=6000)
  except Exception:
   why=p.evaluate("[...document.querySelectorAll('.d-res input,.d-res select,.d-res textarea')].filter(e=>e.offsetParent&&!e.checkValidity()).map(e=>(e.id||e.name)+'='+JSON.stringify(e.value)+' '+e.validationMessage+(e.pattern?' /'+e.pattern+'/':'')).join('; ')")
+  ev=p.evaluate('__ev.join(" ")');tap(p,'.d-res-pie button.d-coral');p.wait_for_timeout(1500);segundo=p.evaluate("document.querySelector('.d-res').dataset.paso")
+  raise AssertionError(f'paso {k}: activo={activo} segundo_toque={segundo} eventos={ev}')
   p.screenshot(path=f"{os.getenv('FOTOS','.')}/{os.getenv('DISPOSITIVO','x')}-falla.jpg",type='jpeg',quality=60)
   more=p.evaluate("(()=>{const w=document.querySelector('.d-res'),b=w.querySelector('.d-res-pie .d-coral'),r=b.getBoundingClientRect(),h=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);let n=0;b.addEventListener('click',()=>n++);const antes=w.dataset.paso;b.click();return [antes,w.dataset.paso,n,h===b?'libre':'tapado por '+h?.className,[...w.querySelectorAll('input,select,textarea')].filter(e=>!e.checkValidity()).map(e=>(e.id||e.name)+':'+e.closest('[data-d]')?.dataset.d+':'+e.validationMessage).join(';'),w.querySelector('.d-aviso').textContent,w.querySelector('#bt-status')?.textContent].join(' | ')})()")
   why=more+' || '+why
@@ -164,6 +168,7 @@ def main(out):
     try:
      got=run(p);err=None
      if os.getenv('DISPOSITIVO'):
+      p.wait_for_load_state()
       wide=p.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
       need(wide<=2,f'la página se sale {wide} px por el lado')
     except AssertionError as e:err=str(e)[:700]
