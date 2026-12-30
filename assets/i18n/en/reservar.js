@@ -26,6 +26,36 @@
   const api='https://hgiiutdstgqdorvdoyww.supabase.co/functions/v1/create-reservation';
   const usd=n=>'US$'+n.toLocaleString('en-US');
   let busy=false,done=false,last=null;
+ // Quien va por su cuenta: en las excursiones que no lo preguntaban. El hotel se oculta y el punto y la hora se confirman por WhatsApp.
+ (()=>{
+  if(boat||buggy||document.querySelector('input[name="transport"]')||!pickup)return;
+  const w=({"es": ["¿Cómo quieres llegar?", "Recógeme en mi hotel", "Voy por mi cuenta", "No te recogeremos en el hotel: llegas por tu cuenta. Te escribiremos por WhatsApp con el punto y la hora de encuentro.", "Paga el día de la excursión, en el punto de encuentro."], "en": ["How will you get there?", "Pick me up at my hotel", "I will get there on my own", "We will not pick you up at your hotel: you get there on your own. We will message you on WhatsApp with the meeting point and time.", "Pay on the day of the excursion, at the meeting point."], "fr": ["Comment souhaitez-vous venir ?", "Venez me chercher à mon hôtel", "J’y vais par mes propres moyens", "Nous ne viendrons pas vous chercher à l’hôtel : vous venez par vos propres moyens. Nous vous enverrons par WhatsApp le point et l’heure de rendez-vous.", "Payez le jour de l’excursion, au point de rendez-vous."], "pt": ["Como você quer chegar?", "Busquem-me no meu hotel", "Vou por conta própria", "Não vamos buscar você no hotel: você chega por conta própria. Enviaremos pelo WhatsApp o ponto e o horário de encontro.", "Pague no dia do passeio, no ponto de encontro."], "it": ["Come vuoi arrivare?", "Venite a prendermi in hotel", "Arrivo per conto mio", "Non passeremo a prenderti in hotel: arrivi per conto tuo. Ti scriveremo su WhatsApp il punto e l’orario di incontro.", "Paga il giorno dell’escursione, al punto di incontro."], "de": ["Wie möchten Sie anreisen?", "Holen Sie mich am Hotel ab", "Ich reise selbst an", "Wir holen Sie nicht am Hotel ab: Sie reisen selbst an. Treffpunkt und Uhrzeit schicken wir Ihnen per WhatsApp.", "Zahlen Sie am Tag des Ausflugs am Treffpunkt."]})[document.documentElement.lang];
+  if(!w)return;
+  const PIER='Muelle (por su cuenta)',label=pickup.closest('label'),room=$('bt-room'),roomLabel=room?.closest('label'),card=pickup.closest('.bf-card');
+  const box=document.createElement('fieldset');box.className='bf-how';
+  const legend=document.createElement('legend');legend.textContent=w[0];box.append(legend);
+  const radios=['pickup','own'].map((value,i)=>{const l=document.createElement('label'),r=document.createElement('input'),t=document.createElement('span');r.type='radio';r.name='transport';r.value=value;r.checked=!i;t.textContent=w[i+1];l.append(r,t);box.append(l);return r});
+  const note=document.createElement('p');note.className='bf-note bf-pier';note.setAttribute('role','status');// Santo Domingo ya tiene punto y hora fijos.
+  note.textContent=tour==='santo-domingo'?({"es": "No te recogeremos en el hotel: llegas por tu cuenta al Parque Nacional Los Tres Ojos a las 10:20 a. m.", "en": "We will not pick you up at your hotel: you get to Los Tres Ojos National Park on your own at 10:20 a.m.", "fr": "Nous ne viendrons pas vous chercher à l’hôtel : vous rejoignez le parc national Los Tres Ojos par vos propres moyens à 10 h 20.", "pt": "Não vamos buscar você no hotel: você chega por conta própria ao Parque Nacional Los Tres Ojos às 10:20.", "it": "Non passeremo a prenderti in hotel: raggiungi per conto tuo il Parco Nazionale Los Tres Ojos alle 10:20.", "de": "Wir holen Sie nicht am Hotel ab: Sie kommen um 10:20 Uhr selbst zum Nationalpark Los Tres Ojos."})[document.documentElement.lang]:w[3];note.hidden=true;
+  label.before(box,note);
+  const step=card?.querySelector('.bf-step');if(step?.lastChild)step.lastChild.textContent=' '+w[0];
+  const own=()=>radios[1].checked,extra=window.btTransportNote;
+  window.btTransport=()=>own()?'own':'pickup';
+  window.btTransportNote=()=>own()?(tour==='santo-domingo'?'\nTransporte: el cliente va por su cuenta. Encuentro a las 10:20 a. m. en el Parque Nacional Los Tres Ojos.':'\nTransporte: el cliente va por su cuenta (coordinar punto y hora de encuentro).'):extra?extra():'';
+  const cash=form.querySelector('input[name="payment_method"][value="cash"]')?.closest('label')?.querySelector('small'),usual=cash?.textContent;
+  let typed='';
+  const sync=()=>{
+   const alone=own();
+   if(alone){if(pickup.value!==PIER)typed=pickup.value;pickup.value=PIER}else if(pickup.value===PIER)pickup.value=typed;
+   pickup.required=!alone;label.hidden=alone;note.hidden=!alone;
+   if(roomLabel){roomLabel.hidden=alone;if(alone)room.value=''}
+   if(cash)cash.textContent=alone?w[4]:usual;
+   pickup.dispatchEvent(new Event('input',{bubbles:true}));pickup.dispatchEvent(new Event('change',{bubbles:true}));
+  };
+  radios.forEach(r=>r.addEventListener('change',sync));
+  addEventListener('pageshow',sync);
+  try{if(sessionStorage.getItem('d-propio')){radios[1].checked=true;setTimeout(sync)}}catch{}
+ })();
   // Personas: solo se ofrecen las que caben en el grupo o en las unidades elegidas.
   function fillPeople(low,high){
     const range=low+'-'+high;if(people.dataset.range===range)return;
@@ -161,7 +191,7 @@
         if(meeting)$('bt-detail').textContent+="\nMeeting point: "+meeting+"\nWe will give you the exact meeting time later.";
         if(taxi)$('bt-detail').textContent+='\n'+taxi.text;
         if(buggy&&body.transport==='own')$('bt-detail').textContent+="\nYou are going straight to the ranch. Arrival time: "+calc().range+"\nLocation: "+'https://maps.google.com/?q=18.735775,-68.547382';
-        else if(body.transport==='own')$('bt-detail').textContent+="\nYou chose to go to the dock on your own. Meeting point: the dock (we’ll confirm the exact time).";
+        else if(body.transport==='own')$('bt-detail').textContent+=tour==='santo-domingo'?"\nWe will be waiting for you at 10:20 a.m. at Los Tres Ojos National Park.":['isla-saona','saona-vip-4-playas','isla-catalina'].includes(tour)?"\nYou chose to go to the dock on your own. Meeting point: the dock (we’ll confirm the exact time).":"\nYou chose to get there on your own. We will message you on WhatsApp with the meeting point and time.";
         const pp=$('bt-pay-online');
         pp.hidden=!saved.paypal_link;
         if(saved.paypal_link){

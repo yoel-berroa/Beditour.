@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2026-12-30: Santo Domingo yendo por su cuenta: encuentro fijo a las 10:20 a. m. en el Parque Nacional Los Tres Ojos.
+- 2026-12-30: Todas las excursiones dejan ir por su cuenta (punto y hora por WhatsApp donde no hay muelle) y sin cargo de taxi o transporte; el inicio pregunta «Estoy o estaré en otro lugar». Migración 20261230200000.
 - 2026-12-30: Lancha y barco privados, el transporte incluido se anuncia desde las cuatro zonas, con posible extra desde otro lugar (web de pruebas).
 - 2026-12-30: Inicio, desde «otro lugar» todas las excursiones avisan que la recogida puede tener un extra (web de pruebas).
 - 2026-12-30: Inicio, lancha y barco privados desde «otro lugar» avisan del extra y dejan reservar o escribir (web de pruebas).

@@ -85,7 +85,11 @@
   fire(document.querySelector('input[name="transport"]:checked'), 'change');
   fire(hotel, 'change');
   tellPlan();
+  if (cash) cash.textContent = alone ? paying : usual;
  };
+ const cash = document.querySelector('input[name="payment_method"][value="cash"]')?.closest('label')?.querySelector('small'), usual = cash?.textContent;
+ const paying = ({"es": "Paga el día de la excursión, en el punto de encuentro.", "en": "Pay on the day of the excursion, at the meeting point.", "fr": "Payez le jour de l’excursion, au point de rendez-vous.", "pt": "Pague no dia do passeio, no ponto de encontro.", "it": "Paga il giorno dell’escursione, al punto di incontro.", "de": "Zahlen Sie am Tag des Ausflugs am Treffpunkt."})[document.documentElement.lang];
+ try { if (sessionStorage.getItem('d-propio')) own.checked = true; } catch {}
  own.addEventListener('change', sync);
  for (const type of ['input', 'change']) hotel.addEventListener(type, tellPlan);
  // Al volver atrás el navegador puede recordar la casilla o el texto.

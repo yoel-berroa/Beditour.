@@ -81,7 +81,7 @@ function quote(b:any){
  if((sd&&(!(saona||catalina||vip)||(b.transport!=="own"&&a+c<6)))||(sam&&sd))return null;
  // Samaná: versión con ballenas del 15/1 al 30/3 según la fecha de la actividad.
  const md=text(b.excursion_date).slice(5), whales=md>="01-15"&&md<="03-30";
- return {...fields,adults:a,children:c,infants:i,adult_rate_usd:vip?(sdPickup?145:105):sam?(whales?125:105):sdPickup?95:65,child_rate_usd:vip?70:sam?(whales?70:65):sdPickup?65:45,extra_usd:origin==="Bayahibe"&&!((saona||vip||catalina)&&b.transport==="own")?Math.ceil((a+c)/10)*(sam?160:(saona||vip)?30:40):0};
+ return {...fields,adults:a,children:c,infants:i,adult_rate_usd:vip?(sdPickup?145:105):sam?(whales?125:105):sdPickup?95:65,child_rate_usd:vip?70:sam?(whales?70:65):sdPickup?65:45,extra_usd:origin==="Bayahibe"&&b.transport!=="own"?Math.ceil((a+c)/10)*(sam?160:(saona||vip)?30:40):0};
 }
 const result=(r:any)=>({ok:true,tracking:r.tracking_key||null,availability:r.availability,paypal_link:r.availability&&r.availability!=="approved"?null:r.paypal_link||null,reference:r.reference,total_usd:r.total_usd,passenger_count:r.passenger_count,reservation_status:r.reservation_status,payment_status:r.payment_status,email_notice:r.email_notice,whatsapp_notice:r.whatsapp_notice});
 Deno.serve(async(req:Request)=>{
@@ -148,9 +148,9 @@ Deno.serve(async(req:Request)=>{
      if(!r.ok||!d?.row)throw {status:409,code:d?.code,issue:d?.message};
      return [d.row];
    };
-   // Buggy: quien va por su cuenta llega directo al rancho, no al muelle.
+   // Quien va por su cuenta: al rancho (buggy), al muelle (Saona y Catalina) o al punto que se le confirma por WhatsApp.
    const ownRanch=price.excursion==="Buggy"&&b.transport==="own",ownPier=!boat&&!ownRanch&&b.transport==="own";
-   const pickupFinal=ownRanch?"Rancho de los buggies · https://maps.google.com/?q=18.735775,-68.547382":ownPier?"Muelle · punto de encuentro (hora exacta por confirmar)":pickup;
+   const pickupFinal=ownRanch?"Rancho de los buggies · https://maps.google.com/?q=18.735775,-68.547382":ownPier?(/^(Isla Saona|Saona Vip 4 playas|Isla Catalina)$/.test(price.excursion)?"Muelle · punto de encuentro (hora exacta por confirmar)":price.excursion==="Santo Domingo"?"Por su cuenta · Parque Nacional Los Tres Ojos, 10:20 a. m.":"Por su cuenta · punto y hora de encuentro por confirmar"):pickup;
    // El formulario ya no pide hotel a quien va por su cuenta; una página vieja en caché todavía puede mandarlo.
    const notesFinal=ownPier&&pickup!=="Muelle (por su cuenta)"?((notes?notes+" · ":"")+"Hotel indicado por el cliente: "+pickup):notes;
    const info={...price,late_token,excursion_date,customer_name,email,whatsapp,pickup:pickupFinal,notes:notesFinal,payment_method};

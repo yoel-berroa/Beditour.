@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T11:10:49-04:00
+- Fecha: 2026-12-30T11:35:20-04:00
 - Rama: main
-- Último commit base verificado: `a1f25a632fc26322d0a4490b1e6d69a989793cf5` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Lancha y barco privados, el transporte incluido se anuncia desde las cuatro zonas, con posible extra desde otro lugar (web de pruebas).
+- Último commit base verificado: `79f78de9119b506a51053d2949cff0c496964ba1` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Santo Domingo yendo por su cuenta: encuentro fijo a las 10:20 a. m. en el Parque Nacional Los Tres Ojos.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, de/barco-privado.html, de/guia-preguntas-frecuentes.html, de/lancha-privada.html, en/barco-privado.html, en/guia-preguntas-frecuentes.html, en/lancha-privada.html, fr/barco-privado.html, fr/guia-preguntas-frecuentes.html, fr/lancha-privada.html, guia-preguntas-frecuentes.html, it/barco-privado.html, it/guia-preguntas-frecuentes.html, it/lancha-privada.html, … y 5 más
-- Avances anteriores: Inicio, desde «otro lugar» todas las excursiones avisan que la recogida puede tener un extra (web de pruebas). | Inicio, lancha y barco privados desde «otro lugar» avisan del extra y dejan reservar o escribir (web de pruebas). | Inicio, desde «otro lugar» todas (salvo barco privado) ofrecen cuadrar el traslado; donde se puede, también ir por su cuenta (web de pruebas).
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, assets/i18n/de/delfines.js, assets/i18n/de/reservar.js, assets/i18n/en/delfines.js, assets/i18n/en/reservar.js, assets/i18n/fr/delfines.js, assets/i18n/fr/reservar.js, assets/i18n/it/delfines.js, assets/i18n/it/reservar.js, assets/i18n/pt/delfines.js, assets/i18n/pt/reservar.js, … y 277 más
+- Avances anteriores: Todas las excursiones dejan ir por su cuenta (punto y hora por WhatsApp donde no hay muelle) y sin cargo de taxi o transporte; el inicio pregunta «Estoy o esta… | Lancha y barco privados, el transporte incluido se anuncia desde las cuatro zonas, con posible extra desde otro lugar (web de pruebas). | Inicio, desde «otro lugar» todas las excursiones avisan que la recogida puede tener un extra (web de pruebas).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

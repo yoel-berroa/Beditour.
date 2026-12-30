@@ -21535,6 +21535,20 @@
       "pt": "Olá, Beditours. Estou pagando o restante da minha reserva e preciso de ajuda ou informação.",
       "it": "Ciao Beditours. Sto pagando il resto della mia prenotazione e ho bisogno di aiuto o informazioni.",
       "de": "Hallo Beditours. Ich bezahle gerade den Rest meiner Buchung und brauche Hilfe oder Informationen."
+    },
+    "\\nElegiste ir por tu cuenta. Te escribimos por WhatsApp con el punto de encuentro y la hora.": {
+      "en": "\\nYou chose to get there on your own. We will message you on WhatsApp with the meeting point and time.",
+      "fr": "\\nVous avez choisi de venir par vos propres moyens. Nous vous enverrons par WhatsApp le point et l’heure de rendez-vous.",
+      "pt": "\\nVocê escolheu ir por conta própria. Enviaremos pelo WhatsApp o ponto e o horário de encontro.",
+      "it": "\\nHai scelto di arrivare per conto tuo. Ti scriveremo su WhatsApp il punto e l’orario di incontro.",
+      "de": "\\nSie reisen selbst an. Treffpunkt und Uhrzeit schicken wir Ihnen per WhatsApp."
+    },
+    "\\nTe esperamos a las 10:20 a. m. en el Parque Nacional Los Tres Ojos.": {
+      "en": "\\nWe will be waiting for you at 10:20 a.m. at Los Tres Ojos National Park.",
+      "fr": "\\nNous vous attendons à 10 h 20 au parc national Los Tres Ojos.",
+      "pt": "\\nEsperamos você às 10:20 no Parque Nacional Los Tres Ojos.",
+      "it": "\\nTi aspettiamo alle 10:20 al Parco Nazionale Los Tres Ojos.",
+      "de": "\\nWir erwarten Sie um 10:20 Uhr am Nationalpark Los Tres Ojos."
     }
   }
 }
