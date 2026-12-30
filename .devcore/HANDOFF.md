@@ -1,8 +1,8 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T10:04:18-04:00
+- Fecha: 2026-12-30T10:17:49-04:00
 - Rama: main
-- Último commit base verificado: `1b516a385da8f0381b72da673c5a0363651e5e7d` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: inicio, la zona de hospedaje: pregunta grande y excursiones apagadas hasta elegir, se recuerda, preguntita «¿Desde dónde sales?» al tocar sin elegir y aviso si no recoge en esa zona; en la web de pruebas.
+- Último commit base verificado: `65c1e1e9c5d695e3859ac0d2ae6ea5fcfdc2c317` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: inicio, la zona de hospedaje: botones que laten, «Estoy en otro lugar» (solo las que admiten ir por su cuenta), excursiones apagadas hasta elegir, se recuerda, preguntita «¿Desde dónde sales?» al tocar sin elegir y aviso si no recoge en esa zona; en la web de pruebas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
 - Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 258 más

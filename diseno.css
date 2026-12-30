@@ -501,12 +501,15 @@ html.d-lee{overflow:hidden}
 .d .filter[hidden]{display:none!important}
 .d a.d-miches{display:flex;align-items:center;gap:14px;margin:18px 0 0;padding:14px 18px;border:2px solid var(--verde);border-radius:16px;background:#fff;color:var(--verde);font-weight:700;text-decoration:none}.d a.d-miches svg{width:48px;height:48px;flex:none}.d a.d-miches::after{content:"→";margin-left:auto}.d a.d-miches[hidden]{display:none}
 
-/* Sin lugar elegido: la pregunta es lo único grande y las excursiones esperan medio apagadas. */
-.d-sin-lugar .d-lugar h2{font-size:30px;line-height:1.15;text-align:center}
-.d-sin-lugar .d-lugar>.d-lugares{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.d-sin-lugar .d-lugar>.d-lugares button{min-height:128px;font-size:18px;border-color:var(--verde)}
-.d-sin-lugar .d-lugar>.d-lugares .d-fig{width:56px;height:56px}
-.d-sin-lugar .d-lugar>p{text-align:center;font-weight:700}
+/* Sin lugar elegido: los cuatro botones laten como un corazón y las excursiones esperan medio apagadas. */
+.d .d-empieza{display:none;width:max-content;max-width:100%;margin:0 auto 10px;padding:6px 14px;border-radius:999px;background:#0b66b2;color:#fff;font-size:14px;font-weight:800;text-align:center}
+.d-sin-lugar .d-empieza{display:block}
+.d-sin-lugar .d-lugar>.d-lugares button{border-color:#0b66b2;animation:d-late 2s ease-in-out infinite}
+@keyframes d-late{0%,40%,100%{scale:1;box-shadow:0 0 0 0 #0b66b280}8%,24%{scale:1.06}16%{scale:1}40%{box-shadow:0 0 0 10px #0b66b200}}
+@media(prefers-reduced-motion:reduce){.d-sin-lugar .d-lugar>.d-lugares button{animation:none;box-shadow:0 0 0 3px #0b66b2}}
+.d .d-otro{display:block;width:100%;min-height:44px;margin:10px 0 0;border:1.5px dashed var(--suave);border-radius:14px;background:none;color:var(--suave);font-size:15px;font-weight:700;cursor:pointer}
+.d .d-otro[aria-pressed=true]{border-style:solid;border-color:var(--verde);background:var(--verde);color:#fff}
+.d .d-pregunta .d-otro[hidden]{display:none}
 .d-sin-lugar #excursiones .tour{opacity:.5;filter:saturate(.55);cursor:pointer}
 .d .d-pregunta{box-sizing:border-box;width:min(440px,calc(100% - 28px));max-height:calc(100dvh - 28px);border:0;border-radius:22px;padding:20px;color:var(--tinta)}
 .d .d-pregunta::backdrop{background:#062f33b3}
@@ -514,12 +517,5 @@ html.d-lee{overflow:hidden}
 .d .d-pregunta .d-lugares{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .d .d-pregunta p{margin:0}
 .d .d-pregunta .d-mas[hidden],.d .d-pregunta .d-lugares[hidden]{display:none}
-/* La portada se encoge para que los cuatro botones se vean sin bajar. */
-.d-sin-lugar.d-home .hero{min-height:0;padding-top:18px;padding-bottom:52px}
-.d-sin-lugar.d-home .hero h1{font-size:clamp(23px,4.5vw,44px);margin:0}
-.d-sin-lugar.d-home .hero :is(ul,small){display:none}
-.d-sin-lugar .d-lugar h2{font-size:25px}
-.d-sin-lugar .d-lugar>.d-lugares button{min-height:96px}
-.d-sin-lugar .d-lugar>.d-lugares .d-fig{width:42px;height:42px}
 .d .d-pregunta h2{hyphens:manual}
-@media(max-height:700px){.d-sin-lugar.d-home .hero{padding-top:10px;padding-bottom:34px}.d-sin-lugar.d-home .hero h1{font-size:20px}.d-sin-lugar .d-lugar h2{font-size:21px}.d-sin-lugar .d-lugar>.d-lugares{gap:8px}.d-sin-lugar .d-lugar>.d-lugares button{min-height:76px;gap:2px;padding:6px 2px;font-size:16px}.d-sin-lugar .d-lugar>.d-lugares .d-fig{width:32px;height:32px}}
+.d .d-lugar>p.d-empieza{color:#fff}

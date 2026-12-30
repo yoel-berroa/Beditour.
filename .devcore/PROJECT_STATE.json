@@ -1,9 +1,9 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T10:04:18-04:00",
+  "updated_at": "2026-12-30T10:17:49-04:00",
   "rama": "main",
-  "baseline_commit": "1b516a385da8f0381b72da673c5a0363651e5e7d",
-  "ultimo_avance": "inicio, la zona de hospedaje: pregunta grande y excursiones apagadas hasta elegir, se recuerda, preguntita «¿Desde dónde sales?» al tocar sin elegir y aviso si no recoge en esa zona; en la web de pruebas.",
+  "baseline_commit": "65c1e1e9c5d695e3859ac0d2ae6ea5fcfdc2c317",
+  "ultimo_avance": "inicio, la zona de hospedaje: botones que laten, «Estoy en otro lugar» (solo las que admiten ir por su cuenta), excursiones apagadas hasta elegir, se recuerda, preguntita «¿Desde dónde sales?» al tocar sin elegir y aviso si no recoge en esa zona; en la web de pruebas.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
     "barco-privado.html",
