@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T08:56:16-04:00
+- Fecha: 2026-12-30T09:26:26-04:00
 - Rama: main
-- Último commit base verificado: `0856424ebdc8b0ffb01efb1b61cd5892c4a72054` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: (rama saldo-mixto, sin activar) el resto de una privada puede pagarse parte en efectivo y parte en línea; falta probar la migración en la base.
+- Último commit base verificado: `bc24ae243dc61ec38300297e8fafd931264065b8` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: privadas, «Pagar el resto» por pasos (cuándo, cómo y confirmar), pago combinado efectivo + en línea y mensaje de WhatsApp propio desde esa pantalla.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/cuanto.ts, .github/beditours-notifications/privadas.ts, .github/beditours-notifications/recibo.ts, .github/beditours-notifications/saldo.ts, assets/i18n/de/pago.js, assets/i18n/en/pago.js, assets/i18n/fr/pago.js, assets/i18n/it/pago.js, assets/i18n/pt/pago.js, de/pago.html, en/pago.html, fr/pago.html, it/pago.html, pago.html, … y 6 más
-- Avances anteriores: el WhatsApp de «cuánto paga» lleva el enlace del resto también si eligió efectivo. | el recibo del abono del 40 % trae el botón «Pagar el resto» con el enlace directo. | «Enviarle cuánto paga» en privadas: dice el resto y, si no eligió cómo pagarlo, se lo pregunta (efectivo o tarjeta); también en la ficha de privadas.
+- Archivos modificados: .devcore/CHANGELOG.md
+- Avances anteriores: (rama saldo-mixto, sin activar) el resto de una privada puede pagarse parte en efectivo y parte en línea; falta probar la migración en la base. | el WhatsApp de «cuánto paga» lleva el enlace del resto también si eligió efectivo. | el recibo del abono del 40 % trae el botón «Pagar el resto» con el enlace directo.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
