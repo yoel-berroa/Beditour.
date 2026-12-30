@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-30: delfines, se quita la hora de inicio del programa de correos, WhatsApp, Telegram, preguntas frecuentes y panel; queda solo la hora de llegada.
 - 2026-12-30: delfines, quien va por su cuenta ve solo la hora de llegada al parque en el formulario (sin la hora en que empieza el programa).
 - 2026-12-30: «otro lugar» (y zonas sin recogida): se elige una sola vez cómo llegar; queda una línea con «Cambiar» y la reserva no lo pregunta de nuevo.
 - 2026-12-30: cada zona ve solo sus excursiones (sin bloque de recogida por coordinar); «otro lugar» ve todas y elige coordinar transporte o ir por su cuenta; los programas de delfines ya no se redirigen.

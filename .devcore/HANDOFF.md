@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T16:45:42-04:00
+- Fecha: 2026-12-30T16:49:33-04:00
 - Rama: main
-- Último commit base verificado: `e99bf39ca68b7c7e58fdbae772660aa1459bb1db` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: delfines, quien va por su cuenta ve solo la hora de llegada al parque en el formulario (sin la hora en que empieza el programa).
+- Último commit base verificado: `58bc86bce6ed588151e9c188c53eb7364eb91dbe` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: delfines, se quita la hora de inicio del programa de correos, WhatsApp, Telegram, preguntas frecuentes y panel; queda solo la hora de llegada.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, assets/i18n/de/delfines.js, assets/i18n/en/delfines.js, assets/i18n/fr/delfines.js, assets/i18n/it/delfines.js, assets/i18n/pt/delfines.js, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, delfines-explorer-punta-cana.html, delfines-funtastic-punta-cana.html, delfines-punta-cana.html, delfines-royal-excellence-punta-cana.html, delfines.js, … y 16 más
-- Avances anteriores: «otro lugar» (y zonas sin recogida): se elige una sola vez cómo llegar; queda una línea con «Cambiar» y la reserva no lo pregunta de nuevo. | cada zona ve solo sus excursiones (sin bloque de recogida por coordinar); «otro lugar» ve todas y elige coordinar transporte o ir por su cuenta; los programas… | quien entra directo a una excursión desde otra zona va a la salida de su zona.
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/operations.ts, .github/beditours-notifications/test.mjs, admin-reservas.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, delfines-admin.js, delfines-explorer-punta-cana.html, delfines-funtastic-punta-cana.html, delfines-punta-cana.html, delfines-royal-excellence-punta-cana.html, en/delfines-explorer-punta-cana.html, … y 16 más
+- Avances anteriores: delfines, quien va por su cuenta ve solo la hora de llegada al parque en el formulario (sin la hora en que empieza el programa). | «otro lugar» (y zonas sin recogida): se elige una sola vez cómo llegar; queda una línea con «Cambiar» y la reserva no lo pregunta de nuevo. | cada zona ve solo sus excursiones (sin bloque de recogida por coordinar); «otro lugar» ve todas y elige coordinar transporte o ir por su cuenta; los programas…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

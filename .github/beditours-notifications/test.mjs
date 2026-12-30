@@ -108,7 +108,7 @@ for(const lang of ['es','en','fr','pt','it','de']){
 for(const lang of Object.keys(dictionaries))for(const state of ['requested','proposed','confirmed']){
  const x={lang,reference:'BED-AAAAAAAAAAAA',tour:'Delfines en Punta Cana',pickup:'Dolphin Explorer (va por su cuenta)',date:'2027-01-10',phone:'+18095550101',consent:true,email:'t@example.invalid',customer:'Juan',people:2,total:240,track:'t',paid:'pending',dolphin:{state,requested:'5',offer:state==='proposed'?'1':null,final:state==='confirmed'?'5':undefined,rev:0,cost:180,qty:[2,0,0,0,0],method:'cash',route:{own:true,meeting:'Cabeza de Toro, Punta Cana',slots:{1:['08:30'],3:['10:30'],5:['13:10']},starts:{1:'09:30',3:'11:30',5:'14:45'}}}};
  const wa=new URL(whatsapp(x)).searchParams.get('text'),mail=envelope(x,false,x.email).text,[a,s]=state==='proposed'?['8:30 AM','9:30 AM']:['1:10 PM','2:45 PM'];
- for(const m of [wa,mail])assert(m.includes(a)&&m.includes(s)&&m.includes('?q=18.648560,-68.355780')&&!m.includes('por su cuenta')&&!/[{}]|undefined|null/.test(m),m);
+ for(const m of [wa,mail])assert(m.includes(a)&&!m.includes(s)&&m.includes('?q=18.648560,-68.355780')&&!m.includes('por su cuenta')&&!/[{}]|undefined|null/.test(m),m);
  if(lang==='es'){console.log(wa+'\n');if(state==='confirmed')console.log(mail)}
  assert(envelope(x,true,'a@example.com').text.includes('Va por su cuenta'));
 }

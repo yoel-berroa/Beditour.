@@ -74,18 +74,17 @@ const dolphinWa={
 // Por su cuenta: sin recogida. Se dice la hora del programa, la de estar en el parque para el check-in y un punto en el mapa, sin la ficha del parque.
 // [confirmado, pedido, propuesto, llegada, programa, ver mapa]
 const parkSpot="https://maps.google.com/?q=18.648560,-68.355780",dolphinOwn={
- es:["Tienes que estar en el parque a las {h} para el check-in. Tu programa empieza a las {s}.","Tienes que estar en el parque a las {h} para el check-in. El programa que pediste empieza a las {s}. Te avisaremos cuando quede confirmado.","Te proponemos otra hora para el día {o}: tienes que estar en el parque a las {h} para el check-in y el programa empieza a las {s}. Dinos si te sirve.","Check-in en el parque","Empieza el programa","📍 Cómo llegar"],
- en:["You need to be at the park at {h} for check-in. Your program starts at {s}.","You need to be at the park at {h} for check-in. The program you requested starts at {s}. We will let you know once it is confirmed.","We can offer you another time on {o}: you need to be at the park at {h} for check-in, and the program starts at {s}. Let us know if it works for you.","Check-in at the park","Program starts","📍 How to get there"],
- fr:["Vous devez être au parc à {h} pour l’enregistrement. Votre programme commence à {s}.","Vous devez être au parc à {h} pour l’enregistrement. Le programme demandé commence à {s}. Nous vous préviendrons dès qu’il sera confirmé.","Nous vous proposons un autre horaire le {o} : vous devez être au parc à {h} pour l’enregistrement et le programme commence à {s}. Dites-nous si cela vous convient.","Enregistrement au parc","Début du programme","📍 Comment venir"],
- pt:["Você precisa estar no parque às {h} para o check-in. Seu programa começa às {s}.","Você precisa estar no parque às {h} para o check-in. O programa que você pediu começa às {s}. Avisaremos quando estiver confirmado.","Propomos outro horário no dia {o}: você precisa estar no parque às {h} para o check-in e o programa começa às {s}. Diga se serve para você.","Check-in no parque","Início do programa","📍 Como chegar"],
- it:["Devi essere al parco alle {h} per il check-in. Il tuo programma inizia alle {s}.","Devi essere al parco alle {h} per il check-in. Il programma richiesto inizia alle {s}. Ti avviseremo quando sarà confermato.","Ti proponiamo un altro orario per il {o}: devi essere al parco alle {h} per il check-in e il programma inizia alle {s}. Facci sapere se ti va bene.","Check-in al parco","Inizio del programma","📍 Come arrivare"],
- de:["Du musst um {h} zum Check-in im Park sein. Dein Programm beginnt um {s}.","Du musst um {h} zum Check-in im Park sein. Das gewünschte Programm beginnt um {s}. Wir melden uns, sobald es bestätigt ist.","Wir schlagen dir eine andere Zeit am {o} vor: Du musst um {h} zum Check-in im Park sein, das Programm beginnt um {s}. Sag uns, ob es dir passt.","Check-in im Park","Programmbeginn","📍 Anfahrt"]};
+ es:["Tienes que estar en el parque a las {h} para el check-in.","Tienes que estar en el parque a las {h} para el check-in. Te avisaremos cuando quede confirmado.","Te proponemos otra hora para el día {o}: tienes que estar en el parque a las {h} para el check-in. Dinos si te sirve.","Check-in en el parque","📍 Cómo llegar"],
+ en:["You need to be at the park at {h} for check-in.","You need to be at the park at {h} for check-in. We will let you know once it is confirmed.","We can offer you another time on {o}: you need to be at the park at {h} for check-in. Let us know if it works for you.","Check-in at the park","📍 How to get there"],
+ fr:["Vous devez être au parc à {h} pour l’enregistrement.","Vous devez être au parc à {h} pour l’enregistrement. Nous vous préviendrons dès qu’il sera confirmé.","Nous vous proposons un autre horaire le {o} : vous devez être au parc à {h} pour l’enregistrement. Dites-nous si cela vous convient.","Enregistrement au parc","📍 Comment venir"],
+ pt:["Você precisa estar no parque às {h} para o check-in.","Você precisa estar no parque às {h} para o check-in. Avisaremos quando estiver confirmado.","Propomos outro horário no dia {o}: você precisa estar no parque às {h} para o check-in. Diga se serve para você.","Check-in no parque","📍 Como chegar"],
+ it:["Devi essere al parco alle {h} per il check-in.","Devi essere al parco alle {h} per il check-in. Ti avviseremo quando sarà confermato.","Ti proponiamo un altro orario per il {o}: devi essere al parco alle {h} per il check-in. Facci sapere se ti va bene.","Check-in al parco","📍 Come arrivare"],
+ de:["Du musst um {h} zum Check-in im Park sein.","Du musst um {h} zum Check-in im Park sein. Wir melden uns, sobald es bestätigt ist.","Wir schlagen dir eine andere Zeit am {o} vor: Du musst um {h} zum Check-in im Park sein. Sag uns, ob es dir passt.","Check-in im Park","📍 Anfahrt"]};
 function dolphinPickup(x){
  const d=x.dolphin,at=d&&["confirmed","requested","proposed"].includes(d.state)&&d.route?.slots?.[d.state==="confirmed"?d.final||d.requested:d.state==="proposed"?d.offer||d.requested:d.requested]?.[0];
  if(!at)return null;
  const own=d.route.own,line=(own?dolphinOwn[x.lang]||dolphinOwn.es:dolphinWa[x.lang]||dolphinWa.es)[d.state==="confirmed"?0:d.state==="requested"?1:2]+(own?"\n"+parkSpot:"");
- const turn=d.state==="confirmed"?d.final||d.requested:d.state==="proposed"?d.offer||d.requested:d.requested;
- return {hello:waHello(x.lang),line:line.replace(/\{([hpos])\}/g,(_,k)=>({h:clock(at),s:own?clock(d.route.starts[turn]):"",p:[clean(x.pickup),clean(d.route.meeting)].filter(Boolean).join(", "),o:day(d.offer_date||x.date,x.lang)})[k])};
+ return {hello:waHello(x.lang),line:line.replace(/\{([hpo])\}/g,(_,k)=>({h:clock(at),p:[clean(x.pickup),clean(d.route.meeting)].filter(Boolean).join(", "),o:day(d.offer_date||x.date,x.lang)})[k])};
 }
 function whatsapp(x){
  const l=dictionaries[x.lang]||dictionaries.es;
@@ -129,10 +128,10 @@ function dolphinDetails(x,admin,l){
  const paid=x.paid==="paid",title=d.state==="proposed"&&d.offer_date?newDay[admin?"es":x.lang]||newDay.es:w[d.state==="rejected"?(paid?14:5):d.state==="requested"?(paid?13:d.method==="cash"?15:0):d.state==="proposed"?1:paid?4:d.method==="cash"?3:2];
  const current=d.final||d.offer||d.requested,slot=d.route.slots[current];
  // Al cliente, solo horas; el número de turno es de las hojas del parque y lo ve el propietario.
- const own=d.route.own,o=dolphinOwn[admin?"es":x.lang]||dolphinOwn.es,when=t=>clock(own?d.route.starts[t]:d.route.slots[t][0]),turn=t=>admin&&!own&&t!=="B"?t:when(t);
+ const own=d.route.own,o=dolphinOwn[admin?"es":x.lang]||dolphinOwn.es,when=t=>clock(d.route.slots[t][0]),turn=t=>admin&&!own&&t!=="B"?t:when(t);
  const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email)],["Contacto",x.consent?"Por WhatsApp":"Solo por correo (no usa WhatsApp)"]]:[]),...foundRow(x,admin),
  [l[2],"Dolphin Explorer · Punta Cana"],[l[3],day(x.date,admin?"es":x.lang)],[l[4],(own?admin?"🚗 Va por su cuenta · Dolphin Explorer":"Dolphin Explorer":x.pickup)+" · "+d.route.meeting],...roomRow(x,admin),[w[10],turn(d.requested)],
- ...(d.offer?[[w[11],[d.offer_date?day(d.offer_date,admin?"es":x.lang):"",turn(d.offer)].filter(Boolean).join(" · ")]]:d.final?[[w[12],turn(d.final)]]:[]),...(own?[[o[4],when(current)]]:[]),[own?o[3]:w[7],clock(slot[0])],
+ ...(d.offer?[[w[11],[d.offer_date?day(d.offer_date,admin?"es":x.lang):"",turn(d.offer)].filter(Boolean).join(" · ")]]:d.final?[[w[12],turn(d.final)]]:[]),[own?o[3]:w[7],clock(slot[0])],
  ...["Funtastic","Explorer","Royal Excellence",w[8],w[9]].map((k,i)=>[k,d.qty[i]]),[l[5],x.people],
  [l[10],d.method==="cash"?l[12]:d.method==="card"?l[13]:"PayPal"],[l[7],money(x.total)],[l[11],title],
  ...(admin?[["Costo del proveedor",money(d.cost)],...(d.transport_supplement?[["Suplemento de transporte",money(d.transport_supplement)]]:[]),[d.transport_supplement?"Margen de programas (sin transporte)":"Beneficio bruto",money(x.total-d.cost-(d.transport_supplement||0))],...(d.route.schedule_review?[["Horario","Confirmar recogida con el operador antes de aprobar"]]:[])]:[])];
@@ -178,7 +177,7 @@ function grupos(x,admin,{rows,l}){
   if(k==="Observaciones"){const n=String(v).replace(/^Idioma: *[a-z]{2}\b\s*/,"").trim();if(n&&n!=="—")g.x.push([k,n]);continue}
   if(k==="Idioma"){g.c.push([k,({es:"Español",en:"Inglés",fr:"Francés",pt:"Portugués",it:"Italiano",de:"Alemán"})[v]||v]);continue}
   if(admin&&de(["Cliente","WhatsApp","Correo","Contacto"],k))g.c.push([k,v]);
-  else if(de([l[4],"Habitación","Zona","Embarcación",dw[7],own[3],own[4],...(!admin&&jetMeeting(x)?[jetMeeting(x).label]:[])],k))g.r.push([k,v]);
+  else if(de([l[4],"Habitación","Zona","Embarcación",dw[7],own[3],...(!admin&&jetMeeting(x)?[jetMeeting(x).label]:[])],k))g.r.push([k,v]);
   else if(de([l[7],l[8],l[9],l[10],l[23]],k))g.p.push([k,v]);
   else if(admin&&/^(Costo del proveedor|Suplemento|Margen|Beneficio)/.test(k))g.m.push([k,v]);
   else if(admin&&de(["Cómo nos encontró","Registro (RD)","Horario"],k))g.x.push([k,v]);
@@ -210,7 +209,7 @@ function envelope(x,admin,to){
  const intro=admin?"Beditours":l[0]+", "+clean(x.customer)+".";
  const note=riding(x)&&!admin?(ride[x.lang]||ride.es)[2]:admin?x.consent?"Escríbele al cliente. El botón abre WhatsApp con el mensaje listo y tú lo envías.":"Este cliente no usa WhatsApp. Escríbele a su correo: "+clean(x.email,254):x.dolphin?dolphinPickup(x)?.line||details(x,false).title:x.jet&&x.status==="pending"?jetNote[x.lang]||jetNote.es:parkPickup(x)?parkPickup(x).line:x.consent?jetMeeting(x)?.text(l[19])||l[19]:jetMeeting(x)?.own?jetMeeting(x).later:byEmail[x.lang]||byEmail.es,cab=!admin&&taxiStop(x),later=riding(x)?null:cab?cab.line:!admin&&jetMeeting(x)?.mail;
  const actions=admin?[["Contactar por WhatsApp",whatsapp(x)],["Ver reserva completa",link(x.reference)]]:[["WhatsApp · +1 829 977 2410","https://wa.me/18299772410"],["beditours.com",site]];
- const parts=actions.filter(a=>a[1]&&(!admin||x.consent||a[0]!=="Contactar por WhatsApp"));if(x.dolphin?.route.own&&!admin)parts.unshift([(dolphinOwn[x.lang]||dolphinOwn.es)[5],parkSpot]);if(x.dolphin&&!admin)parts.unshift(report.action);if(!admin&&jetMeeting(x))parts.unshift(jetMeeting(x).button);if(cab?.button)parts.unshift(cab.button);if(direct)parts.unshift([direct[1],site+(["en","fr","pt","it","de"].includes(x.lang)?"/"+x.lang:"")+"/pago#"+x.link]);
+ const parts=actions.filter(a=>a[1]&&(!admin||x.consent||a[0]!=="Contactar por WhatsApp"));if(x.dolphin?.route.own&&!admin)parts.unshift([(dolphinOwn[x.lang]||dolphinOwn.es)[4],parkSpot]);if(x.dolphin&&!admin)parts.unshift(report.action);if(!admin&&jetMeeting(x))parts.unshift(jetMeeting(x).button);if(cab?.button)parts.unshift(cab.button);if(direct)parts.unshift([direct[1],site+(["en","fr","pt","it","de"].includes(x.lang)?"/"+x.lang:"")+"/pago#"+x.link]);
  const g=grupos(x,admin,report),sigue=pal(admin?"es":x.lang)[3];
  const html=INI+titulo(title)+(admin?"":parrafos(intro))+'<p style="margin:0 0 16px;font-size:15px;color:#486765">🔖 '+esc(l[1])+": <b>"+esc(g.codigo)+"</b>"+(g.estado&&g.estado!==title?"<br>"+esc(l[11])+": <b>"+esc(g.estado)+"</b>":"")+"</p>"
   +g.lista.map(b=>bloque(...b)).join("")+recuadro(sigue,note+(later?"\n\n"+later:""))+parts.map(([k,v],i)=>boton(k,v,!i)).join("")+FIN;

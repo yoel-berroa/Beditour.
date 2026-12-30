@@ -414,8 +414,8 @@ function visitReport(data,days){
 // Delfines: primero otro turno de la hoja; si no hay, otro día. La base comprueba fecha, turno y versión.
 const clock=t=>{const [h,m]=String(t).split(":");return (h%12||12)+":"+m+(h<12?" AM":" PM")};
 const turnName=t=>t==="B"?"único":t;
-// Quien va por su cuenta no tiene recogida: se muestra la hora de su programa.
-const dolphinWhen=(d,t)=>d.route.own?"Programa "+clock(d.route.starts[t]):"Recogida "+clock(d.route.slots[t][0]);
+// Quien va por su cuenta no tiene recogida: se muestra la hora de llegada al parque.
+const dolphinWhen=(d,t)=>d.route.own?"Llegada "+clock(d.route.slots[t][0]):"Recogida "+clock(d.route.slots[t][0]);
 const dolphinPrefix=x=>x.ref+" · "+x.hotel+" · "+date(x.date);
 // Si el texto del chofer ya se confirmó, cualquier cambio de la recogida genera uno nuevo.
 async function driverUpdate(ref){
@@ -722,7 +722,7 @@ async function handle(u){
   }
   if(k==="time"){
    const x=await db("dolphin",{p:{op:"details",ref:arg}}).catch(()=>null),d=x?.details,slot=d&&(d.final||d.offer||d.requested);
-   if(slot&&d.route.own)return say("🐬 "+arg+" · Va al parque por su cuenta: no hay recogida. Programa a las "+clock(d.route.starts[slot])+"; check-in en el parque a las "+clock(d.route.slots[slot][0])+". Para cambiar la hora, propón otro turno.");
+   if(slot&&d.route.own)return say("🐬 "+arg+" · Va al parque por su cuenta: no hay recogida. Llega al parque a las "+clock(d.route.slots[slot][0])+". Para cambiar la hora, propón otro turno.");
    if(slot)return say("🐬 "+arg+" · La recogida de delfines ya es exacta: "+clock(d.route.slots[slot][0])+". Para cambiarla, propón otro turno.");
   }
   if(k==="meeting"&&(await db("pickup",{p:{ref:arg}}).catch(()=>null))?.dolphin)return say("🐬 "+arg+" · En delfines el punto de encuentro lo fija la hoja de Dolphin Explorer.");

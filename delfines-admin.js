@@ -6,7 +6,7 @@ const dfMethod={card:'Tarjeta',paypal:'PayPal',cash:'Efectivo en la recogida o e
 function dfCard(r,article,dl){
  const d=r.dolphin,slots=d.route.slots;
  const clock=t=>{const [h,m]=String(t).split(':');return (h%12||12)+':'+m+(h<12?' AM':' PM')};
- const slot=t=>d.route.own?t+' · Programa '+clock(d.route.starts[t])+' · llega '+clock(slots[t][0]):(t==='B'?'Único':t)+' · Recogida '+clock(slots[t][0]);
+ const slot=t=>d.route.own?t+' · Llega '+clock(slots[t][0]):(t==='B'?'Único':t)+' · Recogida '+clock(slots[t][0]);
  const paid=r.payment_status==='paid';
  if(paid)field(dl,'Pago',d.state==='rejected'?'Cobrado · Devuelve el dinero desde PayPal':'Cobrado',true);
  field(dl,'Turno solicitado',slot(d.requested));
