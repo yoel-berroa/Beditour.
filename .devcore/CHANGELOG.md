@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-29 · Saona VIP 4 playas sale todos los días (orden del propietario; antes lunes, miércoles y viernes), en las tres salidas, seis idiomas, guías publicadas y en cola, guiones y base de datos (migración `20261230010000`). Siguen cerrados el 25 de diciembre y el 1 de enero. Tres videos explicativos de Saona VIP quedan en `revisar` hasta rehacer el cierre.
 - 2026-12-29 · Recogida corregida por el propietario: al elegir lobby o entrada principal en una reserva «por su cuenta al muelle», la reserva pasa a recogida en el hotel (el nombre sale del punto exacto o del hotel que dio el cliente) y el texto del chofer ya no dice muelle; el precio no cambia. Selfie y foto del guía solo si se pagó en línea (tarjeta o PayPal); en efectivo, solo check-in. Migración `20261230001500`, `verificacion.ts`.
 - 2026-12-29 · Samaná desde Punta Cana: video explicativo en inglés hecho (guion `samana_punta_cana_en`), mismos datos y escenas que el español. Aprobado por el propietario; se sube el 1 de enero y va en `/en/samana`.
 - 2026-12-29 · Bot, informe de visitas: si Cloudflare contesta vacío, se vuelve a preguntar hasta tres veces y, si sigue igual, lo dice en vez de «Sin visitas registradas».

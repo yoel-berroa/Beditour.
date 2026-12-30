@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-29T20:13:13-04:00
+- Fecha: 2026-12-29T20:52:57-04:00
 - Rama: main
-- Último commit base verificado: `89081888650420cb4bf29e4d7278b9d25b5b2686` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Recogida corregida por el propietario: al elegir lobby o entrada principal en una reserva «por su cuenta al muelle», la reserva pasa a recogida en el hotel (el nombre sale del punto exacto o del hotel que dio el cliente) y el texto del chofer ya no dice muelle; el precio no cambia. Selfie y foto del guía solo si se pagó en línea (tarjeta o PayPal); en efectivo, solo check-in. Migración `20261230001500`, `verificacion.ts`.
+- Último commit base verificado: `98f955ee7721c498b21eece958022df521cb8f67` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Saona VIP 4 playas sale todos los días (orden del propietario; antes lunes, miércoles y viernes), en las tres salidas, seis idiomas, guías publicadas y en cola, guiones y base de datos (migración `20261230010000`). Siguen cerrados el 25 de diciembre y el 1 de enero. Tres videos explicativos de Saona VIP quedan en `revisar` hasta rehacer el cierre.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/verificacion.ts, tests/verificacion.mjs, supabase/migrations/20261230001500_beditours_recogida_hotel_y_fotos_en_linea.sql
-- Avances anteriores: Samaná desde Punta Cana: video explicativo en inglés hecho (guion `samana_punta_cana_en`), mismos datos y escenas que el español. Aprobado por el propietario;… | Bot, informe de visitas: si Cloudflare contesta vacío, se vuelve a preguntar hasta tres veces y, si sigue igual, lo dice en vez de «Sin visitas registradas». | SEO: la revisión ya no toma por error la ficha del video explicativo de una página (falsa alarma en Isla Saona desde el 27-dic, que dejaba sin renovar los dato…
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/maps.ts, assets/i18n/de/salidas.js, assets/i18n/en/salidas.js, assets/i18n/fr/salidas.js, assets/i18n/it/salidas.js, assets/i18n/pt/salidas.js, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, … y 191 más
+- Avances anteriores: Recogida corregida por el propietario: al elegir lobby o entrada principal en una reserva «por su cuenta al muelle», la reserva pasa a recogida en el hotel (el… | Samaná desde Punta Cana: video explicativo en inglés hecho (guion `samana_punta_cana_en`), mismos datos y escenas que el español. Aprobado por el propietario;… | Bot, informe de visitas: si Cloudflare contesta vacío, se vuelve a preguntar hasta tres veces y, si sigue igual, lo dice en vez de «Sin visitas registradas».
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

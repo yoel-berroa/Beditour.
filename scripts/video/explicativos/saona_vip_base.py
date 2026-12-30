@@ -29,7 +29,7 @@ S={
  extra=[E('grupo','¿Cuántas personas?','',10,F("Para recogerte en Santo Domingo, hace falta un mínimo de 6 pasajeros de pago. Los niños de 0 a 3 años no cuentan.",'l:'),F("¿Son menos de 6? Pueden ir por su cuenta hasta el muelle de Bayahíbe. Así reservas desde una sola persona.",A+'embarque.webp'),l=['Con recogida: mínimo 6','Por tu cuenta: desde 1 persona'])])}
 def guion(s):
  z=S[s];taxi=s=='bayahibe'
- V=dict(vip=1,cierre='¡Te espero en Saona!',dias='Lunes, miércoles y viernes',pista=[{'santo-domingo':'S. Domingo'}.get(s,'Hotel'),z['muelle'],'Catuano','Canto','Mano Juan','El Toro','Abanico','Manglares','Piscina',z['muelle'],{'santo-domingo':'S. Domingo'}.get(s,'Hotel')])
+ V=dict(vip=1,cierre='¡Te espero en Saona!',dias='Todos los días',pista=[{'santo-domingo':'S. Domingo'}.get(s,'Hotel'),z['muelle'],'Catuano','Canto','Mano Juan','El Toro','Abanico','Manglares','Piscina',z['muelle'],{'santo-domingo':'S. Domingo'}.get(s,'Hotel')])
  inc=['Paseo en embarcación','Snorkel en Catuano','Cuatro playas','Mano Juan y tortugas','Manglares','Piscina natural','Almuerzo dominicano','Bebidas ilimitadas']
  G=[E('gancho','Saona VIP: 4 playas en un día','Desde '+z['de'],0,F(z['q'],f('655')),F(f"¡Hola! Soy Bedi, la cotorra de Beditours, y te cuento paso a paso cómo es Isla Saona VIP, saliendo desde {z['de']}.",f('683'))),
  *z['ini'],
@@ -52,5 +52,5 @@ def guion(s):
  E('pago','¿Cómo se paga?','',10,F("¿Cómo pagas? En efectivo, el mismo día, cuando te recogemos. O en línea, con tarjeta o con PayPal, al momento de reservar.",'l:'),l=['Efectivo: el mismo día','Tarjeta: en línea, al reservar','PayPal: en línea, al reservar']),
  E('saber','¿Y si algo cambia?','',10,F("Si cambias de planes, te devolvemos tu dinero, siempre que nos avises al menos 24 horas antes.",f('686')),F("Si tenemos que cancelar por mal tiempo, cambiamos la fecha. Y si no puedes, te devolvemos el 100 % de tu dinero.",O+'costa-caribe.webp'),
   F("Y algo muy importante, si estás embarazada: con el embarazo muy avanzado, no puedes participar, por seguridad. Tu bebé y tú son lo primero.",A+'aerea.webp')),
- E('cierre','¡Te espero en Saona!','Lunes, miércoles y viernes',10,F("Salimos los lunes, los miércoles y los viernes. Reserva en Beditours.com. ¡Te espero en Saona!",'c:'))]
+ E('cierre','¡Te espero en Saona!','Todos los días',10,F("Salimos todos los días. Reserva en Beditours.com. ¡Te espero en Saona!",'c:'))]
  return G,V

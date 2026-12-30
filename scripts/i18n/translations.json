@@ -2359,13 +2359,6 @@
       "it": "Quattro spiagge, snorkeling, Mano Juan, mangrovie e piscina naturale. Pranzo e bevande illimitate inclusi.",
       "de": "Vier Strände, Schnorcheln, Mano Juan, Mangroven und Naturpool. Mittagessen und unbegrenzte Getränke inklusive."
     },
-    "Lunes, miércoles y viernes": {
-      "en": "Monday, Wednesday and Friday",
-      "fr": "Lundi, mercredi et vendredi",
-      "pt": "Segunda, quarta e sexta-feira",
-      "it": "Lunedì, mercoledì e venerdì",
-      "de": "Montag, Mittwoch und Freitag"
-    },
     "Isla Catalina y Snorkeling": {
       "en": "Catalina Island and snorkeling",
       "fr": "Île de Catalina et snorkeling",
@@ -4669,12 +4662,12 @@
       "it": "Lungomare di Santo Domingo",
       "de": "Uferpromenade von Santo Domingo"
     },
-    "Isla Saona VIP: 4 playas con snorkeling en Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, manglares, piscina natural, almuerzo y bebidas ilimitadas. Lunes, miércoles y viernes.": {
-      "en": "Saona VIP: Catuano snorkeling, Canto de la Playa, Mano Juan, El Toro, Abanico, mangroves, natural pool, lunch and unlimited drinks. Monday, Wednesday, Friday.",
-      "fr": "Saona VIP : snorkeling à Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, mangroves, piscine naturelle, déjeuner et boissons à volonté. Lundi, mercredi, vendredi.",
-      "pt": "Saona VIP: snorkeling em Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, manguezais, piscina natural, almoço e bebidas ilimitadas. Segunda, quarta e sexta.",
-      "it": "Saona VIP: snorkeling a Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, mangrovie, piscina naturale, pranzo e bevande illimitate. Lunedì, mercoledì e venerdì.",
-      "de": "Saona VIP: Schnorcheln in Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, Mangroven, Naturpool, Mittagessen und Getränke unbegrenzt. Montag, Mittwoch, Freitag."
+    "Isla Saona VIP: 4 playas con snorkeling en Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, manglares, piscina natural, almuerzo y bebidas ilimitadas. Todos los días.": {
+      "en": "Saona VIP: Catuano snorkeling, Canto de la Playa, Mano Juan, El Toro, Abanico, mangroves, natural pool, lunch and unlimited drinks. Every day.",
+      "fr": "Saona VIP : snorkeling à Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, mangroves, piscine naturelle, déjeuner et boissons à volonté. Tous les jours.",
+      "pt": "Saona VIP: snorkeling em Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, manguezais, piscina natural, almoço e bebidas ilimitadas. Todos os dias.",
+      "it": "Saona VIP: snorkeling a Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, mangrovie, piscina naturale, pranzo e bevande illimitate. Tutti i giorni.",
+      "de": "Saona VIP: Schnorcheln in Catuano, Canto de la Playa, Mano Juan, El Toro, Abanico, Mangroven, Naturpool, Mittagessen und Getränke unbegrenzt. Täglich."
     },
     "Ver foto completa de Isla Saona": {
       "en": "Enlarge Saona Island photo",
@@ -7252,12 +7245,12 @@
       "it": "Quanto costa e quando parte Saona VIP?",
       "de": "Was kostet Saona VIP und wann findet sie statt?"
     },
-    "Desde US$105 por adulto, US$70 de 4 a 8 años y gratis de 0 a 3. Lunes, miércoles y viernes.": {
-      "en": "From US$105 per adult, US$70 for ages 4–8 and free for ages 0–3. Mondays, Wednesdays and Fridays.",
-      "fr": "À partir de 105 US$ par adulte, 70 US$ de 4 à 8 ans et gratuit de 0 à 3 ans. Lundi, mercredi et vendredi.",
-      "pt": "Desde US$105 por adulto, US$70 dos 4 aos 8 e grátis dos 0 aos 3. Segunda, quarta e sexta-feira.",
-      "it": "Da US$105 per adulto, US$70 da 4 a 8 anni e gratis da 0 a 3. Lunedì, mercoledì e venerdì.",
-      "de": "Ab 105 US$ pro Erwachsenem, 70 US$ von 4 bis 8 und frei von 0 bis 3. Montag, Mittwoch und Freitag."
+    "Desde US$105 por adulto, US$70 de 4 a 8 años y gratis de 0 a 3. Sale todos los días.": {
+      "en": "From US$105 per adult, US$70 for ages 4–8 and free for ages 0–3. Runs every day.",
+      "fr": "À partir de 105 US$ par adulte, 70 US$ de 4 à 8 ans et gratuit de 0 à 3 ans. Départ tous les jours.",
+      "pt": "Desde US$105 por adulto, US$70 dos 4 aos 8 e grátis dos 0 aos 3. Sai todos os dias.",
+      "it": "Da US$105 per adulto, US$70 da 4 a 8 anni e gratis da 0 a 3. Parte tutti i giorni.",
+      "de": "Ab 105 US$ pro Erwachsenem, 70 US$ von 4 bis 8 und frei von 0 bis 3. Fährt täglich."
     },
     "¿Cuánto cuesta Isla Catalina y cuándo sale?": {
       "en": "How much is Catalina Island and when does it leave?",
@@ -9548,12 +9541,12 @@
       "it": "Cosa fare a Punta Cana di domenica?",
       "de": "Was kann man sonntags in Punta Cana machen?"
     },
-    "Los domingos puedes ir a Isla Saona, a Santo Domingo, al buggy o a los delfines. Samaná sale de lunes a sábado; Catalina, de lunes a viernes; e Isla Saona VIP, los lunes, miércoles y viernes.": {
-      "en": "On Sundays you can go to Saona Island, Santo Domingo, the buggy tour or the dolphins. Samaná runs Monday to Saturday; Catalina, Monday to Friday; and Saona VIP, on Mondays, Wednesdays and Fridays.",
-      "fr": "Le dimanche, vous pouvez aller à l’île de Saona, à Saint-Domingue, faire du buggy ou voir les dauphins. Samaná part du lundi au samedi ; Catalina, du lundi au vendredi ; et Saona VIP, les lundis, mercredis et vendredis.",
-      "pt": "Aos domingos você pode ir à Ilha Saona, a Santo Domingo, ao buggy ou aos golfinhos. Samaná sai de segunda a sábado; Catalina, de segunda a sexta; e Saona VIP, às segundas, quartas e sextas.",
-      "it": "La domenica puoi andare a Isola Saona, a Santo Domingo, in buggy o dai delfini. Samaná parte dal lunedì al sabato; Catalina, dal lunedì al venerdì; e Saona VIP, il lunedì, mercoledì e venerdì.",
-      "de": "Sonntags können Sie zur Insel Saona, nach Santo Domingo, auf Buggytour oder zu den Delfinen. Samaná findet montags bis samstags statt, Catalina montags bis freitags und Saona VIP montags, mittwochs und freitags."
+    "Los domingos puedes ir a Isla Saona, clásica o VIP, a Santo Domingo, al buggy o a los delfines. Samaná sale de lunes a sábado y Catalina, de lunes a viernes.": {
+      "en": "On Sundays you can go to Saona Island, classic or VIP, Santo Domingo, the buggy tour or the dolphins. Samaná runs Monday to Saturday and Catalina, Monday to Friday.",
+      "fr": "Le dimanche, vous pouvez aller à l’île de Saona, en version classique ou VIP, à Saint-Domingue, faire du buggy ou voir les dauphins. Samaná part du lundi au samedi et Catalina, du lundi au vendredi.",
+      "pt": "Aos domingos você pode ir à Ilha Saona, clássica ou VIP, a Santo Domingo, ao buggy ou aos golfinhos. Samaná sai de segunda a sábado e Catalina, de segunda a sexta.",
+      "it": "La domenica puoi andare a Isola Saona, classica o VIP, a Santo Domingo, in buggy o dai delfini. Samaná parte dal lunedì al sabato e Catalina, dal lunedì al venerdì.",
+      "de": "Sonntags können Sie zur Insel Saona, klassisch oder VIP, nach Santo Domingo, auf Buggytour oder zu den Delfinen. Samaná findet montags bis samstags statt, Catalina montags bis freitags."
     },
     "¿Hay excursiones el 25 de diciembre y el 1 de enero?": {
       "en": "Are there excursions on 25 December and 1 January?",
@@ -10990,12 +10983,12 @@
       "it": "La classica costa da US$65 per adulto, parte tutti i giorni e unisce navigazione, piscina naturale, spiaggia e pranzo.",
       "de": "Die klassische Tour kostet ab 65 US$ pro Erwachsenem, findet täglich statt und verbindet Bootsfahrt, Naturpool, Strand und Mittagessen."
     },
-    "Isla Saona VIP cuesta desde US$105 por adulto, sale lunes, miércoles y viernes y añade snorkeling, el pueblo de Mano Juan y los manglares.": {
-      "en": "Saona VIP costs from US$105 per adult, runs on Mondays, Wednesdays and Fridays and adds snorkeling, the village of Mano Juan and the mangroves.",
-      "fr": "Saona VIP coûte à partir de 105 US$ par adulte, part les lundis, mercredis et vendredis et ajoute le snorkeling, le village de Mano Juan et les mangroves.",
-      "pt": "Saona VIP custa a partir de US$105 por adulto, sai às segundas, quartas e sextas e acrescenta snorkeling, o povoado de Mano Juan e os manguezais.",
-      "it": "Saona VIP costa da US$105 per adulto, parte il lunedì, mercoledì e venerdì e aggiunge snorkeling, il villaggio di Mano Juan e le mangrovie.",
-      "de": "Saona VIP kostet ab 105 US$ pro Erwachsenem, fährt montags, mittwochs und freitags und bietet zusätzlich Schnorcheln, das Dorf Mano Juan und die Mangroven."
+    "Isla Saona VIP cuesta desde US$105 por adulto, sale todos los días y añade snorkeling, el pueblo de Mano Juan y los manglares.": {
+      "en": "Saona VIP costs from US$105 per adult, runs every day and adds snorkeling, the village of Mano Juan and the mangroves.",
+      "fr": "Saona VIP coûte à partir de 105 US$ par adulte, part tous les jours et ajoute le snorkeling, le village de Mano Juan et les mangroves.",
+      "pt": "Saona VIP custa a partir de US$105 por adulto, sai todos os dias e acrescenta snorkeling, o povoado de Mano Juan e os manguezais.",
+      "it": "Saona VIP costa da US$105 per adulto, parte tutti i giorni e aggiunge snorkeling, il villaggio di Mano Juan e le mangrovie.",
+      "de": "Saona VIP kostet ab 105 US$ pro Erwachsenem, fährt täglich und bietet zusätzlich Schnorcheln, das Dorf Mano Juan und die Mangroven."
     },
     "La privada parte de US$1,050 por una lancha para un grupo de 2 a 4 personas; tú decides los horarios y el tiempo en cada parada.": {
       "en": "A private trip starts at US$1,050 for a speedboat for a group of 2 to 4; you decide the times and how long to stay at each stop.",
@@ -11438,12 +11431,12 @@
       "it": "C’è un’escursione all’Isola Saona la domenica?",
       "de": "Gibt es sonntags einen Ausflug zur Isla Saona?"
     },
-    "Sí, la clásica sale todos los días. La VIP solo sale lunes, miércoles y viernes.": {
-      "en": "Yes, the classic tour runs every day. The VIP tour only runs on Mondays, Wednesdays and Fridays.",
-      "fr": "Oui, la classique part tous les jours. La VIP ne part que les lundis, mercredis et vendredis.",
-      "pt": "Sim, o clássico sai todos os dias. O VIP só sai às segundas, quartas e sextas.",
-      "it": "Sì, la classica parte tutti i giorni. La VIP parte solo il lunedì, mercoledì e venerdì.",
-      "de": "Ja, die klassische Tour fährt täglich. Die VIP-Tour fährt nur montags, mittwochs und freitags."
+    "Sí, la clásica y la VIP salen todos los días.": {
+      "en": "Yes, both the classic and the VIP tours run every day.",
+      "fr": "Oui, la classique et la VIP partent tous les jours.",
+      "pt": "Sim, o clássico e o VIP saem todos os dias.",
+      "it": "Sì, la classica e la VIP partono tutti i giorni.",
+      "de": "Ja, die klassische Tour und die VIP-Tour fahren täglich."
     },
     ". Y si no sabes desde dónde sales, mira": {
       "en": ". And if you are not sure where you depart from, see",
@@ -15738,13 +15731,6 @@
       "it": "US$105 per adulto e US$70 da 4 a 8 anni. Da 0 a 3 anni non pagano.",
       "de": "US$105 pro Erwachsenem und US$70 von 4 bis 8 Jahren. Kinder von 0 bis 3 Jahren zahlen nichts."
     },
-    "Salimos los lunes, miércoles y viernes.": {
-      "en": "We leave on Mondays, Wednesdays and Fridays.",
-      "fr": "Départs les lundis, mercredis et vendredis.",
-      "pt": "Saímos às segundas, quartas e sextas.",
-      "it": "Partiamo il lunedì, il mercoledì e il venerdì.",
-      "de": "Abfahrt montags, mittwochs und freitags."
-    },
     "Isla Saona VIP desde Bayahíbe: 4 playas, snorkeling, Mano Juan, almuerzo y bebidas ilimitadas. Taxi de tu hotel al muelle, o llega por tu cuenta. Desde US$105 por adulto.": {
       "en": "Saona Island VIP from Bayahíbe: 4 beaches, snorkeling, Mano Juan, lunch and unlimited drinks. Taxi from your hotel to the dock, or get there on your own. From US$105 per adult.",
       "fr": "Île Saona VIP depuis Bayahíbe : 4 plages, snorkeling, Mano Juan, déjeuner et boissons à volonté. Taxi de votre hôtel au quai, ou venez par vos propres moyens. Dès US$105 par adulte.",
@@ -18385,13 +18371,6 @@
       "pt": "Catalina sai de segunda a sexta. Escolha outro dia.",
       "it": "Catalina parte da lunedì a venerdì. Scegli un altro giorno.",
       "de": "Catalina fährt Montag bis Freitag. Anderen Tag wählen."
-    },
-    "Isla Saona VIP sale lunes, miércoles y viernes. Elige otro día.": {
-      "en": "Saona VIP departs Monday, Wednesday and Friday. Choose another day.",
-      "fr": "Saona VIP part lundi, mercredi et vendredi. Choisissez un autre jour.",
-      "pt": "Saona VIP sai segunda, quarta e sexta. Escolha outro dia.",
-      "it": "Saona VIP parte lunedì, mercoledì e venerdì. Scegli un altro giorno.",
-      "de": "Saona VIP fährt Montag, Mittwoch und Freitag. Anderen Tag wählen."
     },
     "Samaná no tiene salidas los domingos. Elige otro día.": {
       "en": "Samaná has no Sunday departures. Choose another day.",

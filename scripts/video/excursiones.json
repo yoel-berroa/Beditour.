@@ -121,25 +121,25 @@
  "ruta":"/saona-vip-4-playas",
  "tags":"#IslaSaona #SaonaVIP #ManoJuan #RepublicaDominicana",
  "es":{
-  "verifica":["Lunes, miércoles y viernes", "snorkeling en Catuano"],
-  "caption":"Cuatro playas en un día 🏝️ Saona VIP: snorkel en Catuano, Mano Juan y su santuario de tortugas, manglares y piscina natural. Lunes, miércoles y viernes.",
+  "verifica":["Todos los días", "snorkeling en Catuano"],
+  "caption":"Cuatro playas en un día 🏝️ Saona VIP: snorkel en Catuano, Mano Juan y su santuario de tortugas, manglares y piscina natural. Todos los días.",
   "escenas":[
    {"escena": "inicio", "titulo": "¿Qué tiene Saona VIP?", "voz": "¡Hola! ¿Qué tiene de diferente Saona VIP? Te lo cuento."},
    {"escena": "arrecife", "titulo": "Snorkel en Catuano", "voz": "Empezamos con snorkel en Catuano."},
    {"escena": "playa", "titulo": "Mano Juan", "texto": "Y su santuario de tortugas", "voz": "Visitas Mano Juan, el pueblo de la isla, y su santuario de tortugas. Con almuerzo y bebidas ilimitadas."},
    {"escena": "playa", "mesa": false, "titulo": "Más playas", "texto": "El Toro y Abanico", "voz": "Luego seguimos a Playa El Toro y a Playa Abanico. ¡Son cuatro playas en un día!"},
    {"escena": "piscina", "titulo": "Piscina natural", "texto": "Y paseo por los manglares", "voz": "Y antes de volver, pasamos por los manglares y nos bañamos en la piscina natural."},
-   {"escena": "cierre", "titulo": "Lunes, miércoles y viernes", "precio": "Reserva hoy", "voz": "Te recogemos en tu hotel y pasas el día completo en el mar. Sale los lunes, miércoles y viernes. Reserva en Beditours.com."}]},
+   {"escena": "cierre", "titulo": "Todos los días", "precio": "Reserva hoy", "voz": "Te recogemos en tu hotel y pasas el día completo en el mar. Sale todos los días. Reserva en Beditours.com."}]},
  "en":{
   "verifica":[],
-  "caption":"Four beaches in one day 🏝️ Saona VIP: snorkeling at Catuano, Mano Juan and its turtle sanctuary, mangroves and the natural pool. Mondays, Wednesdays and Fridays.",
+  "caption":"Four beaches in one day 🏝️ Saona VIP: snorkeling at Catuano, Mano Juan and its turtle sanctuary, mangroves and the natural pool. Every day.",
   "escenas":[
    {"escena": "inicio", "titulo": "What is Saona VIP?", "voz": "Hi! What makes Saona VIP different? Let me tell you."},
    {"escena": "arrecife", "titulo": "Snorkeling at Catuano", "voz": "We start with snorkeling at Catuano."},
    {"escena": "playa", "titulo": "Mano Juan", "texto": "And its turtle sanctuary", "voz": "You visit Mano Juan, the island's village, and its turtle sanctuary. Lunch and unlimited drinks are included."},
    {"escena": "playa", "mesa": false, "titulo": "More beaches", "texto": "El Toro and Abanico", "voz": "Then we go on to El Toro and Abanico. That is four beaches in one day!"},
    {"escena": "piscina", "titulo": "Natural pool", "texto": "And a ride by the mangroves", "voz": "Before heading back, we pass the mangroves and swim in the natural pool."},
-   {"escena": "cierre", "titulo": "Mon, Wed and Fri", "precio": "Book today", "voz": "We pick you up at your hotel, and you spend the whole day at sea. It runs on Mondays, Wednesdays and Fridays. Book at Beditours.com."}]}},
+   {"escena": "cierre", "titulo": "Every day", "precio": "Book today", "voz": "We pick you up at your hotel, and you spend the whole day at sea. It runs every day. Book at Beditours.com."}]}},
 "ciudad":{
  "tour":"Santo Domingo",
  "ruta":"/santo-domingo",
