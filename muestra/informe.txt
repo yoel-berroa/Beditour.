@@ -1,5 +1,5 @@
 Estilo: liquido
-Claridad de la voz: 1.0
-DICE: ¿Te bañarías en medio del mar? ¡Hola! Soy Bedi, la cotorra. En Isla Saona, sí puedes. Navegamos por el mar Caribe, y paramos en la piscina natural. ¿No sabes nadar? Tranquilo. Hay chalecos para todos. ¿Con quién irías? Mándale este video, y reserva en Beditúrs punto com.
-SE OYE: Te bañarías en medio del mar. ¡Hola! Soy Bedi, la Cotorra, en Islas Saona, si puedes. Navegamos por el mar Caribe y paramos en la piscina natural. No sabes nada. Tranquilo, hay chalecos para todos. ¿Con quién irías? Mándale este vídeo y reserva en Beditours.com.
-salida/muestra-es-20261231-1739.mp4 11.7 MB 24.7 s
+Claridad de la voz: 0.99
+DICE: ¿Te bañarías en medio del mar? ¡Hola! Soy Bedi, la cotorra. En Isla Saona, sí puedes. Navegamos por el mar Caribe y paramos en la piscina natural. ¿No sabes nadar? Tranquilo, hay chalecos para todos. ¿Con quién irías? Mándale este video y reserva en Beditúrs punto com.
+SE OYE: Te bañarías en medio del mar. Hola, soy Bedi La Cotorra en Islas Saonas y Puedes. Navegamos por el mar Careybe y paramos en la piscina natural. No sabes nadar, tranquilo hay chalecos para todos. Con quién irías, mándale este vídeo y reserva en Beditours.com.
+salida/muestra-es-20261231-1801.mp4 9.0 MB 18.0 s
