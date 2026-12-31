@@ -3,6 +3,7 @@
 - 30-dic-2026: al escribir el hotel en el teléfono, la lista ya no tapa el aviso de otra salida, «Continuar» no tapa su botón y no sale el aviso de taxi que lo contradecía.
 - 30-dic-2026: WhatsApp y correo: quien va por su cuenta (muelle, Los Tres Ojos, parque u otro) ya no lee «hora de recogida desde tu hotel», sino su punto de encuentro, en seis idiomas.
 - 30-dic-2026: jet ski, zonas sin recogida (Cap Cana y Cabeza de Toro): ya no se indica la estación Sunix; el punto y la hora de encuentro se confirman por WhatsApp.
+- 2026-12-31: videos en inglés — 12 de 18 hechos y enviados a Yoel para aprobar (sin subir); título del catamarán acortado.
 - 2026-12-31: guiones en inglés de los 18 videos que faltaban (traducidos de los de español, en_textos.json); sin publicar, falta revisar voz y aprobación de Yoel.
 - 2026-12-31: Santo Domingo en inglés en YouTube y en su página; los 7 videos en inglés restantes pasan al 1-ene 1:35 (tope de 8 cada 24 h).
 - 2026-12-31: subidos a YouTube y puestos en su página 7 videos en español (jet ski, Samaná desde Bayahíbe, Santo Domingo ×2, buggy, lancha y barco).
