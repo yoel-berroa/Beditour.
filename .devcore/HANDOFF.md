@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T22:10:14-04:00
+- Fecha: 2026-12-30T22:20:55-04:00
 - Rama: main
-- Último commit base verificado: `d46ae2f9fee8ee8ab450f0c4b5cd1e2dffb58875` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `00d0e1c0f4d82603675b4b54d60ccc0589c6ed94` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: puestas al día las pruebas internas atrasadas (diseño por pasos, pregunta de zona, guía nueva de barco) y el buscador interno vuelve a contestar qué días sale Catalina. No cambia la web.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, scripts/indice.py, tests/botones.py, tests/control-browser.py, tests/guias_precios.py, tests/parque.py, tests/plano.py, tests/visitas.py
+- Archivos modificados: .devcore/CHANGELOG.md, _headers
 - Avances anteriores: corregidas dos pruebas internas atrasadas (hora «am» en los avisos de privadas; enlaces del panel de contenido sin depender de la excursión del día). No cambia… | dos cambios de la base de datos tenían el mismo número; el del aviso de pago aprobado pasa a 20261230044900, en el orden en que se aplicó. No toca la base publ… | el botón «Reservas y clics» del bot cuenta a todos los visitantes (recuento anónimo) y todas las reservas, no solo a quien aceptaba la medición.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.

@@ -1,3 +1,7 @@
+# Seguridad: ninguna página se puede meter dentro de otra web ni se adivina el tipo de archivo.
+/*
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: frame-ancestors 'self'
 # Velocidad: el teléfono guarda fotos y programas y no los vuelve a pedir en cada página. Los programas llevan ?v= y cambian de dirección al actualizarse.
 /assets/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
@@ -10,143 +14,183 @@
   Cache-Control: public, max-age=2592000
 /admin-reservas
   X-Frame-Options: DENY
+  ! X-Content-Type-Options
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
 /admin-reservas.html
   X-Frame-Options: DENY
+  ! X-Content-Type-Options
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
 /confirmar
   X-Frame-Options: DENY
+  ! X-Content-Type-Options
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
 /confirmar.html
   X-Frame-Options: DENY
+  ! X-Content-Type-Options
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
 /foto
   X-Frame-Options: DENY
+  ! X-Content-Type-Options
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
 /foto.html
   X-Frame-Options: DENY
+  ! X-Content-Type-Options
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
 /verificar
   X-Frame-Options: DENY
+  ! X-Content-Type-Options
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
 /verificar.html
   X-Frame-Options: DENY
+  ! X-Content-Type-Options
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
 /pago
   X-Frame-Options: DENY
+  ! X-Content-Type-Options
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
 /pago.html
   X-Frame-Options: DENY
+  ! X-Content-Type-Options
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
 # bt-i18n-payment:start
 /en/pago
   X-Frame-Options: DENY
+  ! X-Content-Type-Options
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
 /en/pago.html
   X-Frame-Options: DENY
+  ! X-Content-Type-Options
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
 /fr/pago
   X-Frame-Options: DENY
+  ! X-Content-Type-Options
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
 /fr/pago.html
   X-Frame-Options: DENY
+  ! X-Content-Type-Options
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
 /pt/pago
   X-Frame-Options: DENY
+  ! X-Content-Type-Options
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
 /pt/pago.html
   X-Frame-Options: DENY
+  ! X-Content-Type-Options
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
 /it/pago
   X-Frame-Options: DENY
+  ! X-Content-Type-Options
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
 /it/pago.html
   X-Frame-Options: DENY
+  ! X-Content-Type-Options
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
 /de/pago
   X-Frame-Options: DENY
+  ! X-Content-Type-Options
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
 /de/pago.html
   X-Frame-Options: DENY
+  ! X-Content-Type-Options
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Security-Policy
   Content-Security-Policy: frame-ancestors 'none'
   Cache-Control: no-store
 # bt-i18n-payment:end
