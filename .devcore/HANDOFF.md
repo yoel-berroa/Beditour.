@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-31T00:33:00-04:00
+- Fecha: 2026-12-31T00:49:44-04:00
 - Rama: main
-- Último commit base verificado: `18c6e3c81de94969376aec86d3ca5ce8f5f86df8` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: corregido por el propietario: en zonas sin recogida (Cabeza de Toro, Cap Cana) hay un punto de encuentro donde el cliente se reúne con nosotros y se sigue juntos; no se dice «llegas por tu cuenta». Jet ski, aviso de Cap Cana (6 idiomas) y guion del video.
+- Último commit base verificado: `269258fec829cf137e12150d846a1f26507a8fcc` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: el propietario aprobó el video nuevo del jet ski en español; queda en la cola de subida de esta madrugada.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, de/isla-catalina-desde-bayahibe.html, de/isla-catalina-desde-santo-domingo.html, de/isla-catalina.html, de/isla-saona-desde-bayahibe.html, de/isla-saona-desde-santo-domingo.html, de/isla-saona.html, de/jet-ski-punta-cana.html, de/samana-desde-bayahibe.html, de/samana.html, de/santo-domingo-desde-bayahibe.html, de/santo-domingo.html, de/saona-vip-4-playas.html, de/saona-vip-desde-bayahibe.html, de/saona-vip-desde-santo-domingo.html, … y 73 más
-- Avances anteriores: video del jet ski en español rehecho con la frase del punto de encuentro (WhatsApp); pendiente de aprobación, sin subir. | Revisión de coherencia (aprobada por el propietario): la pregunta de recogida del jet ski dice que en zonas sin recogida el punto y la hora llegan por WhatsApp… | SEO (aprobado por el propietario): el inicio une Beditours con la ficha de Google «Bedi Tour», sus redes y su teléfono en los datos estructurados; los títulos…
+- Archivos modificados: .devcore/CHANGELOG.md, scripts/salidas/videos-rutas.json, scripts/video/explicativos/PENDIENTES.md
+- Avances anteriores: corregido por el propietario: en zonas sin recogida (Cabeza de Toro, Cap Cana) hay un punto de encuentro donde el cliente se reúne con nosotros y se sigue junt… | video del jet ski en español rehecho con la frase del punto de encuentro (WhatsApp); pendiente de aprobación, sin subir. | Revisión de coherencia (aprobada por el propietario): la pregunta de recogida del jet ski dice que en zonas sin recogida el punto y la hora llegan por WhatsApp…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
