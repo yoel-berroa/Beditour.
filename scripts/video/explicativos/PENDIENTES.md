@@ -11,21 +11,21 @@ Orden del propietario, 28-dic-2026: crear los de todas las excursiones que falta
    - [x] Bayahíbe · `isla-catalina-desde-bayahibe` — hecho, en la rama `videos-youtube` (`Isla-Catalina-desde-Bayahibe.mp4`), clave `catalina-bayahibe-es`; subido el 30-dic y en su página: https://www.youtube.com/watch?v=OmHmPSpGjFo
    - [x] Santo Domingo · `isla-catalina-desde-santo-domingo` — hecho, en la rama `videos-youtube` (`Isla-Catalina-desde-Santo-Domingo.mp4`), clave `catalina-santo-domingo-es`; subido el 30-dic y en su página: https://www.youtube.com/watch?v=dCR2tw_urS4
 3. Santo Domingo
-   - [ ] Punta Cana · `santo-domingo` — hecho, en la rama `videos-youtube` (`Santo-Domingo-desde-Punta-Cana.mp4`), clave `ciudad-punta-cana-es`; aprobado por el propietario el 28-dic; subida programada
+   - [x] Punta Cana · `santo-domingo` — en YouTube y en su página (31-dic), `AjW_PqTBKvw`
    - [ ] Punta Cana, en inglés · `en/santo-domingo` — hecho y aprobado el 29-dic; clave `ciudad-punta-cana-en`; subida programada para el 1-ene. Al subirlo: `id` y `subido` en `scripts/i18n/videos.json` (página `santo-domingo`) y `python3 scripts/i18n/build.py`
-   - [ ] Bayahíbe · `santo-domingo-desde-bayahibe` — hecho, en la rama `videos-youtube` (`Santo-Domingo-desde-Bayahibe.mp4`), clave `ciudad-bayahibe-es`; aprobado por el propietario el 28-dic; subida programada
+   - [x] Bayahíbe · `santo-domingo-desde-bayahibe` — en YouTube y en su página (31-dic), `7caluKi0GSA`
 4. Samaná (explicar qué cambia en temporada de ballenas, con lo que diga su ficha)
    - [x] Punta Cana · `samana` — hecho, en la rama `videos-youtube` (`Samana-desde-Punta-Cana.mp4`), clave `samana-punta-cana-es`; subido el 30-dic y en su página: https://www.youtube.com/watch?v=fL0Lvv6XD_8
    - [ ] Punta Cana, en inglés · `en/samana` — hecho el 29-dic (`Samana-from-Punta-Cana.mp4` en la rama `videos-youtube`), clave `samana-punta-cana-en`; aprobado por el propietario el 29-dic; subida programada para el 1-ene
-   - [ ] Bayahíbe · `samana-desde-bayahibe` — hecho, en la rama `videos-youtube` (`Samana-desde-Bayahibe.mp4`), clave `samana-bayahibe-es`; aprobado por el propietario el 28-dic; subida programada
+   - [x] Bayahíbe · `samana-desde-bayahibe` — en YouTube y en su página (31-dic), `iZ3hyggAFR8`
 5. Buggy a Playa Macao
-   - [ ] Punta Cana · `buggy` — hecho, en la rama `videos-youtube` (`Buggy-Playa-Macao.mp4`), clave `macao-es`; aprobado por el propietario el 28-dic; subida programada
+   - [x] Punta Cana · `buggy` — en YouTube y en su página (31-dic), `metyXy0_Nj4`
 6. Jet ski
-   - [ ] Punta Cana · `jet-ski-punta-cana` — hecho, en la rama `videos-youtube` (`Jet-ski-desde-Punta-Cana.mp4`), clave `jetski-es`; APROBADO por el propietario (31-dic, 00:49, versión nueva de 2:29): fila en `listo`; subir con la tanda del 31 y ponerlo en su página.
+   - [x] Punta Cana · `jet-ski-punta-cana` — en YouTube y en su página (31-dic), `msQIACLVBrk`
 7. Lancha privada (Saona o Catalina)
-   - [ ] Embarque en Bayahíbe · `lancha-privada` — hecho, en la rama `videos-youtube` (`Lancha-privada-Saona-o-Catalina.mp4`), clave `lancha-es`; aprobado por el propietario el 28-dic; subida programada
+   - [x] Embarque en Bayahíbe · `lancha-privada` — en YouTube y en su página (31-dic), `ApWAEGDFKj0`
 8. Barco privado (Saona o Catalina)
-   - [ ] Embarque en Bayahíbe · `barco-privado` — hecho, en la rama `videos-youtube` (`Barco-privado-Saona-o-Catalina.mp4`), clave `barco-es`; aprobado por el propietario el 28-dic; subida programada
+   - [x] Embarque en Bayahíbe · `barco-privado` — en YouTube y en su página (31-dic), `gQzcpBjSP9s`
 
 ## En inglés, tanda 1 (30-dic): aprobados por el propietario el 30-dic; en la lista de YouTube, subida programada para el 1-ene
 En la rama `videos-youtube` (mp4, jpg, webp y srt con el mismo nombre):
