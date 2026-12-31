@@ -1,6 +1,6 @@
 """Versión en inglés de un guion aprobado en español: mismas escenas, fotos y orden; solo cambian los textos.
 Si el español cambia una frase sin traducción aquí, falla en vez de publicar algo distinto."""
-import copy,importlib,os
+import copy,importlib,json,os
 T={
 "Saona VIP: 4 playas en un día": "Saona VIP: 4 beaches in one day",
 "Desde Punta Cana": "Leaving from Punta Cana",
@@ -304,6 +304,9 @@ T={
 "Catalina": "Catalina"
 }
 ROTULOS={"Piscina natural": "Natural pool", "Isla Saona": "Saona Island", "Isla Catalina": "Catalina Island", "Por carretera": "By road", "Por mar": "By sea", "Mapa ilustrativo": "Illustrative map", "Dibujo ilustrativo": "Illustrative drawing", "PASO ": "STEP ", "Manglares": "Mangroves", "Muelle": "Dock", "Tu hotel": "Your hotel", "En taxi": "By taxi", "Entrada": "City entrance", "Cruce de Benerito": "Benerito junction", "Faro a Colón": "Columbus Lighthouse", "Palacio Nacional": "National Palace", "Zona Colonial": "Colonial Zone", "Rancho": "Ranch", "Playa Macao": "Macao Beach", "Muelle de Cañitas": "Cañitas dock", "Arrecifes": "Reefs", "Ballenas": "Whales", "Cayo de los Pájaros": "Bird Cay", "Río Catalina": "Catalina River", "1 hora aprox.": "About 1 hour", "2 horas aprox.": "About 2 hours", "1 h 20 min aprox.": "About 1 h 20 min", "20 minutos aprox.": "About 20 minutes", "15 a 20 minutos": "15 to 20 minutes", "10 min aprox.": "About 10 min", "10 minutos aprox. en taxi": "About 10 minutes by taxi", "1 hora aprox. por carretera": "About 1 hour by road", "2 horas aprox. por carretera": "About 2 hours by road", "La hora varía según tu hotel": "The time varies by hotel", "Transporte incluido": "Transport included", "Taxi de ida y vuelta": "Round-trip taxi", "Excursiones en República Dominicana": "Excursions in the Dominican Republic", "¡Te espero en Saona!": "See you on Saona!", "Salimos todos los días": "We go every day", "¿Y si cambias de planes?": "What if your plans change?", "¿Y si hace mal tiempo?": "What if the weather is bad?", "Si estás embarazada": "If you are pregnant", "Avisa 24 horas antes": "Tell us 24 hours before", "Otra fecha o tu dinero": "New date or your money back", "Por tu seguridad": "For your safety", "Embarque": "Boarding", "en catamarán": "catamaran", "en motomarán": "motor catamaran"}
+# Los demás guiones (31-dic): frases y rótulos.
+T.update(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'en_textos.json'),encoding='utf-8')))
+ROTULOS.update({"Almuerzo": "Lunch", "Catamarán": "Catamaran", "Desde 3 horas y media": "From 3 and a half hours", "El laberinto": "The maze", "Mayor de 18 y con licencia": "Over 18 with a license", "No apto": "Not suitable", "Parque": "Park", "Piscina con cascada": "Waterfall pool", "Primer o segundo turno": "First or second time slot", "Pueblo": "Village", "Puente colgante": "Suspension bridge", "Ruta de la selva y pista": "Jungle trail and track", "Ruta privada y pista": "Private trail and track", "Sacred River y Jungle River": "Sacred River and Jungle River", "Senderos del parque": "Park trails", "Sobre el cenote Blue Lagoon": "Over the Blue Lagoon Cenote", "Solo primer turno": "First time slot only", "Tu guía te explica": "Your guide explains", "Zip line + ": "Zip line + ", "buggy o Polaris": "buggy or Polaris", "ríos": "rivers", "caballo": "horseback", "¡Nos vemos en las alturas!": "See you up high!", "Antigua mina": "Old mine", "Antorchas": "Torches", "Buggy o Polaris": "Buggy or Polaris", "Caverna": "Cavern", "Chaleco salvavidas": "Life jacket", "Cortina de agua": "Water curtain", "Costa de Punta Cana": "Punta Cana coast", "Guía": "Guide", "La selva de noche": "The jungle at night", "Los dos ríos": "Both rivers", "Paseo a caballo": "Horseback ride", "Piscina": "Pool", "Pista todoterreno": "Off-road track", "Playa semivirgen": "Unspoiled beach", "Rostro de piedra": "Stone face", "Ruta de la selva": "Jungle trail", "Ruta privada": "Private trail", "Salida": "Start", "Snorkel con equipo incluido": "Snorkeling gear included", "Aleta dorsal": "Dorsal fin", "Aleta pectoral": "Pectoral fin", "Cola": "Tail", "Delfín 1": "Dolphin 1", "Delfín 2": "Dolphin 2", "El delfín, boca arriba": "The dolphin, belly up", "Empuje de pies": "Foot push", "Paseo de aleta": "Fin ride", "Pico": "Beak", "Saludo de aleta": "Fin wave", "¡A bailar!": "Let’s dance!", "¡Dos delfines por encima de ti!": "Two dolphins right over you!", "¡Salta por encima de ti!": "It leaps over you!", "¡Un beso!": "A kiss!"})
 # Nombres que la voz inglesa pronuncia mal: lo que se dice en voz alta.
 VOZ=(('Alcázar de Colón','Alcázar de Koh-lone'),('Diego Colón','Diego Koh-lone'),('Mano Juan','Mah-no Wahn'),('Playa Abanico','Playa Ah-bah-neeko'),
  ('Los Tres Ojos','Loss Trace O-hoss'),('Kayo','K.O.'))
@@ -319,8 +322,8 @@ def pasar(nombre):
   e['p']=p
   if 'h' in e:e['h']=[(t(h[0]),t(h[1])) if h else h for h in e['h']]
   if 'l' in e:e['l']=[t(x) for x in e['l']]
- V=dict(g.V)
- for k in ('pista',):V[k]=[t(x) for x in V[k]]
+ V=dict(getattr(g,'V',{}))
+ if 'pista' in V:V['pista']=[t(x) for x in V['pista']]
  for k in ('cierre','dias'):
   if V.get(k):V[k]=t(V[k])
  a=os.path.dirname(os.path.abspath(__file__))+'/escena-'
