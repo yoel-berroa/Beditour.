@@ -45,7 +45,7 @@ create or replace function public.beditour_backup_admin(p jsonb) returns jsonb l
 begin
  if not beditour_private.is_admin() then raise exception 'No autorizado' using errcode='42501';end if;
  if p->>'op'='set_key' then
-  if coalesce(p->>'public_key','') !~ '^[A-Za-z0-9+/=]{300,1200}$' then raise exception 'Clave no válida';end if;
+  if coalesce(p->>'public_key','') !~ '^[A-Za-z0-9+/=]+$' or length(p->>'public_key') not between 300 and 1200 then raise exception 'Clave no válida';end if;
   insert into beditour_private.backup_key(public_key) values(p->>'public_key') on conflict(singleton) do update set public_key=excluded.public_key,created=now();
   perform bt_notify.backup_start(true);
  elsif p->>'op'='send' then perform bt_notify.backup_start(true);
