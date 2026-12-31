@@ -2,16 +2,16 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-31T06:25:05-04:00
-- Último avance: Yoel aprobó los 18 videos en inglés; en la rama videos-youtube y en cola (listo); subida programada 2, 3 y 4 de enero (8 + 8 + 2).
+- Memoria: 2026-12-31T06:35:39-04:00
+- Último avance: guiones de los 29 videos explicativos en portugués (voz pf_dora); sin subir nada hasta que el propietario los apruebe.
 - Avances anteriores (detalle en CHANGELOG.md):
+  - 2026-12-31 · Yoel aprobó los 18 videos en inglés; en la rama videos-youtube y en cola (listo); subida programada 2, 3 y 4…
   - 2026-12-31 · videos en inglés — los 18 hechos y enviados a Yoel; falta su aprobación para subir (máx. 8 por día). Copia de…
   - 2026-12-31 · videos en inglés — 12 de 18 hechos y enviados a Yoel para aprobar (sin subir); título del catamarán acortado.
   - 2026-12-31 · guiones en inglés de los 18 videos que faltaban (traducidos de los de español, en_textos.json); sin publicar,…
   - 2026-12-31 · Santo Domingo en inglés en YouTube y en su página; los 7 videos en inglés restantes pasan al 1-ene 1:35 (tope…
   - 2026-12-31 · subidos a YouTube y puestos en su página 7 videos en español (jet ski, Samaná desde Bayahíbe, Santo Domingo ×…
-  - 2026-12-31 · el propietario aprobó el video nuevo del jet ski en español; queda en la cola de subida de esta madrugada.
-- Base Git comprobada: `785dcb20b36324b833fb3139177811fdfc8df520` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `fa115c79122479f1455fbf176944c20ca4821969` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.

@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-31T06:25:05-04:00
+- Fecha: 2026-12-31T06:35:39-04:00
 - Rama: main
-- Último commit base verificado: `785dcb20b36324b833fb3139177811fdfc8df520` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Yoel aprobó los 18 videos en inglés; en la rama videos-youtube y en cola (listo); subida programada 2, 3 y 4 de enero (8 + 8 + 2).
+- Último commit base verificado: `fa115c79122479f1455fbf176944c20ca4821969` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: guiones de los 29 videos explicativos en portugués (voz pf_dora); sin subir nada hasta que el propietario los apruebe.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md
-- Avances anteriores: videos en inglés — los 18 hechos y enviados a Yoel; falta su aprobación para subir (máx. 8 por día). Copia de trabajo en la sesión, no en la rama videos-youtub… | videos en inglés — 12 de 18 hechos y enviados a Yoel para aprobar (sin subir); título del catamarán acortado. | guiones en inglés de los 18 videos que faltaban (traducidos de los de español, en_textos.json); sin publicar, falta revisar voz y aprobación de Yoel.
+- Archivos modificados: .devcore/CHANGELOG.md, .github/workflows/explicativos.yml, scripts/video/voz.py, scripts/video/explicativos/guiones/barco_pt.py, scripts/video/explicativos/guiones/buggy_pt.py, scripts/video/explicativos/guiones/caballo_pt.py, scripts/video/explicativos/guiones/catalina_bayahibe_pt.py, scripts/video/explicativos/guiones/catalina_punta_cana_pt.py, scripts/video/explicativos/guiones/catalina_santo_domingo_pt.py, scripts/video/explicativos/guiones/catamaran_pt.py, scripts/video/explicativos/guiones/ciudad_bayahibe_pt.py, scripts/video/explicativos/guiones/ciudad_punta_cana_pt.py, scripts/video/explicativos/guiones/delfines_explorer_pt.py, scripts/video/explicativos/guiones/delfines_funtastic_pt.py, scripts/video/explicativos/guiones/delfines_royal_pt.py, … y 20 más
+- Avances anteriores: Yoel aprobó los 18 videos en inglés; en la rama videos-youtube y en cola (listo); subida programada 2, 3 y 4 de enero (8 + 8 + 2). | videos en inglés — los 18 hechos y enviados a Yoel; falta su aprobación para subir (máx. 8 por día). Copia de trabajo en la sesión, no en la rama videos-youtub… | videos en inglés — 12 de 18 hechos y enviados a Yoel para aprobar (sin subir); título del catamarán acortado.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
