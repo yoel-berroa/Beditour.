@@ -75,6 +75,8 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `opciones-pago.css` — Payment choices in regular booking forms
 - `pago.html` — Pago de tu reserva | Beditours
 - `pago.js` — Página de pago
+- `panel.css`
+- `panel.js` — Panel por secciones
 - `parque.js` — Bávaro Adventure Park
 - `paseo-a-caballo-punta-cana.html` — Paseo a caballo en Punta Cana con cenote y almuerzo | Beditours
 - `polaris-de-noche-punta-cana.html` — Polaris de noche en Punta Cana con cena y barra libre | Beditours

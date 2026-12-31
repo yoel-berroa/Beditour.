@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T23:04:25-04:00
+- Fecha: 2026-12-30T23:10:50-04:00
 - Rama: main
-- Último commit base verificado: `21f7f03051b8c09bd4c8daaf47041fdd5eb62cd1` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: puestas al día las pruebas internas atrasadas (diseño por pasos, pregunta de zona, guía nueva de barco) y el buscador interno vuelve a contestar qué días sale Catalina. No cambia la web.
+- Último commit base verificado: `0abc89498ae18beda90eef2741d75b66ab9e95ce` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: panel administrativo reorganizado en cinco secciones (Reservas, Fechas, Resumen, Marketing, Ajustes), barra inferior en el teléfono y fichas de reserva resumidas; sin cambios de datos ni permisos.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, supabase/migrations/20261231030000_beditours_copia_semanal.sql
-- Avances anteriores: corregidas dos pruebas internas atrasadas (hora «am» en los avisos de privadas; enlaces del panel de contenido sin depender de la excursión del día). No cambia… | dos cambios de la base de datos tenían el mismo número; el del aviso de pago aprobado pasa a 20261230044900, en el orden en que se aplicó. No toca la base publ… | el botón «Reservas y clics» del bot cuenta a todos los visitantes (recuento anónimo) y todas las reservas, no solo a quien aceptaba la medición.
+- Archivos modificados: .devcore/CHANGELOG.md, admin-reservas.html, tests/copia.py, tests/ui.py, panel.css, panel.js
+- Avances anteriores: puestas al día las pruebas internas atrasadas (diseño por pasos, pregunta de zona, guía nueva de barco) y el buscador interno vuelve a contestar qué días sale… | corregidas dos pruebas internas atrasadas (hora «am» en los avisos de privadas; enlaces del panel de contenido sin depender de la excursión del día). No cambia… | dos cambios de la base de datos tenían el mismo número; el del aviso de pago aprobado pasa a 20261230044900, en el orden en que se aplicó. No toca la base publ…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

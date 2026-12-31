@@ -24,7 +24,7 @@ with sync_playwright() as p:
             r.abort()
         sent.clear();q.route('**/*',red);q.goto(base+'admin-reservas.html')
         q.evaluate("session='prueba';document.getElementById('login').hidden=true;document.getElementById('dashboard').hidden=false")
-        q.click('#copias > summary')
+        q.click('#tabs [data-go=ajustes]');q.click('#copias > summary')
         expect(q.locator('#cp-estado')).to_contain_text('falta crear')
         with q.expect_download() as d:q.click('#cp-crear')
         clave=Path(d.value.path()).read_text();assert json.loads(clave)['kty']=='RSA'
