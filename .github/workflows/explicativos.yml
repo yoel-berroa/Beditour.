@@ -39,7 +39,7 @@ jobs:
         run: mkdir -p ../informe-previo && git fetch -q --depth 1 origin explicativos-voz && git archive FETCH_HEAD | tar -x -C ../informe-previo || true
       - name: Voz
         run: |
-          G=$(ls scripts/video/explicativos/guiones/*.py | sed 's#.*/##;s#\.py$##' | sort | awk 'NR%6==${{ matrix.parte }}')
+          G=$(ls scripts/video/explicativos/guiones/*.py | sed 's#.*/##;s#\.py$##' | rev | sort | rev | awk 'NR%6==${{ matrix.parte }}')
           PYTHONDONTWRITEBYTECODE=1 python scripts/video/explicativos/oir.py ../informe $G
           mv ../informe informe
       - uses: actions/upload-artifact@v4
