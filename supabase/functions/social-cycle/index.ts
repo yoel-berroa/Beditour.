@@ -145,6 +145,24 @@ async function realTests(path:string){
  try{const a=await graphWrite("/"+ig+"/media",video?{video_url:url,media_type:"REELS",caption:"BEDITOURS QA - NO PUBLICAR",share_to_feed:"false"}:{image_url:url,caption:"BEDITOURS QA - NO PUBLICAR"},token);const cid=id(a.id);if(!cid)throw Error("invalid_response");const state=await checkContainer(cid,token,20);results.push({test:"real_instagram",status:state==="finished"?"passed":state==="processing"?"pending":"failed",container_state:state,public:false})}catch(e){results.push({test:"real_instagram",status:"failed",failure:safeErr(e)})}
  return results;
 }
+async function carouselTest(route:string){
+ const token=env("META_PAGE_ACCESS_TOKEN"),fb=env("META_PAGE_ID"),ig=env("META_INSTAGRAM_ID"),results:any[]=[];
+ if(fb!==expectedFB||ig!==expectedIG)return [{test:"carrusel_ids",status:"failed"}];
+ const extras=await carouselExtras(route,"es");
+ results.push({test:"carrusel_lista",status:extras.length?"passed":"failed",fotos:extras.length+1});
+ if(!extras.length)return results;
+ const urls=[extras[0],...extras];
+ const a=await instagramCarousel(urls,"BEDITOURS QA - NO PUBLICAR",ig,token),cid=id(a?.id);
+ const state=cid?await checkContainer(cid,token,10).catch(()=>"processing"):"not_ready";
+ results.push({test:"carrusel_instagram",status:state==="finished"?"passed":"failed",container_state:state,public:false});
+ const ids=await facebookPhotos(urls,fb,token);
+ results.push({test:"carrusel_facebook_fotos",status:ids.length===urls.length?"passed":"failed",fotos:ids.length,public:false});
+ let pid:string|null=null,failure:any=null,clean=false;
+ try{pid=providerID((await graphWrite("/"+fb+"/feed",{message:"BEDITOURS QA - NO PUBLICAR",published:"false",...attached(ids)},token)).id)}catch(e){failure=safeErr(e)}
+ finally{if(pid)try{clean=(await graphWrite("/"+pid,{},token,"DELETE")).success===true}catch{}await deletePhotos(ids,token)}
+ results.push({test:"carrusel_facebook_album",status:pid&&clean?"passed":"failed",cleaned:clean,public:false,failure});
+ return results;
+}
 // Botón de reserva de Facebook. Prueba privada: publicaciones sin publicar que se leen y se borran.
 const reserveButton=(link:string)=>JSON.stringify({type:"BOOK_TRAVEL",value:{link}});
 async function buttonTests(connections:any[]){
@@ -337,6 +355,37 @@ function postLink(d:any){
  return "https://beditours.com"+d.route+"?utm_source="+d.platform+"&utm_medium=organic_social&utm_campaign=beditours_social&bt_post="+d.id;
 }
 const historia=(d:any)=>/^historia[12]$/.test(d.clase||"");
+// Carrusel (decisión del propietario, 31/12): la publicación diaria de foto lleva su tarjeta y 4 fotos más de la
+// misma excursión, ya compuestas en la web (scripts/social/carrusel.py). Sin lista para esa ruta, sale una sola.
+const CARRUSEL="https://beditours.com/assets/social/carrusel/";
+async function carouselExtras(route:unknown,language:unknown):Promise<string[]>{
+ try{
+  const r=await fetch(CARRUSEL+"lista.json",{signal:AbortSignal.timeout(8000),redirect:"error"});if(!r.ok)return [];
+  const l=(await r.json())?.[String(route)]?.[language==="en"?"en":"es"];
+  return Array.isArray(l)?l.filter((f:any)=>typeof f==="string"&&/^[a-z]{3,20}-(es|en)-[2-9]\.jpg$/.test(f)).slice(0,4).map((f:string)=>CARRUSEL+f):[];
+ }catch{return []}
+}
+const isCarousel=(d:any)=>d.clase==="foto"&&d.mime==="image/jpeg"&&d.origin==="generated_graphic";
+// Contenedor de Instagram: las fotos se preparan sin publicar y el contenedor las junta. null = publicar una sola.
+async function instagramCarousel(urls:string[],caption:string,ig:string,token:string):Promise<any>{
+ try{
+  const children:string[]=[];
+  for(const image_url of urls){
+   const cid=id((await graphWrite("/"+ig+"/media",{image_url,is_carousel_item:"true"},token)).id);
+   if(!cid||await checkContainer(cid,token,4)!=="finished")return null;
+   children.push(cid);
+  }
+  return await graphWrite("/"+ig+"/media",{media_type:"CAROUSEL",children:children.join(","),caption},token);
+ }catch{return null}
+}
+// Fotos de Facebook subidas sin publicar, para juntarlas en una sola publicación. Si una falla, se borran y sale una sola.
+async function facebookPhotos(urls:string[],fb:string,token:string):Promise<string[]>{
+ const ids:string[]=[];
+ try{for(const url of urls){const pid=id((await graphWrite("/"+fb+"/photos",{url,published:"false"},token)).id);if(!pid)throw Error("photo_id");ids.push(pid)}return ids}
+ catch{await deletePhotos(ids,token);return []}
+}
+async function deletePhotos(ids:string[],token:string){for(const pid of ids)try{await graphWrite("/"+pid,{},token,"DELETE")}catch{}}
+const attached=(ids:string[])=>Object.fromEntries(ids.map((pid,i)=>["attached_media["+i+"]",JSON.stringify({media_fbid:pid})]));
 // Facebook: tarjeta con la foto de la excursión y botón «Reservar». Las fotos subidas por el propietario se publican tal cual.
 async function publishFacebook(d:any,url:string,fb:string,token:string){
  if(historia(d)){
@@ -344,6 +393,16 @@ async function publishFacebook(d:any,url:string,fb:string,token:string){
   return graphWrite("/"+fb+"/photo_stories",{photo_id:foto},token);
  }
  const link=postLink(d),cta=link?{call_to_action:reserveButton(link)}:{};
+ // El carrusel de Facebook no admite el botón «Reservar»: el enlace va en el texto.
+ const extras=url&&isCarousel(d)?await carouselExtras(d.route,d.language):[];
+ if(extras.length){
+  const ids=await facebookPhotos([url,...extras],fb,token);
+  if(ids.length){
+   const message=!link||inCaption.test(d.caption)?d.caption:d.caption+"\n\n"+link;
+   try{return await graphWrite("/"+fb+"/feed",{message,...attached(ids)},token)}
+   catch(e){if(!(e instanceof GraphError&&e.http===400&&e.code===100))throw e;await deletePhotos(ids,token)}
+  }
+ }
  // Un rechazo claro de Meta (4xx) no publicó nada: se publica como antes, sin botón. Un fallo dudoso no se repite.
  const orPlain=async(first:()=>Promise<any>,plain:()=>Promise<any>)=>{
   if(!link)return plain();
@@ -382,7 +441,8 @@ async function publishDue(ticket:string){
     if(!d.container_id){
      const url=await originalURL(d.path);
      if(!await permit()){await save("approved");continue;}
-     const a=await graphWrite("/"+ig+"/media",historia(d)?{image_url:url,media_type:"STORIES"}:d.mime==="video/mp4"?{video_url:url,media_type:"REELS",caption:profileCaption(d)}:{image_url:url,caption:profileCaption(d)},token);
+     const extras=isCarousel(d)?await carouselExtras(d.route,d.language):[];
+     const a=(extras.length?await instagramCarousel([url,...extras],profileCaption(d),ig,token):null)||await graphWrite("/"+ig+"/media",historia(d)?{image_url:url,media_type:"STORIES"}:d.mime==="video/mp4"?{video_url:url,media_type:"REELS",caption:profileCaption(d)}:{image_url:url,caption:profileCaption(d)},token);
      const cid=id(a.id);if(!cid)throw Error("container_id");
      await save("processing",{container_id:cid});
      // Casi siempre está listo en segundos: se publica en este turno. Si no, en el siguiente, 10 minutos después.
@@ -508,7 +568,7 @@ Deno.serve(async (req:Request)=>{
   const solo=input.solo===true; // turno a su hora: publica y no se entretiene en crear
   const qaCycle=input.qa!==true&&input.renderOnly!==true&&!solo?await dueQA(ticket):null;
   const connections=(claim.probe||input.qa===true||qaCycle)?await readProbe():[];
-  const tests=input.qa===true?(Array.isArray(input.copy)?await Promise.all(input.copy.slice(0,6).map(async(x:any)=>({test:"copyable_text",status:await sendCopyable(String(x.caption||""),String(x.title||"").slice(0,200)||undefined)?"passed":"failed"}))):input.button===true?await buttonTests(connections):typeof input.real==="string"?await realTests(input.real):input.pie?await corregirPie(input.pie):Array.isArray(input.medir)?await Promise.all(input.medir.slice(0,3).filter(providerID).map(async(x:string)=>{const detalle:any[]=[];return {test:"medir",status:"passed",id:x,m:await facebookMetrics(x,env("META_PAGE_ACCESS_TOKEN"),detalle),detalle}})):input.comentarios===true?await (async()=>{const errores:any[]=[],l=await readComments(errores);return [{test:"comentarios",status:errores.length?"failed":"passed",errores,total:l.length,muestra:l.filter((x:any,i:number)=>x.n>0||i%20===0).slice(0,12)}]})():input.creativeQa===true?await creativePrivateTests(connections,input.format,input.sample===true):await privateTests(connections)):qaCycle==="legacy"?await privateTests(connections):qaCycle?await creativePrivateTests(connections,qaCycle):[];
+  const tests=input.qa===true?(Array.isArray(input.copy)?await Promise.all(input.copy.slice(0,6).map(async(x:any)=>({test:"copyable_text",status:await sendCopyable(String(x.caption||""),String(x.title||"").slice(0,200)||undefined)?"passed":"failed"}))):input.button===true?await buttonTests(connections):typeof input.carrusel==="string"?await carouselTest(input.carrusel):typeof input.real==="string"?await realTests(input.real):input.pie?await corregirPie(input.pie):Array.isArray(input.medir)?await Promise.all(input.medir.slice(0,3).filter(providerID).map(async(x:string)=>{const detalle:any[]=[];return {test:"medir",status:"passed",id:x,m:await facebookMetrics(x,env("META_PAGE_ACCESS_TOKEN"),detalle),detalle}})):input.comentarios===true?await (async()=>{const errores:any[]=[],l=await readComments(errores);return [{test:"comentarios",status:errores.length?"failed":"passed",errores,total:l.length,muestra:l.filter((x:any,i:number)=>x.n>0||i%20===0).slice(0,12)}]})():input.creativeQa===true?await creativePrivateTests(connections,input.format,input.sample===true):await privateTests(connections)):qaCycle==="legacy"?await privateTests(connections):qaCycle?await creativePrivateTests(connections,qaCycle):[];
   // Antes de crear, para liberar espacio.
   const purged=input.qa===true||solo?0:await cleanupPublished(ticket);
   let creative:any={status:"idle"};if(input.qa!==true&&!qaCycle&&!solo){try{await editorialRPC(ticket,"research");creative=await animatedVideo(ticket);if(creative.status==="idle")creative=await createNext(ticket);await collectPostInsights(ticket)}catch{creative={status:"review"}}}

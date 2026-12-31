@@ -59,8 +59,9 @@ def guarda(image, f):
             break
 
 
-def main():
-    out = Path(sys.argv[1] if len(sys.argv) > 1 else "assets/social"); out.mkdir(parents=True, exist_ok=True)
+def main(args=None):
+    args = sys.argv[1:] if args is None else args
+    out = Path(args[0] if args else "assets/social"); out.mkdir(parents=True, exist_ok=True)
     motor = (V / "motor.js").read_text().replace("c=document.getElementById('c'),x=c.getContext", "c=document.getElementById('c');let x=c.getContext")
     with sync_playwright() as w:
         b = w.chromium.launch(args=["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]); p = b.new_page()
@@ -70,7 +71,7 @@ def main():
         p.evaluate("""async f=>{window.IMG={};window.spec={escenas:[]};for(const k in f){const i=new Image();i.src='data:image/png;base64,'+f[k];await i.decode();IMG[k]=i}}""",
                    {**{"f:" + f: b64(N / "figuras" / (f + ".png")) for f in {q for _, v in ESTILO.values() for q in v.split()}}, "t:diario": b64(N / "texturas/diario.png"), "t:kraft": b64(N / "texturas/kraft.jpg")})
         for topic, items in SOURCES.items():
-            if sys.argv[2:] and topic not in sys.argv[2:]:
+            if args[1:] and topic not in args[1:]:
                 continue
             for n, (path, cx, cy) in enumerate(items, 1):
                 image = ImageOps.exif_transpose(Image.open("assets/" + path)).convert("RGB")
@@ -79,12 +80,13 @@ def main():
                 est, figs = ESTILO[topic]; figs = figs.split()
                 f = io.BytesIO(); image.save(f, "PNG"); chica = image.copy(); chica.thumbnail((540, 540)); g = io.BytesIO(); chica.filter(ImageFilter.GaussianBlur(7)).save(g, "PNG")
                 p.evaluate("""async([a,b])=>{for(const [k,v] of [['foto',a],['b:foto',b]]){const i=new Image();i.src='data:image/png;base64,'+v;await i.decode();IMG[k]=i}}""", [base64.b64encode(q.getvalue()).decode() for q in (f, g)])
-                r = p.evaluate("n=>libre('foto',n)", n)
+                r = p.evaluate("n=>libre('foto',n)", (n - 1) % 3 + 1)
                 guarda(Image.open(io.BytesIO(base64.b64decode(r))).convert("RGB"), out / f"{topic}-{n}.jpg")
                 for sufijo, vertical in (("-p", False), ("-v", True)):
-                    r = p.evaluate("([e,f,n,v])=>tarjeta(e,f,'foto',n,v)", [est, [figs[n - 1], figs[n % 3]], n, vertical])
+                    r = p.evaluate("([e,f,n,v])=>tarjeta(e,f,'foto',n,v)", [est, [figs[(n - 1) % 3], figs[n % 3]], (n - 1) % 3 + 1, vertical])
                     guarda(Image.open(io.BytesIO(base64.b64decode(r))).convert("RGB"), out / f"{topic}-{n}{sufijo}.jpg")
         b.close()
 
 
-main()
+if __name__ == "__main__":
+    main()

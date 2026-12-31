@@ -178,6 +178,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 
 ## Videos y fotos de redes
 
+- `scripts/social/carrusel.py` — Fotos 2 a 5 del carrusel de la publicación diaria
 - `scripts/social/font_atlas.py` — Genera supabase/functions/social-cycle/font-atlas.ts (DejaVu Sans, 96 px)
 - `scripts/social/music.py` — Música original de Beditours (sintetizada aquí; sin samples ni obras de terceros).
 - `scripts/social/photos.py` — Fotos para redes
