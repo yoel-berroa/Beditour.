@@ -21,7 +21,7 @@ Orden del propietario, 28-dic-2026: crear los de todas las excursiones que falta
 5. Buggy a Playa Macao
    - [ ] Punta Cana · `buggy` — hecho, en la rama `videos-youtube` (`Buggy-Playa-Macao.mp4`), clave `macao-es`; aprobado por el propietario el 28-dic; subida programada
 6. Jet ski
-   - [ ] Punta Cana · `jet-ski-punta-cana` — hecho, en la rama `videos-youtube` (`Jet-ski-desde-Punta-Cana.mp4`), clave `jetski-es`; EN ESPERA (30-dic): la frase del punto de encuentro quedó vieja; no subir hasta que el propietario decida (fila en estado `revisar`, sin enviar a YouTube)
+   - [ ] Punta Cana · `jet-ski-punta-cana` — hecho, en la rama `videos-youtube` (`Jet-ski-desde-Punta-Cana.mp4`), clave `jetski-es`; EN ESPERA: versión corregida creada el 31-dic, pendiente de que Yoel la apruebe; no subir antes.
 7. Lancha privada (Saona o Catalina)
    - [ ] Embarque en Bayahíbe · `lancha-privada` — hecho, en la rama `videos-youtube` (`Lancha-privada-Saona-o-Catalina.mp4`), clave `lancha-es`; aprobado por el propietario el 28-dic; subida programada
 8. Barco privado (Saona o Catalina)

@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T23:52:35-04:00
+- Fecha: 2026-12-31T00:23:15-04:00
 - Rama: main
-- Último commit base verificado: `349437d28cbdeff3f8688923e34a62dc749e1785` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Revisión de coherencia (aprobada por el propietario): la pregunta de recogida del jet ski dice que en zonas sin recogida el punto y la hora llegan por WhatsApp; video jetski-es en espera antes de subirse.
+- Último commit base verificado: `01fa9984dcc92937ac381104b84875c4d8768873` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: video del jet ski en español rehecho con la frase del punto de encuentro (WhatsApp); pendiente de aprobación, sin subir.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, de/delfines-explorer-punta-cana.html, de/jet-ski-punta-cana.html, de/zip-line-punta-cana.html, en/delfines-explorer-punta-cana.html, en/jet-ski-punta-cana.html, en/polaris-punta-cana.html, fr/jet-ski-punta-cana.html, it/jet-ski-punta-cana.html, it/saona-vip-4-playas.html, jet-ski-punta-cana.html, pt/jet-ski-punta-cana.html, pt/polaris-punta-cana.html, scripts/i18n/translations.json, scripts/video/explicativos/PENDIENTES.md
-- Avances anteriores: SEO (aprobado por el propietario): el inicio une Beditours con la ficha de Google «Bedi Tour», sus redes y su teléfono en los datos estructurados; los títulos… | rama main protegida en GitHub contra borrado y sobrescritura forzada (regla «Proteger main»). | borradas de Supabase tres funciones de prueba sin uso (qa-fotos, gsc-check, paypal-sandbox-check).
+- Archivos modificados: .devcore/CHANGELOG.md, scripts/video/explicativos/PENDIENTES.md
+- Avances anteriores: Revisión de coherencia (aprobada por el propietario): la pregunta de recogida del jet ski dice que en zonas sin recogida el punto y la hora llegan por WhatsApp… | SEO (aprobado por el propietario): el inicio une Beditours con la ficha de Google «Bedi Tour», sus redes y su teléfono en los datos estructurados; los títulos… | rama main protegida en GitHub contra borrado y sobrescritura forzada (regla «Proteger main»).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
