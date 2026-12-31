@@ -53,6 +53,7 @@ def muestra(foto,tema):
  return CAT[foto]['ruta']==tema if tema.startswith('/') else tema in CAT[foto]['temas']
 def general(ruta,usadas):
  L=[f for f,c in CAT.items() if 'general' in c['temas'] and (de(c,ruta) or ruta=='/' and 'playa' in c['temas'])]
+ L=[f for f in L if CAT[f]['ruta']==ruta] or L # propietario, 31-dic-2026: un video de una excursión solo enseña esa excursión
  return min(L,key=lambda f:(usadas.count(f),usadas.count(CAT[f]['ruta'])))
 def tramos(e,ruta,usadas):
  """Lista de {c: letra de la voz donde cambia, foto, motivo}."""

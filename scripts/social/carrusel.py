@@ -59,10 +59,10 @@ TEMAS = {
   (P+"piscina-cascada", "Piscina con cascada", "La hora de los cócteles", "Waterfall pool", "Cocktail time"),
   (P+"cenote-blue-lagoon", "Cenote Blue Lagoon", "De noche te espera una sorpresa", "Blue Lagoon cenote", "A surprise awaits at night")]),
  "zipline": ("/zip-line-punta-cana", [
-  (P+"zipline-agua", "Mega Splash", "El último cable termina en el agua", "Mega Splash", "The last cable ends in the water"),
-  (P+"zipline-splash", "Directo al agua", "Ven con traje de baño", "Into the water", "Wear your swimsuit"),
-  (P+"cenote-blue-lagoon", "Cenote Blue Lagoon", "Lo sobrevuelas y después te relajas", "Blue Lagoon cenote", "Fly over it, then relax"),
-  (P+"piscina-cascada", "Piscina con cascada", "Para descansar después", "Waterfall pool", "Relax afterwards")]),
+  (P+"zipline-splash", "Mega Splash", "El último cable termina en el agua", "Mega Splash", "The last cable ends in the water"),
+  (P+"cenote-aereo", "Sobre el cenote", "Lo sobrevuelas en la zip line", "Over the cenote", "You fly over it on the zip line"),
+  (P+"cenote-blue-lagoon", "Cenote Blue Lagoon", "Después, un baño aquí", "Blue Lagoon cenote", "Then take a swim here"),
+  (P+"piscina-cascada", "Piscina con cascada", "Incluida en tu día de zip line", "Waterfall pool", "Included in your zip line day")]),
  "caballo": ("/paseo-a-caballo-punta-cana", [
   (P+"laberinto", "El laberinto", "Busca la salida", "The maze", "Find your way out"),
   (P+"piscina-cascada", "Piscina con cascada", "Para descansar después del paseo", "Waterfall pool", "Relax after the ride"),

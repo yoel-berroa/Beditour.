@@ -222,6 +222,16 @@ async function storyCard(topic:string,key:string,language:string){
   tarjetas.add(photo);return {photo,title:text[0],tips:[text[1]]};
  }catch{return}
 }
+// Primera foto del carrusel diario: propia del tema, distinta de las seis historias y de las otras cuatro.
+async function coverCard(topic:string){
+ if(!/^[a-z]{3,20}$/.test(topic))return;
+ try{
+  const f=await fetch(HISTORIAS+topic+"-portada.jpg",{signal:AbortSignal.timeout(8000),redirect:"error"});
+  if(!f.ok||!f.headers.get("content-type")?.startsWith("image/jpeg"))return;
+  const photo=new Uint8Array(await f.arrayBuffer());if(photo.length>900000)return;
+  tarjetas.add(photo);return photo;
+ }catch{return}
+}
 async function createNext(ticket:string){
  const j=await editorialRPC(ticket,"take");if(!j)return {status:"idle"};
  let uploaded=false,photoUsed=false,siteUsed=false;
@@ -235,6 +245,7 @@ async function createNext(ticket:string){
   }catch{}
   let first=photo,second:Uint8Array|undefined;
   if(card){first=card.photo;photo=undefined}
+  else if(j.format==="graphic"&&/:foto$/.test(String(j.key))&&(first=await coverCard(String(j.topic||""))))photo=undefined;
   else if(!photo){first=await sitePhoto(j.topic||"",j.key,0,j.format!=="graphic");if(j.format==="reel")second=await sitePhoto(j.topic||"",j.key,1,true)}
   const track=[...String(j.key)].reduce((t,c)=>t+c.charCodeAt(0),0);
   let bytes:Uint8Array;try{bytes=await generate(j.format,design,first,second,track);photoUsed=!!photo;siteUsed=!photo&&!!first}catch{bytes=await generate(j.format,design,undefined,undefined,track)}

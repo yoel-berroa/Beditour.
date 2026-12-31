@@ -24,6 +24,8 @@ for k,g in G.items():
    n+=1
    if q['motivo'] not in ('general','indicada en el guion') and not fotos.muestra(q['foto'],q['motivo']):mal.append(f"{k}: dice {q['motivo']} y enseña {q['foto']}")
    if q['foto'] in fotos.CAT and q['motivo'] in ('general','indicada en el guion') and g['ruta']!='/' and not fotos.de(fotos.CAT[q['foto']],g['ruta']):mal.append(f"{k}: foto de otra excursión {q['foto']}")
+  if e['escena']=='cierre' and g['ruta']!='/' and any(c['ruta']==g['ruta'] and 'general' in c['temas'] for c in fotos.CAT.values()):
+   mal+=[f"{k}: el final enseña otra excursión {q['foto']}" for q in e['tramos'] if q['foto'] in fotos.CAT and fotos.CAT[q['foto']]['ruta']!=g['ruta']]
   if e['escena']!='cierre':
    for c,t in fotos.menciones(e['voz']):
     if fotos.busca(t,g['ruta'],[]) and not any(fotos.muestra(q['foto'],t) for q in e['tramos']) and e['tramos'][0]['motivo']!='indicada en el guion':mal.append(f'{k}: nombra {t} y no lo enseña')

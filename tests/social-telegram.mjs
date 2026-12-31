@@ -55,6 +55,7 @@ const press=async(data)=>assert.equal((await handler(cb(data))).status,204);
 assert.equal((await handler(cb("stconfirm:"+intent,999999999))).status,204);assert.equal(events.length,0);
 await handler(msg("/social"));assert.ok(lastText().includes("Publicación automática no autorizada"));assert.ok(lastText().includes("⚠️ No salió: Video de prueba")&&lastText().includes("Motivo: El espacio estaba lleno."));
 await press("stdraft:"+draftId);assert.ok(lastText().includes("⚠️ No salió. Motivo: El espacio estaba lleno."));
+media.mime="video/mp4";await press("stexclude:"+media.id);assert.ok(lastText().includes("¿Qué estaba mal?"));assert.equal(events.filter(([u,b])=>b?.p_cmd?.action==="bind_prompt").at(-1)[1].p_cmd.purpose,"leccion");
 await press("stcreative");assert.ok(lastText().includes("Generación activa"));
 await press("stcreatetopic:saona");assert.ok(lastText().includes("Selecciona el idioma"));
 await press("stcreate:saona:es");assert.ok(lastText().includes("3 borradores guardados"));

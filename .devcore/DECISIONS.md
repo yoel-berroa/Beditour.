@@ -102,3 +102,6 @@ Sustituye a lunes/miércoles/viernes. Hora RD: historia 8:00, foto 12:30, video 
 
 ## 2026-12-31 — Redes: una excursión por día, por turnos (propietario)
 Desde el 1-ene: 6 historias (8:00, 10:30, 1:30, 5:00, 8:30, 10:00 RD), carrusel 12:30 y video 7:30 de la misma excursión. Orden en `bt_social.tema_rotacion` y `guiones.ROTACION` (deben coincidir). Al terminar las 18 se repite; las ideas nuevas de la segunda vuelta están por preparar. Cada historia se envía al propietario por Telegram con «Ya la publiqué», que borra los mensajes del chat. Los videos ya programados se conservan.
+
+## 2026-12-31 — Redes: una sola excursión en las fotos y aprender de los errores (propietario)
+Si se habla de una excursión, todas las fotos (historias, carrusel y video) son de esa excursión o de lugares que incluye; nunca de otra actividad, aunque se pueda combinar. Ninguna foto se repite el mismo día. El video llega por Telegram por la mañana para corregirlo antes de publicarse. Los errores se anotan en `bt_social.lecciones`, se corrigen en su causa y llevan una prueba: .devcore/REDES_LECCIONES.md, que se lee antes de crear contenido.

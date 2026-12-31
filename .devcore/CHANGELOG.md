@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2026-12-31 Redes: cada día, carrusel y video enseña solo su excursión y lugares incluidos (sin otras actividades ni fotos repetidas); 8 fotos nuevas del parque; «zip line» bien dicho en los videos; tabla `bt_social.lecciones` y .devcore/REDES_LECCIONES.md para aprender de los errores, con pruebas en cada cambio y antes de cada video. Falta: rehacer lo ya programado del 1 al 5 de enero.
+
 - 2026-12-31 Visitas por IA: el contador, el panel y Telegram reconocen también Meta AI, Grok y DeepSeek (medicion.js v6).
 
 - 2026-12-31 Redes: desde el 1-ene, una excursión por día (18 por turnos) con 6 historias de foto e idea distintas (scripts/social/historias.py), carrusel y video del mismo tema; cada historia llega por Telegram con «Ya la publiqué», que la borra del chat.

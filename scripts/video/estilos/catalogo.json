@@ -1332,12 +1332,7 @@
    "catamaran",
    "general"
   ],
-  "tambien": [
-   "/buggy-vip-punta-cana",
-   "/polaris-punta-cana",
-   "/zip-line-punta-cana",
-   "/sacred-river-punta-cana"
-  ]
+  "tambien": []
  },
  "assets/parque/catamaran-grupo.webp": {
   "ruta": "/catamaran-privado-punta-cana",
@@ -1347,12 +1342,7 @@
    "catamaran",
    "general"
   ],
-  "tambien": [
-   "/buggy-vip-punta-cana",
-   "/polaris-punta-cana",
-   "/zip-line-punta-cana",
-   "/sacred-river-punta-cana"
-  ]
+  "tambien": []
  },
  "assets/parque/noche-polaris.webp": {
   "ruta": "/polaris-de-noche-punta-cana",
@@ -1452,6 +1442,106 @@
   "temas": [
    "sacred_river",
    "general"
+  ]
+ },
+ "assets/parque/zipline-familia.webp": {
+  "ruta": "/zip-line-punta-cana",
+  "lugar": "Bávaro Adventure Park",
+  "muestra": "Familia con casco en el puente colgante",
+  "temas": [
+   "zipline",
+   "general",
+   "puente"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/zipline-torre.webp": {
+  "ruta": "/zip-line-punta-cana",
+  "lugar": "Bávaro Adventure Park",
+  "muestra": "Mujer en la zip line con la torre detrás",
+  "temas": [
+   "zipline",
+   "general"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/zipline-plataforma.webp": {
+  "ruta": "/zip-line-punta-cana",
+  "lugar": "Bávaro Adventure Park",
+  "muestra": "Puente colgante y plataforma sobre los árboles",
+  "temas": [
+   "zipline",
+   "general",
+   "puente"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/buggy-azul.webp": {
+  "ruta": "/buggy-vip-punta-cana",
+  "lugar": "Bávaro Adventure Park",
+  "muestra": "Pareja en buggy azul por la ruta",
+  "temas": [
+   "buggy",
+   "general"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/polaris-caravana.webp": {
+  "ruta": "/polaris-punta-cana",
+  "lugar": "Bávaro Adventure Park",
+  "muestra": "Varios Polaris por la pista",
+  "temas": [
+   "polaris",
+   "buggy",
+   "general"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/polaris-saludo.webp": {
+  "ruta": "/polaris-punta-cana",
+  "lugar": "Bávaro Adventure Park",
+  "muestra": "Polaris rojo y negro, el conductor saluda",
+  "temas": [
+   "polaris",
+   "buggy",
+   "general"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/caballos-llegada.webp": {
+  "ruta": "/paseo-a-caballo-punta-cana",
+  "lugar": "Bávaro Adventure Park",
+  "muestra": "Hombre a caballo junto al guía en el rancho",
+  "temas": [
+   "caballo",
+   "general"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
+  ]
+ },
+ "assets/parque/caballos-familia.webp": {
+  "ruta": "/paseo-a-caballo-punta-cana",
+  "lugar": "Bávaro Adventure Park",
+  "muestra": "Niña, guía y mujer a caballo por el sendero",
+  "temas": [
+   "caballo",
+   "general"
+  ],
+  "tambien": [
+   "/bavaro-adventure-park-punta-cana"
   ]
  }
 }

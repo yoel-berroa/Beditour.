@@ -240,8 +240,8 @@ async function chooseMedia(id,offset){
  return say("Selecciona un archivo con derechos confirmados. Al cambiarlo, el borrador vuelve a pendiente.",[...keys,[cb("Volver al borrador","stdraft:"+id)],stBack]);
 }
 async function socialPrompt(purpose,id,platform=null,language=null){
- const instructions={caption:"Responde a este mensaje con el nuevo texto (5–2000 caracteres). Volverá a pendiente.",schedule:"Responde con la fecha y hora local, por ejemplo 2027-01-02 16:30 (AAAA-MM-DD HH:MM, hasta 90 días).",description:"Responde con la descripción del archivo (hasta 500 caracteres).",new_draft:"Responde con el texto de la publicación (5–2000 caracteres). Se creará un borrador pendiente para revisar y programar.",manual_published:"Una vez que hayas publicado personalmente en TikTok, responde con su identificador o enlace (3–100 caracteres). No se publicará desde el bot."};
- const r=await say(instructions[purpose]+"\nSolicitud válida durante 10 minutos.",{force_reply:true});
+ const instructions={leccion:"🚫 No se publicará.\n\n¿Qué estaba mal? Respóndeme a este mensaje y lo anoto para que no se repita.",caption:"Responde a este mensaje con el nuevo texto (5–2000 caracteres). Volverá a pendiente.",schedule:"Responde con la fecha y hora local, por ejemplo 2027-01-02 16:30 (AAAA-MM-DD HH:MM, hasta 90 días).",description:"Responde con la descripción del archivo (hasta 500 caracteres).",new_draft:"Responde con el texto de la publicación (5–2000 caracteres). Se creará un borrador pendiente para revisar y programar.",manual_published:"Una vez que hayas publicado personalmente en TikTok, responde con su identificador o enlace (3–100 caracteres). No se publicará desde el bot."};
+ const r=await say(instructions[purpose]+(purpose==="leccion"?"":"\nSolicitud válida durante 10 minutos."),{force_reply:true});
  if(r.ok&&r.data.result?.message_id)await socialTelegram({action:"bind_prompt",purpose,id,platform,language,message_id:r.data.result.message_id});
  else return say("No se pudo preparar la solicitud.",[stBack]);
 }
@@ -319,7 +319,9 @@ async function socialAction(k,arg,extra){
   if(k==="stview")return await socialPreview(arg);
   if(k==="strights"&&["a","m"].includes(extra))return await socialConfirmation("rights",arg,extra==="a");
   if(k==="stdelete")return await socialConfirmation("delete",arg);
-  if(["strevoke","stexclude","strestore"].includes(k)){await socialTelegram({action:({strevoke:"revoke_rights",stexclude:"exclude",strestore:"restore"})[k],id:arg});return await mediaDetails(arg)}
+  if(["strevoke","stexclude","strestore"].includes(k)){await socialTelegram({action:({strevoke:"revoke_rights",stexclude:"exclude",strestore:"restore"})[k],id:arg});
+   if(k==="stexclude"){const x=(await social({action:"status"})).media.find(y=>y.id===arg);if(String(x?.mime||"").startsWith("video/"))return await socialPrompt("leccion",arg)}
+   return await mediaDetails(arg)}
   if(k==="sttourmenu")return say("Selecciona la excursión.",[...stTours.map((t,i)=>[cb(t,"sttour:"+arg+":"+i)]),[cb("Volver al archivo","stfile:"+arg)],stBack]);
   if(k==="sttour"&&/^[0-7]$/.test(extra||"")){await socialTelegram({action:"tour",id:arg,tour:stTours[Number(extra)]});return await mediaDetails(arg)}
   if(k==="stdesc")return await socialPrompt("description",arg);
@@ -471,6 +473,7 @@ async function handle(u){
   if(result?.handled){
     if(!result.ok)return say(result.reason||"La solicitud no se pudo guardar.",[stBack]);
     if(result.purpose==="description")return mediaDetails(result.id);
+    if(result.purpose==="leccion")return say("✅ Anotado. El video no sale y la corrección queda en la lista para que no se repita. Si lo quieres arreglado hoy mismo, pídeselo a Claude en el chat.",[stBack]);
     return draftDetails(result.id);
   }
   const target=await bot({op:"answer",id:m.reply_to_message.message_id});
