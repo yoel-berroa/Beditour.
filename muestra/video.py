@@ -4,15 +4,18 @@ from pathlib import Path
 import numpy as np
 V=Path(__file__).resolve().parent.parent/'scripts/video';sys.path[:0]=[str(V),str(V/'estilos')]
 src=(V/'crear.py').read_text().rstrip();assert src.endswith('main()')
+# De corrido: menos silencio entre una escena y otra (antes, un segundo).
+for x,y in (('(.12 if h else .5)','(.12 if h else .15)'),('.35 if h else .55','.15 if h else .2'),('2.2 if h else 2.8','2.0 if h else 2.0')):
+    assert x in src;src=src.replace(x,y)
 g={'__file__':str(V/'crear.py'),'__name__':'crear'};exec(compile(src[:-6],'crear','exec'),g)
 import voz,guiones,elegir
 S='assets/saona/';O=S+'originales/'
 def e(escena,t,dice,**k):return dict(escena=escena,titulo=t,voz=dice,**k)
 G={'muestra-es':dict(tipo='excursion',idioma='es',tour='Isla Saona',ruta='/isla-saona',titulo='La piscina natural',caption='',tags='',escenas=[
  e('inicio','La piscina natural','En Isla Saona, sí puedes.'),
- e('piscina','En medio del mar','Navegamos por el mar Caribe, y paramos en la piscina natural.'),
- e('piscina','Hay chalecos para todos','¿No sabes nadar? Tranquilo. Hay chalecos para todos.'),
- e('cierre','Mándaselo a tu compañero de viaje','¿Con quién irías? Mándale este video, y reserva en Beditours.com.',precio='Reserva hoy')])}
+ e('piscina','En medio del mar','Navegamos por el mar Caribe y paramos en la piscina natural.'),
+ e('piscina','Hay chalecos para todos','¿No sabes nadar? Tranquilo, hay chalecos para todos.'),
+ e('cierre','Mándaselo a tu compañero de viaje','¿Con quién irías? Mándale este video y reserva en Beditours.com.',precio='Reserva hoy')])}
 guiones.todos=lambda:G
 vestir=elegir.vestir
 def mio(spec,gg,estilo,comienzo='pregunta'):
@@ -22,11 +25,5 @@ def mio(spec,gg,estilo,comienzo='pregunta'):
     for esc,f in zip(spec['escenas'],fotos):esc['foto']=f[0];esc['fotos']=f;esc.pop('tramos',None)
     return spec
 elegir.vestir=mio
-def narrar(texto,l):
-    """Respeta comas, puntos y preguntas; velocidad normal y respiro entre frases."""
-    partes=re.split(r'(?<=[.!?])\s+',voz.hablado(texto,l));r=[]
-    for p in partes:r+=[voz.decir(voz.fonemas(p,l),'ef_dora',.84),np.zeros(int(.45*44100))]
-    return np.concatenate(r[:-1])
-voz.narrar=narrar
 sys.argv=['crear','salida','--clave','muestra-es','--estilo','liquido','--historial','h.json']
 g['main']()
