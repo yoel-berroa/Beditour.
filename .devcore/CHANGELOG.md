@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2026-12-31 Visitas por IA: el contador, el panel y Telegram reconocen también Meta AI, Grok y DeepSeek (medicion.js v6).
+
 - 2026-12-31 Redes: desde el 1-ene, una excursión por día (18 por turnos) con 6 historias de foto e idea distintas (scripts/social/historias.py), carrusel y video del mismo tema; cada historia llega por Telegram con «Ya la publiqué», que la borra del chat.
 
 - 2026-12-31 Redes: se pide el video de zip line (zipline-es) para el 1 de enero; el de Saona pasa al 3 de enero, sin borrarlo.

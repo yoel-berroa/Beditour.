@@ -4,7 +4,7 @@
  const NA='Sin datos',fmt=v=>v==null?NA:Number(v).toLocaleString('es-DO',{maximumFractionDigits:2});
  const time=v=>v?new Date(v).toLocaleString('es-DO',{timeZone:'America/Santo_Domingo',dateStyle:'medium',timeStyle:'short'}):'Pendiente';
  const pct=(n,d)=>d?fmt(n*100/d)+' %':NA,usd=n=>n==null?NA:'US$'+fmt(n);
- const sources={chatgpt:'ChatGPT',perplexity:'Perplexity',claude:'Claude',gemini:'Gemini',copilot:'Copilot',direct:'Directo o desconocido',google:'Google',bing:'Bing',social:'Redes',paid:'Campaña etiquetada',other:'Otros',search:'Otros buscadores'};
+ const sources={chatgpt:'ChatGPT',perplexity:'Perplexity',claude:'Claude',gemini:'Gemini',copilot:'Copilot',metaai:'Meta AI',grok:'Grok',deepseek:'DeepSeek',direct:'Directo o desconocido',google:'Google',bing:'Bing',social:'Redes',paid:'Campaña etiquetada',other:'Otros',search:'Otros buscadores'};
  const label={open:'Pendiente',deferred:'Aplazada',resolved:'Resuelta',ok:'Completado',partial:'Con incidencias',queued:'En cola',running:'En curso',error:'Error'};
  const value=v=>v==null?'—':typeof v==='object'?JSON.stringify(v):String(v);
  const btn=(t,fn)=>{const b=mk('button','secondary',t);b.type='button';b.onclick=fn;return b};
@@ -205,7 +205,7 @@
 
   out.replaceChildren();
   const last=d.runs[0]||{},l=d.latest||{},m=d.metrics,summary=m.windows.find(x=>x.n===30),daily=l.daily||{},items=d.tasks||[],q=d.counts||{},evidence=d.evidence||[],g=l.gsc;
-  const on=d.config.enabled,ai=(m.sources||[]).filter(s=>['chatgpt','perplexity','claude','gemini','copilot'].includes(s.channel)).reduce((n,r)=>n+r.visits,0);
+  const on=d.config.enabled,ai=(m.sources||[]).filter(s=>['chatgpt','perplexity','claude','gemini','copilot','metaai','grok','deepseek'].includes(s.channel)).reduce((n,r)=>n+r.visits,0);
   const due=new Date(d.insights?.measured_at||Date.now());due.setUTCMinutes(60,0,0);
   const completed=(d.runs||[]).find(r=>['ok','partial'].includes(r.state));
   const latest=completed?.finished;

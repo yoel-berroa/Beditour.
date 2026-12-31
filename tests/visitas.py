@@ -67,6 +67,8 @@ with sync_playwright() as w:
   p.evaluate("document.querySelector('a[href*=\"isla-catalina\"]').click()");p.wait_for_url('**/isla-catalina*');p.wait_for_timeout(300);p.click('#bt-start');p.wait_for_timeout(200)
   assert [(x['page'],x['event'],x['channel']) for x in h[-2:]]==[('/isla-catalina','view','social'),('/isla-catalina','start','social')],h
   assert '#' not in p.url and p.evaluate("sessionStorage.length")==0,p.url
+ for firma,canal in [('chatgpt.com','chatgpt'),('meta.ai','metaai'),('grok.com','grok'),('chat.deepseek.com','deepseek'),('meta','direct')]:
+  p,h,s=session();p.goto('https://beditours.com/buggy?utm_source='+firma);p.wait_for_timeout(200);assert h[-1]['channel']==canal,(firma,h[-1])
  p,h,s=session();p.goto('https://beditours.com/isla-catalina#de=google');assert h[-1]['channel']=='direct','un enlace copiado no cambia el origen'
  p,h,s=session();p.set_default_timeout(8000);p.set_extra_http_headers({});p.goto('https://beditours.com/en/buggy#de=google.v');assert h[-1]['channel']=='direct'
  # Delfines: abrir el formulario también cuenta.

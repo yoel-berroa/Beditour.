@@ -1,6 +1,6 @@
 // Visitas únicas: cada teléfono o computadora suma una vez al día gracias a una marca local anónima (medicion.js).
 // No se envía ningún identificador, así que en varios días la misma persona suma una vez por cada día que entra.
-const channels={direct:"Directo",google:"Google",bing:"Bing",search:"Otros buscadores",social:"Redes sociales",paid:"Anuncios",chatgpt:"ChatGPT",perplexity:"Perplexity",claude:"Claude",gemini:"Gemini",copilot:"Copilot",other:"Otras webs"};
+const channels={direct:"Directo",google:"Google",bing:"Bing",search:"Otros buscadores",social:"Redes sociales",paid:"Anuncios",chatgpt:"ChatGPT",perplexity:"Perplexity",claude:"Claude",gemini:"Gemini",copilot:"Copilot",metaai:"Meta AI",grok:"Grok",deepseek:"DeepSeek",other:"Otras webs"};
 const list=a=>Array.isArray(a)?a:[];
 const day=d=>String(d).slice(0,10).split("-").reverse().slice(0,2).join("/");
 const people=n=>n+(n===1?" persona":" personas");

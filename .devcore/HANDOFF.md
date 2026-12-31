@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-31T16:04:46-04:00
+- Fecha: 2026-12-31T19:01:20-04:00
 - Rama: main
-- Último commit base verificado: `9b96d0c0ef592427bf314466b2a06e429963989c` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `6022beefd0d78be95330d7d19bad580f4eb00876` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: la publicación diaria de foto (12:30) sale en carrusel de 5 en Instagram y Facebook (pedido y aprobado por el propietario): su tarjeta y 4 fotos de la misma excursión en assets/social/carrusel.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, .github/beditours-notifications/operations.ts, scripts/video/crear.py, scripts/video/guiones.py, supabase/functions/social-cycle/index.ts, tests/social-telegram.mjs, supabase/migrations/20261231200500_beditours_seis_historias_rotacion.sql
+- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/embudo.ts, .github/beditours-notifications/ia.ts, .github/beditours-notifications/operations.ts, .github/beditours-notifications/unicas.ts, .github/beditours-notifications/visitas.ts, admin-reservas.html, assets/i18n/de/medicion.js, assets/i18n/en/medicion.js, assets/i18n/fr/medicion.js, assets/i18n/it/medicion.js, assets/i18n/pt/medicion.js, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, … y 291 más
 - Avances anteriores: Guía del día publicada desde la cola: Cascadas cerca de Punta Cana: cuál visitar en un día (/guia-cascadas-cerca-de-punta-cana). Búsqueda elegida: punta cana w… | la comprobación de voz de los videos explicativos corre en seis partes a la vez. | guardados los guiones en español de Saona desde Punta Cana y Bayahíbe (subtítulos de YouTube).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.

@@ -45,7 +45,7 @@
  // Al pasar de una página a otra de la web, el enlace lleva de dónde llegó la persona (#de=google) y aquí se borra. No se guarda nada en el dispositivo.
  let origin='',landed=false;
  try{
-   const m=/^#de=(google|bing|search|social|chatgpt|perplexity|claude|gemini|copilot|other|paid|direct)(\.v)?$/.exec(location.hash);
+   const m=/^#de=(google|bing|search|social|chatgpt|perplexity|claude|gemini|copilot|metaai|grok|deepseek|other|paid|direct)(\.v)?$/.exec(location.hash);
    if(m){if(document.referrer&&new URL(document.referrer).hostname===location.hostname){origin=m[1];landed=!!m[2]}history.replaceState(history.state,'',location.pathname+location.search)}
  }catch{}
  const channel=()=>{
@@ -54,8 +54,8 @@
      /^(cpc|ppc|paid|paid[-_ ]?(social|search|shopping|video)|display|cpm|cpa|sem|sponsored|retargeting)$/i.test(tags.get('utm_medium')||''))return 'paid';
    if(/^(facebook|instagram|tiktok)$/.test(tags.get('utm_source')||'')&&tags.get('utm_medium')==='organic_social'&&tags.get('utm_campaign')==='beditours_social')return 'social';
    // ChatGPT y otras IAs firman sus enlaces; la app del teléfono no manda la página de origen, pero sí esta firma.
-   const signed=(tags.get('utm_source')||'').toLowerCase().match(/^(?:www\.)?(chatgpt|openai|perplexity|claude|gemini|copilot)(?:\.com|\.ai)?$/)?.[1];
-   if(signed)return signed==='openai'?'chatgpt':signed;
+   const signed=(tags.get('utm_source')||'').toLowerCase().match(/^(?:www\.|chat\.)?(chatgpt|openai|perplexity|claude|gemini|copilot|grok|deepseek|metaai|meta\.ai)(?:\.com|\.ai)?$/)?.[1];
+   if(signed)return signed==='openai'?'chatgpt':signed==='meta.ai'?'metaai':signed;
    if(!document.referrer)return 'direct';
    const h=new URL(document.referrer).hostname.toLowerCase();
    if(h===location.hostname)return origin||'direct';
@@ -64,7 +64,10 @@
    if(is('perplexity.ai'))return 'perplexity';
    if(is('claude.ai'))return 'claude';
    if(is('gemini.google.com'))return 'gemini';
-   if(is('copilot.microsoft.com'))return 'copilot';
+   if(is('copilot.microsoft.com')||is('copilot.com'))return 'copilot';
+   if(is('meta.ai'))return 'metaai';
+   if(is('grok.com')||is('grok.x.ai'))return 'grok';
+   if(is('deepseek.com'))return 'deepseek';
    if(/^(www\.)?google\.(com|[a-z]{2}|com\.[a-z]{2}|co\.[a-z]{2})$/.test(h))return 'google';
    if(is('bing.com'))return 'bing';
    if(['duckduckgo.com','search.yahoo.com','ecosia.org'].some(is))return 'search';
