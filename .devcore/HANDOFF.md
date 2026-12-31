@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T23:39:48-04:00
+- Fecha: 2026-12-30T23:52:35-04:00
 - Rama: main
-- Último commit base verificado: `e25a091bb2f861b7ace8726f86ecd84feb87827f` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: SEO (aprobado por el propietario): el inicio une Beditours con la ficha de Google «Bedi Tour», sus redes y su teléfono en los datos estructurados; los títulos de más de 65 caracteres van sin « | Beditours» (salvo páginas en medición); enlace a Saona VIP desde Bayahíbe desde la guía clásica, VIP o privada.
+- Último commit base verificado: `349437d28cbdeff3f8688923e34a62dc749e1785` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Revisión de coherencia (aprobada por el propietario): la pregunta de recogida del jet ski dice que en zonas sin recogida el punto y la hora llegan por WhatsApp; video jetski-es en espera antes de subirse.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, bavaro-adventure-park-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, de/guia-excursion-isla-saona-clasica-vip-o-privada.html, de/guia-que-hacer-en-punta-cana.html, de/index.html, de/jet-ski-punta-cana.html, de/polaris-de-noche-punta-cana.html, de/polaris-punta-cana.html, de/sacred-river-de-noche-punta-cana.html, de/santo-domingo-desde-bayahibe.html, … y 83 más
-- Avances anteriores: rama main protegida en GitHub contra borrado y sobrescritura forzada (regla «Proteger main»). | borradas de Supabase tres funciones de prueba sin uso (qa-fotos, gsc-check, paypal-sandbox-check). | los navegadores recuerdan la conexión segura (HSTS 6 meses, sin subdominios ni preload) desde _headers.
+- Archivos modificados: .devcore/CHANGELOG.md, de/delfines-explorer-punta-cana.html, de/jet-ski-punta-cana.html, de/zip-line-punta-cana.html, en/delfines-explorer-punta-cana.html, en/jet-ski-punta-cana.html, en/polaris-punta-cana.html, fr/jet-ski-punta-cana.html, it/jet-ski-punta-cana.html, it/saona-vip-4-playas.html, jet-ski-punta-cana.html, pt/jet-ski-punta-cana.html, pt/polaris-punta-cana.html, scripts/i18n/translations.json, scripts/video/explicativos/PENDIENTES.md
+- Avances anteriores: SEO (aprobado por el propietario): el inicio une Beditours con la ficha de Google «Bedi Tour», sus redes y su teléfono en los datos estructurados; los títulos… | rama main protegida en GitHub contra borrado y sobrescritura forzada (regla «Proteger main»). | borradas de Supabase tres funciones de prueba sin uso (qa-fotos, gsc-check, paypal-sandbox-check).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
