@@ -11,7 +11,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `acceso.js` — Verificación en dos pasos del panel (TOTP de Supabase Auth)
 - `admin-reservas.html` — Reservas | Beditours
 - `barco-privado.html` — Barco privado a Isla Saona o Catalina para grupos | Beditours
-- `bavaro-adventure-park-punta-cana.html` — Bávaro Adventure Park en Punta Cana · Full Access y precios | Beditours
+- `bavaro-adventure-park-punta-cana.html` — Bávaro Adventure Park en Punta Cana · Full Access y precios
 - `botones.css` — Botones
 - `botones.js` — Botones
 - `buggy-vip-punta-cana.html` — Buggy VIP en Punta Cana con cenote y almuerzo | Beditours
@@ -25,10 +25,10 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `copias.js` — Copia de seguridad
 - `crecimiento.js` — Loaded only by the existing administrator page, using its in-memory session.
 - `delfines-admin.js` — Only called by the authenticated reservations panel
-- `delfines-explorer-punta-cana.html` — Nado con un delfín en Punta Cana, 50 minutos: Explorer | Beditours
-- `delfines-funtastic-punta-cana.html` — Encuentro con delfines en Punta Cana sin saber nadar: Funtastic | Beditours
+- `delfines-explorer-punta-cana.html` — Nado con un delfín en Punta Cana, 50 minutos: Explorer
+- `delfines-funtastic-punta-cana.html` — Encuentro con delfines en Punta Cana sin saber nadar: Funtastic
 - `delfines-punta-cana.html` — Nadar con delfines en Punta Cana: programas y precios | Beditours
-- `delfines-royal-excellence-punta-cana.html` — Nadar con dos delfines en Punta Cana: Royal Excellence | Beditours
+- `delfines-royal-excellence-punta-cana.html` — Nadar con dos delfines en Punta Cana: Royal Excellence
 - `delfines.css` — Estilo de delfines
 - `delfines.js` — Formulario de delfines
 - `devcore.js` — DEV CORE: data is retrieved only via the existing authenticated admin session.
@@ -68,7 +68,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `isla-saona-desde-bayahibe.html` — Excursión a Isla Saona desde Bayahíbe | Beditours
 - `isla-saona-desde-santo-domingo.html` — Excursión a Isla Saona desde Santo Domingo | Beditours
 - `isla-saona.html` — Excursión a Isla Saona desde Punta Cana | Beditours
-- `jet-ski-punta-cana.html` — Jet ski en Cañitas desde Punta Cana, 2 horas en mar abierto | Beditours
+- `jet-ski-punta-cana.html` — Jet ski en Cañitas desde Punta Cana, 2 horas en mar abierto
 - `lancha-privada.html` — Lancha privada a Saona o Catalina desde Punta Cana | Beditours
 - `medicion.js` — Estadísticas propias de visitas
 - `miches.css` — Tarjetas de /excursiones-desde-miches
@@ -80,7 +80,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `parque.js` — Bávaro Adventure Park
 - `paseo-a-caballo-punta-cana.html` — Paseo a caballo en Punta Cana con cenote y almuerzo | Beditours
 - `polaris-de-noche-punta-cana.html` — Polaris de noche en Punta Cana con cena y barra libre | Beditours
-- `polaris-punta-cana.html` — Polaris en Punta Cana por la selva, con cenote y almuerzo | Beditours
+- `polaris-punta-cana.html` — Polaris en Punta Cana por la selva, con cenote y almuerzo
 - `reloj.js` — Cuenta regresiva hasta la fecha límite, con la hora del servidor para no depender del reloj del teléfono.
 - `resenas.css` — Estilo de las reseñas
 - `resenas.js` — Reseñas de 5 estrellas elegidas por el propietario en Google Maps
@@ -93,11 +93,11 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `salidas.js` — Lugar de salida y calendario del formulario
 - `samana-desde-bayahibe.html` — Samaná desde Bayahíbe: Cayo Levantado y El Limón | Beditours
 - `samana.html` — Samaná desde Punta Cana: Cayo Levantado y El Limón | Beditours
-- `santo-domingo-desde-bayahibe.html` — Santo Domingo desde Bayahíbe: Zona Colonial y Los Tres Ojos | Beditours
-- `santo-domingo.html` — Santo Domingo desde Punta Cana: Zona Colonial y Los Tres Ojos | Beditours
-- `saona-vip-4-playas.html` — Isla Saona VIP desde Punta Cana: 4 playas y snorkeling | Beditours
+- `santo-domingo-desde-bayahibe.html` — Santo Domingo desde Bayahíbe: Zona Colonial y Los Tres Ojos
+- `santo-domingo.html` — Santo Domingo desde Punta Cana: Zona Colonial y Los Tres Ojos
+- `saona-vip-4-playas.html` — Isla Saona VIP desde Punta Cana: 4 playas y snorkeling
 - `saona-vip-desde-bayahibe.html` — Isla Saona VIP desde Bayahíbe: 4 playas y snorkeling | Beditours
-- `saona-vip-desde-santo-domingo.html` — Isla Saona VIP desde Santo Domingo: 4 playas y snorkeling | Beditours
+- `saona-vip-desde-santo-domingo.html` — Isla Saona VIP desde Santo Domingo: 4 playas y snorkeling
 - `sitemap.xml` — Mapa del sitio para buscadores
 - `social.css` — social summary{font-weight:800;color:#095e57;cursor:pointer}#social h3{margin:1.5rem 0 .65rem;color:#17413e}#social h4{font-size:1rem;margin:0 0 .45rem}#social textarea,#
 - `social.js` — Panel: redes sociales
@@ -105,7 +105,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `telefono.js` — Prefix and numbering patterns adapted from Google libphonenumber, PhoneNumberMetadata.xml
 - `verificar.html` — Confirma tu identidad | Beditours
 - `verificar.js` — t título, l cargando, h retenido, n sin retener, k consejos, p elegir, q cambiar, s enviar, w aviso, g enviando, d recibida, r repetir, a aprobada, c cobrada, x rechazada
-- `zip-line-punta-cana.html` — Zip line en Punta Cana con caída al agua · Mega Splash | Beditours
+- `zip-line-punta-cana.html` — Zip line en Punta Cana con caída al agua · Mega Splash
 
 ## Bot de Telegram y avisos
 

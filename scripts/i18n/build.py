@@ -41,6 +41,7 @@ def translate(s,lang,missing=None):
  key=s.strip()
  if not key:return s
  if key in TEXT:v=TEXT[key][lang]
+ elif key+MARCA in TEXT:v=TEXT[key+MARCA][lang].removesuffix(MARCA)
  elif key.startswith('+ '):v='+ '+translate(key[2:],lang,missing)
  elif key in KEEP or re.match(r'^\+?US\$[\d,.]+$',key) or not any(c.isalpha() for c in key):return s
  elif missing is not None:missing.add(key);return s
@@ -137,7 +138,15 @@ def add_faq(raw,path):
   for n in nodes:n.pop('@context',None)
   return m[1]+json.dumps({'@context':'https://schema.org','@graph':[*nodes,{'@type':'FAQPage','mainEntity':items}]},ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+m[3]
  return re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)',merge,raw,flags=re.S)
+# Google corta los títulos largos: en esos se quita la marca del final (la muestra él aparte).
+# Las páginas en medición por la tarea de los martes no se tocan hasta que tengan resultado.
+MARCA=' | Beditours'
+EN_MEDICION={'/catamaran-privado-punta-cana','/lancha-privada','/samana','/buggy','/guia-mejor-epoca-para-ir-a-punta-cana'}
+def titulo_corto(raw,path):
+ if path in EN_MEDICION:return raw
+ return re.sub(r'<title>(.*?)</title>',lambda m:'<title>'+m[1].removesuffix(MARCA)+'</title>' if len(esc.unescape(m[1]))>65 else m[0],raw,count=1,flags=re.S)
 def add_chrome(raw,path,lang):
+ raw=titulo_corto(raw,path)
  raw=photos(review(add_faq(raw,path),path,lang),path)
  raw=raw.replace('</head>',head_block(path,lang)+'</head>',1)
  block='<!-- bt-i18n-nav:start -->'+nav(path,lang)+'<!-- bt-i18n-nav:end -->'

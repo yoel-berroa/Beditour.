@@ -3,6 +3,7 @@
 - 30-dic-2026: al escribir el hotel en el teléfono, la lista ya no tapa el aviso de otra salida, «Continuar» no tapa su botón y no sale el aviso de taxi que lo contradecía.
 - 30-dic-2026: WhatsApp y correo: quien va por su cuenta (muelle, Los Tres Ojos, parque u otro) ya no lee «hora de recogida desde tu hotel», sino su punto de encuentro, en seis idiomas.
 - 30-dic-2026: jet ski, zonas sin recogida (Cap Cana y Cabeza de Toro): ya no se indica la estación Sunix; el punto y la hora de encuentro se confirman por WhatsApp.
+- 2026-12-30 · SEO (aprobado por el propietario): el inicio une Beditours con la ficha de Google «Bedi Tour», sus redes y su teléfono en los datos estructurados; los títulos de más de 65 caracteres van sin « | Beditours» (salvo páginas en medición); enlace a Saona VIP desde Bayahíbe desde la guía clásica, VIP o privada.
 - 2026-12-30: rama main protegida en GitHub contra borrado y sobrescritura forzada (regla «Proteger main»).
 - 2026-12-30: borradas de Supabase tres funciones de prueba sin uso (qa-fotos, gsc-check, paypal-sandbox-check).
 - 2026-12-30: los navegadores recuerdan la conexión segura (HSTS 6 meses, sin subdominios ni preload) desde _headers.
