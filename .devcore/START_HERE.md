@@ -2,16 +2,16 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-30T23:20:55-04:00
-- Último avance: borradas de Supabase tres funciones de prueba sin uso (qa-fotos, gsc-check, paypal-sandbox-check).
+- Memoria: 2026-12-30T23:28:37-04:00
+- Último avance: rama main protegida en GitHub contra borrado y sobrescritura forzada (regla «Proteger main»).
 - Avances anteriores (detalle en CHANGELOG.md):
+  - 2026-12-30 · borradas de Supabase tres funciones de prueba sin uso (qa-fotos, gsc-check, paypal-sandbox-check).
   - 2026-12-30 · los navegadores recuerdan la conexión segura (HSTS 6 meses, sin subdominios ni preload) desde _headers.
   - 2026-12-30 · panel administrativo reorganizado en cinco secciones (Reservas, Fechas, Resumen, Marketing, Ajustes), barra i…
   - 2026-12-30 · puestas al día las pruebas internas atrasadas (diseño por pasos, pregunta de zona, guía nueva de barco) y el…
   - 2026-12-30 · corregidas dos pruebas internas atrasadas (hora «am» en los avisos de privadas; enlaces del panel de contenid…
   - 2026-12-30 · dos cambios de la base de datos tenían el mismo número; el del aviso de pago aprobado pasa a 20261230044900,…
-  - 2026-12-30 · el botón «Reservas y clics» del bot cuenta a todos los visitantes (recuento anónimo) y todas las reservas, no…
-- Base Git comprobada: `fac3d93a221ba521742253a8dce8f4935c34c422` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `01a8fd753afb272628d339d909ff7ca27e72bdeb` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.
