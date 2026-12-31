@@ -1,12 +1,11 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T22:20:55-04:00",
+  "updated_at": "2026-12-30T22:24:52-04:00",
   "rama": "main",
-  "baseline_commit": "00d0e1c0f4d82603675b4b54d60ccc0589c6ed94",
+  "baseline_commit": "f9f4e32f0001c16d776dc77c6a1f6a01b94ec5b0",
   "ultimo_avance": "puestas al día las pruebas internas atrasadas (diseño por pasos, pregunta de zona, guía nueva de barco) y el buscador interno vuelve a contestar qué días sale Catalina. No cambia la web.",
   "archivos_modificados": [
-    ".devcore/CHANGELOG.md",
-    "_headers"
+    ".devcore/CHANGELOG.md"
   ],
   "cambios": "corregidas dos pruebas internas atrasadas (hora «am» en los avisos de privadas; enlaces del panel de contenido sin depender de la excursión del día). No cambia… | dos cambios de la base de datos tenían el mismo número; el del aviso de pago aprobado pasa a 20261230044900, en el orden en que se aplicó. No toca la base publ… | el botón «Reservas y clics» del bot cuenta a todos los visitantes (recuento anónimo) y todas las reservas, no solo a quien aceptaba la medición.",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
