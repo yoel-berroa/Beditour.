@@ -28,7 +28,13 @@ elegir.vestir=mio
 def trozos():
     spec={'escenas':[dict(x) for x in G['muestra-es']['escenas']]};mio(spec,G['muestra-es'],'liquido')
     textos=[x['voz'] for x in spec['escenas']]
-    todo=voz.narrar(' '.join(textos),'es')
+    # Velocidad normal de conversación: unas 155 palabras por minuto (al leer todo junto el modelo se acelera).
+    junto=' '.join(textos);meta_s=len(junto.split())*60/155;vel=.84
+    for _ in range(4):
+        voz.VOZ['es']=('ef_dora',round(vel,3));todo=voz.narrar(junto,'es');s_=len(todo)/44100
+        print('Velocidad',round(vel,3),'->',round(s_,1),'s, meta',round(meta_s,1))
+        if abs(s_-meta_s)<.8:break
+        vel=max(.5,min(1,vel*s_/meta_s))
     n=441;r=np.array([np.sqrt(np.mean(todo[i:i+n]**2)) for i in range(0,len(todo),n)]);q=r<.02
     huecos=[];i=0
     while i<len(q):
