@@ -1,7 +1,7 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T22:58:45-04:00
+- Fecha: 2026-12-30T23:04:25-04:00
 - Rama: main
-- Último commit base verificado: `433cceaec684072120d48df9d91536ae5effe9d7` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `21f7f03051b8c09bd4c8daaf47041fdd5eb62cd1` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: puestas al día las pruebas internas atrasadas (diseño por pasos, pregunta de zona, guía nueva de barco) y el buscador interno vuelve a contestar qué días sale Catalina. No cambia la web.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park

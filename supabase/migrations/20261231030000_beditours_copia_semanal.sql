@@ -13,7 +13,7 @@ begin
  select * into s from beditour_private.backup_state for update;
  if not p_force and (s.sent>now()-interval '6 days 20 hours' or s.started>now()-interval '20 hours') then return 'no toca';end if;
  if s.sent<now()-interval '15 days' then perform bt_notify.owner_notice('copias',E'⚠️ La copia de seguridad semanal lleva más de dos semanas sin salir. Pásale este mensaje a Claude.');end if;
- update beditour_private.backup_state set ticket=t,started=now();
+ update beditour_private.backup_state set ticket=t,started=now() where singleton;
  perform net.http_post(url:='https://hgiiutdstgqdorvdoyww.supabase.co/functions/v1/copia-semanal',body:=jsonb_build_object('ticket',t),headers:='{"Content-Type":"application/json"}'::jsonb,timeout_milliseconds:=60000);
  return 'enviando';
 exception when others then return 'error '||sqlstate;
@@ -26,7 +26,7 @@ begin
  if auth.role() is distinct from 'service_role' then raise exception 'No autorizado' using errcode='42501';end if;
  select * into s from beditour_private.backup_state for update;
  if s.ticket is null or s.ticket::text is distinct from p->>'ticket' or s.started<now()-interval '10 minutes' then return jsonb_build_object('ok',false);end if;
- if p->>'op'='done' then update beditour_private.backup_state set sent=now(),ticket=null;return jsonb_build_object('ok',true);end if;
+ if p->>'op'='done' then update beditour_private.backup_state set sent=now(),ticket=null where singleton;return jsonb_build_object('ok',true);end if;
  foreach t in array array['public.beditour_reservations','public.beditour_balances','public.beditour_saona_capacity',
   'beditour_private.admin_emails','beditour_private.blocks','beditour_private.cutoffs','beditour_private.dolphin_rates','beditour_private.dolphin_routes',
   'beditour_private.park_packages','beditour_private.vessels','beditour_private.notifications','bt_notify.contact','bt_notify.consents','bt_notify.payer_checks',
