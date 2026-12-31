@@ -23,9 +23,9 @@ def mio(spec,gg,estilo,comienzo='pregunta'):
     return spec
 elegir.vestir=mio
 def narrar(texto,l):
-    """Una frase cada vez, más despacio y con un respiro entre frases."""
+    """Cada frase corrida y a velocidad normal; la pausa va solo entre frases."""
     partes=re.split(r'(?<=[.!?])\s+',voz.hablado(texto,l));r=[]
-    for p in partes:r+=[voz.decir(voz.fonemas(p,l),'ef_dora',.78),np.zeros(int(.45*44100))]
+    for p in partes:r+=[voz.decir(voz.fonemas(p.replace(',',''),l),'ef_dora',.84),np.zeros(int(.45*44100))]
     return np.concatenate(r[:-1])
 voz.narrar=narrar
 sys.argv=['crear','salida','--clave','muestra-es','--estilo','liquido','--historial','h.json']
