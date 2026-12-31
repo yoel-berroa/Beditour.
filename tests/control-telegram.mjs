@@ -58,10 +58,10 @@ assert.equal(await trafficCb("traffic",123456777),undefined);
 assert.equal(log.length,0);
 assert.equal((await handler(req("/visitas",123456777))).status,204);assert(!log.length);
 assert.equal((await handler(req("/visitas",123456789,"bad"))).status,403);assert(!log.length);
-visits={period:{from:"2026-12-21",to:"2026-12-21",own_full:true,own_prior_full:true,today_partial:true},
- measured_at:"2026-12-21T05:32:00Z",web:{current:{sessions:0},prior:{sessions:2},external:{cf:{status:"missing"}},recorded_readings:[{source:"cloudflare",visits:981,day:"2026-11-20"}]}};
+visits={period:{from:"2026-12-21",to:"2026-12-21",own_full:true,own_prior_full:true,today_partial:true,previous_from:"2026-12-20"},
+ measured_at:"2026-12-21T05:32:00Z",visits:{total:{visits:0,views:0,starts:0,submits:0,contacts:0},previous:2,started:"2026-12-01"},web:{current:{sessions:0},prior:{sessions:2},external:{cf:{status:"missing"}},recorded_readings:[{source:"cloudflare",visits:981,day:"2026-11-20"}]}};
 const empty=await trafficCb("cc_web:1");
-assert(empty.text.includes("Sesiones registradas · 0")&&empty.text.includes("Ayer (día completo) · 2")&&empty.text.includes("01:32"));
+assert(empty.text.includes("Llegadas a la web · 0")&&empty.text.includes("Ayer (día completo) · 2")&&empty.text.includes("01:32"));
 assert(empty.protect_content&&log.some(([u,b])=>u.endsWith("/rpc/beditour_control_bot")&&b.p_days===1));
 const buttons=empty.reply_markup.inline_keyboard.flat();
 // Informe en vivo: sin llave avisa; con llave resume Cloudflare.
@@ -87,14 +87,14 @@ for(const n of [1,7,30,90]){
  assert(v.reply_markup.inline_keyboard.flat().some(b=>b.text.includes("Actualizar")&&b.callback_data==="cc_web:"+n));
  assert(log.some(([u,b])=>u.endsWith("/rpc/beditour_control_bot")&&b.p_days===n));
 }
-visits.web={current:{sessions:10,starts:5,registered:3,converted:2,contacts:4},sources:[{channel:"google",sessions:6}],devices:[{device:"Móvil",sessions:8}],pages:[{page:"/samana",sessions:5},{page:"/",sessions:8}]};
-visits.period.granularity="day";visits.series=[{date:"2026-12-20",sessions:3}];
+visits.visits={total:{visits:10,views:20,starts:5,submits:3,contacts:4},previous:2,started:"2026-12-20",mobile:8,channels:[{channel:"google",visits:6}],pages:[{page:"/samana",views:5},{page:"/",views:8}],days:[{day:"2026-12-20",visits:3}]};
+visits.commercial={current:{reservations:4,confirmed:1,completed:1,pending:1,cancelled:1}};
 const ranked=await trafficCb("cc_web:7");
-for(const x of ["Google · 6","Móvil · 8","Samaná · 5","Inicio · 8","Conversión · 20 %","20/12 · 3","Clic en WhatsApp · 4"])assert(ranked.text.includes(x),x);
+for(const x of ["Google · 6","Teléfono · 8 · Computadora · 2","Samaná · 5","Inicio · 8","Total · 4","Confirmadas o completadas · 2","20/12 · 3","Clics en WhatsApp · 4","Formularios enviados · 3"])assert(ranked.text.includes(x),x);
 assert(ranked.text.indexOf("Inicio · 8")<ranked.text.indexOf("Samaná · 5"));
-visits.period.own_full=false;visits.period.own_prior_full=false;
-assert((await trafficCb("cc_web:30")).text.includes("Cobertura parcial"));
-visits.web.current={};
+visits.period.from="2026-11-22";
+assert((await trafficCb("cc_web:30")).text.includes("Las visitas se miden desde"));
+visits.visits={};
 assert((await trafficCb("cc_web:1")).text.includes("Medición no disponible"));
 visits="error";
 assert((await trafficCb("cc_web:1")).text.includes("No se pudo consultar"));

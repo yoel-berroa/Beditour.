@@ -372,43 +372,38 @@ async function unfinished(){
  try{return say(bookingReport(await db("funnel",{p_days:1,p_back:1}),await db("funnel",{p_days:7})),keys)}
  catch{return say("No se pudo leer el formulario de reserva. Pulsa Actualizar en unos minutos.",keys)}
 }
-// Only aggregate data from the same read-only control RPC used by the panel.
-// Session start determines the Dominican calendar day. Page counts can overlap.
+// Reservas y clics: recuento anónimo de todos los visitantes (sumas por día) y todas las reservas. Solo sumas.
 function visitReport(data,days){
- const web=data.web||{},period=data.period||{},current=web.current||{};
- const count=v=>Number.isSafeInteger(v)&&v>=0?v.toLocaleString("es-DO"):"N/D";
+ const v=data.visits||{},t=v.total||{},period=data.period||{},a=data.commercial?.current||{};
+ const ok=n=>Number.isSafeInteger(n)&&n>=0;
+ const count=n=>ok(n)?n.toLocaleString("es-DO"):"N/D";
  const stamp=s=>new Intl.DateTimeFormat("es-DO",{timeZone:"America/Santo_Domingo",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date(s));
- const entries=a=>Array.isArray(a)?a:[];
- const label=days===1?"Hoy":"Últimos "+days+" días";
- const rows=["📊 Visitas de beditours.com · "+label];
+ const entries=x=>Array.isArray(x)?x:[];
+ const rows=["📊 Reservas y clics · "+(days===1?"Hoy":"Últimos "+days+" días")];
  if(period.from&&period.to)rows.push((days===1?"":date(period.from)+" – ")+date(period.to)+(data.measured_at?" · "+stamp(data.measured_at):"")+" (RD)");
- if(!Number.isSafeInteger(current.sessions)||current.sessions<0||period.own_started===null)
-  return rows.concat("","Medición no disponible. Pulsa Actualizar para volver a consultar.").join("\n");
- rows.push("","Sesiones registradas · "+count(current.sessions));
- const prior=web.prior?.sessions;
- if(period.own_prior_full&&Number.isSafeInteger(prior)){
-  rows.push((days===1?"Ayer (día completo)":"Periodo anterior completo")+" · "+count(prior));
- }
+ if(!ok(t.visits))return rows.concat("","Medición no disponible. Pulsa Actualizar para volver a consultar.").join("\n");
+ rows.push("","Llegadas a la web · "+count(t.visits));
+ const full=v.started&&period.from&&String(v.started)<=String(period.from);
+ if(v.started&&period.previous_from&&String(v.started)<=String(period.previous_from))rows.push((days===1?"Ayer (día completo)":"Periodo anterior completo")+" · "+count(v.previous));
  if(period.today_partial)rows.push("Hoy sigue en curso.");
- if(!period.own_full)rows.push("Cobertura parcial del periodo."+(period.own_started?" Medición desde "+time(period.own_started)+" (RD).":""));
- if(current.sessions>0){
-  const source={direct:"Directo o sin referencia",google:"Google",bing:"Bing",search:"Otros buscadores",social:"Redes sociales",paid:"Publicidad",chatgpt:"ChatGPT",perplexity:"Perplexity",claude:"Claude",copilot:"Copilot",gemini:"Gemini",other:"Otros"};
-  const paths={"/":"Inicio","/samana":"Samaná","/isla-saona":"Isla Saona","/saona-vip-4-playas":"Saona Vip 4 playas","/delfines-funtastic-punta-cana":"Delfines · Funtastic","/delfines-explorer-punta-cana":"Delfines · Explorer","/delfines-royal-excellence-punta-cana":"Delfines · Royal Excellence","/delfines-punta-cana":"Delfines en Punta Cana","/buggy":"Buggies","/jet-ski-punta-cana":"Jet ski","/buggy-vip-punta-cana":"Buggy VIP","/polaris-punta-cana":"Polaris","/zip-line-punta-cana":"Zip line","/paseo-a-caballo-punta-cana":"Paseo a caballo","/sacred-river-punta-cana":"Sacred River","/polaris-de-noche-punta-cana":"Polaris de noche","/sacred-river-de-noche-punta-cana":"Sacred River de noche","/catamaran-privado-punta-cana":"Catamarán privado","/bavaro-adventure-park-punta-cana":"Adventure Park","/isla-saona-desde-santo-domingo":"Saona desde Santo Domingo","/isla-saona-desde-bayahibe":"Saona desde Bayahíbe","/isla-catalina-desde-bayahibe":"Catalina desde Bayahíbe","/isla-catalina-desde-santo-domingo":"Catalina desde Santo Domingo","/saona-vip-desde-bayahibe":"Saona VIP desde Bayahíbe","/saona-vip-desde-santo-domingo":"Saona VIP desde Santo Domingo","/santo-domingo-desde-bayahibe":"Santo Domingo desde Bayahíbe","/samana-desde-bayahibe":"Samaná desde Bayahíbe","/guias":"Guías","/isla-catalina":"Isla Catalina","/santo-domingo":"Santo Domingo","/barco-privado":"Barco privado","/lancha-privada":"Lancha privada"};
-  const top=(label,list,name,limit)=>{
-   const ranked=entries(list).filter(r=>r&&Number.isSafeInteger(r.sessions)&&r.sessions>0).slice().sort((a,b)=>b.sessions-a.sessions).slice(0,limit);
-   if(ranked.length)rows.push("",label,...ranked.map(x=>name(x)+" · "+count(x.sessions)));
-  };
-  top("Páginas más visitadas · sesiones",web.pages,x=>paths[x.page]||String(x.page).split(/[?#]/)[0].slice(0,90),5);
-  top("Origen de las visitas",web.sources,x=>source[x.channel]||"Otros",5);
-  top("Dispositivos",web.devices,x=>x.device,3);
-  const rate=Number.isSafeInteger(current.converted)?(100*current.converted/current.sessions).toLocaleString("es-DO",{maximumFractionDigits:2})+" %":"N/D";
-  rows.push("","Sesiones con actividad","Clic en WhatsApp · "+count(current.contacts),"Inicio de reserva · "+count(current.starts),"Reserva registrada · "+count(current.registered),"Con reserva confirmada o completada · "+count(current.converted),"Conversión · "+rate);
-  if(days===7&&period.own_full&&period.granularity==="day"){
-   const daily=entries(data.series).slice(-7);
-   if(daily.length)rows.push("","Sesiones por día",...daily.map(x=>date(x.date).slice(0,5)+" · "+count(x.sessions)));
-  }
- }else rows.push("Sin sesiones medidas en este periodo. Puede haber visitas sin registrar.");
- rows.push("","Solo se cuentan sesiones con permiso de medición. Una persona puede generar varias sesiones y visitar varias páginas. Las visitas propias pueden contar.");
+ if(!full&&v.started)rows.push("Las visitas se miden desde el "+date(v.started)+".");
+ rows.push("Páginas vistas · "+count(t.views),"","Lo que hicieron","Clics en WhatsApp · "+count(t.contacts),"Formularios de reserva empezados · "+count(t.starts),"Formularios enviados · "+count(t.submits));
+ const done=ok(a.confirmed)&&ok(a.completed)?a.confirmed+a.completed:undefined;
+ rows.push("","Reservas hechas en estos días","Total · "+count(a.reservations),"Confirmadas o completadas · "+count(done),"Pendientes · "+count(a.pending)+" · Canceladas · "+count(a.cancelled));
+ const source={direct:"Directo o sin referencia",google:"Google",bing:"Bing",search:"Otros buscadores",social:"Redes sociales",paid:"Publicidad",chatgpt:"ChatGPT",perplexity:"Perplexity",claude:"Claude",copilot:"Copilot",gemini:"Gemini",other:"Otros"};
+ const paths={"/":"Inicio","/samana":"Samaná","/isla-saona":"Isla Saona","/saona-vip-4-playas":"Saona Vip 4 playas","/delfines-funtastic-punta-cana":"Delfines · Funtastic","/delfines-explorer-punta-cana":"Delfines · Explorer","/delfines-royal-excellence-punta-cana":"Delfines · Royal Excellence","/delfines-punta-cana":"Delfines en Punta Cana","/buggy":"Buggies","/jet-ski-punta-cana":"Jet ski","/buggy-vip-punta-cana":"Buggy VIP","/polaris-punta-cana":"Polaris","/zip-line-punta-cana":"Zip line","/paseo-a-caballo-punta-cana":"Paseo a caballo","/sacred-river-punta-cana":"Sacred River","/polaris-de-noche-punta-cana":"Polaris de noche","/sacred-river-de-noche-punta-cana":"Sacred River de noche","/catamaran-privado-punta-cana":"Catamarán privado","/bavaro-adventure-park-punta-cana":"Adventure Park","/isla-saona-desde-santo-domingo":"Saona desde Santo Domingo","/isla-saona-desde-bayahibe":"Saona desde Bayahíbe","/isla-catalina-desde-bayahibe":"Catalina desde Bayahíbe","/isla-catalina-desde-santo-domingo":"Catalina desde Santo Domingo","/saona-vip-desde-bayahibe":"Saona VIP desde Bayahíbe","/saona-vip-desde-santo-domingo":"Saona VIP desde Santo Domingo","/santo-domingo-desde-bayahibe":"Santo Domingo desde Bayahíbe","/samana-desde-bayahibe":"Samaná desde Bayahíbe","/guias":"Guías","/isla-catalina":"Isla Catalina","/santo-domingo":"Santo Domingo","/barco-privado":"Barco privado","/lancha-privada":"Lancha privada"};
+ const top=(label,list,key,name,limit)=>{
+  const ranked=entries(list).filter(r=>r&&ok(r[key])&&r[key]>0).slice().sort((x,y)=>y[key]-x[key]).slice(0,limit);
+  if(ranked.length)rows.push("",label,...ranked.map(r=>name(r)+" · "+count(r[key])));
+ };
+ top("Páginas más vistas",v.pages,"views",r=>paths[r.page]||String(r.page).split(/[?#]/)[0].slice(0,90),5);
+ top("De dónde llegan",v.channels,"visits",r=>source[r.channel]||"Otros",5);
+ if(t.visits>0&&ok(v.mobile))rows.push("","Teléfono · "+count(v.mobile)+" · Computadora · "+count(Math.max(0,t.visits-v.mobile)));
+ if(days===7){
+  const daily=entries(v.days).slice().sort((x,y)=>String(x.day).localeCompare(String(y.day))).slice(-7);
+  if(daily.length)rows.push("","Llegadas por día",...daily.map(x=>date(x.day).slice(0,5)+" · "+count(x.visits)));
+ }
+ rows.push("","Cuenta a todos los visitantes, sin guardar quiénes son. Quedan fuera los robots, tus equipos marcados y quien pide no ser contado. Quien entra dos veces suma dos llegadas.");
  return rows.join("\n");
 }
 // Delfines: primero otro turno de la hoja; si no hay, otro día. La base comprueba fecha, turno y versión.
