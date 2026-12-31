@@ -10,6 +10,7 @@ with sync_playwright() as w:
   if choice:p.add_init_script("localStorage.setItem('beditours.analitica.1','"+choice+"')")
   def mock(r):
    q=r.request;u=urlparse(q.url);H={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'}
+   if u.path.startswith('/diseno.'):return r.fulfill(status=204)
    if u.hostname=='beditours.com':
     q_=u.path[1:]+('index' if u.path.endswith('/') else '');f=root/(q_+('' if '.' in u.path else '.html'));return r.fulfill(path=f) if f.is_file() else r.fulfill(status=204)
    if not u.hostname.endswith('supabase.co'):return r.abort()

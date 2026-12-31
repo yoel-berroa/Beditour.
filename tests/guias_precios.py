@@ -12,7 +12,7 @@ def sube(d,t,k,n):
  f=d/(t+'.html');s=f.read_text()
  def g(m):
   x=json.loads(m[2])
-  for q in x['@graph']:
+  for q in x.get('@graph',[]):
    if q['@type']=='TouristTrip':
     for o in q['offers']:
      if o['name']==k:o['price']=n
@@ -20,7 +20,7 @@ def sube(d,t,k,n):
  f.write_text(re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)',g,s,flags=re.S))
 A='Adulto (9+ años)';d=P.copia(R)
 sube(d,'saona-vip-4-playas',A,110);sube(d,'lancha-privada','Grupo de 2 a 4 personas',1100)
-D=Q.Precios(d,False);r,av=Q.cambios(d,D);caso('un precio nuevo afecta a las guías que lo dicen',{'guia-excursion-isla-saona-clasica-vip-o-privada','guia-preguntas-frecuentes','guia-que-hacer-en-punta-cana','guia-snorkel-en-punta-cana-catalina-o-saona-vip'}==set(r) and not av)
+D=Q.Precios(d,False);r,av=Q.cambios(d,D);caso('un precio nuevo afecta a las guías que lo dicen',{'guia-barco-privado-en-punta-cana','guia-excursion-isla-saona-clasica-vip-o-privada','guia-preguntas-frecuentes','guia-que-hacer-en-punta-cana','guia-snorkel-en-punta-cana-catalina-o-saona-vip'}==set(r) and not av)
 for g,v in r.items():Q.aplica(d,g,v,'2099-01-01')
 b=P.subprocess.run([sys.executable,'scripts/i18n/build.py'],cwd=d,capture_output=True,text=True);caso('sin traducciones pendientes','requiring review: 0' in b.stdout)
 V=P.visible

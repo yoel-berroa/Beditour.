@@ -7,7 +7,7 @@ from pathlib import Path
 R=Path(__file__).resolve().parent.parent
 FICHAS={'isla-saona':'Isla Saona','saona-vip-4-playas':'Saona VIP','isla-catalina':'Catalina','samana':'Samaná','santo-domingo':'Santo Domingo','buggy':'Buggy','delfines-funtastic-punta-cana':'Delfines · Funtastic','delfines-explorer-punta-cana':'Delfines · Explorer','delfines-royal-excellence-punta-cana':'Delfines · Royal Excellence','delfines-punta-cana':'Delfines','jet-ski-punta-cana':'Jet ski','buggy-vip-punta-cana':'Buggy VIP','polaris-punta-cana':'Polaris','zip-line-punta-cana':'Zip line','paseo-a-caballo-punta-cana':'Paseo a caballo','sacred-river-punta-cana':'Sacred River','polaris-de-noche-punta-cana':'Polaris de noche','sacred-river-de-noche-punta-cana':'Sacred River de noche','catamaran-privado-punta-cana':'Catamarán privado','bavaro-adventure-park-punta-cana':'Adventure Park','isla-saona-desde-santo-domingo':'Saona desde Santo Domingo','isla-saona-desde-bayahibe':'Saona desde Bayahíbe','isla-catalina-desde-bayahibe':'Catalina desde Bayahíbe','isla-catalina-desde-santo-domingo':'Catalina desde Santo Domingo','saona-vip-desde-bayahibe':'Saona VIP desde Bayahíbe','saona-vip-desde-santo-domingo':'Saona VIP desde Santo Domingo','santo-domingo-desde-bayahibe':'Santo Domingo desde Bayahíbe','samana-desde-bayahibe':'Samaná desde Bayahíbe','lancha-privada':'Lancha privada','barco-privado':'Barco privado'}
 # Palabras que la gente usa para lo mismo.
-IGUAL={'precio':'cuesta cuanto vale costo pagar pagan pagar us tarifa','gratis':'gratuito gratuita pagan pago','nino':'ninos bebe bebes menor menores hijos chico metro','hora':'horario horarios turno turnos salida regreso recogida','licencia':'conducir manejar conduce','cancelar':'cancelacion reembolso devolver devolvemos dinero','comida':'almuerzo desayuno buffet bebidas vegetarianos','llevar':'ropa llevo maleta','lluvia':'tiempo llueve mal','dia':'dias lunes martes miercoles jueves viernes sabado domingo diario','ballena':'ballenas avistamiento','hotel':'recogida recogen encuentro','embarazada':'embarazadas embarazo','privada':'privadas lancha barco','incluye':'incluido incluida incluidos incluyen'}
+IGUAL={'dias':'lunes martes miercoles jueves viernes sabado domingo diario','precio':'cuesta cuanto vale costo pagar pagan pagar us tarifa','gratis':'gratuito gratuita pagan pago','nino':'ninos bebe bebes menor menores hijos chico metro','hora':'horario horarios turno turnos salida regreso recogida','licencia':'conducir manejar conduce','cancelar':'cancelacion reembolso devolver devolvemos dinero','comida':'almuerzo desayuno buffet bebidas vegetarianos','llevar':'ropa llevo maleta','lluvia':'tiempo llueve mal','dia':'dias lunes martes miercoles jueves viernes sabado domingo diario','ballena':'ballenas avistamiento','hotel':'recogida recogen encuentro','embarazada':'embarazadas embarazo','privada':'privadas lancha barco','incluye':'incluido incluida incluidos incluyen'}
 VACIAS=set('el la los las un una de del en y o a al que cual cuales como cuanto cuando donde es son se me mi por para con sin hay tiene tienen puedo pueden quiero saber dime si no lo les su sus esta estan'.split())
 def plano(s):return unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').decode()
 def raiz(p):return re.sub(r'(es|s)$','',p) if len(p)>4 else p
@@ -36,10 +36,10 @@ def datos():
 def busca(q,n=6):
  D=datos();P=[(set(palabras(d[0]+' '+d[1])),collections.Counter(palabras(d[2]))) for d in D];df=collections.Counter(p for a,b in P for p in a|set(b));N=len(D);Q=set(palabras(q));r=[];TEMA={p for t in FICHAS.values() for p in palabras(t)}
  for d,(a,b) in zip(D,P):
-  t=0;ok=0
+  t=0;ok=0;T=set(palabras(d[1]))
   for p in Q:
    w=math.log(1+N/(1+df[p]))*(2.2 if p in TEMA else 1);x=1 if p in b else .9 if p in a else .45 if GRUPO.get(p,set())&(a|set(b)) else 0
-   t+=w*x;ok+=x>0
+   t+=w*x*(1.5 if p in T else 1);ok+=x>0
   if ok:r.append((t*(ok/len(Q))**2*(1.15 if len(d[2])<330 else .8)*(1.1 if d[3].strip('/') in FICHAS or 'frecuentes' in d[3] else 1),d))
  return [d for _,d in sorted(r,key=lambda x:-x[0])[:n]]
 if __name__=='__main__':

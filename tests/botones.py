@@ -11,6 +11,8 @@ def answer(route):
  route.fulfill(json=dict(ok=True,reference='BED-TEST',passenger_count=2,total_usd=1,reservation_status='confirmed',payment_status='pending',tracking=LINK,date='2027-01-06'),headers=H)
 def mock(route):
  u=urlparse(route.request.url)
+ # Se prueba el formulario de fondo; el diseño por pasos (diseno.*) va aparte, como en ui.py y formulario.py.
+ if u.path.startswith('/diseno.'):return route.fulfill(status=204)
  if u.hostname=='beditours.com':
   f=root/(u.path[1:]+('' if '.' in u.path else '.html'))
   return route.fulfill(path=f) if f.is_file() else route.fulfill(status=204)

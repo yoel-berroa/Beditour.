@@ -21,16 +21,18 @@ with sync_playwright() as pw:
  p.on('pageerror',lambda e:errors.append(str(e)));p.route('**/*',mock);p.clock.set_fixed_time('2026-12-26T10:30:00-04:00')
  def go(t):
   p.goto('https://beditours.com/'+t);p.wait_for_function("document.body.innerText.length>500 && !!window.beditoursHotelZone?.('Be Live Canoa')")
- def abrir():
-  # El diseño nuevo reserva por pasos: primero se toca «Reservar», como un cliente.
+ def abrir(zona='Punta Cana'):
+  # El diseño nuevo reserva por pasos: se toca «Reservar» y se dice la zona, como un cliente.
   p.locator('.tour-fixed a').click();p.locator('.d-res').wait_for()
+  z=p.locator('.d-res-cuerpo').get_by_role('button',name=zona,exact=True)
+  if z.count() and z.first.is_visible():z.first.click();p.wait_for_timeout(200)
  def seguir():p.locator('.d-res-pie .d-coral').click();p.wait_for_timeout(300)
  total=lambda:p.inner_text('#total')
  pick=lambda c:p.locator(f'label:has(input[name=paquete][value={c}])').click()
  note=[]
  shifts=lambda:p.evaluate("[...document.querySelectorAll('input[name=turno]')].filter(r=>!r.disabled).map(r=>r.value).join('')")
  def book(t,code,hotel,shift,day='2027-01-06'):
-  go(t);abrir();pick(code)
+  go(t);abrir('Bayahíbe' if 'Dominicus' in hotel else 'Miches' if 'Miches' in hotel else 'Punta Cana');pick(code)
   assert p.evaluate("document.querySelector('input[name=pq-own]:checked').value")=='no'
   seguir();p.fill('#bt-pickup',hotel);p.wait_for_timeout(100);got=shifts()
   p.fill('[data-salidas] input[type=date]',day);p.wait_for_timeout(200)

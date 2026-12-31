@@ -1,15 +1,20 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T21:27:25-04:00",
+  "updated_at": "2026-12-30T22:10:14-04:00",
   "rama": "main",
-  "baseline_commit": "c2b959639583ee74810f173900433f5388ee175b",
-  "ultimo_avance": "corregidas dos pruebas internas atrasadas (hora «am» en los avisos de privadas; enlaces del panel de contenido sin depender de la excursión del día). No cambia la web.",
+  "baseline_commit": "d46ae2f9fee8ee8ab450f0c4b5cd1e2dffb58875",
+  "ultimo_avance": "puestas al día las pruebas internas atrasadas (diseño por pasos, pregunta de zona, guía nueva de barco) y el buscador interno vuelve a contestar qué días sale Catalina. No cambia la web.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
-    "tests/privadas-telegram.mjs",
-    "tests/studio-panel.mjs"
+    "scripts/indice.py",
+    "tests/botones.py",
+    "tests/control-browser.py",
+    "tests/guias_precios.py",
+    "tests/parque.py",
+    "tests/plano.py",
+    "tests/visitas.py"
   ],
-  "cambios": "dos cambios de la base de datos tenían el mismo número; el del aviso de pago aprobado pasa a 20261230044900, en el orden en que se aplicó. No toca la base publ… | el botón «Reservas y clics» del bot cuenta a todos los visitantes (recuento anónimo) y todas las reservas, no solo a quien aceptaba la medición. | Barco y lancha privados dicen «Todo incluido» en la página (título de lo que incluye, introducción y descripción para buscadores); las fotos se siguen comprand…",
+  "cambios": "corregidas dos pruebas internas atrasadas (hora «am» en los avisos de privadas; enlaces del panel de contenido sin depender de la excursión del día). No cambia… | dos cambios de la base de datos tenían el mismo número; el del aviso de pago aprobado pasa a 20261230044900, en el orden en que se aplicó. No toca la base publ… | el botón «Reservas y clics» del bot cuenta a todos los visitantes (recuento anónimo) y todas las reservas, no solo a quien aceptaba la medición.",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"

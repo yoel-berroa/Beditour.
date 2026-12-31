@@ -9,7 +9,7 @@ if os.getenv('CONTROL_FIXTURE'):fixture=json.loads(Path(os.environ['CONTROL_FIXT
 with sync_playwright() as w:
  browser=w.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--no-sandbox'])
  for width in [390,1280]:
-  ctx=browser.new_context(viewport={'width':width,'height':900})
+  ctx=browser.new_context(viewport={'width':width,'height':900},bypass_csp=True)  # solo para que la prueba pueda consultar la página
   page=ctx.new_page();errors=[];calls=[]
   page.on('pageerror',lambda e: errors.append(str(e)))
   def route(r):
