@@ -11,6 +11,10 @@ concurrency:
   group: explicativos-voz
 jobs:
   voz:
+    # Seis partes a la vez: cada una escucha una sexta parte de los guiones.
+    strategy:
+      fail-fast: false
+      matrix: {parte: [0, 1, 2, 3, 4, 5]}
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     env:
@@ -33,9 +37,22 @@ jobs:
       - run: pip install -q numpy==2.5.5 scipy==1.18.1 onnxruntime==1.32.0 faster-whisper==1.2.1 ctranslate2==4.9.4 av==19.1.0
       - name: Informe anterior
         run: mkdir -p ../informe-previo && git fetch -q --depth 1 origin explicativos-voz && git archive FETCH_HEAD | tar -x -C ../informe-previo || true
-      - run: PYTHONDONTWRITEBYTECODE=1 python scripts/video/explicativos/oir.py ../informe
+      - name: Voz
+        run: |
+          G=$(ls scripts/video/explicativos/guiones/*.py | sed 's#.*/##;s#\.py$##' | sort | awk 'NR%6==${{ matrix.parte }}')
+          PYTHONDONTWRITEBYTECODE=1 python scripts/video/explicativos/oir.py ../informe $G
+          mv ../informe informe
+      - uses: actions/upload-artifact@v4
+        with: {name: 'informe-${{ matrix.parte }}', path: informe}
+  guardar:
+    needs: voz
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'informe-*', path: informe-voz, merge-multiple: true}
       - name: Guardar el informe
         run: |
-          mv ../informe informe-voz && cd informe-voz
+          cd informe-voz
           git init -q -b explicativos-voz && git add . && git -c user.name=beditours -c user.email=beditours@users.noreply.github.com commit -q -m "Voz de los videos explicativos [skip ci]"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" explicativos-voz

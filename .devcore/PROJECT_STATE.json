@@ -1,16 +1,14 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-31T06:43:46-04:00",
+  "updated_at": "2026-12-31T06:55:36-04:00",
   "rama": "main",
-  "baseline_commit": "c292f2f57c8ef36a52ae296940627dbf1be5cbc8",
-  "ultimo_avance": "guardados los guiones en español de Saona desde Punta Cana y Bayahíbe (subtítulos de YouTube).",
+  "baseline_commit": "639aa6031eeb1cd5fee9c50095496272fe79151b",
+  "ultimo_avance": "la comprobación de voz de los videos explicativos corre en seis partes a la vez.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
-    "scripts/video/explicativos/textos_es/LEEME.txt",
-    "scripts/video/explicativos/textos_es/saona_bayahibe.txt",
-    "scripts/video/explicativos/textos_es/saona_punta_cana.txt"
+    ".github/workflows/explicativos.yml"
   ],
-  "cambios": "los guiones en español se conservan como base de todos los idiomas (guardado el de Saona desde Santo Domingo). | guiones de los 29 videos explicativos en portugués (voz pf_dora); sin subir nada hasta que el propietario los apruebe. | Yoel aprobó los 18 videos en inglés; en la rama videos-youtube y en cola (listo); subida programada 2, 3 y 4 de enero (8 + 8 + 2).",
+  "cambios": "guardados los guiones en español de Saona desde Punta Cana y Bayahíbe (subtítulos de YouTube). | los guiones en español se conservan como base de todos los idiomas (guardado el de Saona desde Santo Domingo). | guiones de los 29 videos explicativos en portugués (voz pf_dora); sin subir nada hasta que el propietario los apruebe.",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"
