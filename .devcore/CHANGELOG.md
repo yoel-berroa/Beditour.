@@ -3,6 +3,7 @@
 - 30-dic-2026: al escribir el hotel en el teléfono, la lista ya no tapa el aviso de otra salida, «Continuar» no tapa su botón y no sale el aviso de taxi que lo contradecía.
 - 30-dic-2026: WhatsApp y correo: quien va por su cuenta (muelle, Los Tres Ojos, parque u otro) ya no lee «hora de recogida desde tu hotel», sino su punto de encuentro, en seis idiomas.
 - 30-dic-2026: jet ski, zonas sin recogida (Cap Cana y Cabeza de Toro): ya no se indica la estación Sunix; el punto y la hora de encuentro se confirman por WhatsApp.
+- 2026-12-31: corregido por el propietario: en zonas sin recogida (Cabeza de Toro, Cap Cana) hay un punto de encuentro donde el cliente se reúne con nosotros y se sigue juntos; no se dice «llegas por tu cuenta». Jet ski, aviso de Cap Cana (6 idiomas) y guion del video.
 - 2026-12-31: video del jet ski en español rehecho con la frase del punto de encuentro (WhatsApp); pendiente de aprobación, sin subir.
 - 2026-12-30 · Revisión de coherencia (aprobada por el propietario): la pregunta de recogida del jet ski dice que en zonas sin recogida el punto y la hora llegan por WhatsApp; video jetski-es en espera antes de subirse.
 - 2026-12-30 · SEO (aprobado por el propietario): el inicio une Beditours con la ficha de Google «Bedi Tour», sus redes y su teléfono en los datos estructurados; los títulos de más de 65 caracteres van sin « | Beditours» (salvo páginas en medición); enlace a Saona VIP desde Bayahíbe desde la guía clásica, VIP o privada.

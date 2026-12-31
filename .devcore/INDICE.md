@@ -96,7 +96,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `santo-domingo-desde-bayahibe.html` — Santo Domingo desde Bayahíbe: Zona Colonial y Los Tres Ojos
 - `santo-domingo.html` — Santo Domingo desde Punta Cana: Zona Colonial y Los Tres Ojos
 - `saona-vip-4-playas.html` — Isla Saona VIP desde Punta Cana: 4 playas y snorkeling
-- `saona-vip-desde-bayahibe.html` — Isla Saona VIP desde Bayahíbe: 4 playas y snorkeling | Beditours
+- `saona-vip-desde-bayahibe.html` — Isla Saona VIP desde Bayahíbe: 4 playas y snorkeling
 - `saona-vip-desde-santo-domingo.html` — Isla Saona VIP desde Santo Domingo: 4 playas y snorkeling
 - `sitemap.xml` — Mapa del sitio para buscadores
 - `social.css` — social summary{font-weight:800;color:#095e57;cursor:pointer}#social h3{margin:1.5rem 0 .65rem;color:#17413e}#social h4{font-size:1rem;margin:0 0 .45rem}#social textarea,#

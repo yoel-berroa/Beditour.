@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-31T00:23:15-04:00
+- Fecha: 2026-12-31T00:33:00-04:00
 - Rama: main
-- Último commit base verificado: `01fa9984dcc92937ac381104b84875c4d8768873` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: video del jet ski en español rehecho con la frase del punto de encuentro (WhatsApp); pendiente de aprobación, sin subir.
+- Último commit base verificado: `18c6e3c81de94969376aec86d3ca5ce8f5f86df8` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: corregido por el propietario: en zonas sin recogida (Cabeza de Toro, Cap Cana) hay un punto de encuentro donde el cliente se reúne con nosotros y se sigue juntos; no se dice «llegas por tu cuenta». Jet ski, aviso de Cap Cana (6 idiomas) y guion del video.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, scripts/video/explicativos/PENDIENTES.md
-- Avances anteriores: Revisión de coherencia (aprobada por el propietario): la pregunta de recogida del jet ski dice que en zonas sin recogida el punto y la hora llegan por WhatsApp… | SEO (aprobado por el propietario): el inicio une Beditours con la ficha de Google «Bedi Tour», sus redes y su teléfono en los datos estructurados; los títulos… | rama main protegida en GitHub contra borrado y sobrescritura forzada (regla «Proteger main»).
+- Archivos modificados: .devcore/CHANGELOG.md, de/isla-catalina-desde-bayahibe.html, de/isla-catalina-desde-santo-domingo.html, de/isla-catalina.html, de/isla-saona-desde-bayahibe.html, de/isla-saona-desde-santo-domingo.html, de/isla-saona.html, de/jet-ski-punta-cana.html, de/samana-desde-bayahibe.html, de/samana.html, de/santo-domingo-desde-bayahibe.html, de/santo-domingo.html, de/saona-vip-4-playas.html, de/saona-vip-desde-bayahibe.html, de/saona-vip-desde-santo-domingo.html, … y 73 más
+- Avances anteriores: video del jet ski en español rehecho con la frase del punto de encuentro (WhatsApp); pendiente de aprobación, sin subir. | Revisión de coherencia (aprobada por el propietario): la pregunta de recogida del jet ski dice que en zonas sin recogida el punto y la hora llegan por WhatsApp… | SEO (aprobado por el propietario): el inicio une Beditours con la ficha de Google «Bedi Tour», sus redes y su teléfono en los datos estructurados; los títulos…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
