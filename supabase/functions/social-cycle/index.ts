@@ -207,19 +207,37 @@ async function sitePhoto(topic:string,key:string,slide:number,vertical=false){
   const b=new Uint8Array(await r.arrayBuffer());if(b.length>900000)return;tarjetas.add(b);return b;
  }catch{return}
 }
+// Seis historias al día (decisión del propietario, 31/12): cada turno tiene su foto y su idea, compuestas en la web
+// (scripts/social/historias.py). Si no está la lista, se usa la tarjeta de siempre.
+const HISTORIAS="https://beditours.com/assets/social/historias/";
+async function storyCard(topic:string,key:string,language:string){
+ const n=Number(key.match(/:historia([1-6])$/)?.[1]);if(!n)return;
+ try{
+  const r=await fetch(HISTORIAS+"lista.json",{signal:AbortSignal.timeout(8000),redirect:"error"});if(!r.ok)return;
+  const c=(await r.json())?.[topic]?.[n-1],text=c?.[language==="en"?"en":"es"];
+  if(!/^[a-z]{3,20}-[1-6]\.jpg$/.test(c?.f)||typeof text?.[0]!=="string"||typeof text?.[1]!=="string")return;
+  const f=await fetch(HISTORIAS+c.f,{signal:AbortSignal.timeout(8000),redirect:"error"});
+  if(!f.ok||!f.headers.get("content-type")?.startsWith("image/jpeg"))return;
+  const photo=new Uint8Array(await f.arrayBuffer());if(photo.length>900000)return;
+  tarjetas.add(photo);return {photo,title:text[0],tips:[text[1]]};
+ }catch{return}
+}
 async function createNext(ticket:string){
  const j=await editorialRPC(ticket,"take");if(!j)return {status:"idle"};
  let uploaded=false,photoUsed=false,siteUsed=false;
  try{
+  const card=j.format==="story"?await storyCard(String(j.topic||""),String(j.key),String(j.design?.language||"")):undefined;
+  const design=card?{...j.design,title:card.title,tips:card.tips,label:"Beditours"}:j.design;
   let photo:Uint8Array|undefined;
   if(typeof j.parent_path==="string"&&/^[0-9a-f-]{36}\.jpg$/.test(j.parent_path))try{
    const r=await fetch(env("SUPABASE_URL")+"/storage/v1/object/authenticated/"+bucket+"/"+j.parent_path,{headers:serviceHeaders(),signal:AbortSignal.timeout(10000),redirect:"error"});
    if(r.ok){const b=new Uint8Array(await r.arrayBuffer());if(b.length<=6000000)photo=b}
   }catch{}
   let first=photo,second:Uint8Array|undefined;
-  if(!photo){first=await sitePhoto(j.topic||"",j.key,0,j.format!=="graphic");if(j.format==="reel")second=await sitePhoto(j.topic||"",j.key,1,true)}
+  if(card){first=card.photo;photo=undefined}
+  else if(!photo){first=await sitePhoto(j.topic||"",j.key,0,j.format!=="graphic");if(j.format==="reel")second=await sitePhoto(j.topic||"",j.key,1,true)}
   const track=[...String(j.key)].reduce((t,c)=>t+c.charCodeAt(0),0);
-  let bytes:Uint8Array;try{bytes=await generate(j.format,j.design,first,second,track);photoUsed=!!photo;siteUsed=!photo&&!!first}catch{bytes=await generate(j.format,j.design,undefined,undefined,track)}
+  let bytes:Uint8Array;try{bytes=await generate(j.format,design,first,second,track);photoUsed=!!photo;siteUsed=!photo&&!!first}catch{bytes=await generate(j.format,design,undefined,undefined,track)}
   if(!/^[0-9a-f-]{36}\.(jpg|mp4)$/.test(j.path)||bytes.length>8000000)throw Error("invalid_asset");
   const mime=j.format==="reel"?"video/mp4":"image/jpeg";
   await storage("/object/"+bucket+"/"+j.path,"POST",bytes,mime);uploaded=true;
@@ -354,7 +372,7 @@ function postLink(d:any){
  if(typeof d.route!=="string"||!/^\/[a-z0-9-]*$/.test(d.route)||!/^[0-9a-f-]{36}$/.test(d.id))return "";
  return "https://beditours.com"+d.route+"?utm_source="+d.platform+"&utm_medium=organic_social&utm_campaign=beditours_social&bt_post="+d.id;
 }
-const historia=(d:any)=>/^historia[12]$/.test(d.clase||"");
+const historia=(d:any)=>/^historia[1-6]$/.test(d.clase||"");
 // Carrusel (decisión del propietario, 31/12): la publicación diaria de foto lleva su tarjeta y 4 fotos más de la
 // misma excursión, ya compuestas en la web (scripts/social/carrusel.py). Sin lista para ese tema, sale una sola.
 const CARRUSEL="https://beditours.com/assets/social/carrusel/";
@@ -475,17 +493,23 @@ function telegramTarget(){
  return {token,chat};
 }
 // Descripción en un mensaje aparte: como texto de código y sin protección, Telegram la copia entera con un toque.
+const messageID=async(r:Response):Promise<number>=>{try{return Number((await r.json())?.result?.message_id)||0}catch{return 0}};
+// Botón que borra del chat la historia y su texto cuando el propietario ya la subió (lo atiende operations.ts).
+async function doneButton(photo:number,text:number){
+ const {token,chat}=telegramTarget();
+ try{await fetch("https://api.telegram.org/bot"+token+"/editMessageReplyMarkup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chat,message_id:photo,reply_markup:{inline_keyboard:[[{text:"✅ Ya la publiqué",callback_data:"stdone:"+text}]]}}),signal:AbortSignal.timeout(10000)})}catch{}
+}
 async function sendCopyable(caption:string,title="📋 DESCRIPCIÓN. Toca el texto y se copia completo:"){
  const {token,chat}=telegramTarget();if(!token||!chat||!caption.trim())return false;
  const esc=(t:string)=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
  for(let i=0;i<2;i++)try{
   const r=await fetch("https://api.telegram.org/bot"+token+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chat,parse_mode:"HTML",text:esc(title)+"\n\n<code>"+esc(caption.trim().slice(0,3000))+"</code>",link_preview_options:{is_disabled:true},disable_notification:true,protect_content:false}),signal:AbortSignal.timeout(10000)});
-  if(r.ok)return true;if(r.status<500&&r.status!==429)return false;
+  if(r.ok)return await messageID(r)||true;if(r.status<500&&r.status!==429)return false;
  }catch{return false}
  return false;
 }
 // Entrega al propietario el archivo descargable para TikTok y los estados de WhatsApp.
-async function sendToOwner(bytes:Uint8Array,video:boolean,caption:string,intro="📲 PARA TU ESTADO DE WHATSAPP\n"+(video?"Video":"Imagen")+". La descripción va abajo, lista para copiar.",keys?:object[][],name=video?"beditours-video.mp4":"beditours-foto.jpg"){
+async function sendToOwner(bytes:Uint8Array,video:boolean,caption:string,intro="📲 PARA TU ESTADO DE WHATSAPP\n"+(video?"Video":"Imagen")+". La descripción va abajo, lista para copiar.",keys?:object[][],name=video?"beditours-video.mp4":"beditours-foto.jpg",done=false){
  const {token,chat}=telegramTarget();if(!token||!chat)return false;
  const form=new FormData();
  form.set("chat_id",chat);
@@ -493,8 +517,11 @@ async function sendToOwner(bytes:Uint8Array,video:boolean,caption:string,intro="
  if(keys)form.set("reply_markup",JSON.stringify({inline_keyboard:keys}));
  // La foto va como documento: Telegram no la recomprime y se descarga con toda la calidad.
  form.set(video?"video":"document",new Blob([bytes as BlobPart],{type:video?"video/mp4":"image/jpeg"}),name);
- try{const r=await fetch("https://api.telegram.org/bot"+token+(video?"/sendVideo":"/sendDocument"),{method:"POST",body:form,signal:AbortSignal.timeout(45000)});if(!r.ok)return false}catch{return false}
- if(caption.trim()&&!await sendCopyable(caption))await telegramNote("No se pudo enviar la descripción del último archivo. Está en el menú de redes del bot.");
+ let file=0;
+ try{const r=await fetch("https://api.telegram.org/bot"+token+(video?"/sendVideo":"/sendDocument"),{method:"POST",body:form,signal:AbortSignal.timeout(45000)});if(!r.ok)return false;if(done)file=await messageID(r)}catch{return false}
+ const text=caption.trim()?await sendCopyable(caption):true;
+ if(!text)await telegramNote("No se pudo enviar la descripción del último archivo. Está en el menú de redes del bot.");
+ if(file)await doneButton(file,typeof text==="number"?text:0);
  return true;
 }
 // Al propietario solo le llega lo que sube a su estado de WhatsApp: las dos historias a su hora y el video del día por la mañana.
@@ -504,7 +531,7 @@ async function enviarWhatsApp(ticket:string){
   const m=r.ok?await r.json():null;if(!m||!/^[0-9a-f-]{36}\.(mp4|jpg)$/.test(m.path))return "idle";
   const f=await fetch(env("SUPABASE_URL")+"/storage/v1/object/authenticated/"+bucket+"/"+m.path,{headers:serviceHeaders(),signal:AbortSignal.timeout(30000),redirect:"error"});if(!f.ok)return "failed";
   const video=m.clase==="video",espera=video&&!m.publicado;
-  const ok=await sendToOwner(new Uint8Array(await f.arrayBuffer()),video,String(m.caption||""),"📲 PARA TU ESTADO DE WHATSAPP\n"+m.pieza+"\n\n"+(video?"En Instagram, Facebook y TikTok sale solo a esa hora.":"En Instagram y Facebook sale sola.")+" El texto va abajo, listo para copiar.",espera?[[{text:"🚫 No publicarlo",callback_data:"stexclude:"+m.id}]]:undefined,video?"beditours-video.mp4":"beditours-estado.jpg");
+  const ok=await sendToOwner(new Uint8Array(await f.arrayBuffer()),video,String(m.caption||""),(video?"📲 PARA TU ESTADO DE WHATSAPP\n":"📲 PARA WHATSAPP Y TIKTOK\n")+m.pieza+"\n\n"+(video?"En Instagram, Facebook y TikTok sale solo a esa hora. El texto va abajo, listo para copiar.":"En Instagram y Facebook sale sola. El texto va abajo. Cuando la subas, toca «Ya la publiqué» y se borra de este chat."),espera?[[{text:"🚫 No publicarlo",callback_data:"stexclude:"+m.id}]]:undefined,video?"beditours-video.mp4":"beditours-estado.jpg",!video);
   if(!ok)return "failed";
   await cleanupRPC(ticket,{p_action:"sent",p_path:m.path});return "sent";
  }catch{return "failed"}

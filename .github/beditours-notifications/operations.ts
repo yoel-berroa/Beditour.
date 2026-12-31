@@ -450,6 +450,12 @@ async function handle(u){
  const q=u.callback_query,m=q?.message||u.message;
  if(q)await tg("answerCallbackQuery",{callback_query_id:q.id});
  if(!await bot({op:"update",id:u.update_id}))return;
+ // «Ya la publiqué»: borra de este chat la historia y su texto. En las redes sigue publicada.
+ const done=q&&String(q.data||"").match(/^stdone:(\d{1,12})$/);
+ if(done){
+  for(const id of [m.message_id,Number(done[1])])if(id)await tg("deleteMessage",{chat_id:chat,message_id:id});
+  return;
+ }
  if(!q&&(m.photo||m.video||m.document))return socialFile(m);
  const at=m.location,place=at&&Number.isFinite(at.latitude)&&Number.isFinite(at.longitude)?"https://maps.google.com/?q="+at.latitude.toFixed(6)+","+at.longitude.toFixed(6):null;
  if(!q&&m.reply_to_message?.from?.is_bot&&place){

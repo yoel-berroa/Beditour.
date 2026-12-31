@@ -135,6 +135,13 @@ def interes(clave,g,D=None):
  if g['tour']=='General' and g['ruta'] not in prioridad():general=exacta # guías de Punta Cana: su tema es todo el video
  # Una pregunta suelta de una excursión muy buscada no pasa por delante del video de esa excursión.
  return round(exacta+.5*general+(.6 if g['tipo']!='pregunta' else 0),3)
+# Orden de excursiones por día, igual que bt_social.tema_rotacion (propietario, 31-dic-2026).
+ROTACION=['zipline','saona','buggy','ciudad','delfines','samana','sacred','privada','polaris','catalina','caballo','barco','sacrednoche','vip','jetski','parque','buggyvip','polarisnoche']
+def rotacion(hoy=None):
+ """Clave del video de la excursión que toca dentro de 6 días: lo que ya está en cola va delante."""
+ import datetime
+ n=((hoy or datetime.date.today())+datetime.timedelta(6)-datetime.date(2027,1,1)).days
+ return ROTACION[n%len(ROTACION)]+('-es' if n%2==0 else '-en')
 def siguiente(usados):
  """El tema más buscado entre los que faltan. Alterna idioma, no repite excursión al día siguiente y reparte las que ya salieron hace poco."""
  G=todos();o=orden(G);libres=[k for k in o if k not in usados]

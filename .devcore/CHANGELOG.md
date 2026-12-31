@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2026-12-31 Redes: desde el 1-ene, una excursión por día (18 por turnos) con 6 historias de foto e idea distintas (scripts/social/historias.py), carrusel y video del mismo tema; cada historia llega por Telegram con «Ya la publiqué», que la borra del chat.
+
 - 2026-12-31 Redes: se pide el video de zip line (zipline-es) para el 1 de enero; el de Saona pasa al 3 de enero, sin borrarlo.
 
 - 2026-12-31: la publicación diaria de foto (12:30) sale en carrusel de 5 en Instagram y Facebook (pedido y aprobado por el propietario): su tarjeta y 4 fotos de la misma excursión en assets/social/carrusel.

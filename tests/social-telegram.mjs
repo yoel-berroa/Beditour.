@@ -40,6 +40,7 @@ globalThis.fetch=async(u,o={})=>{
   return Response.json({ok:true});
  }
  if(url.endsWith("/answerCallbackQuery"))return Response.json({ok:true});
+ if(url.endsWith("/deleteMessage"))return Response.json({ok:true,result:true});
  if(url.endsWith("/sendMessage"))return Response.json({ok:true,result:{message_id:seq++}});
  throw Error("Unexpected "+url);
 };
@@ -68,6 +69,8 @@ await press("stdisarm");assert.equal(authorized,false);
 await press("stcaption:"+draftId);assert.ok(replyId);
 await handler(msg("Texto actualizado",123456789,replyId));assert.equal(draft.caption,"Texto actualizado");
 await press("sapprove:"+draftId);assert.equal(draft.state,"approved");
+const antes=events.length;await press("stdone:77");
+assert.ok(events.slice(antes).some(([url,b])=>url.endsWith("/deleteMessage")&&b.message_id===77),"«Ya la publiqué» borra la historia y su texto");
 assert.ok(events.every(([url,b])=>!url.includes("graph.facebook.com")));
 for(const [,b] of events)for(const row of b.reply_markup?.inline_keyboard||[])for(const x of row)if(x.callback_data)assert.ok(Buffer.byteLength(x.callback_data)<=64);
 console.log("Telegram: biblioteca, confirmación de derechos, doble autorización, replay rechazado, revocación, edición, aprobación y callbacks <=64 bytes verificados con mocks.");
