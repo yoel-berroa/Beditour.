@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2026-12-31 Redes: se pide el video de zip line (zipline-es) para el 1 de enero; el de Saona pasa al 3 de enero, sin borrarlo.
+
 - 2026-12-31: la publicación diaria de foto (12:30) sale en carrusel de 5 en Instagram y Facebook (pedido y aprobado por el propietario): su tarjeta y 4 fotos de la misma excursión en assets/social/carrusel.
 - 2026-12-31 · Guía del día publicada desde la cola: Cascadas cerca de Punta Cana: cuál visitar en un día (/guia-cascadas-cerca-de-punta-cana). Búsqueda elegida: punta cana waterfall excursions. Quedan 3 preparadas.
 - 30-dic-2026: al escribir el hotel en el teléfono, la lista ya no tapa el aviso de otra salida, «Continuar» no tapa su botón y no sale el aviso de taxi que lo contradecía.

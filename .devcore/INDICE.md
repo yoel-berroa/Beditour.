@@ -180,6 +180,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 
 - `scripts/social/carrusel.py` — Fotos 2 a 5 del carrusel de la publicación diaria
 - `scripts/social/font_atlas.py` — Genera supabase/functions/social-cycle/font-atlas.ts (DejaVu Sans, 96 px)
+- `scripts/social/historias.py` — Seis historias al día de la misma excursión (decisión del propietario, 31-dic-2026), cada una con foto e idea distintas.
 - `scripts/social/music.py` — Música original de Beditours (sintetizada aquí; sin samples ni obras de terceros).
 - `scripts/social/photos.py` — Fotos para redes
 - `scripts/social/sello.js` — Tarjeta completa para publicación (1080x1350) o vertical (1080x1920)
