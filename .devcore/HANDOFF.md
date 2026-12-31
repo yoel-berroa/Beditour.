@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T23:19:00-04:00
+- Fecha: 2026-12-30T23:20:55-04:00
 - Rama: main
-- Último commit base verificado: `8dbcbf9e1460b20e3d4a4fdd24215b6a202b99de` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: los navegadores recuerdan la conexión segura (HSTS 6 meses, sin subdominios ni preload) desde _headers.
+- Último commit base verificado: `fac3d93a221ba521742253a8dce8f4935c34c422` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: borradas de Supabase tres funciones de prueba sin uso (qa-fotos, gsc-check, paypal-sandbox-check).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, _headers
-- Avances anteriores: panel administrativo reorganizado en cinco secciones (Reservas, Fechas, Resumen, Marketing, Ajustes), barra inferior en el teléfono y fichas de reserva resumid… | puestas al día las pruebas internas atrasadas (diseño por pasos, pregunta de zona, guía nueva de barco) y el buscador interno vuelve a contestar qué días sale… | corregidas dos pruebas internas atrasadas (hora «am» en los avisos de privadas; enlaces del panel de contenido sin depender de la excursión del día). No cambia…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/INTEGRATIONS.json, .devcore/modules/infrastructure.md
+- Avances anteriores: los navegadores recuerdan la conexión segura (HSTS 6 meses, sin subdominios ni preload) desde _headers. | panel administrativo reorganizado en cinco secciones (Reservas, Fechas, Resumen, Marketing, Ajustes), barra inferior en el teléfono y fichas de reserva resumid… | puestas al día las pruebas internas atrasadas (diseño por pasos, pregunta de zona, guía nueva de barco) y el buscador interno vuelve a contestar qué días sale…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

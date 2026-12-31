@@ -1,14 +1,15 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T23:19:00-04:00",
+  "updated_at": "2026-12-30T23:20:55-04:00",
   "rama": "main",
-  "baseline_commit": "8dbcbf9e1460b20e3d4a4fdd24215b6a202b99de",
-  "ultimo_avance": "los navegadores recuerdan la conexión segura (HSTS 6 meses, sin subdominios ni preload) desde _headers.",
+  "baseline_commit": "fac3d93a221ba521742253a8dce8f4935c34c422",
+  "ultimo_avance": "borradas de Supabase tres funciones de prueba sin uso (qa-fotos, gsc-check, paypal-sandbox-check).",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
-    "_headers"
+    ".devcore/INTEGRATIONS.json",
+    ".devcore/modules/infrastructure.md"
   ],
-  "cambios": "panel administrativo reorganizado en cinco secciones (Reservas, Fechas, Resumen, Marketing, Ajustes), barra inferior en el teléfono y fichas de reserva resumid… | puestas al día las pruebas internas atrasadas (diseño por pasos, pregunta de zona, guía nueva de barco) y el buscador interno vuelve a contestar qué días sale… | corregidas dos pruebas internas atrasadas (hora «am» en los avisos de privadas; enlaces del panel de contenido sin depender de la excursión del día). No cambia…",
+  "cambios": "los navegadores recuerdan la conexión segura (HSTS 6 meses, sin subdominios ni preload) desde _headers. | panel administrativo reorganizado en cinco secciones (Reservas, Fechas, Resumen, Marketing, Ajustes), barra inferior en el teléfono y fichas de reserva resumid… | puestas al día las pruebas internas atrasadas (diseño por pasos, pregunta de zona, guía nueva de barco) y el buscador interno vuelve a contestar qué días sale…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"

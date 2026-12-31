@@ -28,12 +28,6 @@
         "verify_jwt": false
       },
       {
-        "slug": "paypal-sandbox-check",
-        "version": 12,
-        "status": "ACTIVE",
-        "verify_jwt": true
-      },
-      {
         "slug": "saona-availability",
         "version": 13,
         "status": "ACTIVE",
