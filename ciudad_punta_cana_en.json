@@ -1,0 +1,254 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "Want to discover the Dominican capital, and its history, in a single day?",
+  "voz": "Want to discover the Dominican capital, and its history, in a single day?",
+  "fonemas": "wˈɔnt tə dɪskˈʌvəɹ ðə dəmˈɪnɪkən kˈæpɪTəl, ænd ɪts hˈɪstəɹɹi, ɪn ə sˈɪŋɡəl dˈA?",
+  "oido": "Want to discover the Dominican capital and its history in a single day?",
+  "nota": 1.0,
+  "seg": 3.91
+ },
+ {
+  "escena": "gancho",
+  "texto": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through the Santo Domingo excursion step by step, leaving from Punta Cana.",
+  "voz": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through the Santo Domingo excursion step by step, leaving from Punta Cana.",
+  "fonemas": "hˈI! Im bˈɛdi, ðə bˈɛditˈʊɹz pˈæɹət, ænd Il wˈɔk ju θɹu ðə sˈæntO dˈOmˈɪŋɡˌO ɛkskˈɜɹʃən stˈɛp bI stˈɛp, lˈivɪŋ fɹʌm pˈʌntə kˈɑnə.",
+  "oido": "Hi, I'm Bedi, the Beditours parrot, and I'll walk you through the Santo Domingo excursion step by step, leaving from Punta Cana.",
+  "nota": 1.0,
+  "seg": 7.5
+ },
+ {
+  "escena": "hotel",
+  "texto": "First, we pick you up at your hotel in Punta Cana. The exact time varies by hotel, and we tell you after you book.",
+  "voz": "First, we pick you up at your hotel in Punta Cana. The exact time varies by hotel, and we tell you after you book.",
+  "fonemas": "fˈɜɹst, wi pˈɪk ju ˌʌp æt jʊɹ hOtˈɛl ɪn pˈʌntə kˈɑnə. ðɪ ɛɡzˈækt tˈIm vˈɛɹiz bI hOtˈɛl, ænd wi tˈɛl ju ˈæftəɹ ju bˈʊk.",
+  "oido": "First, we pick you up at your hotel in Punta Cana. The exact time varies by hotel, and we tell you after you book.",
+  "nota": 1.0,
+  "seg": 6.68
+ },
+ {
+  "escena": "camino",
+  "texto": "From there, we drive to Santo Domingo. It takes about two hours.",
+  "voz": "From there, we drive to Santo Domingo. It takes about two hours.",
+  "fonemas": "fɹʌm ðˈɛɹ, wi dɹˈIv tə sˈæntO dˈOmˈɪŋɡˈO. ɪt tˈAks əbˌWt tˈu ˈWəɹz.",
+  "oido": "From there, we drive to Santo Domingo. It takes about two hours.",
+  "nota": 1.0,
+  "seg": 3.72
+ },
+ {
+  "escena": "camino",
+  "texto": "Round-trip transport is included, so you just sit back and enjoy the ride.",
+  "voz": "Round-trip transport is included, so you just sit back and enjoy the ride.",
+  "fonemas": "ɹˈWndtɹˈɪp tɹˈænspoɹt ɪz ɪŋklˈudd, sˌO ju ʤˈʌst sˈɪt bˈæk ænd ɛnʤˈY ðə ɹˈId.",
+  "oido": "Round trip transport is included, so you just sit back and enjoy the ride.",
+  "nota": 1.0,
+  "seg": 3.85
+ },
+ {
+  "escena": "ojos",
+  "texto": "The first stop is Los Tres Ojos National Park.",
+  "voz": "The first stop is Los Tres Ojos National Park.",
+  "fonemas": "ðə fˈɜɹst stˈɑp ɪz lˈOz tɹˈAz ˈOhˈOz nˈæʃənəl pˈɑɹk.",
+  "oido": "The first stop is Lowe's Trays, Oho's National Park.",
+  "nota": 0.938,
+  "seg": 2.79
+ },
+ {
+  "escena": "ojos",
+  "texto": "You walk down the cave steps, and see how the color of the water changes between shade and sunlight.",
+  "voz": "You walk down the cave steps, and see how the color of the water changes between shade and sunlight.",
+  "fonemas": "ju wˈɔk dˌWn ðə kˈAv stˈɛps, ænd sˈi hˌW ðə kˈʌləɹɹ ʌvðə wˈɔTəɹ ʧˈAnʤz btwˌin ʃˈAd ænd sˈʌnlIt.",
+  "oido": "You walk down the cave steps and see how the color of the water changes between shade and sunlight.",
+  "nota": 1.0,
+  "seg": 5.01
+ },
+ {
+  "escena": "faro",
+  "texto": "Then we stop at the Columbus Lighthouse, to take photos of the monument and its gardens.",
+  "voz": "Then we stop at the Columbus Lighthouse, to take photos of the monument and its gardens.",
+  "fonemas": "ðˈɛn wi stˈɑp æt ðə kəlˈʌmbəs lˈIthWs, tə tˈAk fˈOTOz ʌvðə mˈɑnjumənt ænd ɪts ɡˈɑɹdənz.",
+  "oido": "Then we stop at the Columbus Lighthouse to take photos of the monument and its gardens.",
+  "nota": 1.0,
+  "seg": 4.68
+ },
+ {
+  "escena": "palacio",
+  "texto": "Next is the National Palace, with its great dome and its columns.",
+  "voz": "Next is the National Palace, with its great dome and its columns.",
+  "fonemas": "nˈɛkst ɪz ðə nˈæʃənəl pˈælɪs, wɪð ɪts ɡɹˈAt dˈOm ænd ɪts kˈɑlʌmz.",
+  "oido": "Next is the National Palace, with its great dome and its columns.",
+  "nota": 1.0,
+  "seg": 3.48
+ },
+ {
+  "escena": "malecon",
+  "texto": "At the Malecón, we get out, and you take your photo at the sign, with the Caribbean Sea behind you.",
+  "voz": "At the Malecón, we get out, and you take your photo at the sign, with the Caribbean Sea behind you.",
+  "fonemas": "æt ðə mˈɑlˈAkˈOn, wi ɡɛt ˈWt, ænd ju tˈAk jʊɹ fˈOTO æt ðə sˈIn, wɪððə kˌæɹəbˈiən sˈi bhˈInd ju.",
+  "oido": "At the Malay cone, we get out, and you take your photo at the sign with the Caribbean Sea behind you.",
+  "nota": 0.974,
+  "seg": 5.01
+ },
+ {
+  "escena": "almuerzo",
+  "texto": "After that, we take a break for lunch. Lunch is included.",
+  "voz": "After that, we take a break for lunch. Lunch is included.",
+  "fonemas": "ˈæftəɹ ðˈæt, wi tˈAk ə bɹˈAk fɔɹ lˈʌnʧ. lˈʌnʧ ɪz ɪŋklˈudd.",
+  "oido": "After that, we take a break for lunch. Lunch is included.",
+  "nota": 1.0,
+  "seg": 3.1
+ },
+ {
+  "escena": "colonial",
+  "texto": "And we arrive at the Colonial Zone. Here we go on foot, past colorful buildings, balconies and flowering vines.",
+  "voz": "And we arrive at the Colonial Zone. Here we go on foot, past colorful buildings, balconies and flowering vines.",
+  "fonemas": "ænd wi əɹɹˈIv æt ðə kəlˈOnɪəl zˈOn. hˈɪɹ wi ɡˌO ˌɔn fˈʊt, pˈæst kˈʌləɹfəl bˈɪldɪŋz, bˈælkəniz ænd flˈWəɹɹɪŋ vˈInz.",
+  "oido": "And we arrive at the colonial zone. Here we go on foot past colorful buildings, balconies, and flowering vines.",
+  "nota": 1.0,
+  "seg": 6.46
+ },
+ {
+  "escena": "colonial",
+  "texto": "We visit the First Cathedral of the Americas, with the figures carved in stone at its entrance.",
+  "voz": "We visit the First Cathedral of the Americas, with the figures carved in stone at its entrance.",
+  "fonemas": "wi vˈɪzɪt ðə fˈɜɹst kəθˈidɹəl ʌvðɪ əmˈɛɹɪkəz, wɪððə fˈɪɡjəɹz kˈɑɹvd ɪn stˈOn æT ɪts ˈɛntɹəns.",
+  "oido": "We visit the first cathedral of the Americas, with the figures carved in stone at its entrance.",
+  "nota": 1.0,
+  "seg": 5.39
+ },
+ {
+  "escena": "colonial",
+  "texto": "The ruins of San Nicolás de Bari, one of the first hospitals in the colonial Americas.",
+  "voz": "The ruins of San Nicolás de Bari, one of the first hospitals in the colonial Americas.",
+  "fonemas": "ðə ɹˈuɪnz ʌv sˌæn nˌɪkəlˈɑz də bˈɑɹɹi, wˈʌn ʌvðə fˈɜɹst hˈɑspɪTəlz ɪnðə kəlˈOnɪəl əmˈɛɹɪkəz.",
+  "oido": "The ruins of San Nicolás de Bari, one of the first hospitals in the colonial Americas.",
+  "nota": 1.0,
+  "seg": 5.01
+ },
+ {
+  "escena": "colonial",
+  "texto": "And Las Damas Street, one of the first streets in the city.",
+  "voz": "And Las Damas Street, one of the first streets in the city.",
+  "fonemas": "ænd lˌɑs dˈɑməz stɹˈit, wˈʌn ʌvðə fˈɜɹst stɹˈits ɪnðə sˈɪTi.",
+  "oido": "And Las Damas Street, one of the first streets in the city.",
+  "nota": 1.0,
+  "seg": 2.93
+ },
+ {
+  "escena": "colonial",
+  "texto": "We also visit the National Pantheon, which honors the people who shaped Dominican history.",
+  "voz": "We also visit the National Pantheon, which honors the people who shaped Dominican history.",
+  "fonemas": "wi ˈɔlsO vˈɪzɪt ðə nˈæʃənəl pˈænθɪən, wˌɪʧ ˈɑnəɹz ðə pˈipəl hˌu ʃˈApt dəmˈɪnɪkən hˈɪstəɹɹi.",
+  "oido": "We also visit the National Pantheon, which honors the people who shaped Dominican history.",
+  "nota": 1.0,
+  "seg": 4.73
+ },
+ {
+  "escena": "colonial",
+  "texto": "In Columbus Park, you see the statue of Christopher Columbus, with the cathedral behind it.",
+  "voz": "In Columbus Park, you see the statue of Christopher Columbus, with the cathedral behind it.",
+  "fonemas": "ɪn kəlˈʌmbəs pˈɑɹk, ju sˈi ðə stˈæʧu ʌv kɹˈɪstəfəɹ kəlˈʌmbəs, wɪððə kəθˈidɹəl bhˈInd ɪt.",
+  "oido": "In Columbus Park, you see the statue of Christopher Columbus, with the cathedral behind it.",
+  "nota": 1.0,
+  "seg": 4.79
+ },
+ {
+  "escena": "colonial",
+  "texto": "And in Plaza de España, we go inside the Alcázar de Colón, where Diego Colón and María de Toledo lived.",
+  "voz": "And in Plaza de España, we go inside the Alcázar de Koh-lone, where Diego Koh-lone and María de Toledo lived.",
+  "fonemas": "ænd ɪn plˈɑzə də ɛspˈɑnjə, wi ɡˌO ɪnsˈId ðɪ ˈælkˈɑsˈɑɹ də kˈOlˈOn, wˌɛɹ dɪˈAɡO kˈOlˈOn ænd mˈæɹiə də tɑlˈidO lˈɪvd.",
+  "oido": "And in Plaza de España, we go inside the Alcázar de Colón, where Diego Colón and María de Toledo lived.",
+  "nota": 1.0,
+  "seg": 6.84
+ },
+ {
+  "escena": "colonial",
+  "texto": "We also walk past the houses where some of the Spanish settlers lived.",
+  "voz": "We also walk past the houses where some of the Spanish settlers lived.",
+  "fonemas": "wi ˈɔlsO wˈɔk pˈæst ðə hˈWzz wˌɛɹ sˌʌm ʌvðə spˈænɪʃ sˈɛtləɹz lˈɪvd.",
+  "oido": "We also walk past the house where some of the Spanish settlers lived.",
+  "nota": 0.991,
+  "seg": 3.42
+ },
+ {
+  "escena": "tiendas",
+  "texto": "Before we leave, we visit several shops, in case you want to take a souvenir home.",
+  "voz": "Before we leave, we visit several shops, in case you want to take a souvenir home.",
+  "fonemas": "bfˌoɹ wi lˈiv, wi vˈɪzɪt sˈɛvɹəl ʃˈɑps, ɪn kˈAs ju wˈɔnt tə tˈAk ə sˌuvənˈɪɹ hˈOm.",
+  "oido": "Before we leave, we visit several shops, in case you want to take a souvenir home.",
+  "nota": 1.0,
+  "seg": 4.25
+ },
+ {
+  "escena": "retorno",
+  "texto": "When we finish, we take you back to your hotel in Punta Cana. It is about two more hours.",
+  "voz": "When we finish, we take you back to your hotel in Punta Cana. It is about two more hours.",
+  "fonemas": "wˌɛn wi fˈɪnɪʃ, wi tˈAk ju bˈæk tə jʊɹ hOtˈɛl ɪn pˈʌntə kˈɑnə. ɪT ɪz əbˌWt tˈu mˈoɹ ˈWəɹz.",
+  "oido": "When we finish, we take you back to your hotel in Punta Cana. It is about two more hours.",
+  "nota": 1.0,
+  "seg": 5.0
+ },
+ {
+  "escena": "orden",
+  "texto": "After Los Tres Ojos, the order of the visits may change.",
+  "voz": "After Los Tres Ojos, the order of the visits may change.",
+  "fonemas": "ˈæftəɹ lˈOz tɹˈAz ˈOhˈOz, ðɪ ˈɔɹdəɹɹ ʌvðə vˈɪzɪts mˈA ʧˈAnʤ.",
+  "oido": "After Lowe's trays owe hoes, the order of the visits may change.",
+  "nota": 0.939,
+  "seg": 3.4
+ },
+ {
+  "escena": "incluye",
+  "texto": "Round-trip transport, lunch, and the entrance fees to the places we visit are all included.",
+  "voz": "Round-trip transport, lunch, and the entrance fees to the places we visit are all included.",
+  "fonemas": "ɹˈWndtɹˈɪp tɹˈænspoɹt, lˈʌnʧ, ænd ðɪ ˈɛntɹəns fˈiz tə ðə plˈAsz wi vˈɪzɪt ɑɹ ˈɔl ɪŋklˈudd.",
+  "oido": "Round trip transport, lunch, and the entrance fees to the place we visit are all included.",
+  "nota": 0.993,
+  "seg": 4.91
+ },
+ {
+  "escena": "llevar",
+  "texto": "Wear comfortable clothes and shoes, because we get out and walk a little. Also bring a bag for your things, and some cash for souvenirs.",
+  "voz": "Wear comfortable clothes and shoes, because we get out and walk a little. Also bring a bag for your things, and some cash for souvenirs.",
+  "fonemas": "wˈɛɹ kˈʌmftəbəl klˈOðz ænd ʃˈuz, bɪkˈʌz wi ɡɛt ˈWt ænd wˈɔk ə lˈɪTəl. ˈɔlsO bɹˈɪŋ ə bˈæɡ fɔɹ jʊɹ θˈɪŋz, ænd sˌʌm kˈæʃ fɔɹ sˌuvənˈɪɹz.",
+  "oido": "Wear comfortable clothes and shoes because we get out and walk a little. Also bring a bag for your things and some cash for souvenirs.",
+  "nota": 1.0,
+  "seg": 7.3
+ },
+ {
+  "escena": "pago",
+  "texto": "How do you pay? In cash, on the same day, when we pick you up. Or online, by card or PayPal, when you book.",
+  "voz": "How do you pay? In cash, on the same day, when we pick you up. Or online, by card or PayPal, when you book.",
+  "fonemas": "hˌW dˈu ju pˈA? ɪn kˈæʃ, ɔnðə sˈAm dˈA, wˌɛn wi pˈɪk ju ˈʌp. ɔɹ ˈɑnlIn, bI kˈɑɹd ɔɹ pˈA pˈæl, wˌɛn ju bˈʊk.",
+  "oido": "How do you pay in cash on the same day when we pick you up? Or online by card or PayPal when you book?",
+  "nota": 1.0,
+  "seg": 5.79
+ },
+ {
+  "escena": "cambio",
+  "texto": "If your plans change, you get your money back, as long as you let us know at least 24 hours before.",
+  "voz": "If your plans change, you get your money back, as long as you let us know at least 24 hours before.",
+  "fonemas": "ɪf jʊɹ plˈænz ʧˈAnʤ, ju ɡɛt jʊɹ mˈʌni bˈæk, æz lˈɔŋ æz ju lˈɛt ˌʌs nˈO æt lˈist twˈɛnti fˈoɹ ˈWəɹz bfˈoɹ.",
+  "oido": "If your plans change, you get your money back, as long as you let us know at least 24 hours before.",
+  "nota": 1.0,
+  "seg": 5.51
+ },
+ {
+  "escena": "cambio",
+  "texto": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "voz": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "fonemas": "ɪf wi hæv tə kˈænsəl bɪkˈʌz ʌv bˈæd wˈɛðəɹ, wi ʧˈAnʤ ðə dˈAt. ænd ɪf ju kˈænt mˈAk ɪt, ju ɡɛt wˈʌnhˈʌndɹɪd pəɹsˈɛnt ʌv jʊɹ mˈʌni bˈæk.",
+  "oido": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "nota": 1.0,
+  "seg": 7.17
+ },
+ {
+  "escena": "cierre",
+  "texto": "We go every day. Book at Beditours.com. See you in the capital!",
+  "voz": "We go every day. Book at Beditours.com. See you in the capital!",
+  "fonemas": "wi ɡˌO ˈɛvɹi dˈA. bˈʊk æt bˈɛditˈʊɹz dˈɑt kˈɑm. sˈi ju ɪnðə kˈæpɪTəl!",
+  "oido": "We go every day. Book at beditours.com. See you in the capital.",
+  "nota": 1.0,
+  "seg": 3.68
+ }
+]

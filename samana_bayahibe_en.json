@@ -1,0 +1,245 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "A waterfall, a horseback ride and a dream beach, all in a single day?",
+  "voz": "A waterfall, a horseback ride and a dream beach, all in a single day?",
+  "fonemas": "ə wˈɔTəɹfˌɔl, ə hˈɔɹsbæk ɹˈId ænd ə dɹˈim bˈiʧ, ˈɔl ɪn ə sˈɪŋɡəl dˈA?",
+  "oido": "A waterfall, a horseback ride and a dream beach, all in a single day.",
+  "nota": 1.0,
+  "seg": 3.74
+ },
+ {
+  "escena": "gancho",
+  "texto": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through the Samaná excursion step by step, leaving from Bayahíbe.",
+  "voz": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through the Samaná excursion step by step, leaving from Bayahíbe.",
+  "fonemas": "hˈI! Im bˈɛdi, ðə bˈɛditˈʊɹz pˈæɹət, ænd Il wˈɔk ju θɹu ðə sˈɑmˈɑnˈɑ ɛkskˈɜɹʃən stˈɛp bI stˈɛp, lˈivɪŋ fɹʌm bˈɑjˈɑˈibA.",
+  "oido": "Hi, I'm Bedi, the Beditours parrot, and I'll walk you through the Saona excursion step by step, leaving from Bayahíbe.",
+  "nota": 0.984,
+  "seg": 6.85
+ },
+ {
+  "escena": "hotel",
+  "texto": "First, the transport picks you up at your hotel in Bayahíbe. We tell you the exact time once we know your hotel.",
+  "voz": "First, the transport picks you up at your hotel in Bayahíbe. We tell you the exact time once we know your hotel.",
+  "fonemas": "fˈɜɹst, ðə tɹˈænspoɹt pˈɪks ju ˌʌp æt jʊɹ hOtˈɛl ɪn bˈɑjˈɑˈibA. wi tˈɛl ju ðɪ ɛɡzˈækt tˈIm wˈʌns wi nˈO jʊɹ hOtˈɛl.",
+  "oido": "First, the transport picks you up at your hotel in Bayahíbe. We tell you the exact time once we know your hotel.",
+  "nota": 1.0,
+  "seg": 5.88
+ },
+ {
+  "escena": "camino",
+  "texto": "The transport takes you to Punta Cana, where you meet up with us. It takes about one hour.",
+  "voz": "The transport takes you to Punta Cana, where you meet up with us. It takes about one hour.",
+  "fonemas": "ðə tɹˈænspoɹt tˈAks ju tə pˈʌntə kˈɑnə, wˌɛɹ ju mˈit ˈʌp wɪð ˌʌs. ɪt tˈAks əbˌWt wˈʌn ˈWəɹ.",
+  "oido": "The transport takes you to Punta Cana, where you meet up with us. It takes about one hour.",
+  "nota": 1.0,
+  "seg": 4.6
+ },
+ {
+  "escena": "camino",
+  "texto": "Round-trip transport from Bayahíbe is added to your booking total. There is no minimum: you can book for just one person.",
+  "voz": "Round-trip transport from Bayahíbe is added to your booking total. There is no minimum: you can book for just one person.",
+  "fonemas": "ɹˈWndtɹˈɪp tɹˈænspoɹt fɹʌm bˈɑjˈɑˈibA ɪz ˈædd tə jʊɹ bˈʊkɪŋ tˈOTəl. ðɛɹ ɪz nˈO mˈɪnɪməm: ju kæn bˈʊk fɔɹ ʤˈʌst wˈʌn pˈɜɹsən.",
+  "oido": "Round trip transport from Bayahíbe is adds to your booking total. There is no minimum. You can book for just one person.",
+  "nota": 0.984,
+  "seg": 6.63
+ },
+ {
+  "escena": "canitas",
+  "texto": "And from Punta Cana we head together to the Cañitas tourist dock. It's about one hour and twenty minutes more.",
+  "voz": "And from Punta Cana we head together to the Cañitas tourist dock. It's about one hour and twenty minutes more.",
+  "fonemas": "ænd fɹʌm pˈʌntə kˈɑnə wi hˈɛd təɡˌɛðəɹ tə ðə kˈɑnjˈiTəz tˈʊɹɹɪst dˈɑk. ɪts əbˌWt wˈʌn ˈWəɹ ænd twˈɛnti mˈɪnɪts mˈoɹ.",
+  "oido": "And from Punta Cana, we head together to the Kanyita's tourist dock. It's about one hour and 20 minutes more.",
+  "nota": 0.936,
+  "seg": 6.2
+ },
+ {
+  "escena": "desayuno",
+  "texto": "At the dock we have breakfast before boarding. Breakfast is included.",
+  "voz": "At the dock we have breakfast before boarding. Breakfast is included.",
+  "fonemas": "æt ðə dˈɑk wi hæv bɹˈɛkfəst bfˌoɹ bˈoɹdɪŋ. bɹˈɛkfəst ɪz ɪŋklˈudd.",
+  "oido": "At the dock we have breakfast for boarding. Breakfast is included.",
+  "nota": 0.973,
+  "seg": 3.5
+ },
+ {
+  "escena": "bahia",
+  "texto": "Then we get on the boat, and we cross Samaná Bay.",
+  "voz": "Then we get on the boat, and we cross Samaná Bay.",
+  "fonemas": "ðˈɛn wi ɡɛt ɔnðə bˈOt, ænd wi kɹˈɔs sˈɑmˈɑnˈɑ bˈA.",
+  "oido": "Then we get on the boat and we cross Samanabé.",
+  "nota": 0.959,
+  "seg": 2.46
+ },
+ {
+  "escena": "ballenas",
+  "texto": "Coming between January 15 and March 30? Then, on the way, we go out to see the whales.",
+  "voz": "Coming between January 15 and March 30? Then, on the way, we go out to see the whales.",
+  "fonemas": "kˈʌmɪŋ btwˌin ʤˈænjuˌɛɹi fˈɪftin ænd mˈɑɹʧ θˈɜɹTi? ðˈɛn, ɔnðə wˈA, wi ɡˌO ˈWt tə sˈi ðə wˈAlz.",
+  "oido": "Coming between January 15 and March 30, then on the way we go out to see the whales.",
+  "nota": 1.0,
+  "seg": 5.21
+ },
+ {
+  "escena": "ballenas",
+  "texto": "Sightings are not guaranteed. It depends on the sea, and on how the animals behave.",
+  "voz": "Sightings are not guaranteed. It depends on the sea, and on how the animals behave.",
+  "fonemas": "sˈITɪŋz ɑɹ nˌɑt ɡˌæɹəntˈid. ɪt dpˈɛndz ɔnðə sˈi, ænd ˌɔn hˌW ðɪ ˈænɪməlz bhˈAv.",
+  "oido": "Sightings are not guaranteed. It depends on the sea and on how the animals pave.",
+  "nota": 0.969,
+  "seg": 4.56
+ },
+ {
+  "escena": "ballenas",
+  "texto": "The rest of the year, the excursion is the same, but without the whale watching.",
+  "voz": "The rest of the year, the excursion is the same, but without the whale watching.",
+  "fonemas": "ðə ɹˈɛst ʌvðə jˈɪɹ, ðɪ ɛkskˈɜɹʃən ɪz ðə sˈAm, bˌʌt wɪðˌWt ðə wˈAl wˈɑʧɪŋ.",
+  "oido": "The rest of the year, the excursion is the same, but without the whale watching.",
+  "nota": 1.0,
+  "seg": 3.89
+ },
+ {
+  "escena": "safari",
+  "texto": "When we get to Samaná, a safari-style truck is waiting to take us around the town.",
+  "voz": "When we get to Samaná, a safari-style truck is waiting to take us around the town.",
+  "fonemas": "wˌɛn wi ɡɛt tə sˈɑmˈɑnˈɑ, ə səfˈɑɹɹistˈIl tɹˈʌk ɪz wˈATɪŋ tə tˈAk ˌʌs əɹɹˈWnd ðə tˈWn.",
+  "oido": "When we get to Saona, a safari-style truck is waiting to take us around the town.",
+  "nota": 0.976,
+  "seg": 4.64
+ },
+ {
+  "escena": "casitas",
+  "texto": "And we visit its famous colorful little houses.",
+  "voz": "And we visit its famous colorful little houses.",
+  "fonemas": "ænd wi vˈɪzɪt ɪts fˈAməs kˈʌləɹfəl lˈɪTəl hˈWzz.",
+  "oido": "And we visit its famous colorful little house.",
+  "nota": 0.987,
+  "seg": 2.19
+ },
+ {
+  "escena": "rancho",
+  "texto": "Then we arrive at the ranch. From there you go to the waterfall on horseback or on foot, whichever you like.",
+  "voz": "Then we arrive at the ranch. From there you go to the waterfall on horseback or on foot, whichever you like.",
+  "fonemas": "ðˈɛn wi əɹɹˈIv æt ðə ɹˈænʧ. fɹʌm ðɛɹ ju ɡˌO tə ðə wˈɔTəɹfˌɔl ˌɔn hˈɔɹsbæk ɔɹ ˌɔn fˈʊt, wɪʧˈɛvəɹ ju lˈIk.",
+  "oido": "Then we arrive at the ranch. From there, you go to the waterfall on horseback or on foot, whichever you like.",
+  "nota": 1.0,
+  "seg": 5.82
+ },
+ {
+  "escena": "salto",
+  "texto": "And there it is: the El Limón Waterfall. We enjoy the waterfall for about 25 minutes.",
+  "voz": "And there it is: the El Limón Waterfall. We enjoy the waterfall for about 25 minutes.",
+  "fonemas": "ænd ðɛɹ ɪT ˈɪz: ðɪ ˌɛl lˈimˈOn wˈɔTəɹfˌɔl. wi ɛnʤˈY ðə wˈɔTəɹfˌɔl fɔɹ əbˌWt twˈɛnti fˈIv mˈɪnɪts.",
+  "oido": "And there it is, the El Limón waterfall. We enjoy the waterfall for about 25 minutes.",
+  "nota": 1.0,
+  "seg": 5.57
+ },
+ {
+  "escena": "almuerzo",
+  "texto": "On the way back from the waterfall, we have a buffet lunch.",
+  "voz": "On the way back from the waterfall, we have a buffet lunch.",
+  "fonemas": "ɔnðə wˈA bˈæk fɹʌmðə wˈɔTəɹfˌɔl, wi hæv ə bˈʌfA lˈʌnʧ.",
+  "oido": "On the way back from the waterfall, we have a buffet lunch.",
+  "nota": 1.0,
+  "seg": 2.74
+ },
+ {
+  "escena": "cayo",
+  "texto": "We board again, heading to Cayo Levantado, known as Bacardi Island.",
+  "voz": "We board again, heading to Cayo Levantado, known as Bacardi Island.",
+  "fonemas": "wi bˈoɹd əɡˈɛn, hˈɛdɪŋ tə kˈIjˈO lˈAvˈɑntˈɑdˈO, nˈOn æz bˈɑkˈɑɹdˈi ˈIlənd.",
+  "oido": "We board again, heading to Cayo Levantado, known as Bacardi Island.",
+  "nota": 1.0,
+  "seg": 4.16
+ },
+ {
+  "escena": "cayo",
+  "texto": "Here you enjoy its beautiful beach, and have a nice swim.",
+  "voz": "Here you enjoy its beautiful beach, and have a nice swim.",
+  "fonemas": "hˈɪɹ ju ɛnʤˈY ɪts bjˈuTifəl bˈiʧ, ænd hæv ə nˈIs swˈɪm.",
+  "oido": "Here you enjoy its beautiful beach and have a nice swim.",
+  "nota": 1.0,
+  "seg": 2.9
+ },
+ {
+  "escena": "retorno",
+  "texto": "After that, the boat takes us back to the Cañitas dock.",
+  "voz": "After that, the boat takes us back to the Cañitas dock.",
+  "fonemas": "ˈæftəɹ ðˈæt, ðə bˈOt tˈAks ˌʌs bˈæk tə ðə kˈɑnjˈiTəz dˈɑk.",
+  "oido": "After that, the boat takes us back to the Kanyeda's dock.",
+  "nota": 0.956,
+  "seg": 2.68
+ },
+ {
+  "escena": "retorno",
+  "texto": "From there we go back to Punta Cana, and the transport takes you to your hotel in Bayahíbe.",
+  "voz": "From there we go back to Punta Cana, and the transport takes you to your hotel in Bayahíbe.",
+  "fonemas": "fɹʌm ðɛɹ wi ɡˌO bˈæk tə pˈʌntə kˈɑnə, ænd ðə tɹˈænspoɹt tˈAks ju tə jʊɹ hOtˈɛl ɪn bˈɑjˈɑˈibA.",
+  "oido": "From there, we go back to Punta Cana, and the transport takes you to your hotel in Bayahíbe.",
+  "nota": 1.0,
+  "seg": 5.01
+ },
+ {
+  "escena": "incluye",
+  "texto": "The excursion includes breakfast, the boat ride, the safari truck, the horse to the waterfall and the buffet lunch.",
+  "voz": "The excursion includes breakfast, the boat ride, the safari truck, the horse to the waterfall and the buffet lunch.",
+  "fonemas": "ðɪ ɛkskˈɜɹʃən ɪŋklˈudz bɹˈɛkfəst, ðə bˈOt ɹˈId, ðə səfˈɑɹɹi tɹˈʌk, ðə hˈɔɹs tə ðə wˈɔTəɹfˌɔl ænd ðə bˈʌfA lˈʌnʧ.",
+  "oido": "The excursion includes breakfast, the boat ride, the safari truck, the horse to the waterfall, and the buffet lunch.",
+  "nota": 1.0,
+  "seg": 6.09
+ },
+ {
+  "escena": "llevar",
+  "texto": "Bring a swimsuit, a towel, sunscreen, comfortable shoes and a change of clothes. And some cash, in case you want to buy a souvenir.",
+  "voz": "Bring a swimsuit, a towel, sunscreen, comfortable shoes and a change of clothes. And some cash, in case you want to buy a souvenir.",
+  "fonemas": "bɹˈɪŋ ə swˈɪmsut, ə tˈWəl, sˈʌnskɹin, kˈʌmftəbəl ʃˈuz ænd ə ʧˈAnʤ ʌv klˈOðz. ænd sˌʌm kˈæʃ, ɪn kˈAs ju wˈɔnt tə bˈI ə sˌuvənˈɪɹ.",
+  "oido": "Bring a swimsuit, a towel, sunscreen, comfortable shoes, and a change of clothes. And some cash, in case you want to buy a souvenir.",
+  "nota": 1.0,
+  "seg": 7.29
+ },
+ {
+  "escena": "pago",
+  "texto": "How do you pay? In cash, on the same day, when we pick you up. Or online, by card or PayPal, when you book.",
+  "voz": "How do you pay? In cash, on the same day, when we pick you up. Or online, by card or PayPal, when you book.",
+  "fonemas": "hˌW dˈu ju pˈA? ɪn kˈæʃ, ɔnðə sˈAm dˈA, wˌɛn wi pˈɪk ju ˈʌp. ɔɹ ˈɑnlIn, bI kˈɑɹd ɔɹ pˈA pˈæl, wˌɛn ju bˈʊk.",
+  "oido": "How do you pay in cash on the same day when we pick you up? Or online by card or PayPal when you book?",
+  "nota": 1.0,
+  "seg": 5.79
+ },
+ {
+  "escena": "cambio",
+  "texto": "If your plans change, you get your money back, as long as you let us know at least 24 hours before.",
+  "voz": "If your plans change, you get your money back, as long as you let us know at least 24 hours before.",
+  "fonemas": "ɪf jʊɹ plˈænz ʧˈAnʤ, ju ɡɛt jʊɹ mˈʌni bˈæk, æz lˈɔŋ æz ju lˈɛt ˌʌs nˈO æt lˈist twˈɛnti fˈoɹ ˈWəɹz bfˈoɹ.",
+  "oido": "If your plans change, you get your money back, as long as you let us know at least 24 hours before.",
+  "nota": 1.0,
+  "seg": 5.51
+ },
+ {
+  "escena": "cambio",
+  "texto": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "voz": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "fonemas": "ɪf wi hæv tə kˈænsəl bɪkˈʌz ʌv bˈæd wˈɛðəɹ, wi ʧˈAnʤ ðə dˈAt. ænd ɪf ju kˈænt mˈAk ɪt, ju ɡɛt wˈʌnhˈʌndɹɪd pəɹsˈɛnt ʌv jʊɹ mˈʌni bˈæk.",
+  "oido": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "nota": 1.0,
+  "seg": 7.17
+ },
+ {
+  "escena": "cambio",
+  "texto": "And something very important, if you are pregnant: in late pregnancy, you cannot take part, for safety reasons. You and your baby come first.",
+  "voz": "And something very important, if you are pregnant: in late pregnancy, you cannot take part, for safety reasons. You and your baby come first.",
+  "fonemas": "ænd sˈʌmθɪŋ vˈɛɹi ɪmpˈoɹtənt, ɪf ju ɑɹ pɹˈɛɡnənt: ɪn lˈAt pɹˈɛɡnənsi, ju kænˈɑt tˈAk pˈɑɹt, fɔɹ sˈAfti ɹˈizənz. ju ænd jʊɹ bˈAbi kˈʌm fˈɜɹst.",
+  "oido": "And something very important, if you are pregnant, in late pregnancy, you cannot take part for safety reasons. You and your baby come first.",
+  "nota": 1.0,
+  "seg": 7.81
+ },
+ {
+  "escena": "cierre",
+  "texto": "We go Monday to Saturday. Book at Beditours.com. See you in Samaná!",
+  "voz": "We go Monday to Saturday. Book at Beditours.com. See you in Samaná!",
+  "fonemas": "wi ɡˌO mˈʌndA tə sˈæTəɹdˌA. bˈʊk æt bˈɛditˈʊɹz dˈɑt kˈɑm. sˈi ju ɪn sˈɑmˈɑnˈɑ!",
+  "oido": "We go Monday to Saturday. Book at beditours.com. See you in Saona.",
+  "nota": 0.971,
+  "seg": 4.15
+ }
+]

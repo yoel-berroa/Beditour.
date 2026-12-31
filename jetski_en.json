@@ -1,0 +1,218 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "Can you picture two hours on a jet ski, on the open sea, between cays and mangroves?",
+  "voz": "Can you picture two hours on a jet ski, on the open sea, between cays and mangroves?",
+  "fonemas": "kæn ju pˈɪkʧəɹ tˈu ˈWəɹz ˌɔn ə ʤˈɛt skˈi, ɔnðɪ ˈOpən sˈi, btwˌin kˈAz ænd mˈæŋɡɹOvz?",
+  "oido": "Can you picture two hours on a jet ski, on the open sea, between K's and mangroves?",
+  "nota": 0.969,
+  "seg": 4.74
+ },
+ {
+  "escena": "gancho",
+  "texto": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through the jet ski in Cañitas step by step, leaving from Punta Cana.",
+  "voz": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through the jet ski in Cañitas step by step, leaving from Punta Cana.",
+  "fonemas": "hˈI! Im bˈɛdi, ðə bˈɛditˈʊɹz pˈæɹət, ænd Il wˈɔk ju θɹu ðə ʤˈɛt skˈi ɪn kˈɑnjˈiTəz stˈɛp bI stˈɛp, lˈivɪŋ fɹʌm pˈʌntə kˈɑnə.",
+  "oido": "Hi, I'm Bedi, the Beditours parrot, and I'll walk you through the jet ski in Kanyita's step-by-step, leaving from Punta Cana.",
+  "nota": 0.984,
+  "seg": 7.1
+ },
+ {
+  "escena": "hotel",
+  "texto": "First, we pick you up at your hotel in Punta Cana. We tell you the exact time later.",
+  "voz": "First, we pick you up at your hotel in Punta Cana. We tell you the exact time later.",
+  "fonemas": "fˈɜɹst, wi pˈɪk ju ˌʌp æt jʊɹ hOtˈɛl ɪn pˈʌntə kˈɑnə. wi tˈɛl ju ðɪ ɛɡzˈækt tˈIm lˈATəɹ.",
+  "oido": "First, we pick you up at your hotel in Punta Cana. We tell you the exact time later.",
+  "nota": 1.0,
+  "seg": 4.66
+ },
+ {
+  "escena": "camino",
+  "texto": "From there, we drive to Las Cañitas. It takes about one hour and twenty minutes.",
+  "voz": "From there, we drive to Las Cañitas. It takes about one hour and twenty minutes.",
+  "fonemas": "fɹʌm ðˈɛɹ, wi dɹˈIv tə lˌɑs kˈɑnjˈiTəz. ɪt tˈAks əbˌWt wˈʌn ˈWəɹ ænd twˈɛnti mˈɪnɪts.",
+  "oido": "From there, we drive to Las Cañitas. It takes about one hour and 20 minutes.",
+  "nota": 0.934,
+  "seg": 4.51
+ },
+ {
+  "escena": "camino",
+  "texto": "Transport is included. In areas without pickup, like Cabeza de Toro and Cap Cana, we meet at a meeting point, and from there we go to Las Cañitas together. We send you the place and time on WhatsApp.",
+  "voz": "Transport is included. In areas without pickup, like Cabeza de Toro and Cap Cana, we meet at a meeting point, and from there we go to Las Cañitas together. We send you the place and time on WhatsApp.",
+  "fonemas": "tɹˈænspoɹt ɪz ɪŋklˈudd. ɪn ˈɛɹiəz wɪðˌWt pˈɪkʌp, lˈIk kˈAbzə də tˈoɹO ænd kˈæp kˈɑnə, wi mˈit æTə mˈiTɪŋ pˈYnt, ænd fɹʌm ðɛɹ wi ɡˌO tə lˌɑs kˈɑnjˈiTəz təɡˈɛðəɹ. wi sˈɛnd ju ðə plˈAs ænd tˈIm ˌɔn wʌtsˈæp.",
+  "oido": "Transport is include. In areas without pickup, like Caves Adetoro and Cap Cana, we meet at a meeting point, and from there we go to Las Canitas together. We send you the place and time on WhatsApp.",
+  "nota": 0.984,
+  "seg": 11.85
+ },
+ {
+  "escena": "charla",
+  "texto": "When you arrive, the guides explain the safety rules before you go out on the water.",
+  "voz": "When you arrive, the guides explain the safety rules before you go out on the water.",
+  "fonemas": "wˌɛn ju əɹɹˈIv, ðə ɡˈIdz ɛksplˈAn ðə sˈAfti ɹˈulz bfˌoɹ ju ɡˌO ˈWt ɔnðə wˈɔTəɹ.",
+  "oido": "When you arrive, the guides explain the safety rules for you go out on the water.",
+  "nota": 0.977,
+  "seg": 4.07
+ },
+ {
+  "escena": "cayo",
+  "texto": "And off we go! You ride across the Atlantic Ocean to Bird Cay, always with the guides.",
+  "voz": "And off we go! You ride across the Atlantic Ocean to Bird Cay, always with the guides.",
+  "fonemas": "ænd ˈɔf wi ɡˈO! ju ɹˈId əkɹˌɑs ðɪ ətlˈæntɪk ˈOʃən tə bˈɜɹd kˈA, ˈɔlwAz wɪððə ɡˈIdz.",
+  "oido": "And off we go. You ride across the Atlantic Ocean to Bird Kay, always with the guides.",
+  "nota": 0.985,
+  "seg": 4.77
+ },
+ {
+  "escena": "cayo",
+  "texto": "From there we continue to La Bocaina, among natural scenery.",
+  "voz": "From there we continue to La Bocaina, among natural scenery.",
+  "fonemas": "fɹʌm ðɛɹ wi kəntˈɪnju tə lˌæ bəkˈAnə, əmˌʌŋ nˈæʧəɹɹəl sˈinəɹɹi.",
+  "oido": "From there, we continue to Labikena, among natural scenery.",
+  "nota": 0.948,
+  "seg": 3.37
+ },
+ {
+  "escena": "piscina",
+  "texto": "Then we stop at the natural pool, so you can swim and rest.",
+  "voz": "Then we stop at the natural pool, so you can swim and rest.",
+  "fonemas": "ðˈɛn wi stˈɑp æt ðə nˈæʧəɹɹəl pˈul, sˌO ju kæn swˈɪm ænd ɹˈɛst.",
+  "oido": "Then we stop at the natural pool, so you can swim and rest.",
+  "nota": 1.0,
+  "seg": 3.14
+ },
+ {
+  "escena": "costa",
+  "texto": "After that we head back along the coast, passing just off the Catalina River.",
+  "voz": "After that we head back along the coast, passing just off the Catalina River.",
+  "fonemas": "ˈæftəɹ ðæt wi hˈɛd bˈæk əlˈɔŋ ðə kˈOst, pˈæsɪŋ ʤˈʌst ˈɔf ðə kˌæTəlˈinəɹ ɹˈɪvəɹ.",
+  "oido": "After that, we head back along the coast, passing just off the Catalina River.",
+  "nota": 1.0,
+  "seg": 4.13
+ },
+ {
+  "escena": "costa",
+  "texto": "Until we're back in Las Cañitas.",
+  "voz": "Until we're back in Las Cañitas.",
+  "fonemas": "ʌntˈɪl wɪɹ bˈæk ɪn lˌɑs kˈɑnjˈiTəz.",
+  "oido": "Until we're back in Las Cañitas.",
+  "nota": 1.0,
+  "seg": 1.65
+ },
+ {
+  "escena": "retorno",
+  "texto": "And from there, we take you back to your hotel in Punta Cana.",
+  "voz": "And from there, we take you back to your hotel in Punta Cana.",
+  "fonemas": "ænd fɹʌm ðˈɛɹ, wi tˈAk ju bˈæk tə jʊɹ hOtˈɛl ɪn pˈʌntə kˈɑnə.",
+  "oido": "And from there, we take you back to your hotel in Punta Cana.",
+  "nota": 1.0,
+  "seg": 3.02
+ },
+ {
+  "escena": "turnos",
+  "texto": "There are two time slots every day: one in the morning, and one at midday. You get two hours on the water.",
+  "voz": "There are two time slots every day: one in the morning, and one at midday. You get two hours on the water.",
+  "fonemas": "ðɛɹˌɑɹ tˈu tˈIm slˈɑts ˈɛvɹi dˈA: wˈʌn ɪnðə mˈɔɹnɪŋ, ænd wˈʌn æt mˌɪddˈA. ju ɡɛt tˈu ˈWəɹz ɔnðə wˈɔTəɹ.",
+  "oido": "There are two time slots every day, one in the morning and one at midday. You get two hours on the water.",
+  "nota": 1.0,
+  "seg": 5.77
+ },
+ {
+  "escena": "elige",
+  "texto": "You can choose a jet ski just for you, or a double one, for two people.",
+  "voz": "You can choose a jet ski just for you, or a double one, for two people.",
+  "fonemas": "ju kæn ʧˈuz ə ʤˈɛt skˈi ʤˈʌst fɔɹ ju, ɔɹ ə dˈʌbəl wˌʌn, fɔɹ tˈu pˈipəl.",
+  "oido": "You can choose a jet ski just for you or a double one for two people.",
+  "nota": 1.0,
+  "seg": 3.68
+ },
+ {
+  "escena": "quien",
+  "texto": "To take part, you have to be at least 11 years old, and go with a responsible adult. And to drive, at least 16.",
+  "voz": "To take part, you have to be at least 11 years old, and go with a responsible adult. And to drive, at least 16.",
+  "fonemas": "tə tˈAk pˈɑɹt, ju hæv təbi æt lˈist ɪlˈɛvən jˈɪɹz ˈOld, ænd ɡˌO wɪð ə ɹspˈɑnsbəl ədˈʌlt. ænd tə dɹˈIv, æt lˈist sˈɪkstin.",
+  "oido": "To take part, you have to be at least 11 years old and go with a responsible adult, and to drive at least 16.",
+  "nota": 1.0,
+  "seg": 6.65
+ },
+ {
+  "escena": "quien",
+  "texto": "Minors need a liability waiver signed by their legal guardian.",
+  "voz": "Minors need a liability waiver signed by their legal guardian.",
+  "fonemas": "mˈInəɹz nˈid ə lˌIəbˈɪlTi wˈAvəɹ sˈInd bI ðɛɹ lˈiɡəl ɡˈɑɹdiən.",
+  "oido": "Miners need a liability waiver signed by their legal guardian.",
+  "nota": 0.981,
+  "seg": 3.55
+ },
+ {
+  "escena": "quien",
+  "texto": "The maximum weight is 275 pounds in total per jet ski, whether it's one person or two.",
+  "voz": "The maximum weight is 275 pounds in total per jet ski, whether it's one person or two.",
+  "fonemas": "ðə mˈæksɪməm wˈAt ɪz tˈuhˈʌndɹɪd sˈɛvənti fˈIv pˈWndz ɪn tˈOTəl pɜɹ ʤˈɛt skˈi, wˈɛðəɹɹ ɪts wˈʌn pˈɜɹsən ɔɹ tˈu.",
+  "oido": "The maximum weight is 275 pounds in total per jet ski, whether it's one person or two.",
+  "nota": 1.0,
+  "seg": 5.75
+ },
+ {
+  "escena": "incluye",
+  "texto": "Round-trip transport, expert guides and a snack are included.",
+  "voz": "Round-trip transport, expert guides and a snack are included.",
+  "fonemas": "ɹˈWndtɹˈɪp tɹˈænspoɹt, ˈɛkspɜɹt ɡˈIdz ænd ə snˈæk ɑɹ ɪŋklˈudd.",
+  "oido": "Round trip transport, expert guides, and a snack are included.",
+  "nota": 1.0,
+  "seg": 3.31
+ },
+ {
+  "escena": "llevar",
+  "texto": "Bring a swimsuit, a towel, sunscreen and a change of clothes.",
+  "voz": "Bring a swimsuit, a towel, sunscreen and a change of clothes.",
+  "fonemas": "bɹˈɪŋ ə swˈɪmsut, ə tˈWəl, sˈʌnskɹin ænd ə ʧˈAnʤ ʌv klˈOðz.",
+  "oido": "Bring a swimsuit, a towel, sunscreen, and a change of clothes.",
+  "nota": 1.0,
+  "seg": 3.17
+ },
+ {
+  "escena": "pago",
+  "texto": "To book, you send your request without paying anything. First we confirm whether there is availability.",
+  "voz": "To book, you send your request without paying anything. First we confirm whether there is availability.",
+  "fonemas": "tə bˈʊk, ju sˈɛnd jʊɹ ɹkwˈɛst wɪðˌWt pˈAɪŋ ˈɛnɪθˌɪŋ. fˈɜɹst wi kənfˈɜɹm wˈɛðəɹ ðɛɹ ɪz əvˌAləbˈɪlTi.",
+  "oido": "To book, you send your request without paying anything. First, we confirm whether there is availability.",
+  "nota": 1.0,
+  "seg": 5.44
+ },
+ {
+  "escena": "pago",
+  "texto": "Then you pay in cash, the same day, at pickup. Or online, by card or PayPal, with the link we send you.",
+  "voz": "Then you pay in cash, the same day, at pickup. Or online, by card or PayPal, with the link we send you.",
+  "fonemas": "ðˈɛn ju pˈA ɪn kˈæʃ, ðə sˈAm dˈA, æt pˈɪkʌp. ɔɹ ˈɑnlIn, bI kˈɑɹd ɔɹ pˈA pˈæl, wɪððə lˈɪŋk wi sˈɛnd ju.",
+  "oido": "Then you pay in cash the same day at pickup, or online by card or PayPal with the link we send you.",
+  "nota": 1.0,
+  "seg": 6.02
+ },
+ {
+  "escena": "cambio",
+  "texto": "If your plans change, you get your money back, as long as you let us know at least 24 hours before.",
+  "voz": "If your plans change, you get your money back, as long as you let us know at least 24 hours before.",
+  "fonemas": "ɪf jʊɹ plˈænz ʧˈAnʤ, ju ɡɛt jʊɹ mˈʌni bˈæk, æz lˈɔŋ æz ju lˈɛt ˌʌs nˈO æt lˈist twˈɛnti fˈoɹ ˈWəɹz bfˈoɹ.",
+  "oido": "If your plans change, you get your money back, as long as you let us know at least 24 hours before.",
+  "nota": 1.0,
+  "seg": 5.51
+ },
+ {
+  "escena": "cambio",
+  "texto": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "voz": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "fonemas": "ɪf wi hæv tə kˈænsəl bɪkˈʌz ʌv bˈæd wˈɛðəɹ, wi ʧˈAnʤ ðə dˈAt. ænd ɪf ju kˈænt mˈAk ɪt, ju ɡɛt wˈʌnhˈʌndɹɪd pəɹsˈɛnt ʌv jʊɹ mˈʌni bˈæk.",
+  "oido": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "nota": 1.0,
+  "seg": 7.17
+ },
+ {
+  "escena": "cierre",
+  "texto": "We go every day. Request your date at Beditours.com. See you on the water!",
+  "voz": "We go every day. Request your date at Beditours.com. See you on the water!",
+  "fonemas": "wi ɡˌO ˈɛvɹi dˈA. ɹkwˈɛst jʊɹ dˈAt æt bˈɛditˈʊɹz dˈɑt kˈɑm. sˈi ju ɔnðə wˈɔTəɹ!",
+  "oido": "We go every day. Request your date at beditours.com. See you on the water.",
+  "nota": 1.0,
+  "seg": 4.29
+ }
+]

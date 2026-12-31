@@ -1,0 +1,317 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "Que tal percorrer a natureza a cavalo?",
+  "voz": "Que tal percorrer a natureza a cavalo?",
+  "fonemas": "ky tˈaʊ pˌeɾəkoxˈeɾ a nˌatuɾˈezæ a kˌavˈalʊ?",
+  "oido": "Que tal percorrer a natureza cavalo?",
+  "nota": 0.984,
+  "seg": 2.06
+ },
+ {
+  "escena": "gancho",
+  "texto": "Olá! Eu sou o Bedi, o papagaio da Beditours, e vou te contar passo a passo como é o passeio a cavalo em Punta Cana.",
+  "voz": "Olá! Eu sou o Bedi, o papagaio da Beditours, e vou te contar passo a passo como é o passeio a cavalo em Punta Cana.",
+  "fonemas": "olˈa! eʊ sow ʊ bˈɛʤi, ʊ pˌapaɡˈaɪʊ da bˌeʤitˈuɾəs, i vow ʧy koŋtˈar pˈasw a pˈasʊ kˌomʊ ɛ ʊ pˌasˈeɪw a kˌavˈalw ˈeɪŋ pˈũŋtæ kˈɐ̃næ.",
+  "oido": "Olá, eu sou Bedi, o Papagaio da Bedituras, e vou te contar passo a passo como eu passei o Acavalo em Punta Cana.",
+  "nota": 0.977,
+  "seg": 5.84
+ },
+ {
+  "escena": "hotel",
+  "texto": "Primeiro, buscamos você no hotel.",
+  "voz": "Primeiro, buscamos você no hotel.",
+  "fonemas": "prˌimˈeɪɾʊ, bˌuskˈɐ̃mʊz vosˌe nʊ otˈɛʊ.",
+  "oido": "Primeiro, buscamos você no hotel.",
+  "nota": 1.0,
+  "seg": 1.87
+ },
+ {
+  "escena": "camino",
+  "texto": "E levamos você ao Bávaro Adventure Park. O transporte de ida e volta está incluído.",
+  "voz": "E levamos você ao Bávaro Adventure Park. O transporte de ida e volta está incluído.",
+  "fonemas": "i lˌevˈɐ̃mʊz vosˌe aʊ bˈavæɾw ˌadveɪŋtˈuɾy pˈaɾək. ʊ trˌɐ̃ŋspˈɔɾəʧy ʤj ˈidæ i vˈɔltæ estˌa ˌiŋkluˈidʊ.",
+  "oido": "E levamos você ao Bávaro Adventure Park. O transporte de ida e volta está incluído.",
+  "nota": 1.0,
+  "seg": 4.54
+ },
+ {
+  "escena": "camino",
+  "texto": "O horário exato de embarque varia, conforme o seu hotel e o turno que você escolher.",
+  "voz": "O horário exato de embarque varia, conforme o seu hotel e o turno que você escolher.",
+  "fonemas": "ʊ ˌoɾˈaɾjw ˌezˈatʊ ʤj ˌeɪmbˈaɾəky vˌaɾˈiæ, kˌoŋfˈɔɾəmj ʊ seʊ otˈɛʊ i ʊ tˈuɾənʊ ky vosˌe ˌeskoljˈer.",
+  "oido": "O horário exato de embarque varia conforme o seu hotel e o turno que você escolher.",
+  "nota": 1.0,
+  "seg": 4.34
+ },
+ {
+  "escena": "charla",
+  "texto": "Ao chegar, a equipe entrega o equipamento e explica as normas de segurança.",
+  "voz": "Ao chegar, a equipe entrega o equipamento e explica as normas de segurança.",
+  "fonemas": "aʊ ʃeɡˈar, a ˌekˈipj ˌeɪŋtrˈɛɡæ u ˌekipæmˈeɪŋtw i ˌesplˈikæ az nˈɔɾəmæz ʤy sˌeɡuɾˈɐ̃ŋsæ.",
+  "oido": "Ao chegar, a equipe entrega o equipamento e explica as normas de segurança.",
+  "nota": 1.0,
+  "seg": 3.94
+ },
+ {
+  "escena": "guardar",
+  "texto": "Durante a atividade você não pode levar celular, câmera, boné, chinelos nem bolsa. Tudo isso fica guardado em um armário, que é pago à parte.",
+  "voz": "Durante a atividade você não pode levar celular, câmera, boné, chinelos nem bolsa. Tudo isso fica guardado em um armário, que é pago à parte.",
+  "fonemas": "dˌuɾˈɐ̃ŋʧj a ˌaʧividˈaʤy vosˌe nˌɐ̃ʊ̃ pˌɔʤy levˈar sˌelulˈar, kˈɐ̃meɾæ, bonˈɛ, ʃˌinˈɛlʊz nˈeɪŋ bˈowsæ. tˈudw ˈisʊ fˈikæ ɡwˌaɾədˈadw ˈeɪŋ ũŋ ˌaɾəmˈaɾjʊ, ky ɛ pˈaɡw ˌaː pˈaɾəʧy.",
+  "oido": "Durante a atividade você não pode levar celular, câmera, boné, chinelos nem bolsa. Tudo isso fica guardado em um armário, que é pago à parte.",
+  "nota": 1.0,
+  "seg": 7.39
+ },
+ {
+  "escena": "acto",
+  "texto": "E agora, a cavalgar! Com o capacete na cabeça, você segue o guia por trilhas cercadas de natureza, dentro do parque.",
+  "voz": "E agora, a cavalgar! Com o capacete na cabeça, você segue o guia por trilhas cercadas de natureza, dentro do parque.",
+  "fonemas": "i ˌaɡˈɔɾæ, a kˌavaʊɡˈar! koŋ ʊ kˌapasˈeʧy na kˌabˈesæ, vosˌe sˈɛɡj ʊ ɡˈiæ por trˈiljæs sˌeɾəkˈadæz ʤy nˌatuɾˈezæ, dˈeɪŋtrʊ dʊ pˈaɾəky.",
+  "oido": "E agora, a Cavalgar. Com o capacete na cabeça, você segue o guia por trilhas cercadas de natureza dentro do parque.",
+  "nota": 1.0,
+  "seg": 6.07
+ },
+ {
+  "escena": "acto",
+  "texto": "E olha quem aparece pelo caminho: um dinossauro em tamanho real!",
+  "voz": "E olha quem aparece pelo caminho: um dinossauro em tamanho real!",
+  "fonemas": "i ˈɔljæ kˈeɪŋ ˌapaɾˈɛsy pˈelʊ kˌæmˈiɲʊ: ũŋ ʤˌinosˈaʊɾw ˈeɪŋ tˌæmˈɐ̃ɲʊ xeˈaʊ!",
+  "oido": "E olha quem aparece pelo caminho, um dinossauro em tamanho real.",
+  "nota": 1.0,
+  "seg": 3.37
+ },
+ {
+  "escena": "acto",
+  "texto": "Venha com calçado esportivo fechado, porque não são permitidos chinelos durante o passeio.",
+  "voz": "Venha com calçado esportivo fechado, porque não são permitidos chinelos durante o passeio.",
+  "fonemas": "vˈeɲæ koŋ kˌaʊsˈadw ˌespoɾəʧˈivʊ fˌeʃˈadʊ, pˈoɾəky nˌɐ̃ʊ̃ sɐ̃ʊ̃ pˌeɾəmiʧˈidʊs ʃˌinˈɛlʊz dˌuɾˈɐ̃ŋʧj ʊ pˌasˈeɪʊ.",
+  "oido": "Venha com calçado esportivo fechado, porque não são permitidos chinelos durante o passeio.",
+  "nota": 1.0,
+  "seg": 4.68
+ },
+ {
+  "escena": "cenote",
+  "texto": "Depois você tem tempo para nadar e se refrescar no cenote, cercado de vegetação.",
+  "voz": "Depois você tem tempo para nadar e se refrescar no cenote, cercado de vegetação.",
+  "fonemas": "depˈoɪz vosˌe teɪŋ tˈeɪmpʊ pˌaɾæ nadˈaɾ i sy xˌefreskˈar nʊ sˌenˈoʧy, sˌeɾəkˈadʊ ʤy vˌeʒetasˈɐ̃ʊ̃.",
+  "oido": "Depois você tem tempo para nadar e se refrescar no cenote, cercado de vegetação.",
+  "nota": 1.0,
+  "seg": 4.48
+ },
+ {
+  "escena": "pueblo",
+  "texto": "Na vila dominicana você prova café, chocolate, tabaco e mamajuana.",
+  "voz": "Na vila dominicana você prova café, chocolate, tabaco e mamajuana.",
+  "fonemas": "na vˈilæ dˌominikˈɐ̃næ vosˌe prˈɔvæ kafˈɛ, ʃˌokolˈaʧy, tˌabˈakw i mˌæmaʒuˈɐ̃næ.",
+  "oido": "Na Vila Dominicana você prova café, chocolate, tabaco e mamajuana.",
+  "nota": 1.0,
+  "seg": 3.72
+ },
+ {
+  "escena": "pueblo",
+  "texto": "E no labirinto, vamos ver se você encontra a saída.",
+  "voz": "E no labirinto, vamos ver se você encontra a saída.",
+  "fonemas": "i nʊ lˌabiɾˈiŋtʊ, vˌɐ̃mʊz vˈer sy vosˌe ˌeɪŋkˈoŋtræ a sˌaˈidæ.",
+  "oido": "E no labirinto, vamos ver se você encontra saída.",
+  "nota": 0.987,
+  "seg": 2.79
+ },
+ {
+  "escena": "comida",
+  "texto": "Depois vem o almoço típico dominicano. Está incluído, mas as bebidas do almoço são pagas à parte.",
+  "voz": "Depois vem o almoço típico dominicano. Está incluído, mas as bebidas do almoço são pagas à parte.",
+  "fonemas": "depˈoɪz vˈeɪŋ u ˌaʊmˈosʊ ʧˈipikʊ dˌominikˈɐ̃nʊ. estˌa ˌiŋkluˈidʊ, maz az bˌebˈidæz dʊ ˌaʊmˈosʊ sɐ̃ʊ̃ pˈaɡæz ˌaː pˈaɾəʧy.",
+  "oido": "Depois vem o almoço típico dominicano. Está incluído, mas as bebidas do almoço são pagas à parte.",
+  "nota": 1.0,
+  "seg": 5.54
+ },
+ {
+  "escena": "comida",
+  "texto": "E é hora de descansar na piscina com cascata.",
+  "voz": "E é hora de descansar na piscina com cascata.",
+  "fonemas": "i ɛ ˈɔɾæ ʤy dˌeskɐ̃ŋsˈar na pˌisˈinæ koŋ kˌaskˈatæ.",
+  "oido": "E é hora de descansar na piscina com cascata.",
+  "nota": 1.0,
+  "seg": 2.52
+ },
+ {
+  "escena": "regreso",
+  "texto": "No final, levamos você de volta ao hotel.",
+  "voz": "No final, levamos você de volta ao hotel.",
+  "fonemas": "nʊ finˈaʊ, lˌevˈɐ̃mʊz vosˌe ʤy vˈɔltæ aʊ otˈɛʊ.",
+  "oido": "No final, levamos você de volta ao hotel.",
+  "nota": 1.0,
+  "seg": 2.29
+ },
+ {
+  "escena": "regreso",
+  "texto": "A atividade dura a partir de três horas e meia. A ordem pode mudar conforme o turno.",
+  "voz": "A atividade dura a partir de três horas e meia. A ordem pode mudar conforme o turno.",
+  "fonemas": "a ˌaʧividˈaʤy dˈuɾæ a paɾəʧˈir ʤy trˈes ˈɔɾæz i mˈeɪæ. a ˈɔɾədeɪŋ pˌɔʤy mudˈar kˌoŋfˈɔɾəmj ʊ tˈuɾənʊ.",
+  "oido": "A atividade dura a partir de 3 horas e meia. A ordem pode mudar conforme o turno.",
+  "nota": 0.961,
+  "seg": 4.56
+ },
+ {
+  "escena": "turnos",
+  "texto": "O passeio a cavalo está disponível todos os dias, em três turnos. Você pode ir cedo, no meio da manhã ou ao meio-dia.",
+  "voz": "O passeio a cavalo está disponível todos os dias, em três turnos. Você pode ir cedo, no meio da manhã ou ao meio-dia.",
+  "fonemas": "ʊ pˌasˈeɪw a kˌavˈalw estˌa ʤˌisponˈiveʊ tˈodʊz ʊz ʤˈiæs, ˈeɪŋ trˈes tˈuɾənʊs. vosˌe pˌɔʤj ˈir sˈedʊ, nʊ mˈeɪʊ da mɐ̃ɲˈɐ̃ ow aʊ mˈeɪʊʤˈiæ.",
+  "oido": "O passeio a cavalo está disponível todos os dias em três turnos. Você pode ir cedo no meio da manhã ou ao meio dia.",
+  "nota": 1.0,
+  "seg": 6.37
+ },
+ {
+  "escena": "turnos",
+  "texto": "Se você se hospeda em Bayahíbe ou em Miches, só há embarque no primeiro turno, e o transporte tem um adicional.",
+  "voz": "Se você se hospeda em Bayahíbe ou em Miches, só há embarque no primeiro turno, e o transporte tem um adicional.",
+  "fonemas": "sy vosˌe sy ˌospˈɛdæ ˈeɪŋ bˌaɪaˈibj ow ˈeɪŋ mˈiʃys, sˈɔ a ˌeɪmbˈaɾəky nʊ prˌimˈeɪɾʊ tˈuɾənʊ, i ʊ trˌɐ̃ŋspˈɔɾəʧy teɪŋ ũŋ ˌaʤisˌionˈaʊ.",
+  "oido": "Se você se hospeda em Bayahíbe ou em Mishis, só embarque no primeiro turno e o transporte tem um adicional.",
+  "nota": 0.966,
+  "seg": 5.74
+ },
+ {
+  "escena": "incluye",
+  "texto": "Estão incluídos o transporte de ida e volta, o equipamento de segurança, o passeio a cavalo, o cenote, a piscina, o labirinto, a vila dominicana e o almoço.",
+  "voz": "Estão incluídos o transporte de ida e volta, o equipamento de segurança, o passeio a cavalo, o cenote, a piscina, o labirinto, a vila dominicana e o almoço.",
+  "fonemas": "estˌɐ̃ʊ̃ ˌiŋkluˈidʊz ʊ trˌɐ̃ŋspˈɔɾəʧy ʤj ˈidæ i vˈɔltæ, u ˌekipæmˈeɪŋtʊ ʤy sˌeɡuɾˈɐ̃ŋsæ, ʊ pˌasˈeɪw a kˌavˈalʊ, ʊ sˌenˈoʧy, a pˌisˈinæ, ʊ lˌabiɾˈiŋtʊ, a vˈilæ dˌominikˈɐ̃næ i u ˌaʊmˈosʊ.",
+  "oido": "Estão incluídos o transporte de ida e volta, o equipamento de segurança, o passeio a cavalo, o cenote, a piscina, o labirinto, a vila Dominicana e o almoço.",
+  "nota": 1.0,
+  "seg": 7.95
+ },
+ {
+  "escena": "noinc",
+  "texto": "Não estão incluídos as bebidas do almoço, as fotografias, as gorjetas, as lembrancinhas nem o armário.",
+  "voz": "Não estão incluídos as bebidas do almoço, as fotografias, as gorjetas, as lembrancinhas nem o armário.",
+  "fonemas": "nˌɐ̃ʊ̃ estˌɐ̃ʊ̃ ˌiŋkluˈidʊz az bˌebˈidæz dʊ ˌaʊmˈosʊ, as fˌotoɡrafˈiæs, az ɡˌoɾəʒˈetæs, az lˌeɪmbrɐ̃ŋsˈiɲæz nˈeɪŋ u ˌaɾəmˈaɾjʊ.",
+  "oido": "Não estão incluídos as bebidas do almoço, as fotografias, as gorjetas, as lembrancinhas nem o armário.",
+  "nota": 1.0,
+  "seg": 5.69
+ },
+ {
+  "escena": "quien",
+  "texto": "Para montar é preciso medir pelo menos 1 metro e 30, e pesar no máximo 127 quilos. As crianças vão acompanhadas por um adulto.",
+  "voz": "Para montar é preciso medir pelo menos 1 metro e 30, e pesar no máximo 127 quilos. As crianças vão acompanhadas por um adulto.",
+  "fonemas": "pˌaɾæ moŋtˈaɾ ɛ prˌesˈizʊ meʤˈir pˈelʊ mˈenʊs ˈũŋ mˈɛtrw i trˈiŋtæ, i pezˈar nʊ mˈasimʊ sˈeɪŋtui vˈiŋʧyisˈɛʧy kˈilʊs. as krˌiˈɐ̃ŋsæz vɐ̃ʊ̃ ˌakompɐ̃ɲˈadæs poɾ ũŋ ˌadˈuwtʊ.",
+  "oido": "Para montar é preciso medir pelo menos 1,30m e pesar no máximo 127kg. As crianças vão acompanhadas por um adulto.",
+  "nota": 0.921,
+  "seg": 7.77
+ },
+ {
+  "escena": "llevar",
+  "texto": "Leve roupa de banho, toalha, calçado esportivo fechado, roupa leve e protetor solar. E um pouco de dinheiro ou o seu cartão, para as fotos e o armário.",
+  "voz": "Leve roupa de banho, toalha, calçado esportivo fechado, roupa leve e protetor solar. E um pouco de dinheiro ou o seu cartão, para as fotos e o armário.",
+  "fonemas": "lˈɛvy xˈowpæ ʤy bˈɐ̃ɲʊ, tˌoˈaljæ, kˌaʊsˈadw ˌespoɾəʧˈivʊ fˌeʃˈadʊ, xˈowpæ lˈɛvj i prˌotetˈor solˈar. i ũŋ pˈowkʊ ʤy ʤˌiɲˈeɪɾw ow ʊ seʊ kaɾətˈɐ̃ʊ̃, pˌaɾæ as fˈɔtʊz i u ˌaɾəmˈaɾjʊ.",
+  "oido": "Leve roupa de banho, toalha, calçado esportivo fechado, roupa leve e protetor solar. E um pouco de dinheiro ou o seu cartão para as fotos e o armário.",
+  "nota": 1.0,
+  "seg": 7.83
+ },
+ {
+  "escena": "combo",
+  "texto": "E o melhor: você pode combinar o passeio a cavalo com outra atividade do parque. Um combo de duas dura a partir de quatro horas e meia, e pode ser feito em qualquer um dos três turnos.",
+  "voz": "E o melhor: você pode combinar o passeio a cavalo com outra atividade do parque. Um combo de duas dura a partir de quatro horas e meia, e pode ser feito em qualquer um dos três turnos.",
+  "fonemas": "i ʊ meljˈɔr: vosˌe pˌɔʤy kˌombinˈaɾ ʊ pˌasˈeɪw a kˌavˈalʊ koŋ ˈowtræ ˌaʧividˈaʤy dʊ pˈaɾəky. ũŋ kˈombʊ ʤy dˈuæz dˈuɾæ a paɾəʧˈir ʤy kwˈatrw ˈɔɾæz i mˈeɪæ, i pˌɔʤy ser fˈeɪtw ˈeɪŋ kwaʊkˌɛɾ ũŋ dʊs trˈes tˈuɾənʊs.",
+  "oido": "E o melhor, você pode combinar o passeio a cavalo com outra atividade do parque. Um combo de duas dura a partir de quatro horas e meia e pode ser feito em qualquer um dos três turnos.",
+  "nota": 1.0,
+  "seg": 9.24
+ },
+ {
+  "escena": "combo",
+  "texto": "Com o buggy, você dirige por uma rota privada entre a mata e por uma pista off-road.",
+  "voz": "Com o buggy, você dirige por uma rota privada entre a mata e por uma pista off-road.",
+  "fonemas": "koŋ ʊ bˈuɡi, vosˌe ʤˌiɾˈiʒy poɾ ˌumæ xˈɔtæ prˌivˈadæ ˈeɪŋtri a mˈatæ i poɾ ˌumæ pˈistæ ˈɔfi xˈoud.",
+  "oido": "Com o Boogie, você dirige por uma rota privada entre a mata e por uma pista off-road.",
+  "nota": 0.947,
+  "seg": 4.65
+ },
+ {
+  "escena": "combo",
+  "texto": "Com o Polaris, você vai pela rota da selva e também pela pista off-road.",
+  "voz": "Com o Polaris, você vai pela rota da selva e também pela pista off-road.",
+  "fonemas": "koŋ ʊ pˌolaɾˈis, vosˌe vaɪ pˈelæ xˈɔtæ da sˈɛʊvæ i tɐ̃mbˈeɪŋ pˈelæ pˈistæ ˈɔfi xˈoud.",
+  "oido": "Com o Polaris, você vai pela rota da selva e também pela pista off-road.",
+  "nota": 1.0,
+  "seg": 3.94
+ },
+ {
+  "escena": "combo",
+  "texto": "Para dirigir é preciso ter pelo menos 18 anos e levar a carteira de motorista.",
+  "voz": "Para dirigir é preciso ter pelo menos 18 anos e levar a carteira de motorista.",
+  "fonemas": "pˌaɾæ ʤˌiɾiʒˈiɾ ɛ prˌesˈizʊ ter pˈelʊ mˈenʊs dˌezˈoɪtw ˈɐ̃nʊz i levˈaɾ a kˌaɾətˈeɪɾæ ʤy mˌotoɾˈistæ.",
+  "oido": "Para dirigir é preciso ter pelo menos 18 anos e levar a carteira de motorista.",
+  "nota": 1.0,
+  "seg": 4.47
+ },
+ {
+  "escena": "combo",
+  "texto": "Na tirolesa, você voa por seis linhas, atravessa uma ponte suspensa e termina na água.",
+  "voz": "Na tirolesa, você voa por seis linhas, atravessa uma ponte suspensa e termina na água.",
+  "fonemas": "na ʧˌiɾolˈezæ, vosˌe vˈoæ por sˈeɪz lˈiɲæs, ˌatravˈɛsæ ˌumæ pˈoŋʧy sˌuspˈeɪŋsæ i tˌeɾəmˈinæ na ˈaɡwæ.",
+  "oido": "Na tirolesa, você voa por seis linhas, atravessa uma ponte suspensa e termina na água.",
+  "nota": 1.0,
+  "seg": 4.81
+ },
+ {
+  "escena": "combo",
+  "texto": "E com o Sacred River e o Jungle River, você passa entre paredões de rocha e flutua entre cortinas de água.",
+  "voz": "E com o Sacred River e o Jungle River, você passa entre paredões de rocha e flutua entre cortinas de água.",
+  "fonemas": "i koŋ ʊ sakrˈed xivˈeɾ i ʊ ʒˈũŋɡly xivˈer, vosˌe pˈasæ ˈeɪŋtry pˌaɾedˈõjz ʤy xˈɔʃæ i flˌutˈuæ ˈeɪŋtry kˌoɾəʧˈinæz ʤj ˈaɡwæ.",
+  "oido": "E com o Sacred River e o Jungli River, você passa entre paredões de rocha e flutua entre cortinas de água.",
+  "nota": 0.988,
+  "seg": 5.68
+ },
+ {
+  "escena": "full",
+  "texto": "Quer fazer tudo? Com o Full Access você faz em um só dia: passeio a cavalo, tirolesa, os dois rios, e buggy ou Polaris.",
+  "voz": "Quer fazer tudo? Com o Full Access você faz em um só dia: passeio a cavalo, tirolesa, os dois rios, e buggy ou Polaris.",
+  "fonemas": "kˈɛr fazˌer tˈudʊ? koŋ ʊ fˈul aksˈɛs vosˌe faz ˈeɪŋ ũŋ sˈɔ ʤˈiæ: pˌasˈeɪw a kˌavˈalʊ, ʧˌiɾolˈezæ, ʊz dˈoɪz xˈiʊs, i bˈuɡi ow pˌolaɾˈis.",
+  "oido": "Quer fazer tudo com o full-access você faz em um só dia? Passeu a Cavalo, Tirolesa, os dois rios e Boogie ou Polaris.",
+  "nota": 0.956,
+  "seg": 6.23
+ },
+ {
+  "escena": "full",
+  "texto": "Dura a partir de seis horas e meia, por isso é só no primeiro ou no segundo turno.",
+  "voz": "Dura a partir de seis horas e meia, por isso é só no primeiro ou no segundo turno.",
+  "fonemas": "dˈuɾæ a paɾəʧˈir ʤy sˈeɪs ˈɔɾæz i mˈeɪæ, poɾ ˈisw ɛ sˈɔ nʊ prˌimˈeɪɾw ow nʊ sˌeɡˈũŋdʊ tˈuɾənʊ.",
+  "oido": "Dura a partir de seis horas e meia, por isso é só no primeiro ou no segundo turno.",
+  "nota": 1.0,
+  "seg": 4.07
+ },
+ {
+  "escena": "pago",
+  "texto": "Como você paga? Em dinheiro, no mesmo dia, quando buscamos você. Ou on-line, com cartão ou PayPal, na hora de reservar.",
+  "voz": "Como você paga? Em dinheiro, no mesmo dia, quando buscamos você. Ou on-line, com cartão ou PayPal, na hora de reservar.",
+  "fonemas": "kˌomʊ vosˌe pˈaɡæ? ˈeɪŋ ʤˌiɲˈeɪɾʊ, nʊ mˈezmʊ ʤˈiæ, kwˈɐ̃ŋdʊ bˌuskˈɐ̃mʊz vosˈe. ow ˈoŋlˈiny, koŋ kaɾətˈɐ̃ʊ̃ ow pˈeɪ pˈaʊ, na ˈɔɾæ ʤy xˌezeɾəvˈar.",
+  "oido": "Como você paga em dinheiro no mesmo dia quando buscamos você ou online com cartão ou paypal na hora de reservar.",
+  "nota": 1.0,
+  "seg": 6.38
+ },
+ {
+  "escena": "saber",
+  "texto": "Se você mudar de planos, devolvemos o dinheiro, desde que avise com pelo menos 24 horas de antecedência.",
+  "voz": "Se você mudar de planos, devolvemos o dinheiro, desde que avise com pelo menos 24 horas de antecedência.",
+  "fonemas": "sy vosˌe mudˈar ʤy plˈɐ̃nʊs, dˌevowvˈemʊz ʊ ʤˌiɲˈeɪɾʊ, dˈesʤikj ˌavˈizy koŋ pˈelʊ mˈenʊs vˈiŋʧyikwˈatrw ˈɔɾæz ʤj ˌɐ̃ŋtesedˈeɪŋsjæ.",
+  "oido": "Se você mudar de planos, devolvemos o dinheiro desde que avise com pelo menos 24 horas de antecedência.",
+  "nota": 1.0,
+  "seg": 5.87
+ },
+ {
+  "escena": "saber",
+  "texto": "Se precisarmos cancelar por mau tempo, mudamos a data. E se você não puder, devolvemos 100 % do seu dinheiro.",
+  "voz": "Se precisarmos cancelar por mau tempo, mudamos a data. E se você não puder, devolvemos 100 % do seu dinheiro.",
+  "fonemas": "sy prˌesizˈaɾəmʊs kˌɐ̃ŋselˈar por mˈaʊ tˈeɪmpʊ, mˌudˈɐ̃mʊz a dˈatæ. i sy vosˌe nˌɐ̃ʊ̃ pudˈɛr, dˌevowvˈemʊs sˈeɪŋ por sˈeɪŋtʊ dʊ seʊ ʤˌiɲˈeɪɾʊ.",
+  "oido": "Se precisarmos cancelar por mal tempo, mudamos a data. E se você não puder, devolvemos 100% do seu dinheiro.",
+  "nota": 0.988,
+  "seg": 6.34
+ },
+ {
+  "escena": "cierre",
+  "texto": "Saímos todos os dias. Reserve em Beditours.com. Nos vemos na trilha!",
+  "voz": "Saímos todos os dias. Reserve em Beditours.com. Nos vemos na trilha!",
+  "fonemas": "sˌaˈimʊs tˈodʊz ʊz ʤˈiæs. xˌezˈɛɾəvj ˈeɪŋ bˌeʤitˈuɾəs pˈoŋtʊ koŋ. nʊz vˈemʊz na trˈiljæ!",
+  "oido": "Saímos todos os dias, reserve a Embeditours.com, nos vemos na trilha.",
+  "nota": 0.991,
+  "seg": 4.0
+ }
+]

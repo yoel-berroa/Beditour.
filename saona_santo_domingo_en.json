@@ -1,0 +1,250 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "Are you in Santo Domingo, and want to know what a day on Saona Island is like?",
+  "fonemas": "ɑɹ ju ɪn sˈæntO dˈOmˈɪŋɡˈO, ænd wˈɔnt tə nˈO wʌt ə dˈA ˌɔn sˈɑˈOnə ˈIlənd ɪz lˈIk?",
+  "oido": "Are you in Santo Domingo and want to know what a day on Saona Island is like?",
+  "nota": 1.0,
+  "seg": 4.4
+ },
+ {
+  "escena": "gancho",
+  "texto": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through it step by step, leaving from Santo Domingo.",
+  "fonemas": "hˈI! Im bˈɛdi, ðə bˈɛditˈʊɹz pˈæɹət, ænd Il wˈɔk ju θɹu ɪt stˈɛp bI stˈɛp, lˈivɪŋ fɹʌm sˈæntO dˈOmˈɪŋɡˈO.",
+  "oido": "Hi, I'm Bedi, the Beditours parrot, and I'll walk you through it step by step, leaving from Santo Domingo.",
+  "nota": 1.0,
+  "seg": 5.84
+ },
+ {
+  "escena": "hotel",
+  "texto": "First, we pick you up at your hotel, or at your address, in Santo Domingo. We tell you the exact time after you book.",
+  "fonemas": "fˈɜɹst, wi pˈɪk ju ˌʌp æt jʊɹ hOtˈɛl, ɔɹ æt jʊɹ ədɹˈɛs, ɪn sˈæntO dˈOmˈɪŋɡˈO. wi tˈɛl ju ðɪ ɛɡzˈækt tˈIm ˈæftəɹ ju bˈʊk.",
+  "oido": "First, we pick you up at your hotel or at your address in Santo Domingo. We tell you the exact time after you book.",
+  "nota": 1.0,
+  "seg": 6.6
+ },
+ {
+  "escena": "camino",
+  "texto": "From there, we drive to Bayahíbe. It takes about two hours.",
+  "fonemas": "fɹʌm ðˈɛɹ, wi dɹˈIv tə bˈɑjˈɑˈibA. ɪt tˈAks əbˌWt tˈu ˈWəɹz.",
+  "oido": "From there, we drive to Bayahíbe. It takes about two hours.",
+  "nota": 1.0,
+  "seg": 3.29
+ },
+ {
+  "escena": "camino",
+  "texto": "Round-trip transport is included, so you just sit back and enjoy the ride.",
+  "fonemas": "ɹˈWndtɹˈɪp tɹˈænspoɹt ɪz ɪŋklˈudd, sˌO ju ʤˈʌst sˈɪt bˈæk ænd ɛnʤˈY ðə ɹˈId.",
+  "oido": "Round trip transport is included, so you just sit back and enjoy the ride.",
+  "nota": 1.0,
+  "seg": 3.85
+ },
+ {
+  "escena": "embarque",
+  "texto": "In Bayahíbe, we board a catamaran, or a motor catamaran.",
+  "fonemas": "ɪn bˈɑjˈɑˈibA, wi bˈoɹd ə kˈæTəməɹɹˌæn, ɔɹ ə mˈOTəɹ kˈæTəməɹɹˌæn.",
+  "oido": "In Bayahíbe, we board a catamaran or a motor catamaran.",
+  "nota": 1.0,
+  "seg": 3.37
+ },
+ {
+  "escena": "embarque",
+  "texto": "There are life jackets for everyone, including babies. And if you can't swim, you can come too.",
+  "fonemas": "ðɛɹˌɑɹ lˈIf ʤˈækɪts fɔɹ ˈɛvɹɪwˌʌn, ɪŋklˈudɪŋ bˈAbiz. ænd ɪf ju kˈænt swˈɪm, ju kæn kˈʌm tˈu.",
+  "oido": "There are life jackets for everyone, including babies. And if you can't swim, you can come too.",
+  "nota": 1.0,
+  "seg": 5.03
+ },
+ {
+  "escena": "mar",
+  "texto": "We set sail from Bayahíbe, heading to our first stop: the natural pool.",
+  "fonemas": "wi sˈɛt sˈAl fɹʌm bˈɑjˈɑˈibA, hˈɛdɪŋ tʊ ˌWəɹ fˈɜɹst stˈɑp: ðə nˈæʧəɹɹəl pˈul.",
+  "oido": "We set sail from Bayahíbe, heading to our first stop, the natural pool.",
+  "nota": 1.0,
+  "seg": 3.96
+ },
+ {
+  "escena": "piscina",
+  "texto": "The natural pool is an area of shallow, turquoise water, right out in the sea.",
+  "fonemas": "ðə nˈæʧəɹɹəl pˈul ɪz ən ˈɛɹiə ʌv ʃˈælO, tˈɜɹkwYs wˈɔTəɹ, ɹˈIt ˈWt ɪnðə sˈi.",
+  "oido": "The natural pool is an area of shallow, turquoise water, right out in the sea.",
+  "nota": 1.0,
+  "seg": 4.03
+ },
+ {
+  "escena": "piscina",
+  "texto": "We stay here for 25 to 35 minutes, so you can swim and take photos. And there are drinks too!",
+  "fonemas": "wi stˈA hˈɪɹ fɔɹ twˈɛnti fˈIv tə θˈɜɹTi fˈIv mˈɪnɪts, sˌO ju kæn swˈɪm ænd tˈAk fˈOTOz. ænd ðɛɹˌɑɹ dɹˈɪŋks tˈu!",
+  "oido": "We stay here for 25 to 35 minutes so you can swim and take photos. And there are drinks too.",
+  "nota": 1.0,
+  "seg": 5.76
+ },
+ {
+  "escena": "estrella",
+  "texto": "If there are starfish, you can see them up close. But remember: never touch them, or take them out of the water.",
+  "fonemas": "ɪf ðɛɹˌɑɹ stˈɑɹfɪʃ, ju kæn sˈi ðˌɛm ˌʌp klˈOs. bˌʌt ɹmˈɛmbəɹ: nˈɛvəɹ tˈʌʧ ðˌɛm, ɔɹ tˈAk ðˌɛm ˌWTəv ðə wˈɔTəɹ.",
+  "oido": "If there are starfish, you can see them up close, but remember, never touch them or take them out of the water.",
+  "nota": 1.0,
+  "seg": 5.79
+ },
+ {
+  "escena": "saona",
+  "texto": "Then we get back on the boat and continue to Saona Island.",
+  "fonemas": "ðˈɛn wi ɡɛt bˈæk ɔnðə bˈOt ænd kəntˈɪnju tə sˈɑˈOnə ˈIlənd.",
+  "oido": "Then we get back on the boat and continue to Saona Island.",
+  "nota": 1.0,
+  "seg": 2.99
+ },
+ {
+  "escena": "saona",
+  "texto": "This is where we spend the rest of the day.",
+  "fonemas": "ðɪs ɪz wˌɛɹ wi spˈɛnd ðə ɹˈɛst ʌvðə dˈA.",
+  "oido": "This is where we spend the rest of the day.",
+  "nota": 1.0,
+  "seg": 1.84
+ },
+ {
+  "escena": "saona",
+  "texto": "White sand, palm trees and a beautiful sea, to swim, take a walk, or simply relax.",
+  "fonemas": "wˈIt sˈænd, pˈɑm tɹˈiz ænd ə bjˈuTifəl sˈi, tə swˈɪm, tˈAk ə wˈɔk, ɔɹ sˈɪmpli ɹlˈæks.",
+  "oido": "White sand, palm trees, and a beautiful sea. To swim, take a walk, or simply relax.",
+  "nota": 1.0,
+  "seg": 4.82
+ },
+ {
+  "escena": "almuerzo",
+  "texto": "On the island, we have a buffet lunch. There is chicken, pork and beef.",
+  "fonemas": "ɔnðɪ ˈIlənd, wi hæv ə bˈʌfA lˈʌnʧ. ðɛɹ ɪz ʧˈɪkɪn, pˈoɹk ænd bˈif.",
+  "oido": "On the island we have a buffet lunch. There is chicken, pork and beef.",
+  "nota": 1.0,
+  "seg": 3.7
+ },
+ {
+  "escena": "almuerzo",
+  "texto": "There is also rice, pasta, salads and fruit, with options for vegetarians.",
+  "fonemas": "ðɛɹ ɪz ˈɔlsO ɹˈIs, pˈɑstə, sˈælədz ænd fɹˈut, wɪð ˈɑpʃənz fɔɹ vˌɛʤɪtˈɛɹiənz.",
+  "oido": "There is also rice, pasta, salads, and fruit, with options for vegetarians.",
+  "nota": 1.0,
+  "seg": 4.43
+ },
+ {
+  "escena": "almuerzo",
+  "texto": "And drinks are included: beer, other alcoholic drinks, and non-alcoholic drinks too.",
+  "fonemas": "ænd dɹˈɪŋks ɑɹ ɪŋklˈudd: bˈɪɹ, ˈʌðəɹɹ ˌælkəhˈɑlɪk dɹˈɪŋks, ænd nˈɑnˌælkəhˈɑlɪk dɹˈɪŋks tˈu.",
+  "oido": "And drinks are include beer, other alcoholic drinks and non-alcoholic drinks too.",
+  "nota": 0.993,
+  "seg": 4.66
+ },
+ {
+  "escena": "regreso",
+  "texto": "And the way back? If we leave by motor catamaran in the morning, we come back by catamaran in the afternoon. And vice versa. That way, you try both!",
+  "fonemas": "ænd ðə wˈA bˈæk? ɪf wi lˈiv bI mˈOTəɹ kˈæTəməɹɹˌæn ɪnðə mˈɔɹnɪŋ, wi kˈʌm bˈæk bI kˈæTəməɹɹˌæn ɪnðɪ ˌæftəɹnˈun. ænd vˈIs vˈɜɹsə. ðæt wˈA, ju tɹˈI bˈOθ!",
+  "oido": "And the way back. If we leave by motor catamaran in the morning, we come back by catamaran in the afternoon. And vice versa. That way, you try both.",
+  "nota": 1.0,
+  "seg": 8.73
+ },
+ {
+  "escena": "regreso",
+  "texto": "On the catamaran, there is entertainment, and alcoholic drinks.",
+  "fonemas": "ɔnðə kˈæTəməɹɹˌæn, ðɛɹ ɪz ˌɛntəɹtˈAnmənt, ænd ˌælkəhˈɑlɪk dɹˈɪŋks.",
+  "oido": "On the Catamaran, there is entertainment and alcoholic drinks.",
+  "nota": 1.0,
+  "seg": 3.37
+ },
+ {
+  "escena": "llegada",
+  "texto": "In the afternoon, we sail back. We usually arrive in Bayahíbe between 4:30 and 5:30.",
+  "fonemas": "ɪnðɪ ˌæftəɹnˈun, wi sˈAl bˈæk. wi jˈuʒuəli əɹɹˈIv ɪn bˈɑjˈɑˈibA btwˌin fˈoɹ θˈɜɹTi ænd fˈIv θˈɜɹTi.",
+  "oido": "In the afternoon, we sail back. We usually arrive in Bayahíbe between 4.30 and 5.30.",
+  "nota": 1.0,
+  "seg": 5.68
+ },
+ {
+  "escena": "llegada",
+  "texto": "And from there, we drive you back to Santo Domingo: about two more hours.",
+  "fonemas": "ænd fɹʌm ðˈɛɹ, wi dɹˈIv ju bˈæk tə sˈæntO dˈOmˈɪŋɡˈO: əbˌWt tˈu mˈoɹ ˈWəɹz.",
+  "oido": "And from there, we drive you back to Santo Domingo, about two more hours.",
+  "nota": 1.0,
+  "seg": 3.98
+ },
+ {
+  "escena": "incluye",
+  "texto": "With pickup, everything is included: round-trip transport, tour guide, the boats, the natural pool, the buffet lunch, the drinks, the entertainment, and the national park entrance.",
+  "fonemas": "wɪð pˈɪkʌp, ˈɛvɹɪθˌɪŋ ɪz ɪŋklˈudd: ɹˈWndtɹˈɪp tɹˈænspoɹt, tˈʊɹ ɡˈId, ðə bˈOts, ðə nˈæʧəɹɹəl pˈul, ðə bˈʌfA lˈʌnʧ, ðə dɹˈɪŋks, ðɪ ˌɛntəɹtˈAnmənt, ænd ðə nˈæʃənəl pˈɑɹk ˈɛntɹəns.",
+  "oido": "With pick-up, everything is included—round-trip transport, tour guide, the boats, the natural pool, the buffet lunch, the drinks, the entertainment, and the national park entrance.",
+  "nota": 1.0,
+  "seg": 9.29
+ },
+ {
+  "escena": "grupo",
+  "texto": "For pickup in Santo Domingo, we need a minimum of 6 paying passengers. Children from 0 to 3 years old don't count.",
+  "fonemas": "fɔɹ pˈɪkʌp ɪn sˈæntO dˈOmˈɪŋɡˈO, wi nˈid ə mˈɪnɪməm ʌv sˈɪks pˈAɪŋ pˈæsɪnʤəɹz. ʧˈɪldɹən fɹʌm zˈiəɹO tə θɹˈi jˈɪɹz ˈOld dˈOnt kˈWnt.",
+  "oido": "For pickup in Santo Domingo, we need a minimum of six paying passengers. Children from zero to three years old don't count.",
+  "nota": 1.0,
+  "seg": 7.5
+ },
+ {
+  "escena": "grupo",
+  "texto": "Are you fewer than 6? You can come on your own, straight to the Bayahíbe dock. That way, you can book for just one person.",
+  "fonemas": "ɑɹ ju fjˈuəɹ ðən sˈɪks? ju kæn kˈʌm ˌɔn jʊɹ ˈOn, stɹˈAt tə ðə bˈɑjˈɑˈibA dˈɑk. ðæt wˈA, ju kæn bˈʊk fɔɹ ʤˈʌst wˈʌn pˈɜɹsən.",
+  "oido": "Are you fewer than six? You can come on your own, straight to the Bayahíbe dock. That way, you can book for just one person.",
+  "nota": 1.0,
+  "seg": 6.7
+ },
+ {
+  "escena": "llevar",
+  "texto": "Just bring a swimsuit, a towel, sunscreen, water shoes and a change of clothes. And some cash, in case you want to buy a souvenir.",
+  "fonemas": "ʤˈʌst bɹˈɪŋ ə swˈɪmsut, ə tˈWəl, sˈʌnskɹin, wˈɔTəɹ ʃˈuz ænd ə ʧˈAnʤ ʌv klˈOðz. ænd sˌʌm kˈæʃ, ɪn kˈAs ju wˈɔnt tə bˈI ə sˌuvənˈɪɹ.",
+  "oido": "Just bring a swimsuit, a towel, sunscreen, water shoes, and a change of clothes, and some cash in case you want to buy a souvenir.",
+  "nota": 1.0,
+  "seg": 7.33
+ },
+ {
+  "escena": "pago",
+  "texto": "How do you pay? In cash, on the same day, when we pick you up. Or online, by card or PayPal, when you book.",
+  "fonemas": "hˌW dˈu ju pˈA? ɪn kˈæʃ, ɔnðə sˈAm dˈA, wˌɛn wi pˈɪk ju ˈʌp. ɔɹ ˈɑnlIn, bI kˈɑɹd ɔɹ pˈA pˈæl, wˌɛn ju bˈʊk.",
+  "oido": "How do you pay in cash on the same day when we pick you up? Or online by card or PayPal when you book?",
+  "nota": 1.0,
+  "seg": 5.79
+ },
+ {
+  "escena": "idiomas",
+  "texto": "The excursion is offered in Spanish, English, French, Portuguese and German.",
+  "fonemas": "ðɪ ɛkskˈɜɹʃən ɪz ˈɔfəɹd ɪn spˈænɪʃ, ˈɪŋɡlɪʃ, fɹˈɛnʧ, pˌoɹʧəɡˈiz ænd ʤˈɜɹmən.",
+  "oido": "The excursion is offered in Spanish, English, French, Portuguese and German.",
+  "nota": 1.0,
+  "seg": 4.38
+ },
+ {
+  "escena": "saber",
+  "texto": "If your plans change, you get your money back, as long as you let us know at least 24 hours before.",
+  "fonemas": "ɪf jʊɹ plˈænz ʧˈAnʤ, ju ɡɛt jʊɹ mˈʌni bˈæk, æz lˈɔŋ æz ju lˈɛt ˌʌs nˈO æt lˈist twˈɛnti fˈoɹ ˈWəɹz bfˈoɹ.",
+  "oido": "If your plans change, you get your money back, as long as you let us know at least 24 hours before.",
+  "nota": 1.0,
+  "seg": 5.51
+ },
+ {
+  "escena": "saber",
+  "texto": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "fonemas": "ɪf wi hæv tə kˈænsəl bɪkˈʌz ʌv bˈæd wˈɛðəɹ, wi ʧˈAnʤ ðə dˈAt. ænd ɪf ju kˈænt mˈAk ɪt, ju ɡɛt wˈʌnhˈʌndɹɪd pəɹsˈɛnt ʌv jʊɹ mˈʌni bˈæk.",
+  "oido": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "nota": 1.0,
+  "seg": 7.17
+ },
+ {
+  "escena": "saber",
+  "texto": "And something very important if you are pregnant: if your pregnancy is very advanced, you cannot join the excursion, for safety reasons. Taking care of you and your baby comes first.",
+  "fonemas": "ænd sˈʌmθɪŋ vˈɛɹi ɪmpˈoɹtənt ɪf ju ɑɹ pɹˈɛɡnənt: ɪf jʊɹ pɹˈɛɡnənsi ɪz vˈɛɹi ədvˈænst, ju kænˈɑt ʤˈYn ðɪ ɛkskˈɜɹʃən, fɔɹ sˈAfti ɹˈizənz. tˈAkɪŋ kˈɛɹ ʌv ju ænd jʊɹ bˈAbi kˈʌmz fˈɜɹst.",
+  "oido": "And something very important if you are pregnant. If your pregnancy is very advanced, you cannot join the excursion for safety reasons. Taking care of you and your baby comes first.",
+  "nota": 1.0,
+  "seg": 10.37
+ },
+ {
+  "escena": "cierre",
+  "texto": "We go every day. Book at Beditours.com. See you on Saona!",
+  "fonemas": "wi ɡˌO ˈɛvɹi dˈA. bˈʊk æt bˈɛditˈʊɹz dˈɑt kˈɑm. sˈi ju ˌɔn sˈɑˈOnə!",
+  "oido": "We go every day. Book at beditours.com. See you on Saona.",
+  "nota": 1.0,
+  "seg": 3.65
+ }
+]

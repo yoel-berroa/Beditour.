@@ -1,0 +1,272 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "Quer conhecer a capital dominicana e a sua história em um só dia?",
+  "voz": "Quer conhecer a capital dominicana e a sua história em um só dia?",
+  "fonemas": "kˈɛr kˌoɲesˈeɾ a kˌapitˈaʊ dˌominikˈɐ̃næ i a sˌuæ ˌistˈɔɾjæ ˈeɪŋ ũŋ sˈɔ ʤˈiæ?",
+  "oido": "Quer conhecer a capital dominicana e a sua história em um só dia?",
+  "nota": 1.0,
+  "seg": 3.31
+ },
+ {
+  "escena": "gancho",
+  "texto": "Olá! Eu sou o Bedi, o papagaio da Beditours, e vou te contar passo a passo como é o passeio a Santo Domingo, saindo de Bayahíbe.",
+  "voz": "Olá! Eu sou o Bedi, o papagaio da Beditours, e vou te contar passo a passo como é o passeio a Santo Domingo, saindo de Bayahíbe.",
+  "fonemas": "olˈa! eʊ sow ʊ bˈɛʤi, ʊ pˌapaɡˈaɪʊ da bˌeʤitˈuɾəs, i vow ʧy koŋtˈar pˈasw a pˈasʊ kˌomʊ ɛ ʊ pˌasˈeɪw a sˈɐ̃ŋtʊ dˌomˈiŋɡʊ, sˌaˈiŋdʊ ʤy bˌaɪaˈiby.",
+  "oido": "Olá, eu sou Bedi, o Papagaio da Bedituras, e vou te contar passo a passo como eu passeio a Santo Domingo, saindo de Bahiaíbe.",
+  "nota": 0.959,
+  "seg": 6.5
+ },
+ {
+  "escena": "hotel",
+  "texto": "Primeiro, um táxi busca você no seu hotel em Bayahíbe. O horário exato informamos depois da reserva.",
+  "voz": "Primeiro, um táxi busca você no seu hotel em Bayahíbe. O horário exato informamos depois da reserva.",
+  "fonemas": "prˌimˈeɪɾʊ, ũŋ tˈaksi bˈuskæ vosˌe nʊ seʊ otˈɛʊ ˈeɪŋ bˌaɪaˈiby. ʊ ˌoɾˈaɾjw ˌezˈatw ˌiŋfoɾəmˈɐ̃mʊz depˈoɪz da xˌezˈɛɾəvæ.",
+  "oido": "Primeiro, um táxi busca você no seu hotel em Bayahíbe. O horário exato informamos depois da reserva.",
+  "nota": 1.0,
+  "seg": 5.38
+ },
+ {
+  "escena": "camino",
+  "texto": "O táxi leva você ao cruzamento de Benerito, onde você se encontra conosco. São de 15 a 20 minutos.",
+  "voz": "O táxi leva você ao cruzamento de Benerito, onde você se encontra conosco. São de 15 a 20 minutos.",
+  "fonemas": "ʊ tˈaksi lˈɛvæ vosˌe aʊ krˌuzæmˈeɪŋtʊ ʤy bˌeneɾˈitʊ, ˌoŋʤy vosˌe sj ˌeɪŋkˈoŋtræ kˌonˈoskʊ. sɐ̃ʊ̃ ʤy kˈiŋzy a vˈiŋʧy mˌinˈutʊs.",
+  "oido": "O Taxi leva você ao cruzamento de Benerito, onde você se encontra conosco. São de 15 a 20 minutos.",
+  "nota": 1.0,
+  "seg": 6.11
+ },
+ {
+  "escena": "camino",
+  "texto": "O táxi é de ida e volta, e é somado ao total da sua reserva.",
+  "voz": "O táxi é de ida e volta, e é somado ao total da sua reserva.",
+  "fonemas": "ʊ tˈaksi ɛ ʤj ˈidæ i vˈɔltæ, i ɛ sˌomˈadw aʊ totˈaʊ da sˌuæ xˌezˈɛɾəvæ.",
+  "oido": "O táxi é de ida e volta e é somado ao total da sua reserva.",
+  "nota": 1.0,
+  "seg": 3.29
+ },
+ {
+  "escena": "capital",
+  "texto": "De lá vamos juntos pela estrada até Santo Domingo. São cerca de duas horas.",
+  "voz": "De lá vamos juntos pela estrada até Santo Domingo. São cerca de duas horas.",
+  "fonemas": "ʤy lˈa vˌɐ̃mʊz ʒˈũŋtʊs pˈelæ ˌestrˈadæ atˌɛ sˈɐ̃ŋtʊ dˌomˈiŋɡʊ. sɐ̃ʊ̃ sˈeɾəkæ ʤy dˈuæs ˈɔɾæs.",
+  "oido": "De lá vamos juntos pela estrada até Santo Domingo. São cerca de duas horas.",
+  "nota": 1.0,
+  "seg": 4.26
+ },
+ {
+  "escena": "ojos",
+  "texto": "A primeira parada é o Parque Nacional Los Tres Ojos.",
+  "voz": "A primeira parada é o Parque Nacional Los Tres Ojos.",
+  "fonemas": "a prˌimˈeɪɾæ pˌaɾˈadæ ɛ ʊ pˈaɾəky nˌasionˈaʊ lʊs trˈyz ˈɔʒʊs.",
+  "oido": "A primeira parada é o Parque Nacional Lustrisórios.",
+  "nota": 0.918,
+  "seg": 2.99
+ },
+ {
+  "escena": "ojos",
+  "texto": "Você desce pelas escadas das cavernas e vê como a cor da água muda entre a sombra e a luz.",
+  "voz": "Você desce pelas escadas das cavernas e vê como a cor da água muda entre a sombra e a luz.",
+  "fonemas": "vosˌe dˈɛsy pˈelæz ˌeskˈadæz das kˌavˈɛɾənæz i vˈe kˌomʊ a kˈor da ˈaɡwæ mˈudæ ˈeɪŋtri a sˈombræ i a lˈus.",
+  "oido": "Você desce pelas escadas das cavernas e vê como a cor da água muda entre a sombra e a luz.",
+  "nota": 1.0,
+  "seg": 4.77
+ },
+ {
+  "escena": "faro",
+  "texto": "Depois paramos no Farol de Colombo, para tirar fotos do monumento e dos seus jardins.",
+  "voz": "Depois paramos no Farol de Colombo, para tirar fotos do monumento e dos seus jardins.",
+  "fonemas": "depˈoɪs pˌaɾˈɐ̃mʊz nʊ faɾˈɔl ʤy kˌolˈombʊ, pˌaɾæ ʧiɾˈar fˈɔtʊz dʊ mˌonumˈeɪŋtw i dʊs seʊz ʒaɾəʤˈiŋs.",
+  "oido": "Depois paramos no Farol de Colombo para tirar fotos do monumento e dos seus jardins.",
+  "nota": 1.0,
+  "seg": 4.57
+ },
+ {
+  "escena": "palacio",
+  "texto": "Seguimos para o Palácio Nacional, com a sua grande cúpula e as suas colunas.",
+  "voz": "Seguimos para o Palácio Nacional, com a sua grande cúpula e as suas colunas.",
+  "fonemas": "sˌeɡˈimʊs pˌaɾæ ʊ pˌalˈasjʊ nˌasionˈaʊ, koŋ a sˌuæ ɡrˈɐ̃ŋʤy kˈupulæ i as sˌuæs kˌolˈunæs.",
+  "oido": "Seguimos para o Palácio Nacional com a sua grande cúpula e as suas colunas.",
+  "nota": 1.0,
+  "seg": 3.71
+ },
+ {
+  "escena": "malecon",
+  "texto": "No Malecón descemos, e você tira uma foto no letreiro, com o mar do Caribe ao fundo.",
+  "voz": "No Malecón descemos, e você tira uma foto no letreiro, com o mar do Caribe ao fundo.",
+  "fonemas": "nʊ mˌalekˈɔn dˌesˈemʊs, i vosˌe ʧˈiɾæ ˌumæ fˈɔtʊ nʊ lˌetrˈeɪɾʊ, koŋ ʊ mˈar dʊ kˌaɾˈibj aʊ fˈũŋdʊ.",
+  "oido": "No Malecón descemos e você tira uma foto no letreiro, com o mar do Caribe ao fundo.",
+  "nota": 1.0,
+  "seg": 4.16
+ },
+ {
+  "escena": "almuerzo",
+  "texto": "Depois fazemos uma pausa para almoçar. O almoço está incluído.",
+  "voz": "Depois fazemos uma pausa para almoçar. O almoço está incluído.",
+  "fonemas": "depˈoɪs fazˌemʊz ˌumæ pˈaʊzæ pˌaɾæ ˌaʊmosˈar. u ˌaʊmˈosw estˌa ˌiŋkluˈidʊ.",
+  "oido": "Depois fazemos uma pausa para almoçar, o almoço está incluído.",
+  "nota": 1.0,
+  "seg": 3.51
+ },
+ {
+  "escena": "colonial",
+  "texto": "E chegamos à Zona Colonial. Aqui passeamos a pé, entre fachadas coloridas, sacadas e trepadeiras floridas.",
+  "voz": "E chegamos à Zona Colonial. Aqui passeamos a pé, entre fachadas coloridas, sacadas e trepadeiras floridas.",
+  "fonemas": "i ʃˌeɡˈɐ̃mʊz ˌaː zˈonæ kˌoloniˈaʊ. akˈi pˌaseˈɐ̃mʊz a pˈɛ, ˈeɪŋtry fˌaʃˈadæs kˌoloɾˈidæs, sˌakˈadæz i trˌepadˈeɪɾæs flˌoɾˈidæs.",
+  "oido": "E chegamos à zona colonial. Aqui passeamos a pé entre fachadas coloridas, sacadas e trepadeiras floridas.",
+  "nota": 1.0,
+  "seg": 6.18
+ },
+ {
+  "escena": "colonial",
+  "texto": "Visitamos a Catedral Primada da América, com as figuras esculpidas em pedra no seu portal.",
+  "voz": "Visitamos a Catedral Primada da América, com as figuras esculpidas em pedra no seu portal.",
+  "fonemas": "vˌizitˈɐ̃mʊz a kˌatedrˈaʊ prˌimˈadæ da ˌæmˈɛɾikæ, koŋ as fˌiɡˈuɾæz ˌeskuwpˈidæz ˈeɪŋ pˈɛdræ nʊ seʊ poɾətˈaʊ.",
+  "oido": "Visitamos a Catedral Primada da América com as figuras esculpidas em pedra no seu portal.",
+  "nota": 1.0,
+  "seg": 4.75
+ },
+ {
+  "escena": "colonial",
+  "texto": "As ruínas de San Nicolás de Bari, um dos primeiros hospitais da América colonial.",
+  "voz": "As ruínas de San Nicolás de Bari, um dos primeiros hospitais da América colonial.",
+  "fonemas": "az xˌuˈinæz ʤy sˈɐ̃ŋ nˌikolˈaz ʤy baɾˈi, ũŋ dʊs prˌimˈeɪɾʊs ˌospitˈaɪz da ˌæmˈɛɾikæ kˌoloniˈaʊ.",
+  "oido": "As ruínas de San Nicolás de Barí, um dos primeiros hospitais da América Colonial.",
+  "nota": 1.0,
+  "seg": 4.33
+ },
+ {
+  "escena": "colonial",
+  "texto": "E a rua Las Damas, uma das primeiras da cidade.",
+  "voz": "E a rua Las Damas, uma das primeiras da cidade.",
+  "fonemas": "i a xˈuæ læz dˈɐ̃mæs, ˌumæ das prˌimˈeɪɾæz da sˌidˈaʤy.",
+  "oido": "E a Rua das Damas, uma das primeiras da cidade.",
+  "nota": 0.972,
+  "seg": 2.55
+ },
+ {
+  "escena": "colonial",
+  "texto": "Também visitamos o Panteão Nacional, que homenageia quem marcou a história dominicana.",
+  "voz": "Também visitamos o Panteão Nacional, que homenageia quem marcou a história dominicana.",
+  "fonemas": "tɐ̃mbˈeɪŋ vˌizitˈɐ̃mʊz ʊ pˌɐ̃ŋteˈɐ̃ʊ̃ nˌasionˈaʊ, ky ˌomenaʒˈeɪæ kˈeɪŋ maɾəkˈow a ˌistˈɔɾjæ dˌominikˈɐ̃næ.",
+  "oido": "Também visitamos o Panteão Nacional, que homenageia quem marcou a história dominicana.",
+  "nota": 1.0,
+  "seg": 4.46
+ },
+ {
+  "escena": "colonial",
+  "texto": "No Parque Colón você vê a estátua de Cristóvão Colombo, com a Catedral ao fundo.",
+  "voz": "No Parque Colón você vê a estátua de Cristóvão Colombo, com a Catedral ao fundo.",
+  "fonemas": "nʊ pˈaɾəky kolˈɔn vosˌe vˈe a ˌestˈatuæ ʤy krˌistˈɔvɐ̃ʊ̃ kˌolˈombʊ, koŋ a kˌatedrˈaʊ aʊ fˈũŋdʊ.",
+  "oido": "No Parque Colón, você vê a estátua de Cristóvão Colombo, com a catedral ao fundo.",
+  "nota": 1.0,
+  "seg": 4.27
+ },
+ {
+  "escena": "colonial",
+  "texto": "E na Praça da Espanha entramos no Alcázar de Colón, onde viveram Diego Colombo e María de Toledo.",
+  "voz": "E na Praça da Espanha entramos no Alcázar de Colón, onde viveram Diego Colombo e María de Toledo.",
+  "fonemas": "i na prˈasæ da ˌespˈɐ̃ɲæ ˌeɪŋtrˈɐ̃mʊz nʊ ˌaʊkˈazar ʤy kolˈɔn, ˌoŋʤy vˌivˈeɾɐ̃ʊ̃ ʤˌiˈeɡʊ kˌolˈombw i mˌaɾˈiæ ʤy tˌolˈedʊ.",
+  "oido": "E na Praça da Espanha entramos no Alcázar de Colón, onde viveram Diego Colombo e Maria de Toledo.",
+  "nota": 1.0,
+  "seg": 5.13
+ },
+ {
+  "escena": "colonial",
+  "texto": "Também passamos em frente às casas onde viveram alguns dos colonizadores.",
+  "voz": "Também passamos em frente às casas onde viveram alguns dos colonizadores.",
+  "fonemas": "tɐ̃mbˈeɪŋ pˌasˈɐ̃mʊz ˈeɪŋ frˈeɪŋʧj aːs kˈazæz ˌoŋʤy vˌivˈeɾɐ̃ʊ̃ aʊɡˈũŋz dʊs kˌolonˌizadˈoɾys.",
+  "oido": "Também passamos em frente às casas onde viveram alguns dos colonizadores.",
+  "nota": 1.0,
+  "seg": 4.26
+ },
+ {
+  "escena": "tiendas",
+  "texto": "Antes de ir embora, visitamos várias lojas, caso queira levar uma lembrancinha.",
+  "voz": "Antes de ir embora, visitamos várias lojas, caso queira levar uma lembrancinha.",
+  "fonemas": "ˈɐ̃ŋʧyz ʤj ˈiɾ ˌeɪmbˈɔɾæ, vˌizitˈɐ̃mʊz vˈaɾjæz lˈɔʒæs, kˈazʊ kˈeɪɾæ levˈaɾ ˌumæ lˌeɪmbrɐ̃ŋsˈiɲæ.",
+  "oido": "Antes de ir embora, visitamos várias lojas caso queira levar uma lembrancinha.",
+  "nota": 1.0,
+  "seg": 4.24
+ },
+ {
+  "escena": "retorno",
+  "texto": "No final, voltamos pela estrada até o ponto de encontro.",
+  "voz": "No final, voltamos pela estrada até o ponto de encontro.",
+  "fonemas": "nʊ finˈaʊ, vˌowtˈɐ̃mʊs pˈelæ ˌestrˈadæ atˌɛ ʊ pˈoŋtʊ ʤj ˌeɪŋkˈoŋtrʊ.",
+  "oido": "No final, voltamos pela estrada até o ponto de encontro.",
+  "nota": 1.0,
+  "seg": 2.9
+ },
+ {
+  "escena": "retorno",
+  "texto": "E de lá o táxi leva você ao seu hotel em Bayahíbe.",
+  "voz": "E de lá o táxi leva você ao seu hotel em Bayahíbe.",
+  "fonemas": "i ʤy lˈa ʊ tˈaksi lˈɛvæ vosˌe aʊ seʊ otˈɛʊ ˈeɪŋ bˌaɪaˈiby.",
+  "oido": "E de lá o taxi, leva você ao seu hotel em Bayahíbe.",
+  "nota": 1.0,
+  "seg": 2.71
+ },
+ {
+  "escena": "orden",
+  "texto": "Depois de Los Tres Ojos, a ordem das visitas pode variar.",
+  "voz": "Depois de Los Tres Ojos, a ordem das visitas pode variar.",
+  "fonemas": "depˈoɪz ʤy lʊs trˈyz ˈɔʒʊs, a ˈɔɾədeɪŋ daz vˌizˈitæs pˌɔʤy vˌaɾiˈar.",
+  "oido": "Depois de lustrês ógios, a Ordem das Visitas pode variar.",
+  "nota": 0.945,
+  "seg": 3.29
+ },
+ {
+  "escena": "incluye",
+  "texto": "O passeio inclui o almoço e as entradas dos lugares que visitamos.",
+  "voz": "O passeio inclui o almoço e as entradas dos lugares que visitamos.",
+  "fonemas": "ʊ pˌasˈeɪw iŋklˈuɪ u ˌaʊmˈosw i az ˌeɪŋtrˈadæz dʊz lˌuɡˈaɾys ky vˌizitˈɐ̃mʊs.",
+  "oido": "O passeio incluiu almoço e as entradas dos lugares que visitamos.",
+  "nota": 0.981,
+  "seg": 3.68
+ },
+ {
+  "escena": "llevar",
+  "texto": "Leve roupa e calçado confortáveis, porque descemos e caminhamos um pouco. Também uma bolsa para as suas coisas e um pouco de dinheiro para as lembrancinhas.",
+  "voz": "Leve roupa e calçado confortáveis, porque descemos e caminhamos um pouco. Também uma bolsa para as suas coisas e um pouco de dinheiro para as lembrancinhas.",
+  "fonemas": "lˈɛvy xˈowpæ i kˌaʊsˈadʊ kˌoŋfoɾətˈaveɪs, pˈoɾəky dˌesˈemʊz i kˌæmiɲˈɐ̃mʊz ũŋ pˈowkʊ. tɐ̃mbˈeɪŋ ˌumæ bˈowsæ pˌaɾæ as sˌuæs kˈoɪzæz i ũŋ pˈowkʊ ʤy ʤˌiɲˈeɪɾʊ pˌaɾæ az lˌeɪmbrɐ̃ŋsˈiɲæs.",
+  "oido": "Leve roupa e calçado confortáveis, porque descemos e caminhamos um pouco. Também uma bolsa para suas coisas e um pouco de dinheiro para as lembrancinhas.",
+  "nota": 0.992,
+  "seg": 8.3
+ },
+ {
+  "escena": "pago",
+  "texto": "Como você paga? Em dinheiro, no mesmo dia, quando buscamos você. Ou on-line, com cartão ou PayPal, na hora de reservar.",
+  "voz": "Como você paga? Em dinheiro, no mesmo dia, quando buscamos você. Ou on-line, com cartão ou PayPal, na hora de reservar.",
+  "fonemas": "kˌomʊ vosˌe pˈaɡæ? ˈeɪŋ ʤˌiɲˈeɪɾʊ, nʊ mˈezmʊ ʤˈiæ, kwˈɐ̃ŋdʊ bˌuskˈɐ̃mʊz vosˈe. ow ˈoŋlˈiny, koŋ kaɾətˈɐ̃ʊ̃ ow pˈeɪ pˈaʊ, na ˈɔɾæ ʤy xˌezeɾəvˈar.",
+  "oido": "Como você paga em dinheiro no mesmo dia quando buscamos você ou online com cartão ou paypal na hora de reservar.",
+  "nota": 1.0,
+  "seg": 6.38
+ },
+ {
+  "escena": "cambio",
+  "texto": "Se você mudar de planos, devolvemos o seu dinheiro, desde que avise com pelo menos 24 horas de antecedência.",
+  "voz": "Se você mudar de planos, devolvemos o seu dinheiro, desde que avise com pelo menos 24 horas de antecedência.",
+  "fonemas": "sy vosˌe mudˈar ʤy plˈɐ̃nʊs, dˌevowvˈemʊz ʊ seʊ ʤˌiɲˈeɪɾʊ, dˈesʤikj ˌavˈizy koŋ pˈelʊ mˈenʊs vˈiŋʧyikwˈatrw ˈɔɾæz ʤj ˌɐ̃ŋtesedˈeɪŋsjæ.",
+  "oido": "Se você mudar de planos, devolvemos o seu dinheiro desde que avise com pelo menos 24 horas de antecedência.",
+  "nota": 1.0,
+  "seg": 6.11
+ },
+ {
+  "escena": "cambio",
+  "texto": "Se precisarmos cancelar por mau tempo, mudamos a data. E se você não puder, devolvemos 100 % do seu dinheiro.",
+  "voz": "Se precisarmos cancelar por mau tempo, mudamos a data. E se você não puder, devolvemos 100 % do seu dinheiro.",
+  "fonemas": "sy prˌesizˈaɾəmʊs kˌɐ̃ŋselˈar por mˈaʊ tˈeɪmpʊ, mˌudˈɐ̃mʊz a dˈatæ. i sy vosˌe nˌɐ̃ʊ̃ pudˈɛr, dˌevowvˈemʊs sˈeɪŋ por sˈeɪŋtʊ dʊ seʊ ʤˌiɲˈeɪɾʊ.",
+  "oido": "Se precisarmos cancelar por mal tempo, mudamos a data. E se você não puder, devolvemos 100% do seu dinheiro.",
+  "nota": 0.988,
+  "seg": 6.34
+ },
+ {
+  "escena": "cierre",
+  "texto": "Saímos todos os dias. Reserve em Beditours.com. Te espero na capital!",
+  "voz": "Saímos todos os dias. Reserve em Beditours.com. Te espero na capital!",
+  "fonemas": "sˌaˈimʊs tˈodʊz ʊz ʤˈiæs. xˌezˈɛɾəvj ˈeɪŋ bˌeʤitˈuɾəs pˈoŋtʊ koŋ. ʧj ˌespˈɛɾʊ na kˌapitˈaʊ!",
+  "oido": "Saímos todos os dias, reserveem Beditours.com. Te espero na capital.",
+  "nota": 1.0,
+  "seg": 4.04
+ }
+]

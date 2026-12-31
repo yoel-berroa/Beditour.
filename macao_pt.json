@@ -1,0 +1,209 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "Tem coragem de atravessar a lama de buggy e terminar com um mergulho na praia?",
+  "voz": "Tem coragem de atravessar a lama de buggy e terminar com um mergulho na praia?",
+  "fonemas": "teɪŋ kˌoɾˈaʒeɪŋ ʤj ˌatravesˈaɾ a lˈɐ̃mæ ʤy bˈuɡi i tˌeɾəminˈar koŋ ũŋ mˌeɾəɡˈuljʊ na prˈaɪæ?",
+  "oido": "Tem coragem de atravessar a lama de Boogie e terminar com um mergulho na praia.",
+  "nota": 0.961,
+  "seg": 4.06
+ },
+ {
+  "escena": "gancho",
+  "texto": "Olá! Eu sou o Bedi, o papagaio da Beditours, e vou te contar passo a passo como é o passeio de buggy à Praia Macao e ao Cenote Taíno, em Punta Cana.",
+  "voz": "Olá! Eu sou o Bedi, o papagaio da Beditours, e vou te contar passo a passo como é o passeio de buggy à Praia Macao e ao Cenote Taíno, em Punta Cana.",
+  "fonemas": "olˈa! eʊ sow ʊ bˈɛʤi, ʊ pˌapaɡˈaɪʊ da bˌeʤitˈuɾəs, i vow ʧy koŋtˈar pˈasw a pˈasʊ kˌomʊ ɛ ʊ pˌasˈeɪʊ ʤy bˈuɡi ˌaː prˈaɪæ makˈaʊ i aʊ sˌenˈoʧy tˌaˈinʊ, ˈeɪŋ pˈũŋtæ kˈɐ̃næ.",
+  "oido": "Olá, eu sou Bedi, o Papagaio da Bedituras, e vou te contar passo a passo como eu passei o debug à praia Macau e ao cenote Taíno, em Punta Cana.",
+  "nota": 0.964,
+  "seg": 7.67
+ },
+ {
+  "escena": "hotel",
+  "texto": "Primeiro, buscamos você no seu hotel em Punta Cana. O horário exato informamos depois da reserva.",
+  "voz": "Primeiro, buscamos você no seu hotel em Punta Cana. O horário exato informamos depois da reserva.",
+  "fonemas": "prˌimˈeɪɾʊ, bˌuskˈɐ̃mʊz vosˌe nʊ seʊ otˈɛʊ ˈeɪŋ pˈũŋtæ kˈɐ̃næ. ʊ ˌoɾˈaɾjw ˌezˈatw ˌiŋfoɾəmˈɐ̃mʊz depˈoɪz da xˌezˈɛɾəvæ.",
+  "oido": "Primeiro, buscamos você no seu hotel em Punta Cana. O horário exato informamos depois da reserva.",
+  "nota": 1.0,
+  "seg": 5.13
+ },
+ {
+  "escena": "camino",
+  "texto": "E levamos você ao rancho, onde começa a aventura. O transporte de ida e volta está incluído.",
+  "voz": "E levamos você ao rancho, onde começa a aventura. O transporte de ida e volta está incluído.",
+  "fonemas": "i lˌevˈɐ̃mʊz vosˌe aʊ xˈɐ̃ŋʃʊ, ˌoŋʤy kˌomˈɛsæ a ˌaveɪŋtˈuɾæ. ʊ trˌɐ̃ŋspˈɔɾəʧy ʤj ˈidæ i vˈɔltæ estˌa ˌiŋkluˈidʊ.",
+  "oido": "E levamos você ao rancho, onde começa a aventura. O transporte de ida e volta está incluído.",
+  "nota": 1.0,
+  "seg": 5.17
+ },
+ {
+  "escena": "camino",
+  "texto": "Prefere ir por conta própria? Você também pode ir direto ao rancho. Na reserva enviamos a localização.",
+  "voz": "Prefere ir por conta própria? Você também pode ir direto ao rancho. Na reserva enviamos a localização.",
+  "fonemas": "prˌefˈɛɾi ˈir por kˈoŋtæ prˈɔprjæ? vosˌe tɐ̃mbˈeɪŋ pˌɔʤj ˈir ʤˌiɾˈɛtw aʊ xˈɐ̃ŋʃʊ. na xˌezˈɛɾəvæ ˌeɪŋviˈɐ̃mʊz a lˌokalˌizasˈɐ̃ʊ̃.",
+  "oido": "Se prefere ir por conta própria, você também pode ir direto ao rancho. Na reserva enviamos a localização.",
+  "nota": 0.988,
+  "seg": 5.66
+ },
+ {
+  "escena": "charla",
+  "texto": "Ao chegar, a equipe faz uma palestra de segurança. Explica como dirigir o buggy e como será o percurso.",
+  "voz": "Ao chegar, a equipe faz uma palestra de segurança. Explica como dirigir o buggy e como será o percurso.",
+  "fonemas": "aʊ ʃeɡˈar, a ˌekˈipy faz ˌumæ pˌalˈɛstræ ʤy sˌeɡuɾˈɐ̃ŋsæ. ˌesplˈikæ kˌomʊ ʤˌiɾiʒˈiɾ ʊ bˈuɡi i kˌomʊ seɾˌa ʊ pˌeɾəkˈuɾəsʊ.",
+  "oido": "Ao chegar, a equipe faz uma palestra de segurança. Explica como dirigir o bogie e como será o percurso.",
+  "nota": 0.976,
+  "seg": 5.43
+ },
+ {
+  "escena": "ruta",
+  "texto": "E partimos! Você dirige por caminhos de terra e lama, até chegar à Praia Macao.",
+  "voz": "E partimos! Você dirige por caminhos de terra e lama, até chegar à Praia Macao.",
+  "fonemas": "i pˌaɾəʧˈimʊs! vosˌe ʤˌiɾˈiʒy por kˌæmˈiɲʊz ʤy tˈɛxæ i lˈɐ̃mæ, atˌɛ ʃeɡˈaɾ ˌaː prˈaɪæ makˈaʊ.",
+  "oido": "E partimos, você dirige por Caminhos de Terra e Lama, até chegar à Praia Macau.",
+  "nota": 0.984,
+  "seg": 4.51
+ },
+ {
+  "escena": "playa",
+  "texto": "Na Praia Macao você dá um mergulho, para se refrescar e tirar a lama.",
+  "voz": "Na Praia Macao você dá um mergulho, para se refrescar e tirar a lama.",
+  "fonemas": "na prˈaɪæ makˈaʊ vosˌe dˈa ũŋ mˌeɾəɡˈuljʊ, pˌaɾæ sy xˌefreskˈaɾ i ʧiɾˈaɾ a lˈɐ̃mæ.",
+  "oido": "Na praia Macau você dá um mergulho para se refrescar e tirar a lama.",
+  "nota": 0.981,
+  "seg": 3.7
+ },
+ {
+  "escena": "cenote",
+  "texto": "Depois seguimos até o Cenote Taíno. Aqui você dá outro mergulho, em água cristalina.",
+  "voz": "Depois seguimos até o Cenote Taíno. Aqui você dá outro mergulho, em água cristalina.",
+  "fonemas": "depˈoɪs sˌeɡˈimʊz atˌɛ ʊ sˌenˈoʧy tˌaˈinʊ. akˈi vosˌe dˈa ˈowtrʊ mˌeɾəɡˈuljʊ, ˈeɪŋ ˈaɡwæ krˌistalˈinæ.",
+  "oido": "Depois seguimos até o cenote taíno. Aqui você dá outro mergulho em água cristalina.",
+  "nota": 1.0,
+  "seg": 4.81
+ },
+ {
+  "escena": "retorno",
+  "texto": "Depois voltamos ao rancho, onde o passeio termina.",
+  "voz": "Depois voltamos ao rancho, onde o passeio termina.",
+  "fonemas": "depˈoɪz vˌowtˈɐ̃mʊz aʊ xˈɐ̃ŋʃʊ, ˌoŋʤj ʊ pˌasˈeɪʊ tˌeɾəmˈinæ.",
+  "oido": "Depois voltamos ao rancho, onde o passeio termina.",
+  "nota": 1.0,
+  "seg": 2.7
+ },
+ {
+  "escena": "retorno",
+  "texto": "E se buscamos você, levamos você de volta ao hotel.",
+  "voz": "E se buscamos você, levamos você de volta ao hotel.",
+  "fonemas": "i sy bˌuskˈɐ̃mʊz vosˈe, lˌevˈɐ̃mʊz vosˌe ʤy vˈɔltæ aʊ otˈɛʊ.",
+  "oido": "E se buscamos você, levamos você de volta ao hotel.",
+  "nota": 1.0,
+  "seg": 2.82
+ },
+ {
+  "escena": "turnos",
+  "texto": "Há três turnos todos os dias: pela manhã, perto do meio-dia e à tarde. Cada turno dura três horas.",
+  "voz": "Há três turnos todos os dias: pela manhã, perto do meio-dia e à tarde. Cada turno dura três horas.",
+  "fonemas": "a trˈes tˈuɾənʊs tˈodʊz ʊz ʤˈiæs: pˈelæ mɐ̃ɲˈɐ̃, pˈɛɾətʊ dʊ mˈeɪʊʤˈiæ i ˌaː tˈaɾəʤy. kˈadæ tˈuɾənʊ dˈuɾæ trˈes ˈɔɾæs.",
+  "oido": "Há três turnos todos os dias, pela manhã perto do meio dia e à tarde. Cada turno dura três horas.",
+  "nota": 1.0,
+  "seg": 5.58
+ },
+ {
+  "escena": "unidades",
+  "texto": "Você escolhe o veículo. Para duas pessoas há quadriciclo, buggy clássico de tubos e buggy Kayo.",
+  "voz": "Você escolhe o veículo. Para duas pessoas há quadriciclo, buggy clássico de tubos e buggy Kayo.",
+  "fonemas": "vosˌe ˌeskˈɔljj ʊ vˌeˈikulʊ. pˌaɾæ dˈuæs pˌesˈoæs a kwˌadrisˈiklʊ, bˈuɡi klˈasikʊ ʤy tˈubʊz i bˈuɡi kˈaɪʊ.",
+  "oido": "Você escolhe o veículo para duas pessoas a quadriciclo bugue clássico de tubos e bugue caiu.",
+  "nota": 0.928,
+  "seg": 4.94
+ },
+ {
+  "escena": "unidades",
+  "texto": "Para quatro, há o familiar de tubos e o Kayo familiar. E você paga por veículo, não por pessoa.",
+  "voz": "Para quatro, há o familiar de tubos e o Kayo familiar. E você paga por veículo, não por pessoa.",
+  "fonemas": "pˌaɾæ kwˈatrʊ, a ʊ fˌæmiliˈar ʤy tˈubʊz i ʊ kˈaɪʊ fˌæmiliˈar. i vosˌe pˈaɡæ por vˌeˈikulʊ, nˌɐ̃ʊ̃ por pˌesˈoæ.",
+  "oido": "Para 4, ao familiar de tubos e o caiu familiar, e você paga por veículo, não por pessoa.",
+  "nota": 0.9,
+  "seg": 4.95
+ },
+ {
+  "escena": "quien",
+  "texto": "Para dirigir, é preciso ser maior de idade e ter carteira de motorista.",
+  "voz": "Para dirigir, é preciso ser maior de idade e ter carteira de motorista.",
+  "fonemas": "pˌaɾæ ʤˌiɾiʒˈir, ɛ prˌesˈizʊ ser maɪˈɔr ʤj ˌidˈaʤj i ter kˌaɾətˈeɪɾæ ʤy mˌotoɾˈistæ.",
+  "oido": "Para dirigir, é preciso ser maior de idade e ter carteira de motorista.",
+  "nota": 1.0,
+  "seg": 3.7
+ },
+ {
+  "escena": "quien",
+  "texto": "Os menores podem ir como passageiros, em qualquer idade. Os bebês vão em um buggy de quatro lugares, atrás, acompanhados por um adulto.",
+  "voz": "Os menores podem ir como passageiros, em qualquer idade. Os bebês vão em um buggy de quatro lugares, atrás, acompanhados por um adulto.",
+  "fonemas": "ʊz mˌenˈɔɾys pˌɔdeɪŋ ˈir kˌomʊ pˌasaʒˈeɪɾʊs, ˈeɪŋ kwaʊkˌɛɾ ˌidˈaʤy. ʊz bebˈez vɐ̃ʊ̃ ˈeɪŋ ũŋ bˈuɡi ʤy kwˈatrʊ lˌuɡˈaɾys, atrˈas, ˌakompɐ̃ɲˈadʊs poɾ ũŋ ˌadˈuwtʊ.",
+  "oido": "Os menores podem ir como passageiros em qualquer idade. Os bebês vão em um bug de quatro lugares, atrás, acompanhados por um adulto.",
+  "nota": 0.991,
+  "seg": 7.2
+ },
+ {
+  "escena": "quien",
+  "texto": "E com a gravidez muito avançada, não é permitido participar, por segurança.",
+  "voz": "E com a gravidez muito avançada, não é permitido participar, por segurança.",
+  "fonemas": "i koŋ a ɡrˌavidˈez mwˈiŋtw ˌavɐ̃ŋsˈadæ, nˌɐ̃ʊ̃ ɛ pˌeɾəmiʧˈidʊ pˌaɾəʧisipˈar, por sˌeɡuɾˈɐ̃ŋsæ.",
+  "oido": "E com a gravidez muito avançada, não é permitido participar por segurança.",
+  "nota": 1.0,
+  "seg": 4.02
+ },
+ {
+  "escena": "incluye",
+  "texto": "Estão incluídos o transporte de ida e volta, o buggy por três horas, a palestra de segurança e as visitas à Praia Macao e ao Cenote Taíno.",
+  "voz": "Estão incluídos o transporte de ida e volta, o buggy por três horas, a palestra de segurança e as visitas à Praia Macao e ao Cenote Taíno.",
+  "fonemas": "estˌɐ̃ʊ̃ ˌiŋkluˈidʊz ʊ trˌɐ̃ŋspˈɔɾəʧy ʤj ˈidæ i vˈɔltæ, ʊ bˈuɡi por trˈes ˈɔɾæs, a pˌalˈɛstræ ʤy sˌeɡuɾˈɐ̃ŋsæ i az vˌizˈitæz ˌaː prˈaɪæ makˈaʊ i aʊ sˌenˈoʧy tˌaˈinʊ.",
+  "oido": "Estão incluídos o transporte de ida e volta. O bugui por três horas, a palestra de segurança e as visitas à Praia Macau e ao Cenote Taíno.",
+  "nota": 0.991,
+  "seg": 7.45
+ },
+ {
+  "escena": "llevar",
+  "texto": "Leve roupa que não se importe de sujar, com a roupa de banho por baixo. Também calçado fechado, óculos, um lenço para a poeira, toalha e uma muda.",
+  "voz": "Leve roupa que não se importe de sujar, com a roupa de banho por baixo. Também calçado fechado, óculos, um lenço para a poeira, toalha e uma muda.",
+  "fonemas": "lˈɛvy xˈowpæ ky nˌɐ̃ʊ̃ sj ˌimpˈɔɾəʧy ʤy suʒˈar, koŋ a xˈowpæ ʤy bˈɐ̃ɲʊ por bˈaɪʃʊ. tɐ̃mbˈeɪŋ kˌaʊsˈadʊ fˌeʃˈadʊ, ˈɔkulʊs, ũŋ lˈeɪŋsʊ pˌaɾæ a pˌoˈeɪɾæ, tˌoˈaljæ i ˌumæ mˈudæ.",
+  "oido": "Leve roupa que não se importe de sujar, com a roupa de banho por baixo. Também calçado fechado, óculos, um lenço para a poeira, toalha e uma muda.",
+  "nota": 1.0,
+  "seg": 7.62
+ },
+ {
+  "escena": "pago",
+  "texto": "Como você paga? Em dinheiro, no mesmo dia, quando buscamos você ou ao chegar ao rancho. Ou on-line, com cartão ou PayPal, na hora de reservar.",
+  "voz": "Como você paga? Em dinheiro, no mesmo dia, quando buscamos você ou ao chegar ao rancho. Ou on-line, com cartão ou PayPal, na hora de reservar.",
+  "fonemas": "kˌomʊ vosˌe pˈaɡæ? ˈeɪŋ ʤˌiɲˈeɪɾʊ, nʊ mˈezmʊ ʤˈiæ, kwˈɐ̃ŋdʊ bˌuskˈɐ̃mʊz vosˌe ow aʊ ʃeɡˈaɾ aʊ xˈɐ̃ŋʃʊ. ow ˈoŋlˈiny, koŋ kaɾətˈɐ̃ʊ̃ ow pˈeɪ pˈaʊ, na ˈɔɾæ ʤy xˌezeɾəvˈar.",
+  "oido": "Como você paga em dinheiro no mesmo dia quando buscamos você ou ao chegar ao rancho, ou online com cartão ou PayPal na hora de reservar.",
+  "nota": 1.0,
+  "seg": 7.41
+ },
+ {
+  "escena": "cambio",
+  "texto": "Se você mudar de planos, devolvemos o seu dinheiro, desde que avise com pelo menos 24 horas de antecedência.",
+  "voz": "Se você mudar de planos, devolvemos o seu dinheiro, desde que avise com pelo menos 24 horas de antecedência.",
+  "fonemas": "sy vosˌe mudˈar ʤy plˈɐ̃nʊs, dˌevowvˈemʊz ʊ seʊ ʤˌiɲˈeɪɾʊ, dˈesʤikj ˌavˈizy koŋ pˈelʊ mˈenʊs vˈiŋʧyikwˈatrw ˈɔɾæz ʤj ˌɐ̃ŋtesedˈeɪŋsjæ.",
+  "oido": "Se você mudar de planos, devolvemos o seu dinheiro desde que avise com pelo menos 24 horas de antecedência.",
+  "nota": 1.0,
+  "seg": 6.11
+ },
+ {
+  "escena": "cambio",
+  "texto": "Se precisarmos cancelar por mau tempo, mudamos a data. E se você não puder, devolvemos 100 % do seu dinheiro.",
+  "voz": "Se precisarmos cancelar por mau tempo, mudamos a data. E se você não puder, devolvemos 100 % do seu dinheiro.",
+  "fonemas": "sy prˌesizˈaɾəmʊs kˌɐ̃ŋselˈar por mˈaʊ tˈeɪmpʊ, mˌudˈɐ̃mʊz a dˈatæ. i sy vosˌe nˌɐ̃ʊ̃ pudˈɛr, dˌevowvˈemʊs sˈeɪŋ por sˈeɪŋtʊ dʊ seʊ ʤˌiɲˈeɪɾʊ.",
+  "oido": "Se precisarmos cancelar por mal tempo, mudamos a data. E se você não puder, devolvemos 100% do seu dinheiro.",
+  "nota": 0.988,
+  "seg": 6.34
+ },
+ {
+  "escena": "cierre",
+  "texto": "Saímos todos os dias. Reserve em Beditours.com. E prepare-se para a lama!",
+  "voz": "Saímos todos os dias. Reserve em Beditours.com. E prepare-se para a lama!",
+  "fonemas": "sˌaˈimʊs tˈodʊz ʊz ʤˈiæs. xˌezˈɛɾəvj ˈeɪŋ bˌeʤitˈuɾəs pˈoŋtʊ koŋ. i prˌepˈaɾysy pˌaɾæ a lˈɐ̃mæ!",
+  "oido": "Saímos todos os dias, reserveem Beditours.com e prepare-se para Lama.",
+  "nota": 0.991,
+  "seg": 4.22
+ }
+]

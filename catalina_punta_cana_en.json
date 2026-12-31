@@ -1,0 +1,182 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "Want to snorkel among fish and coral, and then relax on a Caribbean island?",
+  "voz": "Want to snorkel among fish and coral, and then relax on a Caribbean island?",
+  "fonemas": "wˈɔnt tə snˈoɹkəl əmˌʌŋ fˈɪʃ ænd kˈɔɹəl, ænd ðˈɛn ɹlˈæks ˌɔn ə kˌæɹəbˈiən ˈIlənd?",
+  "oido": "Want to snorkel among fish and coral, and then relax on a Caribbean island.",
+  "nota": 1.0,
+  "seg": 3.97
+ },
+ {
+  "escena": "gancho",
+  "texto": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through Catalina Island step by step, leaving from Punta Cana.",
+  "voz": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through Catalina Island step by step, leaving from Punta Cana.",
+  "fonemas": "hˈI! Im bˈɛdi, ðə bˈɛditˈʊɹz pˈæɹət, ænd Il wˈɔk ju θɹu kˌæTəlˈinə ˈIlənd stˈɛp bI stˈɛp, lˈivɪŋ fɹʌm pˈʌntə kˈɑnə.",
+  "oido": "Hi, I'm Bedi, the Bedi Tours parrot, and I'll walk you through Catalina Islands step by step, leaving from Punta Cana.",
+  "nota": 0.994,
+  "seg": 6.47
+ },
+ {
+  "escena": "hotel",
+  "texto": "First, we pick you up at your hotel in Punta Cana. The exact time varies by hotel, and we tell you after you book.",
+  "voz": "First, we pick you up at your hotel in Punta Cana. The exact time varies by hotel, and we tell you after you book.",
+  "fonemas": "fˈɜɹst, wi pˈɪk ju ˌʌp æt jʊɹ hOtˈɛl ɪn pˈʌntə kˈɑnə. ðɪ ɛɡzˈækt tˈIm vˈɛɹiz bI hOtˈɛl, ænd wi tˈɛl ju ˈæftəɹ ju bˈʊk.",
+  "oido": "First, we pick you up at your hotel in Punta Cana. The exact time varies by hotel, and we tell you after you book.",
+  "nota": 1.0,
+  "seg": 6.68
+ },
+ {
+  "escena": "camino",
+  "texto": "From there, we drive to the port of La Romana. It takes about one hour.",
+  "voz": "From there, we drive to the port of La Romana. It takes about one hour.",
+  "fonemas": "fɹʌm ðˈɛɹ, wi dɹˈIv tə ðə pˈoɹt ʌv lˌæ ɹOmˈɑnə. ɪt tˈAks əbˌWt wˈʌn ˈWəɹ.",
+  "oido": "From there, we drive to the port of Le Romana. It takes about one hour.",
+  "nota": 0.981,
+  "seg": 3.7
+ },
+ {
+  "escena": "camino",
+  "texto": "Round-trip transport is included, so you just sit back and enjoy the ride.",
+  "voz": "Round-trip transport is included, so you just sit back and enjoy the ride.",
+  "fonemas": "ɹˈWndtɹˈɪp tɹˈænspoɹt ɪz ɪŋklˈudd, sˌO ju ʤˈʌst sˈɪt bˈæk ænd ɛnʤˈY ðə ɹˈId.",
+  "oido": "Round trip transport is included, so you just sit back and enjoy the ride.",
+  "nota": 1.0,
+  "seg": 3.85
+ },
+ {
+  "escena": "embarque",
+  "texto": "In La Romana we board the boat, and we set sail to Catalina Island.",
+  "voz": "In La Romana we board the boat, and we set sail to Catalina Island.",
+  "fonemas": "ɪn lˌæ ɹOmˈɑnə wi bˈoɹd ðə bˈOt, ænd wi sˈɛt sˈAl tə kˌæTəlˈinə ˈIlənd.",
+  "oido": "In La Romana, we board the boat and we set sail to Catalina Island.",
+  "nota": 1.0,
+  "seg": 3.71
+ },
+ {
+  "escena": "snorkel",
+  "texto": "On the way to the beach, we make a stop to snorkel on the reefs.",
+  "voz": "On the way to the beach, we make a stop to snorkel on the reefs.",
+  "fonemas": "ɔnðə wˈA tə ðə bˈiʧ, wi mˌAk ə stˈɑp tə snˈoɹkəl ɔnðə ɹˈifs.",
+  "oido": "On the way to the beach, we make a stop to snorkel on the reefs.",
+  "nota": 1.0,
+  "seg": 3.02
+ },
+ {
+  "escena": "snorkel",
+  "texto": "Here you explore the reefs, and see tropical fish and coral, in crystal-clear water.",
+  "voz": "Here you explore the reefs, and see tropical fish and coral, in crystal-clear water.",
+  "fonemas": "hˈɪɹ ju ɛksplˈoɹ ðə ɹˈifs, ænd sˈi tɹˈɑpɪkəl fˈɪʃ ænd kˈɔɹəl, ɪn kɹˈɪstəlklˈɪɹ wˈɔTəɹ.",
+  "oido": "Here you explore the reefs and see tropical fish and coral in crystal clear water.",
+  "nota": 1.0,
+  "seg": 4.45
+ },
+ {
+  "escena": "isla",
+  "texto": "Then we arrive at Catalina Island, and stay for about two hours.",
+  "voz": "Then we arrive at Catalina Island, and stay for about two hours.",
+  "fonemas": "ðˈɛn wi əɹɹˈIv æt kˌæTəlˈinə ˈIlənd, ænd stˈA fɔɹ əbˌWt tˈu ˈWəɹz.",
+  "oido": "Then we arrive at Catalina Island and stay for about two hours.",
+  "nota": 1.0,
+  "seg": 3.62
+ },
+ {
+  "escena": "isla",
+  "texto": "You have free time to swim, relax and enjoy the beach.",
+  "voz": "You have free time to swim, relax and enjoy the beach.",
+  "fonemas": "ju hæv fɹˈi tˈIm tə swˈɪm, ɹlˈæks ænd ɛnʤˈY ðə bˈiʧ.",
+  "oido": "You have free time to swim, relax, and enjoy the beach.",
+  "nota": 1.0,
+  "seg": 2.88
+ },
+ {
+  "escena": "almuerzo",
+  "texto": "You also have a buffet lunch of Dominican food, with options for vegetarians.",
+  "voz": "You also have a buffet lunch of Dominican food, with options for vegetarians.",
+  "fonemas": "ju ˈɔlsO hæv ə bˈʌfA lˈʌnʧ ʌv dəmˈɪnɪkən fˈud, wɪð ˈɑpʃənz fɔɹ vˌɛʤɪtˈɛɹiənz.",
+  "oido": "You also have a buffet lunch of Dominican food with options for vegetarians.",
+  "nota": 1.0,
+  "seg": 4.31
+ },
+ {
+  "escena": "vuelta",
+  "texto": "After that, the boat takes us back to La Romana. We usually arrive between four and four thirty in the afternoon.",
+  "voz": "After that, the boat takes us back to La Romana. We usually arrive between four and four thirty in the afternoon.",
+  "fonemas": "ˈæftəɹ ðˈæt, ðə bˈOt tˈAks ˌʌs bˈæk tə lˌæ ɹOmˈɑnə. wi jˈuʒuəli əɹɹˈIv btwˌin fˈoɹ ænd fˈoɹ θˈɜɹTi ɪnðɪ ˌæftəɹnˈun.",
+  "oido": "After that, the boat takes us back to La Romana. We usually arrive between 4 and 4.30 in the afternoon.",
+  "nota": 0.894,
+  "seg": 6.19
+ },
+ {
+  "escena": "retorno",
+  "texto": "And from there we take you back to your hotel.",
+  "voz": "And from there we take you back to your hotel.",
+  "fonemas": "ænd fɹʌm ðɛɹ wi tˈAk ju bˈæk tə jʊɹ hOtˈɛl.",
+  "oido": "And from there, we take you back to your hotel.",
+  "nota": 1.0,
+  "seg": 2.11
+ },
+ {
+  "escena": "ruta",
+  "texto": "Keep in mind that the route and the stops may vary, depending on sea conditions.",
+  "voz": "Keep in mind that the route and the stops may vary, depending on sea conditions.",
+  "fonemas": "kˈip ɪn mˈInd ðætðə ɹˈWt ænd ðə stˈɑps mˈA vˈɛɹi, dpˈɛndɪŋ ˌɔn sˈi kəndˈɪʃənz.",
+  "oido": "Keep in mind that the route and the stops may vary, tending on sea conditions.",
+  "nota": 0.968,
+  "seg": 4.09
+ },
+ {
+  "escena": "incluye",
+  "texto": "Round-trip transport, the boat ride, the snorkeling stop, free time on the beach and the buffet lunch are all included.",
+  "voz": "Round-trip transport, the boat ride, the snorkeling stop, free time on the beach and the buffet lunch are all included.",
+  "fonemas": "ɹˈWndtɹˈɪp tɹˈænspoɹt, ðə bˈOt ɹˈId, ðə snˈoɹkəlɪŋ stˈɑp, fɹˈi tˈIm ɔnðə bˈiʧ ænd ðə bˈʌfA lˈʌnʧ ɑɹ ˈɔl ɪŋklˈudd.",
+  "oido": "Roundtrip transport, the boat ride, the snorkeling stop, free time on the beach and the buffet lunch are all included.",
+  "nota": 1.0,
+  "seg": 6.3
+ },
+ {
+  "escena": "llevar",
+  "texto": "Bring a swimsuit, a towel, sunscreen and a change of clothes. And some cash, in case you want to buy a souvenir.",
+  "voz": "Bring a swimsuit, a towel, sunscreen and a change of clothes. And some cash, in case you want to buy a souvenir.",
+  "fonemas": "bɹˈɪŋ ə swˈɪmsut, ə tˈWəl, sˈʌnskɹin ænd ə ʧˈAnʤ ʌv klˈOðz. ænd sˌʌm kˈæʃ, ɪn kˈAs ju wˈɔnt tə bˈI ə sˌuvənˈɪɹ.",
+  "oido": "Bring a swimsuit, a towel, sunscreen and a change of clothes, and some cash in case you want to buy a souvenir.",
+  "nota": 1.0,
+  "seg": 6.13
+ },
+ {
+  "escena": "pago",
+  "texto": "How do you pay? In cash, on the same day, when we pick you up. Or online, by card or PayPal, when you book.",
+  "voz": "How do you pay? In cash, on the same day, when we pick you up. Or online, by card or PayPal, when you book.",
+  "fonemas": "hˌW dˈu ju pˈA? ɪn kˈæʃ, ɔnðə sˈAm dˈA, wˌɛn wi pˈɪk ju ˈʌp. ɔɹ ˈɑnlIn, bI kˈɑɹd ɔɹ pˈA pˈæl, wˌɛn ju bˈʊk.",
+  "oido": "How do you pay in cash on the same day when we pick you up? Or online by card or PayPal when you book?",
+  "nota": 1.0,
+  "seg": 5.79
+ },
+ {
+  "escena": "cambio",
+  "texto": "If your plans change, you get your money back, as long as you let us know at least 24 hours before.",
+  "voz": "If your plans change, you get your money back, as long as you let us know at least 24 hours before.",
+  "fonemas": "ɪf jʊɹ plˈænz ʧˈAnʤ, ju ɡɛt jʊɹ mˈʌni bˈæk, æz lˈɔŋ æz ju lˈɛt ˌʌs nˈO æt lˈist twˈɛnti fˈoɹ ˈWəɹz bfˈoɹ.",
+  "oido": "If your plans change, you get your money back, as long as you let us know at least 24 hours before.",
+  "nota": 1.0,
+  "seg": 5.51
+ },
+ {
+  "escena": "cambio",
+  "texto": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "voz": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "fonemas": "ɪf wi hæv tə kˈænsəl bɪkˈʌz ʌv bˈæd wˈɛðəɹ, wi ʧˈAnʤ ðə dˈAt. ænd ɪf ju kˈænt mˈAk ɪt, ju ɡɛt wˈʌnhˈʌndɹɪd pəɹsˈɛnt ʌv jʊɹ mˈʌni bˈæk.",
+  "oido": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "nota": 1.0,
+  "seg": 7.17
+ },
+ {
+  "escena": "cierre",
+  "texto": "We go Monday to Friday. Book at Beditours.com. See you on Catalina Island!",
+  "voz": "We go Monday to Friday. Book at Beditours.com. See you on Catalina Island!",
+  "fonemas": "wi ɡˌO mˈʌndA tə fɹˈIdA. bˈʊk æt bˈɛditˈʊɹz dˈɑt kˈɑm. sˈi ju ˌɔn kˌæTəlˈinə ˈIlənd!",
+  "oido": "We go Monday to Friday. Book at beditours.com. See you on Catalina Island.",
+  "nota": 1.0,
+  "seg": 4.53
+ }
+]

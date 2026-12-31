@@ -1,0 +1,308 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "Zip line, horses, rivers and off-road, all in one day? Yes, you can!",
+  "voz": "Zip line, horses, rivers and off-road, all in one day? Yes, you can!",
+  "fonemas": "zˈɪp lˈIn, hˈɔɹsz, ɹˈɪvəɹz ænd ˈɔfɹˈOd, ˈɔl ɪn wˈʌn dˈA? jˈɛs, ju kˈæn!",
+  "oido": "Zip line, horse, rivers and off-road all in one day. Yes, you can.",
+  "nota": 0.99,
+  "seg": 4.09
+ },
+ {
+  "escena": "gancho",
+  "texto": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through Full Access at Bávaro Adventure Park, in Punta Cana, step by step.",
+  "voz": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through Full Access at Bávaro Adventure Park, in Punta Cana, step by step.",
+  "fonemas": "hˈI! Im bˈɛdi, ðə bˈɛditˈʊɹz pˈæɹət, ænd Il wˈɔk ju θɹu fˈʊl ˈæksɛs æt bævˈæɹO ədvˈɛnʧəɹ pˈɑɹk, ɪn pˈʌntə kˈɑnə, stˈɛp bI stˈɛp.",
+  "oido": "Hi, I'm Bedi, the Beditours parrot, and I'll walk you through full access at Bavaro Adventure Park in Punta Cana, step by step.",
+  "nota": 1.0,
+  "seg": 7.38
+ },
+ {
+  "escena": "que",
+  "texto": "It's the most complete package in the park. In a single day you do buggy or Polaris, zip line, horseback ride, and both rivers: Sacred River and Jungle River.",
+  "voz": "It's the most complete package in the park. In a single day you do buggy or Polaris, zip line, horseback ride, and both rivers: Sacred River and Jungle River.",
+  "fonemas": "ɪts ðə mˈOst kəmplˈit pˈækɪʤ ɪnðə pˈɑɹk. ɪn ə sˈɪŋɡəl dˈA ju dˈu bˈʌɡi ɔɹ pOlˈɑɹɹɪs, zˈɪp lˈIn, hˈɔɹsbæk ɹˈId, ænd bˈOθ ɹˈɪvəɹz: sˈAkɹɪd ɹˈɪvəɹ ænd ʤˈʌŋɡəl ɹˈɪvəɹ.",
+  "oido": "It's the most complete package in the park. In a single day, you do buggy or Polaris, zipline, horseback ride, and both rivers, sacred river and jungle river.",
+  "nota": 1.0,
+  "seg": 9.63
+ },
+ {
+  "escena": "hotel",
+  "texto": "First, we pick you up at your hotel.",
+  "voz": "First, we pick you up at your hotel.",
+  "fonemas": "fˈɜɹst, wi pˈɪk ju ˌʌp æt jʊɹ hOtˈɛl.",
+  "oido": "First, we pick you up at your hotel.",
+  "nota": 1.0,
+  "seg": 1.83
+ },
+ {
+  "escena": "camino",
+  "texto": "And we take you to Bávaro Adventure Park. Round-trip transport is included.",
+  "voz": "And we take you to Bávaro Adventure Park. Round-trip transport is included.",
+  "fonemas": "ænd wi tˈAk ju tə bævˈæɹO ədvˈɛnʧəɹ pˈɑɹk. ɹˈWndtɹˈɪp tɹˈænspoɹt ɪz ɪŋklˈudd.",
+  "oido": "And we take you to Bavaro Adventure Park. Round trip transport is included.",
+  "nota": 1.0,
+  "seg": 4.12
+ },
+ {
+  "escena": "camino",
+  "texto": "The exact pickup time varies, depending on your hotel and the time slot you choose.",
+  "voz": "The exact pickup time varies, depending on your hotel and the time slot you choose.",
+  "fonemas": "ðɪ ɛɡzˈækt pˈɪkʌp tˈIm vˈɛɹiz, dpˈɛndɪŋ ˌɔn jʊɹ hOtˈɛl ænd ðə tˈIm slˈɑt ju ʧˈuz.",
+  "oido": "The exact pickup time varies, pending on your hotel and the time slot you choose.",
+  "nota": 0.985,
+  "seg": 4.32
+ },
+ {
+  "escena": "charla",
+  "texto": "When you arrive, the team gives you your gear and explains the safety rules.",
+  "voz": "When you arrive, the team gives you your gear and explains the safety rules.",
+  "fonemas": "wˌɛn ju əɹɹˈIv, ðə tˈim ɡˈɪvz ju jʊɹ ɡˈɪɹ ænd ɛksplˈAnz ðə sˈAfti ɹˈulz.",
+  "oido": "When you arrive, the team gives you your gear and explains the safety rules.",
+  "nota": 1.0,
+  "seg": 3.74
+ },
+ {
+  "escena": "guardar",
+  "texto": "During the activity you can't carry a phone, camera, hat, flip-flops or bag. All of that goes in a locker, which is paid separately.",
+  "voz": "During the activity you can't carry a phone, camera, hat, flip-flops or bag. All of that goes in a locker, which is paid separately.",
+  "fonemas": "dˈʊɹɹɪŋ ðɪ æktˈɪvTi ju kˈænt kˈæɹi ə fˈOn, kˈæmɹə, hˈæt, flˈɪpflˈɑps ɔɹ bˈæɡ. ˈɔl ʌv ðæt ɡOz ɪn ə lˈɑkəɹ, wˌɪʧ ɪz pˈAd sˈɛpɹətli.",
+  "oido": "During the activity, you can't carry a phone, camera, hat, flip-flops, or bag. All of that goes in a locker, which is paid separately.",
+  "nota": 1.0,
+  "seg": 7.64
+ },
+ {
+  "escena": "acto",
+  "texto": "Here we go! You drive along the private trail, through the jungle, and on the off-road track. Each vehicle fits up to four people.",
+  "voz": "Here we go! You drive along the private trail, through the jungle, and on the off-road track. Each vehicle fits up to four people.",
+  "fonemas": "hˈɪɹ wi ɡˈO! ju dɹˈIv əlˈɔŋ ðə pɹˈIvət tɹˈAl, θɹu ðə ʤˈʌŋɡəl, ænd ɔnðɪ ˈɔfɹˈOd tɹˈæk. ˈiʧ vˈiəkəl fˈɪts ˌʌp tə fˈoɹ pˈipəl.",
+  "oido": "Here we go, you drive along the private trail, through the jungle and on the off-road track. Each vehicle fits up to four people.",
+  "nota": 1.0,
+  "seg": 6.86
+ },
+ {
+  "escena": "acto",
+  "texto": "When you book you choose: buggy, which has a tube frame and costs less, or Polaris, which is bigger.",
+  "voz": "When you book you choose: buggy, which has a tube frame and costs less, or Polaris, which is bigger.",
+  "fonemas": "wˌɛn ju bˈʊk ju ʧˈuz: bˈʌɡi, wˌɪʧ həz ə tˈub fɹˈAm ænd kˈɔsts lˈɛs, ɔɹ pOlˈɑɹɹɪs, wˌɪʧ ɪz bˈɪɡəɹ.",
+  "oido": "When you book, you choose. Buggy, which has a tube frame and costs less or Polaris, which is bigger.",
+  "nota": 1.0,
+  "seg": 5.17
+ },
+ {
+  "escena": "acto",
+  "texto": "To drive, you must be at least 18 and bring your license. If someone wants to drive one on their own, there is an extra charge.",
+  "voz": "To drive, you must be at least 18 and bring your license. If someone wants to drive one on their own, there is an extra charge.",
+  "fonemas": "tə dɹˈIv, ju mˈʌst bi æt lˈist ˈAtin ænd bɹˈɪŋ jʊɹ lˈIsəns. ɪf sˈʌmwʌn wˈɔnts tə dɹˈIv wˈʌn ˌɔn ðɛɹ ˈOn, ðɛɹ ɪz ən ˈɛkstɹə ʧˈɑɹʤ.",
+  "oido": "To drive, you must be at least 18 and bring your license. If someone wants to drive one on their own, there is an extra charge.",
+  "nota": 1.0,
+  "seg": 7.04
+ },
+ {
+  "escena": "vuelo",
+  "texto": "Next, you fly. You ride six lines, cross a suspension bridge, and soar over the Blue Lagoon Cenote.",
+  "voz": "Next, you fly. You ride six lines, cross a suspension bridge, and soar over the Blue Lagoon Cenote.",
+  "fonemas": "nˈɛkst, ju flˈI. ju ɹˈId sˈɪks lˈInz, kɹˈɔs ə səspˈɛnʃən bɹˈɪʤ, ænd sˈoɹ ˌOvəɹ ðə blˈu ləɡˈun sˈɛnOt.",
+  "oido": "Next you fly. You ride six lines, cross a suspension bridge, and soar over the blue lagoon senote.",
+  "nota": 0.987,
+  "seg": 5.99
+ },
+ {
+  "escena": "vuelo",
+  "texto": "The Mega Splash finishes the course, and you land in the water.",
+  "voz": "The Mega Splash finishes the course, and you land in the water.",
+  "fonemas": "ðə mˈɛɡə splˈæʃ fˈɪnɪʃz ðə kˈoɹs, ænd ju lˈænd ɪnðə wˈɔTəɹ.",
+  "oido": "The Mega Splash finished the course, and you land in the water.",
+  "nota": 0.98,
+  "seg": 2.88
+ },
+ {
+  "escena": "caballos",
+  "texto": "Then, on horseback. With your helmet on, you follow the guide along trails surrounded by nature.",
+  "voz": "Then, on horseback. With your helmet on, you follow the guide along trails surrounded by nature.",
+  "fonemas": "ðˈɛn, ˌɔn hˈɔɹsbæk. wɪð jʊɹ hˈɛlmɪt ˈɔn, ju fˈɑlO ðə ɡˈId əlˈɔŋ tɹˈAlz səɹɹˈWndd bI nˈAʧəɹ.",
+  "oido": "Then on horseback. With your helmet on, you follow the guide along trails surround by nature.",
+  "nota": 0.987,
+  "seg": 5.21
+ },
+ {
+  "escena": "rios",
+  "texto": "And into the water: you move along the Sacred River, between walls of rock. Then you drift on a float down the Jungle River, through curtains of water and a cavern.",
+  "voz": "And into the water: you move along the Sacred River, between walls of rock. Then you drift on a float down the Jungle River, through curtains of water and a cavern.",
+  "fonemas": "ænd ˌɪntʊ ðə wˈɔTəɹ: ju mˈuv əlˈɔŋ ðə sˈAkɹɪd ɹˈɪvəɹ, btwˌin wˈɔlz ʌv ɹˈɑk. ðˈɛn ju dɹˈɪft ˌɔn ə flˈOt dˌWn ðə ʤˈʌŋɡəl ɹˈɪvəɹ, θɹu kˈɜɹtənz ʌv wˈɔTəɹ ænd ə kˈævəɹn.",
+  "oido": "And into the water, you move along the sacred river between walls of rock, then you drift on a float down the jungle river through curtains of water and a cavern.",
+  "nota": 1.0,
+  "seg": 9.05
+ },
+ {
+  "escena": "rios",
+  "texto": "It's one of the most refreshing parts of the day!",
+  "voz": "It's one of the most refreshing parts of the day!",
+  "fonemas": "ɪts wˈʌn ʌvðə mˈOst ɹfɹˈɛʃɪŋ pˈɑɹts ʌvðə dˈA!",
+  "oido": "It's one of the most refreshing parts of the day.",
+  "nota": 1.0,
+  "seg": 2.08
+ },
+ {
+  "escena": "cenote",
+  "texto": "Then you have time to swim and cool off in the cenote, surrounded by greenery.",
+  "voz": "Then you have time to swim and cool off in the cenote, surrounded by greenery.",
+  "fonemas": "ðˈɛn ju hæv tˈIm tə swˈɪm ænd kˈul ˈɔf ɪnðə sˈɛnOt, səɹɹˈWndd bI ɡɹˈinəɹɹi.",
+  "oido": "Then you have time to swim and cool off in the cenote, surround by greenery.",
+  "nota": 0.984,
+  "seg": 3.93
+ },
+ {
+  "escena": "pueblo",
+  "texto": "In the Dominican village you try coffee, chocolate, tobacco and mamajuana.",
+  "voz": "In the Dominican village you try coffee, chocolate, tobacco and mamajuana.",
+  "fonemas": "ɪnðə dəmˈɪnɪkən vˈɪlɪʤ ju tɹˈI kˈɔfi, ʧˈɑklət, təbˈækO ænd mˌæməwˈɑnə.",
+  "oido": "In the Dominican village, you try coffee, chocolate, tobacco, and Mamawana.",
+  "nota": 0.975,
+  "seg": 3.83
+ },
+ {
+  "escena": "pueblo",
+  "texto": "And in the maze, see if you can find the way out.",
+  "voz": "And in the maze, see if you can find the way out.",
+  "fonemas": "ænd ɪnðə mˈAz, sˈi ɪf ju kæn fˈInd ðə wˈA ˈWt.",
+  "oido": "And in the maze, see if you can find the way out.",
+  "nota": 1.0,
+  "seg": 2.3
+ },
+ {
+  "escena": "comida",
+  "texto": "Then comes a traditional Dominican lunch. It's included, but drinks with lunch are paid separately.",
+  "voz": "Then comes a traditional Dominican lunch. It's included, but drinks with lunch are paid separately.",
+  "fonemas": "ðˈɛn kˈʌmz ə tɹədˈɪʃənəl dəmˈɪnɪkən lˈʌnʧ. ɪts ɪŋklˈudd, bˌʌt dɹˈɪŋks wɪð lˈʌnʧ ɑɹ pˈAd sˈɛpɹətli.",
+  "oido": "Then comes a traditional Dominican lunch. It's included, but drinks with lunch are paid separately.",
+  "nota": 1.0,
+  "seg": 5.4
+ },
+ {
+  "escena": "comida",
+  "texto": "And then relax in the waterfall pool.",
+  "voz": "And then relax in the waterfall pool.",
+  "fonemas": "ænd ðˈɛn ɹlˈæks ɪnðə wˈɔTəɹfˌɔl pˈul.",
+  "oido": "And then relax in the waterfall pool.",
+  "nota": 1.0,
+  "seg": 1.72
+ },
+ {
+  "escena": "regreso",
+  "texto": "When it's over, we take you back to your hotel.",
+  "voz": "When it's over, we take you back to your hotel.",
+  "fonemas": "wˌɛn ɪts ˈOvəɹ, wi tˈAk ju bˈæk tə jʊɹ hOtˈɛl.",
+  "oido": "When it's over, we take you back to your hotel.",
+  "nota": 1.0,
+  "seg": 2.18
+ },
+ {
+  "escena": "regreso",
+  "texto": "Full Access lasts from six and a half hours. The order of the activities can change.",
+  "voz": "Full Access lasts from six and a half hours. The order of the activities can change.",
+  "fonemas": "fˈʊl ˈæksɛs lˈæsts fɹʌm sˈɪks ænd ə hˈæf ˈWəɹz. ðɪ ˈɔɹdəɹɹ ʌvðɪ æktˈɪvTiz kæn ʧˈAnʤ.",
+  "oido": "Full access lasts from six and a half hours. The order of the activities can change.",
+  "nota": 1.0,
+  "seg": 4.64
+ },
+ {
+  "escena": "turnos",
+  "texto": "Because it lasts longer, Full Access only leaves in the first or second time slot, every day.",
+  "voz": "Because it lasts longer, Full Access only leaves in the first or second time slot, every day.",
+  "fonemas": "bɪkˈʌz ɪt lˈæsts lˈɔŋɡəɹ, fˈʊl ˈæksɛs ˈOnli lˈivz ɪnðə fˈɜɹst ɔɹ sˈɛkənd tˈIm slˈɑt, ˈɛvɹi dˈA.",
+  "oido": "Because it lasts longer, full access only leaves in the first or second time slot, every day.",
+  "nota": 1.0,
+  "seg": 5.29
+ },
+ {
+  "escena": "turnos",
+  "texto": "If you're staying in Bayahíbe or Miches, there is pickup for the first slot only, and there is a surcharge for transport.",
+  "voz": "If you're staying in Bayahíbe or Miches, there is pickup for the first slot only, and there is a surcharge for transport.",
+  "fonemas": "ɪf jʊɹ stˈAɪŋ ɪn bˈɑjˈɑˈibA ɔɹ mˈɪʧz, ðɛɹ ɪz pˈɪkʌp fəɹðə fˈɜɹst slˈɑt ˈOnli, ænd ðɛɹ ɪz ə sˈɜɹʧɑɹʤ fɔɹ tɹˈænspoɹt.",
+  "oido": "If you're staying in Bayahíbe or Mitch's, there is pickup for the first slot only, and there is a surcharge for transport.",
+  "nota": 0.99,
+  "seg": 6.28
+ },
+ {
+  "escena": "incluye",
+  "texto": "Round-trip transport, safety gear, all four activities, the cenote, the pool, the maze, the Dominican village and lunch are included.",
+  "voz": "Round-trip transport, safety gear, all four activities, the cenote, the pool, the maze, the Dominican village and lunch are included.",
+  "fonemas": "ɹˈWndtɹˈɪp tɹˈænspoɹt, sˈAfti ɡˈɪɹ, ˈɔl fˈoɹ æktˈɪvTiz, ðə sˈɛnOt, ðə pˈul, ðə mˈAz, ðə dəmˈɪnɪkən vˈɪlɪʤ ænd lˈʌnʧ ɑɹ ɪŋklˈudd.",
+  "oido": "Round trip transport, safety gear, all four activities, the senote, the pool, the maze, the Dominican village, and lunch are included.",
+  "nota": 0.991,
+  "seg": 7.12
+ },
+ {
+  "escena": "noinc",
+  "texto": "Lunch drinks, photos, tips, souvenirs and the locker are not included.",
+  "voz": "Lunch drinks, photos, tips, souvenirs and the locker are not included.",
+  "fonemas": "lˈʌnʧ dɹˈɪŋks, fˈOTOz, tˈɪps, sˌuvənˈɪɹz ænd ðə lˈɑkəɹɹ ɑɹ nˌɑt ɪŋklˈudd.",
+  "oido": "Lunch drinks, photos, tips, souvenirs, and the locker are not included.",
+  "nota": 1.0,
+  "seg": 4.06
+ },
+ {
+  "escena": "quien",
+  "texto": "For the buggy, the Polaris, the zip line and horseback riding you must be at least 1.30 meters tall. On the zip line and on horseback, the maximum weight is 280 pounds. And children go with an adult.",
+  "voz": "For the buggy, the Polaris, the zip line and horseback riding you must be at least 1.30 meters tall. On the zip line and on horseback, the maximum weight is 280 pounds. And children go with an adult.",
+  "fonemas": "fəɹðə bˈʌɡi, ðə pOlˈɑɹɹɪs, ðə zˈɪp lˈIn ænd hˈɔɹsbæk ɹˈIdɪŋ ju mˈʌst bi æt lˈist wˈʌn. θˈɜɹTi mˈiTəɹz tˈɔl. ɔnðə zˈɪp lˈIn ænd ˌɔn hˈɔɹsbæk, ðə mˈæksɪməm wˈAt ɪz tˈuhˈʌndɹɪd ˈATi pˈWndz. ænd ʧˈɪldɹən ɡˌO wɪð ən ədˈʌlt.",
+  "oido": "For the buggy, the Polaris, the zipline, and horseback riding you must be at least one. 30 meters tall. On the zipline and on horseback, the maximum weight is 280 pounds. And children go with an adult.",
+  "nota": 1.0,
+  "seg": 12.51
+ },
+ {
+  "escena": "llevar",
+  "texto": "Bring a swimsuit, a towel, closed athletic shoes, light clothing and sunscreen. And some cash or your card, for photos and the locker. If you're going to drive, don't forget your license.",
+  "voz": "Bring a swimsuit, a towel, closed athletic shoes, light clothing and sunscreen. And some cash or your card, for photos and the locker. If you're going to drive, don't forget your license.",
+  "fonemas": "bɹˈɪŋ ə swˈɪmsut, ə tˈWəl, klˈOzd æθlˈɛTɪk ʃˈuz, lˈIt klˈOðɪŋ ænd sˈʌnskɹin. ænd sˌʌm kˈæʃ ɔɹ jʊɹ kˈɑɹd, fɔɹ fˈOTOz ænd ðə lˈɑkəɹ. ɪf jʊɹ ɡˌOɪŋ tə dɹˈIv, dˈOnt fəɹɡˈɛt jʊɹ lˈIsəns.",
+  "oido": "Bring a swimsuit, a towel, closed athletic shoes, light clothing and sunscreen, and some cash or your card for photos and the locker. If you're going to drive, don't forget your license.",
+  "nota": 1.0,
+  "seg": 10.68
+ },
+ {
+  "escena": "mas",
+  "texto": "If you don't want to do everything, you can also combine just two activities, from four and a half hours, in any of the three time slots.",
+  "voz": "If you don't want to do everything, you can also combine just two activities, from four and a half hours, in any of the three time slots.",
+  "fonemas": "ɪf ju dˈOnt wˈɔnt tə dˈu ˈɛvɹɪθˌɪŋ, ju kæn ˈɔlsO kəmbˈIn ʤˈʌst tˈu æktˈɪvTiz, fɹʌm fˈoɹ ænd ə hˈæf ˈWəɹz, ɪn ˌɛni ʌvðə θɹˈi tˈIm slˈɑts.",
+  "oido": "If you don't want to do everything, you can also combine just two activities, from four and a half hours, in any of the three time slots.",
+  "nota": 1.0,
+  "seg": 7.08
+ },
+ {
+  "escena": "pago",
+  "texto": "How do you pay? In cash, on the same day, when we pick you up. Or online, by card or PayPal, when you book.",
+  "voz": "How do you pay? In cash, on the same day, when we pick you up. Or online, by card or PayPal, when you book.",
+  "fonemas": "hˌW dˈu ju pˈA? ɪn kˈæʃ, ɔnðə sˈAm dˈA, wˌɛn wi pˈɪk ju ˈʌp. ɔɹ ˈɑnlIn, bI kˈɑɹd ɔɹ pˈA pˈæl, wˌɛn ju bˈʊk.",
+  "oido": "How do you pay in cash on the same day when we pick you up? Or online by card or PayPal when you book?",
+  "nota": 1.0,
+  "seg": 5.79
+ },
+ {
+  "escena": "saber",
+  "texto": "If your plans change, you get your money back, as long as you tell us at least 24 hours before.",
+  "voz": "If your plans change, you get your money back, as long as you tell us at least 24 hours before.",
+  "fonemas": "ɪf jʊɹ plˈænz ʧˈAnʤ, ju ɡɛt jʊɹ mˈʌni bˈæk, æz lˈɔŋ æz ju tˈɛl ˌʌs æt lˈist twˈɛnti fˈoɹ ˈWəɹz bfˈoɹ.",
+  "oido": "If your plans change, you get your money back, as long as you tell us at least 24 hours before.",
+  "nota": 1.0,
+  "seg": 5.31
+ },
+ {
+  "escena": "saber",
+  "texto": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "voz": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "fonemas": "ɪf wi hæv tə kˈænsəl bɪkˈʌz ʌv bˈæd wˈɛðəɹ, wi ʧˈAnʤ ðə dˈAt. ænd ɪf ju kˈænt mˈAk ɪt, ju ɡɛt wˈʌnhˈʌndɹɪd pəɹsˈɛnt ʌv jʊɹ mˈʌni bˈæk.",
+  "oido": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "nota": 1.0,
+  "seg": 7.17
+ },
+ {
+  "escena": "cierre",
+  "texto": "We go every day. Book at Beditours.com. See you at the park!",
+  "voz": "We go every day. Book at Beditours.com. See you at the park!",
+  "fonemas": "wi ɡˌO ˈɛvɹi dˈA. bˈʊk æt bˈɛditˈʊɹz dˈɑt kˈɑm. sˈi ju æt ðə pˈɑɹk!",
+  "oido": "We go every day. Book at beditours.com. See you at the park.",
+  "nota": 1.0,
+  "seg": 3.56
+ }
+]

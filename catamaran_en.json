@@ -1,0 +1,245 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "Can you picture a catamaran just for you and your people?",
+  "voz": "Can you picture a catamaran just for you and your people?",
+  "fonemas": "kæn ju pˈɪkʧəɹɹ ə kˈæTəməɹɹˌæn ʤˈʌst fɔɹ ju ænd jʊɹ pˈipəl?",
+  "oido": "Can you picture a catamaran just for you and your people?",
+  "nota": 1.0,
+  "seg": 2.87
+ },
+ {
+  "escena": "gancho",
+  "texto": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through the private catamaran in Punta Cana step by step.",
+  "voz": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through the private catamaran in Punta Cana step by step.",
+  "fonemas": "hˈI! Im bˈɛdi, ðə bˈɛditˈʊɹz pˈæɹət, ænd Il wˈɔk ju θɹu ðə pɹˈIvət kˈæTəməɹɹˌæn ɪn pˈʌntə kˈɑnə stˈɛp bI stˈɛp.",
+  "oido": "Hi, I'm Bedi, the Beditours parrot, and I'll walk you through the private catamaran in Punta Cana step by step.",
+  "nota": 1.0,
+  "seg": 6.15
+ },
+ {
+  "escena": "hotel",
+  "texto": "First, we pick you up at your hotel, in the morning.",
+  "voz": "First, we pick you up at your hotel, in the morning.",
+  "fonemas": "fˈɜɹst, wi pˈɪk ju ˌʌp æt jʊɹ hOtˈɛl, ɪnðə mˈɔɹnɪŋ.",
+  "oido": "First, we pick you up at your hotel in the morning.",
+  "nota": 1.0,
+  "seg": 2.49
+ },
+ {
+  "escena": "camino",
+  "texto": "And we take you to the catamaran. Round-trip transport is included.",
+  "voz": "And we take you to the catamaran. Round-trip transport is included.",
+  "fonemas": "ænd wi tˈAk ju tə ðə kˈæTəməɹɹˌæn. ɹˈWndtɹˈɪp tɹˈænspoɹt ɪz ɪŋklˈudd.",
+  "oido": "And we take you to the Catamaran. Roundtrip transport is included.",
+  "nota": 1.0,
+  "seg": 3.59
+ },
+ {
+  "escena": "camino",
+  "texto": "The exact pickup time varies by hotel. We confirm it on WhatsApp.",
+  "voz": "The exact pickup time varies by hotel. We confirm it on WhatsApp.",
+  "fonemas": "ðɪ ɛɡzˈækt pˈɪkʌp tˈIm vˈɛɹiz bI hOtˈɛl. wi kənfˈɜɹm ɪT ˌɔn wʌtsˈæp.",
+  "oido": "The exact pickup time varies by hotel. We confirm it on WhatsApp.",
+  "nota": 1.0,
+  "seg": 3.93
+ },
+ {
+  "escena": "charla",
+  "texto": "When you arrive, the crew gives you your gear and explains the rules, before setting sail.",
+  "voz": "When you arrive, the crew gives you your gear and explains the rules, before setting sail.",
+  "fonemas": "wˌɛn ju əɹɹˈIv, ðə kɹˈu ɡˈɪvz ju jʊɹ ɡˈɪɹ ænd ɛksplˈAnz ðə ɹˈulz, bfˌoɹ sˈɛTɪŋ sˈAl.",
+  "oido": "When you arrive, the crew gives you your gear and explains the rules for setting sail.",
+  "nota": 0.979,
+  "seg": 4.39
+ },
+ {
+  "escena": "acto",
+  "texto": "And we set sail! You cruise with your group along the Punta Cana coast, with music and entertainment on board.",
+  "voz": "And we set sail! You cruise with your group along the Punta Cana coast, with music and entertainment on board.",
+  "fonemas": "ænd wi sˈɛt sˈAl! ju kɹˈuz wɪð jʊɹ ɡɹˈup əlˈɔŋ ðə pˈʌntə kˈɑnə kˈOst, wɪð mjˈuzɪk ænd ˌɛntəɹtˈAnmənt ˌɔn bˈoɹd.",
+  "oido": "And we set sail. You cruise with your group along the Punta Cana coast with music and entertainment on board.",
+  "nota": 1.0,
+  "seg": 5.84
+ },
+ {
+  "escena": "acto",
+  "texto": "The boat is just for your group, it is not shared with anyone else.",
+  "voz": "The boat is just for your group, it is not shared with anyone else.",
+  "fonemas": "ðə bˈOt ɪz ʤˈʌst fɔɹ jʊɹ ɡɹˈup, ɪT ɪz nˌɑt ʃˈɛɹd wɪð ˈɛnɪwˌʌn ˈɛls.",
+  "oido": "The boat is just for your group. It is not shared with anyone else.",
+  "nota": 1.0,
+  "seg": 3.23
+ },
+ {
+  "escena": "snk",
+  "texto": "There is a snorkeling stop. You get into the crystal-clear water, with the gear included, to see the marine life.",
+  "voz": "There is a snorkeling stop. You get into the crystal-clear water, with the gear included, to see the marine life.",
+  "fonemas": "ðɛɹ ɪz ə snˈoɹkəlɪŋ stˈɑp. ju ɡɛt ˌɪntʊ ðə kɹˈɪstəlklˈɪɹ wˈɔTəɹ, wɪððə ɡˈɪɹ ɪŋklˈudd, tə sˈi ðə məɹɹˈin lˈIf.",
+  "oido": "There is a snorkeling stop. You get into the crystal clear water, with the gear included to see the marine life.",
+  "nota": 1.0,
+  "seg": 5.85
+ },
+ {
+  "escena": "playa",
+  "texto": "You also stop at an unspoiled beach, to swim and relax.",
+  "voz": "You also stop at an unspoiled beach, to swim and relax.",
+  "fonemas": "ju ˈɔlsO stˈɑp æT ən ʌnspˈYld bˈiʧ, tə swˈɪm ænd ɹlˈæks.",
+  "oido": "You also stop at an unspoiled beach to swim and relax.",
+  "nota": 1.0,
+  "seg": 3.36
+ },
+ {
+  "escena": "fiesta",
+  "texto": "And the ride back is a party, with music, entertainment and an open bar.",
+  "voz": "And the ride back is a party, with music, entertainment and an open bar.",
+  "fonemas": "ænd ðə ɹˈId bˈæk ɪz ə pˈɑɹTi, wɪð mjˈuzɪk, ˌɛntəɹtˈAnmənt ænd ən ˈOpən bˈɑɹ.",
+  "oido": "And the ride back is a party, with music, entertainment and an open bar.",
+  "nota": 1.0,
+  "seg": 4.01
+ },
+ {
+  "escena": "regreso",
+  "texto": "When it's over, we take you back to your hotel.",
+  "voz": "When it's over, we take you back to your hotel.",
+  "fonemas": "wˌɛn ɪts ˈOvəɹ, wi tˈAk ju bˈæk tə jʊɹ hOtˈɛl.",
+  "oido": "When it's over, we take you back to your hotel.",
+  "nota": 1.0,
+  "seg": 2.18
+ },
+ {
+  "escena": "regular",
+  "texto": "There are two options. The regular one has three hours of sailing, an open bar with local drinks, nachos and dips.",
+  "voz": "There are two options. The regular one has three hours of sailing, an open bar with local drinks, nachos and dips.",
+  "fonemas": "ðɛɹˌɑɹ tˈu ˈɑpʃənz. ðə ɹˈɛɡjʊləɹ wˈʌn həz θɹˈi ˈWəɹz ʌv sˈAlɪŋ, ən ˈOpən bˈɑɹ wɪð lˈOkəl dɹˈɪŋks, nˈæʧOz ænd dˈɪps.",
+  "oido": "There are two options. The regular one has three hours of sailing, an open bar with local drinks, nachos and dips.",
+  "nota": 1.0,
+  "seg": 6.69
+ },
+ {
+  "escena": "premium",
+  "texto": "The premium one has four hours of sailing, and a fuller open bar, with sparkling wine, whisky, gin, vodka, tequila, rum and soft drinks. It also comes with premium appetizers, a welcome group photo and a toast.",
+  "voz": "The premium one has four hours of sailing, and a fuller open bar, with sparkling wine, whisky, gin, vodka, tequila, rum and soft drinks. It also comes with premium appetizers, a welcome group photo and a toast.",
+  "fonemas": "ðə pɹˈimiəm wˈʌn həz fˈoɹ ˈWəɹz ʌv sˈAlɪŋ, ænd ə fˈʊləɹɹ ˈOpən bˈɑɹ, wɪð spˈɑɹklɪŋ wˈIn, wˈɪski, ʤˈɪn, vˈɑdkə, təkˈilə, ɹˈʌm ænd sˈɔft dɹˈɪŋks. ɪT ˈɔlsO kˈʌmz wɪð pɹˈimiəm ˈæpɪtˌIzəɹz, ə wˈɛlkʌm ɡɹˈup fˈOTO ænd ə tˈOst.",
+  "oido": "The premium one has four hours of sailing and a fuller open bar with sparkling wine, whiskey, gin, vodka, tequila, rum and soft drinks. It also comes with premium appetizers, a welcome group photo and a toast.",
+  "nota": 0.997,
+  "seg": 13.52
+ },
+ {
+  "escena": "turnos",
+  "texto": "It leaves every day, in the morning only. Pickup is between 7:00 and 8:25.",
+  "voz": "It leaves every day, in the morning only. Pickup is between 7:00 and 8:25.",
+  "fonemas": "ɪt lˈivz ˈɛvɹi dˈA, ɪnðə mˈɔɹnɪŋ ˈOnli. pˈɪkʌp ɪz btwˌin sˈɛvən ænd ˈAt twˈɛnti fˈIv.",
+  "oido": "It leaves every day in the morning only. Pickup is between 7 and 8.25.",
+  "nota": 0.984,
+  "seg": 4.79
+ },
+ {
+  "escena": "turnos",
+  "texto": "If you're staying in Bayahíbe or Miches, there is a surcharge for transport.",
+  "voz": "If you're staying in Bayahíbe or Miches, there is a surcharge for transport.",
+  "fonemas": "ɪf jʊɹ stˈAɪŋ ɪn bˈɑjˈɑˈibA ɔɹ mˈɪʧz, ðɛɹ ɪz ə sˈɜɹʧɑɹʤ fɔɹ tɹˈænspoɹt.",
+  "oido": "If you're staying in Bayahíbe or Mitch's, there is a surcharge for transport.",
+  "nota": 0.984,
+  "seg": 3.78
+ },
+ {
+  "escena": "incluye",
+  "texto": "Both options include round-trip transport, the private catamaran, safety and snorkeling gear, the beach, entertainment and the open bar.",
+  "voz": "Both options include round-trip transport, the private catamaran, safety and snorkeling gear, the beach, entertainment and the open bar.",
+  "fonemas": "bˈOθ ˈɑpʃənz ɪŋklˈud ɹˈWndtɹˈɪp tɹˈænspoɹt, ðə pɹˈIvət kˈæTəməɹɹˌæn, sˈAfti ænd snˈoɹkəlɪŋ ɡˈɪɹ, ðə bˈiʧ, ˌɛntəɹtˈAnmənt ænd ðɪ ˈOpən bˈɑɹ.",
+  "oido": "Both options include round-trip transport, the private catamaran, safety and snorkeling gear, the beach, entertainment and the open bar.",
+  "nota": 1.0,
+  "seg": 7.69
+ },
+ {
+  "escena": "noinc",
+  "texto": "Photos, tips, souvenirs and the locker are not included.",
+  "voz": "Photos, tips, souvenirs and the locker are not included.",
+  "fonemas": "fˈOTOz, tˈɪps, sˌuvənˈɪɹz ænd ðə lˈɑkəɹɹ ɑɹ nˌɑt ɪŋklˈudd.",
+  "oido": "Photos, tips, souvenirs and the locker are not included.",
+  "nota": 1.0,
+  "seg": 3.34
+ },
+ {
+  "escena": "quien",
+  "texto": "It's for groups of at least 15 people, and 70 at most. It is not recommended for people with reduced mobility.",
+  "voz": "It's for groups of at least 15 people, and 70 at most. It is not recommended for people with reduced mobility.",
+  "fonemas": "ɪts fɔɹ ɡɹˈups ʌv æt lˈist fˈɪftin pˈipəl, ænd sˈɛvənti æt mˈOst. ɪT ɪz nˌɑt ɹˌɛkəmˈɛndd fɔɹ pˈipəl wɪð ɹdˈust mObˈɪlTi.",
+  "oido": "It's for groups of at least 15 people and 70 at most. It is not recommend for people with reduced mobility.",
+  "nota": 0.988,
+  "seg": 6.43
+ },
+ {
+  "escena": "quien",
+  "texto": "Fewer than 15 people? Then you can combine the catamaran with the buggy, the Polaris or the zip line, at Bávaro Adventure Park.",
+  "voz": "Fewer than 15 people? Then you can combine the catamaran with the buggy, the Polaris or the zip line, at Bávaro Adventure Park.",
+  "fonemas": "fjˈuəɹ ðən fˈɪftin pˈipəl? ðˈɛn ju kæn kəmbˈIn ðə kˈæTəməɹɹˌæn wɪððə bˈʌɡi, ðə pOlˈɑɹɹɪs ɔɹ ðə zˈɪp lˈIn, æt bævˈæɹO ədvˈɛnʧəɹ pˈɑɹk.",
+  "oido": "Fewer than 15 people. Then you can combine the catamaran with the buggy, the Polaris or the zipline at Bavaro Adventure Park.",
+  "nota": 1.0,
+  "seg": 7.71
+ },
+ {
+  "escena": "llevar",
+  "texto": "Bring a swimsuit, a towel, water shoes, light clothing and sunscreen. And some cash or your card, for photos and tips.",
+  "voz": "Bring a swimsuit, a towel, water shoes, light clothing and sunscreen. And some cash or your card, for photos and tips.",
+  "fonemas": "bɹˈɪŋ ə swˈɪmsut, ə tˈWəl, wˈɔTəɹ ʃˈuz, lˈIt klˈOðɪŋ ænd sˈʌnskɹin. ænd sˌʌm kˈæʃ ɔɹ jʊɹ kˈɑɹd, fɔɹ fˈOTOz ænd tˈɪps.",
+  "oido": "Bring a swimsuit, a towel, water shoes, light clothing and sunscreen, and some cash or your card for photos and tips.",
+  "nota": 1.0,
+  "seg": 6.8
+ },
+ {
+  "escena": "pago",
+  "texto": "When you book, you pay a 40 percent deposit, by card or PayPal, and your date is confirmed. You pay the rest right before boarding, by card, PayPal or cash.",
+  "voz": "When you book, you pay a 40 percent deposit, by card or PayPal, and your date is confirmed. You pay the rest right before boarding, by card, PayPal or cash.",
+  "fonemas": "wˌɛn ju bˈʊk, ju pˈA ə fˈoɹTi pəɹsˈɛnt dpˈɑzɪt, bI kˈɑɹd ɔɹ pˈA pˈæl, ænd jʊɹ dˈAt ɪz kənfˈɜɹmd. ju pˈA ðə ɹˈɛst ɹˈIt bfˌoɹ bˈoɹdɪŋ, bI kˈɑɹd, pˈA pˈæl ɔɹ kˈæʃ.",
+  "oido": "When you book, you pay a 40% deposit by card or PayPal and your date is confirmed. You pay the rest right for boarding, by card, PayPal or cash.",
+  "nota": 0.987,
+  "seg": 9.47
+ },
+ {
+  "escena": "cambio",
+  "texto": "That deposit is not refunded, because it is used to hold the date for the boat and the transport.",
+  "voz": "That deposit is not refunded, because it is used to hold the date for the boat and the transport.",
+  "fonemas": "ðæt dpˈɑzɪt ɪz nˌɑt ɹfˈʌndd, bɪkˈʌz ɪT ɪz jˈuzd tə hˈOld ðə dˈAt fəɹðə bˈOt ænd ðə tɹˈænspoɹt.",
+  "oido": "That toss-it is not a fund because it is used to hold the date for the boat and the transport.",
+  "nota": 0.933,
+  "seg": 4.87
+ },
+ {
+  "escena": "cambio",
+  "texto": "And in the 24 hours before departure, cancellations are not accepted.",
+  "voz": "And in the 24 hours before departure, cancellations are not accepted.",
+  "fonemas": "ænd ɪnðə twˈɛnti fˈoɹ ˈWəɹz bfˌoɹ dpˈɑɹʧəɹ, kˌænsɪlˈAʃənz ɑɹ nˌɑt əksˈɛptd.",
+  "oido": "And in the 24 hours for a torture, cancellations are not accepted.",
+  "nota": 0.937,
+  "seg": 3.92
+ },
+ {
+  "escena": "cambio",
+  "texto": "If there is bad weather on the day, we offer you another date.",
+  "voz": "If there is bad weather on the day, we offer you another date.",
+  "fonemas": "ɪf ðɛɹ ɪz bˈæd wˈɛðəɹɹ ɔnðə dˈA, wi ˈɔfəɹ ju ənˈʌðəɹ dˈAt.",
+  "oido": "If there is bad weather on the day, we offer you another date.",
+  "nota": 1.0,
+  "seg": 3.21
+ },
+ {
+  "escena": "cambio",
+  "texto": "If you don't accept it, we give you what was already bought with the deposit. Some costs, like transport, are not refunded. And the rest is not charged.",
+  "voz": "If you don't accept it, we give you what was already bought with the deposit. Some costs, like transport, are not refunded. And the rest is not charged.",
+  "fonemas": "ɪf ju dˈOnt əksˈɛpt ɪt, wi ɡˈɪv ju wʌt wʌz ɔlɹˌɛdi bˈɔt wɪððə dpˈɑzɪt. sˌʌm kˈɔsts, lˈIk tɹˈænspoɹt, ɑɹ nˌɑt ɹfˈʌndd. ænd ðə ɹˈɛst ɪz nˌɑt ʧˈɑɹʤd.",
+  "oido": "If you don't accept it, we give you what was already bought with the deposit. Some costs, like transport, are not refunded, and the rest is not charged.",
+  "nota": 1.0,
+  "seg": 7.93
+ },
+ {
+  "escena": "cierre",
+  "texto": "We go every day. Book at Beditours.com. See you on board!",
+  "voz": "We go every day. Book at Beditours.com. See you on board!",
+  "fonemas": "wi ɡˌO ˈɛvɹi dˈA. bˈʊk æt bˈɛditˈʊɹz dˈɑt kˈɑm. sˈi ju ˌɔn bˈoɹd!",
+  "oido": "We go every day. Book at beditours.com. See you on board.",
+  "nota": 1.0,
+  "seg": 3.45
+ }
+]

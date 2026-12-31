@@ -1,0 +1,281 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "What if two dolphins pushed you by your feet, at full speed?",
+  "voz": "What if two dolphins pushed you by your feet, at full speed?",
+  "fonemas": "wˌʌt ɪf tˈu dˈɑlfɪnz pˈʊʃt ju bI jʊɹ fˈit, æt fˈʊl spˈid?",
+  "oido": "What if two dolphins pushed you by your feet at full speed?",
+  "nota": 1.0,
+  "seg": 2.84
+ },
+ {
+  "escena": "gancho",
+  "texto": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through Royal Excellence step by step, the most complete dolphin program in Punta Cana.",
+  "voz": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through Royal Excellence step by step, the most complete dolphin program in Punta Cana.",
+  "fonemas": "hˈI! Im bˈɛdi, ðə bˈɛditˈʊɹz pˈæɹət, ænd Il wˈɔk ju θɹu ɹˈYəl ˈɛksələns stˈɛp bI stˈɛp, ðə mˈOst kəmplˈit dˈɑlfɪn pɹˈOɡɹæm ɪn pˈʌntə kˈɑnə.",
+  "oido": "Hi, I'm Bedi, the Beditours parrot, and I'll walk you through Royal Excellent Step by Step, the most complete dolphin program in Punta Cana.",
+  "nota": 0.986,
+  "seg": 7.95
+ },
+ {
+  "escena": "hotel",
+  "texto": "First, we pick you up at your hotel.",
+  "voz": "First, we pick you up at your hotel.",
+  "fonemas": "fˈɜɹst, wi pˈɪk ju ˌʌp æt jʊɹ hOtˈɛl.",
+  "oido": "First, we pick you up at your hotel.",
+  "nota": 1.0,
+  "seg": 1.83
+ },
+ {
+  "escena": "camino",
+  "texto": "And we take you to Dolphin Explorer, in Cabeza de Toro, Punta Cana. Round-trip transport is included.",
+  "voz": "And we take you to Dolphin Explorer, in Cabeza de Toro, Punta Cana. Round-trip transport is included.",
+  "fonemas": "ænd wi tˈAk ju tə dˈɑlfɪn ɛksplˈoɹəɹ, ɪn kˈAbzə də tˈoɹO, pˈʌntə kˈɑnə. ɹˈWndtɹˈɪp tɹˈænspoɹt ɪz ɪŋklˈudd.",
+  "oido": "And we take you to Dolphin Explorer in Cabeza de Toro, Punta Cana. Round trip transport is included.",
+  "nota": 1.0,
+  "seg": 6.02
+ },
+ {
+  "escena": "camino",
+  "texto": "You see the exact pickup time when you book, after you choose your hotel and your time slot.",
+  "voz": "You see the exact pickup time when you book, after you choose your hotel and your time slot.",
+  "fonemas": "ju sˈi ðɪ ɛɡzˈækt pˈɪkʌp tˈIm wɛn ju bˈʊk, ˈæftəɹ ju ʧˈuz jʊɹ hOtˈɛl ænd jʊɹ tˈIm slˈɑt.",
+  "oido": "You see the exact pickup time when you book, after you choose your hotel and your time slot.",
+  "nota": 1.0,
+  "seg": 4.57
+ },
+ {
+  "escena": "acto",
+  "texto": "And into the water! You spend 60 minutes with two dolphins, in a group of up to 10 people.",
+  "voz": "And into the water! You spend 60 minutes with two dolphins, in a group of up to 10 people.",
+  "fonemas": "ænd ˌɪntʊ ðə wˈɔTəɹ! ju spˈɛnd sˈɪksti mˈɪnɪts wɪð tˈu dˈɑlfɪnz, ɪn ə ɡɹˈup ʌv ˌʌp tə tˈɛn pˈipəl.",
+  "oido": "And into the water, you spend 60 minutes with two dolphins in a group of up to 10 people.",
+  "nota": 1.0,
+  "seg": 4.96
+ },
+ {
+  "escena": "acto",
+  "texto": "First, you meet the two dolphins that will swim with you.",
+  "voz": "First, you meet the two dolphins that will swim with you.",
+  "fonemas": "fˈɜɹst, ju mˈit ðə tˈu dˈɑlfɪnz ðæt wɪl swˈɪm wɪð ju.",
+  "oido": "First, you meet the two dolphins that will swim with you.",
+  "nota": 1.0,
+  "seg": 2.63
+ },
+ {
+  "escena": "acto",
+  "texto": "Then comes the foot push. The trainers get you ready, and the dolphins push you by your feet, at full speed.",
+  "voz": "Then comes the foot push. The trainers get you ready, and the dolphins push you by your feet, at full speed.",
+  "fonemas": "ðˈɛn kˈʌmz ðə fˈʊt pˈʊʃ. ðə tɹˈAnəɹz ɡɛt ju ɹˈɛdi, ænd ðə dˈɑlfɪnz pˈʊʃ ju bI jʊɹ fˈit, æt fˈʊl spˈid.",
+  "oido": "Then comes the foot push. The trainers get you ready and the dolphins push you by your feet at full speed.",
+  "nota": 1.0,
+  "seg": 5.78
+ },
+ {
+  "escena": "acto",
+  "texto": "You also do the fin ride. You hold on to both dolphins, and they pull you through the water.",
+  "voz": "You also do the fin ride. You hold on to both dolphins, and they pull you through the water.",
+  "fonemas": "ju ˈɔlsO dˈu ðə fˈɪn ɹˈId. ju hˈOld ˌɔn tə bˈOθ dˈɑlfɪnz, ænd ðA pˈʊl ju θɹu ðə wˈɔTəɹ.",
+  "oido": "You also do the fin ride. You hold on to both dolphins and they pull you through the water.",
+  "nota": 1.0,
+  "seg": 4.88
+ },
+ {
+  "escena": "acto",
+  "texto": "And to finish with a surprise, the dolphins leap over you.",
+  "voz": "And to finish with a surprise, the dolphins leap over you.",
+  "fonemas": "ænd tə fˈɪnɪʃ wɪð ə səɹpɹˈIz, ðə dˈɑlfɪnz lˈip ˈOvəɹ ju.",
+  "oido": "And to finish with a surprise, the dolphins leap over you.",
+  "nota": 1.0,
+  "seg": 2.93
+ },
+ {
+  "escena": "aves",
+  "texto": "Your visit is not just dolphins. You also go into the aviary, and watch the bird show.",
+  "voz": "Your visit is not just dolphins. You also go into the aviary, and watch the bird show.",
+  "fonemas": "jʊɹ vˈɪzɪt ɪz nˌɑt ʤˈʌst dˈɑlfɪnz. ju ˈɔlsO ɡˌO ˌɪntʊ ðɪ ˈAvɪˌɛɹi, ænd wˈɑʧ ðə bˈɜɹd ʃˈO.",
+  "oido": "Your visit is not just dolphins. You also go into the aviary and watch the bird show.",
+  "nota": 1.0,
+  "seg": 4.75
+ },
+ {
+  "escena": "aves",
+  "texto": "And yes, that's where my cousins are, the macaws.",
+  "voz": "And yes, that's where my cousins are, the macaws.",
+  "fonemas": "ænd jˈɛs, ðæts wˌɛɹ mI kˈʌzənz ɑɹ, ðə mˈækɔz.",
+  "oido": "And yes, that's where my cousins are, the macaws.",
+  "nota": 1.0,
+  "seg": 2.44
+ },
+ {
+  "escena": "foca",
+  "texto": "And get ready for the photo, because the sea lion gives you a kiss.",
+  "voz": "And get ready for the photo, because the sea lion gives you a kiss.",
+  "fonemas": "ænd ɡɛt ɹˈɛdi fəɹðə fˈOTO, bɪkˈʌz ðə sˈi lˈIən ɡˈɪvz ju ə kˈɪs.",
+  "oido": "And get ready for the photo, because the sea lion gives you a kiss.",
+  "nota": 1.0,
+  "seg": 3.21
+ },
+ {
+  "escena": "regreso",
+  "texto": "When it's over, we take you back to your hotel.",
+  "voz": "When it's over, we take you back to your hotel.",
+  "fonemas": "wˌɛn ɪts ˈOvəɹ, wi tˈAk ju bˈæk tə jʊɹ hOtˈɛl.",
+  "oido": "When it's over, we take you back to your hotel.",
+  "nota": 1.0,
+  "seg": 2.18
+ },
+ {
+  "escena": "quien",
+  "texto": "For this one you need to swim well, at an intermediate level or higher. That goes for children and adults.",
+  "voz": "For this one you need to swim well, at an intermediate level or higher. That goes for children and adults.",
+  "fonemas": "fɔɹ ðˈɪswˌʌn ju nˈid tə swˈɪm wˈɛl, æT ən ˌɪntəɹmˈidiət lˈɛvəl ɔɹ hˈIəɹ. ðæt ɡOz fɔɹ ʧˈɪldɹən ænd ədˈʌlts.",
+  "oido": "For this one you need to swim well, add an intermediate level or higher. That goes for children and adults.",
+  "nota": 0.982,
+  "seg": 5.83
+ },
+ {
+  "escena": "quien",
+  "texto": "You must be at least 1 meter tall, about 3 feet 3 inches. And for your safety, if you're pregnant, you can't take part in this program.",
+  "voz": "You must be at least 1 meter tall, about 3 feet 3 inches. And for your safety, if you're pregnant, you can't take part in this program.",
+  "fonemas": "ju mˈʌst bi æt lˈist wˈʌn mˈiTəɹ tˈɔl, əbˌWt θɹˈi fˈit θɹˈi ˈɪnʧz. ænd fɔɹ jʊɹ sˈAfti, ɪf jʊɹ pɹˈɛɡnənt, ju kˈænt tˈAk pˈɑɹt ɪn ðɪs pɹˈOɡɹæm.",
+  "oido": "You must be at least one meter tall, about three feet three inches. And for your safety, if you're pregnant, you can't take part in this program.",
+  "nota": 1.0,
+  "seg": 7.35
+ },
+ {
+  "escena": "quien",
+  "texto": "And if you have a health condition or a disability, write to us before you book.",
+  "voz": "And if you have a health condition or a disability, write to us before you book.",
+  "fonemas": "ænd ɪf ju hæv ə hˈɛlθ kəndˈɪʃən ɔɹ ə dˌɪsəbˈɪləTi, ɹˈIt tʊ ˌʌs bfˌoɹ ju bˈʊk.",
+  "oido": "And if you have a health condition or a disability, write to us for you book.",
+  "nota": 0.976,
+  "seg": 3.88
+ },
+ {
+  "escena": "turnos",
+  "texto": "There are programs every day, in three time slots: two in the morning, and one in the afternoon.",
+  "voz": "There are programs every day, in three time slots: two in the morning, and one in the afternoon.",
+  "fonemas": "ðɛɹˌɑɹ pɹˈOɡɹæmz ˈɛvɹi dˈA, ɪn θɹˈi tˈIm slˈɑts: tˈu ɪnðə mˈɔɹnɪŋ, ænd wˈʌn ɪnðɪ ˌæftəɹnˈun.",
+  "oido": "There are programs every day in three time slots, two in the morning and one in the afternoon.",
+  "nota": 1.0,
+  "seg": 5.02
+ },
+ {
+  "escena": "salidas",
+  "texto": "If you're staying in Bayahíbe, we pick you up on Mondays and Thursdays only, in a single time slot, and there is a surcharge for transport.",
+  "voz": "If you're staying in Bayahíbe, we pick you up on Mondays and Thursdays only, in a single time slot, and there is a surcharge for transport.",
+  "fonemas": "ɪf jʊɹ stˈAɪŋ ɪn bˈɑjˈɑˈibA, wi pˈɪk ju ˌʌp ˌɔn mˈʌndAz ænd θˈɜɹzdAz ˈOnli, ɪn ə sˈɪŋɡəl tˈIm slˈɑt, ænd ðɛɹ ɪz ə sˈɜɹʧɑɹʤ fɔɹ tɹˈænspoɹt.",
+  "oido": "If you're staying in Bayahíbe, we pick you up on Mondays and Thursdays only in a single time slot, and there is a surcharge for transport.",
+  "nota": 1.0,
+  "seg": 7.84
+ },
+ {
+  "escena": "salidas",
+  "texto": "Would you rather get there on your own? You can. You go any day, and when you book we tell you what time to arrive.",
+  "voz": "Would you rather get there on your own? You can. You go any day, and when you book we tell you what time to arrive.",
+  "fonemas": "wʊd ju ɹˈæðəɹ ɡɛt ðɛɹ ˌɔn jʊɹ ˈOn? ju kˈæn. ju ɡˌO ˌɛni dˈA, ænd wɛn ju bˈʊk wi tˈɛl ju wʌt tˈIm tʊ əɹɹˈIv.",
+  "oido": "Would you rather get there on your own? You can, you go any day, and when you book we tell you what time to arrive.",
+  "nota": 1.0,
+  "seg": 5.5
+ },
+ {
+  "escena": "incluye",
+  "texto": "Round-trip transport, the 60-minute swim with two dolphins, entry to the aviary, the bird show and the sea lion kiss are included.",
+  "voz": "Round-trip transport, the 60-minute swim with two dolphins, entry to the aviary, the bird show and the sea lion kiss are included.",
+  "fonemas": "ɹˈWndtɹˈɪp tɹˈænspoɹt, ðə sˈɪkstimˈɪnɪt swˈɪm wɪð tˈu dˈɑlfɪnz, ˈɛntɹi tə ðɪ ˈAvɪˌɛɹi, ðə bˈɜɹd ʃˈO ænd ðə sˈi lˈIən kˈɪs ɑɹ ɪŋklˈudd.",
+  "oido": "Round trip transport, the 60-minute swim with two dolphins, entry to the aviary, the bird show, and the sea lion kiss are included.",
+  "nota": 1.0,
+  "seg": 7.43
+ },
+ {
+  "escena": "acomp",
+  "texto": "Does someone in your group just want to watch? They can come as a companion. They go in and watch, but don't take part with the dolphins, the bird show or the sea lion kiss.",
+  "voz": "Does someone in your group just want to watch? They can come as a companion. They go in and watch, but don't take part with the dolphins, the bird show or the sea lion kiss.",
+  "fonemas": "dˈʌz sˈʌmwʌn ɪn jʊɹ ɡɹˈup ʤˈʌst wˈɔnt tə wˈɑʧ? ðA kæn kˈʌm æz ə kəmpˈæniən. ðA ɡˌO ɪn ænd wˈɑʧ, bˌʌt dˈOnt tˈAk pˈɑɹt wɪððə dˈɑlfɪnz, ðə bˈɜɹd ʃˈO ɔɹ ðə sˈi lˈIən kˈɪs.",
+  "oido": "Does someone in your group just want to watch? They can come as a companion. They go in and watch, but don't take part with the dolphins, the bird show, or the sea lion kiss.",
+  "nota": 1.0,
+  "seg": 9.26
+ },
+ {
+  "escena": "llevar",
+  "texto": "Bring a swimsuit, a towel and a dry change of clothes. And if you use sunscreen, make it biodegradable, to look after the dolphins and the sea.",
+  "voz": "Bring a swimsuit, a towel and a dry change of clothes. And if you use sunscreen, make it biodegradable, to look after the dolphins and the sea.",
+  "fonemas": "bɹˈɪŋ ə swˈɪmsut, ə tˈWəl ænd ə dɹˈI ʧˈAnʤ ʌv klˈOðz. ænd ɪf ju jˈuz sˈʌnskɹin, mˌAk ɪt bˌIOdɡɹˈAdəbəl, tə lˈʊk ˈæftəɹ ðə dˈɑlfɪnz ænd ðə sˈi.",
+  "oido": "Bring a swimsuit, a towel and a dry change of clothes. And if you use sunscreen, make it biodegradable to look after the dolphins and the sea.",
+  "nota": 1.0,
+  "seg": 8.08
+ },
+ {
+  "escena": "otros",
+  "texto": "If someone in your group can't swim, is under 1 meter tall, or is up to 6 months pregnant, the Funtastic program is the one for them.",
+  "voz": "If someone in your group can't swim, is under 1 meter tall, or is up to 6 months pregnant, the Funtastic program is the one for them.",
+  "fonemas": "ɪf sˈʌmwʌn ɪn jʊɹ ɡɹˈup kˈænt swˈɪm, ɪz ˌʌndəɹ wˈʌn mˈiTəɹ tˈɔl, ɔɹ ɪz ˌʌp tə sˈɪks mˈʌnθs pɹˈɛɡnənt, ðə fʌntˈæstɪk pɹˈOɡɹæm ɪz ðə wˈʌn fɔɹ ðˌɛm.",
+  "oido": "If someone in your group can't swim, is under one meter tall, or is up to six months pregnant, the fun, elastic program is the one for them.",
+  "nota": 0.986,
+  "seg": 7.56
+ },
+ {
+  "escena": "otros",
+  "texto": "And in Explorer, you swim with one dolphin, which dances with you and takes you for a ride.",
+  "voz": "And in Explorer, you swim with one dolphin, which dances with you and takes you for a ride.",
+  "fonemas": "ænd ɪn ɛksplˈoɹəɹ, ju swˈɪm wɪð wˈʌn dˈɑlfɪn, wˌɪʧ dˈænsz wɪð ju ænd tˈAks ju fəɹɹəɹ ɹˈId.",
+  "oido": "And an explorer you swim with one dolphin, which dance with you and takes you for a ride.",
+  "nota": 0.979,
+  "seg": 4.66
+ },
+ {
+  "escena": "otros",
+  "texto": "You can combine programs in a single booking.",
+  "voz": "You can combine programs in a single booking.",
+  "fonemas": "ju kæn kəmbˈIn pɹˈOɡɹæmz ɪn ə sˈɪŋɡəl bˈʊkɪŋ.",
+  "oido": "You can combine programs in a single booking.",
+  "nota": 1.0,
+  "seg": 2.18
+ },
+ {
+  "escena": "pago",
+  "texto": "How do you pay? In cash, the same day, when we pick you up or when you get to the park. Or online, by card or PayPal, when you book.",
+  "voz": "How do you pay? In cash, the same day, when we pick you up or when you get to the park. Or online, by card or PayPal, when you book.",
+  "fonemas": "hˌW dˈu ju pˈA? ɪn kˈæʃ, ðə sˈAm dˈA, wˌɛn wi pˈɪk ju ˌʌp ɔɹ wɛn ju ɡɛt tə ðə pˈɑɹk. ɔɹ ˈɑnlIn, bI kˈɑɹd ɔɹ pˈA pˈæl, wˌɛn ju bˈʊk.",
+  "oido": "How do you pay in cash the same day when we pick you up or when you get to the park, or online by card or PayPal when you book?",
+  "nota": 1.0,
+  "seg": 7.15
+ },
+ {
+  "escena": "cambio",
+  "texto": "If your time slot isn't available, we offer you another one. And if it doesn't work for you, you get your money back.",
+  "voz": "If your time slot isn't available, we offer you another one. And if it doesn't work for you, you get your money back.",
+  "fonemas": "ɪf jʊɹ tˈIm slˈɑt ˌɪzənt əvˈAləbəl, wi ˈɔfəɹ ju ənˈʌðəɹ wˌʌn. ænd ɪf ɪt dˈʌzənt wˈɜɹk fɔɹ ju, ju ɡɛt jʊɹ mˈʌni bˈæk.",
+  "oido": "If your time slot isn't available, we offer you another one. And if it doesn't work for you, you get your money back.",
+  "nota": 1.0,
+  "seg": 5.93
+ },
+ {
+  "escena": "cambio",
+  "texto": "If your plans change, you also get your money back, as long as you tell us at least 24 hours before.",
+  "voz": "If your plans change, you also get your money back, as long as you tell us at least 24 hours before.",
+  "fonemas": "ɪf jʊɹ plˈænz ʧˈAnʤ, ju ˈɔlsO ɡɛt jʊɹ mˈʌni bˈæk, æz lˈɔŋ æz ju tˈɛl ˌʌs æt lˈist twˈɛnti fˈoɹ ˈWəɹz bfˈoɹ.",
+  "oido": "If your plans change, you also get your money back, as long as you tell us at least 24 hours before.",
+  "nota": 1.0,
+  "seg": 5.69
+ },
+ {
+  "escena": "cambio",
+  "texto": "And if we have to cancel because of bad weather, we change the date. If you can't make it, you get 100% of your money back.",
+  "voz": "And if we have to cancel because of bad weather, we change the date. If you can't make it, you get 100% of your money back.",
+  "fonemas": "ænd ɪf wi hæv tə kˈænsəl bɪkˈʌz ʌv bˈæd wˈɛðəɹ, wi ʧˈAnʤ ðə dˈAt. ɪf ju kˈænt mˈAk ɪt, ju ɡɛt wˈʌnhˈʌndɹɪd pəɹsˈɛnt ʌv jʊɹ mˈʌni bˈæk.",
+  "oido": "And if we have to cancel because of bad weather, we change the date. If you can't make it, you get 100% of your money back.",
+  "nota": 1.0,
+  "seg": 7.14
+ },
+ {
+  "escena": "cierre",
+  "texto": "Book at Beditours.com. Get ready to fly over the water!",
+  "voz": "Book at Beditours.com. Get ready to fly over the water!",
+  "fonemas": "bˈʊk æt bˈɛditˈʊɹz dˈɑt kˈɑm. ɡɛt ɹˈɛdi tə flˈI ˌOvəɹ ðə wˈɔTəɹ!",
+  "oido": "Book at BediTours.com. Get ready to fly over the water.",
+  "nota": 1.0,
+  "seg": 3.23
+ }
+]

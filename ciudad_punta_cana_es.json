@@ -1,0 +1,254 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "¿Quieres conocer la capital dominicana, y su historia, en un solo día?",
+  "voz": "¿Quieres conocer la capital dominicana, y su historia, en un solo día?",
+  "fonemas": "kjˈeɾes kˌonosˈeɾ la kˌapitˈal ðˌominikˈana, i su istˈoɾja, en ˈun sˈolo ðˈia?",
+  "oido": "Quieres conocer la capital dominicana y su historia en un solo día.",
+  "nota": 1.0,
+  "seg": 3.95
+ },
+ {
+  "escena": "gancho",
+  "texto": "¡Hola! Soy Bedi, la cotorra de Beditours, y te cuento paso a paso cómo es la excursión a Santo Domingo, saliendo desde Punta Cana.",
+  "voz": "¡Hola! Soy Bedi, la cotorra de Beditours, y te cuento paso a paso cómo es la excursión a Santo Domingo, saliendo desde Punta Cana.",
+  "fonemas": "ˈola! sˈoɪ βˈeði, la kotˈora ðe βˌeðitˈuɾs, i te kwˈɛnto pˈaso a pˈaso kˈomo ˈes la ˌekskuɾsjˈon a sˈanto ðomˈiŋɡo, saljˈɛndo ðˌesðe pˈunta kˈana.",
+  "oido": "Hola, soy Bedi, la cotorra de Beditours, y te cuento paso a paso cómo es la excursión a Santo Domingo, saliendo desde Punta Cana.",
+  "nota": 1.0,
+  "seg": 7.31
+ },
+ {
+  "escena": "hotel",
+  "texto": "Primero, te recogemos en tu hotel de Punta Cana. La hora exacta depende de tu hotel, y te la decimos después de reservar.",
+  "voz": "Primero, te recogemos en tu hotel de Punta Cana. La hora exacta depende de tu hotel, y te la decimos después de reservar.",
+  "fonemas": "pɾimˈeɾo, te rˌekoxˈemos en tu otˈel ðe pˈunta kˈana. la ˈoɾa eksˈakta ðepˈɛnde ðe tu otˈel, i te la ðesˈimos ðespwˈes ðe rˌeseɾβˈaɾ.",
+  "oido": "Primero, te recogemos en tu hotel de Punta Cana. La hora exacta depende de tu hotel y te la decimos después de reservar.",
+  "nota": 1.0,
+  "seg": 6.86
+ },
+ {
+  "escena": "camino",
+  "texto": "De ahí vamos por carretera hasta Santo Domingo. Son alrededor de dos horas.",
+  "voz": "De ahí vamos por carretera hasta Santo Domingo. Son alrededor de dos horas.",
+  "fonemas": "de aˈi βˈamos poɾ kˌaretˈeɾa ˌasta sˈanto ðomˈiŋɡo. sˈon ˌalreðeðˈoɾ ðe ðˈos ˈoɾas.",
+  "oido": "De ahí vamos por carretera hasta Santo Domingo. Son alrededor de dos horas.",
+  "nota": 1.0,
+  "seg": 4.33
+ },
+ {
+  "escena": "camino",
+  "texto": "El transporte de ida y vuelta está incluido, así que tú solo disfruta del camino.",
+  "voz": "El transporte de ida y vuelta está incluido, así que tú solo disfruta del camino.",
+  "fonemas": "el tɾanspˈoɾte ðe ˈiða i βwˈelta estˈa ˌinkluˈiðo, asˈi ke tˈu sˈolo ðisfɾˈuta ðel kamˈino.",
+  "oido": "El transporte de Aida y vuelta está incluido, así que tú solo disfrutas del camino.",
+  "nota": 0.985,
+  "seg": 4.78
+ },
+ {
+  "escena": "ojos",
+  "texto": "La primera parada es el Parque Nacional Los Tres Ojos.",
+  "voz": "La primera parada es el Parque Nacional Los Tres Ojos.",
+  "fonemas": "la pɾimˈeɾa paɾˈaða ˈes el pˈaɾke nˌasjonˈal los tɾˈes ˈoxos.",
+  "oido": "La primera parada es el Parque Nacional Los Tres Ojos.",
+  "nota": 1.0,
+  "seg": 3.23
+ },
+ {
+  "escena": "ojos",
+  "texto": "Bajas por las escaleras de las cuevas, y ves cómo cambia el color del agua entre la sombra y la luz.",
+  "voz": "Bajas por las escaleras de las cuevas, y ves cómo cambia el color del agua entre la sombra y la luz.",
+  "fonemas": "bˈaxas poɾ las ˌeskalˈeɾas ðe las kwˈeβas, i βˈes kˈomo kˈambja el kolˈoɾ ðel ˈaɣwa ˌentɾe la sˈombɾa i la lˈus.",
+  "oido": "Bajas por las escaleras de las cuevas y ves cómo cambia el color del agua entre la sombra y la luz.",
+  "nota": 1.0,
+  "seg": 5.38
+ },
+ {
+  "escena": "faro",
+  "texto": "Luego paramos en el Faro a Colón, para tomar fotos del monumento y sus jardines.",
+  "voz": "Luego paramos en el Faro a Colón, para tomar fotos del monumento y sus jardines.",
+  "fonemas": "luˈeɣo paɾˈamos en el fˈaɾo a kolˈon, pˌaɾa tomˈaɾ fˈotos ðel mˌonumˈɛnto i sus xaɾðˈines.",
+  "oido": "Luego paramos en el Faroacolón para tomar fotos del monumento y sus jardines.",
+  "nota": 1.0,
+  "seg": 4.39
+ },
+ {
+  "escena": "palacio",
+  "texto": "Seguimos al Palacio Nacional, con su gran cúpula y sus columnas.",
+  "voz": "Seguimos al Palacio Nacional, con su gran cúpula y sus columnas.",
+  "fonemas": "seɣˈimos al palˈasjo nˌasjonˈal, kon su ɣɾˈan kˈupula i sus kolˈumnas.",
+  "oido": "Seguimos al Palacio Nacional con su gran cúpula y sus columnas.",
+  "nota": 1.0,
+  "seg": 3.58
+ },
+ {
+  "escena": "malecon",
+  "texto": "En el Malecón nos bajamos, y te tomas la foto en el letrero, con el mar Caribe de fondo.",
+  "voz": "En el Malecón nos bajamos, y te tomas la foto en el letrero, con el mar Caribe de fondo.",
+  "fonemas": "en el mˌalekˈon nos βaxˈamos, i te tˈomas la fˈoto en el letɾˈeɾo, kon el mˈaɾ kaɾˈiβe ðe fˈondo.",
+  "oido": "En el malecón nos bajamos y te tomas la foto en el letrero con el mar Caribe de Fondo.",
+  "nota": 1.0,
+  "seg": 4.6
+ },
+ {
+  "escena": "almuerzo",
+  "texto": "Después hacemos una pausa para almorzar. El almuerzo está incluido.",
+  "voz": "Después hacemos una pausa para almorzar. El almuerzo está incluido.",
+  "fonemas": "despwˈes asˈemos ˈuna pˈaʊsa pˌaɾa ˌalmoɾsˈaɾ. el almwˈeɾso estˈa ˌinkluˈiðo.",
+  "oido": "Después hacemos una pausa para almorzar, el almuerzo está incluido.",
+  "nota": 1.0,
+  "seg": 3.79
+ },
+ {
+  "escena": "colonial",
+  "texto": "Y llegamos a la Zona Colonial. Aquí paseamos a pie, entre fachadas de colores, balcones y enredaderas en flor.",
+  "voz": "Y llegamos a la Zona Colonial. Aquí paseamos a pie, entre fachadas de colores, balcones y enredaderas en flor.",
+  "fonemas": "i ʝeɣˈamos a la sˈona kˌolonjˈal. akˈi pˌaseˈamos a pjˈe, ˌentɾe faʧˈaðas ðe kolˈoɾes, balkˈones i ˌenreðaðˈeɾas em flˈoɾ.",
+  "oido": "Y llegamos a la zona colonial. Aquí paseamos a pie entre fachadas de colores, balcones y enredaderas en flor.",
+  "nota": 1.0,
+  "seg": 6.37
+ },
+ {
+  "escena": "colonial",
+  "texto": "Visitamos la Catedral Primada de América, con las figuras talladas en piedra de su portada.",
+  "voz": "Visitamos la Catedral Primada de América, con las figuras talladas en piedra de su portada.",
+  "fonemas": "bˌisitˈamos la kˌateðɾˈal pɾimˈaða ðe amˈeɾika, kon las fiɣˈuɾas tajjˈaðas em pjˈeðɾa ðe su poɾtˈaða.",
+  "oido": "Visitamos la Catedral Primada de América con las figuras talladas en piedra de su portada.",
+  "nota": 1.0,
+  "seg": 5.04
+ },
+ {
+  "escena": "colonial",
+  "texto": "Las ruinas de San Nicolás de Bari, uno de los primeros hospitales de la América colonial.",
+  "voz": "Las ruinas de San Nicolás de Bari, uno de los primeros hospitales de la América colonial.",
+  "fonemas": "las ruˈinas ðe sˈan nˌikolˈas ðe βˈaɾi, ˈuno ðe los pɾimˈeɾos ˌospitˈales ðe la amˈeɾika kˌolonjˈal.",
+  "oido": "Las ruinas de San Nicolás de Bari, uno de los primeros hospitales de la América Colonial.",
+  "nota": 1.0,
+  "seg": 4.84
+ },
+ {
+  "escena": "colonial",
+  "texto": "Y la calle Las Damas, una de las primeras de la ciudad.",
+  "voz": "Y la calle Las Damas, una de las primeras de la ciudad.",
+  "fonemas": "i la kˈajje las ðˈamas, ˈuna ðe las pɾimˈeɾas ðe la sjuðˈad.",
+  "oido": "Y la Calle Las Dames, una de las primeras de la ciudad.",
+  "nota": 0.976,
+  "seg": 2.8
+ },
+ {
+  "escena": "colonial",
+  "texto": "También visitamos el Panteón Nacional, que honra a quienes marcaron la historia dominicana.",
+  "voz": "También visitamos el Panteón Nacional, que honra a quienes marcaron la historia dominicana.",
+  "fonemas": "tambjˈem bˌisitˈamos el pˌanteˈon nˌasjonˈal, ke ˈonra a kjˌenes maɾkˈaɾon la istˈoɾja ðˌominikˈana.",
+  "oido": "También visitamos el Panteón Nacional, que honra a quienes marcaron la historia dominicana.",
+  "nota": 1.0,
+  "seg": 4.95
+ },
+ {
+  "escena": "colonial",
+  "texto": "En el Parque Colón ves la estatua de Cristóbal Colón, con la Catedral al fondo.",
+  "voz": "En el Parque Colón ves la estatua de Cristóbal Colón, con la Catedral al fondo.",
+  "fonemas": "en el pˈaɾke kolˈom bˈes la estˈatwa ðe kɾistˈoβal kolˈon, kon la kˌateðɾˈal al fˈondo.",
+  "oido": "En el Parque Colón ves la Estatua de Cristóbal Colón, con la Catedral Al Fondo.",
+  "nota": 1.0,
+  "seg": 4.27
+ },
+ {
+  "escena": "colonial",
+  "texto": "Y en la Plaza de España entramos al Alcázar de Colón, donde vivieron Diego Colón y María de Toledo.",
+  "voz": "Y en la Plaza de España entramos al Alcázar de Colón, donde vivieron Diego Colón y María de Toledo.",
+  "fonemas": "i en la plˈasa ðe espˈaɲa entɾˈamos al alkˈasaɾ ðe kolˈon, dˌonde βiβjˈeɾon djˈeɣo kolˈon i maɾˈia ðe tolˈeðo.",
+  "oido": "Y en la Plaza de España entramos al Alcázar de Colón, donde vivieron Diego Colón y María de Toledo.",
+  "nota": 1.0,
+  "seg": 5.58
+ },
+ {
+  "escena": "colonial",
+  "texto": "Pasamos también frente a las casas donde vivieron algunos de los colonizadores.",
+  "voz": "Pasamos también frente a las casas donde vivieron algunos de los colonizadores.",
+  "fonemas": "pasˈamos tambjˈem fɾˈɛnte a las kˈasas ðˌonde βiβjˈeɾon alɣˈunos ðe los kˌolonˌisaðˈoɾes.",
+  "oido": "Pasamos también frente a las casas donde vivieron algunos de los colonizadores.",
+  "nota": 1.0,
+  "seg": 4.38
+ },
+ {
+  "escena": "tiendas",
+  "texto": "Antes de irnos, visitamos varias tiendas, por si quieres llevarte un recuerdo.",
+  "voz": "Antes de irnos, visitamos varias tiendas, por si quieres llevarte un recuerdo.",
+  "fonemas": "ˈantes ðe ˈiɾnos, bˌisitˈamos βˈaɾjas tjˈɛndas, poɾ si kjˈeɾes ʝeβˈaɾte ˈun rekwˈeɾðo.",
+  "oido": "Antes de irnos, visitamos varias tiendas por si quieres llevarte un recuerdo.",
+  "nota": 1.0,
+  "seg": 4.25
+ },
+ {
+  "escena": "regreso",
+  "texto": "Al terminar, te llevamos de regreso a tu hotel de Punta Cana. Son alrededor de dos horas más.",
+  "voz": "Al terminar, te llevamos de regreso a tu hotel de Punta Cana. Son alrededor de dos horas más.",
+  "fonemas": "al tˌeɾminˈaɾ, te ʝeβˈamos ðe reɣɾˈeso a tu otˈel ðe pˈunta kˈana. sˈon ˌalreðeðˈoɾ ðe ðˈos ˈoɾas mˈas.",
+  "oido": "Al terminar, te llevamos de regreso a tu hotel de Punta Cana. Son alrededor de dos horas más.",
+  "nota": 1.0,
+  "seg": 5.18
+ },
+ {
+  "escena": "orden",
+  "texto": "Después de Los Tres Ojos, el orden de las visitas puede variar.",
+  "voz": "Después de Los Tres Ojos, el orden de las visitas puede variar.",
+  "fonemas": "despwˈes ðe los tɾˈes ˈoxos, el ˈoɾðen de las βisˈitas pwˈeðe βaɾjˈaɾ.",
+  "oido": "Después de los tres ojos, el orden de las visitas puede variar.",
+  "nota": 1.0,
+  "seg": 3.47
+ },
+ {
+  "escena": "incluye",
+  "texto": "Está incluido el transporte de ida y vuelta, el almuerzo, y las entradas a los lugares que visitamos.",
+  "voz": "Está incluido el transporte de ida y vuelta, el almuerzo, y las entradas a los lugares que visitamos.",
+  "fonemas": "estˈa ˌinkluˈiðo el tɾanspˈoɾte ðe ˈiða i βwˈelta, el almwˈeɾso, i las entɾˈaðas a los luɣˈaɾes ke βˌisitˈamos.",
+  "oido": "Está incluido el transporte de ida y vuelta, el almuerzo y las entradas a los lugares que visitamos.",
+  "nota": 1.0,
+  "seg": 5.67
+ },
+ {
+  "escena": "llevar",
+  "texto": "Trae ropa y calzado cómodos, porque nos bajamos y caminamos un poco. También un bolso para tus cosas, y algo de efectivo para los recuerdos.",
+  "voz": "Trae ropa y calzado cómodos, porque nos bajamos y caminamos un poco. También un bolso para tus cosas, y algo de efectivo para los recuerdos.",
+  "fonemas": "tɾˈae rˈopa i kalsˈaðo kˈomoðos, pˌoɾke nos βaxˈamos i kˌaminˈamos ˈum pˈoko. tambjˈen ˈum bˈolso pˌaɾa tus kˈosas, i ˈalɣo ðe ˌefektˈiβo pˌaɾa los rekwˈeɾðos.",
+  "oido": "Trae ropa y calzado cómodos porque nos bajamos y caminamos un poco. También un bolso para tus cosas y algo de efectivo para los recuerdos.",
+  "nota": 1.0,
+  "seg": 7.8
+ },
+ {
+  "escena": "pago",
+  "texto": "¿Cómo pagas? En efectivo, el mismo día, cuando te recogemos. O en línea, con tarjeta o con PayPal, al momento de reservar.",
+  "voz": "¿Cómo pagas? En efectivo, el mismo día, cuando te recogemos. O en línea, con tarjeta o con PayPal, al momento de reservar.",
+  "fonemas": "kˈomo pˈaɣas? en ˌefektˈiβo, el mˈismo ðˈia, kwˌando te rˌekoxˈemos. o en lˈinea, kon taɾxˈeta o kom pˈeipal, al momˈɛnto ðe rˌeseɾβˈaɾ.",
+  "oido": "¿Cómo pagas, en efectivo, el mismo día cuando te recogemos? O en línea, con tarjeta o con PayPal, al momento de reservar.",
+  "nota": 1.0,
+  "seg": 7.11
+ },
+ {
+  "escena": "cambio",
+  "texto": "Si cambias de planes, te devolvemos tu dinero, siempre que nos avises al menos 24 horas antes.",
+  "voz": "Si cambias de planes, te devolvemos tu dinero, siempre que nos avises al menos 24 horas antes.",
+  "fonemas": "si kˈambjas ðe plˈanes, te ðˌeβolβˈemos tu ðinˈeɾo, sjˈempɾe ke nos aβˈises al mˈenos βˌeɪntikwˈatɾo ˈoɾas ˈantes.",
+  "oido": "Si cambias de planes, te devolvemos tu dinero, siempre que nos avises al menos 24 horas antes.",
+  "nota": 1.0,
+  "seg": 5.86
+ },
+ {
+  "escena": "cambio",
+  "texto": "Si tenemos que cancelar por mal tiempo, cambiamos la fecha. Y si no puedes, te devolvemos el 100 % de tu dinero.",
+  "voz": "Si tenemos que cancelar por mal tiempo, cambiamos la fecha. Y si no puedes, te devolvemos el cien por ciento de tu dinero.",
+  "fonemas": "si tenˈemos ke kˌanselˈaɾ poɾ mˈal tjˈempo, kambjˈamos la fˈeʧa. i si nˈo pwˈeðes, te ðˌeβolβˈemos el sjˈem poɾ sjˈɛnto ðe tu ðinˈeɾo.",
+  "oido": "Si tenemos que cancelar por mal tiempo, cambiamos la fecha. Y si no puedes, te devolvemos el 100% de tu dinero.",
+  "nota": 1.0,
+  "seg": 6.82
+ },
+ {
+  "escena": "cierre",
+  "texto": "Salimos todos los días. Reserva en Beditours.com. ¡Te espero en la capital!",
+  "voz": "Salimos todos los días. Reserva en Beditours.com. ¡Te espero en la capital!",
+  "fonemas": "salˈimos tˈoðos los ðˈias. resˈeɾβa em bˌeðitˈuɾs pˈunto kˈom. te espˈeɾo en la kˌapitˈal!",
+  "oido": "Salimos todos los días, reservaembeditours.com, te espero en la capital.",
+  "nota": 0.983,
+  "seg": 4.31
+ }
+]

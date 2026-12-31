@@ -1,0 +1,227 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "Já imaginou atravessar a selva à noite, com os faróis acesos?",
+  "voz": "Já imaginou atravessar a selva à noite, com os faróis acesos?",
+  "fonemas": "ʒˈa ˌimaʒinˈow ˌatravesˈaɾ a sˈɛʊv ˌaː nˈoɪʧy, koŋ ʊs faɾˈɔɪz ˌasˈezʊs?",
+  "oido": "Já imaginou atravessar a selva noite com os faroes acesos.",
+  "nota": 0.969,
+  "seg": 3.25
+ },
+ {
+  "escena": "gancho",
+  "texto": "Olá! Eu sou o Bedi, o papagaio da Beditours, e vou te contar passo a passo como é o Polaris noturno em Punta Cana.",
+  "voz": "Olá! Eu sou o Bedi, o papagaio da Beditours, e vou te contar passo a passo como é o Polaris noturno em Punta Cana.",
+  "fonemas": "olˈa! eʊ sow ʊ bˈɛʤi, ʊ pˌapaɡˈaɪʊ da bˌeʤitˈuɾəs, i vow ʧy koŋtˈar pˈasw a pˈasʊ kˌomʊ ɛ ʊ pˌolaɾˈiz nˌotˈuɾənw ˈeɪŋ pˈũŋtæ kˈɐ̃næ.",
+  "oido": "Olá, eu sou Bedi, o Papagaio da Bedituras, e vou te contar passo a passo como eu polariz noturno em Punta Cana.",
+  "nota": 0.965,
+  "seg": 5.9
+ },
+ {
+  "escena": "hotel",
+  "texto": "Primeiro, buscamos você no hotel. O embarque é às cinco e meia da tarde, e confirmamos pelo WhatsApp.",
+  "voz": "Primeiro, buscamos você no hotel. O embarque é às cinco e meia da tarde, e confirmamos pelo WhatsApp.",
+  "fonemas": "prˌimˈeɪɾʊ, bˌuskˈɐ̃mʊz vosˌe nʊ otˈɛʊ. u ˌeɪmbˈaɾəkj ɛ aːs sˈiŋkw i mˈeɪæ da tˈaɾəʤy, i kˌoŋfiɾəmˈɐ̃mʊs pˈelʊ wˈɔtsap.",
+  "oido": "Primeiro, buscamos você no hotel. O embarque é às 5 e meia da tarde e confirmamos pelo WhatsApp.",
+  "nota": 0.962,
+  "seg": 5.41
+ },
+ {
+  "escena": "camino",
+  "texto": "E levamos você ao Bávaro Adventure Park. O transporte de ida e volta está incluído.",
+  "voz": "E levamos você ao Bávaro Adventure Park. O transporte de ida e volta está incluído.",
+  "fonemas": "i lˌevˈɐ̃mʊz vosˌe aʊ bˈavæɾw ˌadveɪŋtˈuɾy pˈaɾək. ʊ trˌɐ̃ŋspˈɔɾəʧy ʤj ˈidæ i vˈɔltæ estˌa ˌiŋkluˈidʊ.",
+  "oido": "E levamos você ao Bávaro Adventure Park. O transporte de ida e volta está incluído.",
+  "nota": 1.0,
+  "seg": 4.54
+ },
+ {
+  "escena": "charla",
+  "texto": "Ao chegar, a equipe entrega o equipamento e explica as normas de segurança.",
+  "voz": "Ao chegar, a equipe entrega o equipamento e explica as normas de segurança.",
+  "fonemas": "aʊ ʃeɡˈar, a ˌekˈipj ˌeɪŋtrˈɛɡæ u ˌekipæmˈeɪŋtw i ˌesplˈikæ az nˈɔɾəmæz ʤy sˌeɡuɾˈɐ̃ŋsæ.",
+  "oido": "Ao chegar, a equipe entrega o equipamento e explica as normas de segurança.",
+  "nota": 1.0,
+  "seg": 3.94
+ },
+ {
+  "escena": "guardar",
+  "texto": "Durante a atividade você não pode levar celular, câmera, boné, chinelos nem bolsa. Tudo isso fica guardado em um armário, que é pago à parte.",
+  "voz": "Durante a atividade você não pode levar celular, câmera, boné, chinelos nem bolsa. Tudo isso fica guardado em um armário, que é pago à parte.",
+  "fonemas": "dˌuɾˈɐ̃ŋʧj a ˌaʧividˈaʤy vosˌe nˌɐ̃ʊ̃ pˌɔʤy levˈar sˌelulˈar, kˈɐ̃meɾæ, bonˈɛ, ʃˌinˈɛlʊz nˈeɪŋ bˈowsæ. tˈudw ˈisʊ fˈikæ ɡwˌaɾədˈadw ˈeɪŋ ũŋ ˌaɾəmˈaɾjʊ, ky ɛ pˈaɡw ˌaː pˈaɾəʧy.",
+  "oido": "Durante a atividade você não pode levar celular, câmera, boné, chinelos nem bolsa. Tudo isso fica guardado em um armário, que é pago à parte.",
+  "nota": 1.0,
+  "seg": 7.39
+ },
+ {
+  "escena": "acto",
+  "texto": "E agora, ao volante! Você dirige pela selva, já de noite, com os faróis acesos.",
+  "voz": "E agora, ao volante! Você dirige pela selva, já de noite, com os faróis acesos.",
+  "fonemas": "i ˌaɡˈɔɾæ, aʊ vˌolˈɐ̃ŋʧy! vosˌe ʤˌiɾˈiʒy pˈelæ sˈɛʊvæ, ʒˈa ʤy nˈoɪʧy, koŋ ʊs faɾˈɔɪz ˌasˈezʊs.",
+  "oido": "E agora, ao volante, você dirige pela selva já de noite com os faróis acesos.",
+  "nota": 1.0,
+  "seg": 4.43
+ },
+ {
+  "escena": "acto",
+  "texto": "Em cada veículo cabem até quatro pessoas, e o normal é dividir. Se alguém quiser dirigir um sozinho, tem um adicional.",
+  "voz": "Em cada veículo cabem até quatro pessoas, e o normal é dividir. Se alguém quiser dirigir um sozinho, tem um adicional.",
+  "fonemas": "ˈeɪŋ kˈadæ vˌeˈikulʊ kˈabeɪŋ atˌɛ kwˈatrʊ pˌesˈoæs, i ʊ noɾəmˈaʊ ɛ ʤˌiviʤˈir. sj aʊɡˈeɪŋ kizˈɛr ʤˌiɾiʒˈiɾ ũŋ sˌozˈiɲʊ, teɪŋ ũŋ ˌaʤisˌionˈaʊ.",
+  "oido": "Em cada veículo cabem até quatro pessoas e o normal é dividir. Se alguém quiser dirigir um sozinho, tem um adicional.",
+  "nota": 1.0,
+  "seg": 6.36
+ },
+ {
+  "escena": "acto",
+  "texto": "Para dirigir é preciso ter pelo menos 18 anos e levar a carteira de motorista.",
+  "voz": "Para dirigir é preciso ter pelo menos 18 anos e levar a carteira de motorista.",
+  "fonemas": "pˌaɾæ ʤˌiɾiʒˈiɾ ɛ prˌesˈizʊ ter pˈelʊ mˈenʊs dˌezˈoɪtw ˈɐ̃nʊz i levˈaɾ a kˌaɾətˈeɪɾæ ʤy mˌotoɾˈistæ.",
+  "oido": "Para dirigir é preciso ter pelo menos 18 anos e levar a carteira de motorista.",
+  "nota": 1.0,
+  "seg": 4.47
+ },
+ {
+  "escena": "cenote",
+  "texto": "Depois você vai ao cenote Blue Lagoon, onde uma surpresa espera por você. Essa eu não conto!",
+  "voz": "Depois você vai ao cenote Blue Lagoon, onde uma surpresa espera por você. Essa eu não conto!",
+  "fonemas": "depˈoɪz vosˌe vaɪ aʊ sˌenˈoʧy blˈu laɡˈʊn, ˌoŋʤj ˌumæ sˌuɾəprˈezæ ˌespˈɛɾæ por vosˈe. ˈɛsæ eʊ nˌɐ̃ʊ̃ kˈoŋtʊ!",
+  "oido": "Depois você vai ao Cenote Blue Lagoon, onde uma surpresa espera por você. Essa eu não conto.",
+  "nota": 1.0,
+  "seg": 4.83
+ },
+ {
+  "escena": "coctel",
+  "texto": "Depois, coquetéis junto à piscina com cascata, iluminada à noite.",
+  "voz": "Depois, coquetéis junto à piscina com cascata, iluminada à noite.",
+  "fonemas": "depˈoɪs, kˌoketˈɛɪz ʒˈũŋtw ˌaː pˌisˈinæ koŋ kˌaskˈatæ, ˌiluminˈad ˌaː nˈoɪʧy.",
+  "oido": "Depois, coquetéis junto à piscina com cascata, iluminada à noite.",
+  "nota": 1.0,
+  "seg": 3.63
+ },
+ {
+  "escena": "cena",
+  "texto": "E chega o jantar de mar e terra, de três pratos, com open bar e vinho tinto ou branco.",
+  "voz": "E chega o jantar de mar e terra, de três pratos, com open bar e vinho tinto ou branco.",
+  "fonemas": "i ʃˈeɡæ ʊ ʒɐ̃ŋtˈar ʤy mˈaɾ i tˈɛxæ, ʤy trˈes prˈatʊs, koŋ ˈoupeɪŋ bˈaɾ i vˈiɲʊ ʧˈiŋtw ow brˈɐ̃ŋkʊ.",
+  "oido": "E chega o jantar de mar e terra de três pratos com open bar e vinho tinto ou branco.",
+  "nota": 1.0,
+  "seg": 4.4
+ },
+ {
+  "escena": "cena",
+  "texto": "Tudo termina com uma festa na selva.",
+  "voz": "Tudo termina com uma festa na selva.",
+  "fonemas": "tˈudʊ tˌeɾəmˈinæ koŋ ˌumæ fˈɛstæ na sˈɛʊvæ.",
+  "oido": "Tudo termina com uma festa na selva.",
+  "nota": 1.0,
+  "seg": 2.01
+ },
+ {
+  "escena": "regreso",
+  "texto": "No final, levamos você de volta ao hotel.",
+  "voz": "No final, levamos você de volta ao hotel.",
+  "fonemas": "nʊ finˈaʊ, lˌevˈɐ̃mʊz vosˌe ʤy vˈɔltæ aʊ otˈɛʊ.",
+  "oido": "No final, levamos você de volta ao hotel.",
+  "nota": 1.0,
+  "seg": 2.29
+ },
+ {
+  "escena": "dias",
+  "texto": "O Polaris noturno sai de terça a sábado. São três horas e meia de experiência, das 18:30 às 22:00.",
+  "voz": "O Polaris noturno sai de terça a sábado. São três horas e meia de experiência, das 18:30 às 22:00.",
+  "fonemas": "ʊ pˌolaɾˈiz nˌotˈuɾənʊ sˈaɪ ʤy tˈeɾəsæ a sˈabædʊ. sɐ̃ʊ̃ trˈes ˈɔɾæz i mˈeɪæ ʤj ˌespeɾjˈeɪŋsjæ, das dˌezˈoɪtw i trˈiŋtæ aːs vˈiŋʧyidˈoɪz ˈɔɾæs.",
+  "oido": "O Polaris Noturno sai de terça-sábado. São três horas e meia de experiência, das 18h30 às 22h.",
+  "nota": 0.966,
+  "seg": 6.79
+ },
+ {
+  "escena": "incluye",
+  "texto": "Estão incluídos o transporte de ida e volta, o equipamento de segurança, o passeio de Polaris, a surpresa no cenote, os coquetéis, o jantar, o open bar e a festa.",
+  "voz": "Estão incluídos o transporte de ida e volta, o equipamento de segurança, o passeio de Polaris, a surpresa no cenote, os coquetéis, o jantar, o open bar e a festa.",
+  "fonemas": "estˌɐ̃ʊ̃ ˌiŋkluˈidʊz ʊ trˌɐ̃ŋspˈɔɾəʧy ʤj ˈidæ i vˈɔltæ, u ˌekipæmˈeɪŋtʊ ʤy sˌeɡuɾˈɐ̃ŋsæ, ʊ pˌasˈeɪʊ ʤy pˌolaɾˈis, a sˌuɾəprˈezæ nʊ sˌenˈoʧy, ʊs kˌoketˈɛɪs, ʊ ʒɐ̃ŋtˈar, u ˈoupeɪŋ bˈaɾ i a fˈɛstæ.",
+  "oido": "Estão incluídos o transporte de ida e volta, o equipamento de segurança, o passeio de polaris, a surpresa no cenote, os coquetéis, o jantar, o open bar e a festa.",
+  "nota": 1.0,
+  "seg": 8.4
+ },
+ {
+  "escena": "noinc",
+  "texto": "Não inclui as fotografias, as gorjetas, as lembrancinhas nem o armário.",
+  "voz": "Não inclui as fotografias, as gorjetas, as lembrancinhas nem o armário.",
+  "fonemas": "nˌɐ̃ʊ̃ iŋklˈuɪ as fˌotoɡrafˈiæs, az ɡˌoɾəʒˈetæs, az lˌeɪmbrɐ̃ŋsˈiɲæz nˈeɪŋ u ˌaɾəmˈaɾjʊ.",
+  "oido": "Não inclui as fotografias, as gorjetas, as lembrancinhas nem o armário.",
+  "nota": 1.0,
+  "seg": 3.87
+ },
+ {
+  "escena": "quien",
+  "texto": "Para participar é preciso medir pelo menos 1 metro e 30. E para dirigir, ter 18 anos ou mais e habilitação.",
+  "voz": "Para participar é preciso medir pelo menos 1 metro e 30. E para dirigir, ter 18 anos ou mais e habilitação.",
+  "fonemas": "pˌaɾæ pˌaɾəʧisipˈaɾ ɛ prˌesˈizʊ meʤˈir pˈelʊ mˈenʊs ˈũŋ mˈɛtrw i trˈiŋtæ. i pˌaɾæ ʤˌiɾiʒˈir, ter dˌezˈoɪtw ˈɐ̃nʊz ow mˈaɪz i ˌabilˌitasˈɐ̃ʊ̃.",
+  "oido": "Para participar, é preciso medir pelo menos 1 metro e 30, e para dirigir, ter 18 anos ou mais e habilitação.",
+  "nota": 1.0,
+  "seg": 6.41
+ },
+ {
+  "escena": "llevar",
+  "texto": "Leve roupa de banho, toalha, calçado esportivo fechado, roupa leve e uma muda de roupa seca. E um pouco de dinheiro ou o seu cartão, para as fotos e o armário. Se for dirigir, não esqueça a habilitação.",
+  "voz": "Leve roupa de banho, toalha, calçado esportivo fechado, roupa leve e uma muda de roupa seca. E um pouco de dinheiro ou o seu cartão, para as fotos e o armário. Se for dirigir, não esqueça a habilitação.",
+  "fonemas": "lˈɛvy xˈowpæ ʤy bˈɐ̃ɲʊ, tˌoˈaljæ, kˌaʊsˈadw ˌespoɾəʧˈivʊ fˌeʃˈadʊ, xˈowpæ lˈɛvj i ˌumæ mˈudæ ʤy xˈowpæ sˈɛkæ. i ũŋ pˈowkʊ ʤy ʤˌiɲˈeɪɾw ow ʊ seʊ kaɾətˈɐ̃ʊ̃, pˌaɾæ as fˈɔtʊz i u ˌaɾəmˈaɾjʊ. sy fˈor ʤˌiɾiʒˈir, nˌɐ̃ʊ̃ ˌeskˈesæ a ˌabilˌitasˈɐ̃ʊ̃.",
+  "oido": "Leve roupa de banho, toalha, calçado esportivo fechado, roupa leve e uma muda de roupa seca. E um pouco de dinheiro ou o seu cartão para as fotos e o armário. Se for dirigir, não esqueça a habilitação.",
+  "nota": 1.0,
+  "seg": 10.36
+ },
+ {
+  "escena": "combo",
+  "texto": "Esta experiência não se combina com outra atividade, porque já é uma noite completa, com horário próprio, jantar e open bar.",
+  "voz": "Esta experiência não se combina com outra atividade, porque já é uma noite completa, com horário próprio, jantar e open bar.",
+  "fonemas": "ˌɛstæ ˌespeɾjˈeɪŋsjæ nˌɐ̃ʊ̃ sy kˌombˈinæ koŋ ˈowtræ ˌaʧividˈaʤy, pˈoɾəky ʒˈa ɛ ˌumæ nˈoɪʧy kˌomplˈɛtæ, koŋ ˌoɾˈaɾjʊ prˈɔprjʊ, ʒɐ̃ŋtˈaɾ i ˈoupeɪŋ bˈar.",
+  "oido": "Esta experiência não se combina com outra atividade, porque já é uma noite completa, com horário próprio, jantar e open bar.",
+  "nota": 1.0,
+  "seg": 6.52
+ },
+ {
+  "escena": "combo",
+  "texto": "E se você prefere a água, também há o Sacred River à noite, com tochas.",
+  "voz": "E se você prefere a água, também há o Sacred River à noite, com tochas.",
+  "fonemas": "i sy vosˌe prˌefˈɛɾi a ˈaɡwæ, tɐ̃mbˈeɪŋ a ʊ sakrˈed xivˈeɾ ˌaː nˈoɪʧy, koŋ tˈɔʃæs.",
+  "oido": "E se você prefere a água, também é o Sacred Riveira Noite com tochas.",
+  "nota": 0.963,
+  "seg": 3.91
+ },
+ {
+  "escena": "pago",
+  "texto": "Como você paga? Em dinheiro, no mesmo dia, quando buscamos você. Ou on-line, com cartão ou PayPal, na hora de reservar.",
+  "voz": "Como você paga? Em dinheiro, no mesmo dia, quando buscamos você. Ou on-line, com cartão ou PayPal, na hora de reservar.",
+  "fonemas": "kˌomʊ vosˌe pˈaɡæ? ˈeɪŋ ʤˌiɲˈeɪɾʊ, nʊ mˈezmʊ ʤˈiæ, kwˈɐ̃ŋdʊ bˌuskˈɐ̃mʊz vosˈe. ow ˈoŋlˈiny, koŋ kaɾətˈɐ̃ʊ̃ ow pˈeɪ pˈaʊ, na ˈɔɾæ ʤy xˌezeɾəvˈar.",
+  "oido": "Como você paga em dinheiro no mesmo dia quando buscamos você ou online com cartão ou paypal na hora de reservar.",
+  "nota": 1.0,
+  "seg": 6.38
+ },
+ {
+  "escena": "saber",
+  "texto": "Se você mudar de planos, devolvemos o dinheiro, desde que avise com pelo menos 24 horas de antecedência.",
+  "voz": "Se você mudar de planos, devolvemos o dinheiro, desde que avise com pelo menos 24 horas de antecedência.",
+  "fonemas": "sy vosˌe mudˈar ʤy plˈɐ̃nʊs, dˌevowvˈemʊz ʊ ʤˌiɲˈeɪɾʊ, dˈesʤikj ˌavˈizy koŋ pˈelʊ mˈenʊs vˈiŋʧyikwˈatrw ˈɔɾæz ʤj ˌɐ̃ŋtesedˈeɪŋsjæ.",
+  "oido": "Se você mudar de planos, devolvemos o dinheiro desde que avise com pelo menos 24 horas de antecedência.",
+  "nota": 1.0,
+  "seg": 5.87
+ },
+ {
+  "escena": "saber",
+  "texto": "Se precisarmos cancelar por mau tempo, mudamos a data. E se você não puder, devolvemos 100 % do seu dinheiro.",
+  "voz": "Se precisarmos cancelar por mau tempo, mudamos a data. E se você não puder, devolvemos 100 % do seu dinheiro.",
+  "fonemas": "sy prˌesizˈaɾəmʊs kˌɐ̃ŋselˈar por mˈaʊ tˈeɪmpʊ, mˌudˈɐ̃mʊz a dˈatæ. i sy vosˌe nˌɐ̃ʊ̃ pudˈɛr, dˌevowvˈemʊs sˈeɪŋ por sˈeɪŋtʊ dʊ seʊ ʤˌiɲˈeɪɾʊ.",
+  "oido": "Se precisarmos cancelar por mal tempo, mudamos a data. E se você não puder, devolvemos 100% do seu dinheiro.",
+  "nota": 0.988,
+  "seg": 6.34
+ },
+ {
+  "escena": "cierre",
+  "texto": "De terça a sábado. Reserve em Beditours.com. Nos vemos à noite!",
+  "voz": "De terça a sábado. Reserve em Beditours.com. Nos vemos à noite!",
+  "fonemas": "ʤy tˈeɾəsæ a sˈabædʊ. xˌezˈɛɾəvj ˈeɪŋ bˌeʤitˈuɾəs pˈoŋtʊ koŋ. nʊz vˈemʊz ˌaː nˈoɪʧy!",
+  "oido": "De terça a sábado, reserveem Beditours.com, nos vemos à noite.",
+  "nota": 1.0,
+  "seg": 3.74
+ }
+]

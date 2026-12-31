@@ -1,0 +1,218 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "Can you picture an underground river, by torchlight?",
+  "voz": "Can you picture an underground river, by torchlight?",
+  "fonemas": "kæn ju pˈɪkʧəɹɹ ən ˈʌndəɹɡɹˌWnd ɹˈɪvəɹ, bI tˈoɹʧlIt?",
+  "oido": "Can you picture an underground river by torchlight?",
+  "nota": 1.0,
+  "seg": 2.53
+ },
+ {
+  "escena": "gancho",
+  "texto": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through the Sacred River at night, in Punta Cana, step by step.",
+  "voz": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through the Sacred River at night, in Punta Cana, step by step.",
+  "fonemas": "hˈI! Im bˈɛdi, ðə bˈɛditˈʊɹz pˈæɹət, ænd Il wˈɔk ju θɹu ðə sˈAkɹɪd ɹˈɪvəɹɹ æt nˈIt, ɪn pˈʌntə kˈɑnə, stˈɛp bI stˈɛp.",
+  "oido": "Hi, I'm Bedi, the Beditours parrot, and I'll walk you through the sacred river at night in Punta Cana, step by step.",
+  "nota": 1.0,
+  "seg": 6.53
+ },
+ {
+  "escena": "hotel",
+  "texto": "First, we pick you up at your hotel. Pickup is at 5:30 in the afternoon, and we confirm it on WhatsApp.",
+  "voz": "First, we pick you up at your hotel. Pickup is at 5:30 in the afternoon, and we confirm it on WhatsApp.",
+  "fonemas": "fˈɜɹst, wi pˈɪk ju ˌʌp æt jʊɹ hOtˈɛl. pˈɪkʌp ɪz æt fˈIv θˈɜɹTi ɪnðɪ ˌæftəɹnˈun, ænd wi kənfˈɜɹm ɪT ˌɔn wʌtsˈæp.",
+  "oido": "First, we pick you up at your hotel. Pick Up is at 5.30 in the afternoon, and we confirm it on WhatsApp.",
+  "nota": 1.0,
+  "seg": 6.15
+ },
+ {
+  "escena": "camino",
+  "texto": "And we take you to Bávaro Adventure Park. Round-trip transport is included.",
+  "voz": "And we take you to Bávaro Adventure Park. Round-trip transport is included.",
+  "fonemas": "ænd wi tˈAk ju tə bævˈæɹO ədvˈɛnʧəɹ pˈɑɹk. ɹˈWndtɹˈɪp tɹˈænspoɹt ɪz ɪŋklˈudd.",
+  "oido": "And we take you to Bavaro Adventure Park. Round trip transport is included.",
+  "nota": 1.0,
+  "seg": 4.12
+ },
+ {
+  "escena": "charla",
+  "texto": "When you arrive, the team gives you your gear and explains the safety rules.",
+  "voz": "When you arrive, the team gives you your gear and explains the safety rules.",
+  "fonemas": "wˌɛn ju əɹɹˈIv, ðə tˈim ɡˈɪvz ju jʊɹ ɡˈɪɹ ænd ɛksplˈAnz ðə sˈAfti ɹˈulz.",
+  "oido": "When you arrive, the team gives you your gear and explains the safety rules.",
+  "nota": 1.0,
+  "seg": 3.74
+ },
+ {
+  "escena": "guardar",
+  "texto": "During the activity you can't carry a phone, camera, hat, flip-flops or bag. All of that goes in a locker, which is paid separately.",
+  "voz": "During the activity you can't carry a phone, camera, hat, flip-flops or bag. All of that goes in a locker, which is paid separately.",
+  "fonemas": "dˈʊɹɹɪŋ ðɪ æktˈɪvTi ju kˈænt kˈæɹi ə fˈOn, kˈæmɹə, hˈæt, flˈɪpflˈɑps ɔɹ bˈæɡ. ˈɔl ʌv ðæt ɡOz ɪn ə lˈɑkəɹ, wˌɪʧ ɪz pˈAd sˈɛpɹətli.",
+  "oido": "During the activity, you can't carry a phone, camera, hat, flip-flops, or bag. All of that goes in a locker, which is paid separately.",
+  "nota": 1.0,
+  "seg": 7.64
+ },
+ {
+  "escena": "acto",
+  "texto": "And now, into the water! With your life jacket on, you glide along the underground river, lit by torches.",
+  "voz": "And now, into the water! With your life jacket on, you glide along the underground river, lit by torches.",
+  "fonemas": "ænd nˈW, ˌɪntʊ ðə wˈɔTəɹ! wɪð jʊɹ lˈIf ʤˈækɪt ˈɔn, ju ɡlˈId əlˈɔŋ ðɪ ˈʌndəɹɡɹˌWnd ɹˈɪvəɹ, lˈɪt bI tˈoɹʧz.",
+  "oido": "And now into the water. With your life jacket on, you glide along the underground river, lit by torches.",
+  "nota": 1.0,
+  "seg": 5.7
+ },
+ {
+  "escena": "acto",
+  "texto": "You go through the cave, and past the great stone face. At night it's even more amazing!",
+  "voz": "You go through the cave, and past the great stone face. At night it's even more amazing!",
+  "fonemas": "ju ɡˌO θɹu ðə kˈAv, ænd pˈæst ðə ɡɹˈAt stˈOn fˈAs. æt nˈIt ɪts ˈivən mˈoɹ əmˈAzɪŋ!",
+  "oido": "You go through the cave and pass the great stone face. At night, it's even more amazing.",
+  "nota": 0.985,
+  "seg": 4.77
+ },
+ {
+  "escena": "cenote",
+  "texto": "Then you go to the Blue Lagoon Cenote, where a surprise is waiting. That one I won't tell you!",
+  "voz": "Then you go to the Blue Lagoon Cenote, where a surprise is waiting. That one I won't tell you!",
+  "fonemas": "ðˈɛn ju ɡˌO tə ðə blˈu ləɡˈun sˈɛnOt, wˌɛɹ ə səɹpɹˈIz ɪz wˈATɪŋ. ðˈætwˌʌn I wOnt tˈɛl ju!",
+  "oido": "Then you go to the Blue Lagoon Senate, where a surprise is waiting. That one I won't tell you.",
+  "nota": 0.972,
+  "seg": 4.52
+ },
+ {
+  "escena": "coctel",
+  "texto": "Next, cocktails by the waterfall pool, lit up at night.",
+  "voz": "Next, cocktails by the waterfall pool, lit up at night.",
+  "fonemas": "nˈɛkst, kˈɑktAlz bI ðə wˈɔTəɹfˌɔl pˈul, lˈɪt ˌʌp æt nˈIt.",
+  "oido": "Next, Cocktails by the Waterfall Pool, lit up at night.",
+  "nota": 1.0,
+  "seg": 2.94
+ },
+ {
+  "escena": "cena",
+  "texto": "And then comes a three-course surf and turf dinner, with an open bar, and red or white wine.",
+  "voz": "And then comes a three-course surf and turf dinner, with an open bar, and red or white wine.",
+  "fonemas": "ænd ðˈɛn kˈʌmz ə θɹˈikˈoɹs sˈɜɹf ænd tˈɜɹf dˈɪnəɹ, wɪð ən ˈOpən bˈɑɹ, ænd ɹˈɛd ɔɹ wˈIt wˈIn.",
+  "oido": "And then comes a three-course surf and turf dinner with an open bar and red or white wine.",
+  "nota": 1.0,
+  "seg": 4.97
+ },
+ {
+  "escena": "cena",
+  "texto": "It all ends with a party in the jungle.",
+  "voz": "It all ends with a party in the jungle.",
+  "fonemas": "ɪT ˈɔl ˈɛndz wɪð ə pˈɑɹTi ɪnðə ʤˈʌŋɡəl.",
+  "oido": "It all ends with a party in the jungle.",
+  "nota": 1.0,
+  "seg": 2.02
+ },
+ {
+  "escena": "regreso",
+  "texto": "When it's over, we take you back to your hotel.",
+  "voz": "When it's over, we take you back to your hotel.",
+  "fonemas": "wˌɛn ɪts ˈOvəɹ, wi tˈAk ju bˈæk tə jʊɹ hOtˈɛl.",
+  "oido": "When it's over, we take you back to your hotel.",
+  "nota": 1.0,
+  "seg": 2.18
+ },
+ {
+  "escena": "dias",
+  "texto": "The Sacred River at night runs Tuesday to Saturday. It's three and a half hours of experience, from 6:30 to 10:00 at night.",
+  "voz": "The Sacred River at night runs Tuesday to Saturday. It's three and a half hours of experience, from 6:30 to 10:00 at night.",
+  "fonemas": "ðə sˈAkɹɪd ɹˈɪvəɹɹ æt nˈIt ɹˈʌnz tˈuzdA tə sˈæTəɹdˌA. ɪts θɹˈi ænd ə hˈæf ˈWəɹz ʌv ɛkspˈiəɹɪəns, fɹʌm sˈɪks θˈɜɹTi tə tˈɛn æt nˈIt.",
+  "oido": "The Sacred River at night runs Tuesday to Saturday. It's three and a half hours of experience from six thirty to ten at night.",
+  "nota": 1.0,
+  "seg": 7.38
+ },
+ {
+  "escena": "incluye",
+  "texto": "Round-trip transport, safety gear, the river route, the cenote surprise, cocktails, dinner, the open bar and the party are included.",
+  "voz": "Round-trip transport, safety gear, the river route, the cenote surprise, cocktails, dinner, the open bar and the party are included.",
+  "fonemas": "ɹˈWndtɹˈɪp tɹˈænspoɹt, sˈAfti ɡˈɪɹ, ðə ɹˈɪvəɹ ɹˈWt, ðə sˈɛnOt səɹpɹˈIz, kˈɑktAlz, dˈɪnəɹ, ðɪ ˈOpən bˈɑɹ ænd ðə pˈɑɹTi ɑɹ ɪŋklˈudd.",
+  "oido": "Round trip transport, safety gear, the river route, the senate surprise, cocktails, dinner, the open bar and the party are included.",
+  "nota": 0.981,
+  "seg": 7.17
+ },
+ {
+  "escena": "noinc",
+  "texto": "Photos, tips, souvenirs and the locker are not included.",
+  "voz": "Photos, tips, souvenirs and the locker are not included.",
+  "fonemas": "fˈOTOz, tˈɪps, sˌuvənˈɪɹz ænd ðə lˈɑkəɹɹ ɑɹ nˌɑt ɪŋklˈudd.",
+  "oido": "Photos, tips, souvenirs and the locker are not included.",
+  "nota": 1.0,
+  "seg": 3.34
+ },
+ {
+  "escena": "quien",
+  "texto": "You can go from age 3. And children aged 3 to 12 always go with an adult.",
+  "voz": "You can go from age 3. And children aged 3 to 12 always go with an adult.",
+  "fonemas": "ju kæn ɡˌO fɹʌm ˈAʤ θɹˈi. ænd ʧˈɪldɹən ˈAʤd θɹˈi tə twˈɛlv ˈɔlwAz ɡˌO wɪð ən ədˈʌlt.",
+  "oido": "You can go from age 3, and children aged 3 to 12 always go with an adult.",
+  "nota": 1.0,
+  "seg": 4.62
+ },
+ {
+  "escena": "llevar",
+  "texto": "Bring a swimsuit, a towel, closed athletic shoes, light clothing and a dry change of clothes. And some cash or your card, for photos and the locker.",
+  "voz": "Bring a swimsuit, a towel, closed athletic shoes, light clothing and a dry change of clothes. And some cash or your card, for photos and the locker.",
+  "fonemas": "bɹˈɪŋ ə swˈɪmsut, ə tˈWəl, klˈOzd æθlˈɛTɪk ʃˈuz, lˈIt klˈOðɪŋ ænd ə dɹˈI ʧˈAnʤ ʌv klˈOðz. ænd sˌʌm kˈæʃ ɔɹ jʊɹ kˈɑɹd, fɔɹ fˈOTOz ænd ðə lˈɑkəɹ.",
+  "oido": "Bring a swimsuit, a towel, closed athletic shoes, light clothing and a dry change of clothes. And some cash or your card for photos and the locker.",
+  "nota": 1.0,
+  "seg": 8.65
+ },
+ {
+  "escena": "combo",
+  "texto": "This experience can't be combined with another activity, because it's already a full evening, with its own schedule, dinner and open bar.",
+  "voz": "This experience can't be combined with another activity, because it's already a full evening, with its own schedule, dinner and open bar.",
+  "fonemas": "ðɪs ɛkspˈiəɹɪəns kˈænt bi kəmbˈInd wɪð ənˈʌðəɹɹ æktˈɪvTi, bɪkˈʌz ɪts ɔlɹˌɛdi ə fˈʊl ˈivnɪŋ, wɪð ɪts ˈOn skˈɛʤul, dˈɪnəɹɹ ænd ˈOpən bˈɑɹ.",
+  "oido": "This experience can't be combined with another activity, because it's already a full evening with its own schedule, dinner, and open bar.",
+  "nota": 1.0,
+  "seg": 7.68
+ },
+ {
+  "escena": "combo",
+  "texto": "And if you'd rather drive, there's also the night Polaris, through the jungle.",
+  "voz": "And if you'd rather drive, there's also the night Polaris, through the jungle.",
+  "fonemas": "ænd ɪf jud ɹˈæðəɹ dɹˈIv, ðɛɹz ˈɔlsO ðə nˈIt pOlˈɑɹɹɪs, θɹu ðə ʤˈʌŋɡəl.",
+  "oido": "And if you'd rather drive, there's also the night Polaris through the jungle.",
+  "nota": 1.0,
+  "seg": 3.55
+ },
+ {
+  "escena": "pago",
+  "texto": "How do you pay? In cash, on the same day, when we pick you up. Or online, by card or PayPal, when you book.",
+  "voz": "How do you pay? In cash, on the same day, when we pick you up. Or online, by card or PayPal, when you book.",
+  "fonemas": "hˌW dˈu ju pˈA? ɪn kˈæʃ, ɔnðə sˈAm dˈA, wˌɛn wi pˈɪk ju ˈʌp. ɔɹ ˈɑnlIn, bI kˈɑɹd ɔɹ pˈA pˈæl, wˌɛn ju bˈʊk.",
+  "oido": "How do you pay in cash on the same day when we pick you up? Or online by card or PayPal when you book?",
+  "nota": 1.0,
+  "seg": 5.79
+ },
+ {
+  "escena": "saber",
+  "texto": "If your plans change, you get your money back, as long as you tell us at least 24 hours before.",
+  "voz": "If your plans change, you get your money back, as long as you tell us at least 24 hours before.",
+  "fonemas": "ɪf jʊɹ plˈænz ʧˈAnʤ, ju ɡɛt jʊɹ mˈʌni bˈæk, æz lˈɔŋ æz ju tˈɛl ˌʌs æt lˈist twˈɛnti fˈoɹ ˈWəɹz bfˈoɹ.",
+  "oido": "If your plans change, you get your money back, as long as you tell us at least 24 hours before.",
+  "nota": 1.0,
+  "seg": 5.31
+ },
+ {
+  "escena": "saber",
+  "texto": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "voz": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "fonemas": "ɪf wi hæv tə kˈænsəl bɪkˈʌz ʌv bˈæd wˈɛðəɹ, wi ʧˈAnʤ ðə dˈAt. ænd ɪf ju kˈænt mˈAk ɪt, ju ɡɛt wˈʌnhˈʌndɹɪd pəɹsˈɛnt ʌv jʊɹ mˈʌni bˈæk.",
+  "oido": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "nota": 1.0,
+  "seg": 7.17
+ },
+ {
+  "escena": "cierre",
+  "texto": "Tuesday to Saturday. Book at Beditours.com. See you tonight!",
+  "voz": "Tuesday to Saturday. Book at Beditours.com. See you tonight!",
+  "fonemas": "tˈuzdA tə sˈæTəɹdˌA. bˈʊk æt bˈɛditˈʊɹz dˈɑt kˈɑm. sˈi ju tənˈIt!",
+  "oido": "Tuesday to Saturday. Book at beditours.com. See you tonight.",
+  "nota": 1.0,
+  "seg": 3.64
+ }
+]

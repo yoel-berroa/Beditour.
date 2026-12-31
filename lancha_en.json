@@ -1,0 +1,254 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "Can you picture a speedboat just for your group, and a Caribbean island at your own pace?",
+  "voz": "Can you picture a speedboat just for your group, and a Caribbean island at your own pace?",
+  "fonemas": "kæn ju pˈɪkʧəɹɹ ə spˈidbOt ʤˈʌst fɔɹ jʊɹ ɡɹˈup, ænd ə kˌæɹəbˈiən ˈIlənd æt jʊɹ ˈOn pˈAs?",
+  "oido": "Can you picture a speedboat just for your group and a Caribbean island at your own pace?",
+  "nota": 1.0,
+  "seg": 4.37
+ },
+ {
+  "escena": "gancho",
+  "texto": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through the Beditours private speedboat step by step.",
+  "voz": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through the Beditours private speedboat step by step.",
+  "fonemas": "hˈI! Im bˈɛdi, ðə bˈɛditˈʊɹz pˈæɹət, ænd Il wˈɔk ju θɹu ðə bˈɛditˈʊɹz pɹˈIvət spˈidbOt stˈɛp bI stˈɛp.",
+  "oido": "Hi, I'm Bedi, the BediTours parrot, and I'll walk you through the BediTours private speedboat step by step.",
+  "nota": 1.0,
+  "seg": 5.71
+ },
+ {
+  "escena": "elige",
+  "texto": "First, you choose which island you want to visit: Saona Island, or Catalina Island.",
+  "voz": "First, you choose which island you want to visit: Saona Island, or Catalina Island.",
+  "fonemas": "fˈɜɹst, ju ʧˈuz wˌɪʧ ˈIlənd ju wˈɔnt tə vˈɪzɪt: sˈɑˈOnə ˈIlənd, ɔɹ kˌæTəlˈinə ˈIlənd.",
+  "oido": "First, you choose which island you want to visit, Saona Island or Catalina Island.",
+  "nota": 1.0,
+  "seg": 4.76
+ },
+ {
+  "escena": "hotel",
+  "texto": "On the day of the excursion, we pick you up at your hotel, with private transport, just for your group.",
+  "voz": "On the day of the excursion, we pick you up at your hotel, with private transport, just for your group.",
+  "fonemas": "ɔnðə dˈA ʌvðɪ ɛkskˈɜɹʃən, wi pˈɪk ju ˌʌp æt jʊɹ hOtˈɛl, wɪð pɹˈIvət tɹˈænspoɹt, ʤˈʌst fɔɹ jʊɹ ɡɹˈup.",
+  "oido": "On the day of the excursion, we pick you up at your hotel with private transport just for your group.",
+  "nota": 1.0,
+  "seg": 5.09
+ },
+ {
+  "escena": "camino",
+  "texto": "And we take you to Bayahíbe, where we board. If you're coming from Punta Cana, it takes about one hour.",
+  "voz": "And we take you to Bayahíbe, where we board. If you're coming from Punta Cana, it takes about one hour.",
+  "fonemas": "ænd wi tˈAk ju tə bˈɑjˈɑˈibA, wˌɛɹ wi bˈoɹd. ɪf jʊɹ kˈʌmɪŋ fɹʌm pˈʌntə kˈɑnə, ɪt tˈAks əbˌWt wˈʌn ˈWəɹ.",
+  "oido": "And we take you to Bayahíbe, where we board. If you're coming from Punta Cana, it takes about one hour.",
+  "nota": 1.0,
+  "seg": 5.49
+ },
+ {
+  "escena": "embarque",
+  "texto": "In Bayahíbe your speedboat is waiting, with seats, and a canopy for shade.",
+  "voz": "In Bayahíbe your speedboat is waiting, with seats, and a canopy for shade.",
+  "fonemas": "ɪn bˈɑjˈɑˈibA jʊɹ spˈidbOt ɪz wˈATɪŋ, wɪð sˈits, ænd ə kˈænəpi fɔɹ ʃˈAd.",
+  "oido": "In Bayahíbe, your speedboat is waiting with seats and a canopy for shade.",
+  "nota": 1.0,
+  "seg": 3.96
+ },
+ {
+  "escena": "isla",
+  "texto": "Did you choose Saona Island? We sail to its white sand beaches.",
+  "voz": "Did you choose Saona Island? We sail to its white sand beaches.",
+  "fonemas": "dˈɪd ju ʧˈuz sˈɑˈOnə ˈIlənd? wi sˈAl tʊ ɪts wˈIt sˈænd bˈiʧz.",
+  "oido": "Did you choose Saona Island? We sail to its white sand beach.",
+  "nota": 0.98,
+  "seg": 3.51
+ },
+ {
+  "escena": "isla",
+  "texto": "On the Saona Island trip, we also stop at the natural pool.",
+  "voz": "On the Saona Island trip, we also stop at the natural pool.",
+  "fonemas": "ɔnðə sˈɑˈOnə ˈIlənd tɹˈɪp, wi ˈɔlsO stˈɑp æt ðə nˈæʧəɹɹəl pˈul.",
+  "oido": "On the Saona Island trip, we also stop at the natural pool.",
+  "nota": 1.0,
+  "seg": 3.24
+ },
+ {
+  "escena": "isla",
+  "texto": "And the snorkeling, which is included, is done at Catuano.",
+  "voz": "And the snorkeling, which is included, is done at Catuano.",
+  "fonemas": "ænd ðə snˈoɹkəlɪŋ, wˌɪʧ ɪz ɪŋklˈudd, ɪz dˈʌn æt kˈɑtˈuˈɑnO.",
+  "oido": "And the snorkeling, which is included, is done at Catuano.",
+  "nota": 1.0,
+  "seg": 3.11
+ },
+ {
+  "escena": "isla",
+  "texto": "Or would you rather go to Catalina Island? Then that's where we head.",
+  "voz": "Or would you rather go to Catalina Island? Then that's where we head.",
+  "fonemas": "ɔɹ wʊd ju ɹˈæðəɹ ɡˌO tə kˌæTəlˈinə ˈIlənd? ðˈɛn ðæts wˌɛɹ wi hˈɛd.",
+  "oido": "Or would you rather go to Catalina Island, then that's where we head.",
+  "nota": 1.0,
+  "seg": 3.34
+ },
+ {
+  "escena": "isla",
+  "texto": "On the Catalina Island trip, the snorkeling, also included, is done on the coral reefs.",
+  "voz": "On the Catalina Island trip, the snorkeling, also included, is done on the coral reefs.",
+  "fonemas": "ɔnðə kˌæTəlˈinə ˈIlənd tɹˈɪp, ðə snˈoɹkəlɪŋ, ˈɔlsO ɪŋklˈudd, ɪz dˈʌn ɔnðə kˈɔɹəl ɹˈifs.",
+  "oido": "On the Catalina Island trip, the snorkeling, also included, is done on the coral reefs.",
+  "nota": 1.0,
+  "seg": 4.89
+ },
+ {
+  "escena": "isla",
+  "texto": "The excursion is fully customizable. You decide, as you go, how long to stay at each place.",
+  "voz": "The excursion is fully customizable. You decide, as you go, how long to stay at each place.",
+  "fonemas": "ðɪ ɛkskˈɜɹʃən ɪz fˈʊli kˈʌstəmˌIzəbəl. ju dsˈId, æz ju ɡˈO, hˌW lˈɔŋ tə stˈA æT ˈiʧ plˈAs.",
+  "oido": "The excursion is fully customizable. You decide, as you go, how long to stay at each place.",
+  "nota": 1.0,
+  "seg": 5.38
+ },
+ {
+  "escena": "almuerzo",
+  "texto": "The buffet lunch is private, and there is fruit too.",
+  "voz": "The buffet lunch is private, and there is fruit too.",
+  "fonemas": "ðə bˈʌfA lˈʌnʧ ɪz pɹˈIvət, ænd ðɛɹ ɪz fɹˈut tˈu.",
+  "oido": "The buffet lunch is private and there is fruit too.",
+  "nota": 1.0,
+  "seg": 2.45
+ },
+ {
+  "escena": "almuerzo",
+  "texto": "And we bring drinks: champagne, Dominican rum, vodka, the beer you like best, water and soft drinks.",
+  "voz": "And we bring drinks: champagne, Dominican rum, vodka, the beer you like best, water and soft drinks.",
+  "fonemas": "ænd wi bɹˈɪŋ dɹˈɪŋks: ʃæmpˈAn, dəmˈɪnɪkən ɹˈʌm, vˈɑdkə, ðə bˈɪɹ ju lˈIk bˈɛst, wˈɔTəɹɹ ænd sˈɔft dɹˈɪŋks.",
+  "oido": "And we bring drinks. Champagne, Dominican rum, vodka, the beer you like best, water, and soft drinks.",
+  "nota": 1.0,
+  "seg": 5.69
+ },
+ {
+  "escena": "fotos",
+  "texto": "Also, a professional photographer comes with you all day. Buying the photos is optional, and they are not included.",
+  "voz": "Also, a professional photographer comes with you all day. Buying the photos is optional, and they are not included.",
+  "fonemas": "ˈɔlsO, ə pɹəfˈɛʃənəl fətˈɑɡɹəfəɹ kˈʌmz wɪð ju ˈɔl dˈA. bˈIɪŋ ðə fˈOTOz ɪz ˈɑpʃənəl, ænd ðA ɑɹ nˌɑt ɪŋklˈudd.",
+  "oido": "Also, a professional photographer comes with you all day. Buying the photos is optional, and they are not included.",
+  "nota": 1.0,
+  "seg": 6.47
+ },
+ {
+  "escena": "retorno",
+  "texto": "When you're ready, we head back to Bayahíbe.",
+  "voz": "When you're ready, we head back to Bayahíbe.",
+  "fonemas": "wˌɛn jʊɹ ɹˈɛdi, wi hˈɛd bˈæk tə bˈɑjˈɑˈibA.",
+  "oido": "When you're ready, we head back to Bayahíbe.",
+  "nota": 1.0,
+  "seg": 2.05
+ },
+ {
+  "escena": "retorno",
+  "texto": "And from there, we take you back to your hotel.",
+  "voz": "And from there, we take you back to your hotel.",
+  "fonemas": "ænd fɹʌm ðˈɛɹ, wi tˈAk ju bˈæk tə jʊɹ hOtˈɛl.",
+  "oido": "And from there, we take you back to your hotel.",
+  "nota": 1.0,
+  "seg": 2.2
+ },
+ {
+  "escena": "horario",
+  "texto": "How long does it last? You choose: half a day, the full day, or as long as you like. We arrange the departure time on WhatsApp, after you book.",
+  "voz": "How long does it last? You choose: half a day, the full day, or as long as you like. We arrange the departure time on WhatsApp, after you book.",
+  "fonemas": "hˌW lˈɔŋ dˈʌz ɪt lˈæst? ju ʧˈuz: hˈæf ə dˈA, ðə fˈʊl dˈA, ɔɹ æz lˈɔŋ æz ju lˈIk. wi əɹɹˈAnʤ ðə dpˈɑɹʧəɹ tˈIm ˌɔn wʌtsˈæp, ˈæftəɹ ju bˈʊk.",
+  "oido": "How long does it last? You choose. Half a day, the full day, or as long as you like. We arrange the departure time on WhatsApp after you book.",
+  "nota": 1.0,
+  "seg": 8.09
+ },
+ {
+  "escena": "grupo",
+  "texto": "The speedboat is for groups of 2 to 16 people. Babies and children also count as part of the group.",
+  "voz": "The speedboat is for groups of 2 to 16 people. Babies and children also count as part of the group.",
+  "fonemas": "ðə spˈidbOt ɪz fɔɹ ɡɹˈups ʌv tˈu tə sˈɪkstin pˈipəl. bˈAbiz ænd ʧˈɪldɹən ˈɔlsO kˈWnt æz pˈɑɹt ʌvðə ɡɹˈup.",
+  "oido": "The speedboat is for groups of two to sixteen people. Babies and children also count as part of the group.",
+  "nota": 0.92,
+  "seg": 5.61
+ },
+ {
+  "escena": "incluye",
+  "texto": "Private transport, a speedboat just for your group, the tour guide, snorkeling, the buffet lunch, drinks and fruit are all included.",
+  "voz": "Private transport, a speedboat just for your group, the tour guide, snorkeling, the buffet lunch, drinks and fruit are all included.",
+  "fonemas": "pɹˈIvət tɹˈænspoɹt, ə spˈidbOt ʤˈʌst fɔɹ jʊɹ ɡɹˈup, ðə tˈʊɹ ɡˈId, snˈoɹkəlɪŋ, ðə bˈʌfA lˈʌnʧ, dɹˈɪŋks ænd fɹˈut ɑɹ ˈɔl ɪŋklˈudd.",
+  "oido": "Private transport, a speedboat just for your group, the tour guide, snorkeling, the buffet lunch, drinks, and fruit are all included.",
+  "nota": 1.0,
+  "seg": 6.64
+ },
+ {
+  "escena": "llevar",
+  "texto": "Bring a swimsuit, a towel, sunscreen and a change of clothes.",
+  "voz": "Bring a swimsuit, a towel, sunscreen and a change of clothes.",
+  "fonemas": "bɹˈɪŋ ə swˈɪmsut, ə tˈWəl, sˈʌnskɹin ænd ə ʧˈAnʤ ʌv klˈOðz.",
+  "oido": "Bring a swimsuit, a towel, sunscreen, and a change of clothes.",
+  "nota": 1.0,
+  "seg": 3.17
+ },
+ {
+  "escena": "pago",
+  "texto": "To book, you choose your date and hold it with a deposit. If it's for tomorrow, we first confirm whether a boat is available.",
+  "voz": "To book, you choose your date and hold it with a deposit. If it's for tomorrow, we first confirm whether a boat is available.",
+  "fonemas": "tə bˈʊk, ju ʧˈuz jʊɹ dˈAt ænd hˈOld ɪt wɪð ə dpˈɑzɪt. ɪf ɪts fɔɹ təmˈɑɹO, wi fˈɜɹst kənfˈɜɹm wˈɛðəɹɹ ə bˈOt ɪz əvˈAləbəl.",
+  "oido": "To book, you choose your date and hold it with a deposit. If it's for tomorrow, we first confirm whether a boat is available.",
+  "nota": 1.0,
+  "seg": 6.53
+ },
+ {
+  "escena": "pago",
+  "texto": "The rest is paid on the day of the excursion, right before boarding.",
+  "voz": "The rest is paid on the day of the excursion, right before boarding.",
+  "fonemas": "ðə ɹˈɛst ɪz pˈAd ɔnðə dˈA ʌvðɪ ɛkskˈɜɹʃən, ɹˈIt bfˌoɹ bˈoɹdɪŋ.",
+  "oido": "The rest is paid on the day of the excursion, right for boarding.",
+  "nota": 0.971,
+  "seg": 3.44
+ },
+ {
+  "escena": "cancela",
+  "texto": "If you cancel, the deposit is not refunded, because it is used to hold the date and the transport. And in the 24 hours before the excursion, cancellations are no longer accepted.",
+  "voz": "If you cancel, the deposit is not refunded, because it is used to hold the date and the transport. And in the 24 hours before the excursion, cancellations are no longer accepted.",
+  "fonemas": "ɪf ju kˈænsəl, ðə dpˈɑzɪt ɪz nˌɑt ɹfˈʌndd, bɪkˈʌz ɪT ɪz jˈuzd tə hˈOld ðə dˈAt ænd ðə tɹˈænspoɹt. ænd ɪnðə twˈɛnti fˈoɹ ˈWəɹz bfˌoɹ ðɪ ɛkskˈɜɹʃən, kˌænsɪlˈAʃənz ɑɹ nˌO lˈɑŋɡəɹɹ əksˈɛptd.",
+  "oido": "If you cancel, the deposit is not refunded because it is used to hold the date and the transport. And in the 24 hours for the excursion, cancellations are no longer except.",
+  "nota": 0.969,
+  "seg": 10.37
+ },
+ {
+  "escena": "cancela",
+  "texto": "If we cancel, you get your money back. The only difference is bad weather on the same day: then we suggest another date.",
+  "voz": "If we cancel, you get your money back. The only difference is bad weather on the same day: then we suggest another date.",
+  "fonemas": "ɪf wi kˈænsəl, ju ɡɛt jʊɹ mˈʌni bˈæk. ðɪ ˈOnli dˈɪfɹəns ɪz bˈæd wˈɛðəɹɹ ɔnðə sˈAm dˈA: ðˈɛn wi səʤˈɛst ənˈʌðəɹ dˈAt.",
+  "oido": "If we cancel, you get your money back. The only difference is bad weather on the same day. Then we suggest another date.",
+  "nota": 1.0,
+  "seg": 6.54
+ },
+ {
+  "escena": "cancela",
+  "texto": "And if you don't accept it, we give you everything that was bought with your deposit. Some costs, like transport, can't be refunded. And the rest is not charged.",
+  "voz": "And if you don't accept it, we give you everything that was bought with your deposit. Some costs, like transport, can't be refunded. And the rest is not charged.",
+  "fonemas": "ænd ɪf ju dˈOnt əksˈɛpt ɪt, wi ɡˈɪv ju ˈɛvɹɪθˌɪŋ ðæt wʌz bˈɔt wɪð jʊɹ dpˈɑzɪt. sˌʌm kˈɔsts, lˈIk tɹˈænspoɹt, kˈænt bi ɹfˈʌndd. ænd ðə ɹˈɛst ɪz nˌɑt ʧˈɑɹʤd.",
+  "oido": "And if you don't accept it, we give you everything that was bought with your toss-it. Some costs, like transport, can't be your fund, and the rest is not charged.",
+  "nota": 0.956,
+  "seg": 8.43
+ },
+ {
+  "escena": "cancela",
+  "texto": "And if you're in a very advanced stage of pregnancy, you can't go to Saona Island, for your safety.",
+  "voz": "And if you're in a very advanced stage of pregnancy, you can't go to Saona Island, for your safety.",
+  "fonemas": "ænd ɪf jʊɹ ɪn ə vˈɛɹi ədvˈænst stˈAʤ ʌv pɹˈɛɡnənsi, ju kˈænt ɡˌO tə sˈɑˈOnə ˈIlənd, fɔɹ jʊɹ sˈAfti.",
+  "oido": "And if you're in a very advanced stage of pregnancy, you can't go to Saona Island for your safety.",
+  "nota": 1.0,
+  "seg": 5.35
+ },
+ {
+  "escena": "cierre",
+  "texto": "There are departures every day. Book at Beditours.com. Your island is waiting!",
+  "voz": "There are departures every day. Book at Beditours.com. Your island is waiting!",
+  "fonemas": "ðɛɹˌɑɹ dpˈɑɹʧəɹz ˈɛvɹi dˈA. bˈʊk æt bˈɛditˈʊɹz dˈɑt kˈɑm. jʊɹ ˈIlənd ɪz wˈATɪŋ!",
+  "oido": "There are tortures every day. Book at beditours.com. Your island is waiting.",
+  "nota": 0.952,
+  "seg": 4.35
+ }
+]

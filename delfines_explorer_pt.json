@@ -1,0 +1,272 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "Já imaginou um golfinho levando você para passear pela água?",
+  "voz": "Já imaginou um golfinho levando você para passear pela água?",
+  "fonemas": "ʒˈa ˌimaʒinˈow ũŋ ɡˌowfˈiɲʊ lˌevˈɐ̃ŋdʊ vosˌe pˌaɾæ pˌaseˈar pˈelæ ˈaɡwæ?",
+  "oido": "Já imaginou um golfinho levando você para passear pela água.",
+  "nota": 1.0,
+  "seg": 3.31
+ },
+ {
+  "escena": "gancho",
+  "texto": "Olá! Eu sou o Bedi, o papagaio da Beditours, e vou te contar passo a passo como é o Explorer, o nado com um golfinho em Punta Cana.",
+  "voz": "Olá! Eu sou o Bedi, o papagaio da Beditours, e vou te contar passo a passo como é o Explorer, o nado com um golfinho em Punta Cana.",
+  "fonemas": "olˈa! eʊ sow ʊ bˈɛʤi, ʊ pˌapaɡˈaɪʊ da bˌeʤitˈuɾəs, i vow ʧy koŋtˈar pˈasw a pˈasʊ kˌomʊ ɛ u ˌesplˈɔɾer, ʊ nˈadʊ koŋ ũŋ ɡˌowfˈiɲw ˈeɪŋ pˈũŋtæ kˈɐ̃næ.",
+  "oido": "Olá, eu sou Bedi, o Papagaio da Bedituras, e vou te contar passo a passo como eu explorar, unado com um golfinho em Punta Cana.",
+  "nota": 0.959,
+  "seg": 6.64
+ },
+ {
+  "escena": "hotel",
+  "texto": "Primeiro, buscamos você no hotel.",
+  "voz": "Primeiro, buscamos você no hotel.",
+  "fonemas": "prˌimˈeɪɾʊ, bˌuskˈɐ̃mʊz vosˌe nʊ otˈɛʊ.",
+  "oido": "Primeiro, buscamos você no hotel.",
+  "nota": 1.0,
+  "seg": 1.87
+ },
+ {
+  "escena": "camino",
+  "texto": "E levamos você ao Dolphin Explorer, em Cabeza de Toro, Punta Cana. O transporte de ida e volta está incluído.",
+  "voz": "E levamos você ao Dolphin Explorer, em Cabeza de Toro, Punta Cana. O transporte de ida e volta está incluído.",
+  "fonemas": "i lˌevˈɐ̃mʊz vosˌe aʊ dowfˈin ˌesplˈɔɾer, ˈeɪŋ kˌabˈezæ ʤy tˈɔɾʊ, pˈũŋtæ kˈɐ̃næ. ʊ trˌɐ̃ŋspˈɔɾəʧy ʤj ˈidæ i vˈɔltæ estˌa ˌiŋkluˈidʊ.",
+  "oido": "E levamos você ao Dolphin Explorer em cabeça de Toro, Punta Cana. O transporte de ida e volta está incluído.",
+  "nota": 0.988,
+  "seg": 5.7
+ },
+ {
+  "escena": "camino",
+  "texto": "O horário exato de embarque aparece na reserva, quando você escolhe o hotel e o horário.",
+  "voz": "O horário exato de embarque aparece na reserva, quando você escolhe o hotel e o horário.",
+  "fonemas": "ʊ ˌoɾˈaɾjw ˌezˈatʊ ʤj ˌeɪmbˈaɾəkj ˌapaɾˈɛsy na xˌezˈɛɾəvæ, kwˈɐ̃ŋdʊ vosˌe ˌeskˈɔljj ʊ otˈɛʊ i ʊ ˌoɾˈaɾjʊ.",
+  "oido": "O horário exato de embarque aparece na reserva, quando você escolhe o hotel e o horário.",
+  "nota": 1.0,
+  "seg": 4.44
+ },
+ {
+  "escena": "acto",
+  "texto": "E vamos para a água! Você passa 50 minutos nadando com um golfinho, em um grupo de até 12 pessoas.",
+  "voz": "E vamos para a água! Você passa 50 minutos nadando com um golfinho, em um grupo de até 12 pessoas.",
+  "fonemas": "i vˌɐ̃mʊs pˌaɾæ a ˈaɡwæ! vosˌe pˈasæ sˌiŋkwˈeɪŋtæ mˌinˈutʊz nˌadˈɐ̃ŋdʊ koŋ ũŋ ɡˌowfˈiɲʊ, ˈeɪŋ ũŋ ɡrˈupʊ ʤj atˌɛ dˈozy pˌesˈoæs.",
+  "oido": "E vamos para a água? Você passa 50 minutos nadando com um golfinho em um grupo de até 12 pessoas.",
+  "nota": 1.0,
+  "seg": 5.69
+ },
+ {
+  "escena": "acto",
+  "texto": "Você segura nas nadadeiras, dança com ele e ganha um beijo.",
+  "voz": "Você segura nas nadadeiras, dança com ele e ganha um beijo.",
+  "fonemas": "vosˌe sˌeɡˈuɾæ naz nˌadadˈeɪɾæs, dˈɐ̃ŋsæ koŋ ˌely i ɡˈɐ̃ɲæ ũŋ bˈeɪʒʊ.",
+  "oido": "Você segura nas nadadeiras, dança com ele e ganha um beijo.",
+  "nota": 1.0,
+  "seg": 3.06
+ },
+ {
+  "escena": "acto",
+  "texto": "Aprende os sinais dos treinadores e vê o golfinho saltar por cima de você.",
+  "voz": "Aprende os sinais dos treinadores e vê o golfinho saltar por cima de você.",
+  "fonemas": "ˌaprˈeɪŋʤj ʊs sinˈaɪz dʊs trˌeɪnadˈoɾyz i vˈe ʊ ɡˌowfˈiɲʊ saʊtˈar por sˈimæ ʤy vosˈe.",
+  "oido": "Aprende os sinais dos treinadores e vê o golfinho saltar por cima de você.",
+  "nota": 1.0,
+  "seg": 4.02
+ },
+ {
+  "escena": "acto",
+  "texto": "E o melhor: o passeio sobre a barriga. O golfinho vira de barriga para cima, você se segura nele e ele leva você pela água.",
+  "voz": "E o melhor: o passeio sobre a barriga. O golfinho vira de barriga para cima, você se segura nele e ele leva você pela água.",
+  "fonemas": "i ʊ meljˈɔr: ʊ pˌasˈeɪʊ sˈobri a bˌaxˈiɡæ. ʊ ɡˌowfˈiɲʊ vˈiɾæ ʤy bˌaxˈiɡæ pˌaɾæ sˈimæ, vosˌe sy sˌeɡˈuɾæ nˌely i ˌely lˈɛvæ vosˌe pˈelæ ˈaɡwæ.",
+  "oido": "E o melhor, o passeio sobre a barriga. O golfinho vira de barriga para cima, você se segura nele e ele leva você pela água.",
+  "nota": 1.0,
+  "seg": 6.48
+ },
+ {
+  "escena": "aves",
+  "texto": "A sua visita não é só golfinhos. Você também entra no aviário e assiste à apresentação de aves.",
+  "voz": "A sua visita não é só golfinhos. Você também entra no aviário e assiste à apresentação de aves.",
+  "fonemas": "a sˌuæ vˌizˈitæ nˌɐ̃ʊ̃ ɛ sˈɔ ɡˌowfˈiɲʊs. vosˌe tɐ̃mbˈeɪŋ ˈeɪŋtræ nʊ ˌaviˈaɾjw i ˌasˈisʧj ˌaː ˌaprezˌeɪŋtasˈɐ̃ʊ̃ ʤj ˈavys.",
+  "oido": "A sua visita não é só golfinhos. Você também entra no aviário e assiste à apresentação de aves.",
+  "nota": 1.0,
+  "seg": 5.36
+ },
+ {
+  "escena": "aves",
+  "texto": "E sim, lá estão os meus primos, as araras.",
+  "voz": "E sim, lá estão os meus primos, as araras.",
+  "fonemas": "i sˈiŋ, lˈa estˌɐ̃ʊ̃ ʊz meʊs prˈimʊs, az ˌaɾˈaɾæs.",
+  "oido": "E sim, lá estão os meus primos azararas.",
+  "nota": 0.968,
+  "seg": 2.32
+ },
+ {
+  "escena": "foca",
+  "texto": "E prepare-se para a foto, porque a foca dá um beijo em você.",
+  "voz": "E prepare-se para a foto, porque a foca dá um beijo em você.",
+  "fonemas": "i prˌepˈaɾysy pˌaɾæ a fˈɔtʊ, pˈoɾəkj a fˈɔkæ dˈa ũŋ bˈeɪʒw ˈeɪŋ vosˈe.",
+  "oido": "E prepare-se para a foto, porque a foca dá um beijo em você.",
+  "nota": 1.0,
+  "seg": 3.11
+ },
+ {
+  "escena": "regreso",
+  "texto": "No final, levamos você de volta ao hotel.",
+  "voz": "No final, levamos você de volta ao hotel.",
+  "fonemas": "nʊ finˈaʊ, lˌevˈɐ̃mʊz vosˌe ʤy vˈɔltæ aʊ otˈɛʊ.",
+  "oido": "No final, levamos você de volta ao hotel.",
+  "nota": 1.0,
+  "seg": 2.29
+ },
+ {
+  "escena": "quien",
+  "texto": "Aqui é preciso saber nadar bem, em nível intermediário ou superior. Isso vale para crianças e adultos.",
+  "voz": "Aqui é preciso saber nadar bem, em nível intermediário ou superior. Isso vale para crianças e adultos.",
+  "fonemas": "akˈi ɛ prˌesˈizʊ sabˈer nadˈar bˈeɪŋ, ˈeɪŋ nˈiveʊ ˌiŋteɾəmˌeʤiˈaɾjw ow sˌupeɾiˈor. ˈisʊ vˈaly pˌaɾæ krˌiˈɐ̃ŋsæz i ˌadˈuwtʊs.",
+  "oido": "Aqui é preciso saber nadar bem em nível intermediário ou superior. Isso vale para crianças e adultos.",
+  "nota": 1.0,
+  "seg": 5.94
+ },
+ {
+  "escena": "quien",
+  "texto": "É preciso medir pelo menos 1 metro. E, por segurança, se você estiver grávida, não pode participar deste programa.",
+  "voz": "É preciso medir pelo menos 1 metro. E, por segurança, se você estiver grávida, não pode participar deste programa.",
+  "fonemas": "ɛ prˌesˈizʊ meʤˈir pˈelʊ mˈenʊs ˈũŋ mˈɛtrʊ. ˈɛ, por sˌeɡuɾˈɐ̃ŋsæ, sy vosˌe ˌesʧivˌɛr ɡrˈavidæ, nˌɐ̃ʊ̃ pˌɔʤy pˌaɾəʧisipˈar dˈesʧy prˌoɡrˈɐ̃mæ.",
+  "oido": "É preciso medir pelo menos um metro. E por segurança, se você estiver grávida, não pode participar deste programa.",
+  "nota": 0.984,
+  "seg": 6.3
+ },
+ {
+  "escena": "quien",
+  "texto": "E se você tiver alguma condição de saúde ou deficiência, escreva para nós antes de reservar.",
+  "voz": "E se você tiver alguma condição de saúde ou deficiência, escreva para nós antes de reservar.",
+  "fonemas": "i sy vosˌe ʧivˈɛɾ ˌaʊɡˈumæ kˌoŋʤisˈɐ̃ʊ̃ ʤy sˌaˈuʤj ow dˌefisjˈeɪŋsjæ, ˌeskrˈevæ pˌaɾæ nɔz ˈɐ̃ŋʧyz ʤy xˌezeɾəvˈar.",
+  "oido": "E se você tiver alguma condição de saúde ou deficiência, escreva para nós antes de reservar.",
+  "nota": 1.0,
+  "seg": 5.03
+ },
+ {
+  "escena": "turnos",
+  "texto": "Há programas todos os dias, em três horários: dois pela manhã e um à tarde.",
+  "voz": "Há programas todos os dias, em três horários: dois pela manhã e um à tarde.",
+  "fonemas": "a prˌoɡrˈɐ̃mæs tˈodʊz ʊz ʤˈiæs, ˈeɪŋ trˈes ˌoɾˈaɾjʊs: dˈoɪs pˈelæ mɐ̃ɲˈɐ̃ i ũŋ ˌaː tˈaɾəʤy.",
+  "oido": "Há programas todos os dias em três horários, dois pela manhã e uma tarde.",
+  "nota": 1.0,
+  "seg": 4.09
+ },
+ {
+  "escena": "salidas",
+  "texto": "Se você se hospeda em Bayahíbe, buscamos você somente às segundas e quintas, em um único horário, e o transporte tem um adicional.",
+  "voz": "Se você se hospeda em Bayahíbe, buscamos você somente às segundas e quintas, em um único horário, e o transporte tem um adicional.",
+  "fonemas": "sy vosˌe sy ˌospˈɛdæ ˈeɪŋ bˌaɪaˈiby, bˌuskˈɐ̃mʊz vosˌe sˌomˈeɪŋʧj aːs sˌeɡˈũŋdæz i kˈiŋtæs, ˈeɪŋ ũŋ ˈunikw ˌoɾˈaɾjʊ, i ʊ trˌɐ̃ŋspˈɔɾəʧy teɪŋ ũŋ ˌaʤisˌionˈaʊ.",
+  "oido": "Se você se hospeda em Bayahíbe, buscamos você somente as Segundas e Quintas em um único horário e o transporte tem um adicional.",
+  "nota": 1.0,
+  "seg": 6.93
+ },
+ {
+  "escena": "salidas",
+  "texto": "Prefere ir por conta própria? Também pode. Você vai em qualquer dia e, ao reservar, informamos a que horas chegar.",
+  "voz": "Prefere ir por conta própria? Também pode. Você vai em qualquer dia e, ao reservar, informamos a que horas chegar.",
+  "fonemas": "prˌefˈɛɾi ˈir por kˈoŋtæ prˈɔprjæ? tɐ̃mbˈeɪŋ pˈɔʤy. vosˌe vaɪ ˈeɪŋ kwaʊkˌɛr ʤˈiæ ˈɛ, aʊ xˌezeɾəvˈar, ˌiŋfoɾəmˈɐ̃mʊz a ky ˈɔɾæs ʃeɡˈar.",
+  "oido": "Prefere ir por conta própria? Também pode. Você vai em qualquer dia e ao reservar informamos a que horas chegar.",
+  "nota": 1.0,
+  "seg": 5.95
+ },
+ {
+  "escena": "incluye",
+  "texto": "Estão incluídos o transporte de ida e volta, os 50 minutos de nado com o golfinho, a entrada no aviário, a apresentação de aves e o beijo da foca.",
+  "voz": "Estão incluídos o transporte de ida e volta, os 50 minutos de nado com o golfinho, a entrada no aviário, a apresentação de aves e o beijo da foca.",
+  "fonemas": "estˌɐ̃ʊ̃ ˌiŋkluˈidʊz ʊ trˌɐ̃ŋspˈɔɾəʧy ʤj ˈidæ i vˈɔltæ, ʊs sˌiŋkwˈeɪŋtæ mˌinˈutʊz ʤy nˈadʊ koŋ ʊ ɡˌowfˈiɲʊ, a ˌeɪŋtrˈadæ nʊ ˌaviˈaɾjʊ, a ˌaprezˌeɪŋtasˈɐ̃ʊ̃ ʤj ˈavyz i ʊ bˈeɪʒʊ da fˈɔkæ.",
+  "oido": "Estão incluídos o transporte de ida e volta, os 50 minutos de nado com o golfinho, a entrada no aviário, a apresentação de aves e o beijo da foca.",
+  "nota": 1.0,
+  "seg": 8.1
+ },
+ {
+  "escena": "acomp",
+  "texto": "Alguém do seu grupo só quer assistir? Pode ir como acompanhante. Entra e observa, mas não participa com os golfinhos, nem da apresentação de aves, nem do beijo da foca.",
+  "voz": "Alguém do seu grupo só quer assistir? Pode ir como acompanhante. Entra e observa, mas não participa com os golfinhos, nem da apresentação de aves, nem do beijo da foca.",
+  "fonemas": "aʊɡˈeɪŋ dʊ seʊ ɡrˈupʊ sˈɔ kˈɛɾ ˌasisʧˈir? pˌɔʤj ˈir kˌomʊ ˌakompɐ̃ɲˈɐ̃ŋʧy. ˈeɪŋtræ i ˌobsˈɛɾəvæ, maz nˌɐ̃ʊ̃ pˌaɾəʧisˈipæ koŋ ʊz ɡˌowfˈiɲʊs, nˈeɪŋ da ˌaprezˌeɪŋtasˈɐ̃ʊ̃ ʤj ˈavys, nˈeɪŋ dʊ bˈeɪʒʊ da fˈɔkæ.",
+  "oido": "Alguém do seu grupo só quer assistir, pode ir como acompanhante. Entra e observa, mas não participa com os golfinhos, nem da apresentação de aves, nem do beijo da foca.",
+  "nota": 1.0,
+  "seg": 8.92
+ },
+ {
+  "escena": "llevar",
+  "texto": "Leve roupa de banho, toalha e uma muda de roupa seca. E se usar protetor solar, que seja biodegradável, para cuidar dos golfinhos e do mar.",
+  "voz": "Leve roupa de banho, toalha e uma muda de roupa seca. E se usar protetor solar, que seja biodegradável, para cuidar dos golfinhos e do mar.",
+  "fonemas": "lˈɛvy xˈowpæ ʤy bˈɐ̃ɲʊ, tˌoˈaljæ i ˌumæ mˈudæ ʤy xˈowpæ sˈɛkæ. i sj uzˈar prˌotetˈor solˈar, ky sˈeʒæ bˌiodˌeɡradˈaveʊ, pˌaɾæ kuɪdˈar dʊz ɡˌowfˈiɲʊz i dʊ mˈar.",
+  "oido": "Leve roupa de banho, toalha e uma muda de roupa seca. E se usar protetor solar, que seja biodegradável para cuidar dos golfinhos e do mar.",
+  "nota": 1.0,
+  "seg": 7.4
+ },
+ {
+  "escena": "otros",
+  "texto": "Se alguém do seu grupo não sabe nadar, mede menos de 1 metro ou está grávida de até 6 meses, o ideal é o programa Funtastic.",
+  "voz": "Se alguém do seu grupo não sabe nadar, mede menos de 1 metro ou está grávida de até 6 meses, o ideal é o programa Funtastic.",
+  "fonemas": "sj aʊɡˈeɪŋ dʊ seʊ ɡrˈupʊ nˌɐ̃ʊ̃ sˈaby nadˈar, mˈɛʤy mˈenʊz ʤy ˈũŋ mˈɛtrw ow estˌa ɡrˈavidæ ʤj atˌɛ sˈeɪz mˈezys, u ˌideˈaʊ ɛ ʊ prˌoɡrˈɐ̃mæ fˌɐ̃ŋtˈasʧik.",
+  "oido": "Se alguém do seu grupo não sabe nadar, mede menos de um metro ou está grávida de até seis meses. O ideal é o programa fantástico.",
+  "nota": 0.954,
+  "seg": 6.9
+ },
+ {
+  "escena": "otros",
+  "texto": "E se quiser mais emoção? No Royal Excellence, você nada com dois golfinhos.",
+  "voz": "E se quiser mais emoção? No Royal Excellence, você nada com dois golfinhos.",
+  "fonemas": "i sy kizˈɛr mˈaɪz ˌemosˈɐ̃ʊ̃? nʊ xˈɔɪaʊ ˈɛkseleɪŋs, vosˌe nˈadæ koŋ dˈoɪz ɡˌowfˈiɲʊs.",
+  "oido": "E se quiser mais emoção, no Royal Excellence você nada com dois golfinhos.",
+  "nota": 1.0,
+  "seg": 4.13
+ },
+ {
+  "escena": "otros",
+  "texto": "Você pode combinar os programas em uma só reserva.",
+  "voz": "Você pode combinar os programas em uma só reserva.",
+  "fonemas": "vosˌe pˌɔʤy kˌombinˈaɾ ʊs prˌoɡrˈɐ̃mæz ˈeɪŋ ˌumæ sˈɔ xˌezˈɛɾəvæ.",
+  "oido": "Você pode combinar os programas em uma só reserva.",
+  "nota": 1.0,
+  "seg": 2.86
+ },
+ {
+  "escena": "pago",
+  "texto": "Como você paga? Em dinheiro, no mesmo dia, quando buscamos você ou ao chegar ao parque. Ou on-line, com cartão ou PayPal, na hora de reservar.",
+  "voz": "Como você paga? Em dinheiro, no mesmo dia, quando buscamos você ou ao chegar ao parque. Ou on-line, com cartão ou PayPal, na hora de reservar.",
+  "fonemas": "kˌomʊ vosˌe pˈaɡæ? ˈeɪŋ ʤˌiɲˈeɪɾʊ, nʊ mˈezmʊ ʤˈiæ, kwˈɐ̃ŋdʊ bˌuskˈɐ̃mʊz vosˌe ow aʊ ʃeɡˈaɾ aʊ pˈaɾəky. ow ˈoŋlˈiny, koŋ kaɾətˈɐ̃ʊ̃ ow pˈeɪ pˈaʊ, na ˈɔɾæ ʤy xˌezeɾəvˈar.",
+  "oido": "Como você paga em dinheiro no mesmo dia quando buscamos você ou ao chegar ao parque, ou online com cartão ou PayPal na hora de reservar.",
+  "nota": 1.0,
+  "seg": 7.45
+ },
+ {
+  "escena": "cambio",
+  "texto": "Se o seu horário não estiver disponível, propomos outro. E se não servir para você, devolvemos o seu dinheiro.",
+  "voz": "Se o seu horário não estiver disponível, propomos outro. E se não servir para você, devolvemos o seu dinheiro.",
+  "fonemas": "sj ʊ seʊ ˌoɾˈaɾjʊ nˌɐ̃ʊ̃ ˌesʧivˌɛr ʤˌisponˈiveʊ, prˌopˈomʊz ˈowtrʊ. i sy nˌɐ̃ʊ̃ seɾəvˈir pˌaɾæ vosˈe, dˌevowvˈemʊz ʊ seʊ ʤˌiɲˈeɪɾʊ.",
+  "oido": "Se o seu horário não estiver disponível, propomos outro. E se não servir para você, devolvemos o seu dinheiro.",
+  "nota": 1.0,
+  "seg": 5.64
+ },
+ {
+  "escena": "cambio",
+  "texto": "Se você mudar de planos, também devolvemos, desde que avise com pelo menos 24 horas de antecedência.",
+  "voz": "Se você mudar de planos, também devolvemos, desde que avise com pelo menos 24 horas de antecedência.",
+  "fonemas": "sy vosˌe mudˈar ʤy plˈɐ̃nʊs, tɐ̃mbˈeɪŋ dˌevowvˈemʊs, dˈesʤikj ˌavˈizy koŋ pˈelʊ mˈenʊs vˈiŋʧyikwˈatrw ˈɔɾæz ʤj ˌɐ̃ŋtesedˈeɪŋsjæ.",
+  "oido": "Se você mudar de planos, também devolvemos desde que avise com pelo menos 24 horas de antecedência.",
+  "nota": 1.0,
+  "seg": 5.76
+ },
+ {
+  "escena": "cambio",
+  "texto": "E se precisarmos cancelar por mau tempo, mudamos a data. Se você não puder, devolvemos 100 % do seu dinheiro.",
+  "voz": "E se precisarmos cancelar por mau tempo, mudamos a data. Se você não puder, devolvemos 100 % do seu dinheiro.",
+  "fonemas": "i sy prˌesizˈaɾəmʊs kˌɐ̃ŋselˈar por mˈaʊ tˈeɪmpʊ, mˌudˈɐ̃mʊz a dˈatæ. sy vosˌe nˌɐ̃ʊ̃ pudˈɛr, dˌevowvˈemʊs sˈeɪŋ por sˈeɪŋtʊ dʊ seʊ ʤˌiɲˈeɪɾʊ.",
+  "oido": "E se precisarmos cancelar por mal tempo, mudamos a data. Se você não puder, devolvemos 100% do seu dinheiro.",
+  "nota": 0.988,
+  "seg": 6.27
+ },
+ {
+  "escena": "cierre",
+  "texto": "Reserve em Beditours.com. Nos vemos na água!",
+  "voz": "Reserve em Beditours.com. Nos vemos na água!",
+  "fonemas": "xˌezˈɛɾəvj ˈeɪŋ bˌeʤitˈuɾəs pˈoŋtʊ koŋ. nʊz vˈemʊz na ˈaɡwæ!",
+  "oido": "Reserveembeditours.com, nos vemos na água.",
+  "nota": 1.0,
+  "seg": 2.76
+ }
+]

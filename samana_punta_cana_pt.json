@@ -1,0 +1,236 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "Uma cachoeira, um passeio a cavalo e uma praia dos sonhos, em um só dia?",
+  "voz": "Uma cachoeira, um passeio a cavalo e uma praia dos sonhos, em um só dia?",
+  "fonemas": "ˌumæ kˌaʃoˈeɪɾæ, ũŋ pˌasˈeɪw a kˌavˈalw i ˌumæ prˈaɪæ dʊs sˈoɲʊs, ˈeɪŋ ũŋ sˈɔ ʤˈiæ?",
+  "oido": "Uma cachoeira, um passeio a cavalo e uma praia dos sonhos em um só dia.",
+  "nota": 1.0,
+  "seg": 3.66
+ },
+ {
+  "escena": "gancho",
+  "texto": "Olá! Eu sou o Bedi, o papagaio da Beditours, e vou te contar passo a passo como é o passeio a Samaná, saindo de Punta Cana.",
+  "voz": "Olá! Eu sou o Bedi, o papagaio da Beditours, e vou te contar passo a passo como é o passeio a Samaná, saindo de Punta Cana.",
+  "fonemas": "olˈa! eʊ sow ʊ bˈɛʤi, ʊ pˌapaɡˈaɪʊ da bˌeʤitˈuɾəs, i vow ʧy koŋtˈar pˈasw a pˈasʊ kˌomʊ ɛ ʊ pˌasˈeɪw a sˌæmɐ̃nˈa, sˌaˈiŋdʊ ʤy pˈũŋtæ kˈɐ̃næ.",
+  "oido": "Olá, eu sou Bedi, o Papagaio da Bedituras, e vou te contar passo a passo como eu passeio a Samaná, saindo de Punta Cana.",
+  "nota": 0.978,
+  "seg": 6.25
+ },
+ {
+  "escena": "hotel",
+  "texto": "Primeiro, buscamos você no seu hotel em Punta Cana. Saímos cedo, por volta das seis e meia da manhã. O horário exato depende do hotel.",
+  "voz": "Primeiro, buscamos você no seu hotel em Punta Cana. Saímos cedo, por volta das seis e meia da manhã. O horário exato depende do hotel.",
+  "fonemas": "prˌimˈeɪɾʊ, bˌuskˈɐ̃mʊz vosˌe nʊ seʊ otˈɛʊ ˈeɪŋ pˈũŋtæ kˈɐ̃næ. sˌaˈimʊs sˈedʊ, por vˈɔltæ das sˈeɪz i mˈeɪæ da mɐ̃ɲˈɐ̃. ʊ ˌoɾˈaɾjw ˌezˈatʊ dˌepˈeɪŋʤy dʊ otˈɛʊ.",
+  "oido": "Primeiro, buscamos você no seu hotel em Punta Cana. Saímos cedo por volta da seis e meia da manhã. O horário exato depende do hotel.",
+  "nota": 0.995,
+  "seg": 7.02
+ },
+ {
+  "escena": "camino",
+  "texto": "De lá vamos pela estrada até o cais turístico de Cañitas. É cerca de uma hora e vinte minutos.",
+  "voz": "De lá vamos pela estrada até o cais turístico de Cañitas. É cerca de uma hora e vinte minutos.",
+  "fonemas": "ʤy lˈa vˌɐ̃mʊs pˈelæ ˌestrˈadæ atˌɛ ʊ kˈaɪs tˌuɾˈisʧikʊ ʤy kˌɐ̃ɲˈitæs. ɛ sˈeɾəkæ ʤj ˌumæ ˈɔɾæ i vˈiŋʧy mˌinˈutʊs.",
+  "oido": "De lá vamos pela estrada até o cais turístico de canhitas, é cerca de uma hora e vinte minutos.",
+  "nota": 0.993,
+  "seg": 5.15
+ },
+ {
+  "escena": "camino",
+  "texto": "O transporte de ida e volta está incluído.",
+  "voz": "O transporte de ida e volta está incluído.",
+  "fonemas": "ʊ trˌɐ̃ŋspˈɔɾəʧy ʤj ˈidæ i vˈɔltæ estˌa ˌiŋkluˈidʊ.",
+  "oido": "O transporte de ida e volta está incluído.",
+  "nota": 1.0,
+  "seg": 2.34
+ },
+ {
+  "escena": "desayuno",
+  "texto": "No cais tomamos o café da manhã, antes de embarcar. O café da manhã está incluído.",
+  "voz": "No cais tomamos o café da manhã, antes de embarcar. O café da manhã está incluído.",
+  "fonemas": "nʊ kˈaɪs tˌomˈɐ̃mʊz ʊ kafˈɛ da mɐ̃ɲˈɐ̃, ˈɐ̃ŋʧyz ʤj ˌeɪmbaɾəkˈar. ʊ kafˈɛ da mɐ̃ɲˈɐ̃ estˌa ˌiŋkluˈidʊ.",
+  "oido": "No cais tomamos o café da manhã, antes de embarcar, o café da manhã está incluído.",
+  "nota": 1.0,
+  "seg": 4.4
+ },
+ {
+  "escena": "bahia",
+  "texto": "Depois subimos no barco e cruzamos a baía de Samaná.",
+  "voz": "Depois subimos no barco e cruzamos a baía de Samaná.",
+  "fonemas": "depˈoɪs sˌubˈimʊz nʊ bˈaɾəkw i krˌuzˈɐ̃mʊz a bˌaˈiæ ʤy sˌæmɐ̃nˈa.",
+  "oido": "Depois subimos no barco e cruzamos a Bahia de Samaná.",
+  "nota": 0.988,
+  "seg": 2.93
+ },
+ {
+  "escena": "ballenas",
+  "texto": "Vem entre 15 de janeiro e 30 de março? Então, no caminho, saímos para ver as baleias.",
+  "voz": "Vem entre 15 de janeiro e 30 de março? Então, no caminho, saímos para ver as baleias.",
+  "fonemas": "vˈeɪŋ ˈeɪŋtry kˈiŋzy ʤy ʒˌænˈeɪɾw i trˈiŋtæ ʤy mˈaɾəsʊ? eɪŋtˈɐ̃ʊ̃, nʊ kˌæmˈiɲʊ, sˌaˈimʊs pˌaɾæ vˈeɾ az bˌalˈeɪæs.",
+  "oido": "Vem entre 15 de janeiro e 30 de março, então no caminho saímos para ver as baleias.",
+  "nota": 1.0,
+  "seg": 5.0
+ },
+ {
+  "escena": "ballenas",
+  "texto": "Não há garantia de vê-las. Depende do mar e do comportamento dos animais.",
+  "voz": "Não há garantia de vê-las. Depende do mar e do comportamento dos animais.",
+  "fonemas": "nˌɐ̃ʊ̃ a ɡˌaɾɐ̃ŋʧˈiæ ʤy vˈelæs. dˌepˈeɪŋʤy dʊ mˈaɾ i dʊ kˌompoɾətæmˈeɪŋtʊ dʊz ˌænimˈaɪs.",
+  "oido": "Não a garantia de vê-las depende do mar e do comportamento dos animais.",
+  "nota": 0.991,
+  "seg": 3.87
+ },
+ {
+  "escena": "ballenas",
+  "texto": "No resto do ano, o passeio é igual, mas sem essa observação.",
+  "voz": "No resto do ano, o passeio é igual, mas sem essa observação.",
+  "fonemas": "nʊ xˈɛstʊ dʊ ˈɐ̃nʊ, ʊ pˌasˈeɪw ɛ iɡwˈaʊ, mas sˈeɪŋ ˈɛsæ ˌobseɾəvasˈɐ̃ʊ̃.",
+  "oido": "No resto do ano, o passeio é igual, mas sem essa observação.",
+  "nota": 1.0,
+  "seg": 3.21
+ },
+ {
+  "escena": "safari",
+  "texto": "Ao chegar a Samaná, um caminhão estilo safári espera por nós, para passear pela cidade.",
+  "voz": "Ao chegar a Samaná, um caminhão estilo safári espera por nós, para passear pela cidade.",
+  "fonemas": "aʊ ʃeɡˈaɾ a sˌæmɐ̃nˈa, ũŋ kˌæmiɲˈɐ̃ʊ̃ ˌesʧˈilʊ sˌafˈaɾi ˌespˈɛɾæ por nˈɔs, pˌaɾæ pˌaseˈar pˈelæ sˌidˈaʤy.",
+  "oido": "Ao chegar a samanar, um caminhão estilo safar espera por nós para passear pela cidade.",
+  "nota": 0.986,
+  "seg": 4.64
+ },
+ {
+  "escena": "casitas",
+  "texto": "E visitamos as famosas casinhas coloridas.",
+  "voz": "E visitamos as famosas casinhas coloridas.",
+  "fonemas": "i vˌizitˈɐ̃mʊz as fˌæmˈɔzæs kˌazˈiɲæs kˌoloɾˈidæs.",
+  "oido": "E visitamos as famosas casinhas coloridas.",
+  "nota": 1.0,
+  "seg": 2.53
+ },
+ {
+  "escena": "rancho",
+  "texto": "Depois chegamos ao rancho. De lá você vai à cachoeira a cavalo ou a pé, como preferir.",
+  "voz": "Depois chegamos ao rancho. De lá você vai à cachoeira a cavalo ou a pé, como preferir.",
+  "fonemas": "depˈoɪs ʃˌeɡˈɐ̃mʊz aʊ xˈɐ̃ŋʃʊ. ʤy lˈa vosˌe vaɪ ˌaː kˌaʃoˈeɪɾæ a kˌavˈalw ow a pˈɛ, kˌomʊ prˌefeɾˈir.",
+  "oido": "Depois chegamos ao rancho. De lá você vai a cachoeira cavalo ou a pé, como preferir.",
+  "nota": 0.992,
+  "seg": 4.49
+ },
+ {
+  "escena": "salto",
+  "texto": "E lá está: o Salto El Limón. Aproveitamos a cachoeira durante uns 25 minutos.",
+  "voz": "E lá está: o Salto El Limón. Aproveitamos a cachoeira durante uns 25 minutos.",
+  "fonemas": "i lˈa estˌa: ʊ sˈaʊtw ˈɛʊ limˈɔn. ˌaproveɪtˈɐ̃mʊz a kˌaʃoˈeɪɾæ dˌuɾˈɐ̃ŋʧj ũŋz vˈiŋʧyisˈiŋkʊ mˌinˈutʊs.",
+  "oido": "E lá está o Salto ao Limão. Aproveitamos a cachoeira durante uns 25 minutos.",
+  "nota": 0.951,
+  "seg": 4.6
+ },
+ {
+  "escena": "almuerzo",
+  "texto": "Ao voltar da cachoeira, almoçamos em estilo buffet.",
+  "voz": "Ao voltar da cachoeira, almoçamos em estilo buffet.",
+  "fonemas": "aʊ vowtˈar da kˌaʃoˈeɪɾæ, ˌaʊmosˈɐ̃mʊz ˈeɪŋ ˌesʧˈilʊ bufˈɛʧ.",
+  "oido": "Ao voltar da cachoeira, almoçamos em estilo bufete.",
+  "nota": 0.976,
+  "seg": 3.05
+ },
+ {
+  "escena": "cayo",
+  "texto": "Embarcamos de novo, rumo a Cayo Levantado, conhecido como a Ilha Bacardí.",
+  "voz": "Embarcamos de novo, rumo a Cayo Levantado, conhecido como a Ilha Bacardí.",
+  "fonemas": "ˌeɪmbaɾəkˈɐ̃mʊz ʤy nˈovʊ, xˈumw a kˈaɪʊ lˌevɐ̃ŋtˈadʊ, kˌoɲesˈidʊ kˌomʊ a ˈiljæ bˌakaɾəʤˈi.",
+  "oido": "Embarcamos de novo rumo a Caio Levantado, conhecido como a Ilha Bacardí.",
+  "nota": 0.983,
+  "seg": 3.81
+ },
+ {
+  "escena": "cayo",
+  "texto": "Aqui você aproveita a bela praia e toma um bom banho de mar.",
+  "voz": "Aqui você aproveita a bela praia e toma um bom banho de mar.",
+  "fonemas": "akˈi vosˌe ˌaprovˈeɪtæ a bˈɛlæ prˈaɪæ i tˈomæ ũŋ bˈoŋ bˈɐ̃ɲʊ ʤy mˈar.",
+  "oido": "Aqui você aproveita a bela praia e toma um bom banho de mar.",
+  "nota": 1.0,
+  "seg": 3.11
+ },
+ {
+  "escena": "retorno",
+  "texto": "Depois, o barco nos leva de volta ao cais de Cañitas.",
+  "voz": "Depois, o barco nos leva de volta ao cais de Cañitas.",
+  "fonemas": "depˈoɪs, ʊ bˈaɾəkʊ nʊz lˈɛvæ ʤy vˈɔltæ aʊ kˈaɪz ʤy kˌɐ̃ɲˈitæs.",
+  "oido": "Depois, o barco nos leva de volta ao cais de canhitas.",
+  "nota": 0.988,
+  "seg": 3.11
+ },
+ {
+  "escena": "retorno",
+  "texto": "E de lá levamos você ao hotel. Normalmente chegamos entre as seis e meia e as sete e meia da noite.",
+  "voz": "E de lá levamos você ao hotel. Normalmente chegamos entre as seis e meia e as sete e meia da noite.",
+  "fonemas": "i ʤy lˈa lˌevˈɐ̃mʊz vosˌe aʊ otˈɛʊ. nˌoɾəmaʊmˈeɪŋʧy ʃˌeɡˈɐ̃mʊz ˈeɪŋtri as sˈeɪz i mˈeɪæ i as sˈɛʧj i mˈeɪæ da nˈoɪʧy.",
+  "oido": "E de lá levamos você ao hotel. Normalmente chegamos entre as 6 e 6 e as 7 e meia da noite.",
+  "nota": 0.897,
+  "seg": 5.22
+ },
+ {
+  "escena": "incluye",
+  "texto": "Estão incluídos o transporte de ida e volta, o café da manhã, o passeio de barco, o caminhão safári, o cavalo até a cachoeira e o almoço buffet.",
+  "voz": "Estão incluídos o transporte de ida e volta, o café da manhã, o passeio de barco, o caminhão safári, o cavalo até a cachoeira e o almoço buffet.",
+  "fonemas": "estˌɐ̃ʊ̃ ˌiŋkluˈidʊz ʊ trˌɐ̃ŋspˈɔɾəʧy ʤj ˈidæ i vˈɔltæ, ʊ kafˈɛ da mɐ̃ɲˈɐ̃, ʊ pˌasˈeɪʊ ʤy bˈaɾəkʊ, ʊ kˌæmiɲˈɐ̃ʊ̃ sˌafˈaɾi, ʊ kˌavˈalw atˌɛ a kˌaʃoˈeɪɾæ i u ˌaʊmˈosʊ bufˈɛʧ.",
+  "oido": "Estão incluídos o transporte de ida e volta, o café da manhã, o passeio de barco, o caminhão safari, o cavalo até a cachoeira e o almoço bufete.",
+  "nota": 0.991,
+  "seg": 7.67
+ },
+ {
+  "escena": "llevar",
+  "texto": "Leve roupa de banho, toalha, protetor solar, calçado confortável e uma muda de roupa. E um pouco de dinheiro, caso queira comprar uma lembrancinha.",
+  "voz": "Leve roupa de banho, toalha, protetor solar, calçado confortável e uma muda de roupa. E um pouco de dinheiro, caso queira comprar uma lembrancinha.",
+  "fonemas": "lˈɛvy xˈowpæ ʤy bˈɐ̃ɲʊ, tˌoˈaljæ, prˌotetˈor solˈar, kˌaʊsˈadʊ kˌoŋfoɾətˈaveʊ i ˌumæ mˈudæ ʤy xˈowpæ. i ũŋ pˈowkʊ ʤy ʤˌiɲˈeɪɾʊ, kˈazʊ kˈeɪɾæ komprˈaɾ ˌumæ lˌeɪmbrɐ̃ŋsˈiɲæ.",
+  "oido": "Leve roupa de banho, toalha, protetor solar, calçado confortável e uma muda de roupa. E um pouco de dinheiro caso queira comprar uma lembrancinha.",
+  "nota": 1.0,
+  "seg": 7.81
+ },
+ {
+  "escena": "pago",
+  "texto": "Como você paga? Em dinheiro, no mesmo dia, quando buscamos você. Ou on-line, com cartão ou PayPal, na hora de reservar.",
+  "voz": "Como você paga? Em dinheiro, no mesmo dia, quando buscamos você. Ou on-line, com cartão ou PayPal, na hora de reservar.",
+  "fonemas": "kˌomʊ vosˌe pˈaɡæ? ˈeɪŋ ʤˌiɲˈeɪɾʊ, nʊ mˈezmʊ ʤˈiæ, kwˈɐ̃ŋdʊ bˌuskˈɐ̃mʊz vosˈe. ow ˈoŋlˈiny, koŋ kaɾətˈɐ̃ʊ̃ ow pˈeɪ pˈaʊ, na ˈɔɾæ ʤy xˌezeɾəvˈar.",
+  "oido": "Como você paga em dinheiro no mesmo dia quando buscamos você ou online com cartão ou paypal na hora de reservar.",
+  "nota": 1.0,
+  "seg": 6.38
+ },
+ {
+  "escena": "cambio",
+  "texto": "Se você mudar de planos, devolvemos o seu dinheiro, desde que avise com pelo menos 24 horas de antecedência.",
+  "voz": "Se você mudar de planos, devolvemos o seu dinheiro, desde que avise com pelo menos 24 horas de antecedência.",
+  "fonemas": "sy vosˌe mudˈar ʤy plˈɐ̃nʊs, dˌevowvˈemʊz ʊ seʊ ʤˌiɲˈeɪɾʊ, dˈesʤikj ˌavˈizy koŋ pˈelʊ mˈenʊs vˈiŋʧyikwˈatrw ˈɔɾæz ʤj ˌɐ̃ŋtesedˈeɪŋsjæ.",
+  "oido": "Se você mudar de planos, devolvemos o seu dinheiro desde que avise com pelo menos 24 horas de antecedência.",
+  "nota": 1.0,
+  "seg": 6.11
+ },
+ {
+  "escena": "cambio",
+  "texto": "Se precisarmos cancelar por mau tempo, mudamos a data. E se você não puder, devolvemos 100 % do seu dinheiro.",
+  "voz": "Se precisarmos cancelar por mau tempo, mudamos a data. E se você não puder, devolvemos 100 % do seu dinheiro.",
+  "fonemas": "sy prˌesizˈaɾəmʊs kˌɐ̃ŋselˈar por mˈaʊ tˈeɪmpʊ, mˌudˈɐ̃mʊz a dˈatæ. i sy vosˌe nˌɐ̃ʊ̃ pudˈɛr, dˌevowvˈemʊs sˈeɪŋ por sˈeɪŋtʊ dʊ seʊ ʤˌiɲˈeɪɾʊ.",
+  "oido": "Se precisarmos cancelar por mal tempo, mudamos a data. E se você não puder, devolvemos 100% do seu dinheiro.",
+  "nota": 0.988,
+  "seg": 6.34
+ },
+ {
+  "escena": "cambio",
+  "texto": "E algo muito importante, se você estiver grávida: com a gravidez muito avançada, não é permitido participar, por segurança. Você e o seu bebê vêm em primeiro lugar.",
+  "voz": "E algo muito importante, se você estiver grávida: com a gravidez muito avançada, não é permitido participar, por segurança. Você e o seu bebê vêm em primeiro lugar.",
+  "fonemas": "i ˈaʊɡʊ mwˈiŋtw ˌimpoɾətˈɐ̃ŋʧy, sy vosˌe ˌesʧivˌɛr ɡrˈavidæ: koŋ a ɡrˌavidˈez mwˈiŋtw ˌavɐ̃ŋsˈadæ, nˌɐ̃ʊ̃ ɛ pˌeɾəmiʧˈidʊ pˌaɾəʧisipˈar, por sˌeɡuɾˈɐ̃ŋsæ. vosˌe i ʊ seʊ bebˈe vˈeɪŋ ˈeɪŋ prˌimˈeɪɾʊ luɡˈar.",
+  "oido": "E algo muito importante se você estiver grávida. Com a gravidez muito avançada, não é permitido participar por segurança. Você e o seu bebê vem em primeiro lugar.",
+  "nota": 1.0,
+  "seg": 8.54
+ },
+ {
+  "escena": "cierre",
+  "texto": "Saímos de segunda a sábado. Reserve em Beditours.com. Te espero em Samaná!",
+  "voz": "Saímos de segunda a sábado. Reserve em Beditours.com. Te espero em Samaná!",
+  "fonemas": "sˌaˈimʊz ʤy sˌeɡˈũŋdæ a sˈabædʊ. xˌezˈɛɾəvj ˈeɪŋ bˌeʤitˈuɾəs pˈoŋtʊ koŋ. ʧj ˌespˈɛɾw ˈeɪŋ sˌæmɐ̃nˈa!",
+  "oido": "Saímos de segunda a sábado, reserveem Beditours.com. Te espero em Samaná.",
+  "nota": 1.0,
+  "seg": 4.29
+ }
+]

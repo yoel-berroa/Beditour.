@@ -1,0 +1,263 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "Want to see four beaches on Saona Island in a single day?",
+  "voz": "Want to see four beaches on Saona Island in a single day?",
+  "fonemas": "wˈɔnt tə sˈi fˈoɹ bˈiʧz ˌɔn sˈɑˈOnə ˈIlənd ɪn ə sˈɪŋɡəl dˈA?",
+  "oido": "Want to see four beaches on Saona Island in a single day?",
+  "nota": 1.0,
+  "seg": 2.99
+ },
+ {
+  "escena": "gancho",
+  "texto": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through Saona Island VIP step by step, leaving from Punta Cana.",
+  "voz": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through Saona Island VIP step by step, leaving from Punta Cana.",
+  "fonemas": "hˈI! Im bˈɛdi, ðə bˈɛditˈʊɹz pˈæɹət, ænd Il wˈɔk ju θɹu sˈɑˈOnə ˈIlənd vˌiˌIpˈi stˈɛp bI stˈɛp, lˈivɪŋ fɹʌm pˈʌntə kˈɑnə.",
+  "oido": "Hi, I'm Bedi, the Beditours parrot, and I'll walk you through Saona Island VIP step-by-step, leaving from Punta Cana.",
+  "nota": 1.0,
+  "seg": 6.96
+ },
+ {
+  "escena": "hotel",
+  "texto": "First, we pick you up at your hotel in Punta Cana. The exact time varies by hotel, and we tell you after you book.",
+  "voz": "First, we pick you up at your hotel in Punta Cana. The exact time varies by hotel, and we tell you after you book.",
+  "fonemas": "fˈɜɹst, wi pˈɪk ju ˌʌp æt jʊɹ hOtˈɛl ɪn pˈʌntə kˈɑnə. ðɪ ɛɡzˈækt tˈIm vˈɛɹiz bI hOtˈɛl, ænd wi tˈɛl ju ˈæftəɹ ju bˈʊk.",
+  "oido": "First, we pick you up at your hotel in Punta Cana. The exact time varies by hotel, and we tell you after you book.",
+  "nota": 1.0,
+  "seg": 6.68
+ },
+ {
+  "escena": "camino",
+  "texto": "From there, we drive to Bayahíbe. It takes about one hour.",
+  "voz": "From there, we drive to Bayahíbe. It takes about one hour.",
+  "fonemas": "fɹʌm ðˈɛɹ, wi dɹˈIv tə bˈɑjˈɑˈibA. ɪt tˈAks əbˌWt wˈʌn ˈWəɹ.",
+  "oido": "From there we drive to Bayahíbe. It takes about one hour.",
+  "nota": 1.0,
+  "seg": 3.19
+ },
+ {
+  "escena": "camino",
+  "texto": "Round-trip transport is included, so you just sit back and enjoy the ride.",
+  "voz": "Round-trip transport is included, so you just sit back and enjoy the ride.",
+  "fonemas": "ɹˈWndtɹˈɪp tɹˈænspoɹt ɪz ɪŋklˈudd, sˌO ju ʤˈʌst sˈɪt bˈæk ænd ɛnʤˈY ðə ɹˈId.",
+  "oido": "Round trip transport is included, so you just sit back and enjoy the ride.",
+  "nota": 1.0,
+  "seg": 3.85
+ },
+ {
+  "escena": "embarque",
+  "texto": "In Bayahíbe, we get on board, and we set sail to Saona Island.",
+  "voz": "In Bayahíbe, we get on board, and we set sail to Saona Island.",
+  "fonemas": "ɪn bˈɑjˈɑˈibA, wi ɡɛt ˌɔn bˈoɹd, ænd wi sˈɛt sˈAl tə sˈɑˈOnə ˈIlənd.",
+  "oido": "In Bayahíbe, we get on board and we set sail to Saona Island.",
+  "nota": 1.0,
+  "seg": 3.67
+ },
+ {
+  "escena": "snorkel",
+  "texto": "The first stop is Catuano. Here you get into the water to snorkel and explore.",
+  "voz": "The first stop is Catuano. Here you get into the water to snorkel and explore.",
+  "fonemas": "ðə fˈɜɹst stˈɑp ɪz kˈɑtˈuˈɑnO. hˈɪɹ ju ɡɛt ˌɪntʊ ðə wˈɔTəɹ tə snˈoɹkəl ænd ɛksplˈoɹ.",
+  "oido": "The first stop is Catuano, here you get into the water to snorkel and explore.",
+  "nota": 1.0,
+  "seg": 4.39
+ },
+ {
+  "escena": "canto",
+  "texto": "Then we continue to Canto de la Playa.",
+  "voz": "Then we continue to Canto de la Playa.",
+  "fonemas": "ðˈɛn wi kəntˈɪnju tə kˈæntO də lˌæ plˈIə.",
+  "oido": "Then, we continue to Canto de La Playa.",
+  "nota": 1.0,
+  "seg": 2.22
+ },
+ {
+  "escena": "canto",
+  "texto": "A beach with white sand, crystal-clear water and palm trees.",
+  "voz": "A beach with white sand, crystal-clear water and palm trees.",
+  "fonemas": "ə bˈiʧ wɪð wˈIt sˈænd, kɹˈɪstəlklˈɪɹ wˈɔTəɹ ænd pˈɑm tɹˈiz.",
+  "oido": "A beach with white sand, crystal clear water and palm trees.",
+  "nota": 1.0,
+  "seg": 3.24
+ },
+ {
+  "escena": "mano",
+  "texto": "Next we arrive at Mano Juan, the village on the island.",
+  "voz": "Next we arrive at Mah-no Wahn, the village on the island.",
+  "fonemas": "nˈɛkst wi əɹɹˈIv æt mˈɑnˈO wˈɑn, ðə vˈɪlɪʤ ɔnðɪ ˈIlənd.",
+  "oido": "Next we arrive at Mano Wan, the village on the island.",
+  "nota": 0.977,
+  "seg": 3.03
+ },
+ {
+  "escena": "mano",
+  "texto": "You walk along its sandy streets, with their colorful houses.",
+  "voz": "You walk along its sandy streets, with their colorful houses.",
+  "fonemas": "ju wˈɔk əlˈɔŋ ɪts sˈændi stɹˈits, wɪð ðɛɹ kˈʌləɹfəl hˈWzz.",
+  "oido": "You walk along at Sandy Streets with their colorful house.",
+  "nota": 0.959,
+  "seg": 2.94
+ },
+ {
+  "escena": "mano",
+  "texto": "And you visit the turtle sanctuary, where they tell you how they protect them.",
+  "voz": "And you visit the turtle sanctuary, where they tell you how they protect them.",
+  "fonemas": "ænd ju vˈɪzɪt ðə tˈɜɹTəl sˈæŋktjuˌɛɹi, wˌɛɹ ðA tˈɛl ju hˌW ðA pɹətˈɛkt ðˌɛm.",
+  "oido": "And you visit the Turtle Sanctuary, where they tell you how they protect them.",
+  "nota": 1.0,
+  "seg": 3.5
+ },
+ {
+  "escena": "comida",
+  "texto": "In Mano Juan we also have lunch, with Dominican food: rice, locrio, moro, beans, fish, pasta and fried plantains. There are options for vegetarians.",
+  "voz": "In Mah-no Wahn we also have lunch, with Dominican food: rice, locrio, moro, beans, fish, pasta and fried plantains. There are options for vegetarians.",
+  "fonemas": "ɪn mˈɑnˈO wˈɑn wi ˈɔlsO hæv lˈʌnʧ, wɪð dəmˈɪnɪkən fˈud: ɹˈIs, lˈɑkɹɪˌO, mˈɔɹO, bˈinz, fˈɪʃ, pˈɑstə ænd fɹˈId plˈæntAnz. ðɛɹˌɑɹ ˈɑpʃənz fɔɹ vˌɛʤɪtˈɛɹiənz.",
+  "oido": "In Mano Juan we also have lunch with Dominican food, rice, lacreo, moro, beans, fish, pasta and fried plantains. There are options for vegetarians.",
+  "nota": 0.983,
+  "seg": 9.44
+ },
+ {
+  "escena": "bebidas",
+  "texto": "And the drinks are unlimited: water, soft drinks, beer, mamajuana, Cuba libre, margarita and fruit cocktails. Alcohol is only for ages 18 and over.",
+  "voz": "And the drinks are unlimited: water, soft drinks, beer, mamajuana, Cuba libre, margarita and fruit cocktails. Alcohol is only for ages 18 and over.",
+  "fonemas": "ænd ðə dɹˈɪŋks ɑɹ ʌnlˈɪmɪTd: wˈɔTəɹ, sˈɔft dɹˈɪŋks, bˈɪɹ, mˌæməwˈɑnə, kjˈubə libɹə, mˌɑɹɡəɹɹˈiTə ænd fɹˈut kˈɑktAlz. ˈælkəhˌɑl ɪz ˈOnli fɔɹ ˈAʤz ˈAtin ænd ˈOvəɹ.",
+  "oido": "And the drinks are unlimited. Water, soft drinks, beer, Mamawana, Cuba Libra, margarita, and fruit cocktails. Alcohol is only for ages 18 and over.",
+  "nota": 0.978,
+  "seg": 9.55
+ },
+ {
+  "escena": "toro",
+  "texto": "From there we go on to Playa El Toro, to enjoy the sand and swim in the sea.",
+  "voz": "From there we go on to Playa El Toro, to enjoy the sand and swim in the sea.",
+  "fonemas": "fɹʌm ðɛɹ wi ɡˌO ˌɔn tə plˈIəɹ ˌɛl tˈoɹO, tʊ ɛnʤˈY ðə sˈænd ænd swˈɪm ɪnðə sˈi.",
+  "oido": "From there we go on to Playa El Toro to enjoy the sand and swim in the sea.",
+  "nota": 1.0,
+  "seg": 4.05
+ },
+ {
+  "escena": "abanico",
+  "texto": "The next one is Playa Abanico, full of palm trees.",
+  "voz": "The next one is Playa Ah-bah-neeko, full of palm trees.",
+  "fonemas": "ðə nˈɛkst wˈʌn ɪz plˈIəɹ ˈɑbˈɑnˈikO, fˈʊl ʌv pˈɑm tɹˈiz.",
+  "oido": "The next one is Plyer Abanico, full of palm trees.",
+  "nota": 0.949,
+  "seg": 2.89
+ },
+ {
+  "escena": "manglar",
+  "texto": "We sail along the Catuano Channel, and see its mangroves.",
+  "voz": "We sail along the Catuano Channel, and see its mangroves.",
+  "fonemas": "wi sˈAl əlˈɔŋ ðə kˈɑtˈuˈɑnO ʧˈænəl, ænd sˈi ɪts mˈæŋɡɹOvz.",
+  "oido": "We sail along the Katuano Channel and see its mangroves.",
+  "nota": 0.978,
+  "seg": 3.17
+ },
+ {
+  "escena": "piscina",
+  "texto": "And the last swim of the day is in the natural pool.",
+  "voz": "And the last swim of the day is in the natural pool.",
+  "fonemas": "ænd ðə lˈæst swˈɪm ʌvðə dˈA ɪz ɪnðə nˈæʧəɹɹəl pˈul.",
+  "oido": "And the last swim of the day is in the natural pool.",
+  "nota": 1.0,
+  "seg": 2.51
+ },
+ {
+  "escena": "piscina",
+  "texto": "It is an area of shallow, crystal-clear water, right out in the sea.",
+  "voz": "It is an area of shallow, crystal-clear water, right out in the sea.",
+  "fonemas": "ɪT ɪz ən ˈɛɹiə ʌv ʃˈælO, kɹˈɪstəlklˈɪɹ wˈɔTəɹ, ɹˈIt ˈWt ɪnðə sˈi.",
+  "oido": "It is an area of shallow, crystal clear water, right out in the sea.",
+  "nota": 1.0,
+  "seg": 3.6
+ },
+ {
+  "escena": "llegada",
+  "texto": "At the end, we sail back to Bayahíbe.",
+  "voz": "At the end, we sail back to Bayahíbe.",
+  "fonemas": "æt ðɪ ˈɛnd, wi sˈAl bˈæk tə bˈɑjˈɑˈibA.",
+  "oido": "At the end, we sail back to Bayahíbe.",
+  "nota": 1.0,
+  "seg": 2.0
+ },
+ {
+  "escena": "llegada",
+  "texto": "And from there we take you to your hotel. It is about one more hour.",
+  "voz": "And from there we take you to your hotel. It is about one more hour.",
+  "fonemas": "ænd fɹʌm ðɛɹ wi tˈAk ju tə jʊɹ hOtˈɛl. ɪT ɪz əbˌWt wˈʌn mˈoɹ ˈWəɹ.",
+  "oido": "And from there, we take you to your hotel. It is about one more hour.",
+  "nota": 1.0,
+  "seg": 3.6
+ },
+ {
+  "escena": "ruta",
+  "texto": "Keep in mind that the route and the stops may vary, depending on sea conditions.",
+  "voz": "Keep in mind that the route and the stops may vary, depending on sea conditions.",
+  "fonemas": "kˈip ɪn mˈInd ðætðə ɹˈWt ænd ðə stˈɑps mˈA vˈɛɹi, dpˈɛndɪŋ ˌɔn sˈi kəndˈɪʃənz.",
+  "oido": "Keep in mind that the route and the stops may vary, tending on sea conditions.",
+  "nota": 0.968,
+  "seg": 4.09
+ },
+ {
+  "escena": "incluye",
+  "texto": "Round-trip transport, the boat ride, snorkeling in Catuano, the four beaches, Mano Juan and the turtle sanctuary, the mangroves, the natural pool, lunch and drinks are all included.",
+  "voz": "Round-trip transport, the boat ride, snorkeling in Catuano, the four beaches, Mah-no Wahn and the turtle sanctuary, the mangroves, the natural pool, lunch and drinks are all included.",
+  "fonemas": "ɹˈWndtɹˈɪp tɹˈænspoɹt, ðə bˈOt ɹˈId, snˈoɹkəlɪŋ ɪn kˈɑtˈuˈɑnO, ðə fˈoɹ bˈiʧz, mˈɑnˈO wˈɑn ænd ðə tˈɜɹTəl sˈæŋktjuˌɛɹi, ðə mˈæŋɡɹOvz, ðə nˈæʧəɹɹəl pˈul, lˈʌnʧ ænd dɹˈɪŋks ɑɹ ˈɔl ɪŋklˈudd.",
+  "oido": "Round trip transport, the boat ride, snorkeling in Catuano, the four beaches, Mano Juan and the Turtle Sanctuary, the mangroves, the natural pool, lunch and drinks are all included.",
+  "nota": 1.0,
+  "seg": 10.39
+ },
+ {
+  "escena": "llevar",
+  "texto": "Bring a swimsuit, a towel, sunscreen, water shoes and a change of clothes. And some cash, in case you want to buy a souvenir.",
+  "voz": "Bring a swimsuit, a towel, sunscreen, water shoes and a change of clothes. And some cash, in case you want to buy a souvenir.",
+  "fonemas": "bɹˈɪŋ ə swˈɪmsut, ə tˈWəl, sˈʌnskɹin, wˈɔTəɹ ʃˈuz ænd ə ʧˈAnʤ ʌv klˈOðz. ænd sˌʌm kˈæʃ, ɪn kˈAs ju wˈɔnt tə bˈI ə sˌuvənˈɪɹ.",
+  "oido": "Bring a swimsuit, a towel, sunscreen, water shoes, and a change of clothes, and some cash in case you want to buy a souvenir.",
+  "nota": 1.0,
+  "seg": 7.05
+ },
+ {
+  "escena": "pago",
+  "texto": "How do you pay? In cash, on the same day, when we pick you up. Or online, by card or PayPal, when you book.",
+  "voz": "How do you pay? In cash, on the same day, when we pick you up. Or online, by card or PayPal, when you book.",
+  "fonemas": "hˌW dˈu ju pˈA? ɪn kˈæʃ, ɔnðə sˈAm dˈA, wˌɛn wi pˈɪk ju ˈʌp. ɔɹ ˈɑnlIn, bI kˈɑɹd ɔɹ pˈA pˈæl, wˌɛn ju bˈʊk.",
+  "oido": "How do you pay in cash on the same day when we pick you up? Or online by card or PayPal when you book?",
+  "nota": 1.0,
+  "seg": 5.79
+ },
+ {
+  "escena": "saber",
+  "texto": "If your plans change, you get your money back, as long as you let us know at least 24 hours before.",
+  "voz": "If your plans change, you get your money back, as long as you let us know at least 24 hours before.",
+  "fonemas": "ɪf jʊɹ plˈænz ʧˈAnʤ, ju ɡɛt jʊɹ mˈʌni bˈæk, æz lˈɔŋ æz ju lˈɛt ˌʌs nˈO æt lˈist twˈɛnti fˈoɹ ˈWəɹz bfˈoɹ.",
+  "oido": "If your plans change, you get your money back, as long as you let us know at least 24 hours before.",
+  "nota": 1.0,
+  "seg": 5.51
+ },
+ {
+  "escena": "saber",
+  "texto": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "voz": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "fonemas": "ɪf wi hæv tə kˈænsəl bɪkˈʌz ʌv bˈæd wˈɛðəɹ, wi ʧˈAnʤ ðə dˈAt. ænd ɪf ju kˈænt mˈAk ɪt, ju ɡɛt wˈʌnhˈʌndɹɪd pəɹsˈɛnt ʌv jʊɹ mˈʌni bˈæk.",
+  "oido": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "nota": 1.0,
+  "seg": 7.17
+ },
+ {
+  "escena": "saber",
+  "texto": "And something very important, if you are pregnant: in late pregnancy, you cannot take part, for safety reasons. You and your baby come first.",
+  "voz": "And something very important, if you are pregnant: in late pregnancy, you cannot take part, for safety reasons. You and your baby come first.",
+  "fonemas": "ænd sˈʌmθɪŋ vˈɛɹi ɪmpˈoɹtənt, ɪf ju ɑɹ pɹˈɛɡnənt: ɪn lˈAt pɹˈɛɡnənsi, ju kænˈɑt tˈAk pˈɑɹt, fɔɹ sˈAfti ɹˈizənz. ju ænd jʊɹ bˈAbi kˈʌm fˈɜɹst.",
+  "oido": "And something very important if you are pregnant, in late pregnancy, you cannot take part for safety reasons. You and your baby come first.",
+  "nota": 1.0,
+  "seg": 7.81
+ },
+ {
+  "escena": "cierre",
+  "texto": "We go every day. Book at Beditours.com. See you on Saona!",
+  "voz": "We go every day. Book at Beditours.com. See you on Saona!",
+  "fonemas": "wi ɡˌO ˈɛvɹi dˈA. bˈʊk æt bˈɛditˈʊɹz dˈɑt kˈɑm. sˈi ju ˌɔn sˈɑˈOnə!",
+  "oido": "We go every day. Book at beditours.com. See you on Saona.",
+  "nota": 1.0,
+  "seg": 3.65
+ }
+]

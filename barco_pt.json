@@ -1,0 +1,254 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "Já imaginou um barco só para o seu grupo, e uma ilha do Caribe no seu ritmo?",
+  "voz": "Já imaginou um barco só para o seu grupo, e uma ilha do Caribe no seu ritmo?",
+  "fonemas": "ʒˈa ˌimaʒinˈow ũŋ bˈaɾəkʊ sˈɔ pˌaɾæ ʊ seʊ ɡrˈupʊ, i ˌumæ ˈiljæ dʊ kˌaɾˈiby nʊ seʊ xˈitmʊ?",
+  "oido": "Já imaginou um barco só para o seu grupo e uma ilha do Caribe no seu ritmo.",
+  "nota": 1.0,
+  "seg": 3.87
+ },
+ {
+  "escena": "gancho",
+  "texto": "Olá! Eu sou o Bedi, o papagaio da Beditours, e vou te contar passo a passo como é o barco privado da Beditours.",
+  "voz": "Olá! Eu sou o Bedi, o papagaio da Beditours, e vou te contar passo a passo como é o barco privado da Beditours.",
+  "fonemas": "olˈa! eʊ sow ʊ bˈɛʤi, ʊ pˌapaɡˈaɪʊ da bˌeʤitˈuɾəs, i vow ʧy koŋtˈar pˈasw a pˈasʊ kˌomʊ ɛ ʊ bˈaɾəkʊ prˌivˈadʊ da bˌeʤitˈuɾəs.",
+  "oido": "Olá, eu sou Bedi, o Papagaio da Bedituras, e vou te contar passo a passo como eu barco privado da Bedituras.",
+  "nota": 0.97,
+  "seg": 5.94
+ },
+ {
+  "escena": "elige",
+  "texto": "Primeiro, você escolhe para qual ilha quer ir: a Ilha Saona ou a Ilha Catalina.",
+  "voz": "Primeiro, você escolhe para qual ilha quer ir: a Ilha Saona ou a Ilha Catalina.",
+  "fonemas": "prˌimˈeɪɾʊ, vosˌe ˌeskˈɔljy pˌaɾæ kwˈaʊ ˈiljæ kˈɛɾ ˈir: a ˈiljæ sˌaˈonæ ow a ˈiljæ kˌatalˈinæ.",
+  "oido": "Primeiro, você escolhe para qual ilha quer ir, a Ilha Saona ou a Ilha Catalina.",
+  "nota": 1.0,
+  "seg": 4.32
+ },
+ {
+  "escena": "hotel",
+  "texto": "No dia do passeio, buscamos você no hotel, com transporte privado, só para o seu grupo.",
+  "voz": "No dia do passeio, buscamos você no hotel, com transporte privado, só para o seu grupo.",
+  "fonemas": "nʊ ʤˈiæ dʊ pˌasˈeɪʊ, bˌuskˈɐ̃mʊz vosˌe nʊ otˈɛʊ, koŋ trˌɐ̃ŋspˈɔɾəʧy prˌivˈadʊ, sˈɔ pˌaɾæ ʊ seʊ ɡrˈupʊ.",
+  "oido": "No dia do passeio, buscamos você no hotel, com transporte privado, só para o seu grupo.",
+  "nota": 1.0,
+  "seg": 4.43
+ },
+ {
+  "escena": "camino",
+  "texto": "E levamos você até Bayahíbe, onde embarcamos. Saindo de Punta Cana, leva cerca de uma hora.",
+  "voz": "E levamos você até Bayahíbe, onde embarcamos. Saindo de Punta Cana, leva cerca de uma hora.",
+  "fonemas": "i lˌevˈɐ̃mʊz vosˌe atˌɛ bˌaɪaˈiby, ˌoŋʤj ˌeɪmbaɾəkˈɐ̃mʊs. sˌaˈiŋdʊ ʤy pˈũŋtæ kˈɐ̃næ, lˈɛvæ sˈeɾəkæ ʤj ˌumæ ˈɔɾæ.",
+  "oido": "E levamos você até Bayahíbe onde embarcamos, saindo de Punta Cana leva cerca de uma hora.",
+  "nota": 1.0,
+  "seg": 4.92
+ },
+ {
+  "escena": "embarque",
+  "texto": "Em Bayahíbe o barco espera por vocês, com dois andares, áreas de sol e áreas de sombra.",
+  "voz": "Em Bayahíbe o barco espera por vocês, com dois andares, áreas de sol e áreas de sombra.",
+  "fonemas": "ˈeɪŋ bˌaɪaˈibj ʊ bˈaɾəkw ˌespˈɛɾæ por vosˈes, koŋ dˈoɪz ˌɐ̃ŋdˈaɾys, ˈaɾeæz ʤy sˈɔl i ˈaɾeæz ʤy sˈombræ.",
+  "oido": "Em Bayahíbe, o barco espera por vocês, com dois andares, áreas de sol e áreas de sombra.",
+  "nota": 1.0,
+  "seg": 4.75
+ },
+ {
+  "escena": "isla",
+  "texto": "Escolheram a Ilha Saona? Navegamos até as suas praias de areia branca.",
+  "voz": "Escolheram a Ilha Saona? Navegamos até as suas praias de areia branca.",
+  "fonemas": "ˌeskoljˈeɾɐ̃ʊ̃ a ˈiljæ sˌaˈonæ? nˌaveɡˈɐ̃mʊz atˌɛ as sˌuæs prˈaɪæz ʤj ˌaɾˈeɪæ brˈɐ̃ŋkæ.",
+  "oido": "Escolheram a ilha Saona, navegamos até as suas praias de areia branca.",
+  "nota": 1.0,
+  "seg": 3.82
+ },
+ {
+  "escena": "isla",
+  "texto": "Na Ilha Saona, também fazemos uma parada na piscina natural.",
+  "voz": "Na Ilha Saona, também fazemos uma parada na piscina natural.",
+  "fonemas": "na ˈiljæ sˌaˈonæ, tɐ̃mbˈeɪŋ fazˌemʊz ˌumæ pˌaɾˈadæ na pˌisˈinæ nˌatuɾˈaʊ.",
+  "oido": "Na Ilha Saona, também fazemos uma parada na piscina natural.",
+  "nota": 1.0,
+  "seg": 3.33
+ },
+ {
+  "escena": "isla",
+  "texto": "E o snorkel, que está incluído, é feito em Catuano.",
+  "voz": "E o snorkel, que está incluído, é feito em Catuano.",
+  "fonemas": "i u ˌeznˈɔɾəkɛʊ, ky estˌa ˌiŋkluˈidʊ, ɛ fˈeɪtw ˈeɪŋ kˌatuˈɐ̃nʊ.",
+  "oido": "E o snorkel, que está incluído, é feito em Catuano.",
+  "nota": 1.0,
+  "seg": 2.75
+ },
+ {
+  "escena": "isla",
+  "texto": "Ou preferem a Ilha Catalina? Então vamos para lá.",
+  "voz": "Ou preferem a Ilha Catalina? Então vamos para lá.",
+  "fonemas": "ow prˌefˈɛɾeɪŋ a ˈiljæ kˌatalˈinæ? eɪŋtˈɐ̃ʊ̃ vˌɐ̃mʊs pˌaɾæ lˈa.",
+  "oido": "Ou preferem a Ilha Catalina, então vamos para lá.",
+  "nota": 1.0,
+  "seg": 2.85
+ },
+ {
+  "escena": "isla",
+  "texto": "Na Ilha Catalina, o snorkel, também incluído, é feito nos recifes de coral.",
+  "voz": "Na Ilha Catalina, o snorkel, também incluído, é feito nos recifes de coral.",
+  "fonemas": "na ˈiljæ kˌatalˈinæ, u ˌeznˈɔɾəkɛʊ, tɐ̃mbˈeɪŋ ˌiŋkluˈidʊ, ɛ fˈeɪtʊ nʊz xˌesˈifyz ʤy koɾˈaʊ.",
+  "oido": "Na Ilha Catalina, o snorkel, também incluído, é feito nos Recifes de Coral.",
+  "nota": 1.0,
+  "seg": 3.99
+ },
+ {
+  "escena": "isla",
+  "texto": "O passeio é cem por cento personalizável. Vocês decidem, na hora, quanto tempo ficar em cada lugar.",
+  "voz": "O passeio é cem por cento personalizável. Vocês decidem, na hora, quanto tempo ficar em cada lugar.",
+  "fonemas": "ʊ pˌasˈeɪw ɛ sˈeɪŋ por sˈeɪŋtʊ pˌeɾəsonˌalizˈaveʊ. vosˌez dˌesˈideɪŋ, na ˈɔɾæ, kwˈɐ̃ŋtʊ tˈeɪmpʊ fikˈaɾ ˈeɪŋ kˈadæ luɡˈar.",
+  "oido": "O passeio é 100% personalizável. Vocês decidem na hora quanto tempo ficarem em cada lugar.",
+  "nota": 0.895,
+  "seg": 5.53
+ },
+ {
+  "escena": "almuerzo",
+  "texto": "O almoço buffet é privado, e também há frutas.",
+  "voz": "O almoço buffet é privado, e também há frutas.",
+  "fonemas": "u ˌaʊmˈosʊ bufˈɛʧ ɛ prˌivˈadʊ, i tɐ̃mbˈeɪŋ a frˈutæs.",
+  "oido": "O almoço bufete é privado e também a frutas.",
+  "nota": 0.958,
+  "seg": 2.7
+ },
+ {
+  "escena": "almuerzo",
+  "texto": "E levamos bebidas: champanhe, rum dominicano, vodca, a cerveja que preferirem, água e refrigerantes.",
+  "voz": "E levamos bebidas: champanhe, rum dominicano, vodca, a cerveja que preferirem, água e refrigerantes.",
+  "fonemas": "i lˌevˈɐ̃mʊz bˌebˈidæs: ʃˌɐ̃mpˈɐ̃ɲy, xˈũŋ dˌominikˈɐ̃nʊ, vˈɔʤikæ, a sˌeɾəvˈeʒæ ky prˌefeɾˈiɾeɪŋ, ˈaɡwæ i xˌefriʒeɾˈɐ̃ŋʧys.",
+  "oido": "E levamos bebidas, champanhe em rum dominicano vódica, a cerveja que preferirem, água e refrigerantes.",
+  "nota": 0.982,
+  "seg": 5.74
+ },
+ {
+  "escena": "fotos",
+  "texto": "Além disso, um fotógrafo profissional acompanha vocês o dia todo. Comprar as fotos é opcional, e não está incluído.",
+  "voz": "Além disso, um fotógrafo profissional acompanha vocês o dia todo. Comprar as fotos é opcional, e não está incluído.",
+  "fonemas": "alˈeɪŋ ʤˈisʊ, ũŋ fˌotˈɔɡræfʊ prˌofisˌionˈaʊ ˌakompˈɐ̃ɲæ vosˌez ʊ ʤˈiæ tˈodʊ. komprˈaɾ as fˈɔtʊz ɛ ˌopsionˈaʊ, i nˌɐ̃ʊ̃ estˌa ˌiŋkluˈidʊ.",
+  "oido": "Além disso, um fotógrafo profissional acompanha vocês o dia todo. Comprar as fotos é opcional e não está incluído.",
+  "nota": 1.0,
+  "seg": 6.33
+ },
+ {
+  "escena": "retorno",
+  "texto": "Quando vocês quiserem, voltamos para Bayahíbe.",
+  "voz": "Quando vocês quiserem, voltamos para Bayahíbe.",
+  "fonemas": "kwˈɐ̃ŋdʊ vosˌes kˌizˈɛɾeɪŋ, vˌowtˈɐ̃mʊs pˌaɾæ bˌaɪaˈiby.",
+  "oido": "Quando vocês quiserem, voltamos para Bayahíbe.",
+  "nota": 1.0,
+  "seg": 2.47
+ },
+ {
+  "escena": "retorno",
+  "texto": "E de lá levamos vocês de volta ao hotel.",
+  "voz": "E de lá levamos vocês de volta ao hotel.",
+  "fonemas": "i ʤy lˈa lˌevˈɐ̃mʊz vosˌez ʤy vˈɔltæ aʊ otˈɛʊ.",
+  "oido": "E de lá levamos vocês de volta ao hotel.",
+  "nota": 1.0,
+  "seg": 2.18
+ },
+ {
+  "escena": "horario",
+  "texto": "E quanto dura? Vocês escolhem: meio dia, o dia inteiro, ou o tempo que preferirem. O horário de saída nós combinamos pelo WhatsApp, depois da reserva.",
+  "voz": "E quanto dura? Vocês escolhem: meio dia, o dia inteiro, ou o tempo que preferirem. O horário de saída nós combinamos pelo WhatsApp, depois da reserva.",
+  "fonemas": "i kwˈɐ̃ŋtʊ dˈuɾæ? vosˌez ˌeskˈɔljeɪŋ: mˈeɪʊ ʤˈiæ, ʊ ʤˈiæ ˌiŋtˈeɪɾʊ, ow ʊ tˈeɪmpʊ ky prˌefeɾˈiɾeɪŋ. ʊ ˌoɾˈaɾjʊ ʤy sˌaˈidæ nɔs kˌombinˈɐ̃mʊs pˈelʊ wˈɔtsap, depˈoɪz da xˌezˈɛɾəvæ.",
+  "oido": "E quanto dura, vocês escolhem, meio dia o dia inteiro ou o tempo que preferirem. O horário de saída nós combinamos pelo WhatsApp depois da reserva.",
+  "nota": 1.0,
+  "seg": 7.99
+ },
+ {
+  "escena": "grupo",
+  "texto": "O barco é para grupos de até 60 pessoas. Os bebês e as crianças também contam no grupo.",
+  "voz": "O barco é para grupos de até 60 pessoas. Os bebês e as crianças também contam no grupo.",
+  "fonemas": "ʊ bˈaɾəkw ɛ pˌaɾæ ɡrˈupʊz ʤj atˌɛ sˌesˈeɪŋtæ pˌesˈoæs. ʊz bebˈez i as krˌiˈɐ̃ŋsæs tɐ̃mbˈeɪŋ kˈoŋtɐ̃ʊ̃ nʊ ɡrˈupʊ.",
+  "oido": "O barco é para grupos de até 60 pessoas. Os bebês e as crianças também contam no grupo.",
+  "nota": 1.0,
+  "seg": 5.09
+ },
+ {
+  "escena": "incluye",
+  "texto": "Estão incluídos o transporte privado, o barco só para o seu grupo, o guia de turismo, o snorkel, o almoço buffet, as bebidas e as frutas.",
+  "voz": "Estão incluídos o transporte privado, o barco só para o seu grupo, o guia de turismo, o snorkel, o almoço buffet, as bebidas e as frutas.",
+  "fonemas": "estˌɐ̃ʊ̃ ˌiŋkluˈidʊz ʊ trˌɐ̃ŋspˈɔɾəʧy prˌivˈadʊ, ʊ bˈaɾəkʊ sˈɔ pˌaɾæ ʊ seʊ ɡrˈupʊ, ʊ ɡˈiæ ʤy tˌuɾˈizmʊ, u ˌeznˈɔɾəkɛʊ, u ˌaʊmˈosʊ bufˈɛʧ, az bˌebˈidæz i as frˈutæs.",
+  "oido": "Estão incluídos o transporte privado, o barco só para o seu grupo, o guia de turismo, o snorkel, o almoço bufete, as bebidas e as frutas.",
+  "nota": 0.991,
+  "seg": 7.36
+ },
+ {
+  "escena": "llevar",
+  "texto": "Levem roupa de banho, toalha, protetor solar e uma muda de roupa.",
+  "voz": "Levem roupa de banho, toalha, protetor solar e uma muda de roupa.",
+  "fonemas": "lˈɛveɪŋ xˈowpæ ʤy bˈɐ̃ɲʊ, tˌoˈaljæ, prˌotetˈor solˈaɾ i ˌumæ mˈudæ ʤy xˈowpæ.",
+  "oido": "Leve em roupa de banho, toalha, protetor solar e uma muda de roupa.",
+  "nota": 0.99,
+  "seg": 3.52
+ },
+ {
+  "escena": "pago",
+  "texto": "Para reservar o barco, você envia o pedido sem pagar. Primeiro confirmamos se está disponível, e então você garante a data com um adiantamento.",
+  "voz": "Para reservar o barco, você envia o pedido sem pagar. Primeiro confirmamos se está disponível, e então você garante a data com um adiantamento.",
+  "fonemas": "pˌaɾæ xˌezeɾəvˈaɾ ʊ bˈaɾəkʊ, vosˌe ˌeɪŋvˈiæ ʊ pˌeʤˈidʊ sˈeɪŋ paɡˈar. prˌimˈeɪɾʊ kˌoŋfiɾəmˈɐ̃mʊs sj estˌa ʤˌisponˈiveʊ, i eɪŋtˈɐ̃ʊ̃ vosˌe ɡˌaɾˈɐ̃ŋʧj a dˈatæ koŋ ũŋ ˌaʤiˌɐ̃ŋtæmˈeɪŋtʊ.",
+  "oido": "Para reservar o barco, você envia o pedido sem pagar. Primeiro confirmamos se está disponível e então você garante a data com o adiantamento.",
+  "nota": 0.987,
+  "seg": 7.75
+ },
+ {
+  "escena": "pago",
+  "texto": "O restante é pago no dia do passeio, logo antes de embarcar.",
+  "voz": "O restante é pago no dia do passeio, logo antes de embarcar.",
+  "fonemas": "ʊ xˌestˈɐ̃ŋʧj ɛ pˈaɡʊ nʊ ʤˈiæ dʊ pˌasˈeɪʊ, lˈɔɡw ˈɐ̃ŋʧyz ʤj ˌeɪmbaɾəkˈar.",
+  "oido": "O restante é pago no dia do passeio, logo antes de embarcar.",
+  "nota": 1.0,
+  "seg": 3.13
+ },
+ {
+  "escena": "cancela",
+  "texto": "Se você cancelar, o adiantamento não é devolvido, porque é usado para garantir a data e o transporte. E nas 24 horas antes do passeio, não aceitamos mais cancelamentos.",
+  "voz": "Se você cancelar, o adiantamento não é devolvido, porque é usado para garantir a data e o transporte. E nas 24 horas antes do passeio, não aceitamos mais cancelamentos.",
+  "fonemas": "sy vosˌe kˌɐ̃ŋselˈar, u ˌaʤiˌɐ̃ŋtæmˈeɪŋtʊ nˌɐ̃ʊ̃ ɛ dˌevowvˈidʊ, pˈoɾəkj ɛ ˌuzˈadʊ pˌaɾæ ɡˌaɾɐ̃ŋʧˈiɾ a dˈatæ i ʊ trˌɐ̃ŋspˈɔɾəʧy. i nas vˈiŋʧyikwˈatrw ˈɔɾæz ˈɐ̃ŋʧyz dʊ pˌasˈeɪʊ, nˌɐ̃ʊ̃ ˌaseɪtˈɐ̃mʊz mˈaɪs kˌɐ̃ŋselæmˈeɪŋtʊs.",
+  "oido": "Se você cancelar, o adiantamento não é devolvido porque é usado para garantir a data e o transporte. E nas 24 horas antes do passeio, não aceitamos mais cancelamentos.",
+  "nota": 1.0,
+  "seg": 9.54
+ },
+ {
+  "escena": "cancela",
+  "texto": "Se nós cancelarmos, devolvemos o seu dinheiro. Só muda se for no mesmo dia, por mau tempo: nesse caso, sugerimos outra data.",
+  "voz": "Se nós cancelarmos, devolvemos o seu dinheiro. Só muda se for no mesmo dia, por mau tempo: nesse caso, sugerimos outra data.",
+  "fonemas": "sy nɔs kˌɐ̃ŋselˈaɾəmʊs, dˌevowvˈemʊz ʊ seʊ ʤˌiɲˈeɪɾʊ. sˈɔ mˈudæ sy fˈor nʊ mˈezmʊ ʤˈiæ, por mˈaʊ tˈeɪmpʊ: nˌesy kˈazʊ, sˌuʒeɾˈimʊz ˈowtræ dˈatæ.",
+  "oido": "Se nós cancelarmos, devolvemos o seu dinheiro. Só muda-se for no mesmo dia, por mal tempo. Nesse caso, sugerimos outra data.",
+  "nota": 0.99,
+  "seg": 6.81
+ },
+ {
+  "escena": "cancela",
+  "texto": "E se você não aceitar, entregamos tudo o que foi comprado com o adiantamento. Alguns gastos, como o transporte, não podem ser reembolsados. E o restante não é cobrado.",
+  "voz": "E se você não aceitar, entregamos tudo o que foi comprado com o adiantamento. Alguns gastos, como o transporte, não podem ser reembolsados. E o restante não é cobrado.",
+  "fonemas": "i sy vosˌe nˌɐ̃ʊ̃ ˌaseɪtˈar, ˌeɪŋtreɡˈɐ̃mʊs tˈudw ʊ ky foɪ kˌomprˈadʊ koŋ u ˌaʤiˌɐ̃ŋtæmˈeɪŋtʊ. aʊɡˈũŋz ɡˈastʊs, kˌomʊ ʊ trˌɐ̃ŋspˈɔɾəʧy, nˌɐ̃ʊ̃ pˌɔdeɪŋ ser xˌeeɪmbowsˈadʊs. i ʊ xˌestˈɐ̃ŋʧy nˌɐ̃ʊ̃ ɛ kˌobrˈadʊ.",
+  "oido": "E se você não aceitar, entregamos tudo que foi comprado com o adiantamento. Alguns gastos, como o transporte, não podem ser reembolsados e o restante não é cobrado.",
+  "nota": 0.996,
+  "seg": 8.94
+ },
+ {
+  "escena": "cancela",
+  "texto": "E se você estiver grávida, com a gravidez muito avançada, não pode ir à Ilha Saona, por segurança.",
+  "voz": "E se você estiver grávida, com a gravidez muito avançada, não pode ir à Ilha Saona, por segurança.",
+  "fonemas": "i sy vosˌe ˌesʧivˌɛr ɡrˈavidæ, koŋ a ɡrˌavidˈez mwˈiŋtw ˌavɐ̃ŋsˈadæ, nˌɐ̃ʊ̃ pˌɔʤj ˈiɾ ˌaː ˈiljæ sˌaˈonæ, por sˌeɡuɾˈɐ̃ŋsæ.",
+  "oido": "E se você estiver grávida, com a gravidez muito avançada, não pode ir à ilha Saona por segurança.",
+  "nota": 1.0,
+  "seg": 5.23
+ },
+ {
+  "escena": "cierre",
+  "texto": "Há saídas todos os dias. Reserve em Beditours.com. A sua ilha espera por você!",
+  "voz": "Há saídas todos os dias. Reserve em Beditours.com. A sua ilha espera por você!",
+  "fonemas": "a sˌaˈidæs tˈodʊz ʊz ʤˈiæs. xˌezˈɛɾəvj ˈeɪŋ bˌeʤitˈuɾəs pˈoŋtʊ koŋ. a sˌuæ ˈiljæ ˌespˈɛɾæ por vosˈe!",
+  "oido": "À saídas todos os dias, reserve em Beditours.com a sua ilha espera por você.",
+  "nota": 0.992,
+  "seg": 4.58
+ }
+]

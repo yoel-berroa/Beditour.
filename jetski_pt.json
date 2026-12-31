@@ -1,0 +1,218 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "Já imaginou duas horas de jet ski, em mar aberto, entre ilhotas e manguezais?",
+  "voz": "Já imaginou duas horas de jet ski, em mar aberto, entre ilhotas e manguezais?",
+  "fonemas": "ʒˈa ˌimaʒinˈow dˈuæs ˈɔɾæz ʤy ʒˈɛʧ skˈi, ˈeɪŋ mˈaɾ ˌabˈɛɾətʊ, ˈeɪŋtri ˌiljˈɔtæz i mˌɐ̃ŋɡezˈaɪs?",
+  "oido": "Já imaginou duas horas de jet ski em Mar Aberto, entre Iliotas e Manguesais.",
+  "nota": 0.967,
+  "seg": 4.3
+ },
+ {
+  "escena": "gancho",
+  "texto": "Olá! Eu sou o Bedi, o papagaio da Beditours, e vou te contar passo a passo como é o jet ski em Cañitas, saindo de Punta Cana.",
+  "voz": "Olá! Eu sou o Bedi, o papagaio da Beditours, e vou te contar passo a passo como é o jet ski em Cañitas, saindo de Punta Cana.",
+  "fonemas": "olˈa! eʊ sow ʊ bˈɛʤi, ʊ pˌapaɡˈaɪʊ da bˌeʤitˈuɾəs, i vow ʧy koŋtˈar pˈasw a pˈasʊ kˌomʊ ɛ ʊ ʒˈɛʧ skˈi ˈeɪŋ kˌɐ̃ɲˈitæs, sˌaˈiŋdʊ ʤy pˈũŋtæ kˈɐ̃næ.",
+  "oido": "Olá, eu sou Bedi, o Papagaio da Bedituras, e vou te contar passo a passo como eu jetisqui em canhitas, saindo de Punta Cana.",
+  "nota": 0.952,
+  "seg": 6.5
+ },
+ {
+  "escena": "hotel",
+  "texto": "Primeiro, buscamos você no seu hotel em Punta Cana. O horário exato informamos mais tarde.",
+  "voz": "Primeiro, buscamos você no seu hotel em Punta Cana. O horário exato informamos mais tarde.",
+  "fonemas": "prˌimˈeɪɾʊ, bˌuskˈɐ̃mʊz vosˌe nʊ seʊ otˈɛʊ ˈeɪŋ pˈũŋtæ kˈɐ̃næ. ʊ ˌoɾˈaɾjw ˌezˈatw ˌiŋfoɾəmˈɐ̃mʊz mˈaɪs tˈaɾəʤy.",
+  "oido": "Primeiro, buscamos você no seu hotel em Punta Cana. O horário exato informamos mais tarde.",
+  "nota": 1.0,
+  "seg": 4.75
+ },
+ {
+  "escena": "camino",
+  "texto": "De lá vamos pela estrada até Las Cañitas. É cerca de uma hora e vinte minutos.",
+  "voz": "De lá vamos pela estrada até Las Cañitas. É cerca de uma hora e vinte minutos.",
+  "fonemas": "ʤy lˈa vˌɐ̃mʊs pˈelæ ˌestrˈadæ atˌɛ læs kˌɐ̃ɲˈitæs. ɛ sˈeɾəkæ ʤj ˌumæ ˈɔɾæ i vˈiŋʧy mˌinˈutʊs.",
+  "oido": "De lá vamos pela estrada até as canhitas, é cerca de uma hora e vinte minutos.",
+  "nota": 0.984,
+  "seg": 4.36
+ },
+ {
+  "escena": "camino",
+  "texto": "O transporte está incluído. Nas áreas sem busca no hotel, como Cabeza de Toro e Cap Cana, nos reunimos em um ponto de encontro, e de lá vamos juntos para Las Cañitas. O ponto e o horário chegam pelo WhatsApp.",
+  "voz": "O transporte está incluído. Nas áreas sem busca no hotel, como Cabeza de Toro e Cap Cana, nos reunimos em um ponto de encontro, e de lá vamos juntos para Las Cañitas. O ponto e o horário chegam pelo WhatsApp.",
+  "fonemas": "ʊ trˌɐ̃ŋspˈɔɾəʧj estˌa ˌiŋkluˈidʊ. naz ˈaɾeæs sˈeɪŋ bˈuskæ nʊ otˈɛʊ, kˌomʊ kˌabˈezæ ʤy tˈɔɾw i kˈap kˈɐ̃næ, nʊz xˌeunˈimʊz ˈeɪŋ ũŋ pˈoŋtʊ ʤj ˌeɪŋkˈoŋtrʊ, i ʤy lˈa vˌɐ̃mʊz ʒˈũŋtʊs pˌaɾæ læs kˌɐ̃ɲˈitæs. ʊ pˈoŋtw i ʊ ˌoɾˈaɾjʊ ʃˈeɡɐ̃ʊ̃ pˈelʊ wˈɔtsap.",
+  "oido": "O transporte está incluído. Nas áreas sem busca no hotel, como Cabeza de Toro e Cap Cana, nos reunimos em um ponto de encontro e dilávamos juntos para as canhitas. O ponto e o horário chegam pelo WhatsApp.",
+  "nota": 0.988,
+  "seg": 10.72
+ },
+ {
+  "escena": "charla",
+  "texto": "Ao chegar, os guias explicam as normas de segurança, antes de ir para a água.",
+  "voz": "Ao chegar, os guias explicam as normas de segurança, antes de ir para a água.",
+  "fonemas": "aʊ ʃeɡˈar, ʊz ɡˈiæz ˌesplˈikɐ̃ʊ̃ az nˈɔɾəmæz ʤy sˌeɡuɾˈɐ̃ŋsæ, ˈɐ̃ŋʧyz ʤj ˈir pˌaɾæ a ˈaɡwæ.",
+  "oido": "Ao chegar, os guias explicam as normas de segurança antes de ir para a água.",
+  "nota": 1.0,
+  "seg": 3.97
+ },
+ {
+  "escena": "cayo",
+  "texto": "E partimos! Você navega pelo oceano Atlântico até o Cayo de los Pájaros, sempre com os guias.",
+  "voz": "E partimos! Você navega pelo oceano Atlântico até o Cayo de los Pájaros, sempre com os guias.",
+  "fonemas": "i pˌaɾəʧˈimʊs! vosˌe nˌavˈɛɡæ pˈelw ˌoseˈɐ̃nw ˌatlˈɐ̃ŋʧikw atˌɛ ʊ kˈaɪʊ ʤy lʊs pˈaʒæɾʊs, sˌeɪmpry koŋ ʊz ɡˈiæs.",
+  "oido": "E partimos, você navega pelo Oceano Atlântico até o Caio de Los Pájaros, sempre com os guias.",
+  "nota": 0.986,
+  "seg": 4.88
+ },
+ {
+  "escena": "cayo",
+  "texto": "De lá seguimos para La Bocaina, entre paisagens naturais.",
+  "voz": "De lá seguimos para La Bocaina, entre paisagens naturais.",
+  "fonemas": "ʤy lˈa sˌeɡˈimʊs pˌaɾæ læ bˌokˈaɪnæ, ˈeɪŋtry pˌaɪzˈaʒeɪŋz nˌatuɾˈaɪs.",
+  "oido": "De lá seguimos para Labocaina, entre paisagens naturais.",
+  "nota": 1.0,
+  "seg": 3.25
+ },
+ {
+  "escena": "piscina",
+  "texto": "Depois fazemos uma pausa na piscina natural, para você tomar um banho de mar e descansar.",
+  "voz": "Depois fazemos uma pausa na piscina natural, para você tomar um banho de mar e descansar.",
+  "fonemas": "depˈoɪs fazˌemʊz ˌumæ pˈaʊzæ na pˌisˈinæ nˌatuɾˈaʊ, pˌaɾæ vosˌe tomˈaɾ ũŋ bˈɐ̃ɲʊ ʤy mˈaɾ i dˌeskɐ̃ŋsˈar.",
+  "oido": "Depois, fazemos uma pausa na piscina natural para você tomar um banho de mar e descansar.",
+  "nota": 1.0,
+  "seg": 4.72
+ },
+ {
+  "escena": "costa",
+  "texto": "Depois voltamos pela costa e passamos pelos arredores do rio Catalina.",
+  "voz": "Depois voltamos pela costa e passamos pelos arredores do rio Catalina.",
+  "fonemas": "depˈoɪz vˌowtˈɐ̃mʊs pˈelæ kˈɔstæ i pˌasˈɐ̃mʊs pˈelʊz ˌaxedˈɔɾyz dʊ xˈiʊ kˌatalˈinæ.",
+  "oido": "Depois voltamos pela costa e passamos pelos arredores do Rio Catalina.",
+  "nota": 1.0,
+  "seg": 3.75
+ },
+ {
+  "escena": "costa",
+  "texto": "Até chegar de novo a Las Cañitas.",
+  "voz": "Até chegar de novo a Las Cañitas.",
+  "fonemas": "atˌɛ ʃeɡˈar ʤy nˈovw a læs kˌɐ̃ɲˈitæs.",
+  "oido": "Até chegar de novo a las canhitas.",
+  "nota": 0.981,
+  "seg": 2.03
+ },
+ {
+  "escena": "retorno",
+  "texto": "E de lá levamos você de volta ao seu hotel em Punta Cana.",
+  "voz": "E de lá levamos você de volta ao seu hotel em Punta Cana.",
+  "fonemas": "i ʤy lˈa lˌevˈɐ̃mʊz vosˌe ʤy vˈɔltæ aʊ seʊ otˈɛʊ ˈeɪŋ pˈũŋtæ kˈɐ̃næ.",
+  "oido": "E de lá levamos você de volta ao seu hotel em Punta Cana.",
+  "nota": 1.0,
+  "seg": 3.03
+ },
+ {
+  "escena": "turnos",
+  "texto": "Há dois turnos todos os dias: um pela manhã e outro ao meio-dia. São duas horas na água.",
+  "voz": "Há dois turnos todos os dias: um pela manhã e outro ao meio-dia. São duas horas na água.",
+  "fonemas": "a dˈoɪs tˈuɾənʊs tˈodʊz ʊz ʤˈiæs: ũŋ pˈelæ mɐ̃ɲˈɐ̃ i ˈowtrw aʊ mˈeɪʊʤˈiæ. sɐ̃ʊ̃ dˈuæs ˈɔɾæz na ˈaɡwæ.",
+  "oido": "Há dois turnos todos os dias, um pela manhã e outro ao meio-dia, são duas horas na água.",
+  "nota": 1.0,
+  "seg": 4.88
+ },
+ {
+  "escena": "elige",
+  "texto": "Você pode escolher um jet ski só para você, ou um duplo, para duas pessoas.",
+  "voz": "Você pode escolher um jet ski só para você, ou um duplo, para duas pessoas.",
+  "fonemas": "vosˌe pˌɔʤj ˌeskoljˈeɾ ũŋ ʒˈɛʧ skˈi sˈɔ pˌaɾæ vosˈe, ow ũŋ dˈuplʊ, pˌaɾæ dˈuæs pˌesˈoæs.",
+  "oido": "Você pode escolher um jet ski só pra você ou um duplo pra duas pessoas.",
+  "nota": 0.982,
+  "seg": 3.78
+ },
+ {
+  "escena": "quien",
+  "texto": "Para participar, é preciso ter pelo menos 11 anos e ir com um adulto responsável. E para pilotar, pelo menos 16 anos.",
+  "voz": "Para participar, é preciso ter pelo menos 11 anos e ir com um adulto responsável. E para pilotar, pelo menos 16 anos.",
+  "fonemas": "pˌaɾæ pˌaɾəʧisipˈar, ɛ prˌesˈizʊ ter pˈelʊ mˈenʊs ˈoŋzy ˈɐ̃nʊz i ˈir koŋ ũŋ ˌadˈuwtʊ xˌespoŋsˈaveʊ. i pˌaɾæ pˌilotˈar, pˈelʊ mˈenʊs dˌezesˈeɪz ˈɐ̃nʊs.",
+  "oido": "Para participar, é preciso ter pelo menos 11 anos e ir com um adulto responsável. E para pilotar pelo menos 16 anos.",
+  "nota": 1.0,
+  "seg": 6.8
+ },
+ {
+  "escena": "quien",
+  "texto": "Menores de idade precisam de um termo de responsabilidade, assinado pelo responsável legal.",
+  "voz": "Menores de idade precisam de um termo de responsabilidade, assinado pelo responsável legal.",
+  "fonemas": "mˌenˈɔɾyz ʤj ˌidˈaʤy prˌesˈizɐ̃ʊ̃ ʤj ũŋ tˈeɾəmʊ ʤy xˌespoŋsˌabilidˈaʤy, ˌasinˈadʊ pˈelʊ xˌespoŋsˈaveʊ leɡˈaʊ.",
+  "oido": "Menores de idade precisam de um termo de responsabilidade, assinado pelo responsável legal.",
+  "nota": 1.0,
+  "seg": 4.97
+ },
+ {
+  "escena": "quien",
+  "texto": "O peso máximo é de 125 quilos no total por jet ski, com uma pessoa ou com duas.",
+  "voz": "O peso máximo é de 125 quilos no total por jet ski, com uma pessoa ou com duas.",
+  "fonemas": "ʊ pˈezʊ mˈasimw ɛ ʤy sˈeɪŋtui vˈiŋʧyisˈiŋkʊ kˈilʊz nʊ totˈaʊ por ʒˈɛʧ skˈi, koŋ ˌumæ pˌesˈoæ ow koŋ dˈuæs.",
+  "oido": "O peso máximo é de 125 quilos no total por jet ski, com uma pessoa ou com duas.",
+  "nota": 1.0,
+  "seg": 5.05
+ },
+ {
+  "escena": "incluye",
+  "texto": "Estão incluídos o transporte de ida e volta, os guias especializados e um lanche.",
+  "voz": "Estão incluídos o transporte de ida e volta, os guias especializados e um lanche.",
+  "fonemas": "estˌɐ̃ʊ̃ ˌiŋkluˈidʊz ʊ trˌɐ̃ŋspˈɔɾəʧy ʤj ˈidæ i vˈɔltæ, ʊz ɡˈiæz ˌespesˌializˈadʊz i ũŋ lˈɐ̃ŋʃy.",
+  "oido": "Estão incluídos o transporte de ida e volta, os guias especializados e um lanche.",
+  "nota": 1.0,
+  "seg": 4.33
+ },
+ {
+  "escena": "llevar",
+  "texto": "Leve roupa de banho, toalha, protetor solar e uma muda de roupa.",
+  "voz": "Leve roupa de banho, toalha, protetor solar e uma muda de roupa.",
+  "fonemas": "lˈɛvy xˈowpæ ʤy bˈɐ̃ɲʊ, tˌoˈaljæ, prˌotetˈor solˈaɾ i ˌumæ mˈudæ ʤy xˈowpæ.",
+  "oido": "Leve roupa de banho, toalha, protetor solar e uma muda de roupa.",
+  "nota": 1.0,
+  "seg": 3.45
+ },
+ {
+  "escena": "pago",
+  "texto": "Para reservar, você envia o pedido sem pagar nada. Primeiro confirmamos se há disponibilidade.",
+  "voz": "Para reservar, você envia o pedido sem pagar nada. Primeiro confirmamos se há disponibilidade.",
+  "fonemas": "pˌaɾæ xˌezeɾəvˈar, vosˌe ˌeɪŋvˈiæ ʊ pˌeʤˈidʊ sˈeɪŋ paɡˈar nˈadæ. prˌimˈeɪɾʊ kˌoŋfiɾəmˈɐ̃mʊs sy a ʤˌisponˌibilidˈaʤy.",
+  "oido": "Para reservar, você envia o pedido sem pagar nada. Primeiro confirmamos se há disponibilidade.",
+  "nota": 1.0,
+  "seg": 5.04
+ },
+ {
+  "escena": "pago",
+  "texto": "Depois você paga em dinheiro, no mesmo dia, no embarque. Ou on-line, com cartão ou PayPal, pelo link que enviamos.",
+  "voz": "Depois você paga em dinheiro, no mesmo dia, no embarque. Ou on-line, com cartão ou PayPal, pelo link que enviamos.",
+  "fonemas": "depˈoɪz vosˌe pˈaɡæ ˈeɪŋ ʤˌiɲˈeɪɾʊ, nʊ mˈezmʊ ʤˈiæ, nʊ ˌeɪmbˈaɾəky. ow ˈoŋlˈiny, koŋ kaɾətˈɐ̃ʊ̃ ow pˈeɪ pˈaʊ, pˈelʊ lˈiŋk ky ˌeɪŋviˈɐ̃mʊs.",
+  "oido": "Depois você paga em dinheiro no mesmo dia no embarque ou online com cartão ou paypal pelo link que enviamos.",
+  "nota": 1.0,
+  "seg": 6.07
+ },
+ {
+  "escena": "cambio",
+  "texto": "Se você mudar de planos, devolvemos o seu dinheiro, desde que avise com pelo menos 24 horas de antecedência.",
+  "voz": "Se você mudar de planos, devolvemos o seu dinheiro, desde que avise com pelo menos 24 horas de antecedência.",
+  "fonemas": "sy vosˌe mudˈar ʤy plˈɐ̃nʊs, dˌevowvˈemʊz ʊ seʊ ʤˌiɲˈeɪɾʊ, dˈesʤikj ˌavˈizy koŋ pˈelʊ mˈenʊs vˈiŋʧyikwˈatrw ˈɔɾæz ʤj ˌɐ̃ŋtesedˈeɪŋsjæ.",
+  "oido": "Se você mudar de planos, devolvemos o seu dinheiro, desde que avise com pelo menos 24 horas de antecedência.",
+  "nota": 1.0,
+  "seg": 6.11
+ },
+ {
+  "escena": "cambio",
+  "texto": "Se precisarmos cancelar por mau tempo, mudamos a data. E se você não puder, devolvemos 100 % do seu dinheiro.",
+  "voz": "Se precisarmos cancelar por mau tempo, mudamos a data. E se você não puder, devolvemos 100 % do seu dinheiro.",
+  "fonemas": "sy prˌesizˈaɾəmʊs kˌɐ̃ŋselˈar por mˈaʊ tˈeɪmpʊ, mˌudˈɐ̃mʊz a dˈatæ. i sy vosˌe nˌɐ̃ʊ̃ pudˈɛr, dˌevowvˈemʊs sˈeɪŋ por sˈeɪŋtʊ dʊ seʊ ʤˌiɲˈeɪɾʊ.",
+  "oido": "Se precisarmos cancelar por mal tempo, mudamos a data. E se você não puder, devolvemos 100% do seu dinheiro.",
+  "nota": 0.988,
+  "seg": 6.34
+ },
+ {
+  "escena": "cierre",
+  "texto": "Saímos todos os dias. Peça a sua data em Beditours.com. Nos vemos no mar!",
+  "voz": "Saímos todos os dias. Peça a sua data em Beditours.com. Nos vemos no mar!",
+  "fonemas": "sˌaˈimʊs tˈodʊz ʊz ʤˈiæs. pˈɛsæ a sˌuæ dˈatæ ˈeɪŋ bˌeʤitˈuɾəs pˈoŋtʊ koŋ. nʊz vˈemʊz nʊ mˈar!",
+  "oido": "Saímos todos os dias. Peça a sua data em beditours.com. Nos vemos no mar.",
+  "nota": 1.0,
+  "seg": 4.26
+ }
+]

@@ -1,0 +1,245 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "¿Te imaginas un catamarán solo para ti y tu gente?",
+  "voz": "¿Te imaginas un catamarán solo para ti y tu gente?",
+  "fonemas": "te ˌimaxˈinas ˈun kˌatamaɾˈan sˈolo pˌaɾa tˈi i tu xˈɛnte?",
+  "oido": "Te imaginas un catamarán solo para ti y tu gente.",
+  "nota": 1.0,
+  "seg": 2.82
+ },
+ {
+  "escena": "gancho",
+  "texto": "¡Hola! Soy Bedi, la cotorra de Beditours, y te cuento paso a paso cómo es el catamarán privado en Punta Cana.",
+  "voz": "¡Hola! Soy Bedi, la cotorra de Beditours, y te cuento paso a paso cómo es el catamarán privado en Punta Cana.",
+  "fonemas": "ˈola! sˈoɪ βˈeði, la kotˈora ðe βˌeðitˈuɾs, i te kwˈɛnto pˈaso a pˈaso kˈomo ˈes el kˌatamaɾˈam pɾiβˈaðo em pˈunta kˈana.",
+  "oido": "Hola, soy Bedi, la cotorra de Beditours, y te cuento paso a paso cómo es el catamarán privado en Punta Cana.",
+  "nota": 1.0,
+  "seg": 6.05
+ },
+ {
+  "escena": "hotel",
+  "texto": "Primero, te recogemos en tu hotel, por la mañana.",
+  "voz": "Primero, te recogemos en tu hotel, por la mañana.",
+  "fonemas": "pɾimˈeɾo, te rˌekoxˈemos en tu otˈel, poɾ la maɲˈana.",
+  "oido": "Primero, te recogemos en tu hotel por la mañana.",
+  "nota": 1.0,
+  "seg": 2.76
+ },
+ {
+  "escena": "camino",
+  "texto": "Y te llevamos al catamarán. El transporte de ida y vuelta está incluido.",
+  "voz": "Y te llevamos al catamarán. El transporte de ida y vuelta está incluido.",
+  "fonemas": "i te ʝeβˈamos al kˌatamaɾˈan. el tɾanspˈoɾte ðe ˈiða i βwˈelta estˈa ˌinkluˈiðo.",
+  "oido": "Y te llevamos al catamarán, el transporte de ida y vuelta está incluido.",
+  "nota": 1.0,
+  "seg": 4.16
+ },
+ {
+  "escena": "camino",
+  "texto": "La hora exacta de recogida varía, según tu hotel. Te la confirmamos por WhatsApp.",
+  "voz": "La hora exacta de recogida varía, según tu hotel. Te la confirmamos por WhatsApp.",
+  "fonemas": "la ˈoɾa eksˈakta ðe rˌekoxˈiða βaɾˈia, seɣˈun tu otˈel. te la kˌomfiɾmˈamos poɾ ɣwˈasap.",
+  "oido": "La hora exacta de recogida varía, según tu hotel, te la confirmamos por Guasa.",
+  "nota": 0.992,
+  "seg": 4.46
+ },
+ {
+  "escena": "charla",
+  "texto": "Al llegar, el equipo te entrega el material y te explica las normas, antes de zarpar.",
+  "voz": "Al llegar, el equipo te entrega el material y te explica las normas, antes de zarpar.",
+  "fonemas": "al ʝeɣˈaɾ, el ekˈipo te entɾˈeɣa el mˌateɾjˈal i te eksplˈika las nˈoɾmas, ˈantes ðe saɾpˈaɾ.",
+  "oido": "Al llegar, el equipo te entrega el material y te explica las normas antes de sarpar.",
+  "nota": 0.985,
+  "seg": 4.53
+ },
+ {
+  "escena": "acto",
+  "texto": "¡Y zarpamos! Navegas con tu grupo por la costa de Punta Cana, con música y animación a bordo.",
+  "voz": "¡Y zarpamos! Navegas con tu grupo por la costa de Punta Cana, con música y animación a bordo.",
+  "fonemas": "i saɾpˈamos! naβˈeɣas kon tu ɣɾˈupo poɾ la kˈosta ðe pˈunta kˈana, kon mˈusika i ˌanimasjˈon a βˈoɾðo.",
+  "oido": "Y Sarpamos navegas con tu grupo por la costa de Punta Cana con música y animación a bordo.",
+  "nota": 0.986,
+  "seg": 5.28
+ },
+ {
+  "escena": "acto",
+  "texto": "El barco es solo para tu grupo, no se comparte con otras personas.",
+  "voz": "El barco es solo para tu grupo, no se comparte con otras personas.",
+  "fonemas": "el βˈaɾko ˈes sˈolo pˌaɾa tu ɣɾˈupo, nˈo se kompˈaɾte kon ˈotɾas peɾsˈonas.",
+  "oido": "El barco es solo para tu grupo, no se comparte con otras personas.",
+  "nota": 1.0,
+  "seg": 3.69
+ },
+ {
+  "escena": "snk",
+  "texto": "Hay una parada para hacer snorkel. Bajas al agua cristalina, con el equipo incluido, a ver la vida marina.",
+  "voz": "Hay una parada para hacer esnórquel. Bajas al agua cristalina, con el equipo incluido, a ver la vida marina.",
+  "fonemas": "ˈaɪ ˈuna paɾˈaða pˌaɾa asˈeɾ esnˈoɾkel. bˈaxas al ˈaɣwa kɾˌistalˈina, kon el ekˈipo ˌinkluˈiðo, a βˈeɾ la βˈiða maɾˈina.",
+  "oido": "Hay una parada para hacer snorkel. Bajas al agua cristalina con el equipo incluido a ver la vida marina.",
+  "nota": 1.0,
+  "seg": 6.03
+ },
+ {
+  "escena": "playa",
+  "texto": "También paran en una playa semivirgen, para bañarte y descansar.",
+  "voz": "También paran en una playa semivirgen, para bañarte y descansar.",
+  "fonemas": "tambjˈem pˈaɾan en ˈuna plˈaʝa sˌemiβˈiɾxen, pˌaɾa βaɲˈaɾte i ðˌeskansˈaɾ.",
+  "oido": "También paran en una playa semivirgen para bañarte y descansar.",
+  "nota": 1.0,
+  "seg": 3.57
+ },
+ {
+  "escena": "fiesta",
+  "texto": "Y el regreso es una fiesta, con música, animación y barra libre.",
+  "voz": "Y el regreso es una fiesta, con música, animación y barra libre.",
+  "fonemas": "i el reɣɾˈeso ˈes ˈuna fjˈesta, kon mˈusika, ˌanimasjˈon i βˈara lˈiβɾe.",
+  "oido": "Y el regreso es una fiesta con música, animación y barra libre.",
+  "nota": 1.0,
+  "seg": 3.87
+ },
+ {
+  "escena": "regreso",
+  "texto": "Al terminar, te llevamos de regreso a tu hotel.",
+  "voz": "Al terminar, te llevamos de regreso a tu hotel.",
+  "fonemas": "al tˌeɾminˈaɾ, te ʝeβˈamos ðe reɣɾˈeso a tu otˈel.",
+  "oido": "Al terminar, te llevamos de regreso a tu hotel.",
+  "nota": 1.0,
+  "seg": 2.58
+ },
+ {
+  "escena": "regular",
+  "texto": "Hay dos opciones. El regular tiene tres horas de navegación, barra libre de bebidas nacionales, nachos y salsas.",
+  "voz": "Hay dos opciones. El regular tiene tres horas de navegación, barra libre de bebidas nacionales, nachos y salsas.",
+  "fonemas": "ˈaɪ ðˈos opsjˈones. el rˌeɣulˈaɾ tjˈene tɾˈes ˈoɾas ðe nˌaβeɣasjˈon, bˈara lˈiβɾe ðe βeβˈiðas nˌasjonˈales, nˈaʧos i sˈalsas.",
+  "oido": "Hay dos opciones. El regular tiene tres horas de navegación, barra libre de bebidas nacionales, nachos y salsas.",
+  "nota": 1.0,
+  "seg": 6.43
+ },
+ {
+  "escena": "premium",
+  "texto": "El premium tiene cuatro horas de navegación, y una barra libre más completa, con vino espumoso, whisky, ginebra, vodka, tequila, ron y refrescos. También trae aperitivos premium, foto de grupo de bienvenida y un brindis.",
+  "voz": "El premium tiene cuatro horas de navegación, y una barra libre más completa, con vino espumoso, whisky, ginebra, vodka, tequila, ron y refrescos. También trae aperitivos premium, foto de grupo de bienvenida y un brindis.",
+  "fonemas": "el pɾˈemjum tjˈene kwˈatɾo ˈoɾas ðe nˌaβeɣasjˈon, i ˈuna βˈara lˈiβɾe mˈas komplˈeta, kom bˈino ˌespumˈoso, wˈiski, xinˈeβɾa, bˈodka, tekˈila, rˈon i refɾˈeskos. tambjˈen tɾˈae ˌapeɾitˈiβos pɾˈemjum, fˈoto ðe ɣɾˈupo ðe βjˌembenˈiða i ˈum bɾˈindis.",
+  "oido": "El Premium tiene cuatro horas de navegación y una barra libre más completa, con vino espumoso, whisky, jinebra, vodka, tequila, ron y refrescos. También trae aperitivos Premium, foto de Grupo de Bienvenida y un brindis.",
+  "nota": 0.994,
+  "seg": 12.59
+ },
+ {
+  "escena": "turnos",
+  "texto": "Sale todos los días, solo por la mañana. La recogida es entre las 7:00 y las 8:25.",
+  "voz": "Sale todos los días, solo por la mañana. La recogida es entre las 7:00 y las 8:25.",
+  "fonemas": "sˈale tˈoðos los ðˈias, sˈolo poɾ la maɲˈana. la rˌekoxˈiða ˈes ˌentɾe las sjˈete i las ˈoʧo βˌeɪntisˈinko.",
+  "oido": "Sale todos los días, solo por la mañana. La recogida es entre las siete y las ocho veinticinco.",
+  "nota": 0.908,
+  "seg": 5.54
+ },
+ {
+  "escena": "turnos",
+  "texto": "Si se hospedan en Bayahíbe o en Miches, el transporte lleva un suplemento.",
+  "voz": "Si se hospedan en Bayahíbe o en Miches, el transporte lleva un suplemento.",
+  "fonemas": "si se ospˈeðan em bˌaʝaˈiβe o en mˈiʧes, el tɾanspˈoɾte ʝˈeβa ˈun sˌuplemˈɛnto.",
+  "oido": "Si se hospedan en Bayahíbe o en Miches, el transporte lleva un suplemento.",
+  "nota": 1.0,
+  "seg": 4.04
+ },
+ {
+  "escena": "incluye",
+  "texto": "En los dos está incluido el transporte de ida y vuelta, el catamarán privado, el equipo de seguridad y de snorkel, la playa, la animación y la barra libre.",
+  "voz": "En los dos está incluido el transporte de ida y vuelta, el catamarán privado, el equipo de seguridad y de esnórquel, la playa, la animación y la barra libre.",
+  "fonemas": "en los ðˈos estˈa ˌinkluˈiðo el tɾanspˈoɾte ðe ˈiða i βwˈelta, el kˌatamaɾˈam pɾiβˈaðo, el ekˈipo ðe sˌeɣuɾiðˈað i ðe esnˈoɾkel, la plˈaʝa, la ˌanimasjˈon i la βˈara lˈiβɾe.",
+  "oido": "En los dos está incluido el transporte de ida y vuelta, el catamarán privado, el equipo de seguridad y de snorkel, la playa, la animación y la barra libre.",
+  "nota": 1.0,
+  "seg": 8.57
+ },
+ {
+  "escena": "noinc",
+  "texto": "No incluye las fotografías, las propinas, los recuerdos ni el casillero.",
+  "voz": "No incluye las fotografías, las propinas, los recuerdos ni el casillero.",
+  "fonemas": "nˈo inklˈuʝe las fˌotoɣɾafˈias, las pɾopˈinas, los rekwˈeɾðos nˈi el kˌasijjˈeɾo.",
+  "oido": "No incluye las fotografías, las propinas, los recuerdos ni el casillero.",
+  "nota": 1.0,
+  "seg": 4.09
+ },
+ {
+  "escena": "quien",
+  "texto": "Es para grupos de 15 personas como mínimo, y 70 como máximo. No se recomienda para personas con movilidad reducida.",
+  "voz": "Es para grupos de 15 personas como mínimo, y 70 como máximo. No se recomienda para personas con movilidad reducida.",
+  "fonemas": "ˈes pˌaɾa ɣɾˈupos ðe kˈinse peɾsˈonas kˌomo mˈinimo, i sɛtˈɛnta kˌomo mˈaksimo. nˈo se rˌekomjˈɛnda pˌaɾa peɾsˈonas kon mˌoβiliðˈad rˌeðusˈiða.",
+  "oido": "Es para grupos de 15 personas como mínimo y 70 como máximo. No se recomienda para personas con movilidad reducida.",
+  "nota": 1.0,
+  "seg": 7.39
+ },
+ {
+  "escena": "quien",
+  "texto": "¿Son menos de 15? Entonces puedes combinar el catamarán con buggy, Polaris o zip line, en Bávaro Adventure Park.",
+  "voz": "¿Son menos de 15? Entonces puedes combinar el catamarán con buggy, Polaris o síp lain, en Bávaro Advénchur Park.",
+  "fonemas": "sˈon mˈenos ðe kˈinse? entˈonses pwˈeðes kˌombinˈaɾ el kˌatamaɾˈan kom bˈoɣi, polˈaɾis o sˈip lˈaɪn, em bˈaβaɾo aðβˈenʧuɾ pˈaɾk.",
+  "oido": "Son menos de 15, entonces puedes combinar el catamarán con bogey, polaris o zip line en Bávaro Adventure Park.",
+  "nota": 0.978,
+  "seg": 6.52
+ },
+ {
+  "escena": "llevar",
+  "texto": "Trae traje de baño, toalla, calzado para el agua, ropa ligera y protector solar. Y algo de efectivo o tu tarjeta, para las fotos y las propinas.",
+  "voz": "Trae traje de baño, toalla, calzado para el agua, ropa ligera y protector solar. Y algo de efectivo o tu tarjeta, para las fotos y las propinas.",
+  "fonemas": "tɾˈae tɾˈaxe ðe βˈaɲo, toˈajja, kalsˈaðo pˌaɾa el ˈaɣwa, rˈopa lixˈeɾa i pɾˌotektˈoɾ solˈaɾ. i ˈalɣo ðe ˌefektˈiβo o tu taɾxˈeta, pˌaɾa las fˈotos i las pɾopˈinas.",
+  "oido": "Trae traje de baño, toalla, calzado para el agua, ropa ligera y protector solar. Y algo de efectivo o tu tarjeta para las fotos y las propinas.",
+  "nota": 1.0,
+  "seg": 8.29
+ },
+ {
+  "escena": "pago",
+  "texto": "Al reservar pagas un anticipo del 40 por ciento, con tarjeta o con PayPal, y tu fecha queda confirmada. El resto lo pagas justo antes de embarcar, con tarjeta, con PayPal o en efectivo.",
+  "voz": "Al reservar pagas un anticipo del 40 por ciento, con tarjeta o con PayPal, y tu fecha queda confirmada. El resto lo pagas justo antes de embarcar, con tarjeta, con PayPal o en efectivo.",
+  "fonemas": "al rˌeseɾβˈaɾ pˈaɣas ˈun ˌantisˈipo ðel kwaɾˈɛnta poɾ sjˈɛnto, kon taɾxˈeta o kom pˈeipal, i tu fˈeʧa kˈeða kˌomfiɾmˈaða. el rˈesto lo pˈaɣas xˈusto ˈantes ðe ˌembaɾkˈaɾ, kon taɾxˈeta, kom pˈeipal o en ˌefektˈiβo.",
+  "oido": "Al reservar pagas un anticipo del 40%, con tarjeta o con paypal y tu fecha queda confirmada. El resto lo pagas justo antes de embarcar, con tarjeta, con paypal o en efectivo.",
+  "nota": 0.968,
+  "seg": 11.11
+ },
+ {
+  "escena": "cambio",
+  "texto": "Ese anticipo no se devuelve, porque se usa para apartar la fecha del barco y del transporte.",
+  "voz": "Ese anticipo no se devuelve, porque se usa para apartar la fecha del barco y del transporte.",
+  "fonemas": "ˈese ˌantisˈipo nˈo se ðeβwˈelβe, pˌoɾke se ˈusa pˌaɾa ˌapaɾtˈaɾ la fˈeʧa ðel βˈaɾko i ðel tɾanspˈoɾte.",
+  "oido": "Ese anticipo no se devuelve porque se usa para apartar la fecha del barco y del transporte.",
+  "nota": 1.0,
+  "seg": 5.07
+ },
+ {
+  "escena": "cambio",
+  "texto": "Y en las 24 horas antes de la salida no se admiten cancelaciones.",
+  "voz": "Y en las 24 horas antes de la salida no se admiten cancelaciones.",
+  "fonemas": "i en las βˌeɪntikwˈatɾo ˈoɾas ˈantes ðe la salˈiða nˈo se admˈiten kˌanselasjˈones.",
+  "oido": "Y en las 24 horas, antes de la salida, no se admiten cancelaciones.",
+  "nota": 1.0,
+  "seg": 4.13
+ },
+ {
+  "escena": "cambio",
+  "texto": "Si el mismo día hay mal tiempo, te proponemos otra fecha.",
+  "voz": "Si el mismo día hay mal tiempo, te proponemos otra fecha.",
+  "fonemas": "si el mˈismo ðˈia ˈaɪ mˈal tjˈempo, te pɾˌoponˈemos ˈotɾa fˈeʧa.",
+  "oido": "Si el mismo día hay mal tiempo, te proponemos otra fecha.",
+  "nota": 1.0,
+  "seg": 3.11
+ },
+ {
+  "escena": "cambio",
+  "texto": "Si no la aceptas, te entregamos lo que ya se compró con el anticipo. Algunos gastos, como el transporte, no se devuelven. Y el resto no se cobra.",
+  "voz": "Si no la aceptas, te entregamos lo que ya se compró con el anticipo. Algunos gastos, como el transporte, no se devuelven. Y el resto no se cobra.",
+  "fonemas": "si nˈo la asˈepːtas, te ˌentɾeɣˈamos lo ke ʝˈa se kompɾˈo kon el ˌantisˈipo. alɣˈunos ɣˈastos, kˌomo el tɾanspˈoɾte, nˈo se ðeβwˈelβen. i el rˈesto nˈo se kˈoβɾa.",
+  "oido": "Si no la aceptas, te entregamos lo que ya se compró con el anticipo. Algunos gastos, como el transporte, no se devuelven y el resto no se cobra.",
+  "nota": 1.0,
+  "seg": 8.16
+ },
+ {
+  "escena": "cierre",
+  "texto": "Salimos todos los días. Reserva en Beditours.com. ¡Nos vemos a bordo!",
+  "voz": "Salimos todos los días. Reserva en Beditours.com. ¡Nos vemos a bordo!",
+  "fonemas": "salˈimos tˈoðos los ðˈias. resˈeɾβa em bˌeðitˈuɾs pˈunto kˈom. nos βˈemos a βˈoɾðo!",
+  "oido": "Salimos todos los días, reservaenbeditours.com, nos vemos a bordo.",
+  "nota": 1.0,
+  "seg": 4.16
+ }
+]

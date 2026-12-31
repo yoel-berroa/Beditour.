@@ -1,0 +1,182 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "Quer fazer snorkel entre peixes e corais, e depois descansar em uma ilha do Caribe?",
+  "voz": "Quer fazer snorkel entre peixes e corais, e depois descansar em uma ilha do Caribe?",
+  "fonemas": "kˈɛr fazˌeɾ ˌeznˈɔɾəkɛʊ ˈeɪŋtry pˈeɪʃyz i koɾˈaɪs, i depˈoɪz dˌeskɐ̃ŋsˈaɾ ˈeɪŋ ˌumæ ˈiljæ dʊ kˌaɾˈiby?",
+  "oido": "Quer fazer snorkel entre peixes e corais e depois descansar em uma ilha do Caribe.",
+  "nota": 1.0,
+  "seg": 4.63
+ },
+ {
+  "escena": "gancho",
+  "texto": "Olá! Eu sou o Bedi, o papagaio da Beditours, e vou te contar passo a passo como é a Ilha Catalina, saindo de Punta Cana.",
+  "voz": "Olá! Eu sou o Bedi, o papagaio da Beditours, e vou te contar passo a passo como é a Ilha Catalina, saindo de Punta Cana.",
+  "fonemas": "olˈa! eʊ sow ʊ bˈɛʤi, ʊ pˌapaɡˈaɪʊ da bˌeʤitˈuɾəs, i vow ʧy koŋtˈar pˈasw a pˈasʊ kˌomʊ ɛ a ˈiljæ kˌatalˈinæ, sˌaˈiŋdʊ ʤy pˈũŋtæ kˈɐ̃næ.",
+  "oido": "Olá, eu sou Bedi, o Papagaio da Bedituras, e vou te contar passo a passo como é a Ilha Catalina, saindo de Punta Cana.",
+  "nota": 0.989,
+  "seg": 6.19
+ },
+ {
+  "escena": "hotel",
+  "texto": "Primeiro, buscamos você no seu hotel em Punta Cana. O horário exato depende do hotel, e informamos depois da reserva.",
+  "voz": "Primeiro, buscamos você no seu hotel em Punta Cana. O horário exato depende do hotel, e informamos depois da reserva.",
+  "fonemas": "prˌimˈeɪɾʊ, bˌuskˈɐ̃mʊz vosˌe nʊ seʊ otˈɛʊ ˈeɪŋ pˈũŋtæ kˈɐ̃næ. ʊ ˌoɾˈaɾjw ˌezˈatʊ dˌepˈeɪŋʤy dʊ otˈɛʊ, i ˌiŋfoɾəmˈɐ̃mʊz depˈoɪz da xˌezˈɛɾəvæ.",
+  "oido": "Primeiro, buscamos você no seu hotel em Punta Cana. O horário exato depende do hotel e informamos depois da reserva.",
+  "nota": 1.0,
+  "seg": 6.28
+ },
+ {
+  "escena": "camino",
+  "texto": "De lá vamos pela estrada até o porto de La Romana. É cerca de uma hora.",
+  "voz": "De lá vamos pela estrada até o porto de La Romana. É cerca de uma hora.",
+  "fonemas": "ʤy lˈa vˌɐ̃mʊs pˈelæ ˌestrˈadæ atˌɛ ʊ pˈoɾətʊ ʤy læ xˌomˈɐ̃næ. ɛ sˈeɾəkæ ʤj ˌumæ ˈɔɾæ.",
+  "oido": "De lá vamos pela estrada até o Porto de La Romana. É cerca de uma hora.",
+  "nota": 1.0,
+  "seg": 3.75
+ },
+ {
+  "escena": "camino",
+  "texto": "O transporte de ida e volta está incluído, então é só aproveitar o caminho.",
+  "voz": "O transporte de ida e volta está incluído, então é só aproveitar o caminho.",
+  "fonemas": "ʊ trˌɐ̃ŋspˈɔɾəʧy ʤj ˈidæ i vˈɔltæ estˌa ˌiŋkluˈidʊ, eɪŋtˈɐ̃ʊ̃ ɛ sˈɔ ˌaproveɪtˈaɾ ʊ kˌæmˈiɲʊ.",
+  "oido": "O transporte de ida e volta está incluído, então é só aproveitar o caminho.",
+  "nota": 1.0,
+  "seg": 4.04
+ },
+ {
+  "escena": "embarque",
+  "texto": "Em La Romana subimos no barco e partimos para a Ilha Catalina.",
+  "voz": "Em La Romana subimos no barco e partimos para a Ilha Catalina.",
+  "fonemas": "ˈeɪŋ la xˌomˈɐ̃næ sˌubˈimʊz nʊ bˈaɾəkw i pˌaɾəʧˈimʊs pˌaɾæ a ˈiljæ kˌatalˈinæ.",
+  "oido": "Em La Romana, subimos no barco e partimos para a ilha Catalina.",
+  "nota": 1.0,
+  "seg": 3.29
+ },
+ {
+  "escena": "snorkel",
+  "texto": "Antes de chegar à praia, fazemos uma parada para fazer snorkel nos recifes.",
+  "voz": "Antes de chegar à praia, fazemos uma parada para fazer snorkel nos recifes.",
+  "fonemas": "ˈɐ̃ŋʧyz ʤy ʃeɡˈaɾ ˌaː prˈaɪæ, fazˌemʊz ˌumæ pˌaɾˈadæ pˌaɾæ fazˌeɾ ˌeznˈɔɾəkɛʊ nʊz xˌesˈifys.",
+  "oido": "Antes de chegar à praia, fazemos uma parada para fazer Snorkel nos Recifes.",
+  "nota": 1.0,
+  "seg": 4.28
+ },
+ {
+  "escena": "snorkel",
+  "texto": "Aqui você explora os recifes e vê peixes tropicais e corais, em água cristalina.",
+  "voz": "Aqui você explora os recifes e vê peixes tropicais e corais, em água cristalina.",
+  "fonemas": "akˈi vosˌe ˌesplˈɔɾæ ʊz xˌesˈifyz i vˈe pˈeɪʃys trˌopikˈaɪz i koɾˈaɪs, ˈeɪŋ ˈaɡwæ krˌistalˈinæ.",
+  "oido": "Aqui você explora os Recifes e ver peixes tropicais e corais em água cristalina.",
+  "nota": 0.992,
+  "seg": 4.42
+ },
+ {
+  "escena": "isla",
+  "texto": "Depois chegamos à Ilha Catalina e ficamos cerca de duas horas.",
+  "voz": "Depois chegamos à Ilha Catalina e ficamos cerca de duas horas.",
+  "fonemas": "depˈoɪs ʃˌeɡˈɐ̃mʊz ˌaː ˈiljæ kˌatalˈinæ i fˌikˈɐ̃mʊs sˈeɾəkæ ʤy dˈuæs ˈɔɾæs.",
+  "oido": "Depois chegamos à Ilha Catalina e ficamos cerca de duas horas.",
+  "nota": 1.0,
+  "seg": 3.51
+ },
+ {
+  "escena": "isla",
+  "texto": "Você tem tempo livre para nadar, descansar e aproveitar a praia.",
+  "voz": "Você tem tempo livre para nadar, descansar e aproveitar a praia.",
+  "fonemas": "vosˌe teɪŋ tˈeɪmpʊ lˈivry pˌaɾæ nadˈar, dˌeskɐ̃ŋsˈaɾ i ˌaproveɪtˈaɾ a prˈaɪæ.",
+  "oido": "Você tem tempo livre para nadar, descansar e aproveitar a praia.",
+  "nota": 1.0,
+  "seg": 3.56
+ },
+ {
+  "escena": "almuerzo",
+  "texto": "Você também tem almoço buffet, de comida dominicana, com opções para vegetarianos.",
+  "voz": "Você também tem almoço buffet, de comida dominicana, com opções para vegetarianos.",
+  "fonemas": "vosˌe tɐ̃mbˈeɪŋ teɪŋ ˌaʊmˈosʊ bufˈɛʧ, ʤy kˌomˈidæ dˌominikˈɐ̃næ, koŋ opsˈõjs pˌaɾæ vˌeʒetˌaɾiˈɐ̃nʊs.",
+  "oido": "Você também tem almoço bufete de comida dominicana com opções para vegetarianos.",
+  "nota": 0.985,
+  "seg": 4.67
+ },
+ {
+  "escena": "vuelta",
+  "texto": "Depois, o barco nos leva de volta a La Romana. Normalmente chegamos entre as quatro e as quatro e meia da tarde.",
+  "voz": "Depois, o barco nos leva de volta a La Romana. Normalmente chegamos entre as quatro e as quatro e meia da tarde.",
+  "fonemas": "depˈoɪs, ʊ bˈaɾəkʊ nʊz lˈɛvæ ʤy vˈɔltæ a læ xˌomˈɐ̃næ. nˌoɾəmaʊmˈeɪŋʧy ʃˌeɡˈɐ̃mʊz ˈeɪŋtri as kwˈatrw i as kwˈatrw i mˈeɪæ da tˈaɾəʤy.",
+  "oido": "Depois, o barco nos leva de volta à la romana. Normalmente chegamos entre as 4 e as 4 e meia da tarde.",
+  "nota": 0.916,
+  "seg": 6.09
+ },
+ {
+  "escena": "retorno",
+  "texto": "E de lá levamos você de volta ao hotel.",
+  "voz": "E de lá levamos você de volta ao hotel.",
+  "fonemas": "i ʤy lˈa lˌevˈɐ̃mʊz vosˌe ʤy vˈɔltæ aʊ otˈɛʊ.",
+  "oido": "E de lá levamos você de volta ao hotel.",
+  "nota": 1.0,
+  "seg": 2.2
+ },
+ {
+  "escena": "ruta",
+  "texto": "Lembre-se de que o percurso e as paradas podem variar, conforme as condições do mar.",
+  "voz": "Lembre-se de que o percurso e as paradas podem variar, conforme as condições do mar.",
+  "fonemas": "lˈeɪmbrysy ʤy ky ʊ pˌeɾəkˈuɾəsw i as pˌaɾˈadæs pˌɔdeɪŋ vˌaɾiˈar, kˌoŋfˈɔɾəmj as kˌoŋʤisˈõjz dʊ mˈar.",
+  "oido": "Lembre-se de que o percurso e as paradas podem variar conforme as condições do mar.",
+  "nota": 1.0,
+  "seg": 4.43
+ },
+ {
+  "escena": "incluye",
+  "texto": "Estão incluídos o transporte de ida e volta, o passeio de barco, a parada de snorkel, o tempo livre na praia e o almoço buffet.",
+  "voz": "Estão incluídos o transporte de ida e volta, o passeio de barco, a parada de snorkel, o tempo livre na praia e o almoço buffet.",
+  "fonemas": "estˌɐ̃ʊ̃ ˌiŋkluˈidʊz ʊ trˌɐ̃ŋspˈɔɾəʧy ʤj ˈidæ i vˈɔltæ, ʊ pˌasˈeɪʊ ʤy bˈaɾəkʊ, a pˌaɾˈadæ ʤj ˌeznˈɔɾəkɛʊ, ʊ tˈeɪmpʊ lˈivry na prˈaɪæ i u ˌaʊmˈosʊ bufˈɛʧ.",
+  "oido": "Estão incluídos o transporte de ida e volta, o passeio de barco, a parada de snorkel, o tempo livre na praia e o almoço bufete.",
+  "nota": 0.99,
+  "seg": 6.75
+ },
+ {
+  "escena": "llevar",
+  "texto": "Leve roupa de banho, toalha, protetor solar e uma muda de roupa. E um pouco de dinheiro, caso queira comprar uma lembrancinha.",
+  "voz": "Leve roupa de banho, toalha, protetor solar e uma muda de roupa. E um pouco de dinheiro, caso queira comprar uma lembrancinha.",
+  "fonemas": "lˈɛvy xˈowpæ ʤy bˈɐ̃ɲʊ, tˌoˈaljæ, prˌotetˈor solˈaɾ i ˌumæ mˈudæ ʤy xˈowpæ. i ũŋ pˈowkʊ ʤy ʤˌiɲˈeɪɾʊ, kˈazʊ kˈeɪɾæ komprˈaɾ ˌumæ lˌeɪmbrɐ̃ŋsˈiɲæ.",
+  "oido": "Leve roupa de banho, toalha, protetor solar e uma muda de roupa. E um pouco de dinheiro, caso queira comprar uma lembrancinha.",
+  "nota": 1.0,
+  "seg": 6.63
+ },
+ {
+  "escena": "pago",
+  "texto": "Como você paga? Em dinheiro, no mesmo dia, quando buscamos você. Ou on-line, com cartão ou PayPal, na hora de reservar.",
+  "voz": "Como você paga? Em dinheiro, no mesmo dia, quando buscamos você. Ou on-line, com cartão ou PayPal, na hora de reservar.",
+  "fonemas": "kˌomʊ vosˌe pˈaɡæ? ˈeɪŋ ʤˌiɲˈeɪɾʊ, nʊ mˈezmʊ ʤˈiæ, kwˈɐ̃ŋdʊ bˌuskˈɐ̃mʊz vosˈe. ow ˈoŋlˈiny, koŋ kaɾətˈɐ̃ʊ̃ ow pˈeɪ pˈaʊ, na ˈɔɾæ ʤy xˌezeɾəvˈar.",
+  "oido": "Como você paga em dinheiro no mesmo dia quando buscamos você ou online com cartão ou paypal na hora de reservar.",
+  "nota": 1.0,
+  "seg": 6.38
+ },
+ {
+  "escena": "cambio",
+  "texto": "Se você mudar de planos, devolvemos o seu dinheiro, desde que avise com pelo menos 24 horas de antecedência.",
+  "voz": "Se você mudar de planos, devolvemos o seu dinheiro, desde que avise com pelo menos 24 horas de antecedência.",
+  "fonemas": "sy vosˌe mudˈar ʤy plˈɐ̃nʊs, dˌevowvˈemʊz ʊ seʊ ʤˌiɲˈeɪɾʊ, dˈesʤikj ˌavˈizy koŋ pˈelʊ mˈenʊs vˈiŋʧyikwˈatrw ˈɔɾæz ʤj ˌɐ̃ŋtesedˈeɪŋsjæ.",
+  "oido": "Se você mudar de planos, devolvemos o seu dinheiro, desde que avise com pelo menos 24 horas de antecedência.",
+  "nota": 1.0,
+  "seg": 6.11
+ },
+ {
+  "escena": "cambio",
+  "texto": "Se precisarmos cancelar por mau tempo, mudamos a data. E se você não puder, devolvemos 100 % do seu dinheiro.",
+  "voz": "Se precisarmos cancelar por mau tempo, mudamos a data. E se você não puder, devolvemos 100 % do seu dinheiro.",
+  "fonemas": "sy prˌesizˈaɾəmʊs kˌɐ̃ŋselˈar por mˈaʊ tˈeɪmpʊ, mˌudˈɐ̃mʊz a dˈatæ. i sy vosˌe nˌɐ̃ʊ̃ pudˈɛr, dˌevowvˈemʊs sˈeɪŋ por sˈeɪŋtʊ dʊ seʊ ʤˌiɲˈeɪɾʊ.",
+  "oido": "Se precisarmos cancelar por mal tempo, mudamos a data. E se você não puder, devolvemos 100% do seu dinheiro.",
+  "nota": 0.988,
+  "seg": 6.34
+ },
+ {
+  "escena": "cierre",
+  "texto": "Saímos de segunda a sexta. Reserve em Beditours.com. Nos vemos na Ilha Catalina!",
+  "voz": "Saímos de segunda a sexta. Reserve em Beditours.com. Nos vemos na Ilha Catalina!",
+  "fonemas": "sˌaˈimʊz ʤy sˌeɡˈũŋdæ a sˈestæ. xˌezˈɛɾəvj ˈeɪŋ bˌeʤitˈuɾəs pˈoŋtʊ koŋ. nʊz vˈemʊz na ˈiljæ kˌatalˈinæ!",
+  "oido": "Saímos de Segunda à Sesta, reserveembeditours.com, nos vemos na Ilha Catalina.",
+  "nota": 0.984,
+  "seg": 4.61
+ }
+]

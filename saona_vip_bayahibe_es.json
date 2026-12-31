@@ -1,0 +1,263 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "¿Estás en Bayahíbe, y quieres conocer cuatro playas de Isla Saona en un solo día?",
+  "voz": "¿Estás en Bayahíbe, y quieres conocer cuatro playas de Isla Saona en un solo día?",
+  "fonemas": "estˈas em bˌaʝaˈiβe, i kjˈeɾes kˌonosˈeɾ kwˈatɾo plˈaʝas ðe ˈisla saˈona en ˈun sˈolo ðˈia?",
+  "oido": "Estás en Bayahíbe y quieres conocer cuatro playas de islas Saona en un solo día.",
+  "nota": 0.992,
+  "seg": 4.47
+ },
+ {
+  "escena": "gancho",
+  "texto": "¡Hola! Soy Bedi, la cotorra de Beditours, y te cuento paso a paso cómo es Isla Saona VIP, saliendo desde Bayahíbe.",
+  "voz": "¡Hola! Soy Bedi, la cotorra de Beditours, y te cuento paso a paso cómo es Isla Saona vip, saliendo desde Bayahíbe.",
+  "fonemas": "ˈola! sˈoɪ βˈeði, la kotˈora ðe βˌeðitˈuɾs, i te kwˈɛnto pˈaso a pˈaso kˈomo ˈes ˈisla saˈona βˈip, saljˈɛndo ðˌesðe βˌaʝaˈiβe.",
+  "oido": "Hola, soy Bedi, la cotorra de Beditours, y te cuento paso a paso cómo es isla Saona Bip, saliendo desde Bayahíbe.",
+  "nota": 0.989,
+  "seg": 6.43
+ },
+ {
+  "escena": "hotel",
+  "texto": "Primero, un taxi te recoge en tu hotel de Bayahíbe. La hora exacta te la decimos después de reservar.",
+  "voz": "Primero, un taxi te recoge en tu hotel de Bayahíbe. La hora exacta te la decimos después de reservar.",
+  "fonemas": "pɾimˈeɾo, ˈun tˈaksi te rekˈoxe en tu otˈel ðe βˌaʝaˈiβe. la ˈoɾa eksˈakta te la ðesˈimos ðespwˈes ðe rˌeseɾβˈaɾ.",
+  "oido": "Primero, un taxi te recoge en tu hotel de Bayahíbe. La hora exacta te la decimos después de reservar.",
+  "nota": 1.0,
+  "seg": 5.73
+ },
+ {
+  "escena": "camino",
+  "texto": "El taxi te lleva directo al muelle. Son unos diez minutos.",
+  "voz": "El taxi te lleva directo al muelle. Son unos diez minutos.",
+  "fonemas": "el tˈaksi te ʝˈeβa ðiɾˈekto al mwˈejje. sˈon ˈunos ðjˈes minˈutos.",
+  "oido": "El taxi te lleva directo al muelle, son unos 10 minutos.",
+  "nota": 0.933,
+  "seg": 3.43
+ },
+ {
+  "escena": "camino",
+  "texto": "El taxi es de ida y vuelta, y se suma al total de tu reserva. Si prefieres llegar al muelle por tu cuenta, no lo pagas.",
+  "voz": "El taxi es de ida y vuelta, y se suma al total de tu reserva. Si prefieres llegar al muelle por tu cuenta, no lo pagas.",
+  "fonemas": "el tˈaksi ˈes ðe ˈiða i βwˈelta, i se sˈuma al totˈal ðe tu resˈeɾβa. si pɾefjˈeɾes ʝeɣˈaɾ al mwˈejje poɾ tu kwˈɛnta, nˈo lo pˈaɣas.",
+  "oido": "El taxi es de ida y vuelta y se suma al total de tu reserva. Si prefieres llegar al muelle por tu cuenta, no lo pagas.",
+  "nota": 1.0,
+  "seg": 6.88
+ },
+ {
+  "escena": "embarque",
+  "texto": "En Bayahíbe subimos a la embarcación, y salimos hacia Isla Saona.",
+  "voz": "En Bayahíbe subimos a la embarcación, y salimos hacia Isla Saona.",
+  "fonemas": "em bˌaʝaˈiβe suβˈimos a la ˌembaɾkasjˈon, i salˈimos ˌasja ˈisla saˈona.",
+  "oido": "En Bayahíbe subimos a la embarcación y salimos hacia Islas Saona.",
+  "nota": 0.991,
+  "seg": 3.83
+ },
+ {
+  "escena": "snorkel",
+  "texto": "La primera parada es Catuano. Aquí te metes al agua a hacer snorkel, y a explorar.",
+  "voz": "La primera parada es Catuano. Aquí te metes al agua a hacer esnórkel, y a explorar.",
+  "fonemas": "la pɾimˈeɾa paɾˈaða ˈes katwˈano. akˈi te mˈetes al ˈaɣwa a asˈeɾ esnˈoɾkel, i a ˌeksploɾˈaɾ.",
+  "oido": "La primera parada es Catuano. Aquí te metes al agua a ser snorkel y a explorar.",
+  "nota": 0.968,
+  "seg": 4.83
+ },
+ {
+  "escena": "canto",
+  "texto": "Luego seguimos hasta Canto de la Playa.",
+  "voz": "Luego seguimos hasta Canto de la Playa.",
+  "fonemas": "luˈeɣo seɣˈimos ˌasta kˈanto ðe la plˈaʝa.",
+  "oido": "Luego seguimos hasta Canto de la Playa.",
+  "nota": 1.0,
+  "seg": 2.43
+ },
+ {
+  "escena": "canto",
+  "texto": "Una playa de arena blanca, agua cristalina y palmeras.",
+  "voz": "Una playa de arena blanca, agua cristalina y palmeras.",
+  "fonemas": "ˈuna plˈaʝa ðe aɾˈena βlˈanka, ˈaɣwa kɾˌistalˈina i palmˈeɾas.",
+  "oido": "Una playa de arena blanca, agua cristalina y palmeras.",
+  "nota": 1.0,
+  "seg": 3.1
+ },
+ {
+  "escena": "mano",
+  "texto": "Después llegamos a Mano Juan, el pueblo de la isla.",
+  "voz": "Después llegamos a Mano Juan, el pueblo de la isla.",
+  "fonemas": "despwˈes ʝeɣˈamos a mˈano xwˈan, el pwˈeβlo ðe la ˈisla.",
+  "oido": "Después llegamos a Mano Juan, el pueblo de la isla.",
+  "nota": 1.0,
+  "seg": 2.89
+ },
+ {
+  "escena": "mano",
+  "texto": "Paseas por sus calles de arena, con sus casas de colores.",
+  "voz": "Paseas por sus calles de arena, con sus casas de colores.",
+  "fonemas": "pasˈeas poɾ sus kˈajjes ðe aɾˈena, kon sus kˈasas ðe kolˈoɾes.",
+  "oido": "Paseas por sus calles de arena con sus casas de colores.",
+  "nota": 1.0,
+  "seg": 3.17
+ },
+ {
+  "escena": "mano",
+  "texto": "Y visitas el santuario de las tortugas, donde te cuentan cómo las protegen.",
+  "voz": "Y visitas el santuario de las tortugas, donde te cuentan cómo las protegen.",
+  "fonemas": "i βisˈitas el santwˈaɾjo ðe las toɾtˈuɣas, dˌonde te kwˈɛntan kˈomo las pɾotˈexen.",
+  "oido": "Y visitas el Santuario de las Tortugas, donde te cuentan cómo las protegen.",
+  "nota": 1.0,
+  "seg": 4.2
+ },
+ {
+  "escena": "comida",
+  "texto": "En Mano Juan también almorzamos, comida dominicana: arroz, locrio, moro, habichuelas, pescado, pasta y tostones. Hay opciones para vegetarianos.",
+  "voz": "En Mano Juan también almorzamos, comida dominicana: arroz, locrio, moro, habichuelas, pescado, pasta y tostones. Hay opciones para vegetarianos.",
+  "fonemas": "en mˈano xwˈan tambjˈen ˌalmoɾsˈamos, komˈiða ðˌominikˈana: arˈos, lˈokɾio, mˈoɾo, ˌaβiʧwˈelas, peskˈaðo, pˈasta i tostˈones. ˈaɪ opsjˈones pˌaɾa βˌexetaɾjˈanos.",
+  "oido": "En Mano Juan también almorzamos comida dominicana, arroz, locrio, moro, habichuelas, pescado, pasta y tostones. Hay opciones para vegetarianos.",
+  "nota": 1.0,
+  "seg": 8.42
+ },
+ {
+  "escena": "bebidas",
+  "texto": "Y las bebidas son ilimitadas: agua, refrescos, cervezas, mamajuana, Cuba libre, margarita y cócteles de frutas. El alcohol, solo para mayores de 18 años.",
+  "voz": "Y las bebidas son ilimitadas: agua, refrescos, cervezas, mamajuana, Cuba libre, margarita y cócteles de frutas. El alcohol, solo para mayores de 18 años.",
+  "fonemas": "i las βeβˈiðas sˈon ˌilimitˈaðas: ˈaɣwa, refɾˈeskos, seɾβˈesas, mˌamaxwˈana, kˈuβa lˈiβɾe, mˌaɾɣaɾˈita i kˈokteles ðe fɾˈutas. el ˌalkoˈol, sˈolo pˌaɾa maʝˈoɾes ðe ðjˌɛsiˈoʧo ˈaɲos.",
+  "oido": "Y las bebidas son ilimitadas. Agua, refrescos, cervezas, mamahuana, Cuba libre, margarita y cócteles de frutas. El alcohol solo para mayores de 18 años.",
+  "nota": 0.992,
+  "seg": 9.41
+ },
+ {
+  "escena": "toro",
+  "texto": "De ahí seguimos a Playa El Toro, para disfrutar de la arena y bañarte en el mar.",
+  "voz": "De ahí seguimos a Playa El Toro, para disfrutar de la arena y bañarte en el mar.",
+  "fonemas": "de aˈi seɣˈimos a plˈaʝa el tˈoɾo, pˌaɾa ðˌisfɾutˈaɾ ðe la aɾˈena i βaɲˈaɾte en el mˈaɾ.",
+  "oido": "De ahí seguimos a playa El Toro para disfrutar de la arena y bañarte en el mar.",
+  "nota": 1.0,
+  "seg": 4.13
+ },
+ {
+  "escena": "abanico",
+  "texto": "La siguiente es Playa Abanico, llena de palmeras.",
+  "voz": "La siguiente es Playa Abanico, llena de palmeras.",
+  "fonemas": "la siɣjˈɛnte ˈes plˈaʝa ˌaβanˈiko, ʝˈena ðe palmˈeɾas.",
+  "oido": "La siguiente es Playa Habanico, llena de palmeras.",
+  "nota": 0.988,
+  "seg": 2.59
+ },
+ {
+  "escena": "manglar",
+  "texto": "Navegamos por el canal de Catuano, y vemos sus manglares.",
+  "voz": "Navegamos por el canal de Catuano, y vemos sus manglares.",
+  "fonemas": "nˌaβeɣˈamos poɾ el kanˈal ðe katwˈano, i βˈemos sus maŋɡlˈaɾes.",
+  "oido": "Navegamos por el canal de Catuano y vemos sus manglares.",
+  "nota": 1.0,
+  "seg": 3.1
+ },
+ {
+  "escena": "piscina",
+  "texto": "Y el último baño del día es en la piscina natural.",
+  "voz": "Y el último baño del día es en la piscina natural.",
+  "fonemas": "i el ˈultimo βˈaɲo ðel ðˈia ˈes en la pisˈina nˌatuɾˈal.",
+  "oido": "Y el último baño del día es en la piscina natural.",
+  "nota": 1.0,
+  "seg": 3.02
+ },
+ {
+  "escena": "piscina",
+  "texto": "Es una zona de agua cristalina y poco profunda, en medio del mar.",
+  "voz": "Es una zona de agua cristalina y poco profunda, en medio del mar.",
+  "fonemas": "ˈes ˈuna sˈona ðe ˈaɣwa kɾˌistalˈina i pˈoko pɾofˈunda, en mˈeðjo ðel mˈaɾ.",
+  "oido": "Es una zona de agua cristalina y poco profunda en medio del mar.",
+  "nota": 1.0,
+  "seg": 3.68
+ },
+ {
+  "escena": "llegada",
+  "texto": "Al final, navegamos de vuelta a Bayahíbe.",
+  "voz": "Al final, navegamos de vuelta a Bayahíbe.",
+  "fonemas": "al finˈal, nˌaβeɣˈamos ðe βwˈelta a βˌaʝaˈiβe.",
+  "oido": "Al final navegamos de vuelta a Bayahíbe.",
+  "nota": 1.0,
+  "seg": 2.45
+ },
+ {
+  "escena": "llegada",
+  "texto": "Y el taxi te lleva de vuelta a tu hotel: unos diez minutos más.",
+  "voz": "Y el taxi te lleva de vuelta a tu hotel: unos diez minutos más.",
+  "fonemas": "i el tˈaksi te ʝˈeβa ðe βwˈelta a tu otˈel: ˈunos ðjˈes minˈutos mˈas.",
+  "oido": "Y el taxi te lleva de vuelta a tu hotel unos 10 minutos más.",
+  "nota": 0.936,
+  "seg": 3.71
+ },
+ {
+  "escena": "ruta",
+  "texto": "Ten en cuenta que el recorrido y las paradas pueden variar, según las condiciones del mar.",
+  "voz": "Ten en cuenta que el recorrido y las paradas pueden variar, según las condiciones del mar.",
+  "fonemas": "tˈen en kwˈɛnta ke el rˌekorˈiðo i las paɾˈaðas pwˈeðem baɾjˈaɾ, seɣˈun las kˌondisjˈones ðel mˈaɾ.",
+  "oido": "Ten en cuenta que el recorrido y las paradas pueden variar según las condiciones del mar.",
+  "nota": 1.0,
+  "seg": 4.75
+ },
+ {
+  "escena": "incluye",
+  "texto": "La excursión incluye el paseo en embarcación, el snorkel en Catuano, las cuatro playas, Mano Juan y el santuario de tortugas, los manglares, la piscina natural, el almuerzo y las bebidas.",
+  "voz": "La excursión incluye el paseo en embarcación, el esnórkel en Catuano, las cuatro playas, Mano Juan y el santuario de tortugas, los manglares, la piscina natural, el almuerzo y las bebidas.",
+  "fonemas": "la ˌekskuɾsjˈon inklˈuʝe el pasˈeo en ˌembaɾkasjˈon, el esnˈoɾkel en katwˈano, las kwˈatɾo plˈaʝas, mˈano xwˈan i el santwˈaɾjo ðe toɾtˈuɣas, los maŋɡlˈaɾes, la pisˈina nˌatuɾˈal, el almwˈeɾso i las βeβˈiðas.",
+  "oido": "La excursión incluye el paseo en embarcación, el snorkel en Catuano, las cuatro playas, Mano Juan y el Santuario de Tortugas, los manglares, la piscina natural, el almuerzo y las bebidas.",
+  "nota": 1.0,
+  "seg": 10.69
+ },
+ {
+  "escena": "llevar",
+  "texto": "Trae traje de baño, toalla, protector solar, calzado para el agua y una muda de ropa. Y algo de efectivo, por si quieres comprar un recuerdo.",
+  "voz": "Trae traje de baño, toalla, protector solar, calzado para el agua y una muda de ropa. Y algo de efectivo, por si quieres comprar un recuerdo.",
+  "fonemas": "tɾˈae tɾˈaxe ðe βˈaɲo, toˈajja, pɾˌotektˈoɾ solˈaɾ, kalsˈaðo pˌaɾa el ˈaɣwa i ˈuna mˈuða ðe rˈopa. i ˈalɣo ðe ˌefektˈiβo, poɾ si kjˈeɾes kompɾˈaɾ ˈun rekwˈeɾðo.",
+  "oido": "Trae traje de baño, toalla, protector solar, calzado para el agua y una muda de ropa. Y algo defectivo por si quieres comprar un recuerdo.",
+  "nota": 0.995,
+  "seg": 8.01
+ },
+ {
+  "escena": "pago",
+  "texto": "¿Cómo pagas? En efectivo, el mismo día, cuando te recogemos. O en línea, con tarjeta o con PayPal, al momento de reservar.",
+  "voz": "¿Cómo pagas? En efectivo, el mismo día, cuando te recogemos. O en línea, con tarjeta o con PayPal, al momento de reservar.",
+  "fonemas": "kˈomo pˈaɣas? en ˌefektˈiβo, el mˈismo ðˈia, kwˌando te rˌekoxˈemos. o en lˈinea, kon taɾxˈeta o kom pˈeipal, al momˈɛnto ðe rˌeseɾβˈaɾ.",
+  "oido": "¿Cómo pagas, en efectivo, el mismo día cuando te recogemos? O en línea, con tarjeta o con PayPal, al momento de reservar.",
+  "nota": 1.0,
+  "seg": 7.11
+ },
+ {
+  "escena": "saber",
+  "texto": "Si cambias de planes, te devolvemos tu dinero, siempre que nos avises al menos 24 horas antes.",
+  "voz": "Si cambias de planes, te devolvemos tu dinero, siempre que nos avises al menos 24 horas antes.",
+  "fonemas": "si kˈambjas ðe plˈanes, te ðˌeβolβˈemos tu ðinˈeɾo, sjˈempɾe ke nos aβˈises al mˈenos βˌeɪntikwˈatɾo ˈoɾas ˈantes.",
+  "oido": "Si cambias de planes, te devolvemos tu dinero, siempre que nos avises al menos 24 horas antes.",
+  "nota": 1.0,
+  "seg": 5.86
+ },
+ {
+  "escena": "saber",
+  "texto": "Si tenemos que cancelar por mal tiempo, cambiamos la fecha. Y si no puedes, te devolvemos el 100 % de tu dinero.",
+  "voz": "Si tenemos que cancelar por mal tiempo, cambiamos la fecha. Y si no puedes, te devolvemos el cien por ciento de tu dinero.",
+  "fonemas": "si tenˈemos ke kˌanselˈaɾ poɾ mˈal tjˈempo, kambjˈamos la fˈeʧa. i si nˈo pwˈeðes, te ðˌeβolβˈemos el sjˈem poɾ sjˈɛnto ðe tu ðinˈeɾo.",
+  "oido": "Si tenemos que cancelar por mal tiempo, cambiamos la fecha. Y si no puedes, te devolvemos el 100% de tu dinero.",
+  "nota": 1.0,
+  "seg": 6.82
+ },
+ {
+  "escena": "saber",
+  "texto": "Y algo muy importante, si estás embarazada: con el embarazo muy avanzado, no puedes participar, por seguridad. Tu bebé y tú son lo primero.",
+  "voz": "Y algo muy importante, si estás embarazada: con el embarazo muy avanzado, no puedes participar, por seguridad. Tu bebé y tú son lo primero.",
+  "fonemas": "i ˈalɣo mˈuj ˌimpoɾtˈante, si estˈas ˌembaɾasˈaða: kon el ˌembaɾˈaso mˈuj ˌaβansˈaðo, nˈo pwˈeðes pˌaɾtisipˈaɾ, poɾ sˌeɣuɾiðˈad. tu βeβˈe i tˈu sˈon lo pɾimˈeɾo.",
+  "oido": "Y algo muy importante, si estás embarazada, con el embarazo muy avanzado no puedes participar por seguridad, tu bebé y tu son lo primero.",
+  "nota": 1.0,
+  "seg": 8.08
+ },
+ {
+  "escena": "cierre",
+  "texto": "Salimos todos los días. Reserva en Beditours.com. ¡Te espero en Saona!",
+  "voz": "Salimos todos los días. Reserva en Beditours.com. ¡Te espero en Saona!",
+  "fonemas": "salˈimos tˈoðos los ðˈias. resˈeɾβa em bˌeðitˈuɾs pˈunto kˈom. te espˈeɾo en saˈona!",
+  "oido": "Salimos todos los días, reservaenbeditours.com te espero en Saona.",
+  "nota": 1.0,
+  "seg": 4.12
+ }
+]

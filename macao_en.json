@@ -1,0 +1,209 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "Ready to drive a buggy through the mud, and finish with a dip at the beach?",
+  "voz": "Ready to drive a buggy through the mud, and finish with a dip at the beach?",
+  "fonemas": "ɹˈɛdi tə dɹˈIv ə bˈʌɡi θɹu ðə mˈʌd, ænd fˈɪnɪʃ wɪð ə dˈɪp æt ðə bˈiʧ?",
+  "oido": "Ready to drive a buggy through the mud and finish with a dip at the beach.",
+  "nota": 1.0,
+  "seg": 3.46
+ },
+ {
+  "escena": "gancho",
+  "texto": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through the buggy excursion to Macao Beach and Cenote Taíno, in Punta Cana, step by step.",
+  "voz": "Hi! I'm Bedi, the Beditours parrot, and I'll walk you through the buggy excursion to Macao Beach and Cenote Taíno, in Punta Cana, step by step.",
+  "fonemas": "hˈI! Im bˈɛdi, ðə bˈɛditˈʊɹz pˈæɹət, ænd Il wˈɔk ju θɹu ðə bˈʌɡi ɛkskˈɜɹʃən tə mˈɑkˈW bˈiʧ ænd sˈɛnOt tˈɑˈinO, ɪn pˈʌntə kˈɑnə, stˈɛp bI stˈɛp.",
+  "oido": "Hi, I'm Bedi, the Beditours parrot, and I'll walk you through the buggy excursion to Makau Beach and Senot Taino in Punta Cana, step by step.",
+  "nota": 0.968,
+  "seg": 8.33
+ },
+ {
+  "escena": "hotel",
+  "texto": "First, we pick you up at your hotel in Punta Cana. We tell you the exact time after you book.",
+  "voz": "First, we pick you up at your hotel in Punta Cana. We tell you the exact time after you book.",
+  "fonemas": "fˈɜɹst, wi pˈɪk ju ˌʌp æt jʊɹ hOtˈɛl ɪn pˈʌntə kˈɑnə. wi tˈɛl ju ðɪ ɛɡzˈækt tˈIm ˈæftəɹ ju bˈʊk.",
+  "oido": "First, we pick you up at your hotel in Punta Cana. We tell you the exact time after you book.",
+  "nota": 1.0,
+  "seg": 5.11
+ },
+ {
+  "escena": "camino",
+  "texto": "And we take you to the ranch, where the adventure begins. Round-trip transport is included.",
+  "voz": "And we take you to the ranch, where the adventure begins. Round-trip transport is included.",
+  "fonemas": "ænd wi tˈAk ju tə ðə ɹˈænʧ, wˌɛɹ ðɪ ədvˈɛnʧəɹ bɪɡˈɪnz. ɹˈWndtɹˈɪp tɹˈænspoɹt ɪz ɪŋklˈudd.",
+  "oido": "And we take you to the ranch, where the adventure begins. Round trip transport is included.",
+  "nota": 1.0,
+  "seg": 4.87
+ },
+ {
+  "escena": "camino",
+  "texto": "Would you rather get there on your own? You can also go straight to the ranch. We give you the location when you book.",
+  "voz": "Would you rather get there on your own? You can also go straight to the ranch. We give you the location when you book.",
+  "fonemas": "wʊd ju ɹˈæðəɹ ɡɛt ðɛɹ ˌɔn jʊɹ ˈOn? ju kæn ˈɔlsO ɡˌO stɹˈAt tə ðə ɹˈænʧ. wi ɡˈɪv ju ðə lOkˈAʃən wɛn ju bˈʊk.",
+  "oido": "Would you rather get there on your own? You can also go straight to the ranch. We give you the location when you book.",
+  "nota": 1.0,
+  "seg": 5.38
+ },
+ {
+  "escena": "charla",
+  "texto": "When you arrive, the team gives you a safety briefing. They explain how to drive the buggy, and what the route is like.",
+  "voz": "When you arrive, the team gives you a safety briefing. They explain how to drive the buggy, and what the route is like.",
+  "fonemas": "wˌɛn ju əɹɹˈIv, ðə tˈim ɡˈɪvz ju ə sˈAfti bɹˈifɪŋ. ðA ɛksplˈAn hˌW tə dɹˈIv ðə bˈʌɡi, ænd wʌt ðə ɹˈWt ɪz lˈIk.",
+  "oido": "When you arrive, the team gives you a safety briefing. They explain how to drive the buggy and what the route is like.",
+  "nota": 1.0,
+  "seg": 6.13
+ },
+ {
+  "escena": "ruta",
+  "texto": "And off we go! You drive along dirt and mud trails, all the way to Macao Beach.",
+  "voz": "And off we go! You drive along dirt and mud trails, all the way to Macao Beach.",
+  "fonemas": "ænd ˈɔf wi ɡˈO! ju dɹˈIv əlˈɔŋ dˈɜɹt ænd mˈʌd tɹˈAlz, ˈɔl ðə wˈA tə mˈɑkˈW bˈiʧ.",
+  "oido": "And off we go. You drive along dirt and mud trails, all the way to Makau Beach.",
+  "nota": 0.967,
+  "seg": 4.51
+ },
+ {
+  "escena": "playa",
+  "texto": "At Macao Beach you take a dip, to cool off and wash off the mud.",
+  "voz": "At Macao Beach you take a dip, to cool off and wash off the mud.",
+  "fonemas": "æt mˈɑkˈW bˈiʧ ju tˈAk ə dˈɪp, tə kˈul ˈɔf ænd wˈɑʃ ˈɔf ðə mˈʌd.",
+  "oido": "At Makau Beach, you take a dip to cool off and wash off the mud.",
+  "nota": 0.958,
+  "seg": 3.44
+ },
+ {
+  "escena": "cenote",
+  "texto": "Then we continue to Cenote Taíno. Here you take another dip, in crystal-clear water.",
+  "voz": "Then we continue to Cenote Taíno. Here you take another dip, in crystal-clear water.",
+  "fonemas": "ðˈɛn wi kəntˈɪnju tə sˈɛnOt tˈɑˈinO. hˈɪɹ ju tˈAk ənˈʌðəɹ dˈɪp, ɪn kɹˈɪstəlklˈɪɹ wˈɔTəɹ.",
+  "oido": "Then we continue to Senot Taino. Here you take another dip in crystal clear water.",
+  "nota": 0.977,
+  "seg": 4.68
+ },
+ {
+  "escena": "retorno",
+  "texto": "After that we return to the ranch, where the route ends.",
+  "voz": "After that we return to the ranch, where the route ends.",
+  "fonemas": "ˈæftəɹ ðæt wi ɹtˈɜɹn tə ðə ɹˈænʧ, wˌɛɹ ðə ɹˈWt ˈɛndz.",
+  "oido": "After that we return to the ranch, where the route ends.",
+  "nota": 1.0,
+  "seg": 2.53
+ },
+ {
+  "escena": "retorno",
+  "texto": "And if we picked you up, we take you back to your hotel.",
+  "voz": "And if we picked you up, we take you back to your hotel.",
+  "fonemas": "ænd ɪf wi pˈɪkt ju ˈʌp, wi tˈAk ju bˈæk tə jʊɹ hOtˈɛl.",
+  "oido": "And if we picked you up, we take you back to your hotel.",
+  "nota": 1.0,
+  "seg": 2.59
+ },
+ {
+  "escena": "turnos",
+  "texto": "There are three time slots every day: in the morning, around midday, and in the afternoon. Each one lasts three hours.",
+  "voz": "There are three time slots every day: in the morning, around midday, and in the afternoon. Each one lasts three hours.",
+  "fonemas": "ðɛɹˌɑɹ θɹˈi tˈIm slˈɑts ˈɛvɹi dˈA: ɪnðə mˈɔɹnɪŋ, əɹɹˈWnd mˌɪddˈA, ænd ɪnðɪ ˌæftəɹnˈun. ˈiʧ wˈʌn lˈæsts θɹˈi ˈWəɹz.",
+  "oido": "There are three time slots every day. In the morning, a round midday and in the afternoon. Each one lasts three hours.",
+  "nota": 1.0,
+  "seg": 6.84
+ },
+ {
+  "escena": "unidades",
+  "texto": "You choose the vehicle. For two people, there is the quad bike, the classic tube-frame car, and the Kayo.",
+  "voz": "You choose the vehicle. For two people, there is the quad bike, the classic tube-frame car, and the K.O..",
+  "fonemas": "ju ʧˈuz ðə vˈiəkəl. fɔɹ tˈu pˈipəl, ðɛɹ ɪz ðə kwˈɑd bˈIk, ðə klˈæsɪk tˈubfɹˈAm kˈɑɹ, ænd ðə kˈA. ˈO.",
+  "oido": "You choose the vehicle. For two people, there is the quad bike, the classic tube frame car, and the K. Oh.",
+  "nota": 0.994,
+  "seg": 5.89
+ },
+ {
+  "escena": "unidades",
+  "texto": "For four people, there are the family tube-frame buggy and the Kayo family. And you pay per vehicle, not per person.",
+  "voz": "For four people, there are the family tube-frame buggy and the K.O. family. And you pay per vehicle, not per person.",
+  "fonemas": "fɔɹ fˈoɹ pˈipəl, ðɛɹˌɑɹ ðə fˈæmɪli tˈubfɹˈAm bˈʌɡi ænd ðə kˈA. ˈO. fˈæmɪli. ænd ju pˈA pɜɹ vˈiəkəl, nˌɑt pɜɹ pˈɜɹsən.",
+  "oido": "For four people, there are the family tube frame buggy and the K. Oh, family, and you pay per vehicle, not per person.",
+  "nota": 0.994,
+  "seg": 6.8
+ },
+ {
+  "escena": "quien",
+  "texto": "To drive, you must be an adult and have a driver's license.",
+  "voz": "To drive, you must be an adult and have a driver's license.",
+  "fonemas": "tə dɹˈIv, ju mˈʌst bi ən ədˈʌlt ænd hæv ə dɹˈIvəɹz lˈIsəns.",
+  "oido": "To drive, you must be an adult and have a driver's license.",
+  "nota": 1.0,
+  "seg": 3.18
+ },
+ {
+  "escena": "quien",
+  "texto": "Children can ride as passengers, at any age. Babies go in a four-seat buggy, in the back, with an adult.",
+  "voz": "Children can ride as passengers, at any age. Babies go in a four-seat buggy, in the back, with an adult.",
+  "fonemas": "ʧˈɪldɹən kæn ɹˈId æz pˈæsɪnʤəɹz, æT ˌɛni ˈAʤ. bˈAbiz ɡˌO ɪn ə fˈoɹsˈit bˈʌɡi, ɪnðə bˈæk, wɪð ən ədˈʌlt.",
+  "oido": "Children can ride as passengers at any age. Babies go in a four-seat buggy in the back with an adult.",
+  "nota": 1.0,
+  "seg": 5.95
+ },
+ {
+  "escena": "quien",
+  "texto": "And in late pregnancy, you cannot take part, for safety reasons.",
+  "voz": "And in late pregnancy, you cannot take part, for safety reasons.",
+  "fonemas": "ænd ɪn lˈAt pɹˈɛɡnənsi, ju kænˈɑt tˈAk pˈɑɹt, fɔɹ sˈAfti ɹˈizənz.",
+  "oido": "And in late pregnancy, you cannot take part for safety reasons.",
+  "nota": 1.0,
+  "seg": 3.54
+ },
+ {
+  "escena": "incluye",
+  "texto": "Round-trip transport, three hours in the buggy, the safety briefing, and the visits to Macao Beach and Cenote Taíno are all included.",
+  "voz": "Round-trip transport, three hours in the buggy, the safety briefing, and the visits to Macao Beach and Cenote Taíno are all included.",
+  "fonemas": "ɹˈWndtɹˈɪp tɹˈænspoɹt, θɹˈi ˈWəɹz ɪnðə bˈʌɡi, ðə sˈAfti bɹˈifɪŋ, ænd ðə vˈɪzɪts tə mˈɑkˈW bˈiʧ ænd sˈɛnOt tˈɑˈinO ɑɹ ˈɔl ɪŋklˈudd.",
+  "oido": "Round-trip transport, three hours in the buggy, the safety briefing, and the visits to Makau Beach and Senot Taino are all included.",
+  "nota": 0.967,
+  "seg": 7.36
+ },
+ {
+  "escena": "llevar",
+  "texto": "Wear clothes you don't mind getting dirty, with your swimsuit underneath. Also bring closed-toe shoes, goggles, a bandana for the dust, a towel and a change of clothes.",
+  "voz": "Wear clothes you don't mind getting dirty, with your swimsuit underneath. Also bring closed-toe shoes, goggles, a bandana for the dust, a towel and a change of clothes.",
+  "fonemas": "wˈɛɹ klˈOðz ju dˈOnt mˈInd ɡˌɛTɪŋ dˈɜɹTi, wɪð jʊɹ swˈɪmsut ˌʌndəɹnˈiθ. ˈɔlsO bɹˈɪŋ klˈOzdtˈO ʃˈuz, ɡˈɑɡəlz, ə bændˈɑnə fəɹðə dˈʌst, ə tˈWəl ænd ə ʧˈAnʤ ʌv klˈOðz.",
+  "oido": "Wear clothes you don't mind getting dirty with your swimsuit underneath. Also bring clothes, toe shoes, goggles, a bandana for the dust, a towel and a change of clothes.",
+  "nota": 0.981,
+  "seg": 9.52
+ },
+ {
+  "escena": "pago",
+  "texto": "How do you pay? In cash, on the same day, when we pick you up or when you get to the ranch. Or online, by card or PayPal, when you book.",
+  "voz": "How do you pay? In cash, on the same day, when we pick you up or when you get to the ranch. Or online, by card or PayPal, when you book.",
+  "fonemas": "hˌW dˈu ju pˈA? ɪn kˈæʃ, ɔnðə sˈAm dˈA, wˌɛn wi pˈɪk ju ˌʌp ɔɹ wɛn ju ɡɛt tə ðə ɹˈænʧ. ɔɹ ˈɑnlIn, bI kˈɑɹd ɔɹ pˈA pˈæl, wˌɛn ju bˈʊk.",
+  "oido": "How do you pay, in cash, on the same day, when we pick you up or when you get to the ranch? Or online, by card or PayPal, when you book.",
+  "nota": 1.0,
+  "seg": 7.39
+ },
+ {
+  "escena": "cambio",
+  "texto": "If your plans change, you get your money back, as long as you let us know at least 24 hours before.",
+  "voz": "If your plans change, you get your money back, as long as you let us know at least 24 hours before.",
+  "fonemas": "ɪf jʊɹ plˈænz ʧˈAnʤ, ju ɡɛt jʊɹ mˈʌni bˈæk, æz lˈɔŋ æz ju lˈɛt ˌʌs nˈO æt lˈist twˈɛnti fˈoɹ ˈWəɹz bfˈoɹ.",
+  "oido": "If your plans change, you get your money back, as long as you let us know at least 24 hours before.",
+  "nota": 1.0,
+  "seg": 5.51
+ },
+ {
+  "escena": "cambio",
+  "texto": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "voz": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "fonemas": "ɪf wi hæv tə kˈænsəl bɪkˈʌz ʌv bˈæd wˈɛðəɹ, wi ʧˈAnʤ ðə dˈAt. ænd ɪf ju kˈænt mˈAk ɪt, ju ɡɛt wˈʌnhˈʌndɹɪd pəɹsˈɛnt ʌv jʊɹ mˈʌni bˈæk.",
+  "oido": "If we have to cancel because of bad weather, we change the date. And if you can't make it, you get 100% of your money back.",
+  "nota": 1.0,
+  "seg": 7.17
+ },
+ {
+  "escena": "cierre",
+  "texto": "We go every day. Book at Beditours.com. And get ready for the mud!",
+  "voz": "We go every day. Book at Beditours.com. And get ready for the mud!",
+  "fonemas": "wi ɡˌO ˈɛvɹi dˈA. bˈʊk æt bˈɛditˈʊɹz dˈɑt kˈɑm. ænd ɡɛt ɹˈɛdi fəɹðə mˈʌd!",
+  "oido": "We go every day, book at beditours.com and get ready for the mud.",
+  "nota": 1.0,
+  "seg": 3.83
+ }
+]

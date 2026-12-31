@@ -1,0 +1,200 @@
+[
+ {
+  "escena": "gancho",
+  "texto": "¿Estás en Bayahíbe, y quieres hacer snorkel y descansar en una isla del Caribe?",
+  "voz": "¿Estás en Bayahíbe, y quieres hacer esnórkel y descansar en una isla del Caribe?",
+  "fonemas": "estˈas em bˌaʝaˈiβe, i kjˈeɾes asˈeɾ esnˈoɾkel i ðˌeskansˈaɾ en ˈuna ˈisla ðel kaɾˈiβe?",
+  "oido": "Estás en Bayahíbe y quieres hacer snorkel y descansar en una isla del Caribe.",
+  "nota": 1.0,
+  "seg": 4.44
+ },
+ {
+  "escena": "gancho",
+  "texto": "¡Hola! Soy Bedi, la cotorra de Beditours, y te cuento paso a paso cómo es Isla Catalina, saliendo desde Bayahíbe.",
+  "voz": "¡Hola! Soy Bedi, la cotorra de Beditours, y te cuento paso a paso cómo es Isla Catalina, saliendo desde Bayahíbe.",
+  "fonemas": "ˈola! sˈoɪ βˈeði, la kotˈora ðe βˌeðitˈuɾs, i te kwˈɛnto pˈaso a pˈaso kˈomo ˈes ˈisla kˌatalˈina, saljˈɛndo ðˌesðe βˌaʝaˈiβe.",
+  "oido": "Hola, soy Bedi, la cotorra de Beditours y te cuento paso a paso cómo es Isla Catalina, saliendo desde Bayahíbe.",
+  "nota": 1.0,
+  "seg": 6.42
+ },
+ {
+  "escena": "hotel",
+  "texto": "Primero, un taxi te recoge en tu hotel de Bayahíbe. La hora exacta te la decimos después de reservar.",
+  "voz": "Primero, un taxi te recoge en tu hotel de Bayahíbe. La hora exacta te la decimos después de reservar.",
+  "fonemas": "pɾimˈeɾo, ˈun tˈaksi te rekˈoxe en tu otˈel ðe βˌaʝaˈiβe. la ˈoɾa eksˈakta te la ðesˈimos ðespwˈes ðe rˌeseɾβˈaɾ.",
+  "oido": "Primero, un taxi te recoge en tu hotel de Bayahíbe. La hora exacta te la decimos después de reservar.",
+  "nota": 1.0,
+  "seg": 5.73
+ },
+ {
+  "escena": "camino",
+  "texto": "El taxi te lleva al cruce de Benerito, donde te reúnes con nosotros. Son de 15 a 20 minutos.",
+  "voz": "El taxi te lleva al cruce de Benerito, donde te reúnes con nosotros. Son de 15 a 20 minutos.",
+  "fonemas": "el tˈaksi te ʝˈeβa al kɾˈuse ðe βˌeneɾˈito, dˌonde te reˈunes kon nosˈotɾos. sˈon de kˈinse a βˈeɪnte minˈutos.",
+  "oido": "El taxi te lleva al cruce de Benerito donde te reúnes con nosotros, son de 15 a 20 minutos.",
+  "nota": 1.0,
+  "seg": 5.71
+ },
+ {
+  "escena": "camino",
+  "texto": "El taxi es de ida y vuelta, y se suma al total de tu reserva. Si prefieres llegar al muelle por tu cuenta, no lo pagas.",
+  "voz": "El taxi es de ida y vuelta, y se suma al total de tu reserva. Si prefieres llegar al muelle por tu cuenta, no lo pagas.",
+  "fonemas": "el tˈaksi ˈes ðe ˈiða i βwˈelta, i se sˈuma al totˈal ðe tu resˈeɾβa. si pɾefjˈeɾes ʝeɣˈaɾ al mwˈejje poɾ tu kwˈɛnta, nˈo lo pˈaɣas.",
+  "oido": "El taxi es de ida y vuelta y se suma al total de tu reserva. Si prefieres llegar al muelle por tu cuenta, no lo pagas.",
+  "nota": 1.0,
+  "seg": 6.88
+ },
+ {
+  "escena": "romana",
+  "texto": "De ahí vamos juntos al puerto de La Romana. Son unos 20 minutos.",
+  "voz": "De ahí vamos juntos al puerto de La Romana. Son unos 20 minutos.",
+  "fonemas": "de aˈi βˈamos xˈuntos al pwˈeɾto ðe la romˈana. sˈon ˈunos βˈeɪnte minˈutos.",
+  "oido": "De ahí vamos juntos al Puerto de la Romana, son unos 20 minutos.",
+  "nota": 1.0,
+  "seg": 4.04
+ },
+ {
+  "escena": "embarque",
+  "texto": "En La Romana subimos al barco, y salimos hacia Isla Catalina.",
+  "voz": "En La Romana subimos al barco, y salimos hacia Isla Catalina.",
+  "fonemas": "en la romˈana suβˈimos al βˈaɾko, i salˈimos ˌasja ˈisla kˌatalˈina.",
+  "oido": "En la romana subimos al barco y salimos hacia Isla Catalina.",
+  "nota": 1.0,
+  "seg": 3.56
+ },
+ {
+  "escena": "snorkel",
+  "texto": "Antes de llegar a la playa, hacemos una parada para hacer snorkel en los arrecifes.",
+  "voz": "Antes de llegar a la playa, hacemos una parada para hacer esnórkel en los arrecifes.",
+  "fonemas": "ˈantes ðe ʝeɣˈaɾ a la plˈaʝa, asˈemos ˈuna paɾˈaða pˌaɾa asˈeɾ esnˈoɾkel en los ˌaresˈifes.",
+  "oido": "Antes de llegar a la playa, hacemos una parada para hacer snorkel en los arrecifes.",
+  "nota": 1.0,
+  "seg": 4.59
+ },
+ {
+  "escena": "snorkel",
+  "texto": "Aquí exploras los arrecifes, y ves peces tropicales y corales, en agua cristalina.",
+  "voz": "Aquí exploras los arrecifes, y ves peces tropicales y corales, en agua cristalina.",
+  "fonemas": "akˈi eksplˈoɾas los ˌaresˈifes, i βˈes pˈeses tɾˌopikˈales i koɾˈales, en ˈaɣwa kɾˌistalˈina.",
+  "oido": "Aquí exploras los arrecifes y ves peces tropicales y corales en agua cristalina.",
+  "nota": 1.0,
+  "seg": 4.71
+ },
+ {
+  "escena": "isla",
+  "texto": "Luego llegamos a Isla Catalina, y nos quedamos alrededor de dos horas.",
+  "voz": "Luego llegamos a Isla Catalina, y nos quedamos alrededor de dos horas.",
+  "fonemas": "luˈeɣo ʝeɣˈamos a ˈisla kˌatalˈina, i nos keðˈamos ˌalreðeðˈoɾ ðe ðˈos ˈoɾas.",
+  "oido": "Luego llegamos a Isla Catalina y nos quedamos alrededor de dos horas.",
+  "nota": 1.0,
+  "seg": 3.99
+ },
+ {
+  "escena": "isla",
+  "texto": "Tienes tiempo libre para bañarte, descansar y disfrutar de la playa.",
+  "voz": "Tienes tiempo libre para bañarte, descansar y disfrutar de la playa.",
+  "fonemas": "tjˈenes tjˈempo lˈiβɾe pˌaɾa βaɲˈaɾte, dˌeskansˈaɾ i ðˌisfɾutˈaɾ ðe la plˈaʝa.",
+  "oido": "Tienes tiempo libre para bañarte, descansar y disfrutar de la playa.",
+  "nota": 1.0,
+  "seg": 3.81
+ },
+ {
+  "escena": "almuerzo",
+  "texto": "También tienes almuerzo buffet, de comida dominicana, con opciones para vegetarianos.",
+  "voz": "También tienes almuerzo bufé, de comida dominicana, con opciones para vegetarianos.",
+  "fonemas": "tambjˈen tjˈenes almwˈeɾso βufˈe, de komˈiða ðˌominikˈana, kon opsjˈones pˌaɾa βˌexetaɾjˈanos.",
+  "oido": "También tienes almuerzo buffet de comida dominicana con opciones para vegetarianos.",
+  "nota": 1.0,
+  "seg": 4.62
+ },
+ {
+  "escena": "vuelta",
+  "texto": "Después, el barco nos lleva de vuelta a La Romana. Normalmente llegamos entre las cuatro y las cuatro y media de la tarde.",
+  "voz": "Después, el barco nos lleva de vuelta a La Romana. Normalmente llegamos entre las cuatro y las cuatro y media de la tarde.",
+  "fonemas": "despwˈes, el βˈaɾko nos ʝˈeβa ðe βwˈelta a la romˈana. noɾmˈalmˈente ʝeɣˈamos ˌentɾe las kwˈatɾo i las kwˈatɾo i mˈeðja ðe la tˈaɾðe.",
+  "oido": "Después, el barco nos lleva de vuelta a la romana. Normalmente llegamos entre las 4 y las 4 y media de la tarde.",
+  "nota": 0.924,
+  "seg": 6.63
+ },
+ {
+  "escena": "regreso",
+  "texto": "Vamos por carretera al punto de encuentro, y de ahí el taxi te lleva a tu hotel.",
+  "voz": "Vamos por carretera al punto de encuentro, y de ahí el taxi te lleva a tu hotel.",
+  "fonemas": "bˈamos poɾ kˌaretˈeɾa al pˈunto ðe enkwˈɛntɾo, i ðe aˈi el tˈaksi te ʝˈeβa a tu otˈel.",
+  "oido": "Vamos por carretera al punto de encuentro y de ahí el taxi te lleva a tu hotel.",
+  "nota": 1.0,
+  "seg": 4.18
+ },
+ {
+  "escena": "regreso",
+  "texto": "Y así llegas de regreso a tu hotel de Bayahíbe.",
+  "voz": "Y así llegas de regreso a tu hotel de Bayahíbe.",
+  "fonemas": "i asˈi ʝˈeɣas ðe reɣɾˈeso a tu otˈel ðe βˌaʝaˈiβe.",
+  "oido": "Y así llegas de regreso a tu hotel de Bayahíbe.",
+  "nota": 1.0,
+  "seg": 2.73
+ },
+ {
+  "escena": "ruta",
+  "texto": "Ten en cuenta que el recorrido y las paradas pueden variar, según las condiciones del mar.",
+  "voz": "Ten en cuenta que el recorrido y las paradas pueden variar, según las condiciones del mar.",
+  "fonemas": "tˈen en kwˈɛnta ke el rˌekorˈiðo i las paɾˈaðas pwˈeðem baɾjˈaɾ, seɣˈun las kˌondisjˈones ðel mˈaɾ.",
+  "oido": "Ten en cuenta que el recorrido y las paradas pueden variar según las condiciones del mar.",
+  "nota": 1.0,
+  "seg": 4.75
+ },
+ {
+  "escena": "incluye",
+  "texto": "La excursión incluye el paseo en barco, la parada de snorkel, el tiempo libre en la playa y el almuerzo buffet.",
+  "voz": "La excursión incluye el paseo en barco, la parada de esnórkel, el tiempo libre en la playa y el almuerzo bufé.",
+  "fonemas": "la ˌekskuɾsjˈon inklˈuʝe el pasˈeo em bˈaɾko, la paɾˈaða ðe esnˈoɾkel, el tjˈempo lˈiβɾe en la plˈaʝa i el almwˈeɾso βufˈe.",
+  "oido": "La excursión incluye el paseo en barco, la parada de snorkel, el tiempo libre en la playa y el almuerzo buffet.",
+  "nota": 1.0,
+  "seg": 6.03
+ },
+ {
+  "escena": "llevar",
+  "texto": "Trae traje de baño, toalla, protector solar y una muda de ropa. Y algo de efectivo, por si quieres comprar un recuerdo.",
+  "voz": "Trae traje de baño, toalla, protector solar y una muda de ropa. Y algo de efectivo, por si quieres comprar un recuerdo.",
+  "fonemas": "tɾˈae tɾˈaxe ðe βˈaɲo, toˈajja, pɾˌotektˈoɾ solˈaɾ i ˈuna mˈuða ðe rˈopa. i ˈalɣo ðe ˌefektˈiβo, poɾ si kjˈeɾes kompɾˈaɾ ˈun rekwˈeɾðo.",
+  "oido": "Trae traje de baño, toalla, protector solar y una muda de ropa. Y algo defectivo, por si quieres comprar un recuerdo.",
+  "nota": 0.995,
+  "seg": 6.93
+ },
+ {
+  "escena": "pago",
+  "texto": "¿Cómo pagas? En efectivo, el mismo día, cuando te recogemos. O en línea, con tarjeta o con PayPal, al momento de reservar.",
+  "voz": "¿Cómo pagas? En efectivo, el mismo día, cuando te recogemos. O en línea, con tarjeta o con PayPal, al momento de reservar.",
+  "fonemas": "kˈomo pˈaɣas? en ˌefektˈiβo, el mˈismo ðˈia, kwˌando te rˌekoxˈemos. o en lˈinea, kon taɾxˈeta o kom pˈeipal, al momˈɛnto ðe rˌeseɾβˈaɾ.",
+  "oido": "¿Cómo pagas, en efectivo, el mismo día cuando te recogemos? O en línea, con tarjeta o con PayPal, al momento de reservar.",
+  "nota": 1.0,
+  "seg": 7.11
+ },
+ {
+  "escena": "cambio",
+  "texto": "Si cambias de planes, te devolvemos tu dinero, siempre que nos avises al menos 24 horas antes.",
+  "voz": "Si cambias de planes, te devolvemos tu dinero, siempre que nos avises al menos 24 horas antes.",
+  "fonemas": "si kˈambjas ðe plˈanes, te ðˌeβolβˈemos tu ðinˈeɾo, sjˈempɾe ke nos aβˈises al mˈenos βˌeɪntikwˈatɾo ˈoɾas ˈantes.",
+  "oido": "Si cambias de planes, te devolvemos tu dinero, siempre que nos avises al menos 24 horas antes.",
+  "nota": 1.0,
+  "seg": 5.86
+ },
+ {
+  "escena": "cambio",
+  "texto": "Si tenemos que cancelar por mal tiempo, cambiamos la fecha. Y si no puedes, te devolvemos el 100 % de tu dinero.",
+  "voz": "Si tenemos que cancelar por mal tiempo, cambiamos la fecha. Y si no puedes, te devolvemos el cien por ciento de tu dinero.",
+  "fonemas": "si tenˈemos ke kˌanselˈaɾ poɾ mˈal tjˈempo, kambjˈamos la fˈeʧa. i si nˈo pwˈeðes, te ðˌeβolβˈemos el sjˈem poɾ sjˈɛnto ðe tu ðinˈeɾo.",
+  "oido": "Si tenemos que cancelar por mal tiempo, cambiamos la fecha. Y si no puedes, te devolvemos el 100% de tu dinero.",
+  "nota": 1.0,
+  "seg": 6.82
+ },
+ {
+  "escena": "cierre",
+  "texto": "Salimos de lunes a viernes. Reserva en Beditours.com. ¡Nos vemos en Isla Catalina!",
+  "voz": "Salimos de lunes a viernes. Reserva en Beditours.com. ¡Nos vemos en Isla Catalina!",
+  "fonemas": "salˈimos ðe lˈunes a βjˈeɾnes. resˈeɾβa em bˌeðitˈuɾs pˈunto kˈom. nos βˈemos en ˈisla kˌatalˈina!",
+  "oido": "Salimos de lunes a viernes, reservaenbeditours.com, nos vemos en Isla Catalina.",
+  "nota": 1.0,
+  "seg": 4.9
+ }
+]
