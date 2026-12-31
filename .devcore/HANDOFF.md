@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T21:12:33-04:00
+- Fecha: 2026-12-30T21:27:25-04:00
 - Rama: main
-- Último commit base verificado: `ef23dce3f798f865082548c0f3d5268006f60dd4` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: dos cambios de la base de datos tenían el mismo número; el del aviso de pago aprobado pasa a 20261230044900, en el orden en que se aplicó. No toca la base publicada.
+- Último commit base verificado: `c2b959639583ee74810f173900433f5388ee175b` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: corregidas dos pruebas internas atrasadas (hora «am» en los avisos de privadas; enlaces del panel de contenido sin depender de la excursión del día). No cambia la web.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, supabase/migrations/20261230010000_beditours_aviso_pago_aprobado.sql -> supabase/migrations/20261230044900_beditours_aviso_pago_aprobado.sql
-- Avances anteriores: el botón «Reservas y clics» del bot cuenta a todos los visitantes (recuento anónimo) y todas las reservas, no solo a quien aceptaba la medición. | Barco y lancha privados dicen «Todo incluido» en la página (título de lo que incluye, introducción y descripción para buscadores); las fotos se siguen comprand… | textos puestos de acuerdo con las reglas (Saona desde Miches, privadas y catamarán, efectivo, transporte del parque); sin cambios de precios ni reglas.
+- Archivos modificados: .devcore/CHANGELOG.md, tests/privadas-telegram.mjs, tests/studio-panel.mjs
+- Avances anteriores: dos cambios de la base de datos tenían el mismo número; el del aviso de pago aprobado pasa a 20261230044900, en el orden en que se aplicó. No toca la base publ… | el botón «Reservas y clics» del bot cuenta a todos los visitantes (recuento anónimo) y todas las reservas, no solo a quien aceptaba la medición. | Barco y lancha privados dicen «Todo incluido» en la página (título de lo que incluye, introducción y descripción para buscadores); las fotos se siguen comprand…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

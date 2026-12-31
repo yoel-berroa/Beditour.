@@ -1,14 +1,15 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-30T21:12:33-04:00",
+  "updated_at": "2026-12-30T21:27:25-04:00",
   "rama": "main",
-  "baseline_commit": "ef23dce3f798f865082548c0f3d5268006f60dd4",
-  "ultimo_avance": "dos cambios de la base de datos tenían el mismo número; el del aviso de pago aprobado pasa a 20261230044900, en el orden en que se aplicó. No toca la base publicada.",
+  "baseline_commit": "c2b959639583ee74810f173900433f5388ee175b",
+  "ultimo_avance": "corregidas dos pruebas internas atrasadas (hora «am» en los avisos de privadas; enlaces del panel de contenido sin depender de la excursión del día). No cambia la web.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
-    "supabase/migrations/20261230010000_beditours_aviso_pago_aprobado.sql -> supabase/migrations/20261230044900_beditours_aviso_pago_aprobado.sql"
+    "tests/privadas-telegram.mjs",
+    "tests/studio-panel.mjs"
   ],
-  "cambios": "el botón «Reservas y clics» del bot cuenta a todos los visitantes (recuento anónimo) y todas las reservas, no solo a quien aceptaba la medición. | Barco y lancha privados dicen «Todo incluido» en la página (título de lo que incluye, introducción y descripción para buscadores); las fotos se siguen comprand… | textos puestos de acuerdo con las reglas (Saona desde Miches, privadas y catamarán, efectivo, transporte del parque); sin cambios de precios ni reglas.",
+  "cambios": "dos cambios de la base de datos tenían el mismo número; el del aviso de pago aprobado pasa a 20261230044900, en el orden en que se aplicó. No toca la base publ… | el botón «Reservas y clics» del bot cuenta a todos los visitantes (recuento anónimo) y todas las reservas, no solo a quien aceptaba la medición. | Barco y lancha privados dicen «Todo incluido» en la página (título de lo que incluye, introducción y descripción para buscadores); las fotos se siguen comprand…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"

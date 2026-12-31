@@ -26,7 +26,9 @@ ctx.session='fixture';await e('growth-refresh').onclick();assert.equal(requests,
 const flatten=n=>[n,...n.children.flatMap(flatten)];
 const nodes=flatten(e('growth-body')),labels=nodes.map(n=>n.textContent).join(' ');
 assert.match(labels,/Plan editorial/);assert.match(labels,/SEO comercial · Beditours AI 4.0/);assert.match(labels,/Sin lectura API del día/);assert.match(labels,/Embudo por ficha/);assert.equal(latest.optimization.checks.length,priorityPages.length);assert.ok(labels.includes(latest.studio.draft.title));assert.equal(draws,1);
-assert.equal(nodes.filter(n=>n.tag==='a'&&n.href.endsWith('/isla-saona')).length>=7,true);
+// Cada ficha revisada tiene su enlace, y la del borrador del día también; no depende de qué excursión toque hoy.
+const hrefs=new Set(nodes.filter(n=>n.tag==='a').map(n=>n.href));
+assert.deepEqual(priorityPages.filter(p=>!hrefs.has(p)),[]);assert.ok(hrefs.has(latest.studio.draft.page));
 assert.ok(nodes.some(n=>n.textContent==='Descargar portada PNG'&&!n.disabled));
 ctx.window.clearGrowth();assert.equal(e('growth-body').children.length,0);
 console.log('PASS panel privado, sesión, portada simulada, idiomas y cierre');
