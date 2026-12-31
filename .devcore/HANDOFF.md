@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T19:29:05-04:00
+- Fecha: 2026-12-30T19:57:24-04:00
 - Rama: main
-- Último commit base verificado: `2d4e1a436bbfc1c01c72beeff7875aed5ffd2a98` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: se quitó «Coordinar mi recogida»; lancha y barco privados también salen para Miches (orden del propietario).
+- Último commit base verificado: `48f668621b5a2287b4a819af8544bfeb979633df` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: textos puestos de acuerdo con las reglas (Saona desde Miches, privadas y catamarán, efectivo, transporte del parque); sin cambios de precios ni reglas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, assets/i18n/de/reservar.js, assets/i18n/en/reservar.js, assets/i18n/fr/reservar.js, assets/i18n/it/reservar.js, assets/i18n/pt/reservar.js, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, … y 277 más
-- Avances anteriores: se quitó la opción «Estoy o estaré en otro lugar» del inicio, fichas, ventana de zona y formularios (orden del propietario). | barco y lancha privados anuncian recogida incluida en el precio desde cualquier lugar, sin extra (orden del propietario). | Corrección de redacción en español: aviso de punto de encuentro y hora, «bufé», datos de salida en guías y frases confusas.
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, catamaran-privado-punta-cana.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/catamaran-privado-punta-cana.html, de/excursiones-desde-miches.html, de/guia-preguntas-frecuentes.html, de/paseo-a-caballo-punta-cana.html, de/polaris-de-noche-punta-cana.html, … y 58 más
+- Avances anteriores: se quitó «Coordinar mi recogida»; lancha y barco privados también salen para Miches (orden del propietario). | se quitó la opción «Estoy o estaré en otro lugar» del inicio, fichas, ventana de zona y formularios (orden del propietario). | barco y lancha privados anuncian recogida incluida en el precio desde cualquier lugar, sin extra (orden del propietario).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

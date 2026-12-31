@@ -6925,12 +6925,12 @@
       "it": "Posso pagare in contanti?",
       "de": "Kann ich bar bezahlen?"
     },
-    "Sí, en Saona, Saona VIP, Catalina, Santo Domingo, Samaná, Buggy y Delfines. Pagas el día de la actividad, en la recogida; en Delfines también al llegar al parque.": {
-      "en": "Yes, for Saona, Saona VIP, Catalina, Santo Domingo, Samaná, Buggy and Dolphins. You pay on the day of the activity, at pickup; for Dolphins also on arrival at the park.",
-      "fr": "Oui, pour Saona, Saona VIP, Catalina, Saint-Domingue, Samaná, Buggy et Dauphins. Vous payez le jour de l’activité, à la prise en charge ; pour les dauphins aussi à l’arrivée au parc.",
-      "pt": "Sim, em Saona, Saona VIP, Catalina, Santo Domingo, Samaná, Buggy e Golfinhos. Paga no dia da atividade, na recolha; nos Golfinhos também à chegada ao parque.",
-      "it": "Sì, per Saona, Saona VIP, Catalina, Santo Domingo, Samaná, Buggy e Delfini. Paghi il giorno dell’attività, al prelievo; per i delfini anche all’arrivo al parco.",
-      "de": "Ja, bei Saona, Saona VIP, Catalina, Santo Domingo, Samaná, Buggy und Delfinen. Sie zahlen am Tag der Aktivität bei der Abholung; bei den Delfinen auch bei Ankunft im Park."
+    "Sí, en Saona, Saona VIP, Catalina, Santo Domingo, Samaná, Buggy, Jet ski, las actividades de Bávaro Adventure Park y Delfines. Pagas el día de la actividad, en la recogida o en el punto de encuentro; en Delfines también al llegar al parque. En las excursiones privadas puedes pagar en efectivo el 60 % restante.": {
+      "en": "Yes, for Saona, Saona VIP, Catalina, Santo Domingo, Samaná, Buggy, Jet ski, Bávaro Adventure Park activities and Dolphins. You pay on the day of the activity, at pickup or at the meeting point; for Dolphins also on arrival at the park. On private excursions you can pay the remaining 60% in cash.",
+      "fr": "Oui, pour Saona, Saona VIP, Catalina, Saint-Domingue, Samaná, Buggy, Jet ski, les activités de Bávaro Adventure Park et les Dauphins. Vous payez le jour de l’activité, à la prise en charge ou au point de rendez-vous ; pour les dauphins aussi à l’arrivée au parc. Pour les excursions privées, les 60 % restants peuvent être payés en espèces.",
+      "pt": "Sim, em Saona, Saona VIP, Catalina, Santo Domingo, Samaná, Buggy, Jet ski, atividades do Bávaro Adventure Park e Golfinhos. Você paga no dia da atividade, na recolha ou no ponto de encontro; nos Golfinhos também ao chegar ao parque. Nos passeios privados, os 60 % restantes podem ser pagos em dinheiro.",
+      "it": "Sì, per Saona, Saona VIP, Catalina, Santo Domingo, Samaná, Buggy, Jet ski, le attività di Bávaro Adventure Park e i Delfini. Paghi il giorno dell’attività, al prelievo o al punto di incontro; per i delfini anche all’arrivo al parco. Nelle escursioni private puoi pagare in contanti il restante 60 %.",
+      "de": "Ja, bei Saona, Saona VIP, Catalina, Santo Domingo, Samaná, Buggy, Jet ski, den Aktivitäten im Bávaro Adventure Park und den Delfinen. Sie zahlen am Tag der Aktivität bei der Abholung oder am Treffpunkt; bei den Delfinen auch bei Ankunft im Park. Bei privaten Ausflügen können Sie die restlichen 60 % bar bezahlen."
     },
     "¿Puedo pagar con tarjeta sin tener cuenta PayPal?": {
       "en": "Can I pay by card without a PayPal account?",
@@ -12385,12 +12385,12 @@
       "it": "Il Sacred River di notte",
       "de": "Der Sacred River bei Nacht"
     },
-    "El catamarán navega por la costa de Punta Cana. El transporte de ida y vuelta desde los hoteles de la zona está incluido.": {
-      "en": "The catamaran sails along the Punta Cana coast. Round-trip transport from hotels in the area is included.",
-      "fr": "Le catamaran navigue le long de la côte de Punta Cana. Le transport aller-retour depuis les hôtels de la zone est compris.",
-      "pt": "O catamarã navega pela costa de Punta Cana. O transporte de ida e volta dos hotéis da região está incluído.",
-      "it": "Il catamarano naviga lungo la costa di Punta Cana. Il trasporto andata e ritorno dagli hotel della zona è incluso.",
-      "de": "Der Katamaran fährt entlang der Küste von Punta Cana. Der Hin- und Rücktransfer ab den Hotels der Umgebung ist inbegriffen."
+    "El catamarán navega por la costa de Punta Cana. El transporte de ida y vuelta desde los hoteles de Punta Cana está incluido. Desde Bayahíbe y Miches se suma aparte.": {
+      "en": "The catamaran sails along the Punta Cana coast. Round-trip transport from Punta Cana hotels is included. From Bayahíbe and Miches it is added separately.",
+      "fr": "Le catamaran navigue le long de la côte de Punta Cana. Le transport aller-retour depuis les hôtels de Punta Cana est compris. Depuis Bayahíbe et Miches, il s’ajoute en supplément.",
+      "pt": "O catamarã navega pela costa de Punta Cana. O transporte de ida e volta dos hotéis de Punta Cana está incluído. De Bayahíbe e Miches é cobrado à parte.",
+      "it": "Il catamarano naviga lungo la costa di Punta Cana. Il trasporto andata e ritorno dagli hotel di Punta Cana è incluso. Da Bayahíbe e Miches si paga a parte.",
+      "de": "Der Katamaran fährt entlang der Küste von Punta Cana. Der Hin- und Rücktransfer ab den Hotels in Punta Cana ist inbegriffen. Ab Bayahíbe und Miches kommt er extra hinzu."
     },
     "El catamarán privado es para grupos de 15 personas o más. Si son menos, puedes combinar el catamarán con buggy, Polaris o zip line en su página.": {
       "en": "The private catamaran is for groups of 15 or more. If there are fewer of you, combine the catamaran with a buggy, Polaris or zip line on their pages.",
@@ -12462,12 +12462,12 @@
       "it": "Scegli il tuo catamarano",
       "de": "Katamaran wählen"
     },
-    "En Bávaro Adventure Park, en Bávaro, Punta Cana. El transporte de ida y vuelta desde los hoteles de la zona está incluido.": {
-      "en": "At Bávaro Adventure Park in Bávaro, Punta Cana. Round-trip transport from hotels in the area is included.",
-      "fr": "À Bávaro Adventure Park, à Bávaro, Punta Cana. Le transport aller-retour depuis les hôtels de la zone est compris.",
-      "pt": "No Bávaro Adventure Park, em Bávaro, Punta Cana. O transporte de ida e volta dos hotéis da região está incluído.",
-      "it": "Al Bávaro Adventure Park, a Bávaro, Punta Cana. Il trasporto andata e ritorno dagli hotel della zona è incluso.",
-      "de": "Im Bávaro Adventure Park in Bávaro, Punta Cana. Der Hin- und Rücktransfer ab den Hotels der Umgebung ist inbegriffen."
+    "En Bávaro Adventure Park, en Bávaro, Punta Cana. El transporte de ida y vuelta desde los hoteles de Punta Cana está incluido. Desde Bayahíbe y Miches se suma aparte.": {
+      "en": "At Bávaro Adventure Park in Bávaro, Punta Cana. Round-trip transport from Punta Cana hotels is included. From Bayahíbe and Miches it is added separately.",
+      "fr": "À Bávaro Adventure Park, à Bávaro, Punta Cana. Le transport aller-retour depuis les hôtels de Punta Cana est compris. Depuis Bayahíbe et Miches, il s’ajoute en supplément.",
+      "pt": "No Bávaro Adventure Park, em Bávaro, Punta Cana. O transporte de ida e volta dos hotéis de Punta Cana está incluído. De Bayahíbe e Miches é cobrado à parte.",
+      "it": "Al Bávaro Adventure Park, a Bávaro, Punta Cana. Il trasporto andata e ritorno dagli hotel di Punta Cana è incluso. Da Bayahíbe e Miches si paga a parte.",
+      "de": "Im Bávaro Adventure Park in Bávaro, Punta Cana. Der Hin- und Rücktransfer ab den Hotels in Punta Cana ist inbegriffen. Ab Bayahíbe und Miches kommt er extra hinzu."
     },
     "Equipo de snorkel": {
       "en": "Snorkel gear",
@@ -17938,12 +17938,12 @@
       "it": "Escursioni da Miches",
       "de": "Ausflüge ab Miches"
     },
-    "Si te hospedas en Miches, te recogemos en tu hotel para pasar el día en Bávaro Adventure Park, en Punta Cana, o navegar en catamarán privado.": {
-      "en": "If you are staying in Miches, we pick you up at your hotel for a day at Bávaro Adventure Park in Punta Cana, or a private catamaran trip.",
-      "fr": "Si vous logez à Miches, nous venons vous chercher à votre hôtel pour une journée à Bávaro Adventure Park, à Punta Cana, ou une sortie en catamaran privé.",
-      "pt": "Se você está hospedado em Miches, buscamos você no hotel para um dia no Bávaro Adventure Park, em Punta Cana, ou um passeio de catamarã privado.",
-      "it": "Se alloggi a Miches, veniamo a prenderti in hotel per una giornata al Bávaro Adventure Park, a Punta Cana, o per un’uscita in catamarano privato.",
-      "de": "Wenn Sie in Miches wohnen, holen wir Sie am Hotel ab – für einen Tag im Bávaro Adventure Park in Punta Cana oder eine private Katamaranfahrt."
+    "Si te hospedas en Miches, te recogemos en tu hotel para pasar el día en Bávaro Adventure Park, en Punta Cana, o navegar en catamarán privado. También puedes reservar la lancha o el barco privado, con la recogida incluida en el precio.": {
+      "en": "If you are staying in Miches, we pick you up at your hotel for a day at Bávaro Adventure Park in Punta Cana, or a private catamaran trip. You can also book the private speedboat or boat, with pickup included in the price.",
+      "fr": "Si vous logez à Miches, nous venons vous chercher à votre hôtel pour une journée à Bávaro Adventure Park, à Punta Cana, ou une sortie en catamaran privé. Vous pouvez aussi réserver la vedette ou le bateau privé, avec la prise en charge incluse dans le prix.",
+      "pt": "Se você está hospedado em Miches, buscamos você no hotel para um dia no Bávaro Adventure Park, em Punta Cana, ou um passeio de catamarã privado. Você também pode reservar a lancha ou o barco privado, com o transporte até o embarque incluído no preço.",
+      "it": "Se alloggi a Miches, veniamo a prenderti in hotel per una giornata al Bávaro Adventure Park, a Punta Cana, o per un’uscita in catamarano privato. Puoi anche prenotare il motoscafo o la barca privata, con il ritiro incluso nel prezzo.",
+      "de": "Wenn Sie in Miches wohnen, holen wir Sie am Hotel ab – für einen Tag im Bávaro Adventure Park in Punta Cana oder eine private Katamaranfahrt. Sie können auch das private Schnellboot oder Boot buchen, mit Abholung im Preis inbegriffen."
     },
     "Hoteles y hora de recogida": {
       "en": "Hotels and pick-up time",
@@ -18357,6 +18357,20 @@
       "pt": "Embarque em Bayahíbe. O transporte até o embarque está incluído no preço, de qualquer lugar.",
       "it": "Imbarco a Bayahíbe. Il ritiro è incluso nel prezzo, da qualsiasi luogo.",
       "de": "Abfahrt in Bayahíbe. Die Abholung ist im Preis inbegriffen, von überall."
+    },
+    "En la lancha y el barco privados, la recogida está incluida en el precio, desde cualquier lugar, y se embarca en Bayahíbe. El catamarán privado navega en Punta Cana, con transporte incluido desde los hoteles de Punta Cana; desde Bayahíbe y Miches se suma un suplemento por grupo, que ves antes de reservar.": {
+      "en": "On the private speedboat and boat, pickup is included in the price, from anywhere, and boarding is in Bayahíbe. The private catamaran sails in Punta Cana, with transport included from Punta Cana hotels; from Bayahíbe and Miches there is a group surcharge, shown before you book.",
+      "fr": "Pour la vedette et le bateau privés, la prise en charge est incluse dans le prix, où que vous soyez, et l’embarquement se fait à Bayahíbe. Le catamaran privé navigue à Punta Cana, avec le transport inclus depuis les hôtels de Punta Cana ; depuis Bayahíbe et Miches, un supplément par groupe s’ajoute, affiché avant de réserver.",
+      "pt": "Na lancha e no barco privados, o transporte até o embarque está incluído no preço, de qualquer lugar, e o embarque é em Bayahíbe. O catamarã privado navega em Punta Cana, com transporte incluído dos hotéis de Punta Cana; de Bayahíbe e Miches há um suplemento por grupo, que você vê antes de reservar.",
+      "it": "Per il motoscafo e la barca privati, il ritiro è incluso nel prezzo, da qualsiasi luogo, e l’imbarco è a Bayahíbe. Il catamarano privato naviga a Punta Cana, con trasporto incluso dagli hotel di Punta Cana; da Bayahíbe e Miches si aggiunge un supplemento per gruppo, visibile prima di prenotare.",
+      "de": "Beim privaten Schnellboot und Boot ist die Abholung im Preis inbegriffen, von überall, und die Einschiffung erfolgt in Bayahíbe. Der private Katamaran fährt in Punta Cana, mit Transfer ab den Hotels in Punta Cana; ab Bayahíbe und Miches kommt ein Gruppenzuschlag hinzu, den Sie vor der Buchung sehen."
+    },
+    "En Bávaro Adventure Park, en Bávaro, Punta Cana. El transporte de ida y vuelta desde los hoteles de Punta Cana está incluido.": {
+      "en": "At Bávaro Adventure Park in Bávaro, Punta Cana. Round-trip transport from Punta Cana hotels is included.",
+      "fr": "À Bávaro Adventure Park, à Bávaro, Punta Cana. Le transport aller-retour depuis les hôtels de Punta Cana est compris.",
+      "pt": "No Bávaro Adventure Park, em Bávaro, Punta Cana. O transporte de ida e volta dos hotéis de Punta Cana está incluído.",
+      "it": "Al Bávaro Adventure Park, a Bávaro, Punta Cana. Il trasporto andata e ritorno dagli hotel di Punta Cana è incluso.",
+      "de": "Im Bávaro Adventure Park in Bávaro, Punta Cana. Der Hin- und Rücktransfer ab den Hotels in Punta Cana ist inbegriffen."
     },
     "Sí. La recogida está incluida en el precio, desde cualquier lugar. Se embarca en Bayahíbe.": {
       "en": "Yes. Pickup is included in the price, from anywhere. Boarding is in Bayahíbe.",
@@ -18806,12 +18820,12 @@
       "it": "Il premium naviga più a lungo e aggiunge un bar migliore, foto di gruppo e brindisi. Costa US$129 a persona, contro US$89 del regular.",
       "de": "Premium ist länger unterwegs und bietet eine bessere Bar, Gruppenfoto und Anstoßen. Er kostet 129 US$ pro Person, Regular 89 US$."
     },
-    "Sí. No tenemos recogida fija en Miches para Isla Saona, pero puedes reservarla y coordinamos tu recogida: te confirmamos por WhatsApp la hora y el precio del traslado, si lo hay.": {
-      "en": "Yes. We have no fixed pick-up in Miches for Saona Island, but you can book it and we arrange your pick-up: we confirm the time and the transfer price, if any, on WhatsApp.",
-      "fr": "Oui. Nous n’avons pas de prise en charge fixe à Miches pour l’île Saona, mais vous pouvez la réserver et nous organisons votre prise en charge : nous confirmons par WhatsApp l’heure et le prix du transfert, s’il y en a un.",
-      "pt": "Sim. Não temos busca fixa em Miches para a Ilha Saona, mas você pode reservar e combinamos sua busca: confirmamos pelo WhatsApp o horário e o preço do traslado, se houver.",
-      "it": "Sì. A Miches non abbiamo un prelievo fisso per l’Isola Saona, ma puoi prenotarla e organizziamo il tuo prelievo: ti confermiamo su WhatsApp l’orario e il prezzo del trasferimento, se previsto.",
-      "de": "Ja. In Miches haben wir keine feste Abholung für die Insel Saona, aber Sie können den Ausflug buchen und wir vereinbaren Ihre Abholung: Uhrzeit und gegebenenfalls den Transferpreis bestätigen wir per WhatsApp."
+    "Sí. No tenemos recogida en Miches para Isla Saona, pero puedes reservarla y llegar por tu cuenta al muelle de Bayahíbe. Te enviaremos por WhatsApp el punto de encuentro exacto y la hora exacta de encuentro.": {
+      "en": "Yes. We have no pick-up in Miches for Saona Island, but you can book it and get to the Bayahíbe pier on your own. We will send you the exact meeting point and meeting time on WhatsApp.",
+      "fr": "Oui. Nous n’avons pas de prise en charge à Miches pour l’île Saona, mais vous pouvez la réserver et rejoindre le quai de Bayahíbe par vos propres moyens. Nous vous enverrons par WhatsApp le point et l’heure exacts de rendez-vous.",
+      "pt": "Sim. Não temos busca em Miches para a Ilha Saona, mas você pode reservar e chegar ao cais de Bayahíbe por conta própria. Enviaremos pelo WhatsApp o ponto e o horário exatos de encontro.",
+      "it": "Sì. A Miches non abbiamo il prelievo per l’Isola Saona, ma puoi prenotarla e raggiungere il molo di Bayahíbe per conto tuo. Ti invieremo su WhatsApp il punto e l’orario esatti di incontro.",
+      "de": "Ja. In Miches gibt es keine Abholung für die Insel Saona, aber Sie können buchen und selbst zum Anleger in Bayahíbe kommen. Den genauen Treffpunkt und die genaue Uhrzeit senden wir Ihnen per WhatsApp."
     }
   },
   "dynamic": {
