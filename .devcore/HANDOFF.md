@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-31T06:40:05-04:00
+- Fecha: 2026-12-31T06:43:46-04:00
 - Rama: main
-- Último commit base verificado: `307aeaa654ba5209aaa9d98f8b32d6de5b7e16d7` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: los guiones en español se conservan como base de todos los idiomas (guardado el de Saona desde Santo Domingo).
+- Último commit base verificado: `c292f2f57c8ef36a52ae296940627dbf1be5cbc8` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: guardados los guiones en español de Saona desde Punta Cana y Bayahíbe (subtítulos de YouTube).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, scripts/video/explicativos/textos_es/
-- Avances anteriores: guiones de los 29 videos explicativos en portugués (voz pf_dora); sin subir nada hasta que el propietario los apruebe. | Yoel aprobó los 18 videos en inglés; en la rama videos-youtube y en cola (listo); subida programada 2, 3 y 4 de enero (8 + 8 + 2). | videos en inglés — los 18 hechos y enviados a Yoel; falta su aprobación para subir (máx. 8 por día). Copia de trabajo en la sesión, no en la rama videos-youtub…
+- Archivos modificados: .devcore/CHANGELOG.md, scripts/video/explicativos/textos_es/LEEME.txt, scripts/video/explicativos/textos_es/saona_bayahibe.txt, scripts/video/explicativos/textos_es/saona_punta_cana.txt
+- Avances anteriores: los guiones en español se conservan como base de todos los idiomas (guardado el de Saona desde Santo Domingo). | guiones de los 29 videos explicativos en portugués (voz pf_dora); sin subir nada hasta que el propietario los apruebe. | Yoel aprobó los 18 videos en inglés; en la rama videos-youtube y en cola (listo); subida programada 2, 3 y 4 de enero (8 + 8 + 2).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

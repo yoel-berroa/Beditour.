@@ -3,6 +3,7 @@
 - 30-dic-2026: al escribir el hotel en el teléfono, la lista ya no tapa el aviso de otra salida, «Continuar» no tapa su botón y no sale el aviso de taxi que lo contradecía.
 - 30-dic-2026: WhatsApp y correo: quien va por su cuenta (muelle, Los Tres Ojos, parque u otro) ya no lee «hora de recogida desde tu hotel», sino su punto de encuentro, en seis idiomas.
 - 30-dic-2026: jet ski, zonas sin recogida (Cap Cana y Cabeza de Toro): ya no se indica la estación Sunix; el punto y la hora de encuentro se confirman por WhatsApp.
+- 2026-12-31: guardados los guiones en español de Saona desde Punta Cana y Bayahíbe (subtítulos de YouTube).
 - 2026-12-31: los guiones en español se conservan como base de todos los idiomas (guardado el de Saona desde Santo Domingo).
 - 2026-12-31: guiones de los 29 videos explicativos en portugués (voz pf_dora); sin subir nada hasta que el propietario los apruebe.
 - 2026-12-31: Yoel aprobó los 18 videos en inglés; en la rama videos-youtube y en cola (listo); subida programada 2, 3 y 4 de enero (8 + 8 + 2).
