@@ -1,13 +1,13 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-31T05:35:29-04:00",
+  "updated_at": "2026-12-31T06:25:05-04:00",
   "rama": "main",
-  "baseline_commit": "be3314f60cac5fd8aabeb4330a548b1eb41e9d69",
-  "ultimo_avance": "videos en inglés — los 18 hechos y enviados a Yoel; falta su aprobación para subir (máx. 8 por día). Copia de trabajo en la sesión, no en la rama videos-youtube.",
+  "baseline_commit": "785dcb20b36324b833fb3139177811fdfc8df520",
+  "ultimo_avance": "Yoel aprobó los 18 videos en inglés; en la rama videos-youtube y en cola (listo); subida programada 2, 3 y 4 de enero (8 + 8 + 2).",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md"
   ],
-  "cambios": "videos en inglés — 12 de 18 hechos y enviados a Yoel para aprobar (sin subir); título del catamarán acortado. | guiones en inglés de los 18 videos que faltaban (traducidos de los de español, en_textos.json); sin publicar, falta revisar voz y aprobación de Yoel. | Santo Domingo en inglés en YouTube y en su página; los 7 videos en inglés restantes pasan al 1-ene 1:35 (tope de 8 cada 24 h).",
+  "cambios": "videos en inglés — los 18 hechos y enviados a Yoel; falta su aprobación para subir (máx. 8 por día). Copia de trabajo en la sesión, no en la rama videos-youtub… | videos en inglés — 12 de 18 hechos y enviados a Yoel para aprobar (sin subir); título del catamarán acortado. | guiones en inglés de los 18 videos que faltaban (traducidos de los de español, en_textos.json); sin publicar, falta revisar voz y aprobación de Yoel.",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"

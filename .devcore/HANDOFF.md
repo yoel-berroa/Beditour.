@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-31T05:35:29-04:00
+- Fecha: 2026-12-31T06:25:05-04:00
 - Rama: main
-- Último commit base verificado: `be3314f60cac5fd8aabeb4330a548b1eb41e9d69` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: videos en inglés — los 18 hechos y enviados a Yoel; falta su aprobación para subir (máx. 8 por día). Copia de trabajo en la sesión, no en la rama videos-youtube.
+- Último commit base verificado: `785dcb20b36324b833fb3139177811fdfc8df520` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Yoel aprobó los 18 videos en inglés; en la rama videos-youtube y en cola (listo); subida programada 2, 3 y 4 de enero (8 + 8 + 2).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
 - Archivos modificados: .devcore/CHANGELOG.md
-- Avances anteriores: videos en inglés — 12 de 18 hechos y enviados a Yoel para aprobar (sin subir); título del catamarán acortado. | guiones en inglés de los 18 videos que faltaban (traducidos de los de español, en_textos.json); sin publicar, falta revisar voz y aprobación de Yoel. | Santo Domingo en inglés en YouTube y en su página; los 7 videos en inglés restantes pasan al 1-ene 1:35 (tope de 8 cada 24 h).
+- Avances anteriores: videos en inglés — los 18 hechos y enviados a Yoel; falta su aprobación para subir (máx. 8 por día). Copia de trabajo en la sesión, no en la rama videos-youtub… | videos en inglés — 12 de 18 hechos y enviados a Yoel para aprobar (sin subir); título del catamarán acortado. | guiones en inglés de los 18 videos que faltaban (traducidos de los de español, en_textos.json); sin publicar, falta revisar voz y aprobación de Yoel.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
