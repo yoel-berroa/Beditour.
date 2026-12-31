@@ -1,28 +1,14 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2026-12-31T06:35:39-04:00",
+  "updated_at": "2026-12-31T06:40:05-04:00",
   "rama": "main",
-  "baseline_commit": "fa115c79122479f1455fbf176944c20ca4821969",
-  "ultimo_avance": "guiones de los 29 videos explicativos en portugués (voz pf_dora); sin subir nada hasta que el propietario los apruebe.",
+  "baseline_commit": "307aeaa654ba5209aaa9d98f8b32d6de5b7e16d7",
+  "ultimo_avance": "los guiones en español se conservan como base de todos los idiomas (guardado el de Saona desde Santo Domingo).",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
-    ".github/workflows/explicativos.yml",
-    "scripts/video/voz.py",
-    "scripts/video/explicativos/guiones/barco_pt.py",
-    "scripts/video/explicativos/guiones/buggy_pt.py",
-    "scripts/video/explicativos/guiones/caballo_pt.py",
-    "scripts/video/explicativos/guiones/catalina_bayahibe_pt.py",
-    "scripts/video/explicativos/guiones/catalina_punta_cana_pt.py",
-    "scripts/video/explicativos/guiones/catalina_santo_domingo_pt.py",
-    "scripts/video/explicativos/guiones/catamaran_pt.py",
-    "scripts/video/explicativos/guiones/ciudad_bayahibe_pt.py",
-    "scripts/video/explicativos/guiones/ciudad_punta_cana_pt.py",
-    "scripts/video/explicativos/guiones/delfines_explorer_pt.py",
-    "scripts/video/explicativos/guiones/delfines_funtastic_pt.py",
-    "scripts/video/explicativos/guiones/delfines_royal_pt.py",
-    "… y 20 más"
+    "scripts/video/explicativos/textos_es/"
   ],
-  "cambios": "Yoel aprobó los 18 videos en inglés; en la rama videos-youtube y en cola (listo); subida programada 2, 3 y 4 de enero (8 + 8 + 2). | videos en inglés — los 18 hechos y enviados a Yoel; falta su aprobación para subir (máx. 8 por día). Copia de trabajo en la sesión, no en la rama videos-youtub… | videos en inglés — 12 de 18 hechos y enviados a Yoel para aprobar (sin subir); título del catamarán acortado.",
+  "cambios": "guiones de los 29 videos explicativos en portugués (voz pf_dora); sin subir nada hasta que el propietario los apruebe. | Yoel aprobó los 18 videos en inglés; en la rama videos-youtube y en cola (listo); subida programada 2, 3 y 4 de enero (8 + 8 + 2). | videos en inglés — los 18 hechos y enviados a Yoel; falta su aprobación para subir (máx. 8 por día). Copia de trabajo en la sesión, no en la rama videos-youtub…",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"

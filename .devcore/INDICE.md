@@ -303,6 +303,8 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/explicativos/render.py` — Uso
 - `scripts/video/explicativos/rutas_base.py` — Guiones de Isla Catalina, Santo Domingo, Samaná, buggy a Macao, jet ski y privadas
 - `scripts/video/explicativos/saona_vip_base.py` — Isla Saona VIP: guion común de las tres salidas
+- `scripts/video/explicativos/textos_es/LEEME.txt`
+- `scripts/video/explicativos/textos_es/saona_santo_domingo.txt`
 - `scripts/video/explicativos/ver.py` — Fotogramas sueltos en una lámina
 - `scripts/video/guias.json`
 - `scripts/video/guiones.py` — Guiones de los videos: excursiones y preguntas frecuentes
