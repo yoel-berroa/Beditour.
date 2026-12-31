@@ -2,6 +2,7 @@
 /*
   X-Content-Type-Options: nosniff
   Content-Security-Policy: frame-ancestors 'self'
+  Strict-Transport-Security: max-age=15552000
 # Velocidad: el teléfono guarda fotos y programas y no los vuelve a pedir en cada página. Los programas llevan ?v= y cambian de dirección al actualizarse.
 /assets/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
