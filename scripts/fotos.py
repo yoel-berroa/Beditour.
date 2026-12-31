@@ -24,7 +24,7 @@ def crear():
    if d.exists():continue
    if im is None:im=ImageOps.exif_transpose(Image.open(R/src)).convert('RGB')
    if im.width<w*1.1:continue
-   im.resize((w,round(im.height*w/im.width)),Image.LANCZOS).save(d,'WEBP',quality=74 if w==700 else 78,method=6);n+=1
+   im.resize((w,round(im.height*w/im.width)),Image.LANCZOS).save(d,'WEBP',quality=64,method=6);n+=1
    if d.stat().st_size>(R/src).stat().st_size*.9:d.unlink();n-=1
  print(n,'fotos livianas nuevas')
 def escribe(M):

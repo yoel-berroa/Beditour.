@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-30T22:24:52-04:00
+- Fecha: 2026-12-30T22:31:17-04:00
 - Rama: main
-- Último commit base verificado: `f9f4e32f0001c16d776dc77c6a1f6a01b94ec5b0` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `a10914a5730dafded7320f5a96777a8d7c1e9ce2` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: puestas al día las pruebas internas atrasadas (diseño por pasos, pregunta de zona, guía nueva de barco) y el buscador interno vuelve a contestar qué días sale Catalina. No cambia la web.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md
+- Archivos modificados: .devcore/CHANGELOG.md, assets/m/barco-privado_barco-privado-bayahibe-900.webp, assets/m/barco-privado_cubierta-de-proa-900.webp, assets/m/barco-privado_cubierta-decorada-900.webp, assets/m/barco-privado_grupo-junto-al-muelle-900.webp, assets/m/barco-privado_zonas-de-sombra-900.webp, assets/m/buggy_buggies-en-grupo-900.webp, assets/m/buggy_buggy-amarillo-900.webp, assets/m/buggy_buggy-aventura-900.webp, assets/m/buggy_buggy-azul-900.webp, assets/m/buggy_buggy-azul-grupo-900.webp, assets/m/buggy_buggy-doble-en-el-lodo-900.webp, assets/m/buggy_buggy-familiar-900.webp, assets/m/buggy_buggy-naranja-salpicaduras-900.webp, assets/m/buggy_buggy-salpicadura-900.webp, … y 126 más
 - Avances anteriores: corregidas dos pruebas internas atrasadas (hora «am» en los avisos de privadas; enlaces del panel de contenido sin depender de la excursión del día). No cambia… | dos cambios de la base de datos tenían el mismo número; el del aviso de pago aprobado pasa a 20261230044900, en el orden en que se aplicó. No toca la base publ… | el botón «Reservas y clics» del bot cuenta a todos los visitantes (recuento anónimo) y todas las reservas, no solo a quien aceptaba la medición.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.

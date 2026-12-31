@@ -2,7 +2,7 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-30T22:24:52-04:00
+- Memoria: 2026-12-30T22:31:17-04:00
 - Último avance: puestas al día las pruebas internas atrasadas (diseño por pasos, pregunta de zona, guía nueva de barco) y el buscador interno vuelve a contestar qué días sale Catalina. No cambia la web.
 - Avances anteriores (detalle en CHANGELOG.md):
   - 2026-12-30 · corregidas dos pruebas internas atrasadas (hora «am» en los avisos de privadas; enlaces del panel de contenid…
@@ -11,7 +11,7 @@ Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español 
   - 2026-12-30 · Barco y lancha privados dicen «Todo incluido» en la página (título de lo que incluye, introducción y descripc…
   - 2026-12-30 · textos puestos de acuerdo con las reglas (Saona desde Miches, privadas y catamarán, efectivo, transporte del…
   - 2026-12-30 · se quitó «Coordinar mi recogida»; lancha y barco privados también salen para Miches (orden del propietario).
-- Base Git comprobada: `f9f4e32f0001c16d776dc77c6a1f6a01b94ec5b0` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `a10914a5730dafded7320f5a96777a8d7c1e9ce2` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.
