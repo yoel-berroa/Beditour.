@@ -3,6 +3,7 @@
 - 30-dic-2026: al escribir el hotel en el teléfono, la lista ya no tapa el aviso de otra salida, «Continuar» no tapa su botón y no sale el aviso de taxi que lo contradecía.
 - 30-dic-2026: WhatsApp y correo: quien va por su cuenta (muelle, Los Tres Ojos, parque u otro) ya no lee «hora de recogida desde tu hotel», sino su punto de encuentro, en seis idiomas.
 - 30-dic-2026: jet ski, zonas sin recogida (Cap Cana y Cabeza de Toro): ya no se indica la estación Sunix; el punto y la hora de encuentro se confirman por WhatsApp.
+- 2026-12-31: Santo Domingo en inglés en YouTube y en su página; los 7 videos en inglés restantes pasan al 1-ene 1:35 (tope de 8 cada 24 h).
 - 2026-12-31: subidos a YouTube y puestos en su página 7 videos en español (jet ski, Samaná desde Bayahíbe, Santo Domingo ×2, buggy, lancha y barco).
 - 2026-12-31: el propietario aprobó el video nuevo del jet ski en español; queda en la cola de subida de esta madrugada.
 - 2026-12-31: corregido por el propietario: en zonas sin recogida (Cabeza de Toro, Cap Cana) hay un punto de encuentro donde el cliente se reúne con nosotros y se sigue juntos; no se dice «llegas por tu cuenta». Jet ski, aviso de Cap Cana (6 idiomas) y guion del video.

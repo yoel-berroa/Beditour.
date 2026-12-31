@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-31T01:18:33-04:00
+- Fecha: 2026-12-31T01:27:12-04:00
 - Rama: main
-- Último commit base verificado: `3d74e33d885b96004808236168b8446fee31c71c` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: subidos a YouTube y puestos en su página 7 videos en español (jet ski, Samaná desde Bayahíbe, Santo Domingo ×2, buggy, lancha y barco).
+- Último commit base verificado: `287342a2f747c683c4a9874c57e6264ecaebbd8c` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Santo Domingo en inglés en YouTube y en su página; los 7 videos en inglés restantes pasan al 1-ene 1:35 (tope de 8 cada 24 h).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, buggy.html, isla-catalina.html, jet-ski-punta-cana.html, lancha-privada.html, samana-desde-bayahibe.html, santo-domingo-desde-bayahibe.html, santo-domingo.html, scripts/i18n/fotos.json, scripts/salidas/videos-rutas.json, scripts/video/explicativos/PENDIENTES.md, assets/m/barco-privado_video-barco-es-320.webp, assets/m/barco-privado_video-barco-es-480.webp, assets/m/barco-privado_video-barco-es-700.webp, … y 18 más
-- Avances anteriores: el propietario aprobó el video nuevo del jet ski en español; queda en la cola de subida de esta madrugada. | corregido por el propietario: en zonas sin recogida (Cabeza de Toro, Cap Cana) hay un punto de encuentro donde el cliente se reúne con nosotros y se sigue junt… | video del jet ski en español rehecho con la frase del punto de encuentro (WhatsApp); pendiente de aprobación, sin subir.
+- Archivos modificados: .devcore/CHANGELOG.md, en/santo-domingo.html, scripts/i18n/videos.json, scripts/video/explicativos/PENDIENTES.md
+- Avances anteriores: subidos a YouTube y puestos en su página 7 videos en español (jet ski, Samaná desde Bayahíbe, Santo Domingo ×2, buggy, lancha y barco). | el propietario aprobó el video nuevo del jet ski en español; queda en la cola de subida de esta madrugada. | corregido por el propietario: en zonas sin recogida (Cabeza de Toro, Cap Cana) hay un punto de encuentro donde el cliente se reúne con nosotros y se sigue junt…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

@@ -12,11 +12,11 @@ Orden del propietario, 28-dic-2026: crear los de todas las excursiones que falta
    - [x] Santo Domingo · `isla-catalina-desde-santo-domingo` — hecho, en la rama `videos-youtube` (`Isla-Catalina-desde-Santo-Domingo.mp4`), clave `catalina-santo-domingo-es`; subido el 30-dic y en su página: https://www.youtube.com/watch?v=dCR2tw_urS4
 3. Santo Domingo
    - [x] Punta Cana · `santo-domingo` — en YouTube y en su página (31-dic), `AjW_PqTBKvw`
-   - [ ] Punta Cana, en inglés · `en/santo-domingo` — hecho y aprobado el 29-dic; clave `ciudad-punta-cana-en`; subida programada para el 1-ene. Al subirlo: `id` y `subido` en `scripts/i18n/videos.json` (página `santo-domingo`) y `python3 scripts/i18n/build.py`
+   - [x] Punta Cana, en inglés · `en/santo-domingo` — en YouTube y en su página (31-dic), `DkP_MRn9pyc`
    - [x] Bayahíbe · `santo-domingo-desde-bayahibe` — en YouTube y en su página (31-dic), `7caluKi0GSA`
 4. Samaná (explicar qué cambia en temporada de ballenas, con lo que diga su ficha)
    - [x] Punta Cana · `samana` — hecho, en la rama `videos-youtube` (`Samana-desde-Punta-Cana.mp4`), clave `samana-punta-cana-es`; subido el 30-dic y en su página: https://www.youtube.com/watch?v=fL0Lvv6XD_8
-   - [ ] Punta Cana, en inglés · `en/samana` — hecho el 29-dic (`Samana-from-Punta-Cana.mp4` en la rama `videos-youtube`), clave `samana-punta-cana-en`; aprobado por el propietario el 29-dic; subida programada para el 1-ene
+   - [ ] Punta Cana, en inglés · `en/samana` — hecho el 29-dic (`Samana-from-Punta-Cana.mp4` en la rama `videos-youtube`), clave `samana-punta-cana-en`; aprobado por el propietario el 29-dic; subida reprogramada: 1-ene a la 1:35
    - [x] Bayahíbe · `samana-desde-bayahibe` — en YouTube y en su página (31-dic), `iZ3hyggAFR8`
 5. Buggy a Playa Macao
    - [x] Punta Cana · `buggy` — en YouTube y en su página (31-dic), `metyXy0_Nj4`
@@ -27,7 +27,7 @@ Orden del propietario, 28-dic-2026: crear los de todas las excursiones que falta
 8. Barco privado (Saona o Catalina)
    - [x] Embarque en Bayahíbe · `barco-privado` — en YouTube y en su página (31-dic), `gQzcpBjSP9s`
 
-## En inglés, tanda 1 (30-dic): aprobados por el propietario el 30-dic; en la lista de YouTube, subida programada para el 1-ene
+## En inglés, tanda 1 (30-dic): aprobados por el propietario el 30-dic; en la lista de YouTube, subida reprogramada: 1-ene a la 1:35
 En la rama `videos-youtube` (mp4, jpg, webp y srt con el mismo nombre):
 - [ ] `saona-vip-punta-cana-en` · `Saona-VIP-from-Punta-Cana`
 - [ ] `saona-vip-bayahibe-en` · `Saona-VIP-from-Bayahibe`
