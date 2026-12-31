@@ -145,10 +145,10 @@ async function realTests(path:string){
  try{const a=await graphWrite("/"+ig+"/media",video?{video_url:url,media_type:"REELS",caption:"BEDITOURS QA - NO PUBLICAR",share_to_feed:"false"}:{image_url:url,caption:"BEDITOURS QA - NO PUBLICAR"},token);const cid=id(a.id);if(!cid)throw Error("invalid_response");const state=await checkContainer(cid,token,20);results.push({test:"real_instagram",status:state==="finished"?"passed":state==="processing"?"pending":"failed",container_state:state,public:false})}catch(e){results.push({test:"real_instagram",status:"failed",failure:safeErr(e)})}
  return results;
 }
-async function carouselTest(route:string){
+async function carouselTest(topic:string){
  const token=env("META_PAGE_ACCESS_TOKEN"),fb=env("META_PAGE_ID"),ig=env("META_INSTAGRAM_ID"),results:any[]=[];
  if(fb!==expectedFB||ig!==expectedIG)return [{test:"carrusel_ids",status:"failed"}];
- const extras=await carouselExtras(route,"es");
+ const extras=await carouselExtras(topic,"es");
  results.push({test:"carrusel_lista",status:extras.length?"passed":"failed",fotos:extras.length+1});
  if(!extras.length)return results;
  const urls=[extras[0],...extras];
@@ -356,12 +356,12 @@ function postLink(d:any){
 }
 const historia=(d:any)=>/^historia[12]$/.test(d.clase||"");
 // Carrusel (decisión del propietario, 31/12): la publicación diaria de foto lleva su tarjeta y 4 fotos más de la
-// misma excursión, ya compuestas en la web (scripts/social/carrusel.py). Sin lista para esa ruta, sale una sola.
+// misma excursión, ya compuestas en la web (scripts/social/carrusel.py). Sin lista para ese tema, sale una sola.
 const CARRUSEL="https://beditours.com/assets/social/carrusel/";
-async function carouselExtras(route:unknown,language:unknown):Promise<string[]>{
+async function carouselExtras(topic:unknown,language:unknown):Promise<string[]>{
  try{
   const r=await fetch(CARRUSEL+"lista.json",{signal:AbortSignal.timeout(8000),redirect:"error"});if(!r.ok)return [];
-  const l=(await r.json())?.[String(route)]?.[language==="en"?"en":"es"];
+  const l=(await r.json())?.[String(topic)]?.[language==="en"?"en":"es"];
   return Array.isArray(l)?l.filter((f:any)=>typeof f==="string"&&/^[a-z]{3,20}-(es|en)-[2-9]\.jpg$/.test(f)).slice(0,4).map((f:string)=>CARRUSEL+f):[];
  }catch{return []}
 }
@@ -394,7 +394,7 @@ async function publishFacebook(d:any,url:string,fb:string,token:string){
  }
  const link=postLink(d),cta=link?{call_to_action:reserveButton(link)}:{};
  // El carrusel de Facebook no admite el botón «Reservar»: el enlace va en el texto.
- const extras=url&&isCarousel(d)?await carouselExtras(d.route,d.language):[];
+ const extras=url&&isCarousel(d)?await carouselExtras(d.topic,d.language):[];
  if(extras.length){
   const ids=await facebookPhotos([url,...extras],fb,token);
   if(ids.length){
@@ -441,7 +441,7 @@ async function publishDue(ticket:string){
     if(!d.container_id){
      const url=await originalURL(d.path);
      if(!await permit()){await save("approved");continue;}
-     const extras=isCarousel(d)?await carouselExtras(d.route,d.language):[];
+     const extras=isCarousel(d)?await carouselExtras(d.topic,d.language):[];
      const a=(extras.length?await instagramCarousel([url,...extras],profileCaption(d),ig,token):null)||await graphWrite("/"+ig+"/media",historia(d)?{image_url:url,media_type:"STORIES"}:d.mime==="video/mp4"?{video_url:url,media_type:"REELS",caption:profileCaption(d)}:{image_url:url,caption:profileCaption(d)},token);
      const cid=id(a.id);if(!cid)throw Error("container_id");
      await save("processing",{container_id:cid});

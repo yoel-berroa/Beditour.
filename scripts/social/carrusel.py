@@ -1,6 +1,6 @@
 """Fotos 2 a 5 del carrusel de la publicación diaria. La foto 1 es la tarjeta de siempre (la pone social-cycle).
 Mismo estilo que las tarjetas (photos.py) y el mismo texto que escribe el publicador (creative.ts). Fotos reales, sin precios.
-Salida: assets/social/carrusel/<tema>-<es|en>-<2..5>.jpg y lista.json (ruta de la excursión -> archivos).
+Salida: assets/social/carrusel/<tema>-<es|en>-<2..5>.jpg y lista.json (tema de redes -> archivos).
 Uso: python3 scripts/social/carrusel.py [temas...]   (sin temas, todos)"""
 import json, subprocess, sys, tempfile
 from pathlib import Path
@@ -131,8 +131,9 @@ def main():
         subprocess.run(["node", "--experimental-strip-types", str(tmp / "p.mjs"), creative, str(tmp / "p.json")], check=True)
         for _, salida, *_resto in pedidos:
             Image.open(salida).save(out / Path(salida).name, quality=84, optimize=True)
-    lista = {ruta: {lang: [f"{t}-{lang}-{i}.jpg" for i in range(2, 2 + len(x))] for lang in ("es", "en")} for t, (ruta, x) in TEMAS.items()}
+    lista = {t: {lang: [f"{t}-{lang}-{i}.jpg" for i in range(2, 2 + len(x))] for lang in ("es", "en")} for t, (_, x) in TEMAS.items()}
     (out / "lista.json").write_text(json.dumps(lista, separators=(",", ":")) + "\n")
 
 
-main()
+if __name__ == "__main__":
+    main()
