@@ -951,5 +951,84 @@
     }
    ]
   }
+ },
+ "guia-cascadas-cerca-de-punta-cana": {
+  "tour": "Samaná",
+  "ruta": "/samana",
+  "tags": "#SaltoElLimon #Samana #PuntaCana #Cascadas",
+  "es": {
+   "verifica": [
+    "puedes subir a pie o a caballo",
+    "hay unos 25 minutos",
+    "se vuelve a embarcar para pasar un rato en su playa"
+   ],
+   "caption": "¿Una cascada cerca de Punta Cana? 🌿 Así se visita el Salto El Limón en un día.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "¿Una cascada en un día?",
+     "voz": "¡Hola! ¿Quieres ver una cascada desde Punta Cana? La que mejor encaja en un día es el Salto El Limón."
+    },
+    {
+     "escena": "cascada",
+     "titulo": "Salto El Limón",
+     "texto": "Está en Samaná",
+     "voz": "La cascada está en Samaná. Se va por carretera y después se cruza la bahía en barco."
+    },
+    {
+     "escena": "cascada",
+     "titulo": "¿A pie o a caballo?",
+     "texto": "Tú eliges",
+     "voz": "En el rancho eliges cómo subir: a caballo o a pie."
+    },
+    {
+     "escena": "cascada",
+     "titulo": "Lleva traje de baño",
+     "texto": "La parada es corta",
+     "voz": "Al pie de la cascada hay una poza para refrescarte. Ve con el traje de baño puesto, porque la parada es corta."
+    },
+    {
+     "escena": "playa",
+     "titulo": "Cayo Levantado",
+     "texto": "El mismo día",
+     "voz": "Y el mismo día, después del almuerzo, vas a la playa de Cayo Levantado."
+    }
+   ]
+  },
+  "en": {
+   "verifica": [],
+   "caption": "A waterfall near Punta Cana? 🌿 How to visit Salto El Limón in a day.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "A waterfall in a day?",
+     "voz": "Hi! Want to see a waterfall from Punta Cana? The one that best fits a day trip is El Limón."
+    },
+    {
+     "escena": "cascada",
+     "titulo": "El Limón waterfall",
+     "texto": "It is in Samaná",
+     "voz": "The waterfall is in Samaná. You go by road, and then you cross the bay by boat."
+    },
+    {
+     "escena": "cascada",
+     "titulo": "On foot or on horseback?",
+     "texto": "You choose",
+     "voz": "At the ranch you choose how to go up: on horseback or on foot."
+    },
+    {
+     "escena": "cascada",
+     "titulo": "Wear your swimsuit",
+     "texto": "The stop is short",
+     "voz": "At the foot of the waterfall there is a pool to cool off. Wear your swimsuit, because the stop is short."
+    },
+    {
+     "escena": "playa",
+     "titulo": "Cayo Levantado",
+     "texto": "On the same day",
+     "voz": "And on the same day, after lunch, you go to the beach at Cayo Levantado."
+    }
+   ]
+  }
  }
 }

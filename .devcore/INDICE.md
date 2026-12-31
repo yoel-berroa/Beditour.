@@ -43,6 +43,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `guia-ballenas-samana-desde-punta-cana.html` — Ballenas en Samaná desde Punta Cana: fechas y plan | Beditours
 - `guia-barco-privado-en-punta-cana.html` — Barco privado en Punta Cana: cuál elegir | Beditours
 - `guia-buggy-o-polaris-en-punta-cana.html` — Buggy en Punta Cana: Macao, VIP o Polaris | Beditours
+- `guia-cascadas-cerca-de-punta-cana.html` — Cascadas cerca de Punta Cana: cuál visitar | Beditours
 - `guia-excursion-isla-saona-clasica-vip-o-privada.html` — Excursión a Isla Saona: clásica, VIP o privada | Beditours
 - `guia-excursiones-punta-cana-en-familia.html` — Cómo elegir excursiones desde Punta Cana en familia | Beditours
 - `guia-mejor-epoca-para-ir-a-punta-cana.html` — Mejor época para ir a Punta Cana, mes a mes | Beditours

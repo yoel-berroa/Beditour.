@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2026-12-31 · Guía del día publicada desde la cola: Cascadas cerca de Punta Cana: cuál visitar en un día (/guia-cascadas-cerca-de-punta-cana). Búsqueda elegida: punta cana waterfall excursions. Quedan 3 preparadas.
 - 30-dic-2026: al escribir el hotel en el teléfono, la lista ya no tapa el aviso de otra salida, «Continuar» no tapa su botón y no sale el aviso de taxi que lo contradecía.
 - 30-dic-2026: WhatsApp y correo: quien va por su cuenta (muelle, Los Tres Ojos, parque u otro) ya no lee «hora de recogida desde tu hotel», sino su punto de encuentro, en seis idiomas.
 - 30-dic-2026: jet ski, zonas sin recogida (Cap Cana y Cabeza de Toro): ya no se indica la estación Sunix; el punto y la hora de encuentro se confirman por WhatsApp.

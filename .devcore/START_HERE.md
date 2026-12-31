@@ -2,16 +2,16 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2026-12-31T06:55:36-04:00
-- Último avance: la comprobación de voz de los videos explicativos corre en seis partes a la vez.
+- Memoria: 2026-12-31T07:24:01-04:00
+- Último avance: Guía del día publicada desde la cola: Cascadas cerca de Punta Cana: cuál visitar en un día (/guia-cascadas-cerca-de-punta-cana). Búsqueda elegida: punta cana waterfall excursions. Quedan 3 preparadas.
 - Avances anteriores (detalle en CHANGELOG.md):
+  - 2026-12-31 · la comprobación de voz de los videos explicativos corre en seis partes a la vez.
   - 2026-12-31 · guardados los guiones en español de Saona desde Punta Cana y Bayahíbe (subtítulos de YouTube).
   - 2026-12-31 · los guiones en español se conservan como base de todos los idiomas (guardado el de Saona desde Santo Domingo).
   - 2026-12-31 · guiones de los 29 videos explicativos en portugués (voz pf_dora); sin subir nada hasta que el propietario los…
   - 2026-12-31 · Yoel aprobó los 18 videos en inglés; en la rama videos-youtube y en cola (listo); subida programada 2, 3 y 4…
   - 2026-12-31 · videos en inglés — los 18 hechos y enviados a Yoel; falta su aprobación para subir (máx. 8 por día). Copia de…
-  - 2026-12-31 · videos en inglés — 12 de 18 hechos y enviados a Yoel para aprobar (sin subir); título del catamarán acortado.
-- Base Git comprobada: `639aa6031eeb1cd5fee9c50095496272fe79151b` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `ccaf0b58926fe3b40ae02c9466185b2bfd0ded4f` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.

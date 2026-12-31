@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-31T06:55:36-04:00
+- Fecha: 2026-12-31T07:24:01-04:00
 - Rama: main
-- Último commit base verificado: `639aa6031eeb1cd5fee9c50095496272fe79151b` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: la comprobación de voz de los videos explicativos corre en seis partes a la vez.
+- Último commit base verificado: `ccaf0b58926fe3b40ae02c9466185b2bfd0ded4f` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Guía del día publicada desde la cola: Cascadas cerca de Punta Cana: cuál visitar en un día (/guia-cascadas-cerca-de-punta-cana). Búsqueda elegida: punta cana waterfall excursions. Quedan 3 preparadas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/workflows/explicativos.yml
-- Avances anteriores: guardados los guiones en español de Saona desde Punta Cana y Bayahíbe (subtítulos de YouTube). | los guiones en español se conservan como base de todos los idiomas (guardado el de Saona desde Santo Domingo). | guiones de los 29 videos explicativos en portugués (voz pf_dora); sin subir nada hasta que el propietario los apruebe.
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/GUIAS_SEMANA.md, de/guias.html, en/guias.html, fr/guias.html, guias.html, it/guias.html, pt/guias.html, scripts/guias/cola/guia-cascadas-cerca-de-punta-cana.html, scripts/guias/cola/guia-cascadas-cerca-de-punta-cana.json, scripts/guias/precios.json, scripts/i18n/publicaciones.json, scripts/i18n/translations.json, scripts/video/guias.json, sitemap.xml, … y 6 más
+- Avances anteriores: la comprobación de voz de los videos explicativos corre en seis partes a la vez. | guardados los guiones en español de Saona desde Punta Cana y Bayahíbe (subtítulos de YouTube). | los guiones en español se conservan como base de todos los idiomas (guardado el de Saona desde Santo Domingo).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
