@@ -98,6 +98,7 @@ def review(raw,path,lang):
  elif path.startswith('/delfines-'):a='<section class="bt-inc"';b=card+a
  else:a,b='</h1>','</h1>'+card
  return raw.replace(a,b,1)
+ROOTF=Path(__file__).resolve().parents[2]
 def photos(raw,path):
  sizes=FOTOS.get('index' if path=='/' else path[1:],{})
  def one(m):
@@ -106,7 +107,7 @@ def photos(raw,path):
   if not q or q[2] not in FOTOS.get('_',{}):return t
   full,small=FOTOS['_'][q[2]];vw,px=sizes.get(q[2],[100,800]);vw=min(vw,100)
   base=q[1]+'assets/m/'+re.sub(r'\.\w+$','',q[2][7:]).replace('/','_')
-  srcset=', '.join([f'{base}-{w}.webp {w}w' for w in small]+[f'{q[1]}{q[2]} {full}w'])
+  srcset=', '.join([f'{base}-{w}.webp {w}w' for w in small]+[f'{base}-full.webp {min(full,1280)}w' if (ROOTF/(base.lstrip('/')+'-full.webp')).exists() else f'{q[1]}{q[2]} {full}w'])
   # Pantallas muy densas: con el 70 % de los puntos se ve igual y pesa la mitad.
   s=f'(max-width:760px) and (min-resolution:2.5dppx) {round(vw*.7)}vw, (max-width:760px) {vw}vw, {px}px'
   # La foto principal baja primero: las de más abajo ceden el paso.

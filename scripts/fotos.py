@@ -27,6 +27,23 @@ def crear():
    im.resize((w,round(im.height*w/im.width)),Image.LANCZOS).save(d,'WEBP',quality=64,method=6);n+=1
    if d.stat().st_size>(R/src).stat().st_size*.9:d.unlink();n-=1
  print(n,'fotos livianas nuevas')
+ portadas()
+def portadas():
+ """La portada grande (la que ven computadoras y pantallas muy finas) baja una copia liviana; la original queda para ampliar."""
+ from PIL import Image,ImageOps
+ n=0
+ for f in paginas():
+  m=re.search(r'<img\b[^>]*fetchpriority="high"[^>]*>',f.read_text());q=m and re.search(r'\ssrc="/?(assets/[^"]+\.(?:webp|jpe?g))"',m[0])
+  if not q or (R/q[1]).stat().st_size<90000:continue
+  d=R/nombre(q[1],'full')
+  if d.exists():continue
+  im=ImageOps.exif_transpose(Image.open(R/q[1])).convert('RGB');w=min(im.width,1280)
+  peso=(R/q[1]).stat().st_size*.75
+  for calidad,ancho in((64,w),(52,w),(44,w)):
+   im.resize((ancho,round(im.height*ancho/im.width)),Image.LANCZOS).save(d,'WEBP',quality=calidad,method=6)
+   if d.stat().st_size<=peso:n+=1;break
+  else:d.unlink()
+ print(n,'portadas livianas nuevas')
 def escribe(M):
  from PIL import Image
  U=usadas();G={}

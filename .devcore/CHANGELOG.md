@@ -3,6 +3,7 @@
 - 30-dic-2026: al escribir el hotel en el teléfono, la lista ya no tapa el aviso de otra salida, «Continuar» no tapa su botón y no sale el aviso de taxi que lo contradecía.
 - 30-dic-2026: WhatsApp y correo: quien va por su cuenta (muelle, Los Tres Ojos, parque u otro) ya no lee «hora de recogida desde tu hotel», sino su punto de encuentro, en seis idiomas.
 - 30-dic-2026: jet ski, zonas sin recogida (Cap Cana y Cabeza de Toro): ya no se indica la estación Sunix; el punto y la hora de encuentro se confirman por WhatsApp.
+- 2026-12-30 - Velocidad: portadas grandes con copia liviana (assets/m/*-full.webp; la original queda para ampliar) y fotos de Santo Domingo recomprimidas.
 - 2026-12-30 - Velocidad: 139 fotos de telefono (assets/m) recomprimidas, ~2.8 MB menos; las originales no cambian. scripts/fotos.py usa calidad 64.
 - 2026-12-30 - Seguridad (Cloudflare, aprobado por Yoel): Always Use HTTPS activado y TLS minimo 1.2 en beditours.com.
 - 2026-12-30 - Seguridad: cabeceras nosniff y frame-ancestors en toda la web (el panel sigue con las suyas, mas estrictas).
