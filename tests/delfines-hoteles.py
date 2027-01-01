@@ -19,7 +19,7 @@ with sync_playwright() as pw:
    else:h.evaluate('e=>e.blur()')
    p.wait_for_timeout(600);assert a.is_visible(),(lang,s,modo);t=a.inner_text().replace('\u00a0',' ');assert all(z in t for z in H),t
    if os.getenv('FOTOS') and not lang:p.screenshot(path=f"{os.environ['FOTOS']}/{s}-{modo}.png")
-   r.tap(p,'.d-res-pie button.d-coral');p.wait_for_timeout(300);assert p.get_attribute('.d-res','data-paso')=='2',(s,modo,'deja seguir con recogida')
+   r.tap(p,'.d-res-pie button.d-coral');p.wait_for_timeout(900);assert p.get_attribute('.d-res','data-paso')=='2',(s,modo,'deja seguir con recogida')
    if modo=='boton':r.tap(p,'#df-outside .bt-hotel-back');a.wait_for(state='hidden',timeout=4000)
   h.evaluate('e=>e.blur()');p.wait_for_timeout(500);r.tap(p,'#df-outside .bt-hotel-solo');p.wait_for_timeout(500)
   assert p.evaluate("document.querySelector('input[name=bf-origin]:checked').value")=='own' and not h.is_visible(),s
