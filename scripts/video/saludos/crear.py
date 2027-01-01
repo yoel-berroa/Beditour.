@@ -41,7 +41,7 @@ def main():
    b.close()
   return
  import voz,musica;from scipy.io import wavfile
- from scipy.signal import butter,sosfilt
+ from scipy.signal import butter,sosfilt,resample_poly
  out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True);a=0;V=[]
  for e in spec['escenas']:
   v=voz.narrar(e['voz'],'es');e['dv']=round(len(v)/44100,2);e['dur']=round((.5+len(v)/44100+(3 if e['escena']=='final' else .6))*FPS)/FPS;V.append((a+.5,v));a+=e['dur']
@@ -50,7 +50,7 @@ def main():
  rms=np.array([np.sqrt(np.mean(pista[i*1470:i*1470+1470]**2)) for i in range(round(a*FPS))]);spec['boca']=[round(float(q),2) for q in np.clip((rms-.025)/.2,0,1)]
  wavfile.write(str(out/'voz.wav'),44100,(np.clip(pista,-1,1)*30000).astype(np.int16))
  from faster_whisper import WhisperModel
- seg,_=WhisperModel('small',device='cpu',compute_type='int8').transcribe(str(out/'voz.wav'),language='es',initial_prompt='Bedi, Beditours.');print('SE OYE:',' '.join(s.text.strip() for s in seg))
+ seg,_=WhisperModel('small',device='cpu',compute_type='int8').transcribe(resample_poly(np.clip(pista,-1,1),160,441).astype(np.float32),language='es',initial_prompt='Bedi, Beditours.');print('SE OYE:',' '.join(s.text.strip() for s in seg))
  musica.crear(str(out/'m.wav'),dur,list(np.cumsum([e['dur'] for e in spec['escenas'][:-1]])),2,pista)
  tmp=out/'t.mp4'
  with sync_playwright() as w:
