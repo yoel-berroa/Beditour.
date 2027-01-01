@@ -28,7 +28,7 @@
 
  // Figuritas propias (figuras.svg): una por cada cosa que incluye la excursión.
  const EMOJI={'🚐':'bus','⛵':'cat','🏝':'estrella','🏖':'estrella','🍽':'plato','🥤':'vaso','🍹':'copa','🍷':'vino','🧭':'guia','🤿':'snorkel','🐢':'tortuga','🎟':'boleto','☕':'cafe','🚤':'lancha','🛻':'camion','🐴':'caballo','🏁':'buggy','⛑':'casco','💧':'cenote','🏊':'cascada','🐬':'delfin','🦜':'ave','🦭':'foca','🍪':'galleta','🪂':'zip','🎶':'nota','🎉':'fiesta'};
- const figure=k=>{const n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg'),u=document.createElementNS(n,'use');s.setAttribute('viewBox','0 0 48 48');s.setAttribute('aria-hidden','true');s.classList.add('d-fig');u.setAttribute('href','/figuras.svg?v=4#'+k);s.append(u);return s};
+ const figure=k=>{const n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg'),u=document.createElementNS(n,'use');s.setAttribute('viewBox','0 0 48 48');s.setAttribute('aria-hidden','true');s.classList.add('d-fig');u.setAttribute('href','/figuras.svg?v=5#'+k);s.append(u);return s};
  function figures(){
   $$('.bt-inc li').forEach(li=>{const e=$('span[aria-hidden]',li),k=EMOJI[Object.keys(EMOJI).find(x=>e?.textContent.startsWith(x))];if(k)e.replaceWith(figure(k))});
   // Cada texto con data-f (lo pone scripts/figuras.py) lleva su figurita delante; en las tarjetas, solo la figurita.
@@ -516,11 +516,13 @@
   const shut=button('d-ico-b','',()=>close());shut.setAttribute('aria-label',W.cerrar);shut.append(icon(I.cerrar));
   const title=make('div','d-res-tit'),name=make('strong','',clean($('h1'))),where=make('span'),bars=make('div','d-barras');
   title.append(name,where);bars.setAttribute('aria-hidden','true');for(let i=0;i<4;i++)bars.append(make('i'));
-  // El camino de la reserva: el vehículo de cada excursión avanza en cada paso hasta la palmera.
-  const slug=location.pathname.split('/').pop()||'',ride=(slug.match(/buggy|polaris|zip|caballo|river|delfin|jet|lancha|barco|samana|santo-domingo|adventure/)||['saona'])[0];
-  const car=make('span','d-viaja'),fin=make('span','d-meta-fin');
-  car.append(figure({buggy:'buggy',polaris:'buggy',adventure:'buggy',zip:'zip',caballo:'caballo',river:'rio',delfin:'delfin',jet:'jet',lancha:'lancha',barco:'lancha',samana:'ballena','santo-domingo':'bus',saona:'cat'}[/^santo-domingo/.test(slug)?'santo-domingo':ride]));
-  fin.append(figure(/^santo-domingo/.test(slug)?'monumento':'palmera'));bars.append(car,fin);
+  // El camino de la reserva: cada paso tiene su figurita, y el vehículo de cada excursión va de una a otra hasta su destino.
+  const slug=location.pathname.split('/').pop()||'',ride=/^santo-domingo/.test(slug)?'capital':(slug.match(/buggy|polaris|zip|caballo|river|delfin|jet|lancha|barco|samana|adventure/)||['saona'])[0];
+  const [lleva,meta,elige]={capital:['bus','tresojos'],buggy:['buggy','pista','casco'],polaris:['buggy','pista','casco'],zip:['zip','plataforma'],caballo:['jinete','cenote'],river:['bus','rio'],adventure:['bus','plataforma'],delfin:['bus','delfin'],jet:['jet','palmera','jet'],lancha:['lancha','palmera'],barco:['lancha','palmera'],samana:['lancha','palmera'],saona:['cat','palmera']}[ride];
+  const car=make('span','d-viaja'),fin=make('span','d-meta-fin'),est=[elige||'grupo','calendario','datos','billete'].map((f,n)=>{const s=make('span','d-est');s.style.setProperty('--n',n);s.append(figure(f));return s});
+  car.append(figure(lleva));fin.append(figure(meta));bars.append(...est,car,fin);if(/cat|lancha|jet/.test(lleva))bars.classList.add('d-mar');
+  // Samaná en temporada: el barquito va hacia la ballena.
+  if(ride==='samana')main.addEventListener('change',()=>setTimeout(()=>fin.replaceChildren(figure($('input[name="sam-version"]:checked',main)?.value==='ballenas'?'ballena':'palmera'))));
   const photo=$('.d-portada img',main)||$('main figure img,main img'),thumb=make('span','d-mini');
   if(photo){const i=new Image();i.alt='';i.src=photo.currentSrc||photo.src;thumb.append(i)}
   const line=make('div','d-res-lin');line.append(back,thumb,title,shut);head.append(line,bars);
@@ -605,7 +607,7 @@
   function show(k){
    step=k;wiz.dataset.paso=k;say.textContent='';if(zona)zona.hidden=k!==1;
    where.textContent=k>4?W.listo:W.paso.replace('#',k)+' · '+W['t'+k];bars.style.setProperty('--va',k>4?1:(k-1)/4);recap(k);if(k===2)verDias();
-   $$('i',bars).forEach((b,i)=>b.classList.toggle('on',i<k));
+   $$('i',bars).forEach((b,i)=>b.classList.toggle('on',i<k));est.forEach((b,i)=>{b.classList.toggle('d-hecho',i<k-1);b.classList.toggle('d-aqui',i===k-1)});
    foot.hidden=k>4;back.style.visibility=k>1&&k<5?'':'hidden';
    paint();body.scrollTop=0;
   }

@@ -680,7 +680,6 @@ html.d-lee{overflow:hidden}
 .d .d-res #bt-receipt>p:not(.bt-summary){font-weight:500}
 .d .d-res :is(.booking-primary,#bt-receipt .bt-action){min-height:56px;border-radius:18px!important;display:flex!important;align-items:center;justify-content:center}
 .d .d-res .booking-secondary{min-height:54px;border-radius:18px!important}
-.d .d-res[data-paso="5"] .d-viaja{left:calc(var(--ancho) - 8px)}
 .d .d-res .payment-choice .d-fig{flex:none}
 @media(max-width:350px){.d .d-dias button{flex-basis:56px}.d .d-res .bf-how:not(#_) label{padding:12px}}
 .d .d-res .tier-item{display:flex!important;align-items:center;gap:12px;padding:12px 16px!important}
@@ -702,3 +701,15 @@ html.d-lee{overflow:hidden}
 .d .d-res .sam-versions label{align-items:center;padding:14px 16px!important;border:2px solid transparent!important;border-radius:18px!important;background:var(--campo)!important}
 .d .d-res .sam-versions label:has(input:checked){border-color:var(--verde)!important;background:#fff!important;box-shadow:0 6px 18px rgba(7,60,57,.1)}
 .d .d-res .sam-versions input{order:2;width:22px!important;height:22px;margin:0 0 0 auto!important}
+/* El camino: una figurita por paso, el vehículo encima del paso en que va y el destino al final */
+.d .d-barras{height:70px;margin:6px auto 0;--ancho:calc(100% - 50px);--ruta:var(--coral)}.d .d-barras.d-mar{--ruta:#1fa9bd}
+.d .d-barras i,.d .d-barras::before{bottom:14px}.d .d-barras::before{background:var(--ruta)}
+.d .d-est{position:absolute;z-index:2;bottom:0;left:calc(4px + var(--ancho)*var(--n)/4);display:grid;place-items:center;width:32px;height:32px;box-sizing:border-box;border:2px solid var(--linea);border-radius:50%;background:#fff;transition:border-color .3s .3s,background .3s .3s}
+.d .d-est .d-fig{width:20px;height:20px;opacity:.45;filter:grayscale(1);transition:opacity .3s .3s,filter .3s .3s}
+.d .d-est:is(.d-aqui,.d-hecho) .d-fig{opacity:1;filter:none}
+.d .d-est.d-aqui{border-color:var(--ruta);box-shadow:0 0 0 3px color-mix(in srgb,var(--ruta) 22%,transparent)}
+.d .d-est.d-hecho{border-color:var(--verde)}
+.d .d-est.d-hecho::after{content:"";position:absolute;right:-5px;top:-4px;width:15px;height:15px;border-radius:50%;background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.200l2 2 4-4.400' fill='none' stroke='%23fff' stroke-width='1.800' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat;box-shadow:0 0 0 2px #fff}
+.d .d-viaja{z-index:3;bottom:33px;left:calc(2px + var(--ancho)*var(--va,0))}
+.d .d-meta-fin{z-index:2;right:0;bottom:0;width:44px;height:44px}.d .d-meta-fin .d-fig{width:44px;height:44px}
+.d .d-res[data-paso="5"] .d-viaja{left:calc(var(--ancho) - 40px);bottom:33px}
