@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-01 · Tarjetas desde Santo Domingo: el aviso del mínimo de 6 dice también que al muelle no hay mínimo.
+
 - 2027-01-01 · /hoy: primero la excursión del día, según la programación; antes mandaba el último video.
 
 - 2027-01-01 · Avisos: el bloque de quien llega por su cuenta ya no se titula «Recogida»; la recogida por coordinar dice la salida elegida y el traslado.

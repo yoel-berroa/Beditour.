@@ -2,16 +2,16 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2027-01-01T10:16:49-04:00
-- Último avance: /hoy: primero la excursión del día, según la programación; antes mandaba el último video.
+- Memoria: 2027-01-01T10:50:01-04:00
+- Último avance: Tarjetas desde Santo Domingo: el aviso del mínimo de 6 dice también que al muelle no hay mínimo.
 - Avances anteriores (detalle en CHANGELOG.md):
+  - 2027-01-01 · /hoy: primero la excursión del día, según la programación; antes mandaba el último video.
   - 2027-01-01 · Avisos: el bloque de quien llega por su cuenta ya no se titula «Recogida»; la recogida por coordinar dice la…
   - 2027-01-01 · Textos según cómo llega el cliente en todas las excursiones, buggy sin recogida fuera de zona, correo con pun…
   - 2027-01-01 · City tour: textos de encuentro en Los Tres Ojos para la zona Santo Domingo y botón para hoteles de la capital.
   - 2027-01-01 · Selector de zona: recuperar los datos ya no pisa lo que el cliente tocó en un teléfono lento (lo detectó la p…
   - 2027-01-01 · Selector de zona: siete mejoras (parque desde Bayahíbe, Santo Domingo fuera de la ciudad por coordinar, datos…
-  - 2027-01-01 · Guía del día publicada desde la cola: Excursiones desde Santo Domingo: Saona y Catalina en un día (/guia-excu…
-- Base Git comprobada: `e9d3c45d49ed02c22b9018c15e6677bf56bbb5c9` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `9030afe527004d5fb87127def90cd3e49410fd59` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.

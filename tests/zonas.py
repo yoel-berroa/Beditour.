@@ -27,7 +27,7 @@ with sync_playwright() as pw:
    p.click(f'.d-lugares button[data-k={k}]');p.wait_for_timeout(200);assert p.locator('.d-propia .tour:visible').count()>0,k
    assert p.evaluate('document.documentElement.scrollWidth')<=ancho+2
   p.click('.d-lugares button[data-k=sd]');assert p.locator('.d-propia .tour:visible a[href*="/santo-domingo"]').count()
-  assert p.locator('#excursiones .d-nota-zona:visible',has_text=re.compile('6')).count()>=3
+  assert p.locator('#excursiones .d-nota-zona:visible',has_text=re.compile("6\\n?.*sin mínimo|6[\\s\\S]*sin mínimo")).count()>=3
   p.click('.d-lugares button[data-k=bay]');assert p.locator('#excursiones .grid').first.locator('.tour:visible a[href*="zip-line"]').count(),'parque desde Bayahíbe'
   assert not p.errs,p.errs
  p=nueva(b,'bay',31);ir(p,'/');assert p.evaluate("localStorage.getItem('d-lugar')") is None,'caduca a los 30 días'
