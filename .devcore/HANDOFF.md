@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-31T19:58:30-04:00
+- Fecha: 2026-12-31T20:12:48-04:00
 - Rama: main
-- Último commit base verificado: `09ff8aad700b310c5b5c3df1b53cbea6c5de9c4f` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `8ecd18247358c749b0ca79313cedfd9e2125b8a9` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: la publicación diaria de foto (12:30) sale en carrusel de 5 en Instagram y Facebook (pedido y aprobado por el propietario): su tarjeta y 4 fotos de la misma excursión en assets/social/carrusel.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, .github/beditours-notifications/operations.ts, .github/workflows/devcore.yml, .github/workflows/videos.yml, assets/social/carrusel/zipline-en-2.jpg, assets/social/carrusel/zipline-en-3.jpg, assets/social/carrusel/zipline-en-4.jpg, assets/social/carrusel/zipline-en-5.jpg, assets/social/carrusel/zipline-es-2.jpg, assets/social/carrusel/zipline-es-3.jpg, assets/social/carrusel/zipline-es-4.jpg, assets/social/carrusel/zipline-es-5.jpg, assets/social/historias/barco-5.jpg, assets/social/historias/buggyvip-3.jpg, … y 64 más
+- Archivos modificados: .devcore/CHANGELOG.md
 - Avances anteriores: Guía del día publicada desde la cola: Cascadas cerca de Punta Cana: cuál visitar en un día (/guia-cascadas-cerca-de-punta-cana). Búsqueda elegida: punta cana w… | la comprobación de voz de los videos explicativos corre en seis partes a la vez. | guardados los guiones en español de Saona desde Punta Cana y Bayahíbe (subtítulos de YouTube).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
