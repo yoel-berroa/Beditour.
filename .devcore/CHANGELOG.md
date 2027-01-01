@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-01 · Formulario: tocar un día u otro botón mientras se escribe el hotel ya no pierde el toque (la pantalla se movía al cerrarse el teclado). Prueba en `tests/pruebas-dia.py`.
+
 - 2027-01-01 · Web de pruebas: la cinta ya no tapa el formulario; delfines avisa que primero va el hotel; Samaná solo ofrece los días de la temporada elegida; la hora del simulador no depende del navegador. `tests/pruebas-dia.py` elige el día en once excursiones y corre en iPhone, Android y computadora al subir a la rama pruebas.
 
 - 2027-01-01 · Formulario de reserva con aspecto nuevo («el viaje»), en la web de pruebas hasta que Yoel lo apruebe: figura que avanza hacia la palmera, días de un toque, resumen de lo elegido, boleto primero en el pago y mismas opciones de pago en delfines. Sin cambios de precios ni reglas. Título de hotel de delfines traducido en los otros idiomas.

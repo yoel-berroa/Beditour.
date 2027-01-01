@@ -570,6 +570,13 @@
     b.dataset.v=o.value;b.setAttribute('role','radio');const s=make('span');s.append(make('strong','',a));if(c)s.append(make('small','',c.replace(/\)$/,'').replace(/^./,x=>x.toUpperCase())));b.append(figure({cash:'billete',card:'tarjeta'}[o.value]||'cartera'),s);box.append(b)}
    lista.addEventListener('change',ver);ver();
   }
+  // Tocar un día u otro botón mientras se escribe: primero vale el toque y después se cierra el teclado.
+  // Si el campo se cierra antes, la pantalla se mueve debajo del dedo y el toque se pierde.
+  body.addEventListener('mousedown',e=>{
+   const a=document.activeElement,b=e.target.closest('button,a[href],label');
+   if(!b||!body.contains(a)||!a.matches('input:not([type=radio],[type=checkbox]),textarea')||b.contains(a)||b.closest('.bt-hotel-suggest,#matches')||b.matches('label')&&!$('input[type=radio],input[type=checkbox]',b))return;
+   e.preventDefault();b.addEventListener('click',()=>setTimeout(()=>{if(document.activeElement===a)a.blur()}),{once:true});
+  });
   const hotels0=()=>$('#bt-pickup,#customer-pickup,#hotel',form);
   // Los próximos días con salida, para elegir de un toque. Los demás meses siguen en el calendario.
   const tira=make('div','d-dias');
@@ -577,7 +584,7 @@
    const field=dayField(),box=field?.closest('.sal-field');if(!box||!window.btDayProblem)return;
    if(!tira.isConnected){tira.setAttribute('role','group');box.before(tira);
     const b=$('.sal-input button',box);if(b&&!$('span',b))b.append(make('span','',{es:'Ver todo el calendario',en:'See the full calendar',fr:'Voir tout le calendrier',pt:'Ver o calendário completo',it:'Vedi tutto il calendario',de:'Ganzen Kalender ansehen'}[lang]));
-    form.addEventListener('change',()=>setTimeout(paintDays));setInterval(()=>{if(!wiz.hidden&&step===2)paintDays()},900)}
+    for(const e of ['input','change'])form.addEventListener(e,()=>{if(!wiz.hidden&&step===2)queueMicrotask(paintDays)});setInterval(()=>{if(!wiz.hidden&&step===2)paintDays()},900)}
    paintDays();
   }
   let pintado='';
