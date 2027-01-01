@@ -4,8 +4,9 @@ name: Prueba en iPhone, Android y computadora
 on:
   workflow_dispatch:
   push:
-    branches: [main]
-    paths: ['scripts/revision_botones.py','.github/workflows/prueba-equipos.yml']
+    # En «pruebas» se revisan los archivos de la rama, antes de pasarlos a la oficial.
+    branches: [main, pruebas]
+    paths: ['scripts/revision_botones.py','.github/workflows/prueba-equipos.yml','tests/pruebas-dia.py']
 permissions:
   contents: write
 concurrency:
@@ -14,6 +15,8 @@ jobs:
   equipo:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      LOCAL: ${{ github.ref_name == 'pruebas' && '1' || '' }}
     strategy:
       fail-fast: false
       matrix:
@@ -23,13 +26,15 @@ jobs:
       - uses: actions/setup-python@v6
         with: {python-version: '3.12'}
       - run: pip install -q playwright==1.66.1 && playwright install --with-deps chromium webkit
-      - run: mkdir salida && DISPOSITIVO=${{ matrix.equipo }} FOTOS=salida python -u scripts/revision_botones.py salida/${{ matrix.equipo }}.json
+      - run: mkdir salida && DISPOSITIVO=${{ matrix.equipo }} FOTOS=salida python -u tests/pruebas-dia.py
+      - if: ${{ !cancelled() }}
+        run: DISPOSITIVO=${{ matrix.equipo }} FOTOS=salida python -u scripts/revision_botones.py salida/${{ matrix.equipo }}.json
       - run: DISPOSITIVO=${{ matrix.equipo }} python -u tests/freno-diseno.py
       - uses: actions/upload-artifact@v4
         with: {name: 'equipo-${{ matrix.equipo }}', path: salida}
   publicar:
     needs: equipo
-    if: always()
+    if: always() && github.ref_name == 'main'
     runs-on: ubuntu-24.04
     env:
       GH_TOKEN: ${{ github.token }}

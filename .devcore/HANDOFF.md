@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2027-01-01T14:28:39-04:00
+- Fecha: 2027-01-01T15:05:10-04:00
 - Rama: main
-- Último commit base verificado: `8cbac58f20b1ac8672ecf3473983291bc9d93ed2` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Formulario de reserva con aspecto nuevo («el viaje»), en la web de pruebas hasta que Yoel lo apruebe: figura que avanza hacia la palmera, días de un toque, resumen de lo elegido, boleto primero en el pago y mismas opciones de pago en delfines. Sin cambios de precios ni reglas. Título de hotel de delfines traducido en los otros idiomas.
+- Último commit base verificado: `ac8301d2cb91d2bd2cb7e7b3018c1f89b21ed28e` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Web de pruebas: la cinta ya no tapa el formulario; delfines avisa que primero va el hotel; Samaná solo ofrece los días de la temporada elegida; la hora del simulador no depende del navegador. `tests/pruebas-dia.py` elige el día en once excursiones y corre en iPhone, Android y computadora al subir a la rama pruebas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, assets/i18n/de/delfines.js, assets/i18n/de/salidas.js, assets/i18n/en/delfines.js, assets/i18n/en/salidas.js, assets/i18n/fr/delfines.js, assets/i18n/fr/salidas.js, assets/i18n/it/delfines.js, assets/i18n/it/salidas.js, assets/i18n/pt/delfines.js, assets/i18n/pt/salidas.js, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, … y 296 más
-- Avances anteriores: Freno: la casilla también en los formularios de Isla Saona; prueba con el diseño real en los 16 formularios (tests/freno-diseno.py). | Freno automático contra reservas falsas con comprobación de persona, aviso por Telegram y reserva de correos. | Adventure Park: quien va directo ve la hora de llegada y de inicio de cada turno (web, correo, WhatsApp y aviso del propietario).
+- Archivos modificados: .devcore/CHANGELOG.md, .github/workflows/prueba-equipos.yml, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, … y 286 más
+- Avances anteriores: Formulario de reserva con aspecto nuevo («el viaje»), en la web de pruebas hasta que Yoel lo apruebe: figura que avanza hacia la palmera, días de un toque, res… | Freno: la casilla también en los formularios de Isla Saona; prueba con el diseño real en los 16 formularios (tests/freno-diseno.py). | Freno automático contra reservas falsas con comprobación de persona, aviso por Telegram y reserva de correos.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

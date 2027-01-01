@@ -9,7 +9,8 @@ function simulador() {
     return Number((e?.textContent || '').replace(/[^\d]/g, '')) || 0;
   };
   const da = async o => { await espera(450); return new Response(JSON.stringify(o), { status: 200, headers: { 'Content-Type': 'application/json' } }); };
-  const rd = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Santo_Domingo', dateStyle: 'short', timeStyle: 'medium' }).format(new Date()).replace(' ', 'T');
+  // Hora dominicana sin depender del formato de cada navegador (Safari lo escribe distinto).
+  const rd = () => new Date(Date.now() - 4 * 36e5).toISOString().slice(0, 19);
   let ultima = null;
   window.fetch = async (url, op = {}) => {
     const u = new URL(typeof url === 'string' ? url : url.url || url, location.href);
@@ -48,7 +49,7 @@ function simulador() {
   }, true);
 }
 
-const cinta = '<div id="web-pruebas" role="note" style="position:relative;z-index:99999;background:#0d2b2f;color:#fff;font:600 13px/1.35 system-ui,sans-serif;text-align:center;padding:7px 12px">Web de pruebas · aquí nada se reserva ni se cobra</div>';
+const cinta = '<div id="web-pruebas" role="note" style="background:#0d2b2f;color:#fff;font:600 13px/1.35 system-ui,sans-serif;text-align:center;padding:7px 12px">Web de pruebas · aquí nada se reserva ni se cobra</div>';
 const pago = '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pago de prueba</title><body style="margin:0;font:17px/1.5 system-ui,sans-serif;color:#0d2b2f;background:#f6faf9">' + cinta + '<main style="max-width:480px;margin:0 auto;padding:48px 20px"><h1 style="font-size:28px;line-height:1.15">Hasta aquí llega la prueba</h1><p>En la web real, ahora el cliente paga con PayPal o tarjeta. En la web de pruebas no se cobra nada.</p><p><a href="/" style="display:inline-block;background:#075c57;color:#fff;text-decoration:none;font-weight:700;padding:14px 20px;border-radius:14px">Volver al inicio</a></p></main>';
 
 export default {

@@ -582,8 +582,8 @@
   }
   let pintado='';
   function paintDays(){
-   const field=dayField(),t=new Date(Date.now()-4*36e5),list=[];
-   for(let i=0;i<75&&list.length<14;i++){const v=new Date(t.getTime()+i*864e5).toISOString().slice(0,10),p=window.btDayProblem(v);if(p===null)break;if(!p)list.push(v)}
+   const field=dayField(),t=new Date(Date.now()-4*36e5),list=[],sam=$('input[name="sam-version"]:checked',form)?.value,otra=v=>{const m=v.slice(5);return !!sam&&(m>='01-15'&&m<='03-30')!==(sam==='ballenas')};
+   for(let i=0;i<(sam?366:75)&&list.length<14;i++){const v=new Date(t.getTime()+i*864e5).toISOString().slice(0,10),p=window.btDayProblem(v);if(p===null)break;if(!p&&!otra(v))list.push(v)}
    if(field.value&&list.length&&!list.includes(field.value)&&!window.btDayProblem(field.value))list.unshift(field.value);
    const key=list.join()+field.value;if(key===pintado)return;pintado=key;const x=tira.scrollLeft;
    tira.hidden=!list.length;field.closest('.sal-field').classList.toggle('d-con-dias',!!list.length&&!$('.sal-input button',field.closest('.sal-field'))?.hidden);tira.textContent='';

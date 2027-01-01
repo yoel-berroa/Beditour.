@@ -696,3 +696,9 @@ html.d-lee{overflow:hidden}
 .d .d-res .d-res-cuerpo{overflow-x:hidden}
 .d .d-res a[href*="wa.me"]:not(.booking-primary,.bt-action){border-radius:0}
 .d .d-res .d-res-cab{position:relative;z-index:6}
+/* Delfines: el día depende del hotel; se dice claro en vez de enseñar un campo apagado */
+.d .d-res .sal-field:has(#day:disabled) :is(label,.sal-input){display:none}
+.d .d-res #day-help:not([hidden]){display:block;margin:0;padding:16px;border-radius:14px;background:var(--arena);color:var(--tinta);font-size:16px;font-weight:650}
+.d .d-res .sam-versions label{align-items:center;padding:14px 16px!important;border:2px solid transparent!important;border-radius:18px!important;background:var(--campo)!important}
+.d .d-res .sam-versions label:has(input:checked){border-color:var(--verde)!important;background:#fff!important;box-shadow:0 6px 18px rgba(7,60,57,.1)}
+.d .d-res .sam-versions input{order:2;width:22px!important;height:22px;margin:0 0 0 auto!important}
