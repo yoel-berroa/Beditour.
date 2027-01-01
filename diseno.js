@@ -142,28 +142,53 @@
   return panel;
  }
 
- // ── City tour para quien está en Santo Domingo ──
- // Ni el título ni la reserva hablan de salir de Punta Cana: dicen el encuentro en Los Tres Ojos (propietario, 1/1/2027).
- const CIUDAD=/\/santo-domingo(-desde-bayahibe)?(\.html)?$/,DESDE=/ (desde|from|depuis|saindo de|da|ab) (Punta Cana|Bayah[ií]be)/;
- function enCiudad(){
-  if(!CIUDAD.test(location.pathname)||root.classList.contains('d-ciudad'))return;
-  root.classList.add('d-ciudad');
-  const pon=(e,t)=>{if(!e)return;const f=[...e.childNodes].filter(n=>n.nodeType===3&&n.data.trim());f.forEach((n,i)=>{n.data=i?'':t});if(!f.length)e.append(t)};
+ // ── Quien llega por su cuenta ──
+ // En su zona no hay recogida: la ficha y la reserva no hablan de recogerlo ni de salir de Punta Cana; dicen el punto de encuentro (propietario, 1/1/2027).
+ const PC={
+  es:{e:'Punto de encuentro: ',b:'muelle de Bayahíbe',r:'muelle de La Romana',k:'rancho de los buggies',w:'te lo enviamos por WhatsApp',i:'Llegas por tu cuenta al punto de encuentro. Ahí te esperamos.',f:'Fin de la excursión',g:'Al terminar, regresas por tu cuenta.',v:'Paseo en embarcación.'},
+  en:{e:'Meeting point: ',b:'Bayahíbe pier',r:'La Romana pier',k:'buggy ranch',w:'we will send it on WhatsApp',i:'You get to the meeting point on your own. We will be waiting for you there.',f:'End of the excursion',g:'When it ends, you travel back on your own.',v:'Boat ride.'},
+  fr:{e:'Point de rendez-vous : ',b:'quai de Bayahíbe',r:'quai de La Romana',k:'ranch des buggys',w:'envoyé par WhatsApp',i:'Vous rejoignez le point de rendez-vous par vos propres moyens. Nous vous y attendons.',f:'Fin de l’excursion',g:'À la fin, vous rentrez par vos propres moyens.',v:'Balade en bateau.'},
+  pt:{e:'Ponto de encontro: ',b:'píer de Bayahíbe',r:'píer de La Romana',k:'rancho dos buggies',w:'enviamos pelo WhatsApp',i:'Você vai por conta própria até o ponto de encontro. Esperamos você lá.',f:'Fim do passeio',g:'No final, você volta por conta própria.',v:'Passeio de barco.'},
+  it:{e:'Punto di incontro: ',b:'molo di Bayahíbe',r:'molo di La Romana',k:'ranch dei buggy',w:'te lo inviamo su WhatsApp',i:'Arrivi per conto tuo al punto di incontro. Ti aspettiamo lì.',f:'Fine dell’escursione',g:'Alla fine torni per conto tuo.',v:'Giro in barca.'},
+  de:{e:'Treffpunkt: ',b:'Anleger in Bayahíbe',r:'Anleger in La Romana',k:'Buggy-Ranch',w:'kommt per WhatsApp',i:'Sie kommen selbst zum Treffpunkt. Dort erwarten wir Sie.',f:'Ende des Ausflugs',g:'Danach fahren Sie selbst zurück.',v:'Bootsfahrt.'}
+ }[lang];
+ const CIUDAD=/\/santo-domingo(-desde-bayahibe)?(\.html)?$/,DESDE=/ (desde|from|depuis|saindo de|da|ab) (Punta Cana|Bayah[ií]be|Santo Domingo)/,DELFIN=/\/delfines-/;
+ // Lugar de encuentro de cada excursión. Samaná y jet ski: se manda por WhatsApp.
+ const PUNTOS=[[/\/(isla-saona|saona-vip)/,PC.b],[/\/isla-catalina/,PC.r],[DELFIN,'Dolphin Explorer, Cabeza de Toro'],[/adventure-park|buggy-vip|polaris|zip-line|paseo-a-caballo|sacred-river|catamaran-privado/,'Bávaro Adventure Park'],[/\/buggy(\.html)?$/,PC.k]];
+ function porCuenta(){
+  if(root.classList.contains('d-cuenta'))return;
+  root.classList.add('d-cuenta');
+  const path=location.pathname,city=CIUDAD.test(path),E=city?V.ciudadE:PC.e+((PUNTOS.find(p=>p[0].test(path))||[])[1]||PC.w);
+  const pon=(e,t)=>{if(!e)return;const f=[...e.childNodes].filter(n=>n.nodeType===3&&n.data.trim());f.forEach((n,i)=>{n.data=i?'':t});if(!f.length)e.append(t)},fuera=e=>{if(e)e.style.setProperty('display','none','important')};
   const limpia=e=>{if(e&&DESDE.test(e.textContent)){const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);while(w.nextNode())if(DESDE.test(w.currentNode.data))w.currentNode.data=w.currentNode.data.replace(DESDE,'')}};
   $$('main h1,.d-res-tit strong').forEach(limpia);
-  const sal=$('.bf-salidas');if(sal){pon($('.bf-step',sal.closest('.bf-card')),V.ciudadE);sal.style.display='none'}
-  const bus=$$('.d-datos strong').find(e=>clean(e)===W.recoge);if(bus){bus.textContent=V.insignia;const t=bus.nextElementSibling;if(t)t.textContent=V.ciudadE}
-  // Sin recogida: el transporte desde el hotel y la frase «desde la recogida» no le tocan.
-  const reloj=$('.d-datos>div span');if(reloj)reloj.style.display='none';
-  const ida=$('.bt-inc li');if(ida)ida.style.display='none';
-  const uno=$('.sd-itinerary-list .sd-step');if(uno){pon($('h3',uno),V.ciudadE);const t=$('p',uno);if(t)t.textContent=V.ciudadI}
-  // El resumen final lo reescribe reservar.js en cada cambio.
-  const res=$('#bt-summary');if(res){const ajusta=()=>{const t=res.textContent.replace(DESDE,'').replace(/ · [^·\n]*$/,' · '+V.ciudadE);if(!res.textContent.includes(V.ciudadE))res.textContent=t};new MutationObserver(ajusta).observe(res,{childList:true,characterData:true,subtree:true});if(res.textContent)ajusta()}
+  const sal=$('.bf-salidas');if(sal){pon($('.bf-step',sal.closest('.bf-card')),E);fuera(sal)}
+  // Buggy y jet ski: «Salida: Punta Cana únicamente» y la frase de la recogida.
+  const solo=$('#saona>p:first-child>strong:first-child');if(solo&&/Punta Cana/.test(solo.parentElement.textContent)){const p=solo.parentElement;if(p.nextElementSibling?.matches('p'))fuera(p.nextElementSibling);p.textContent=E}
+  const bus=$$('.d-datos strong').find(e=>clean(e)===W.recoge);if(bus){bus.textContent=V.insignia;const t=bus.nextElementSibling;if(t)t.textContent=E}
+  // Ni el transporte desde el hotel ni la frase «desde la recogida» le tocan.
+  fuera($('.d-datos>div:first-child span'));fuera($('.bt-inc li'));
+  $$('main li[data-f=bus]').forEach(li=>{if(li.closest('.vip-includes-grid'))pon($('span',li)||li,PC.v);else fuera(li)});
+  $$('main .jet-list li').forEach(li=>{if(/US\$.*US\$/.test(li.textContent)&&/Miches/.test(li.textContent))fuera(li)});
+  $$('.buggy-duration').forEach(p=>{if(p.querySelector('strong'))return;const t=p.textContent;if(/^[^.]*\d PM\. /.test(t))p.textContent=t.replace(/^[^.]*\d PM\. /,'');else if(/\d AM · /.test(t))fuera(p)});
+  const pasos=$$('main li h3[data-f=bus]').filter(h=>h.nextElementSibling?.matches('p')&&!h.closest('.vip-includes-grid')),num=h=>(clean(h).match(/^\d+\. /)||[''])[0];
+  if(pasos[0]){pon(pasos[0],num(pasos[0])+E);pasos[0].nextElementSibling.textContent=city?V.ciudadI:PC.i}
+  if(pasos.length>1){const u=pasos[pasos.length-1];pon(u,num(u)+PC.f);u.nextElementSibling.textContent=PC.g}
+  // La entradilla: sin «desde Punta Cana» ni la frase de que lo recogemos. En el jet ski, sin «la recogida es antes».
+  const RECOGE=/recog|pick|chercher|prise en charge|buscamos|embarque é|prendere|prelievo|holen|abholung/i,sinFrase=p=>{const f=p.textContent.split(/(?<=\.) /);if(f.length>1&&RECOGE.test(f[f.length-1]))p.textContent=f.slice(0,-1).join(' ')};
+  $$('main>p,main>section:first-of-type>p').slice(0,3).forEach(p=>{if(p.children.length)return;if(/Punta Cana/.test(p.textContent))p.textContent=p.textContent.replace(/ (desde|from|depuis|saindo de|de|da|ab) Punta Cana/,'');sinFrase(p)});
+  $$('.d-res .bf-hint').forEach(p=>{if(!p.children.length)sinFrase(p)});
+  // Delfines: el suplemento y los días de Bayahíbe, y elegir la salida, no le tocan.
+  if(DELFIN.test(path)){const zona=$('input[name=bf-origin]')?.closest('.bf-card');fuera(zona);$$('.d-res .bf-hint').filter(e=>/US\$/.test(e.textContent)&&/Bayah/.test(e.textContent)).forEach(fuera);$$('main p,.d-res p').filter(e=>/^[^.;]*Punta Cana[^.;]*;[^.]*Bayah/.test(e.textContent)).forEach(fuera);$$('main a[href*="guia-recogida"]').forEach(fuera);$$('main p').forEach(p=>{if(!p.children.length)p.textContent=p.textContent.replace(/, (transporte de ida y vuelta|round[- ]trip transport|transport aller-retour|transporte de ida e volta|trasporto andata e ritorno|Hin- und Rücktransport)(?=,| )/i,'')})}
+  // Los resúmenes los reescriben las propias páginas en cada cambio.
+  for(const [q,ajuste] of [['#bt-summary',t=>t.replace(DESDE,'').replace(/ · [^·\n]*(Punta Cana|Bayah[ií]be|Santo Domingo)[^·\n]*$|(\n[^·\n]*) · [^·\n]*:? *(Punta Cana|Bayah[ií]be)$/,(m,a,b)=>(b||'')+' · '+E)],['#booking-origin',()=>E]]){
+   const e=$(q);if(!e)continue;const ajusta=()=>{if(!e.textContent||e.textContent.includes(E))return;const t=city&&q==='#bt-summary'?e.textContent.replace(DESDE,'').replace(/ · [^·\n]*$/,' · '+E):ajuste(e.textContent);if(t!==e.textContent)e.textContent=t};
+   new MutationObserver(ajusta).observe(e,{childList:true,characterData:true,subtree:true});ajusta()}
  }
  // Marcó otra zona pero escribió un hotel de la capital y aceptó ir por su cuenta: su zona pasa a ser Santo Domingo.
  addEventListener('bt-ciudad',()=>{
   guardaZona('sd');try{sessionStorage.setItem('d-modo',ruta(location.href)+' own')}catch{}
-  $$('.d-mizona').forEach(p=>{const t=$('span',p);if(t)t.textContent=t.textContent.replace(/:.*$/,': '+zonas.sd+' · ')});enCiudad();
+  $$('.d-mizona').forEach(p=>{const t=$('span',p);if(t)t.textContent=t.textContent.replace(/:.*$/,': '+zonas.sd+' · ')});porCuenta();
  });
 
  // ── La zona elegida no tiene recogida para esta excursión ──
@@ -197,11 +222,11 @@
   // Solo entre salidas de la misma excursión: un programa de delfines no es otra salida.
   if(go[k]&&Object.values(go).some(g=>page(g.href)===page(location.href))&&page(go[k].href)!==page(location.href)){const u=new URL(go[k].href,location.href);u.search=location.search;u.hash=location.hash;location.replace(u.href);return null}
   if(go[k])return linea();
-  if(k==='sd')enCiudad();
+  porCuenta();
   window.btSinRecogida=true;document.dispatchEvent(new Event('bt-zona'));
   const radio=v=>$('.bf-how input[value="'+v+'"]',document)||$('input[name="transport"][value="'+v+'"]',document)||$('input[name="bf-origin"][value="'+v+'"]',document);
   // «Recógeme en mi hotel» no se ofrece: en su zona no hay.
-  $$('.bf-how input[value=pickup],input[name=transport][value=pickup]').forEach(r=>{const l=r.closest('label');if(l)l.style.display='none'});
+  $$('.bf-how input[value=pickup],input[name=transport][value=pickup]').forEach(r=>{const l=r.closest('label');if(l)l.style.setProperty('display','none','important')});
   const panels=[],marks={};
   const YA={es:'Vas por tu cuenta',en:'You get there on your own',fr:'Vous venez par vos propres moyens',pt:'Você vai por conta própria',it:'Arrivi per conto tuo',de:'Sie reisen selbst an'}[lang];
   // Una vez elegido no se pregunta de nuevo: queda una línea con «Cambiar», también dentro de la reserva.

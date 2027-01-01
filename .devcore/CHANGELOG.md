@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-01 · Textos según cómo llega el cliente en todas las excursiones, buggy sin recogida fuera de zona, correo con punto de encuentro y salida desde Santo Domingo para hoteles de la capital.
+
 - 2027-01-01 · City tour: textos de encuentro en Los Tres Ojos para la zona Santo Domingo y botón para hoteles de la capital.
 
 - 2027-01-01 · Selector de zona: recuperar los datos ya no pisa lo que el cliente tocó en un teléfono lento (lo detectó la prueba de Safari en delfines).

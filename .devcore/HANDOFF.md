@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2027-01-01T08:54:54-04:00
+- Fecha: 2027-01-01T09:31:22-04:00
 - Rama: main
-- Último commit base verificado: `74565bf5e862467059c3c83d042a69fd3dd856a3` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: City tour: textos de encuentro en Los Tres Ojos para la zona Santo Domingo y botón para hoteles de la capital.
+- Último commit base verificado: `b57058995b1398a4347f2199a79456897e19e31d` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Textos según cómo llega el cliente en todas las excursiones, buggy sin recogida fuera de zona, correo con punto de encuentro y salida desde Santo Domingo para hoteles de la capital.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, … y 285 más
-- Avances anteriores: Selector de zona: recuperar los datos ya no pisa lo que el cliente tocó en un teléfono lento (lo detectó la prueba de Safari en delfines). | Selector de zona: siete mejoras (parque desde Bayahíbe, Santo Domingo fuera de la ciudad por coordinar, datos conservados al cambiar de zona, sección por su cu… | Guía del día publicada desde la cola: Excursiones desde Santo Domingo: Saona y Catalina en un día (/guia-excursiones-desde-santo-domingo). Búsqueda elegida: da…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/test.mjs, assets/i18n/de/parque.js, assets/i18n/en/parque.js, assets/i18n/fr/parque.js, assets/i18n/it/parque.js, assets/i18n/pt/parque.js, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, … y 295 más
+- Avances anteriores: City tour: textos de encuentro en Los Tres Ojos para la zona Santo Domingo y botón para hoteles de la capital. | Selector de zona: recuperar los datos ya no pisa lo que el cliente tocó en un teléfono lento (lo detectó la prueba de Safari en delfines). | Selector de zona: siete mejoras (parque desde Bayahíbe, Santo Domingo fuera de la ciudad por coordinar, datos conservados al cambiar de zona, sección por su cu…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

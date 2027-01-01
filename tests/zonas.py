@@ -45,6 +45,18 @@ with sync_playwright() as pw:
  p=nueva(b,'pc');ir(p,'/santo-domingo#reservar');assert 'Punta Cana' in p.inner_text('h1');p.locator('.d-res-pie button.d-coral').click();p.fill('#bt-date','2027-01-08');p.fill('#bt-pickup','Hotel Jaragua');p.evaluate('document.activeElement.blur()')
  p.locator('.d-res button:visible',has_text='Tres Ojos').click();p.wait_for_timeout(300)
  assert p.evaluate("localStorage.getItem('d-lugar')")=='sd' and p.input_value('#bt-date')=='2027-01-08' and 'Punta Cana' not in p.inner_text('h1')
+ # Quien llega por su cuenta: ni «te recogemos» ni «desde Punta Cana», con su punto de encuentro; el buggy no deja elegir recogida.
+ for k,s,punto in(('mi','isla-saona','muelle de Bayahíbe'),('mi','isla-catalina','La Romana'),('sd','samana','WhatsApp'),('sd','buggy','rancho'),('bay','jet-ski-punta-cana','WhatsApp'),('sd','delfines-punta-cana','Dolphin Explorer'),('sd','zip-line-punta-cana','Bávaro Adventure Park'),('bay','polaris-de-noche-punta-cana','Bávaro Adventure Park')):
+  p=nueva(b,k);ir(p,'/'+s+'#reservar');p.wait_for_timeout(600);p.locator('.d-res .d-nohay button[data-v=own]').click();d=p.locator('.d-datos').inner_text()
+  assert punto in d and 'Te recogemos' not in d,(s,d);assert 'desde Punta Cana' not in p.inner_text('h1'),s
+  assert p.evaluate("[...document.querySelectorAll('.d-res input[name=transport][value=pickup]')].every(r=>{const l=r.closest('label');return !l||!l.offsetParent})"),s
+  if 'delfines' in s:assert 'US$135' not in p.locator('.d-res').inner_text()
+  if 'zip' in s:p.locator('.d-res-pie button.d-coral').click();p.wait_for_timeout(300);w=p.locator('.d-res').inner_text();assert 'Recogida 7' not in w and 'Hora de llegada' in w
+  assert not p.errs,(s,p.errs)
+ # Saona, Saona VIP y Catalina con un hotel de la capital: se ofrece la salida desde Santo Domingo y se conservan los datos.
+ for s,q,f in(('isla-saona','#customer-pickup','#booking-date'),('saona-vip-4-playas','#bt-pickup','#bt-date'),('isla-catalina','#bt-pickup','#bt-date')):
+  p=nueva(b,'pc');ir(p,'/'+s+'#reservar');p.locator('.d-res-pie button.d-coral').click();p.fill(f,'2027-01-08');p.fill(q,'Hotel Jaragua');p.evaluate('document.activeElement.blur()');p.locator('.d-res a:visible[href*="desde-santo-domingo"]').click();p.wait_for_timeout(2500)
+  assert 'desde-santo-domingo' in p.url and p.input_value(f)=='2027-01-08' and p.input_value(q)=='Hotel Jaragua' and p.locator('.d-res').is_visible(),p.url
  # Teléfono lento: lo que el cliente toca antes de recuperar los datos no se pierde.
  p=nueva(b);ir(p,'/delfines-punta-cana#reservar');p.locator('.d-res .d-lugares button').nth(0).click();p.wait_for_timeout(1200);p.wait_for_function("!document.getElementById('fields').disabled")
  p.fill('#q0','1');p.fill('#q1','1');p.wait_for_timeout(3500);assert [p.input_value('#q0'),p.input_value('#q1')]==['1','1'],'no pisa lo elegido'

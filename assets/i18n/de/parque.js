@@ -57,6 +57,8 @@ function photos(){
 function shifts(){
  const max=Number(chosen().dataset.turnos),far=zone()!=='Punta Cana',times=window.beditoursHotel?.(el('bt-pickup').value)?.turnos;
  let open=0,exact='';
+ // Quien va por su cuenta no tiene hora de recogida: la de llegada se la damos por WhatsApp.
+ const solo=window.btTransport?.()==='own',llegada=({"es":"Hora de llegada: te la damos por WhatsApp","en":"Arrival time: we will send it on WhatsApp","fr":"Heure d’arrivée : envoyée par WhatsApp","pt":"Horário de chegada: enviamos pelo WhatsApp","it":"Orario di arrivo: te lo inviamo su WhatsApp","de":"Ankunftszeit: kommt per WhatsApp"})[document.documentElement.lang];
  document.querySelectorAll('input[name="turno"]').forEach(r=>{
   const n=Number(r.value),ok=max===4?!far:n<=(far?1:max);
   r.closest('label').hidden=!ok;r.disabled=!ok;if(!ok)r.checked=false;else open++;
@@ -64,11 +66,11 @@ function shifts(){
   text.dataset.rango??=text.textContent;
   const t=times?.[n-1],[h,m]=(t||'').split(':');
   const hour=t?(h%12||12)+':'+m+(h<12?' AM':' PM'):'';
-  text.textContent=t?"Abholung an Ihrem Hotel: "+hour:text.dataset.rango;
+  text.textContent=solo?llegada:t?"Abholung an Ihrem Hotel: "+hour:text.dataset.rango;
   if(r.checked)exact=hour;
  });
  // Hotel en la lista del parque: la hora ya se sabe y se dice, igual que en delfines. Si no, se confirma por WhatsApp.
- const later=el('pq-recogida');later.dataset.aviso??=later.textContent;
+ const later=el('pq-recogida');later.dataset.aviso??=later.textContent;later.hidden=solo;
  later.textContent=exact?"Wir holen Sie ab um "+exact+' · '+el('bt-pickup').value.trim():later.dataset.aviso;
  el('pq-turno').textContent=max===4?'':far?"Ab Ihrem Hotel gibt es nur im ersten Turnus eine Abholung.":max===1?"Der Katamaran fährt nur im ersten Turnus.":max===2?"Full Access dauert länger: nur erster oder zweiter Turnus.":'';
  const note=el('pq-zona'),trip=(fare[zone()]||0)*Math.ceil(people/10);

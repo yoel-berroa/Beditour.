@@ -89,7 +89,7 @@
   const put = t => t.replaceAll('{a}', named(window.beditoursPage)).replaceAll('{b}', named(to));
   zoneText.textContent = put(zoneWords[0]) + (link ? ' ' + put(zoneWords[1]) : '');
   zoneGo.hidden = !link; zoneGo.style.display = link ? 'block' : 'none';
-  if (link) { zoneGo.href = link.href; zoneGo.textContent = put(zoneWords[2]); }
+  if (link) { zoneGo.href = link.href.split('#')[0] + '#reservar'; zoneGo.textContent = put(zoneWords[2]); }
   // Este aviso ya explica el cambio: no se repite el de «actualizamos la salida».
   document.querySelectorAll('[data-bf-zone]').forEach(n => { n.hidden = true; });
  };

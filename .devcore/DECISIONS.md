@@ -114,4 +114,7 @@ Siguen con cierre la noche anterior: las demás excursiones, el catamarán priva
 Pago retenido de una reserva para hoy: 2 horas para verificar, como máximo hasta 30 minutos antes de la recogida (propietario). En el jet ski la recogida se calcula 1 h 20 min antes de la actividad, salvo que ya tenga hora puesta.
 
 ## 2027-01-01 — City tour para quien está en Santo Domingo (propietario)
-Si la zona es Santo Domingo, la ficha y la reserva no dicen «desde Punta Cana»: dicen «Encuentro en Los Tres Ojos, 10:20 a. m.». Quien marcó otra zona pero escribe un hotel de la capital recibe el botón para ir por su cuenta, que cambia su zona sin perder los datos. El precio sigue igual (US$65 y US$45), aunque no use el transporte. Adaptar los textos de las demás excursiones: solo propuesta, sin cambios hasta que él lo apruebe.
+Si la zona es Santo Domingo, la ficha y la reserva no dicen «desde Punta Cana»: dicen «Encuentro en Los Tres Ojos, 10:20 a. m.». Quien marcó otra zona pero escribe un hotel de la capital recibe el botón para ir por su cuenta, que cambia su zona sin perder los datos. El precio sigue igual (US$65 y US$45), aunque no use el transporte. 
+
+## 2027-01-01 — Quien llega por su cuenta (propietario)
+Cuando su zona no tiene recogida, la ficha y la reserva dicen «Llegas por tu cuenta» y el punto de encuentro (diseno.js, porCuenta), sin «te recogemos», «desde Punta Cana» ni transporte incluido. El buggy no ofrece «Recógeme en mi hotel» en esas zonas. Adventure Park: la hora de llegada se da por WhatsApp. Delfines: sin el suplemento ni los días de Bayahíbe. Correo al cliente: sin «Salida»; el titular ve «Va por su cuenta». Saona, Saona VIP y Catalina: un hotel de la capital ofrece la salida desde Santo Domingo. Los precios no cambian.

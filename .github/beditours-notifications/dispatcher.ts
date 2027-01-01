@@ -150,7 +150,7 @@ function details(x,admin){
  const status=x.jet&&x.status==="pending"?14:x.status==="cancelled"||x.availability==="rejected"?17:x.status==="completed"?18:
  x.availability&&["requested","proposed"].includes(x.availability)?14:x.method==="online"&&x.paid!=="paid"&&!x.received?15:x.status==="confirmed"?16:28;
  const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email,254)],["Idioma",x.lang],["Contacto",x.consent?"Por WhatsApp":"Solo por correo (no usa WhatsApp)"]]:[]),
- [l[2],tour(x,l)],[l[22],x.origin],[l[3],day(x.date,admin?"es":x.lang)],[!admin&&jetMeeting(x)?.label||l[4],!admin&&jetMeeting(x)?.place||clean(x.pickup)],...roomRow(x,admin),...(admin&&x.zone?[["Zona",clean(x.zone)]]:[]),
+ [l[2],tour(x,l)],...(jetMeeting(x)?.own?admin?[[l[22],"🚗 Va por su cuenta"]]:[]:[[l[22],x.origin]]),[l[3],day(x.date,admin?"es":x.lang)],[!admin&&jetMeeting(x)?.label||l[4],!admin&&jetMeeting(x)?.place||clean(x.pickup)],...roomRow(x,admin),...(admin&&x.zone?[["Zona",clean(x.zone)]]:[]),
  [l[5],x.size||x.people],...(admin&&!x.size?[["Adultos y niños de 9+",x.adults],["Niños 4–8",x.children],["Niños 0–3",x.infants]]:[]),
  ...(x.jet?[...jetUnits(x.jet,admin?"es":x.lang),[l[6],jetShift[x.jet.shift]+" · Las Cañitas"]]:[]),
  ...parkRows(x.park,admin||!dictionaries[x.lang]?"es":x.lang),

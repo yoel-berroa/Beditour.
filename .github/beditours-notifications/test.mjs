@@ -113,3 +113,9 @@ for(const lang of Object.keys(dictionaries))for(const state of ['requested','pro
  assert(envelope(x,true,'a@example.com').text.includes('Va por su cuenta'));
 }
 console.log('Delfines por su cuenta OK');
+// Quien llega por su cuenta no lee «Salida: Punta Cana»: ve su punto de encuentro. Con recogida sí sale.
+for(const lang of ['es','en','fr','pt','it','de'])for(const [tour,pickup] of [['Isla Saona','Muelle de Bayahíbe · punto exacto y hora por confirmar'],['Isla Catalina','Muelle de La Romana · punto exacto y hora por confirmar'],['Santo Domingo','Por su cuenta · Parque Nacional Los Tres Ojos, 10:20 a. m.'],['Samaná','Por su cuenta · punto y hora de encuentro por confirmar'],['Isla Saona','Majestic Mirage']]){
+ const x={lang,tour,reference:'BED-AAAAAAAAAAAA',customer:'QA Prueba',consent:true,phone:'+18095550127',email:'t@example.invalid',date:'2027-02-01',method:'cash',status:'confirmed',total:130,received:0,paid:'pending',created:new Date(),people:2,origin:'Punta Cana',adults:2,children:0,infants:0,pickup,notes:'',deposit:0},hotel=pickup==='Majestic Mirage';
+ for(const admin of [false,true]){const m=JSON.stringify(envelope(x,admin,x.email));if(m.includes('Punta Cana')!==hotel)throw Error('salida '+lang+' '+tour+' '+admin)}
+}
+console.log('Correo de quien llega por su cuenta OK');

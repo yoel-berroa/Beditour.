@@ -35,7 +35,7 @@ with sync_playwright() as pw:
     p.fill(h,hotel);assert av.is_visible()==(i!=j),(slug,hotel)
     if i!=j:
      assert btn.is_visible()==bool(to),(slug,hotel)
-     if to:assert btn.get_attribute('href').endswith('/'+to),(slug,hotel,btn.get_attribute('href'))
+     if to:assert btn.get_attribute('href').split('#')[0].endswith('/'+to),(slug,hotel,btn.get_attribute('href'))
    # Sugerencias: solo de la salida.
    for q in('dreams','iberostar','catalonia','be live'):
     p.fill(h,'');p.type(h,q);z=set(p.locator('.bt-hotel-opt:not(.bt-hotel-no) small').all_inner_texts())
@@ -55,7 +55,7 @@ with sync_playwright() as pw:
   p.locator('label:has(input[name=payment_method][value=cash])').first.click();p.fill(h,hotel)
   txt=p.inner_text('#zona-aviso');assert '{' not in txt;print(a,'→',txt.replace('\n',' | '))
   if a=='isla-saona':p.locator('#zona-aviso').scroll_into_view_if_needed();p.screenshot(path='/tmp/zona.png')
-  p.click('#zona-aviso a');p.wait_for_url('**/'+z);p.wait_for_load_state('load');p.wait_for_function("!!window.beditoursHotelZone?.('Sunscape Dominicus')");p.clock.run_for(1500);p.wait_for_timeout(300)
+  p.click('#zona-aviso a');p.wait_for_url('**/'+z+'#reservar');p.wait_for_load_state('load');p.wait_for_function("!!window.beditoursHotelZone?.('Sunscape Dominicus')");p.clock.run_for(1500);p.wait_for_timeout(300)
   assert p.input_value(h)==hotel and p.input_value(date)=='2027-01-06' and p.input_value(name)=='Prueba Interna' and p.input_value(mail)=='qa@example.invalid' and p.input_value(room)=='204' and p.input_value('input[name=found_note]')=='Radio',z
   assert int(p.inner_text('#adult'))==adults and p.inner_text('#child')=='1' and not p.locator('#zona-aviso').is_visible(),z
   assert p.evaluate("sessionStorage.getItem('bt-cambio-salida')") is None
