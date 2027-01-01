@@ -60,9 +60,9 @@
  // La opción «otro lugar» se quitó (propietario, 30/12/2026): quien la tenga guardada vuelve a elegir zona.
  try{for(const a of [localStorage,sessionStorage])if(a.getItem('d-lugar')==='otro')a.removeItem('d-lugar')}catch{}
  const figs={pc:'palmera',bay:'faro',sd:'monumento',mi:'columpio'},zonas={pc:'Punta Cana',bay:'Bayahíbe',sd:'Santo Domingo',mi:'Miches'};
- // La zona vale 30 días: el cliente pudo cambiar de hotel o volver en otro viaje.
- const MES=2592e6,guardaZona=k=>{try{localStorage.setItem('d-lugar',k);localStorage.setItem('d-lugar-t',Date.now())}catch{}};
- try{if(localStorage.getItem('d-lugar')){const t=Number(localStorage.getItem('d-lugar-t'));if(!t)localStorage.setItem('d-lugar-t',Date.now());else if(Date.now()-t>MES){localStorage.removeItem('d-lugar');localStorage.removeItem('d-lugar-t');sessionStorage.removeItem('d-modo')}}}catch{}
+ // La zona vale 7 días desde que se elige (propietario, 1/1/2027): dura sus vacaciones y en otro viaje se pregunta de nuevo.
+ const SEMANA=6048e5,guardaZona=k=>{try{localStorage.setItem('d-lugar',k);localStorage.setItem('d-lugar-t',Date.now())}catch{}};
+ try{if(localStorage.getItem('d-lugar')){const t=Number(localStorage.getItem('d-lugar-t'));if(!t)localStorage.setItem('d-lugar-t',Date.now());else if(Date.now()-t>SEMANA){localStorage.removeItem('d-lugar');localStorage.removeItem('d-lugar-t');sessionStorage.removeItem('d-modo')}}}catch{}
  // «Estoy o estaré en otro lugar»: no guarda zona ni reserva; enseña el botón de WhatsApp para coordinarlo.
  function otroLugar(row,name){
   const box=make('div','d-otro-caja'),a=make('a','d-wa',W.escribir),b=button('d-otro',V.otro,()=>{box.hidden=!box.hidden;b.setAttribute('aria-expanded',!box.hidden);if(!box.hidden)box.scrollIntoView({block:'nearest',behavior:'smooth'})});

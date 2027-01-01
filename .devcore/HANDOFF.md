@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2027-01-01T10:50:01-04:00
+- Fecha: 2027-01-01T11:46:22-04:00
 - Rama: main
-- Último commit base verificado: `9030afe527004d5fb87127def90cd3e49410fd59` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Tarjetas desde Santo Domingo: el aviso del mínimo de 6 dice también que al muelle no hay mínimo.
+- Último commit base verificado: `7db00ad104e2301340f0a5f08a328118b0897822` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Selector de zona: se vuelve a preguntar a los 7 días (antes 30).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, … y 284 más
-- Avances anteriores: /hoy: primero la excursión del día, según la programación; antes mandaba el último video. | Avisos: el bloque de quien llega por su cuenta ya no se titula «Recogida»; la recogida por coordinar dice la salida elegida y el traslado. | Textos según cómo llega el cliente en todas las excursiones, buggy sin recogida fuera de zona, correo con punto de encuentro y salida desde Santo Domingo para…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, … y 283 más
+- Avances anteriores: Tarjetas desde Santo Domingo: el aviso del mínimo de 6 dice también que al muelle no hay mínimo. | /hoy: primero la excursión del día, según la programación; antes mandaba el último video. | Avisos: el bloque de quien llega por su cuenta ya no se titula «Recogida»; la recogida por coordinar dice la salida elegida y el traslado.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

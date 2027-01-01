@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-01 · Selector de zona: se vuelve a preguntar a los 7 días (antes 30).
+
 - 2027-01-01 · Tarjetas desde Santo Domingo: el aviso del mínimo de 6 dice también que al muelle no hay mínimo.
 
 - 2027-01-01 · /hoy: primero la excursión del día, según la programación; antes mandaba el último video.

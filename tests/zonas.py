@@ -30,8 +30,8 @@ with sync_playwright() as pw:
   assert p.locator('#excursiones .d-nota-zona:visible',has_text=re.compile("6\\n?.*sin mínimo|6[\\s\\S]*sin mínimo")).count()>=3
   p.click('.d-lugares button[data-k=bay]');assert p.locator('#excursiones .grid').first.locator('.tour:visible a[href*="zip-line"]').count(),'parque desde Bayahíbe'
   assert not p.errs,p.errs
- p=nueva(b,'bay',31);ir(p,'/');assert p.evaluate("localStorage.getItem('d-lugar')") is None,'caduca a los 30 días'
- p=nueva(b,'bay',5);ir(p,'/');assert p.evaluate("localStorage.getItem('d-lugar')")=='bay'
+ p=nueva(b,'bay',8);ir(p,'/');assert p.evaluate("localStorage.getItem('d-lugar')") is None,'caduca a los 7 días'
+ p=nueva(b,'bay',6);ir(p,'/');assert p.evaluate("localStorage.getItem('d-lugar')")=='bay'
  p=nueva(b,'pc');ir(p,'/isla-catalina#reservar');p.evaluate("()=>{for(const[k,v]of[['#bt-date','2027-01-08'],['#bt-pickup','Majestic Mirage'],['#bt-name','Prueba Interna']]){const e=document.querySelector(k);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}}")
  p.locator('.d-res .d-mizona button').click();p.wait_for_timeout(1800);p.locator('.d-res .d-lugares button').nth(1).click();p.wait_for_timeout(3500)
  assert 'desde-bayahibe' in p.url,p.url
