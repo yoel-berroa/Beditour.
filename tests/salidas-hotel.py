@@ -39,7 +39,7 @@ with sync_playwright() as pw:
    # Sugerencias: solo de la salida.
    for q in('dreams','iberostar','catalonia','be live'):
     p.fill(h,'');p.type(h,q);z=set(p.locator('.bt-hotel-opt:not(.bt-hotel-no) small').all_inner_texts())
-    assert (not z) if i==2 else z=={'Bayahibe'} if i==1 else z and 'Bayahibe' not in z,(slug,q,z)
+    assert z<={'Santo Domingo'} if i==2 else z=={'Bayahibe'} if i==1 else z and 'Bayahibe' not in z,(slug,q,z)
     assert not av.is_visible(),(slug,q)
    p.fill(h,'');p.type(h,'majestic');assert av.is_visible()==(i==1),slug
    p.fill(h,'Calle Duarte 5');assert not av.is_visible()

@@ -54,6 +54,8 @@ function photos(){
  const code=chosen().value;box.hidden=code.length<2;
  box.querySelectorAll('[data-act]').forEach(f=>{f.hidden=!code.includes(f.dataset.act)});
 }
+const luego=({"es":"La hora de recogida te la damos por WhatsApp","en":"We will send you the pickup time on WhatsApp","fr":"L’heure de prise en charge vous sera envoyée par WhatsApp","pt":"O horário da busca será enviado pelo WhatsApp","it":"L’orario del prelievo te lo inviamo su WhatsApp","de":"Die Abholzeit schicken wir per WhatsApp"})[document.documentElement.lang];
+const sinHora=()=>{const h=window.beditoursHotel?.(el('bt-pickup').value);return h?!h.turnos:!!window.beditoursOutside?.()||!!window.beditoursFree?.()};
 function shifts(){
  const max=Number(chosen().dataset.turnos),far=zone()!=='Punta Cana',times=window.beditoursHotel?.(el('bt-pickup').value)?.turnos;
  let open=0,exact='';
@@ -66,7 +68,8 @@ function shifts(){
   text.dataset.rango??=text.textContent;
   const t=times?.[n-1],[h,m]=(t||'').split(':');
   const hour=t?(h%12||12)+':'+m+(h<12?' AM':' PM'):'';
-  text.textContent=solo?llegada:t?"Prelievo dal tuo hotel: "+hour:text.dataset.rango;
+  // Hotel sin hora en la hoja del parque, o fuera de la lista: elige el turno y la hora se le da después (propietario, 1/1/2027).
+  text.textContent=solo?llegada:t?"Prelievo dal tuo hotel: "+hour:sinHora()?luego:text.dataset.rango;
   if(r.checked)exact=hour;
  });
  // Hotel en la lista del parque: la hora ya se sabe y se dice, igual que en delfines. Si no, se confirma por WhatsApp.

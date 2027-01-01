@@ -28,11 +28,16 @@
  // Quien va por su cuenta: la «ruta» es el parque, sin transporte. La hora de cada turno es la de estar en el parque para el check-in.
  const OWN='Dolphin Explorer (va por su cuenta)',parkMap='https://maps.google.com/?q=18.648560,-68.355780';
  const arrive="Devi essere al parco alle ";
- const turnText=(route,n)=>route.own?arrive+clock(route.slots[n][0]):pickupTime(route.slots[n]);
- // Hotel fuera de la lista: la hora sale de la hoja del parque, así que se coordina por WhatsApp antes de reservar.
- const F=({"es":["Mi hotel no está en la lista o es una dirección","Escríbenos por WhatsApp con tu hotel o dirección y coordinamos la recogida antes de reservar. También puedes elegir «Voy al parque por mi cuenta».","Escribir por WhatsApp","Hola, Beditours. Quiero ir a los delfines y mi hotel no está en la lista: "],"en":["My hotel is not on the list or it is an address","Message us on WhatsApp with your hotel or address and we will arrange the pickup before you book. You can also choose to go to the park on your own.","Message us on WhatsApp","Hello, Beditours. I would like to visit the dolphins and my hotel is not on the list: "],"fr":["Mon hôtel n’est pas dans la liste ou c’est une adresse","Écrivez-nous sur WhatsApp avec votre hôtel ou adresse et nous organiserons la prise en charge avant la réservation. Vous pouvez aussi choisir d’aller au parc par vos propres moyens.","Écrire sur WhatsApp","Bonjour, Beditours. Je voudrais voir les dauphins et mon hôtel n’est pas dans la liste : "],"pt":["Meu hotel não está na lista ou é um endereço","Escreva para nós no WhatsApp com seu hotel ou endereço e combinamos a busca antes de reservar. Você também pode escolher ir ao parque por conta própria.","Escrever no WhatsApp","Olá, Beditours. Quero ir aos golfinhos e meu hotel não está na lista: "],"it":["Il mio hotel non è nella lista o è un indirizzo","Scrivici su WhatsApp con il tuo hotel o indirizzo e organizziamo il prelievo prima di prenotare. Puoi anche scegliere di andare al parco per conto tuo.","Scrivici su WhatsApp","Ciao, Beditours. Vorrei andare dai delfini e il mio hotel non è nella lista: "],"de":["Mein Hotel steht nicht auf der Liste oder es ist eine Adresse","Schreiben Sie uns per WhatsApp Ihr Hotel oder Ihre Adresse, dann vereinbaren wir die Abholung vor der Buchung. Sie können auch selbst zum Park kommen.","Per WhatsApp schreiben","Hallo, Beditours. Ich möchte zu den Delfinen und mein Hotel steht nicht auf der Liste: "]})[lang]||null;
- const outside=document.createElement('p'),chatLink=document.createElement('a');
- if(F){outside.className='bf-note';outside.hidden=true;outside.setAttribute('role','status');chatLink.textContent=F[2];chatLink.target='_blank';chatLink.rel='noopener noreferrer';outside.append(F[1]+' ',chatLink);$('df-hotel').append(outside)}
+ const turnText=(route,n)=>route.pending?turnName(route,n):route.own?arrive+clock(route.slots[n][0]):pickupTime(route.slots[n]);
+ // Hotel sin hora en la hoja del parque, o fuera de la lista: elige el turno sin hora y la hora se le da después (propietario, 1/1/2027).
+ // Las horas de esas rutas son la más temprana de su zona: solo sirven para cerrar a tiempo y nunca se muestran.
+ const F=({"es":["Mi hotel no está en la lista o es una dirección","Escribe arriba el nombre del sitio o la dirección completa y elige el turno. Te damos por WhatsApp la hora de recogida y el precio del traslado, si lo hay. No pagas nada hasta entonces.",["Primer turno · temprano en la mañana","Segundo turno · a media mañana","Tercer turno · al mediodía","Turno único · por la mañana","Turno único · a media mañana"],"La hora exacta de recogida te la damos por WhatsApp.","Trasferimento da organizzare","Quale turno preferisci?","Volver a la lista de hoteles"],"en":["My hotel is not on the list or it is an address","Write the name of the place or the full address above and choose your time slot. We will send you the pickup time and the transfer price, if any, on WhatsApp. You pay nothing until then.",["First slot · early morning","Second slot · mid-morning","Third slot · around midday","Only slot · morning","Only slot · mid-morning"],"We will send you the exact pickup time on WhatsApp.","Pickup to be arranged","Which slot do you prefer?","Back to the hotel list"],"fr":["Mon hôtel n’est pas dans la liste ou c’est une adresse","Écrivez ci-dessus le nom du lieu ou l’adresse complète et choisissez le créneau. Nous vous envoyons par WhatsApp l’heure de prise en charge et le prix du transfert, s’il y en a un. Vous ne payez rien avant.",["Premier créneau · tôt le matin","Deuxième créneau · en milieu de matinée","Troisième créneau · vers midi","Créneau unique · le matin","Créneau unique · en milieu de matinée"],"L’heure exacte de prise en charge vous sera envoyée par WhatsApp.","Prise en charge à organiser","Quel créneau préférez-vous ?","Revenir à la liste des hôtels"],"pt":["Meu hotel não está na lista ou é um endereço","Escreva acima o nome do lugar ou o endereço completo e escolha o turno. Enviamos pelo WhatsApp o horário da busca e o preço do traslado, se houver. Você não paga nada até lá.",["Primeiro turno · cedo de manhã","Segundo turno · no meio da manhã","Terceiro turno · por volta do meio-dia","Turno único · de manhã","Turno único · no meio da manhã"],"O horário exato da busca será enviado pelo WhatsApp.","Busca a combinar","Qual turno você prefere?","Voltar à lista de hotéis"],"it":["Il mio hotel non è nella lista o è un indirizzo","Scrivi sopra il nome del posto o l’indirizzo completo e scegli il turno. Ti inviamo su WhatsApp l’orario del prelievo e il prezzo del trasferimento, se previsto. Fino ad allora non paghi nulla.",["Primo turno · la mattina presto","Secondo turno · a metà mattina","Terzo turno · verso mezzogiorno","Turno unico · la mattina","Turno unico · a metà mattina"],"L’orario esatto del prelievo te lo inviamo su WhatsApp.","Prelievo da organizzare","Quale turno preferisci?","Torna alla lista degli hotel"],"de":["Mein Hotel steht nicht auf der Liste oder es ist eine Adresse","Geben Sie oben den Namen der Unterkunft oder die vollständige Adresse ein und wählen Sie den Termin. Abholzeit und Preis für den Transfer, falls einer anfällt, schicken wir per WhatsApp. Bis dahin zahlen Sie nichts.",["Erster Termin · früh am Morgen","Zweiter Termin · am Vormittag","Dritter Termin · gegen Mittag","Einziger Termin · am Morgen","Einziger Termin · am Vormittag"],"Die genaue Abholzeit schicken wir per WhatsApp.","Abholung wird vereinbart","Welchen Termin bevorzugen Sie?","Zurück zur Hotelliste"]})[lang];
+ const turnName=(route,n)=>F[2][n==='B'?3:Object.keys(route.slots).length===1?4:{1:0,3:1,5:2}[n]];
+ const FREE=['\u00b7PC','\u00b7BY'];
+ let away=false;
+ const outside=document.createElement('p'),back=document.createElement('button');
+ outside.className='bf-note';outside.hidden=true;outside.setAttribute('role','status');back.type='button';back.textContent=F[6];back.className='bt-hotel-back';outside.append(F[1]+' ',back);$('df-hotel').append(outside);
+ back.onclick=()=>{away=false;hotel.value='';showHotel();hotel.focus()};
  const tokenRE=/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
  let track=new URLSearchParams(location.hash.slice(1)).get('solicitud'),last,locked=false;
  async function follow(action='track',offer=null){
@@ -43,9 +48,9 @@
   try{
    const r=await api({action,track,rev:offer?.rev,slot:offer?.offer}),d=r.details;
    const turn=n=>turnText(d.route,n);
-   $('df-state').textContent=r.reference+' · '+(d.state==='proposed'&&d.offer_date?(r.paid?paidDay:newDay):r.paid?paidLabels[d.state]:d.method==='cash'?cashLabels[d.state]:d.state==='requested'?unpaid:labels[d.state]);
-   $('df-details').textContent=[r.date.split('-').reverse().join('/'),(d.route.own?'Dolphin Explorer':r.hotel)+' · '+d.route.meeting,d.route.own&&parkMap,
-    turn(d.final||d.requested),d.route.schedule_review&&d.state!=='confirmed'&&"Orario precedente da verificare con la nuova tabella; sarà confermato prima del pagamento.",d.offer&&[alt,d.offer_date&&d.offer_date.split('-').reverse().join('/'),turn(d.offer)].filter(Boolean).join(' · '),
+   $('df-state').textContent=r.reference+' · '+(d.state==='proposed'&&d.offer_date?(r.paid?paidDay:newDay):r.paid?paidLabels[d.state]:d.method==='cash'?cashLabels[d.state]:d.state==='requested'&&!d.route.free?unpaid:labels[d.state]);
+   $('df-details').textContent=[r.date.split('-').reverse().join('/'),(d.route.own?'Dolphin Explorer':r.hotel)+(d.route.meeting?' · '+d.route.meeting:''),d.route.own&&parkMap,
+    turn(d.final||d.requested),d.route.pending&&(r.time?pickupTime([r.time]):F[3]),d.route.schedule_review&&d.state!=='confirmed'&&"Orario precedente da verificare con la nuova tabella; sarà confermato prima del pagamento.",d.offer&&[alt,d.offer_date&&d.offer_date.split('-').reverse().join('/'),turn(d.offer)].filter(Boolean).join(' · '),
     ...d.qty.map((n,i)=>n&&names[i]+' × '+n),methods[d.method]+' · '+money(r.total)].filter(Boolean).join('\n');
    if(d.state==='proposed'){
     $('yes').hidden=$('no').hidden=false;$('yes').textContent=d.offer_date?yesDay:yesTurn;
@@ -86,11 +91,12 @@
  function pickNote(){
   const route=routes[current],pair=route?.slots[selected];
   $('df-pick').hidden=!pair;
-  if(pair)$('df-pick').textContent=route.own?arrive+clock(pair[0])+'.':"Ti veniamo a prendere alle "+clock(pair[0])+' · '+current+' · '+route.meeting;
+  if(pair)$('df-pick').textContent=route.pending?F[3]:route.own?arrive+clock(pair[0])+'.':"Ti veniamo a prendere alle "+clock(pair[0])+' · '+current+' · '+route.meeting;
  }
  for(const o of origins)o.onchange=()=>{
   zoneNote('');
-  if(isOwn()||current===OWN||current&&(routes[current].zone==='Bayahibe')!==fromBay()){hotel.value='';showHotel()}
+  if(away&&!isOwn())showHotel();
+  else if(isOwn()||current===OWN||current&&(routes[current].zone==='Bayahibe')!==fromBay()){hotel.value='';showHotel()}
   price();
  };
  $('df-start').onclick=()=>{
@@ -98,30 +104,30 @@
   $('bf-need').textContent='';$('df-rest').hidden=false;$('df-rest').scrollIntoView({behavior:'smooth',block:'start'});
  };
  function showHotel(){
-  const own=isOwn(),query=clean(hotel.value),names=Object.keys(routes).filter(h=>h!==OWN),name=own?OWN:names.find(h=>[h,...(routes[h].aliases||[])].some(a=>clean(a)===query));
+  const own=isOwn(),query=clean(hotel.value),names=Object.keys(routes).filter(h=>h!==OWN&&!FREE.includes(h)),listed=names.find(h=>[h,...(routes[h].aliases||[])].some(a=>clean(a)===query)),name=own?OWN:listed||(away&&query.length>2?FREE[fromBay()||/bayahibe|dominicus|la romana/.test(query)?1:0]:undefined);
   hotel.disabled=$('room').disabled=own;$('df-hotel').hidden=$('room').closest('label').hidden=own;$('df-own').hidden=!own;$('df-where').textContent=own?"Come arrivare al parco":'¿Dónde te hospedas?';
-  $('matches').replaceChildren();outside.hidden=true;hotel.setCustomValidity(name?'':choose);
-  if(!name&&query)for(const h of names.filter(h=>query.split(' ').every(k=>clean(h+' '+routes[h].zone).includes(k))).slice(0,6)){
+  $('matches').replaceChildren();outside.hidden=own||!away||!!listed;hotel.setCustomValidity(name?'':choose);
+  if(!name&&!away&&query)for(const h of names.filter(h=>query.split(' ').every(k=>clean(h+' '+routes[h].zone+' '+(routes[h].aliases||[]).join(' ')).includes(k))).slice(0,6)){
    const b=document.createElement('button');b.type='button';b.textContent=h+' · '+routes[h].zone;
    b.onclick=()=>{hotel.value=h;showHotel()};$('matches').append(b);
   }
   // La última opción de la lista.
-  if(F&&!name){
+  if(!name&&!away){
    const b=document.createElement('button');b.type='button';b.textContent=F[0];
-   b.onclick=()=>{$('matches').replaceChildren();chatLink.href='https://wa.me/18299772410?text='+encodeURIComponent(F[3]+hotel.value.trim());outside.hidden=false};$('matches').append(b);
+   b.onclick=()=>{away=true;showHotel();hotel.focus()};$('matches').append(b);
   }
   if(name===current)return;
   current=name;selected='';$('slots').replaceChildren();
   if(name&&!own){const zone=routes[name].zone==='Bayahibe'?'Bayahibe':'Punta Cana',card=origins.find(o=>o.value===zone);zoneNote(card.checked?'':zone);card.checked=true}
   date.disabled=$('day-open').disabled=!name;$('day-help').hidden=!!name;
-  $('meeting').textContent=name?routes[name].zone+' · '+routes[name].meeting:choose;
+  $('meeting').textContent=name?[!routes[name].free&&routes[name].zone,routes[name].meeting||F[4]].filter(Boolean).join(' · '):choose;
   $('route-notice').textContent=name?(routes[name].zone==='Bayahibe'?"Bayahibe: lunedì e giovedì. Supplemento incluso nel totale.":routes[name].schedule_review?"Orario precedente da verificare con la nuova tabella; sarà confermato prima del pagamento.":''):'';
-  $('df-turn').textContent=name&&Object.keys(routes[name].slots).length===1?"Il tuo orario":"Quale orario preferisci?";
+  $('df-turn').textContent=name&&routes[name].pending?F[5]:name&&Object.keys(routes[name].slots).length===1?"Il tuo orario":"Quale orario preferisci?";
   if(!name){$('slots').textContent=choose;checkDay();price();return}
   for(const [n,pair] of Object.entries(routes[name].slots)){
    const label=document.createElement('label'),input=document.createElement('input'),txt=document.createElement('div');
    input.type='radio';input.name='turn';input.value=n;input.required=true;
-   input.onchange=()=>{selected=n;pickNote()};txt.textContent=own?clock(pair[0]):pickupTime(pair);
+   input.onchange=()=>{selected=n;pickNote()};txt.textContent=routes[name].pending?turnName(routes[name],n):own?clock(pair[0]):pickupTime(pair);
    label.append(input,txt);$('slots').append(label);
   }
   checkDay();price();
@@ -223,7 +229,7 @@
   if(!current||!routes[current].slots[selected]){hotel.focus();return}
   const phone=window.beditoursPhone?.()||'';
   if(!phone||$('name').value.trim().split(/\s+/).length<2){$('error').textContent="Verifica nome, cognome e WhatsApp.";return}
-  const body={origin:routeOrigin(routes[current]),quote_version:'dolphin-2026-12-21-v3',expected_total:totalQuote(),excursion_date:date.value,pickup:current,slot:selected,qty:qty(),payment_method:$('method').value,
+  const body={origin:routeOrigin(routes[current]),quote_version:'dolphin-2026-12-21-v3',expected_total:totalQuote(),excursion_date:date.value,pickup:FREE.includes(current)?hotel.value.trim():current,slot:selected,qty:qty(),payment_method:$('method').value,
    customer_name:$('name').value.trim(),whatsapp:phone,email:$('email').value.trim(),whatsapp_opt_in:true,contact:'whatsapp',notes:'Idioma: '+lang,website:$('site').value};
   const signature=JSON.stringify(body);
   if(last?.signature!==signature)last={signature,id:window.btOnce?.id('d'+signature)||crypto.randomUUID()};
@@ -241,9 +247,11 @@
   }catch(err){if(err.status===409&&err.message!=='NO_AVAILABILITY'&&last){window.btOnce?.forget(last.id);last=null}$('fields').disabled=false;$('error').textContent=err.message==='NO_AVAILABILITY'?badDate:again}
   finally{sending=false;form.removeAttribute('aria-busy');send.removeAttribute('aria-busy');send.textContent=sendText}
  };
- fetch('/assets/delfines/hoteles.json?v=3',{cache:'no-store'}).then(r=>r.json()).then(data=>{
+ fetch('/assets/delfines/hoteles.json?v=4',{cache:'no-store'}).then(r=>r.json()).then(data=>{
   routes=data;
   routes[OWN]={own:true,zone:'Va por su cuenta',meeting:'Cabeza de Toro, Punta Cana',starts:{1:'09:30',3:'11:30',5:'14:45'},slots:{1:['08:30'],3:['10:30'],5:['13:10']}};
+  routes[FREE[0]]={zone:'Punta Cana',meeting:null,pending:true,free:true,slots:{1:['07:15'],3:['09:00'],5:['11:45']}};
+  routes[FREE[1]]={zone:'Bayahibe',meeting:null,pending:true,free:true,days:[1,4],supplement:15,slots:{B:['08:45']}};
   $('fields').disabled=false;showHotel();
   // Si en la portada eligió ir por su cuenta, ya viene marcado.
  }).catch(()=>{$('error').textContent=again});

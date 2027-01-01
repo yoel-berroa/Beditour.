@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-01 · Lista de hoteles ampliada (general 204, capital 91); parque y delfines aceptan hoteles sin hora y fuera de la lista con turnos sin hora; aviso de hotel nuevo por Telegram.
+
 - 2027-01-01 · Selector de zona: se vuelve a preguntar a los 7 días (antes 30).
 
 - 2027-01-01 · Tarjetas desde Santo Domingo: el aviso del mínimo de 6 dice también que al muelle no hay mínimo.

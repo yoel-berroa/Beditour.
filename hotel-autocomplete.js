@@ -56,6 +56,9 @@
  // Barcos, catamarán privado y jet ski no admiten la reserva «por coordinar»: siguen su solicitud y la recogida se habla por WhatsApp.
  const byChat = /^(lancha-privada|barco-privado|jet-ski-punta-cana|adventure-park-privado)$/.test(byId('bt-panel')?.dataset.tour || '');
  let routes = {}, chosen = false;
+ // Hoteles de la capital: solo se sugieren cuando la salida es Santo Domingo. Van aparte porque «routes» decide zona y taxi.
+ let city = {};
+ const inCity = q => Object.keys(city).find(h => [h, ...(city[h].aliases || [])].some(a => clean(a) === q));
  // Zona de un hotel ya elegido (coincidencia exacta de nombre o alias); null si no se reconoce.
  // La usa el cotizador de Catalina y Santo Domingo para el taxi de Bayahíbe.
  window.beditoursHotel = value => {
@@ -108,8 +111,9 @@
   const q = clean(value || '');
   if (!page || !q || own()) return '';
   const known = window.beditoursHotel(value);
-  let to = known ? place(known.zone) : (capital ? CAPITAL : /santo domingo/).test(q) ? 'Santo Domingo' : /bayahibe|dominicus|la romana/.test(q) ? 'Bayahibe' :
-   /bavaro|punta ?cana|cap ?cana|uvero alto|macao|cabeza de toro/.test(q) ? 'Punta Cana' : '';
+  // El lugar escrito manda; una marca sola («Radisson», «Courtyard») es de la capital si en la lista de Punta Cana y Bayahíbe no hay ninguno.
+  let to = known ? place(known.zone) : /santo domingo/.test(q) ? 'Santo Domingo' : /bayahibe|dominicus|la romana/.test(q) ? 'Bayahibe' :
+   /bavaro|punta ?cana|cap ?cana|uvero alto|macao|cabeza de toro/.test(q) ? 'Punta Cana' : capital && (inCity(q) || CAPITAL.test(q) && !hits(q).length) ? 'Santo Domingo' : '';
   // Nombre a medias («majestic»): solo si ningún hotel de esta salida coincide. En Santo Domingo no, porque puede ser uno de allí.
   if (!to && page !== 'Santo Domingo' && q.length > 3) {
    const places = new Set(hits(q).map(h => place(routes[h].zone)));
@@ -119,7 +123,8 @@
   return to === page ? '' : to;
  };
  window.beditoursHotelZone = value => window.beditoursHotel(value)?.zone ?? null;
- fetch(byId('bt-panel')?.dataset.hoteles || '/assets/hoteles.json?v=1', { cache: 'no-store' })
+ if (capital || page === 'Santo Domingo' || byId('origin')) fetch('/assets/hoteles-capital.json?v=1').then(r => r.json()).then(data => { city = data; if (Object.keys(routes).length) window.dispatchEvent(new Event('bt-hoteles')); }).catch(() => {});
+ fetch(byId('bt-panel')?.dataset.hoteles || '/assets/hoteles.json?v=2', { cache: 'no-store' })
   .then(r => r.json())
   .then(data => { routes = data; fields.forEach(attach); window.dispatchEvent(new Event('bt-hoteles')); })
   .catch(() => {});
@@ -153,16 +158,18 @@
    list.replaceChildren(); opts = []; active = -1;
    const all = names();
    const exact = q && all.find(h => [h, ...(routes[h].aliases || [])].some(a => clean(a) === q));
-   if (exact || chosen || own()) { hide(); return; }
+   const here = anywhere();
+   if (exact || chosen || own() || here && q && inCity(q)) { hide(); return; }
    // Sin escribir nada sale la lista entera, por orden; al escribir, solo lo que coincide.
-   const matches = q ? near(q).slice(0, 8) : all.filter(offered).sort((a, b) => a.localeCompare(b));
+   const town = here ? Object.keys(city).filter(h => { const hay = clean(h + ' ' + (city[h].aliases || []).join(' ')); return q.split(' ').every(k => hay.includes(k)); }) : [];
+   const matches = q ? [...town, ...near(q)].slice(0, 8) : [...town, ...(here && town.length ? [] : all.filter(offered))].sort((a, b) => a.localeCompare(b));
    const other = !anywhere() && !away();
    if (!matches.length && !other) { hide(); return; }
    for (const h of matches) {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'bt-hotel-opt'; b.setAttribute('role', 'option');
     const n = document.createElement('span'); n.textContent = h;
-    const z = document.createElement('small'); z.textContent = routes[h].zone;
+    const z = document.createElement('small'); z.textContent = (here && city[h] || routes[h]).zone;
     b.append(n, z);
     b.addEventListener('mousedown', e => {
      e.preventDefault();

@@ -121,3 +121,11 @@ Cuando su zona no tiene recogida, la ficha y la reserva dicen «Llegas por tu cu
 
 ## 2027-01-01 — /hoy sigue la programación (propietario)
 beditours.com/hoy enseña primero la excursión del día (la que más piezas lleva publicadas hoy) y después las de los días anteriores, hasta tres. Solo cuenta lo publicado: hasta la historia de las 8:00 sigue la del día anterior. Lo da public.beditour_hoy().
+
+## Hoteles sin hora de recogida (1/1/2027)
+- La hora solo la tienen los hoteles de las hojas del parque (`turnos`) y de Dolphin Explorer (`slots` sin `pending`). Un hotel nuevo, o fuera de la lista, elige turno **sin hora** y el propietario se la da después; nunca inventar ni enseñar una hora.
+- Delfines: las horas de una ruta `pending` son la más temprana de su zona y solo sirven para cerrar a tiempo. `free` = fuera de la lista: no se puede pagar hasta que el propietario confirme.
+- Las listas se amplían en `scripts/hoteles/agregar.py` (general, parque, delfines y capital) y luego se cargan en la base `scripts/hoteles/delfines.sql` y `conocidos.sql`. Después hay que volver a construir las páginas.
+- Los hoteles de la capital van en `assets/hoteles-capital.json`, aparte, porque la lista general decide zona y taxi.
+- Hotel que un cliente escribe y no se reconoce: `bt_notify.hoteles_nuevos` (un aviso de Telegram por nombre) y se añade en la revisión de los lunes.
+- Casa de Campo y los hoteles de la ciudad de La Romana no están en la lista a propósito: no tienen taxi fijado.

@@ -412,7 +412,7 @@ function visitReport(data,days){
 const clock=t=>{const [h,m]=String(t).split(":");return (h%12||12)+":"+m+(h<12?" AM":" PM")};
 const turnName=t=>t==="B"?"único":t;
 // Quien va por su cuenta no tiene recogida: se muestra la hora de llegada al parque.
-const dolphinWhen=(d,t)=>d.route.own?"Llegada "+clock(d.route.slots[t][0]):"Recogida "+clock(d.route.slots[t][0]);
+const dolphinWhen=(d,t)=>d.route.pending?"Hora por poner":d.route.own?"Llegada "+clock(d.route.slots[t][0]):"Recogida "+clock(d.route.slots[t][0]);
 const dolphinPrefix=x=>x.ref+" · "+x.hotel+" · "+date(x.date);
 // Si el texto del chofer ya se confirmó, cualquier cambio de la recogida genera uno nuevo.
 async function driverUpdate(ref){
@@ -534,12 +534,12 @@ async function handle(u){
    if(action==="approve"||action==="reject"||action.startsWith("slot")){
     const t=action==="approve"?d.requested:action.slice(-1);
     if(action.startsWith("slot")&&!choices.includes(t))return say("Turno no válido.");
-    const label=action==="reject"?(x.paid?"Rechazar (ya pagó: devolver)":"Rechazar sin cobrar"):(action==="approve"?"Confirmar":"Proponer")+" turno "+t+" · "+(d.route.own?dolphinWhen(d,t):clock(d.route.slots[t][0]));
+    const label=action==="reject"?(x.paid?"Rechazar (ya pagó: devolver)":"Rechazar sin cobrar"):(action==="approve"?"Confirmar":"Proponer")+" turno "+t+" · "+(d.route.own||d.route.pending?dolphinWhen(d,t):clock(d.route.slots[t][0]));
     return say(prefix+" · "+label+(d.route.schedule_review&&action!=="reject"?" · Verifica previamente la recogida con el operador.":""),[[button(label,action==="reject"?"close":action==="approve"?"confirm":"yes"+t)],back]);
    }
    const op=action==="confirm"?"approve":action==="close"?"reject":"propose";
    await run(op,op==="propose"?action.slice(-1):null);
-   return say(prefix+" · "+({approve:"Turno confirmado",reject:x.paid?"Cerrada · Devuelve el dinero desde PayPal":"Cerrada sin cobro",propose:"Esperando aceptación del cliente"})[op]);
+   return say(prefix+" · "+({approve:"Turno confirmado",reject:x.paid?"Cerrada · Devuelve el dinero desde PayPal":"Cerrada sin cobro",propose:"Esperando aceptación del cliente"})[op]+(op==="approve"&&d.route.pending?"\n\n🕐 Este hotel no tiene hora en la hoja de Dolphin Explorer: pónsela tú.":""),op==="approve"&&d.route.pending?[[cb("🕐 Poner hora","time:"+arg)],back]:undefined);
   }catch{return say("No se pudo verificar la acción. Revisa el estado de "+arg+" en el panel antes de reintentar.")}
  }
  if(["private","pv","pvu","pva","pvd","pvgo"].includes(k))return boats.handle(k,arg,extra);
@@ -726,8 +726,8 @@ async function handle(u){
   }
   if(k==="time"){
    const x=await db("dolphin",{p:{op:"details",ref:arg}}).catch(()=>null),d=x?.details,slot=d&&(d.final||d.offer||d.requested);
-   if(slot&&d.route.own)return say("🐬 "+arg+" · Va al parque por su cuenta: no hay recogida. Llega al parque a las "+clock(d.route.slots[slot][0])+". Para cambiar la hora, propón otro turno.");
-   if(slot)return say("🐬 "+arg+" · La recogida de delfines ya es exacta: "+clock(d.route.slots[slot][0])+". Para cambiarla, propón otro turno.");
+   if(slot&&!d.route.pending&&d.route.own)return say("🐬 "+arg+" · Va al parque por su cuenta: no hay recogida. Llega al parque a las "+clock(d.route.slots[slot][0])+". Para cambiar la hora, propón otro turno.");
+   if(slot&&!d.route.pending)return say("🐬 "+arg+" · La recogida de delfines ya es exacta: "+clock(d.route.slots[slot][0])+". Para cambiarla, propón otro turno.");
   }
   if(k==="meeting"&&(await db("pickup",{p:{ref:arg}}).catch(()=>null))?.dolphin)return say("🐬 "+arg+" · En delfines el punto de encuentro lo fija la hoja de Dolphin Explorer.");
   const now=k==="time"?(await db("pickup",{p:{ref:arg}}).catch(()=>null))?.time:null;

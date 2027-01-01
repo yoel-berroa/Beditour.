@@ -5,7 +5,9 @@ from urllib.parse import urlsplit
 from pathlib import Path
 import json,shutil,uuid
 root=Path(__file__).resolve().parents[1]
-hotels=json.loads((root/'assets/delfines/hoteles.json').read_text())
+todos=json.loads((root/'assets/delfines/hoteles.json').read_text())
+# Los «pending» eligen turno sin hora (tests/hoteles-sin-hora.py); aquí, los de la hoja del parque.
+hotels={k:v for k,v in todos.items() if not v.get('pending')}
 assert len(hotels)==90 and sum(len(h['slots']) for h in hotels.values())==222
 assert sum(h['zone']=='Bayahibe' for h in hotels.values())==9
 assert not any(h.get('schedule_review') for h in hotels.values())

@@ -80,9 +80,13 @@ const parkSpot="https://maps.google.com/?q=18.648560,-68.355780",dolphinOwn={
  pt:["Você precisa estar no parque às {h} para o check-in.","Você precisa estar no parque às {h} para o check-in. Avisaremos quando estiver confirmado.","Propomos outro horário no dia {o}: você precisa estar no parque às {h} para o check-in. Diga se serve para você.","Check-in no parque","📍 Como chegar"],
  it:["Devi essere al parco alle {h} per il check-in.","Devi essere al parco alle {h} per il check-in. Ti avviseremo quando sarà confermato.","Ti proponiamo un altro orario per il {o}: devi essere al parco alle {h} per il check-in. Facci sapere se ti va bene.","Check-in al parco","📍 Come arrivare"],
  de:["Du musst um {h} zum Check-in im Park sein.","Du musst um {h} zum Check-in im Park sein. Wir melden uns, sobald es bestätigt ist.","Wir schlagen dir eine andere Zeit am {o} vor: Du musst um {h} zum Check-in im Park sein. Sag uns, ob es dir passt.","Check-in im Park","📍 Anfahrt"]};
+// Hotel sin hora en la hoja del parque: el cliente eligió turno y el propietario le da la hora después.
+const sinHora={"es":{"t":["Primer turno · temprano en la mañana","Segundo turno · a media mañana","Tercer turno · al mediodía","Turno único · por la mañana","Turno único · a media mañana"],"l":"La hora exacta de recogida te la damos por WhatsApp."},"en":{"t":["First slot · early morning","Second slot · mid-morning","Third slot · around midday","Only slot · morning","Only slot · mid-morning"],"l":"We will send you the exact pickup time on WhatsApp."},"fr":{"t":["Premier créneau · tôt le matin","Deuxième créneau · en milieu de matinée","Troisième créneau · vers midi","Créneau unique · le matin","Créneau unique · en milieu de matinée"],"l":"L’heure exacte de prise en charge vous sera envoyée par WhatsApp."},"pt":{"t":["Primeiro turno · cedo de manhã","Segundo turno · no meio da manhã","Terceiro turno · por volta do meio-dia","Turno único · de manhã","Turno único · no meio da manhã"],"l":"O horário exato da busca será enviado pelo WhatsApp."},"it":{"t":["Primo turno · la mattina presto","Secondo turno · a metà mattina","Terzo turno · verso mezzogiorno","Turno unico · la mattina","Turno unico · a metà mattina"],"l":"L’orario esatto del prelievo te lo inviamo su WhatsApp."},"de":{"t":["Erster Termin · früh am Morgen","Zweiter Termin · am Vormittag","Dritter Termin · gegen Mittag","Einziger Termin · am Morgen","Einziger Termin · am Vormittag"],"l":"Die genaue Abholzeit schicken wir per WhatsApp."}};
+const turnoSinHora=(d,t,lang)=>(sinHora[lang]||sinHora.es).t[t==="B"?3:Object.keys(d.route.slots).length===1?4:{1:0,3:1,5:2}[t]];
 function dolphinPickup(x){
  const d=x.dolphin,at=d&&["confirmed","requested","proposed"].includes(d.state)&&d.route?.slots?.[d.state==="confirmed"?d.final||d.requested:d.state==="proposed"?d.offer||d.requested:d.requested]?.[0];
  if(!at)return null;
+ if(d.route.pending)return {hello:waHello(x.lang),line:turnoSinHora(d,d.final||d.offer||d.requested,x.lang)+". "+(sinHora[x.lang]||sinHora.es).l,hotel:true};
  const own=d.route.own,line=(own?dolphinOwn[x.lang]||dolphinOwn.es:dolphinWa[x.lang]||dolphinWa.es)[d.state==="confirmed"?0:d.state==="requested"?1:2]+(own?"\n"+parkSpot:"");
  return {hello:waHello(x.lang),line:line.replace(/\{([hpo])\}/g,(_,k)=>({h:clock(at),p:[clean(x.pickup),clean(d.route.meeting)].filter(Boolean).join(", "),o:day(d.offer_date||x.date,x.lang)})[k])};
 }
@@ -91,7 +95,7 @@ function whatsapp(x){
  if(!/^\+[1-9]\d{6,14}$/.test(x.phone))return null;
  const w=pal(x.lang),meet=jetMeeting(x),cab=taxiStop(x),park=riding(x)?null:parkPickup(x)||dolphinPickup(x),people=x.size||x.people;
  // Una idea por renglón y una línea en blanco entre bloques.
- const datos=["🏝️ *"+tour(x,l)+"*","📅 "+semana(x.date,x.lang)+" "+day(x.date,x.lang),...(people?["👥 "+l[5]+": "+people]:[]),...(meet||park||!x.pickup?[]:["📍 "+clean(x.pickup,200)]),"💵 "+l[7]+": "+money(x.total),"🔖 "+x.reference];
+ const datos=["🏝️ *"+tour(x,l)+"*","📅 "+semana(x.date,x.lang)+" "+day(x.date,x.lang),...(people?["👥 "+l[5]+": "+people]:[]),...(meet||park&&!park.hotel||!x.pickup?[]:["📍 "+clean(x.pickup,200)]),"💵 "+l[7]+": "+money(x.total),"🔖 "+x.reference];
  const hora=park?["🕐 "+park.line]:meet?["📍 "+meet.line,...(meet.later?["🕐 "+meet.later]:[])]:["🕐 "+(riding(x)?porCoordinar[x.lang]||porCoordinar.es:w[6])];
  const msg=[w[4].replace("{n}",()=>clean(x.customer)),w[5],datos.join("\n"),...hora,...(cab?["🚕 "+cab.line+(cab.url?"\n"+cab.url:"")]:[]),w[7]].join("\n\n");
  return "https://wa.me/"+x.phone.slice(1)+"?text="+encodeURIComponent(msg);
@@ -131,10 +135,10 @@ function dolphinDetails(x,admin,l){
  const paid=x.paid==="paid",title=d.state==="proposed"&&d.offer_date?newDay[admin?"es":x.lang]||newDay.es:w[d.state==="rejected"?(paid?14:5):d.state==="requested"?(paid?13:d.method==="cash"?15:0):d.state==="proposed"?1:paid?4:d.method==="cash"?3:2];
  const current=d.final||d.offer||d.requested,slot=d.route.slots[current];
  // Al cliente, solo horas; el número de turno es de las hojas del parque y lo ve el propietario.
- const own=d.route.own,o=dolphinOwn[admin?"es":x.lang]||dolphinOwn.es,when=t=>clock(d.route.slots[t][0]),turn=t=>admin&&!own&&t!=="B"?t:when(t);
+ const own=d.route.own,o=dolphinOwn[admin?"es":x.lang]||dolphinOwn.es,when=t=>clock(d.route.slots[t][0]),turn=t=>admin&&!own&&t!=="B"?t:d.route.pending?admin?"Único":turnoSinHora(d,t,x.lang):when(t);
  const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email)],["Contacto",x.consent?"Por WhatsApp":"Solo por correo (no usa WhatsApp)"]]:[]),...foundRow(x,admin),
- [l[2],"Dolphin Explorer · Punta Cana"],[l[3],day(x.date,admin?"es":x.lang)],[l[4],(own?admin?"🚗 Va por su cuenta · Dolphin Explorer":"Dolphin Explorer":x.pickup)+" · "+d.route.meeting],...roomRow(x,admin),[w[10],turn(d.requested)],
- ...(d.offer?[[w[11],[d.offer_date?day(d.offer_date,admin?"es":x.lang):"",turn(d.offer)].filter(Boolean).join(" · ")]]:d.final?[[w[12],turn(d.final)]]:[]),[own?o[3]:w[7],clock(slot[0])],
+ [l[2],"Dolphin Explorer · Punta Cana"],[l[3],day(x.date,admin?"es":x.lang)],[l[4],(own?admin?"🚗 Va por su cuenta · Dolphin Explorer":"Dolphin Explorer":x.pickup)+(d.route.meeting?" · "+d.route.meeting:"")],...(admin&&d.route.free?[["⚠️ Hotel nuevo","No está en la lista. Coordina la recogida antes de confirmar; no puede pagar hasta que confirmes."]]:[]),...roomRow(x,admin),[w[10],turn(d.requested)],
+ ...(d.offer?[[w[11],[d.offer_date?day(d.offer_date,admin?"es":x.lang):"",turn(d.offer)].filter(Boolean).join(" · ")]]:d.final?[[w[12],turn(d.final)]]:[]),[own?o[3]:w[7],d.route.pending?admin?"Por poner: este hotel no está en la hoja de Dolphin Explorer":(sinHora[x.lang]||sinHora.es).l:clock(slot[0])],
  ...["Funtastic","Explorer","Royal Excellence",w[8],w[9]].map((k,i)=>[k,d.qty[i]]),[l[5],x.people],
  [l[10],d.method==="cash"?l[12]:d.method==="card"?l[13]:"PayPal"],[l[7],money(x.total)],[l[11],title],
  ...(admin?[["Costo del proveedor",money(d.cost)],...(d.transport_supplement?[["Suplemento de transporte",money(d.transport_supplement)]]:[]),[d.transport_supplement?"Margen de programas (sin transporte)":"Beneficio bruto",money(x.total-d.cost-(d.transport_supplement||0))],...(d.route.schedule_review?[["Horario","Confirmar recogida con el operador antes de aprobar"]]:[])]:[])];

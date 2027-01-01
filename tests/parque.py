@@ -62,7 +62,7 @@ with sync_playwright() as pw:
   print(t,code,'ok',c['notes'].split('\n')[-1] if c.get('notes') else '')
  # En la lista solo hay hoteles de la hoja del parque, todos con hora. Uno de Bayahibe escrito a mano conserva su suplemento.
  import json
- hotels=json.loads(next(root.glob('assets/parque/hoteles.json')).read_text());hotels=hotels.get('routes',hotels);assert len(hotels)==96 and all(any(v['turnos']) for v in hotels.values())
+ hotels=json.loads(next(root.glob('assets/parque/hoteles.json')).read_text());hotels={k:v for k,v in hotels.items() if 'turnos' in v};assert len(hotels)==96 and all(any(v['turnos']) for v in hotels.values())
  for h in ('Viva Palace','Viva Beach','Iberostar Hacienda','Dreams Dominicus','Secrets La Romana','Alma Bayahibe','Dreams La Romana','Catalonia Royal La Romana','Palmera Bayahibe','Sunscape Dominicus'):
   assert h not in hotels;go('zip-line-punta-cana');abrir();seguir();p.fill('#bt-pickup',h);assert total()=='Total: US$298',(h,total());assert shifts()=='1'
  p.fill('#bt-pickup','Be Live Canoa');p.locator('label:has(input[name=turno][value="1"])').click();assert p.inner_text('#pq-recogida')=='Te recogemos a las 7:05 AM · Be Live Canoa'

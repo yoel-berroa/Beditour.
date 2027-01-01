@@ -2,16 +2,16 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2027-01-01T11:46:22-04:00
-- Último avance: Selector de zona: se vuelve a preguntar a los 7 días (antes 30).
+- Memoria: 2027-01-01T12:16:43-04:00
+- Último avance: Lista de hoteles ampliada (general 204, capital 91); parque y delfines aceptan hoteles sin hora y fuera de la lista con turnos sin hora; aviso de hotel nuevo por Telegram.
 - Avances anteriores (detalle en CHANGELOG.md):
+  - 2027-01-01 · Selector de zona: se vuelve a preguntar a los 7 días (antes 30).
   - 2027-01-01 · Tarjetas desde Santo Domingo: el aviso del mínimo de 6 dice también que al muelle no hay mínimo.
   - 2027-01-01 · /hoy: primero la excursión del día, según la programación; antes mandaba el último video.
   - 2027-01-01 · Avisos: el bloque de quien llega por su cuenta ya no se titula «Recogida»; la recogida por coordinar dice la…
   - 2027-01-01 · Textos según cómo llega el cliente en todas las excursiones, buggy sin recogida fuera de zona, correo con pun…
   - 2027-01-01 · City tour: textos de encuentro en Los Tres Ojos para la zona Santo Domingo y botón para hoteles de la capital.
-  - 2027-01-01 · Selector de zona: recuperar los datos ya no pisa lo que el cliente tocó en un teléfono lento (lo detectó la p…
-- Base Git comprobada: `7db00ad104e2301340f0a5f08a328118b0897822` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `665e0eeb4fa2f0af4ade9c94c0eacffb989844c8` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.
