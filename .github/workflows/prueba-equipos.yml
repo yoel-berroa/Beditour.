@@ -9,7 +9,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: prueba-equipos
+  group: prueba-equipos-${{ github.ref }}
 jobs:
   equipo:
     runs-on: ubuntu-24.04
