@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2027-01-01T09:41:27-04:00
+- Fecha: 2027-01-01T10:16:49-04:00
 - Rama: main
-- Último commit base verificado: `305c4c07d85bfbf079406096c9235ddee053c956` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Avisos: el bloque de quien llega por su cuenta ya no se titula «Recogida»; la recogida por coordinar dice la salida elegida y el traslado.
+- Último commit base verificado: `e9d3c45d49ed02c22b9018c15e6677bf56bbb5c9` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: /hoy: primero la excursión del día, según la programación; antes mandaba el último video.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/test.mjs
-- Avances anteriores: Textos según cómo llega el cliente en todas las excursiones, buggy sin recogida fuera de zona, correo con punto de encuentro y salida desde Santo Domingo para… | City tour: textos de encuentro en Los Tres Ojos para la zona Santo Domingo y botón para hoteles de la capital. | Selector de zona: recuperar los datos ya no pisa lo que el cliente tocó en un teléfono lento (lo detectó la prueba de Safari en delfines).
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, supabase/migrations/20270101143000_beditours_hoy_programacion.sql
+- Avances anteriores: Avisos: el bloque de quien llega por su cuenta ya no se titula «Recogida»; la recogida por coordinar dice la salida elegida y el traslado. | Textos según cómo llega el cliente en todas las excursiones, buggy sin recogida fuera de zona, correo con punto de encuentro y salida desde Santo Domingo para… | City tour: textos de encuentro en Los Tres Ojos para la zona Santo Domingo y botón para hoteles de la capital.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

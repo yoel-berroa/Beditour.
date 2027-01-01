@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-01 · /hoy: primero la excursión del día, según la programación; antes mandaba el último video.
+
 - 2027-01-01 · Avisos: el bloque de quien llega por su cuenta ya no se titula «Recogida»; la recogida por coordinar dice la salida elegida y el traslado.
 
 - 2027-01-01 · Textos según cómo llega el cliente en todas las excursiones, buggy sin recogida fuera de zona, correo con punto de encuentro y salida desde Santo Domingo para hoteles de la capital.

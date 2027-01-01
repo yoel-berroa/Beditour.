@@ -118,3 +118,6 @@ Si la zona es Santo Domingo, la ficha y la reserva no dicen «desde Punta Cana»
 
 ## 2027-01-01 — Quien llega por su cuenta (propietario)
 Cuando su zona no tiene recogida, la ficha y la reserva dicen «Llegas por tu cuenta» y el punto de encuentro (diseno.js, porCuenta), sin «te recogemos», «desde Punta Cana» ni transporte incluido. El buggy no ofrece «Recógeme en mi hotel» en esas zonas. Adventure Park: la hora de llegada se da por WhatsApp. Delfines: sin el suplemento ni los días de Bayahíbe. Correo al cliente: sin «Salida»; el titular ve «Va por su cuenta». Saona, Saona VIP y Catalina: un hotel de la capital ofrece la salida desde Santo Domingo. Los precios no cambian.
+
+## 2027-01-01 — /hoy sigue la programación (propietario)
+beditours.com/hoy enseña primero la excursión del día (la que más piezas lleva publicadas hoy) y después las de los días anteriores, hasta tres. Solo cuenta lo publicado: hasta la historia de las 8:00 sigue la del día anterior. Lo da public.beditour_hoy().

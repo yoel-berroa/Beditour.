@@ -2,16 +2,16 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2027-01-01T09:41:27-04:00
-- Último avance: Avisos: el bloque de quien llega por su cuenta ya no se titula «Recogida»; la recogida por coordinar dice la salida elegida y el traslado.
+- Memoria: 2027-01-01T10:16:49-04:00
+- Último avance: /hoy: primero la excursión del día, según la programación; antes mandaba el último video.
 - Avances anteriores (detalle en CHANGELOG.md):
+  - 2027-01-01 · Avisos: el bloque de quien llega por su cuenta ya no se titula «Recogida»; la recogida por coordinar dice la…
   - 2027-01-01 · Textos según cómo llega el cliente en todas las excursiones, buggy sin recogida fuera de zona, correo con pun…
   - 2027-01-01 · City tour: textos de encuentro en Los Tres Ojos para la zona Santo Domingo y botón para hoteles de la capital.
   - 2027-01-01 · Selector de zona: recuperar los datos ya no pisa lo que el cliente tocó en un teléfono lento (lo detectó la p…
   - 2027-01-01 · Selector de zona: siete mejoras (parque desde Bayahíbe, Santo Domingo fuera de la ciudad por coordinar, datos…
   - 2027-01-01 · Guía del día publicada desde la cola: Excursiones desde Santo Domingo: Saona y Catalina en un día (/guia-excu…
-  - 2026-12-31 · la publicación diaria de foto (12:30) sale en carrusel de 5 en Instagram y Facebook (pedido y aprobado por el…
-- Base Git comprobada: `305c4c07d85bfbf079406096c9235ddee053c956` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `e9d3c45d49ed02c22b9018c15e6677bf56bbb5c9` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.
