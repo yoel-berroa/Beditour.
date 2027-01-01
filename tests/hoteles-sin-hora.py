@@ -1,4 +1,4 @@
-"""Hotel sin hora en la hoja (parque y delfines) o fuera de la lista: turnos sin hora. Y sugerencias en la capital. Sin red real ni reservas."""
+"""Parque y delfines: un hotel fuera de sus hojas solo puede ir por su cuenta. Y sugerencias en la capital. Sin red real ni reservas."""
 from playwright.sync_api import sync_playwright
 from urllib.parse import urlsplit
 from pathlib import Path
@@ -23,23 +23,24 @@ with sync_playwright() as pw:
  for lang in ['','/en','/fr','/pt','/it','/de']:
   p.goto('https://beditours.com'+lang+'/delfines-punta-cana');p.wait_for_function("!document.getElementById('fields').disabled")
   p.evaluate("document.getElementById('q0').value=1;document.getElementById('q0').dispatchEvent(new Event('input'))");p.click('#df-start')
-  for h,n in [('Cortecito Inn',3),('W Punta Cana',1),('Villa Iguana',1)]:
-   p.fill('#hotel',h);t=p.inner_text('#slots')
-   assert p.locator('#slots input').count()==n and not hora.search(t),(lang,h,t)
-  p.fill('#hotel','Majestic Mirage');assert len(hora.findall(p.inner_text('#slots')))==3
-  p.fill('#hotel','Casa Pepe');assert not p.locator('#slots input').count()
-  p.locator('#matches button').last.click()
-  assert p.locator('#slots input').count()==3 and not hora.search(p.inner_text('#slots')) and p.locator('#df-hotel .bf-note').is_visible(),lang
-  p.fill('#day','2090-04-10');p.dispatch_event('#day','change');p.check('#slots input[value="3"]')
-  assert p.is_visible('#df-pick') and not hora.search(p.inner_text('#df-pick'))
-  if not lang:p.locator('#df-hotel').screenshot(path='/tmp/df1.png');p.locator('#slots').screenshot(path='/tmp/df2.png')
- # Envío: viaja lo que escribió, y la solicitud no enseña horas ni botón de pago.
- p.goto('https://beditours.com/delfines-punta-cana?x');p.wait_for_function("!document.getElementById('fields').disabled")
- p.evaluate("document.getElementById('q0').value=1;document.getElementById('q0').dispatchEvent(new Event('input'))");p.click('#df-start')
- p.fill('#hotel','Casa Pepe');p.locator('#matches button').last.click();p.fill('#day','2090-04-10');p.dispatch_event('#day','change');p.check('#slots input[value="3"]')
+  # Solo los 90 hoteles de las hojas de Dolphin Explorer: los demás van por su cuenta y ven llegada e inicio.
+  for h in ['Cortecito Inn','W Punta Cana','Villa Iguana','Casa Pepe']:
+   p.fill('#hotel',h);assert not p.locator('#slots input').count() and not p.is_visible('#df-outside'),(lang,h)
+   if h=='Casa Pepe':p.evaluate("document.getElementById('hotel').blur()");p.wait_for_timeout(400)
+   else:p.locator('#matches button').last.click()
+   t=p.inner_text('#df-outside').replace('\u00a0',' ');assert all(x in t for x in ['8:30 AM','9:30 AM','10:30 AM','11:30 AM','1:10 PM','2:45 PM']),(lang,h,t)
+   assert not p.evaluate("document.getElementById('hotel').validity.valid")
+  p.fill('#hotel','Majestic Mirage');assert len(hora.findall(p.inner_text('#slots')))==3 and not p.is_visible('#df-outside')
+  p.fill('#hotel','Casa Pepe');p.evaluate("document.getElementById('hotel').blur()");p.wait_for_timeout(400)
+  if not lang:p.locator('#df-hotel').screenshot(path='/tmp/df1.png')
+  p.click('#df-outside .bt-hotel-solo');assert p.is_checked('input[name="bf-origin"][value=own]') and not p.is_visible('#hotel'),lang
+  p.fill('#day','2090-04-10');p.dispatch_event('#day','change');t=p.inner_text('#slots').replace('\u00a0',' ');assert p.locator('#slots input').count()==3 and '8:30 AM' in t and '9:30 AM' in t,t
+  p.check('#slots input[value="5"]');assert '2:45 PM' in p.inner_text('#df-pick').replace('\u00a0',' ') and p.inner_text('#sum')=='US$120'
  p.evaluate("document.getElementById('method').value='card';window.beditoursPhone=()=>'+18095550101';for(const [i,v] of [['name','Prueba Interna'],['bt-phone','8095550101'],['email','qa@example.invalid']])document.getElementById(i).value=v;document.querySelectorAll('#bt-form input[type=checkbox]').forEach(c=>c.checked=true)")
  p.evaluate("document.getElementById('bt-form').onsubmit(new Event('submit',{cancelable:true}))");p.wait_for_timeout(600)
- r=[x for x in sent if not x.get('action')];assert len(r)==1 and r[0]['pickup']=='Casa Pepe' and r[0]['origin']=='Punta Cana' and r[0]['slot']=='3',(r,p.inner_text('#error'))
+ r=[x for x in sent if not x.get('action')];assert len(r)==1 and 'va por su cuenta' in r[0]['pickup'] and r[0]['slot']=='5',(r,p.inner_text('#error'))
+ # Una solicitud anterior a la regla, con hotel fuera de la lista, se sigue pudiendo consultar y no enseña horas.
+ p.goto('https://beditours.com/delfines-punta-cana?y#solicitud='+track);p.wait_for_timeout(700)
  t=p.inner_text('#follow');assert not hora.search(t) and 'No se ha cobrado nada' in t and not p.is_visible('#pay'),t
  # Parque: hotel con hora, hotel sin hora y hotel fuera de la lista.
  p.goto('https://beditours.com/zip-line-punta-cana');p.wait_for_selector('.bt-hotel-suggest',state='attached')

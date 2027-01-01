@@ -54,7 +54,7 @@ with sync_playwright() as pw:
   if 'zip' in s:
    for _ in range(3):
     p.locator('.d-res-pie button.d-coral').click();p.wait_for_timeout(900)
-    if p.locator('.d-dias button:visible').count():p.locator('.d-dias button').nth(3).click()
+    if p.locator('.d-mes button[data-v]:enabled:visible').count():p.locator('.d-mes button[data-v]:enabled').nth(3).click()
    w=p.locator('.d-res').inner_text();assert 'Recogida 7' not in w and '8:30 AM' in w
   assert not p.errs,(s,p.errs)
  # Saona, Saona VIP y Catalina con un hotel de la capital: se ofrece la salida desde Santo Domingo y se conservan los datos.

@@ -1,5 +1,9 @@
 # Historial DEV CORE
 
+- 2027-01-01 · Web de pruebas, reserva: cada parada lleva la figurita de lo que se llena (personas, hotel, calendario, reloj, carné y tarjeta), el cable del zip line es recto y más bajo, y el calendario completo aparece en su paso.
+
+- 2027-01-01 · Delfines: recogida solo en los 90 hoteles de las hojas de Dolphin Explorer; con cualquier otro, solo por su cuenta, con hora de llegada y de inicio (6 idiomas, tests/delfines-hoteles.py).
+
 - 2027-01-01 · Adventure Park: recogida solo en los 96 hoteles de la hoja del parque; con cualquier otro, la única opción es ir por su cuenta y se le enseñan las horas de llegada (6 idiomas, tests/parque-hoteles.py).
 
 - 2027-01-01 · Formulario (web de pruebas), revisión de las 27 reservas: «Recógeme / por mi cuenta» solo en el paso del hotel (también en delfines; mínimo de Santo Domingo avisado ahí); informaciones plegables y todo más compacto; delfines desde Bayahíbe con su precio desde el primer paso; simulador con el cierre por turno; texto viejo del barco privado.

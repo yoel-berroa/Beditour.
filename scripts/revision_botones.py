@@ -63,6 +63,14 @@ def zona(p,k):
 def foto(p,name):
  if os.getenv('FOTOS'):p.wait_for_timeout(700);p.screenshot(path=f"{os.environ['FOTOS']}/{os.getenv('DISPOSITIVO','telefono')}-{name}.jpg",type='jpeg',quality=60)
 def calendar(p,trigger):
+ soon=(datetime.date.today()+datetime.timedelta(days=5)).isoformat()
+ if p.locator('.d-mes').count():
+  p.wait_for_selector('.d-mes:not([hidden])')
+  for _ in range(4):
+   p.wait_for_timeout(700);ok=[d for d in p.locator('.d-mes button[data-v]:enabled').evaluate_all('b=>b.map(x=>x.dataset.v)') if d>=soon]
+   if ok:tap(p,f'.d-mes [data-v="{ok[0]}"]');return
+   tap(p,'.d-mes-cab button:last-child')
+  raise AssertionError('el calendario no ofrece fechas')
  p.click(trigger);days=p.locator('.salidas-modal .sal-days button:enabled')
  p.wait_for_selector('.salidas-modal[open]')
  for _ in range(4):

@@ -1,7 +1,7 @@
 """Hoteles que se reconocen al reservar. Uso: python3 scripts/hoteles/agregar.py  (se puede repetir)
 Cruce de Google Maps, Expedia, el mapa de hoteles de Punta Cana Travel Blog y noticias de aperturas (1/1/2027).
-Añade a assets/hoteles.json (general) y a delfines SIN hora: el cliente elige turno y la hora se le da después (propietario).
-El parque NO se amplía: solo recoge en los hoteles de su hoja; los demás van por su cuenta (propietario, 1/1/2027).
+Añade a assets/hoteles.json (lista general).
+El parque y los delfines NO se amplían: solo recogen en los hoteles de sus hojas; los demás van por su cuenta (propietario, 1/1/2027).
 Los de la capital van aparte: assets/hoteles-capital.json. También escribe scripts/hoteles/conocidos.sql para los avisos de hotel nuevo.
 Casa de Campo y los hoteles de la ciudad de La Romana quedan fuera a propósito: no tienen taxi fijado; van por coordinar."""
 import json,re,unicodedata
@@ -217,9 +217,7 @@ for n,ex in {'Bahía Príncipe Leyend / Esmeralda':['Bahía Príncipe Esmeralda'
 # El parque solo recoge en los 96 hoteles de su hoja (propietario, 1/1/2027): aquí no se añade ninguno.
 assert len(par)==96 and all(v.get('turnos') for v in par.values()),'la lista del parque es la de su hoja'
 escribe('assets/parque/hoteles.json',par)
-# Delfines: las horas de la lista son solo la más temprana de la zona, para saber cuándo cierra; «pending» hace que nunca se muestren.
-TURNOS={'Bayahibe':{'B':['08:45']},'Uvero Alto':{'3':['09:00']},'Cabeza de Toro':{'1':['08:35'],'3':['10:35'],'5':['13:10']},'Cap Cana':{'1':['07:55'],'3':['09:55'],'5':['12:25']},'Punta Cana':{'1':['07:55'],'3':['09:55'],'5':['12:25']},
- 'Bávaro':{'1':['07:15'],'3':['09:15'],'5':['11:45']},'Macao / Bávaro':{'1':['07:35'],'3':['09:35'],'5':['12:05']}}
+# Delfines: solo se recoge en los 90 hoteles de las hojas de Dolphin Explorer (propietario, 1/1/2027): no se añade ninguno; aquí solo se suman otros nombres de los que ya están.
 delf=lee('assets/delfines/hoteles.json')
 # Un nombre que comparten dos hoteles no sirve de alias aquí: daría la hora del otro.
 veces={}
@@ -228,20 +226,12 @@ for h,v in gen.items():
 solos=lambda n:[a for a in gen[n].get('aliases',[]) if veces[limpio(a)]==1]
 for n in gen:
  if n in delf and solos(n):une(delf,n,solos(n))
-for n in gen:
- if n not in delf:
-  assert not claves(delf)&{limpio(x) for x in [n,*solos(n)]},('delfines repetido',n)
-  z=gen[n]['zone'];delf[n]={'zone':z,'meeting':None,'slots':TURNOS[z],'pending':True,**({'days':[1,4],'supplement':15} if z=='Bayahibe' else {}),'aliases':solos(n)}
+assert len(delf)==90 and not any(v.get('pending') for v in delf.values()),'la lista de delfines es la de sus hojas'
 escribe('assets/delfines/hoteles.json',delf)
-nuevos={n:{k:v for k,v in r.items() if k!='aliases'} for n,r in delf.items() if r.get('pending')}
-porz={}
-for n,r in nuevos.items():porz.setdefault(r['zone'],[]).append(n)
-filas=',\n'.join("('"+z+"','"+json.dumps({k:v for k,v in nuevos[ns[0]].items()},ensure_ascii=False,separators=(',',':'))+"'::jsonb,$h$"+'|'.join(ns)+"$h$)" for z,ns in porz.items())
-(R/'scripts/hoteles/delfines.sql').write_text('-- Generado por scripts/hoteles/agregar.py: hoteles que eligen turno sin hora.\ninsert into beditour_private.dolphin_routes(hotel,route) select h,v.r from (values\n'+filas+') v(z,r,hs),unnest(string_to_array(v.hs,\'|\')) h on conflict(hotel) do nothing;\n')
 cap={};usados=claves(gen)
 for n,*a in CAPITAL:
  assert not usados&{limpio(x) for x in [n,*a]},('igual que en Punta Cana',n);cap[n]={'zone':'Santo Domingo',**({'aliases':a} if a else {})}
 escribe('assets/hoteles-capital.json',cap)
 todo=sorted(claves(gen)|claves(par)|claves(cap))
 (R/'scripts/hoteles/conocidos.sql').write_text('-- Generado por scripts/hoteles/agregar.py: nombres que ya se reconocen.\ninsert into bt_notify.hoteles_conocidos(clave) select unnest(string_to_array($h$'+'|'.join(todo)+'$h$,\'|\')) on conflict do nothing;\n')
-if __name__=='__main__':print(len(nuevos),'delfines sin hora ·',len(gen),'generales ·',len(par),'parque ·',len(cap),'capital ·',len(todo),'nombres')
+if __name__=='__main__':print(len(delf),'delfines ·',len(gen),'generales ·',len(par),'parque ·',len(cap),'capital ·',len(todo),'nombres')

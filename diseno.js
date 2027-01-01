@@ -518,34 +518,21 @@
   title.append(name,where);bars.setAttribute('aria-hidden','true');
   // El camino de la reserva: cada paso tiene su figurita, y el vehículo de cada excursión va de una a otra hasta su destino.
   const slug=location.pathname.split('/').pop()||'',ride=/^santo-domingo/.test(slug)?'capital':(slug.match(/buggy|polaris|zip|caballo|river|delfin|jet|lancha|barco|samana|adventure|catamaran|vip|catalina/)||['saona'])[0];
-  // Vehículo, destino y las figuritas de cada parada: lo que se lleva, el hotel y lo que se vive en esa excursión. La cuarta es la del turno.
-  const noche=/noche/.test(slug),[lleva,meta,paradas]={
-   capital:['bus','tresojos','camara hotel plato - iglesia monumento'],
-   buggy:/^buggy$/.test(slug)?['buggy','pista','licencia hotel estrella reloj casco cenote']:['buggy','pista','licencia hotel casco reloj laberinto cenote'],
-   polaris:noche?['buggy','pista','casco hotel luna cenote copa fiesta']:['buggy','pista','licencia hotel casco reloj laberinto cenote'],
-   zip:['tirolina','piscina','zapato hotel casco reloj laberinto cascada'],
-   caballo:['jinete','cenote','zapato hotel casco reloj laberinto plato'],
-   river:noche?['bus','rio','ropa hotel luna cenote copa fiesta']:['bus','rio','ropa hotel casco reloj laberinto cascada'],
-   adventure:['bus','cenote','casco hotel buggy zip caballo rio'],
-   catamaran:['cat','palmera','sombrero hotel sol snorkel nota copa'],
-   delfin:['bus','delfin','bolsa hotel sol reloj altura nadar'],
-   jet:['jet','palmera','bolsa hotel muelle guia ave estrella'],
-   lancha:['lancha','palmera','sombrero hotel snorkel - plato copa'],barco:['lancha','palmera','sombrero hotel snorkel - plato copa'],
-   samana:['lancha','palmera','camara hotel muelle - camion cascada'],
-   vip:['cat','palmera','sombrero hotel snorkel - tortuga estrella'],catalina:['cat','palmera','sombrero hotel muelle - snorkel plato'],
-   saona:['cat','palmera','sombrero hotel faro - estrella plato']}[ride];
+  // Vehículo y destino son de la excursión. Cada parada enseña lo que se llena en ese paso: personas, hotel, día, turno, datos y pago.
+  const noche=/noche/.test(slug),[lleva,meta]={capital:['bus','tresojos'],buggy:['buggy','pista'],polaris:['buggy','pista'],zip:['tirolina','piscina'],caballo:['jinete','cenote'],river:['bus','rio'],adventure:['bus','cenote'],
+   catamaran:['cat','palmera'],delfin:['bus','delfin'],jet:['jet','palmera'],lancha:['lancha','palmera'],barco:['lancha','palmera'],samana:['lancha','palmera'],vip:['cat','palmera'],catalina:['cat','palmera'],saona:['cat','palmera']}[ride],paradas=['grupo','hotel','calendario','reloj','licencia','tarjeta'];
   const car=make('span','d-viaja'),fin=make('span','d-meta-fin');let est=[];
   const camino=tot=>{
    if(est.length===tot)return;
    est.forEach(e=>e.remove());$$('i',bars).forEach(e=>e.remove());bars.style.setProperty('--tot',tot);
-   est=paradas.split(' ').filter((f,n)=>f!=='-'&&(tot>5||n!==3)).map((f,n)=>{const s=make('span','d-est'),i=make('i');for(const e of [s,i])e.style.setProperty('--n',n);s.append(figure(f));bars.append(i,s);return s});
+   est=paradas.filter((f,n)=>tot>5||n!==3).map((f,n)=>{const s=make('span','d-est'),i=make('i');for(const e of [s,i])e.style.setProperty('--n',n);s.append(figure(f));bars.append(i,s);return s});
   };
   car.append(figure(lleva));fin.append(figure(meta));bars.append(car,fin);if(/cat|lancha|jet/.test(lleva))bars.classList.add('d-mar');
   // Zip line: la persona se desliza por el cable, de parada en parada, y al final cae al agua.
   if(ride==='zip'){
    bars.classList.add('d-tirolina');fin.append(figure('splash'));
    const n='http://www.w3.org/2000/svg',cable=document.createElementNS(n,'svg'),raya=document.createElementNS(n,'path');
-   cable.setAttribute('class','d-cable');cable.setAttribute('viewBox','0 0 100 100');cable.setAttribute('preserveAspectRatio','none');raya.setAttribute('d','M0 0L100 100');cable.append(raya);bars.prepend(cable);
+   cable.setAttribute('class','d-cable');cable.setAttribute('viewBox','0 0 100 100');cable.setAttribute('preserveAspectRatio','none');raya.setAttribute('d','M0 50H100');cable.append(raya);bars.prepend(cable);
   }
   const quieto=matchMedia('(prefers-reduced-motion:reduce)');
   // Al pasar de paso el vehículo se mece un poco; en el zip line, la persona se balancea al frenar.
@@ -649,29 +636,36 @@
    e.preventDefault();b.addEventListener('click',()=>setTimeout(()=>{if(document.activeElement===a)a.blur()}),{once:true});
   });
   const hotels0=()=>$('#bt-pickup,#customer-pickup,#hotel',form);
-  // Los próximos días con salida, para elegir de un toque. Los demás meses siguen en el calendario.
-  const tira=make('div','d-dias');
+  // El calendario completo, abierto en su paso. Los días sin salida no se pueden tocar.
+  const cal=make('div','d-mes'),dias=make('div','d-mes-dias'),mesT=make('strong');let mes='',pintado='';
+  const hoyRD=()=>new Date(Date.now()-4*36e5).toISOString().slice(0,10),sumaMes=n=>{const d=new Date(mes+'-01T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+n);return d.toISOString().slice(0,7)};
+  const mueve=n=>{mes=sumaMes(n);paintDays()},antes=button('','‹',()=>mueve(-1)),luego=button('','›',()=>mueve(1));
+  const cierra=v=>{const sam=$('input[name="sam-version"]:checked',document)?.value,m=v.slice(5),p=window.btDayProblem(v);return p===null?null:p||(!!sam&&(m>='01-15'&&m<='03-30')!==(sam==='ballenas')?'-':'')};
   function verDias(){
    const field=dayField(),box=field?.closest('.sal-field');if(!box||!window.btDayProblem)return;
-   if(!tira.isConnected){tira.setAttribute('role','group');box.before(tira);
-    const b=$('.sal-input button',box);if(b&&!$('span',b))b.append(make('span','',{es:'Ver todo el calendario',en:'See the full calendar',fr:'Voir tout le calendrier',pt:'Ver o calendário completo',it:'Vedi tutto il calendario',de:'Ganzen Kalender ansehen'}[lang]));
-    for(const e of ['input','change'])form.addEventListener(e,()=>{if(!wiz.hidden&&step===3)queueMicrotask(paintDays)});setInterval(()=>{if(!wiz.hidden&&step===3)paintDays()},900)}
-   paintDays();
-  }
-  let pintado='';
-  function paintDays(){
-   const field=dayField(),t=new Date(Date.now()-4*36e5),list=[],sam=$('input[name="sam-version"]:checked',document)?.value,otra=v=>{const m=v.slice(5);return !!sam&&(m>='01-15'&&m<='03-30')!==(sam==='ballenas')};
-   for(let i=0;i<(sam?366:75)&&list.length<14;i++){const v=new Date(t.getTime()+i*864e5).toISOString().slice(0,10),p=window.btDayProblem(v);if(p===null)break;if(!p&&!otra(v))list.push(v)}
-   if(field.value&&list.length&&!list.includes(field.value)&&!window.btDayProblem(field.value))list.unshift(field.value);
-   const key=list.join()+field.value;if(key===pintado)return;pintado=key;const x=tira.scrollLeft;
-   tira.hidden=!list.length;field.closest('.sal-field').classList.toggle('d-con-dias',!!list.length&&!$('.sal-input button',field.closest('.sal-field'))?.hidden);tira.textContent='';
-   for(const v of list){
-    const b=button('','',()=>{field.value=v;for(const e of ['input','change'])field.dispatchEvent(new Event(e,{bubbles:true}));paintDays()});
-    b.dataset.v=v;b.setAttribute('aria-pressed',field.value===v);b.setAttribute('aria-label',fecha(v,{dateStyle:'full'}));
-    b.append(make('span','',fecha(v,{weekday:'short'}).replace('.','')),make('strong','',String(+v.slice(8))),make('span','',fecha(v,{month:'short'}).replace('.','')));tira.append(b);
+   if(!cal.isConnected){
+    const cab=make('div','d-mes-cab'),sem=make('div','d-mes-sem');mesT.setAttribute('aria-live','polite');sem.setAttribute('aria-hidden','true');cal.setAttribute('role','group');cal.setAttribute('aria-label',{es:'Calendario',en:'Calendar',fr:'Calendrier',pt:'Calendário',it:'Calendario',de:'Kalender'}[lang]);
+    antes.setAttribute('aria-label',{es:'Mes anterior',en:'Previous month',fr:'Mois précédent',pt:'Mês anterior',it:'Mese precedente',de:'Vorheriger Monat'}[lang]);luego.setAttribute('aria-label',{es:'Mes siguiente',en:'Next month',fr:'Mois suivant',pt:'Próximo mês',it:'Mese successivo',de:'Nächster Monat'}[lang]);
+    for(let i=0;i<7;i++)sem.append(make('span','',fecha('2024-01-0'+(i+1),{weekday:'short'}).replace('.','')));
+    cab.append(antes,mesT,luego);cal.append(cab,sem,dias);box.before(cal);
+    for(const e of ['input','change'])form.addEventListener(e,()=>{if(!wiz.hidden&&step===3)queueMicrotask(paintDays)});setInterval(()=>{if(!wiz.hidden&&step===3)paintDays()},900);
    }
-   const el=$('[aria-pressed=true]',tira),a=el?el.offsetLeft-tira.offsetLeft:0;
-   tira.scrollLeft=el&&(a<x||a+el.offsetWidth+18>x+tira.clientWidth)?a-tira.clientWidth/2+el.offsetWidth/2:x;
+   mes=field.value.slice(0,7);paintDays();
+  }
+  function paintDays(){
+   const field=dayField(),hoy=hoyRD(),listo=window.btDayProblem(hoy)!==null;
+   cal.hidden=!listo;field.closest('.sal-field').classList.toggle('d-con-dias',listo);if(!listo){pintado='';return}
+   // Se abre en el mes del primer día con salida.
+   if(!mes){mes=hoy.slice(0,7);for(let i=0,t=Date.parse(hoy);i<366;i++){const v=new Date(t+i*864e5).toISOString().slice(0,10);if(!cierra(v)){mes=v.slice(0,7);break}}}
+   const list=[];for(let d=new Date(mes+'-01T00:00:00Z');d.toISOString().slice(0,7)===mes;d.setUTCDate(d.getUTCDate()+1)){const v=d.toISOString().slice(0,10);list.push([v,!!cierra(v)])}
+   const key=mes+list.map(x=>+x[1]).join('')+field.value;if(key===pintado)return;pintado=key;
+   const foco=dias.contains(document.activeElement)&&document.activeElement.dataset.v;
+   mesT.textContent=fecha(mes+'-01',{month:'long',year:'numeric'});antes.disabled=mes<=hoy.slice(0,7);luego.disabled=mes>=String(+hoy.slice(0,4)+2)+hoy.slice(4,7);dias.textContent='';
+   for(const [v,no] of list){
+    const b=button('',String(+v.slice(8)),()=>{field.value=v;for(const e of ['input','change'])field.dispatchEvent(new Event(e,{bubbles:true}));paintDays()});
+    b.dataset.v=v;b.disabled=no;b.setAttribute('aria-pressed',String(field.value===v&&!no));b.setAttribute('aria-label',fecha(v,{dateStyle:'full'}));if(v===hoy)b.setAttribute('aria-current','date');
+    if(v.slice(8)==='01')b.style.gridColumnStart=(new Date(v+'T00:00:00Z').getUTCDay()+6)%7+1;dias.append(b);if(foco===v)b.focus({preventScroll:true});
+   }
   }
   function show(k){
    if(k!==step)mece();sinNota();
@@ -695,6 +689,7 @@
    let a=e;
    if(opcion)a=e.closest('fieldset,[role=radiogroup],.bf-options,#slots')||e.closest('label')||e;
    else while(a.parentElement&&!a.parentElement.matches('label,.bf-card,form')&&a.parentElement.children.length<4&&!$('label',a.parentElement))a=a.parentElement;
+   if(e===dayField()&&cal.isConnected&&!cal.hidden)a=cal;
    a.before(nota);
    if(!opcion)e.focus({preventScroll:true});
    nota.scrollIntoView({block:opcion?'center':'start'});
@@ -722,7 +717,7 @@
    sinNota();
    for(const e of $$(`.bf-card[data-d="${k}"] :is(input,select,textarea)`,form)){
     if(!seen(e))continue;
-    if(e.type==='date'&&(!e.value||e.validity.customError)){say.textContent=e.validationMessage&&e.value?e.validationMessage:W.elige;e.scrollIntoView({block:'center'});return false}
+    if(e.type==='date'&&(!e.value||e.validity.customError)){say.textContent=e.validationMessage&&e.value?e.validationMessage:W.elige;(cal.isConnected&&!cal.hidden?cal:e).scrollIntoView({block:cal.hidden?'center':'nearest'});return false}
     if(!e.checkValidity()){falta(e);return false}
    }
    const bad=$('.bf-card[data-d="'+k+'"] #date-availability.error',form);

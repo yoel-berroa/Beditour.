@@ -9,7 +9,7 @@ srv=subprocess.Popen(['node',str(R/'tests/pruebas-servidor.mjs')]);mal=[]
 for _ in range(100):
  try:socket.create_connection(('localhost',8123),.3).close();break
  except OSError:time.sleep(.2)
-V="()=>{const f=document.querySelector('.sal-field input[type=date]');return [f.value,f.validationMessage,document.querySelectorAll('.d-dias button').length]}"
+V="()=>{const f=document.querySelector('.sal-field input[type=date]');return [f.value,f.validationMessage,document.querySelectorAll('.d-mes button[data-v]:enabled').length]}"
 try:
  with sync_playwright() as pw:
   engine,device=EQUIPOS.get(os.getenv('DISPOSITIVO',''),('chromium','iPhone 13'));b=getattr(pw,engine).launch();d=dict(pw.devices[device]);d.pop('default_browser_type',None)
@@ -29,9 +29,8 @@ try:
     if os.getenv('FOTOS'):p.screenshot(path=f"{os.environ['FOTOS']}/dia-{s}-hotel.png")
     h.fill('Majestic Mirage');h.evaluate('e=>e.blur()');p.wait_for_timeout(400)
     p.locator('.d-res-pie button.d-coral').click();p.wait_for_selector('.d-res[data-paso="3"]');p.wait_for_timeout(1000)
-    p.locator('.d-dias button').nth(2).click();p.wait_for_timeout(1300);a=p.evaluate(V)
-    p.locator('.sal-input button').locator('visible=true').click();p.wait_for_selector('.salidas-modal[open],dialog[open]')
-    p.locator('dialog[open] button:not([disabled]):not(.past)').filter(has_text='20').first.click();p.wait_for_timeout(1300);c=p.evaluate(V)
+    p.locator('.d-mes button[data-v]:enabled').nth(2).click();p.wait_for_timeout(1300);a=p.evaluate(V)
+    p.locator('.d-mes-cab button').last.click();p.wait_for_timeout(300);p.locator('.d-mes button[data-v]:enabled').nth(4).click();p.wait_for_timeout(1000);c=p.evaluate(V)
     ok=bool(a[0]) and bool(c[0]) and a[0]!=c[0] and (s!='samana' or a[0][5:]>='01-15') and not a[1] and not js
     print('ok' if ok else 'FALLA',s,a,c,js,flush=True)
     if not ok:mal.append(s)

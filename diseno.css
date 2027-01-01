@@ -618,12 +618,7 @@ html.d-lee{overflow:hidden}
 .d .d-res :is(.qty-btn,.line button):disabled{opacity:.45}
 .d .d-res :is(.qty-value,.line input){font-size:20px!important;font-weight:800!important;min-width:34px;text-align:center}
 /* Días */
-.d .d-dias{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 12px;padding:2px 18px 6px;scrollbar-width:none;scroll-padding:0 18px;scroll-snap-type:x proximity}
-.d .d-dias[hidden]{display:none}.d .d-dias::-webkit-scrollbar{display:none}
-.d .d-dias button{flex:0 0 62px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:88px;padding:8px 4px;border:0;border-radius:18px;background:var(--campo);color:var(--suave);font-family:inherit;font-size:14px;line-height:1.2;cursor:pointer}
-.d .d-dias strong{font-size:25px;line-height:1.1;font-weight:800;letter-spacing:-.03em;color:var(--tinta)}
-.d .d-dias button[aria-pressed=true]{background:var(--verde);color:#fff}.d .d-dias button[aria-pressed=true] strong{color:#fff}
-.d .d-dias button:focus-visible,.d .d-llevas button:focus-visible{outline:3px solid #168c82;outline-offset:2px}
+.d .d-llevas button:focus-visible{outline:3px solid #168c82;outline-offset:2px}
 .d .d-res .bf-note,.d .d-res #date-availability:not(:empty){border:0!important;border-radius:14px!important;background:var(--menta)!important;color:var(--tinta)}
 .d .d-res #date-availability.error:not(:empty){background:#fdeae5!important;color:#8a2f1d!important}
 /* Pago: primero el boleto, después cómo pagar */
@@ -646,8 +641,6 @@ html.d-lee{overflow:hidden}
 .d .d-res .d-con-dias>label{display:none}
 .d .d-res .d-con-dias .sal-input{position:relative;display:block;min-height:52px}
 .d .d-res .d-con-dias .sal-input input{position:absolute!important;left:0;bottom:0;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:0!important;opacity:0;pointer-events:none}
-.d .d-res .d-con-dias .sal-input button{position:static!important;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:auto;min-height:52px;border:0!important;border-radius:16px!important;background:none!important;box-shadow:inset 0 0 0 2px var(--linea)!important;color:var(--verde)!important;font-family:inherit;font-size:16px;font-weight:700;transform:none}
-.d .d-res .sal-input button>span{display:none}.d .d-res .d-con-dias .sal-input button>span{display:inline}
 .d .d-res .sal-help{margin-top:8px}
 /* Delfines y privadas con los mismos campos y opciones */
 .d .d-res :is(#hotel,#name,#email,#day,#room,#bt-room){min-height:54px!important;padding:13px 16px!important;border:2px solid transparent!important;border-radius:14px!important;background:var(--campo)!important;font-size:17px!important;font-family:inherit!important}
@@ -678,7 +671,7 @@ html.d-lee{overflow:hidden}
 .d .d-res :is(.booking-primary,#bt-receipt .bt-action){min-height:56px;border-radius:18px!important;display:flex!important;align-items:center;justify-content:center}
 .d .d-res .booking-secondary{min-height:54px;border-radius:18px!important}
 .d .d-res .payment-choice .d-fig{flex:none}
-@media(max-width:350px){.d .d-dias button{flex-basis:56px}.d .d-res .bf-how:not(#_) label{padding:12px}}
+@media(max-width:350px){.d .d-res .bf-how:not(#_) label{padding:12px}}
 .d .d-res .tier-item{display:flex!important;align-items:center;gap:12px;padding:12px 16px!important}
 .d .d-res .tier-item input{order:9;margin:0!important;flex:none;width:22px;height:22px}
 .d .d-res .tier-item>:not(input,.d-fig){text-align:left}
@@ -795,3 +788,23 @@ html.d-lee{overflow:hidden}
 .d .d-res .bf-card:has(>.pq-n>small) .bf-step,.d .d-res .bf-card:has(>.pq-n>:nth-child(2)) .bf-step{margin-bottom:8px}
 .d .d-res .payment-options{margin-bottom:0;padding-bottom:0}.d .d-res .booking-small{margin:8px 0;font-size:14px;line-height:1.4}
 .d .d-res a[href*="wa.me"]{text-decoration-skip-ink:none}.d .d-res #bt-form>a{display:block;margin-top:4px;font-size:15px}
+
+/* El calendario completo, en su propio paso */
+.d .d-mes{margin:0 0 12px;padding:10px 10px 12px;border-radius:20px;background:var(--campo)}.d .d-mes[hidden]{display:none}
+.d .d-mes-cab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.d .d-mes-cab strong{font-size:18px;font-weight:800;letter-spacing:-.01em;color:var(--tinta)}.d .d-mes-cab strong::first-letter{text-transform:uppercase}
+.d .d-mes button{display:grid;place-items:center;min-width:0;min-height:44px;margin:0;padding:0;border:0;border-radius:13px;background:#fff;color:var(--tinta);font:700 17px/1 inherit;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.d .d-mes-cab button{width:46px;font-size:26px;color:var(--verde)}
+.d .d-mes :is(.d-mes-sem,.d-mes-dias){display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.d .d-mes-sem span{text-align:center;font-size:13px;font-weight:650;color:var(--suave);padding:2px 0 6px;overflow:hidden}
+.d .d-mes-dias button:disabled{background:none;color:#8b9b9d;font-weight:500;text-decoration:line-through;cursor:not-allowed}.d .d-mes-cab button:disabled{opacity:.35;cursor:default}
+.d .d-mes-dias button[aria-current]{box-shadow:inset 0 0 0 2px #9cc7bf}
+.d .d-mes-dias button[aria-pressed=true]{background:var(--verde);color:#fff;box-shadow:none}
+.d .d-mes button:focus-visible{outline:3px solid #168c82;outline-offset:2px}
+.d .d-res .sal-field.d-con-dias .sal-input{min-height:0;height:0}.d .d-res .d-con-dias .sal-input button{display:none!important}
+/* Zip line: el cable va recto y pegado a las paradas */
+.d .d-barras.d-tirolina{height:54px}
+.d .d-tirolina .d-cable{top:2px;height:4px}
+.d .d-tirolina .d-est::before{bottom:28px;height:22px}
+.d .d-tirolina .d-viaja{top:1px;width:27px;height:27px;left:calc(7px + var(--ancho)*var(--va,0))}.d .d-tirolina .d-viaja .d-fig{width:27px;height:27px}
+.d .d-res[data-paso="7"] .d-tirolina .d-viaja{top:18px}
