@@ -129,3 +129,10 @@ beditours.com/hoy enseña primero la excursión del día (la que más piezas lle
 - Los hoteles de la capital van en `assets/hoteles-capital.json`, aparte, porque la lista general decide zona y taxi.
 - Hotel que un cliente escribe y no se reconoce: `bt_notify.hoteles_nuevos` (un aviso de Telegram por nombre) y se añade en la revisión de los lunes.
 - Casa de Campo y los hoteles de la ciudad de La Romana no están en la lista a propósito: no tienen taxi fijado.
+
+## Freno contra reservas falsas (1/1/2027)
+- La base decide (`beditour_brake`): se activa con 10 reservas en 15 minutos, 20 en una hora, 60 en un día o 60 correos enviados hoy; se apaga a los 30 minutos sin intentos sin comprobar. Avisa al propietario por Telegram.
+- Activo: `create-reservation` responde `HUMAN` y la página (`humano.js`) enseña la casilla de Turnstile. En un día normal nadie la ve. Si la casilla no carga, ofrece WhatsApp.
+- La clave secreta vive solo en un programa de Cloudflare (`scripts/humano/worker.js`); su dirección está en `bt_notify.freno.url`, no en el repositorio. Con `url` vacía, el freno queda apagado.
+- Correos: con 60 enviados y el freno activado ese día, lo que queda es para quien se comprobó o pagó.
+- Prueba sin reservar: cualquier ficha con reserva general, con `#probar-freno`.

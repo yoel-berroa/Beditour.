@@ -236,7 +236,15 @@
   const send=$('send'),sendText=send.textContent;
   sending=true;$('fields').disabled=true;$('error').textContent="Please don’t close or reload this page.";form.setAttribute('aria-busy','true');send.setAttribute('aria-busy','true');send.textContent="Registering…";
   try{
-   const result=await api({...body,...window.beditoursFound?.(),request_id:last.id});
+   const send=human=>api({...body,...window.beditoursFound?.(),request_id:last.id,...(human?{human}:{})});
+   let result;
+   try{result=await send()}catch(err){
+    // Freno contra reservas falsas: hay que comprobar que es una persona.
+    if(err.message!=='HUMAN')throw err;
+    $('error').textContent='';let human;
+    try{human=await(await import('/humano.js?v=1')).humano($('error'))}catch{$('fields').disabled=false;return}
+    result=await send(human);
+   }
    if(!tokenRE.test(result.tracking)||!result.reference)throw Error();
    track=result.tracking;
    window.dispatchEvent(new CustomEvent('bt-registered',{detail:{proof:last.id,ref:result.reference}}));

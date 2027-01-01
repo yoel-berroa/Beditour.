@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-01 · Freno automático contra reservas falsas con comprobación de persona, aviso por Telegram y reserva de correos.
+
 - 2027-01-01 · Adventure Park: quien va directo ve la hora de llegada y de inicio de cada turno (web, correo, WhatsApp y aviso del propietario).
 
 - 2027-01-01 · Lista de hoteles ampliada (general 204, capital 91); parque y delfines aceptan hoteles sin hora y fuera de la lista con turnos sin hora; aviso de hotel nuevo por Telegram.

@@ -170,8 +170,15 @@
     enabled.forEach(n=>n.disabled=true);
     form.setAttribute('aria-busy','true');submit.setAttribute('aria-busy','true');
     try{
-      const response=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},body:JSON.stringify({...body,...window.beditoursFound?.(),request_id:last.id}),signal:AbortSignal.timeout(22000)});
-      const saved=await response.json().catch(()=>null);
+      const send=human=>fetch(api,{method:'POST',headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},body:JSON.stringify({...body,...window.beditoursFound?.(),request_id:last.id,...(human?{human}:{})}),signal:AbortSignal.timeout(22000)});
+      let response=await send(),saved=await response.json().catch(()=>null);
+      // Freno contra reservas falsas: entran demasiadas de golpe y hay que comprobar que es una persona.
+      if(saved?.code==='HUMAN'){
+        note.textContent='';let human;
+        try{human=await(await import('/humano.js?v=1')).humano(note)}catch{return}
+        note.textContent="Não feche nem recarregue esta página.";
+        response=await send(human);saved=await response.json().catch(()=>null);
+      }
       if(!response.ok||!saved?.ok||!saved.reference){
         // La reserva guardada con este código ya cambió: el próximo intento lleva uno nuevo.
         if(response.status===409&&saved?.code!=='NO_AVAILABILITY'){window.btOnce?.forget(last.id);last=null}
@@ -224,4 +231,7 @@
   function updateAfterFailure(){const message=$('bt-status').textContent;update();$('bt-status').textContent=message}
   $('bt-again').addEventListener('click',e=>{e.preventDefault();if(last)window.btOnce?.forget(last.id);location.reload()});
   start.hidden=false;update();
+  // Prueba del propietario: enseña la casilla del freno y dice si funciona, sin reservar nada.
+  if(location.hash==='#probar-freno'){const h=document.querySelector('h1'),p=document.createElement('p');h.after(p);
+   import('/humano.js?v=1').then(m=>m.humano(p)).then(human=>fetch(api,{method:'POST',headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},body:JSON.stringify({human_check:true,human})})).then(r=>r.json()).then(r=>{p.textContent=r.ok?'✅ La casilla funciona.':'❌ La casilla no funcionó.'}).catch(()=>{p.textContent='❌ La casilla no funcionó.'})}
 })();

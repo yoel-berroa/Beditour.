@@ -86,6 +86,8 @@ function quote(b:any){
  const md=text(b.excursion_date).slice(5), whales=md>="01-15"&&md<="03-30";
  return {...fields,adults:a,children:c,infants:i,adult_rate_usd:vip?(sdPickup?145:105):sam?(whales?125:105):sdPickup?95:65,child_rate_usd:vip?70:sam?(whales?70:65):sdPickup?65:45,extra_usd:origin==="Bayahibe"&&b.transport!=="own"?Math.ceil((a+c)/10)*(sam?160:(saona||vip)?30:40):0};
 }
+// El comprobante lo revisa el programa de Cloudflare que guarda la clave secreta (scripts/humano/worker.js). Sin respuesta clara, no vale.
+const isHuman=async(url:string,token:string,ip:string)=>{try{const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token,ip}),signal:AbortSignal.timeout(9000)});return r.ok&&(await r.json())?.ok===true}catch{return false}};
 const result=(r:any)=>({ok:true,tracking:r.tracking_key||null,availability:r.availability,paypal_link:r.availability&&r.availability!=="approved"?null:r.paypal_link||null,reference:r.reference,total_usd:r.total_usd,passenger_count:r.passenger_count,reservation_status:r.reservation_status,payment_status:r.payment_status,email_notice:r.email_notice,whatsapp_notice:r.whatsapp_notice});
 Deno.serve(async(req:Request)=>{
  const reqOrigin=req.headers.get("origin");
@@ -109,6 +111,14 @@ Deno.serve(async(req:Request)=>{
       body:JSON.stringify({p:{op:b.action,track:b.track,rev:b.rev,slot:b.slot}}),signal:AbortSignal.timeout(6500)});
      if(!r.ok)return json({ok:false},409);
      return json(await r.json());
+   }
+   // Prueba de la casilla sin reservar (página con #probar-freno): solo dice si el comprobante vale.
+   if(b.human_check===true){
+     const secret=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+     if(typeof b.human!=="string"||!b.human||b.human.length>2048)return json({ok:false},400);
+     const r=await fetch(Deno.env.get("SUPABASE_URL")+"/rest/v1/rpc/beditour_brake",{method:"POST",headers:{apikey:secret,Authorization:"Bearer "+secret,"Content-Type":"application/json"},body:'{"p":{"op":"url"}}',signal:AbortSignal.timeout(5000)});
+     const url=r.ok?(await r.json())?.url:null;
+     return json({ok:!!url&&await isHuman(url,b.human,"")});
    }
    const request_id=text(b.request_id), excursion_date=text(b.excursion_date), price=quote(b);
    if(!uuid.test(request_id)||!dateValid(excursion_date)||!price)return json({ok:false,message:"Revisa la excursión, la fecha, la salida y el tamaño del grupo."},400);
@@ -181,6 +191,13 @@ Deno.serve(async(req:Request)=>{
    const limits:[string,string,number][]=[["whatsapp",whatsapp,5],["email",email,5],["rate_key",rate_key,20]];
    const exceeded=await Promise.all(limits.map(async([k,v,limit])=>(await db({select:"id",[k]:"eq."+v,created_at:"gte."+since,limit:String(limit)})).length>=limit));
    if(trial===null&&exceeded.some(Boolean))return json({ok:false,message:"Hay varias solicitudes recientes. Espera unos minutos o contacta con Beditours."},429);
+   // Freno: si entran demasiadas reservas de golpe, hay que comprobar que es una persona (Turnstile). La base cuenta y decide; si no responde, la reserva sigue.
+   if(trial===null){
+     const brake=async(human:boolean)=>{const r=await fetch(root+"/rest/v1/rpc/beditour_brake",{method:"POST",headers,body:JSON.stringify({p:{request_id,human}}),signal:AbortSignal.timeout(5000)}).catch(()=>null);return r?.ok?await r.json().catch(()=>null):null};
+     let gate=await brake(false);
+     if(gate?.need===true&&typeof b.human==="string"&&b.human.length>0&&b.human.length<=2048&&await isHuman(gate.url,b.human,ip))gate=await brake(true);
+     if(gate?.need===true)return json({ok:false,code:"HUMAN",message:"Están entrando muchas reservas a la vez. Recarga la página y vuelve a intentarlo, o escríbenos por WhatsApp."},428);
+   }
    const row={...info,...found(b),room:roomOf(b),transport:["own","pickup"].includes(b.transport)?b.transport:null,...(boat?{policy_accepted_at:new Date().toISOString(),policy_version:"privadas-2026-12-22"}:jet?{policy_accepted_at:new Date().toISOString(),policy_version:"jetski-2026-12-24"}:{}),request_id,rate_key,...(isPayPal&&!dolphin&&!jet&&!coordinate?{paypal_link:crypto.randomUUID()}:{}),reservation_status:boat||dolphin||jet?"pending":"confirmed",payment_status:"pending",
     whatsapp_opt_in_at:consent?new Date().toISOString():null,email_notice:"unconfigured",whatsapp_notice:consent?"unconfigured":"declined"};
    let saved;
