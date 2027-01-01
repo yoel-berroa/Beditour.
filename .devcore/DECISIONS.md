@@ -73,7 +73,9 @@ Privadas incluyen (orden del propietario, 21/12/2026): transporte terrestre priv
 
 Recogida en barco y lancha privados (propietario, 30/12/2026): incluida en el precio desde cualquier lugar, sin extra. No anunciar suplemento de transporte en estas dos excursiones; sustituye para ellas el aviso de extra fuera de las cuatro zonas.
 
-Sin opción «Estoy o estaré en otro lugar» (propietario, 30/12/2026): se quitó del inicio, de las fichas y de la ventana de elegir zona, sin reemplazo. Sustituye las reglas anteriores sobre esa opción. Solo se ofrecen Punta Cana, Bayahíbe, Santo Domingo y Miches. Tampoco hay «Coordinar mi recogida» (mismo día): si la zona no tiene recogida, se ofrece ir por su cuenta, ver las que sí salen de su zona o cambiar de zona. La dirección escrita fuera de la lista de hoteles se sigue coordinando.
+«Estoy o estaré en otro lugar» (propietario, 01/01/2027; sustituye la regla del 30/12/2026 que la quitaba): vuelve en lugar de «Todavía no tengo hotel», pero no es una zona ni abre una reserva. Solo muestra el botón de WhatsApp para coordinar la recogida y el proceso de reserva. Zonas: Punta Cana, Bayahíbe, Santo Domingo y Miches. Sigue sin «Coordinar mi recogida»: si la zona no tiene recogida, se ofrece ir por su cuenta, ver las que sí salen de su zona o cambiar. La dirección escrita fuera de la lista de hoteles se sigue coordinando.
+
+Selector de zona (propietario, 01/01/2027): Bayahíbe muestra las actividades de día de Adventure Park (US$100 de transporte por cada grupo de hasta 10 y solo primer turno). Debajo de las excursiones de la zona van aparte las que se pueden hacer llegando por su cuenta. Desde Santo Domingo se avisa en la tarjeta del mínimo de 6 personas con recogida. Al cambiar de zona a mitad de reserva se conservan fecha, personas y datos (el hotel solo si sirve). La zona se vuelve a preguntar a los 30 días. Salida de Santo Domingo con un lugar fuera de la ciudad: recogida por coordinar y sin pago; la página y create-reservation usan la misma lista de pueblos (tests/zonas.py lo comprueba).
 
 ## Lancha privada: pago directo (22-dic-2026, propietario)
 

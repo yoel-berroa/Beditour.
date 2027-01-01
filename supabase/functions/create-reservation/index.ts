@@ -34,6 +34,9 @@ function found(b:any){
 }
 // Habitación opcional, para la recogida.
 const roomOf=(b:any)=>text(b.room).replace(/[^\p{L}\p{N} .\-\/#]+/gu," ").replace(/\s+/g," ").trim().slice(0,20)||null;
+const towns="puerto plata|sosua|cabarete|luperon|punta rucia|las terrenas|las galeras|samana|sanchez ramirez|nagua|rio san juan|santiago|la vega|jarabacoa|constanza|bonao|moca|monte cristi|montecristi|dajabon|el seibo|hato mayor|sabana de la mar|higuey|barahona|pedernales|azua|bani|ocoa|san cristobal|haina|palenque|najayo|juan dolio|guayacanes|boca chica|san pedro|monte plata|bayaguana|cotui|san francisco de macoris|san juan de la maguana|neiba|jimani|miches";
+const inTown=new RegExp("\\b("+towns+")\\b"),inCapital=new RegExp("santo domingo|zona colonial|distrito nacional|piantini|naco|gazcue|malecon|bella vista|\\b(calle|c|av|ave|avenida|esquina|esq|ensanche|ens|sector|urbanizacion|urb|residencial|res|plaza|autopista|torre)( \\w+)? ("+towns+")\\b");
+const outCity=(v:string)=>{const q=v.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();return inTown.test(q)&&!inCapital.test(q)};
 function quote(b:any){
  const slug = b.tour === undefined ? "isla-saona" : text(b.tour);
  if(!Object.hasOwn(catalog,slug))return null;
@@ -154,6 +157,8 @@ Deno.serve(async(req:Request)=>{
    // El formulario ya no pide hotel a quien va por su cuenta; una página vieja en caché todavía puede mandarlo.
    const notesFinal=ownPier&&pickup!=="Muelle (por su cuenta)"?((notes?notes+" · ":"")+"Hotel indicado por el cliente: "+pickup):notes;
    // Se hospeda en otro lugar y quiere recogida: se guarda sin cobrar hasta que el titular fije el traslado.
+   // Salida de Santo Domingo: recogida confirmada solo en la ciudad; otra provincia va «por coordinar» (misma lista que hotel-autocomplete.js).
+   if(price.origin==="Santo Domingo"&&b.transport!=="own"&&outCity(pickup))return json({ok:false,message:"Ese lugar queda fuera de Santo Domingo. Recarga la página para dejar la recogida por coordinar, o escríbenos por WhatsApp."},400);
    const coordinate=b.coordinate===true&&b.transport==="pickup"&&price.origin==="Punta Cana"&&!boat&&!dolphin&&!jet;
    const info={...(coordinate?{transfer_state:"pending"}:{}),...price,late_token,excursion_date,customer_name,email,whatsapp,pickup:pickupFinal,notes:notesFinal,payment_method};
    const replay=async()=>{

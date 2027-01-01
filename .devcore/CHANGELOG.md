@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-01 · Selector de zona: siete mejoras (parque desde Bayahíbe, Santo Domingo fuera de la ciudad por coordinar, datos conservados al cambiar de zona, sección por su cuenta, aviso de mínimo 6, caducidad de 30 días y «Estoy o estaré en otro lugar» con WhatsApp). Prueba nueva tests/zonas.py.
+
 - 2027-01-01 · Guía del día publicada desde la cola: Excursiones desde Santo Domingo: Saona y Catalina en un día (/guia-excursiones-desde-santo-domingo). Búsqueda elegida: day trips from santo domingo. Quedan 2 preparadas.
 - 2027-01-01 Pago retenido de una reserva para hoy: el plazo para verificar termina como máximo 30 minutos antes de la recogida (orden del propietario). Migración `verificar_mismo_dia` y aviso de la página de pago en seis idiomas.
 

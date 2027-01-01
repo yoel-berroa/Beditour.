@@ -45,6 +45,14 @@
   de: ['Mein Hotel steht nicht auf der Liste oder es ist eine Adresse', 'Hotel suchen', 'Name der Unterkunft oder vollständige Adresse', 'Geben Sie oben den Namen der Unterkunft oder die vollständige Adresse ein. Die Abholung wird noch vereinbart: Preis für den Transfer, falls einer anfällt, und Uhrzeit schicken wir per WhatsApp. Bis dahin zahlen Sie nichts.', 'Geben Sie oben den Namen der Unterkunft oder die vollständige Adresse ein. Wir vereinbaren die Abholung per WhatsApp; dafür kann ein Aufpreis anfallen.', 'Zurück zur Hotelliste', 'Wählen Sie Ihr Hotel aus der Liste. Falls es fehlt, tippen Sie auf „Mein Hotel steht nicht auf der Liste oder es ist eine Adresse“.']
  };
  const w = W[document.documentElement.lang] || W.es;
+ const far = {
+  es: 'Ese lugar queda fuera de la ciudad de Santo Domingo. La recogida queda por coordinar: te damos por WhatsApp el precio del traslado, si lo hay, y la hora. No pagas nada hasta entonces.',
+  en: 'That place is outside the city of Santo Domingo. Your pickup will be arranged: we send you the transfer price, if any, and the time on WhatsApp. You pay nothing until then.',
+  fr: 'Ce lieu se trouve hors de la ville de Saint-Domingue. La prise en charge reste à organiser : nous vous envoyons par WhatsApp le prix du transfert, s’il y en a un, et l’heure. Vous ne payez rien avant.',
+  pt: 'Esse lugar fica fora da cidade de Santo Domingo. A busca fica a combinar: enviamos pelo WhatsApp o preço do traslado, se houver, e o horário. Você não paga nada até lá.',
+  it: 'Questo posto è fuori dalla città di Santo Domingo. Il prelievo resta da organizzare: ti inviamo su WhatsApp il prezzo del trasferimento, se previsto, e l’orario. Fino ad allora non paghi nulla.',
+  de: 'Dieser Ort liegt außerhalb der Stadt Santo Domingo. Die Abholung wird noch vereinbart: Preis für den Transfer, falls einer anfällt, und Uhrzeit schicken wir per WhatsApp. Bis dahin zahlen Sie nichts.'
+ }[document.documentElement.lang];
  // Barcos, catamarán privado y jet ski no admiten la reserva «por coordinar»: siguen su solicitud y la recogida se habla por WhatsApp.
  const byChat = /^(lancha-privada|barco-privado|jet-ski-punta-cana|adventure-park-privado)$/.test(byId('bt-panel')?.dataset.tour || '');
  let routes = {}, chosen = false;
@@ -74,10 +82,15 @@
  const input0 = fields[0];
  const away = () => Array.from(document.querySelectorAll('input[name="transport"][value="away"]:checked,.bf-how input[value="away"]:checked')).some(r => !r.closest('label')?.hidden);
  // Sitio fuera de la lista con la recogida por coordinar. Cap Cana tiene su punto de encuentro fijo y no entra aquí.
+ // Salida de Santo Domingo: se recoge en la ciudad. Un lugar de otra provincia queda por coordinar y sin pagar (propietario, 1/1/2027).
+ // El servidor repite esta lista (create-reservation). Una calle con nombre de pueblo sigue siendo de la ciudad.
+ const TOWNS = 'puerto plata|sosua|cabarete|luperon|punta rucia|las terrenas|las galeras|samana|sanchez ramirez|nagua|rio san juan|santiago|la vega|jarabacoa|constanza|bonao|moca|monte cristi|montecristi|dajabon|el seibo|hato mayor|sabana de la mar|higuey|barahona|pedernales|azua|bani|ocoa|san cristobal|haina|palenque|najayo|juan dolio|guayacanes|boca chica|san pedro|monte plata|bayaguana|cotui|san francisco de macoris|san juan de la maguana|neiba|jimani|miches';
+ const inTown = new RegExp('\\b(' + TOWNS + ')\\b'), inCapital = new RegExp('santo domingo|zona colonial|distrito nacional|piantini|naco|gazcue|malecon|bella vista|\\b(calle|c|av|ave|avenida|esquina|esq|ensanche|ens|sector|urbanizacion|urb|residencial|res|plaza|autopista|torre)( \\w+)? (' + TOWNS + ')\\b');
+ const outCity = v => { const q = clean(v || ''); return anywhere() && !own() && !window.beditoursHotel(v) && inTown.test(q) && !inCapital.test(q); };
  window.beditoursFree = () => !own() && !window.beditoursHotel(input0.value) && !!clean(input0.value) &&
   // City tour con dirección en la capital: no hay traslado que coordinar.
   !(/\/santo-domingo(-desde-bayahibe)?(\.html)?$/.test(location.pathname) && window.beditoursElsewhere(input0.value) === 'Santo Domingo') &&
-  (away() || chosen && !anywhere() && !window.btMeeting?.());
+  (away() || outCity(input0.value) || chosen && !anywhere() && !window.btMeeting?.());
  // Por qué no se puede enviar con lo escrito; '' si vale.
  window.beditoursHotelError = () => {
   if (own() || !clean(input0.value) || !Object.keys(routes).length) return '';
@@ -189,8 +202,9 @@
    error = now;
    input.placeholder = anywhere() ? plain : chosen || away() ? w[2] : w[1];
    const free = chosen && !known && !anywhere() && !away() && !window.btMeeting?.(), missing = now === w[6] && document.activeElement !== input;
-   help.hidden = own() || !free && !missing;
-   const t = free ? w[byChat ? 4 : 3] : w[6], b = chosen ? w[5] : w[0];
+   const out = outCity(input.value);
+   help.hidden = own() || !free && !missing && !out;change.hidden = out;change.style.display = out ? 'none' : '';
+   const t = out ? far : free ? w[byChat ? 4 : 3] : w[6], b = chosen ? w[5] : w[0];
    if (say.textContent !== t) say.textContent = t;
    if (change.textContent !== b) change.textContent = b;
   }

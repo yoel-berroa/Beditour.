@@ -551,3 +551,18 @@ html.d-lee{overflow:hidden}
 
 /* Teléfono acostado: al escribir el hotel no sobra alto para la cabecera. */
 @media(max-height:500px){.d .d-res.d-escribe.d-teclado{grid-template-rows:minmax(0,1fr) auto}.d .d-res.d-escribe.d-teclado .d-res-cab{display:none}}
+
+/* Zona: «otro lugar», aviso por salida y excursiones por cuenta propia (1/1/2027) */
+.d .d-otro{display:block;width:100%;min-height:48px;margin:10px 0 0;padding:8px 12px;border:2px dashed #9dbdb6;border-radius:14px;background:#fff;color:var(--tinta);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.d .d-otro[aria-expanded=true]{border-style:solid;border-color:var(--verde)}
+.d .d-otro-caja{scroll-margin-bottom:96px;margin:10px 0 0;padding:14px;border-radius:14px;background:#e9f7ef;text-align:left}
+.d .d-otro-caja[hidden],.d .d-pregunta.d-sin :is(.d-otro,.d-otro-caja){display:none}
+.d .d-otro-caja strong{display:block;font-size:16px}
+.d .d-otro-caja p,.d .d-pregunta .d-otro-caja p{margin:6px 0 12px;font-size:15px;line-height:1.45;color:var(--tinta)}
+.d .d-otro-caja .d-wa{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;background:#0f7a3c;color:#fff;font-weight:700;text-decoration:none}
+.d .d-nota-zona{width:fit-content;margin:10px 0 0;padding:5px 10px;border-radius:10px;background:#fff3d6;color:#6b4700;font-size:14px;font-weight:700;line-height:1.3}
+.d .d-nota-zona[hidden],.d .d-propia[hidden]{display:none}
+.d .d-propia{margin:28px 0 0;padding:20px 0 0;border-top:2px solid var(--linea)}
+.d .d-propia .d-cuenta{margin:0 0 4px}
+.d .d-propia>p{margin:0 0 14px;color:var(--suave);font-size:15px;line-height:1.45}
+.d .d-parque-r{display:block;margin-top:4px;font-size:14px;line-height:1.4}

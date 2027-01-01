@@ -10,6 +10,15 @@
   it:{empieza:'Inizia qui: scegli la tua zona',porCuenta:'Da un altro posto',soloRecogida:'Organizziamo il tuo prelievo',voySolo:'Arrivo per conto mio',escribir:'Scrivici su WhatsApp',mensaje:'Ciao, alloggio altrove e vorrei organizzare il prelievo',sales:'Da dove parti?',pideZona:'Scegli dove alloggi per vedere i tuoi prezzi.',noSale:'Questa escursione non prevede il ritiro a ',verSi:'Vedi quelle in partenza da ',otra:'Scegli un’altra zona',cierra:'Chiudi',donde:'Dove alloggi o alloggerai?',desde:'Da',verMiches:'Tutto sulle escursioni da Miches',miches:'Da Miches: solo nel primo turno, con US$180 di trasporto per gruppo fino a 10 persone. Ritiro: Secrets Miches 7:00, Dreams Miches 7:05, Club Med Miches 7:25.',aviso:'I prezzi sono con partenza da lì.',taxi:'In alcune, il taxi o il trasporto si aggiunge a parte.',que:'Che cosa ti piacerebbe fare?',todas:'Vedi le # escursioni',ver:'Vedi e prenota',facil:'Prenotare è semplice',p1:'Scegli l’escursione, il giorno e quanti siete.',p2:'Paga online o in contanti il giorno stesso.',p3:'Ti scriviamo su WhatsApp con l’orario di ritiro.',nota:'Per le private si paga un acconto del 40 %, che non viene rimborsato se cancelli.',recoge:'Veniamo a prenderti',hotel:'Al tuo hotel',otro:'Al tuo hotel, oppure arrivi per conto tuo',suma:'Il trasporto si aggiunge al totale',cancela:'Cancella in tempo',h24:'Fino a 24 ore prima',adelanto:'Acconto del 40 %',resto:'Il resto, il giorno dell’escursione',precios:'Prezzi',reservar:'Prenota',paso:'Passo # di 4',t1:'Scegli',t2:'Il giorno',t3:'I tuoi dati',t4:'Il pagamento',listo:'Fatto',seguir:'Continua',atras:'Indietro',cerrar:'Chiudi',dia:'Vedi le # tappe della giornata',menos:'Vedi meno',antes:'Prima di prenotare',total:'Totale',foto:'Foto',elige:'Scegli un giorno per continuare.'},
   de:{empieza:'Hier starten: Wählen Sie Ihre Gegend',porCuenta:'Von einem anderen Ort',soloRecogida:'Klären wir Ihre Abholung',voySolo:'Ich reise selbst an',escribir:'Per WhatsApp schreiben',mensaje:'Hallo, ich wohne woanders und möchte die Abholung klären',sales:'Von wo starten Sie?',pideZona:'Wählen Sie Ihre Unterkunft, um Ihre Preise zu sehen.',noSale:'Für diesen Ausflug gibt es keine Abholung in ',verSi:'Ausflüge ansehen ab ',otra:'Andere Gegend wählen',cierra:'Schließen',donde:'Wo übernachten Sie, jetzt oder auf der Reise?',desde:'Ab',verMiches:'Alles über Ausflüge ab Miches',miches:'Ab Miches: nur im ersten Zeitfenster, zzgl. US$180 Transport pro Gruppe bis 10 Personen. Abholung: Secrets Miches 7:00, Dreams Miches 7:05, Club Med Miches 7:25.',aviso:'Die Preise gelten für die Abfahrt von dort.',taxi:'Bei einigen kommt das Taxi oder der Transport hinzu.',que:'Was möchten Sie erleben?',todas:'Alle # Ausflüge ansehen',ver:'Ansehen und buchen',facil:'Buchen ist einfach',p1:'Wählen Sie den Ausflug, den Tag und die Personenzahl.',p2:'Zahlen Sie online oder am selben Tag bar.',p3:'Wir schreiben Ihnen per WhatsApp die Abholzeit.',nota:'Bei privaten Ausflügen zahlen Sie 40 % an; bei Stornierung wird die Anzahlung nicht erstattet.',recoge:'Wir holen Sie ab',hotel:'An Ihrem Hotel',otro:'An Ihrem Hotel, oder Sie reisen selbst an',suma:'Der Transport kommt zum Gesamtpreis hinzu',cancela:'Rechtzeitig stornieren',h24:'Bis 24 Stunden vorher',adelanto:'40 % Anzahlung',resto:'Der Rest am Tag des Ausflugs',precios:'Preise',reservar:'Buchen',paso:'Schritt # von 4',t1:'Auswahl',t2:'Der Tag',t3:'Ihre Daten',t4:'Zahlung',listo:'Fertig',seguir:'Weiter',atras:'Zurück',cerrar:'Schließen',dia:'Alle # Stationen des Tages',menos:'Weniger anzeigen',antes:'Vor der Buchung',total:'Gesamt',foto:'Fotos',elige:'Wählen Sie einen Tag, um fortzufahren.'}
  }[lang];
+ // Zonas: «otro lugar» (abre WhatsApp, no reserva), las que se hacen por cuenta propia y los avisos de cada salida (propietario, 1/1/2027).
+ const V={
+  es:{otro:'Estoy o estaré en otro lugar',otroT:'¿Estás o estarás en otro lugar?',otroP:'Escríbenos por WhatsApp. Coordinamos contigo la recogida y te explicamos cómo hacer tu reserva.',otroM:'Hola, Beditours. Estoy o estaré en otro lugar y quiero coordinar la recogida y mi reserva.',exc:'Excursión: ',vuelve:'Elegir una de las zonas',propia:'También puedes ir por tu cuenta',propiaP:'Estas no tienen recogida en #. Llegas tú al punto de encuentro y reservas igual.',insignia:'Llegas por tu cuenta',ciudad:'Te unes en Los Tres Ojos, 10:20 a. m.',ciudadT:'Esta excursión se hace en Santo Domingo: te unes al grupo en Los Tres Ojos, a las 10:20 a. m.',seis:'Con recogida: mínimo 6 personas',parque:'Desde #: solo en el primer turno, con US$@ de transporte por cada grupo de hasta 10 personas.',taxi:'En algunas se suma el taxi o transporte; en las del parque, US$100 por cada grupo de hasta 10 personas y solo en el primer turno.'},
+  en:{otro:'I am or will be somewhere else',otroT:'Are you, or will you be, somewhere else?',otroP:'Message us on WhatsApp. We will arrange your pick-up and explain how to book.',otroM:'Hi Beditours. I am or will be staying somewhere else and would like to arrange my pick-up and booking.',exc:'Excursion: ',vuelve:'Choose one of the areas',propia:'You can also get there on your own',propiaP:'These have no pick-up in #. You get to the meeting point on your own and book the same way.',insignia:'You get there on your own',ciudad:'Join us at Los Tres Ojos, 10:20 a.m.',ciudadT:'This excursion takes place in Santo Domingo: you join the group at Los Tres Ojos at 10:20 a.m.',seis:'With pick-up: minimum 6 people',parque:'From #: first time slot only, with US$@ for transport per group of up to 10 people.',taxi:'For some, the taxi or transport is added; for the park ones, US$100 per group of up to 10 people, first time slot only.'},
+  fr:{otro:'Je suis ou serai ailleurs',otroT:'Vous êtes ou serez ailleurs ?',otroP:'Écrivez-nous sur WhatsApp. Nous organisons votre prise en charge et vous expliquons comment réserver.',otroM:'Bonjour Beditours. Je suis ou serai ailleurs et je voudrais organiser la prise en charge et ma réservation.',exc:'Excursion : ',vuelve:'Choisir une des zones',propia:'Vous pouvez aussi venir par vos propres moyens',propiaP:'Pas de prise en charge à # pour celles-ci. Vous rejoignez le point de rendez-vous et réservez de la même façon.',insignia:'Vous venez par vos propres moyens',ciudad:'Rendez-vous à Los Tres Ojos, 10 h 20',ciudadT:'Cette excursion se déroule à Saint-Domingue : vous rejoignez le groupe à Los Tres Ojos à 10 h 20.',seis:'Avec prise en charge : 6 personnes minimum',parque:'Depuis # : premier créneau uniquement, avec US$@ de transport par groupe de 10 personnes maximum.',taxi:'Pour certaines, le taxi ou le transport s’ajoute ; pour celles du parc, US$100 par groupe de 10 personnes maximum, premier créneau uniquement.'},
+  pt:{otro:'Estou ou estarei em outro lugar',otroT:'Você está ou estará em outro lugar?',otroP:'Escreva para nós no WhatsApp. Combinamos sua busca e explicamos como fazer a reserva.',otroM:'Olá, Beditours. Estou ou estarei em outro lugar e quero combinar a busca e minha reserva.',exc:'Passeio: ',vuelve:'Escolher uma das regiões',propia:'Você também pode ir por conta própria',propiaP:'Estes não têm busca em #. Você vai até o ponto de encontro e reserva do mesmo jeito.',insignia:'Você vai por conta própria',ciudad:'Encontro em Los Tres Ojos, 10:20',ciudadT:'Este passeio acontece em Santo Domingo: você encontra o grupo em Los Tres Ojos, às 10:20.',seis:'Com busca: mínimo de 6 pessoas',parque:'De #: só no primeiro horário, com US$@ de transporte por grupo de até 10 pessoas.',taxi:'Em alguns, soma-se o táxi ou transporte; nos do parque, US$100 por grupo de até 10 pessoas e só no primeiro horário.'},
+  it:{otro:'Sono o sarò in un altro posto',otroT:'Sei o sarai in un altro posto?',otroP:'Scrivici su WhatsApp. Organizziamo il prelievo e ti spieghiamo come prenotare.',otroM:'Ciao Beditours. Sono o sarò in un altro posto e vorrei organizzare il prelievo e la prenotazione.',exc:'Escursione: ',vuelve:'Scegliere una delle zone',propia:'Puoi anche arrivare per conto tuo',propiaP:'Per queste non c’è il prelievo a #. Arrivi tu al punto di incontro e prenoti allo stesso modo.',insignia:'Arrivi per conto tuo',ciudad:'Ti unisci a Los Tres Ojos, ore 10:20',ciudadT:'Questa escursione si svolge a Santo Domingo: ti unisci al gruppo a Los Tres Ojos alle 10:20.',seis:'Con prelievo: minimo 6 persone',parque:'Da #: solo nel primo turno, con US$@ di trasporto per ogni gruppo fino a 10 persone.',taxi:'In alcune si aggiunge il taxi o il trasporto; in quelle del parco, US$100 per ogni gruppo fino a 10 persone e solo nel primo turno.'},
+  de:{otro:'Ich bin oder werde woanders sein',otroT:'Sind Sie oder werden Sie woanders sein?',otroP:'Schreiben Sie uns per WhatsApp. Wir vereinbaren Ihre Abholung und erklären, wie Sie buchen.',otroM:'Hallo Beditours. Ich bin oder werde woanders sein und möchte die Abholung und meine Buchung klären.',exc:'Ausflug: ',vuelve:'Eine der Gegenden wählen',propia:'Sie können auch selbst anreisen',propiaP:'Für diese gibt es keine Abholung in #. Sie kommen selbst zum Treffpunkt und buchen genauso.',insignia:'Sie reisen selbst an',ciudad:'Treffpunkt Los Tres Ojos, 10:20 Uhr',ciudadT:'Dieser Ausflug findet in Santo Domingo statt: Sie treffen die Gruppe um 10:20 Uhr bei Los Tres Ojos.',seis:'Mit Abholung: mindestens 6 Personen',parque:'Ab #: nur in der ersten Zeit, mit US$@ Transport je Gruppe bis 10 Personen.',taxi:'Bei einigen kommt das Taxi oder der Transport hinzu; bei denen im Park US$100 je Gruppe bis 10 Personen und nur in der ersten Zeit.'}
+ }[lang];
  const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
  const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e};
  const button=(cls,text,fn)=>{const b=make('button',cls,text);b.type='button';b.addEventListener('click',fn);return b};
@@ -34,13 +43,14 @@
   $$('h2[data-t]').forEach(h=>{const u=h.nextElementSibling?.matches('ul')?h.nextElementSibling:$('ul',h.closest('section')||h.parentElement);if(u&&!u.dataset.t&&(h.compareDocumentPosition(u)&4))u.dataset.t=h.dataset.t});
  }
 
+ const PARQUE=/\/(bavaro-adventure-park|buggy-vip|polaris|zip-line|paseo-a-caballo|sacred-river|catamaran-privado)-punta-cana(\.html)?$/;
  function salidasDe(card){
   const all=$$('a[href]',card).map(a=>({href:a.getAttribute('href'),price:$('b',a)?.textContent}));
   const at=s=>all.find(a=>a.href.includes(s));
   const boat=/\/(lancha|barco)-privad/.test(all[0].href),dolphin=all.some(a=>/\/delfines-punta-cana/.test(a.href)),main=dolphin?at('delfines-punta-cana'):all[0];
   const go={pc:main};
-  // Desde Miches solo se recoge para las actividades de día de Bávaro Adventure Park.
-  if(/\/(bavaro-adventure-park|buggy-vip|polaris|zip-line|paseo-a-caballo|sacred-river|catamaran-privado)-punta-cana(\.html)?$/.test(main.href))go.mi=main;
+  // Desde Miches y Bayahíbe se recoge para las actividades de día de Bávaro Adventure Park (suplemento y primer turno).
+  if(PARQUE.test(main.href))go.mi=go.bay=main;
   if(at('desde-bayahibe'))go.bay=at('desde-bayahibe');
   if(at('desde-santo-domingo'))go.sd=at('desde-santo-domingo');
   if(boat)go.bay=go.sd=go.mi=main;
@@ -50,6 +60,48 @@
  // La opción «otro lugar» se quitó (propietario, 30/12/2026): quien la tenga guardada vuelve a elegir zona.
  try{for(const a of [localStorage,sessionStorage])if(a.getItem('d-lugar')==='otro')a.removeItem('d-lugar')}catch{}
  const figs={pc:'palmera',bay:'faro',sd:'monumento',mi:'columpio'},zonas={pc:'Punta Cana',bay:'Bayahíbe',sd:'Santo Domingo',mi:'Miches'};
+ // La zona vale 30 días: el cliente pudo cambiar de hotel o volver en otro viaje.
+ const MES=2592e6,guardaZona=k=>{try{localStorage.setItem('d-lugar',k);localStorage.setItem('d-lugar-t',Date.now())}catch{}};
+ try{if(localStorage.getItem('d-lugar')){const t=Number(localStorage.getItem('d-lugar-t'));if(!t)localStorage.setItem('d-lugar-t',Date.now());else if(Date.now()-t>MES){localStorage.removeItem('d-lugar');localStorage.removeItem('d-lugar-t');sessionStorage.removeItem('d-modo')}}}catch{}
+ // «Estoy o estaré en otro lugar»: no guarda zona ni reserva; enseña el botón de WhatsApp para coordinarlo.
+ function otroLugar(row,name){
+  const box=make('div','d-otro-caja'),a=make('a','d-wa',W.escribir),b=button('d-otro',V.otro,()=>{box.hidden=!box.hidden;b.setAttribute('aria-expanded',!box.hidden);if(!box.hidden)box.scrollIntoView({block:'nearest',behavior:'smooth'})});
+  b.setAttribute('aria-expanded','false');a.href='https://wa.me/18299772410?text='+encodeURIComponent(V.otroM+(name?' '+V.exc+name+'.':''));a.target='_blank';a.rel='noopener noreferrer';
+  box.hidden=true;box.setAttribute('role','status');box.append(make('strong','',V.otroT),make('p','',V.otroP),a);row.after(b,box);
+ }
+ // Al cambiar de zona la página se vuelve a abrir: lo escrito pasa en esta pestaña y se borra al leerlo.
+ const DATOS='d-datos',ruta=h=>new URL(h,location.href).pathname.replace(/\.html$/,''),campo=e=>e.id||e.name;
+ const escritos=()=>$$('.d-res :is(input,select,textarea)').filter(e=>campo(e)&&e.id!=='origin'&&e.name!=='website'&&!/^(button|submit|hidden|file)$/.test(e.type)&&!/^(transport|bf-)/.test(e.name));
+ const masDe=b=>Number((b.parentElement.textContent.match(/\d+/)||[])[0])||0;
+ function guardaDatos(to){
+  const d={at:Date.now(),to:ruta(to),de:location.pathname.replace(/\.html$/,''),v:{},r:{},n:{}};
+  escritos().forEach(e=>{if(e.type==='radio'){if(e.checked)d.r[e.name]=e.value}else if(e.type==='checkbox'){if(e.checked)d.v[campo(e)]=true}else if(e.value)d.v[campo(e)]=e.type==='tel'?window.beditoursPhone?.()||e.value:e.value});
+  $$('.d-res .qty-btn[data-delta="1"]').forEach((b,i)=>{d.n[b.dataset.group||b.dataset.vehicle||i]=masDe(b)});
+  d.fuera=!!window.beditoursOutside?.();
+  try{sessionStorage.setItem(DATOS,JSON.stringify(d))}catch{}
+ }
+ function traeDatos(){
+  let d=null;try{d=JSON.parse(sessionStorage.getItem(DATOS));sessionStorage.removeItem(DATOS)}catch{}
+  if(!d||d.to!==location.pathname.replace(/\.html$/,'')||Date.now()-d.at>600000)return;
+  const avisa=(e,...t)=>t.forEach(x=>e.dispatchEvent(new Event(x,{bubbles:true})));
+  $$('.d-res .qty-btn[data-delta="1"]').forEach((b,i)=>{const k=b.dataset.group||b.dataset.vehicle||i,want=d.n[k];if(want===undefined)return;const less=$('[data-delta="-1"]',b.parentElement);for(let j=0;j<120&&masDe(b)!==want;j++){const was=masDe(b);(was<want?b:less)?.click();if(masDe(b)===was)break}});
+  const pon=()=>escritos().forEach(e=>{
+   if(e.type==='radio'){if(d.r[e.name]===e.value&&!e.checked&&!e.disabled){e.checked=true;avisa(e,'change')}return}
+   const v=d.v[campo(e)];if(v===undefined||e.type!=='checkbox'&&e.value===v)return;
+   if(e.type==='checkbox'){if(!e.checked)e.click();return}
+   e.value=v;avisa(e,'input','change');
+  });
+  const hotel=$('#bt-pickup')||$('#customer-pickup')||$('#hotel');
+  const sigue=()=>{
+   if(d.fuera)window.beditoursOutside?.(true);pon();
+   // El hotel de la otra zona ya no sirve aquí.
+   if(hotel&&d.de!==d.to&&(window.btZoneBlock?.()||window.beditoursElsewhere?.(hotel.value))){hotel.value='';window.beditoursOutside?.(false);avisa(hotel,'input','change')}
+   // Tarjeta y PayPal se activan cuando carga el pago.
+   setTimeout(()=>{if(d.r.payment_method){const r=$('.d-res input[name=payment_method][value="'+d.r.payment_method+'"]');if(r&&!r.disabled&&!$('.d-res input[name=payment_method]:checked')){r.checked=true;avisa(r,'change')}}},2500);
+  };
+  let hecho=false;const una=()=>{if(!hecho){hecho=true;sigue()}};
+  if(!hotel||window.beditoursHotelZone?.('Sunscape Dominicus'))una();else{addEventListener('bt-hoteles',una,{once:true});setTimeout(una,2500)}
+ }
  // Solo en la web de pruebas: «?nuevo» olvida la zona para verla como un cliente que entra por primera vez.
  if(location.hostname.startsWith('beditours-pruebas.')&&new URLSearchParams(location.search).has('nuevo'))try{localStorage.removeItem('d-lugar');sessionStorage.removeItem('d-lugar')}catch{}
 
@@ -60,7 +112,7 @@
   const panel=make('section','d-lugar'),row=make('div','d-lugares'),say=make('p');say.setAttribute('role','status');
   const page=h=>new URL(h,location.href).pathname.replace(/\.html$/,''),home=(lang==='es'?'':'/'+lang)+'/';
   const pick=async k=>{
-   try{localStorage.setItem('d-lugar',k)}catch{}
+   guardaZona(k);
    let to=null;
    try{
     const doc=new DOMParser().parseFromString(await (await fetch(home)).text(),'text/html');
@@ -69,11 +121,11 @@
     if(card){const g=salidasDe(card).go;to=(g[k]||g.pc)?.href}
    }catch{}
    // Desde la reserva, la página vuelve a abrirse con la reserva abierta.
-   const u=new URL(to||location.href,location.href);if(enReserva)u.hash='reservar';
+   const u=new URL(to||location.href,location.href);if(enReserva){u.hash='reservar';guardaDatos(u.href)}
    if(page(u.href)!==page(location.href))location.href=u.href;else{if(enReserva)history.replaceState(null,'',u.href);location.reload()}
   };
   Object.entries(zonas).forEach(([k,n])=>{const b=button('',n,()=>pick(k));b.prepend(figure(figs[k]));row.append(b)});
-  panel.append(make('h2','',W.donde),make('p','d-empieza',W.empieza),row,say);
+  panel.append(make('h2','',W.donde),make('p','d-empieza',W.empieza),row,say);otroLugar(row,clean($('h1',main)));
   const at=!enReserva&&($('.bt-top-review',main)||$('h1',main)?.nextElementSibling);
   if(at)at.before(panel);else main.prepend(panel);
   return panel;
@@ -85,11 +137,14 @@
   let k=null;try{k=localStorage.getItem('d-lugar')||sessionStorage.getItem('d-lugar')}catch{}
   if(!k)return null;
   // Con zona elegida y recogida: una línea pequeña para poder corregirla.
-  const cambiar=()=>{try{localStorage.removeItem('d-lugar');sessionStorage.removeItem('d-lugar');sessionStorage.removeItem('d-modo')}catch{}if(!$('.d-res:not([hidden])',document))location.reload();else{history.replaceState(null,'','#reservar');location.reload()}};
+  const cambiar=()=>{if($('.d-res:not([hidden])',document))guardaDatos(location.href);try{localStorage.removeItem('d-lugar');sessionStorage.removeItem('d-lugar');sessionStorage.removeItem('d-modo')}catch{}if(!$('.d-res:not([hidden])',document))location.reload();else{history.replaceState(null,'','#reservar');location.reload()}};
   const linea=()=>{const L={es:['Te hospedas en','Cambiar'],en:['You are staying in','Change'],fr:['Vous logez à','Changer'],pt:['Você se hospeda em','Mudar'],it:['Alloggi a','Cambia'],de:['Ihre Unterkunft','Ändern']}[lang];
    const nueva=()=>{const p=make('p','d-mizona');p.dataset.ok='1';p.append(make('span','',L[0]+': '+(zonas[k])+' · '),button('',L[1],cambiar));return p};
    const top=nueva(),at=$('.bt-top-review',main)||$('h1',main)?.nextElementSibling;if(at)at.before(top);else main.prepend(top);
-   const inside=nueva();body.prepend(inside);return inside};
+   const inside=nueva();body.prepend(inside);
+   // Parque desde Bayahíbe o Miches: el suplemento y el turno se dicen antes de elegir.
+   if((k==='bay'||k==='mi')&&PARQUE.test(location.pathname)){const t=V.parque.replace('#',zonas[k]).replace('@',k==='bay'?100:180);top.after(make('p','d-mizona d-parque',t));inside.append(make('small','d-parque-r',t))}
+   return inside};
   if(!zonas[k])return linea();
   const T={es:['En # no tenemos recogida para esta excursión.','Cambiar mi zona'],en:['We have no pick-up in # for this excursion.','Change my area'],fr:['Nous n’avons pas de prise en charge à # pour cette excursion.','Changer ma zone'],pt:['Não temos busca em # para este passeio.','Mudar minha região'],it:['Per questa escursione non abbiamo il prelievo a #.','Cambiare zona'],de:['Für diesen Ausflug gibt es keine Abholung in #.','Gegend ändern']}[lang];
   const page=h=>new URL(h,location.href).pathname.replace(/\.html$/,''),home=(lang==='es'?'':'/'+lang)+'/';
@@ -102,7 +157,7 @@
   // Las otras salidas de esta misma excursión. Si el cliente toca una, esa pasa a ser su zona.
   document.addEventListener('click',e=>{const h=e.target.closest?.('a[href]')?.getAttribute('href');if(!h)return;
    const v=['pc','bay','sd'].find(z=>go[z]&&page(go[z].href)===page(h)&&page(h)!==page(location.href));
-   if(v)try{localStorage.setItem('d-lugar',v);sessionStorage.removeItem('d-modo')}catch{}},true);
+   if(v){guardaZona(v);try{sessionStorage.removeItem('d-modo')}catch{}}},true);
   // Entró directo a otra salida (un enlace, un anuncio): se le lleva a la de su zona.
   // Solo entre salidas de la misma excursión: un programa de delfines no es otra salida.
   if(go[k]&&Object.values(go).some(g=>page(g.href)===page(location.href))&&page(go[k].href)!==page(location.href)){const u=new URL(go[k].href,location.href);u.search=location.search;u.hash=location.hash;location.replace(u.href);return null}
@@ -123,7 +178,7 @@
    if(radio('own'))add('own',W.voySolo,()=>choose('own'));
    const see=make('a','',W.verSi+zonas[k]);see.href=home;
    const change=button('d-cambia',T[1],cambiar);
-   p.append(make('h2','',T[0].replace('#',zonas[k])));const ya=make('p','d-elegido-l');ya.append(make('span','d-elegido-t'),button('',{es:'Cambiar',en:'Change',fr:'Changer',pt:'Mudar',it:'Cambia',de:'Ändern'}[lang],otraVez));
+   p.append(make('h2','',k==='sd'&&/\/santo-domingo(-desde-bayahibe)?(\.html)?$/.test(location.pathname)?V.ciudadT:T[0].replace('#',zonas[k])));const ya=make('p','d-elegido-l');ya.append(make('span','d-elegido-t'),button('',{es:'Cambiar',en:'Change',fr:'Changer',pt:'Mudar',it:'Cambia',de:'Ändern'}[lang],otraVez));
    p.append(opts,see,change,ya);panels.push(p);return p;
   };
   const top=build(),at=$('.bt-top-review',main)||$('h1',main)?.nextElementSibling;
@@ -141,16 +196,16 @@
   const data=cards.map(card=>{
    const {go}=salidasDe(card);
    const price=$('.tour-price strong',card),link=make('a','d-card-link',W.ver);
-   const foot=make('div','d-card-pie');foot.append($('.tour-price',card),link);$('.info',card).append(foot);$('.sal-card',card)?.prepend(figure('calendario'));
-   return {card,go,price,base:price?.textContent,link,cat:card.dataset.category};
+   const nota=make('p','d-nota-zona');nota.hidden=true;$('.info',card).append(nota);const foot=make('div','d-card-pie');foot.append($('.tour-price',card),link);$('.info',card).append(foot);$('.sal-card',card)?.prepend(figure('calendario'));
+   return {card,go,nota,price,base:price?.textContent,link,cat:card.dataset.category};
   });
   let place='pc',cat='Todas',chosen=false;
   // La zona elegida se recuerda: la próxima visita entra directo.
   try{const s=localStorage.getItem('d-lugar')||sessionStorage.getItem('d-lugar');if(names[s]){place=s;chosen=true}}catch{}
-  const pick=k=>{place=k;chosen=true;try{localStorage.setItem('d-lugar',k)}catch{}draw()};
+  const pick=k=>{place=k;chosen=true;guardaZona(k);draw()};
   const panel=make('section','d-lugar'),h=make('h2','',W.donde),row=make('div','d-lugares'),tip=make('p');
   const places=Object.entries(names).map(([k,n])=>{const b=button('',n,()=>pick(k));b.dataset.k=k;b.prepend(figure(figs[k]));row.append(b);return b});
-  panel.append(h,make('p','d-empieza',W.empieza),row,tip);
+  panel.append(h,make('p','d-empieza',W.empieza),row,tip);otroLugar(row);
   const review=$('.bt-top-review');(review||box).before(panel);
   $('h2',box).textContent=W.que;
   filters.forEach(b=>{
@@ -160,6 +215,8 @@
   });
   const count=make('h3','d-cuenta');grid.before(count);
   const miLink=make('a','d-miches');miLink.hidden=true;miLink.href=(g=>(g==='es'?'':'/'+g)+'/excursiones-desde-miches')(document.documentElement.lang.slice(0,2));miLink.append(figure('columpio'),make('span','',W.verMiches));grid.after(miLink);
+  // Debajo de las de su zona, las que puede hacer llegando por su cuenta.
+  const propia=make('section','d-propia'),propiaP=make('p'),grid2=make('div','grid');propia.append(make('h3','d-cuenta',V.propia),propiaP,grid2);propia.hidden=true;miLink.after(propia);
   const easy=make('section','d-facil');easy.append(make('h2','',W.facil));
   const ol=make('ol');[[W.p1,'calendario'],[W.p2,'cartera'],[W.p3,'celular']].forEach(([t,f])=>{const li=make('li');li.append(figure(f),make('span','',t));ol.append(li)});easy.append(ol,make('p','',W.nota));
   box.after(easy);
@@ -167,36 +224,42 @@
   function ask(d){
    const q=make('dialog','d-pregunta'),t=make('h2','',W.sales),opts=make('div','d-lugares'),x=button('d-mas',W.cierra,()=>q.close());
    // Si la excursión no recoge en su zona: ver las que sí, o elegir otra.
-   const otra=button('d-mas',W.otra,()=>{t.textContent=W.sales;opts.hidden=false;x.textContent=W.cierra;otra.hidden=true});otra.hidden=true;
+   const otra=button('d-mas',W.otra,()=>{t.textContent=W.sales;opts.hidden=false;x.textContent=W.cierra;otra.hidden=sola.hidden=true}),sola=button('d-mas',W.voySolo,()=>{q.close();d.link.click()});otra.hidden=sola.hidden=true;
    q.setAttribute('aria-label',W.sales);
    function answer(k){
     pick(k);
     if(d.go[k]){q.close();d.link.click();return}
-    opts.hidden=true;otra.hidden=false;
+    opts.hidden=true;otra.hidden=sola.hidden=false;q.classList.add('d-sin');
     t.textContent=W.noSale+names[k]+'.';x.textContent=W.verSi+names[k];
    }
    Object.entries(names).forEach(([k,n])=>{const b=button('',n,()=>answer(k));b.prepend(figure(figs[k]));opts.append(b)});
-   q.append(t,opts,x,otra);q.addEventListener('click',e=>{if(e.target===q)q.close()});q.addEventListener('close',()=>q.remove());
+   q.append(t,opts,sola,x,otra);otroLugar(opts,clean($('h3,h2',d.card)));q.addEventListener('click',e=>{if(e.target===q)q.close()});q.addEventListener('close',()=>q.remove());
    document.body.append(q);q.showModal();
   }
   box.addEventListener('click',e=>{
-   const d=data.find(x=>x.card.contains(e.target));if(!d||chosen)return;
+   const d=data.find(x=>x.card.contains(e.target));if(!d)return;
+   // Por su cuenta: la ficha ya abre con esa opción marcada.
+   if(chosen){if(!d.go[place]&&e.target.closest('a[href]'))try{sessionStorage.setItem('d-modo',ruta(d.go.pc.href)+' own')}catch{}return}
    e.preventDefault();e.stopPropagation();ask(d);
   },true);
   function draw(){
    root.classList.toggle('d-sin-lugar',!chosen);
    places.forEach(b=>b.setAttribute('aria-pressed',chosen&&b.dataset.k===place));
    filters.forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===cat));
-   // Solo se ven las categorías que tienen excursiones desde ese lugar.
-   filters.forEach(b=>{b.hidden=b.dataset.filter!=='Todas'&&!data.some(d=>d.go[place]&&d.cat===b.dataset.filter)});
-   tip.textContent=!chosen?W.pideZona:place==='mi'?W.miches:W.aviso+(place==='bay'?' '+W.taxi:'');
+   // Solo se ven las categorías que tienen excursiones.
+   filters.forEach(b=>{b.hidden=b.dataset.filter!=='Todas'&&!data.some(d=>d.cat===b.dataset.filter)});
+   tip.textContent=!chosen?W.pideZona:place==='mi'?W.miches:W.aviso+(place==='bay'?' '+V.taxi:'');
    miLink.hidden=place!=='mi';
    const list=data.filter(d=>d.go[place]&&(cat==='Todas'||d.cat===cat));
-   data.forEach(d=>{d.card.hidden=!list.includes(d)});
+   const solas=chosen?data.filter(d=>!d.go[place]&&(cat==='Todas'||d.cat===cat)):[];
+   data.forEach(d=>{const sola=solas.includes(d),en=sola?grid2:grid,ciudad=sola&&place==='sd'&&/\/santo-domingo(\.html)?$/.test(d.go.pc.href);en.append(d.card);d.card.hidden=!sola&&!list.includes(d);
+    d.nota.textContent=ciudad?V.ciudad:sola?V.insignia:place==='sd'&&chosen&&/-desde-santo-domingo/.test(d.go.sd?.href||'')?V.seis:'';d.nota.hidden=!d.nota.textContent;
+    if(sola){d.link.href=d.go.pc.href;if(d.price)d.price.textContent=d.base}});
+   propia.hidden=!solas.length;propiaP.textContent=V.propiaP.replace('#',names[place]);
    list.forEach(d=>{const t=d.go[place];d.link.href=t.href;if(d.price)d.price.textContent=/US\$/.test(t.price||'')&&d.card.querySelector('.salidas')&&(t!==d.go.pc||!d.card.dataset.bay)?t.price:d.base});
    count.hidden=!chosen;count.textContent=W.desde+' '+names[place]+' · '+list.length;
-   // En una categoría sin salidas desde ese lugar, se vuelve a «Todas».
-   if(!list.length&&cat!=='Todas'){cat='Todas';draw()}
+   // En una categoría sin salidas desde ese lugar solo quedan las de llegar por su cuenta.
+   count.hidden=!chosen||!list.length;
   }
   draw();
  }
@@ -580,7 +643,7 @@
  if($('.tour',main)&&$('.filters',main)){home();document.readyState==='complete'?reviews():addEventListener('DOMContentLoaded',reviews)}
  else{
   const controls=$('#saona')||$('#reserva');
-  if(controls&&main){tour(main,controls);preguntaZona(main)}else{root.classList.add('d-guia');const a=$(':scope>article',main);if(a)article(a)}
+  if(controls&&main){tour(main,controls);preguntaZona(main);if(document.readyState==='complete')setTimeout(traeDatos);else addEventListener('load',()=>setTimeout(traeDatos))}else{root.classList.add('d-guia');const a=$(':scope>article',main);if(a)article(a)}
  }
  common();water();
  // La página siguiente empieza a bajar cuando el dedo o el ratón se acerca al enlace: abre casi al instante.
