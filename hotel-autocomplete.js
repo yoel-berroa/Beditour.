@@ -45,6 +45,16 @@
   de: ['Mein Hotel steht nicht auf der Liste oder es ist eine Adresse', 'Hotel suchen', 'Name der Unterkunft oder vollständige Adresse', 'Geben Sie oben den Namen der Unterkunft oder die vollständige Adresse ein. Die Abholung wird noch vereinbart: Preis für den Transfer, falls einer anfällt, und Uhrzeit schicken wir per WhatsApp. Bis dahin zahlen Sie nichts.', 'Geben Sie oben den Namen der Unterkunft oder die vollständige Adresse ein. Wir vereinbaren die Abholung per WhatsApp; dafür kann ein Aufpreis anfallen.', 'Zurück zur Hotelliste', 'Wählen Sie Ihr Hotel aus der Liste. Falls es fehlt, tippen Sie auf „Mein Hotel steht nicht auf der Liste oder es ist eine Adresse“.']
  };
  const w = W[document.documentElement.lang] || W.es;
+ // Bávaro Adventure Park: solo hay recogida en los hoteles de la hoja del parque. Cualquier otro llega por su cuenta (propietario, 1/1/2027).
+ // [opción, aviso, título de los horarios, botón, error, volver]
+ const park = /^adventure-park/.test(byId('bt-panel')?.dataset.tour || '') && ({
+  es: ['Mi hotel no está en la lista', 'Tu hotel no está en la lista de recogidas del parque. La única opción es ir por tu cuenta al parque.', 'Horario para quien va directo al parque:', 'Ir por mi cuenta al parque', 'Elige tu hotel de la lista. Si no aparece, la única opción es ir por tu cuenta al parque.', 'Elegir un hotel de la lista'],
+  en: ['My hotel is not on the list', 'Your hotel is not on the park’s pick-up list. The only option is to get to the park on your own.', 'Times if you go straight to the park:', 'Get to the park on my own', 'Choose your hotel from the list. If it is not there, the only option is to get to the park on your own.', 'Choose a hotel from the list'],
+  fr: ['Mon hôtel n’est pas dans la liste', 'Votre hôtel n’est pas dans la liste des prises en charge du parc. La seule option est de venir au parc par vos propres moyens.', 'Horaires si vous venez directement au parc :', 'Venir au parc par mes propres moyens', 'Choisissez votre hôtel dans la liste. S’il n’y figure pas, la seule option est de venir au parc par vos propres moyens.', 'Choisir un hôtel de la liste'],
+  pt: ['Meu hotel não está na lista', 'Seu hotel não está na lista de buscas do parque. A única opção é ir ao parque por conta própria.', 'Horários para quem vai direto ao parque:', 'Ir ao parque por conta própria', 'Escolha seu hotel na lista. Se não aparecer, a única opção é ir ao parque por conta própria.', 'Escolher um hotel da lista'],
+  it: ['Il mio hotel non è nella lista', 'Il tuo hotel non è nella lista dei prelievi del parco. L’unica opzione è arrivare al parco per conto tuo.', 'Orari per chi va direttamente al parco:', 'Arrivo al parco per conto mio', 'Scegli il tuo hotel dalla lista. Se non c’è, l’unica opzione è arrivare al parco per conto tuo.', 'Scegli un hotel dalla lista'],
+  de: ['Mein Hotel steht nicht auf der Liste', 'Ihr Hotel steht nicht auf der Abholliste des Parks. Die einzige Möglichkeit ist, selbst zum Park zu kommen.', 'Zeiten, wenn Sie direkt zum Park kommen:', 'Ich komme selbst zum Park', 'Wählen Sie Ihr Hotel aus der Liste. Steht es nicht darauf, ist die einzige Möglichkeit, selbst zum Park zu kommen.', 'Hotel aus der Liste wählen']
+ })[document.documentElement.lang];
  const far = {
   es: 'Ese lugar queda fuera de la ciudad de Santo Domingo. La recogida queda por coordinar: te damos por WhatsApp el precio del traslado, si lo hay, y la hora. No pagas nada hasta entonces.',
   en: 'That place is outside the city of Santo Domingo. Your pickup will be arranged: we send you the transfer price, if any, and the time on WhatsApp. You pay nothing until then.',
@@ -90,13 +100,14 @@
  const TOWNS = 'puerto plata|sosua|cabarete|luperon|punta rucia|las terrenas|las galeras|samana|sanchez ramirez|nagua|rio san juan|santiago|la vega|jarabacoa|constanza|bonao|moca|monte cristi|montecristi|dajabon|el seibo|hato mayor|sabana de la mar|higuey|barahona|pedernales|azua|bani|ocoa|san cristobal|haina|palenque|najayo|juan dolio|guayacanes|boca chica|san pedro|monte plata|bayaguana|cotui|san francisco de macoris|san juan de la maguana|neiba|jimani|miches';
  const inTown = new RegExp('\\b(' + TOWNS + ')\\b'), inCapital = new RegExp('santo domingo|zona colonial|distrito nacional|piantini|naco|gazcue|malecon|bella vista|\\b(calle|c|av|ave|avenida|esquina|esq|ensanche|ens|sector|urbanizacion|urb|residencial|res|plaza|autopista|torre)( \\w+)? (' + TOWNS + ')\\b');
  const outCity = v => { const q = clean(v || ''); return anywhere() && !own() && !window.beditoursHotel(v) && inTown.test(q) && !inCapital.test(q); };
- window.beditoursFree = () => !own() && !window.beditoursHotel(input0.value) && !!clean(input0.value) &&
+ window.beditoursFree = () => !park && !own() && !window.beditoursHotel(input0.value) && !!clean(input0.value) &&
   // City tour con dirección en la capital: no hay traslado que coordinar.
   !(/\/santo-domingo(-desde-bayahibe)?(\.html)?$/.test(location.pathname) && window.beditoursElsewhere(input0.value) === 'Santo Domingo') &&
   (away() || outCity(input0.value) || chosen && !anywhere() && !window.btMeeting?.());
  // Por qué no se puede enviar con lo escrito; '' si vale.
  window.beditoursHotelError = () => {
   if (own() || !clean(input0.value) || !Object.keys(routes).length) return '';
+  if (park) return window.beditoursHotel(input0.value) ? '' : park[4];
   const zone = window.btZoneBlock?.();
   if (zone) return zone;
   return window.beditoursHotel(input0.value) || window.beditoursFree() || anywhere() || window.btMeeting?.() || window.btZoneKnown?.() ? '' : w[6];
@@ -159,6 +170,7 @@
    const all = names();
    const exact = q && all.find(h => [h, ...(routes[h].aliases || [])].some(a => clean(a) === q));
    const here = anywhere();
+   if (park && chosen && document.activeElement === input && q) chosen = false;
    if (exact || chosen || own() || here && q && inCity(q)) { hide(); return; }
    // Sin escribir nada sale la lista entera, por orden; al escribir, solo lo que coincide.
    const town = here ? Object.keys(city).filter(h => { const hay = clean(h + ' ' + (city[h].aliases || []).join(' ')); return q.split(' ').every(k => hay.includes(k)); }) : [];
@@ -182,7 +194,7 @@
    }
    if (other) {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'bt-hotel-opt bt-hotel-no'; b.setAttribute('role', 'option'); b.textContent = w[0];
+    b.type = 'button'; b.className = 'bt-hotel-opt bt-hotel-no'; b.setAttribute('role', 'option'); b.textContent = park ? park[0] : w[0];
     b.addEventListener('mousedown', e => { e.preventDefault(); outside(true); });
     list.append(b); opts.push(b);
    }
@@ -192,14 +204,24 @@
   const help = document.createElement('div'), say = document.createElement('span'), change = document.createElement('button');
   help.className = 'bt-hotel-help'; help.hidden = true; help.setAttribute('role', 'status'); change.type = 'button';
   help.append(say, change); (input.closest('label') || wrap).after(help);
+  // Parque: el aviso enseña las horas de llegada y un botón que deja puesto «voy por mi cuenta».
+  const solo = document.createElement('button'), hours = document.createElement('span');
+  if (park) {
+   hours.style.cssText = 'display:block;margin-top:8px;white-space:pre-line;font-weight:600';
+   solo.type = 'button'; solo.className = 'bt-hotel-solo'; solo.textContent = park[3];
+   solo.style.cssText = 'width:100%;min-height:48px;margin-top:10px;padding:10px 14px;border-radius:12px;background:#075c57;color:#fff;text-align:center;text-decoration:none';
+   solo.addEventListener('click', () => { chosen = false; (document.querySelector('.bf-how input[value="own"]') || document.querySelector('input[name="transport"][value="own"]'))?.click(); setTimeout(check); });
+   say.after(hours, solo);
+  }
+  const arrivals = () => Array.from({ length: 4 }, (_, i) => i + 1).filter(n => /noche/.test(byId('bt-panel').dataset.tour) ? n === 4 : n < 4 && n <= (window.btMaxShift?.() || 3)).map(n => window.btParkOwn?.[n]).filter(Boolean);
   function outside(on) {
    chosen = on; hide();
-   if (!on) input.value = '';
+   if (!on || park) input.value = '';
    input.dispatchEvent(new Event('input', { bubbles: true }));
    input.dispatchEvent(new Event('change', { bubbles: true }));
    input.focus();
   }
-  change.addEventListener('click', () => outside(!chosen));
+  change.addEventListener('click', () => outside(park ? false : !chosen));
   let error = '', flipped = false;
   function check() {
    const origin = byId('origin'), known = window.beditoursHotel(input.value);
@@ -212,6 +234,16 @@
    if (now) input.setCustomValidity(now);
    else if (error && input.validationMessage === error) input.setCustomValidity('');
    error = now;
+   if (park) {
+    input.placeholder = w[1];
+    const typed = !!clean(input.value) && !known;
+    help.hidden = own() || !(chosen && !clean(input.value) || typed && document.activeElement !== input);
+    if (help.hidden) return;
+    const llega = { es: 'Llega a las {h} · empieza a las {s}', en: 'Arrive at {h} · starts at {s}', fr: 'Arrivée à {h} · début à {s}', pt: 'Chegue às {h} · começa às {s}', it: 'Arriva alle {h} · inizia alle {s}', de: 'Ankunft um {h} · Beginn um {s}' }[document.documentElement.lang];
+    say.textContent = park[1]; change.textContent = park[5];
+    hours.textContent = park[2] + '\n' + arrivals().map(([h, s]) => llega.replace('{h}', h.replace(' ', '\u00a0')).replace('{s}', s.replace(' ', '\u00a0'))).join('\n');
+    return;
+   }
    input.placeholder = anywhere() ? plain : chosen || away() ? w[2] : w[1];
    const free = chosen && !known && !anywhere() && !away() && !window.btMeeting?.(), missing = now === w[6] && document.activeElement !== input;
    const out = outCity(input.value);

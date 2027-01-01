@@ -1,6 +1,7 @@
 """Hoteles que se reconocen al reservar. Uso: python3 scripts/hoteles/agregar.py  (se puede repetir)
 Cruce de Google Maps, Expedia, el mapa de hoteles de Punta Cana Travel Blog y noticias de aperturas (1/1/2027).
-Añade a assets/hoteles.json (general), al parque y a delfines SIN hora: el cliente elige turno y la hora se le da después (propietario).
+Añade a assets/hoteles.json (general) y a delfines SIN hora: el cliente elige turno y la hora se le da después (propietario).
+El parque NO se amplía: solo recoge en los hoteles de su hoja; los demás van por su cuenta (propietario, 1/1/2027).
 Los de la capital van aparte: assets/hoteles-capital.json. También escribe scripts/hoteles/conocidos.sql para los avisos de hotel nuevo.
 Casa de Campo y los hoteles de la ciudad de La Romana quedan fuera a propósito: no tienen taxi fijado; van por coordinar."""
 import json,re,unicodedata
@@ -105,8 +106,6 @@ ALIAS={'Caribe Club Princess':['Caribe Club Princess Beach Resort'],'Princess B�
  'Chic':['Royalton Chic','Royalton CHIC Punta Cana'],'Excellence del Carmen':['Excellence Carmen Punta Cana'],'Ocean Blue':['Ocean Blue & Sand'],'Serenade':['Serenade Punta Cana','Serenade Punta Cana Beach & Spa Resort'],'Whalas Bávaro':['whala!bavaro','Whala Bavaro'],'Urban Whalas':['whala!urban punta cana','Whala Urban'],'Vista Sol':['Vista Sol Punta Cana'],
  'Iberostar Hacienda':['Iberostar Hacienda Dominicus'],'Alma Bayahibe':['HM Alma de Bayahibe','Hotel HM Alma de Bayahibe'],'Viva Beach':['Viva Dominicus Beach by Wyndham'],'Viva Palace':['Viva Dominicus Palace by Wyndham'],'Dreams Dominicus':['Dreams Dominicus La Romana'],'Sunscape Dominicus':['Sunscape Dominicus La Romana'],'Memories':['Grand Memories Punta Cana','Memories Splash Punta Cana'],
  'Secrets Tides':['Secrets Tides Punta Cana'],'Wyndham Alltra':['Wyndham Alltra Punta Cana'],'Breathless':['Breathless Punta Cana'],'Nickelodeon':['Nickelodeon Punta Cana'],'Dreams Macao':['Dreams Macao Beach','Dreams Macao Beach Punta Cana'],'Secrets Royal':['Secrets Royal Beach Punta Cana'],'Dreams Royal':['Dreams Royal Beach Punta Cana'],'Dreams Onyx':['Dreams Onyx Punta Cana'],'Live Aqua':['Live Aqua Punta Cana'],'Punta Cana Princess':['Punta Cana Princess All Suites'],'Presidential Suites':['Presidential Suites Punta Cana'],'Dreams Flora':['Dreams Flora Resort'],'Sunscape Coco':['Sunscape Coco Punta Cana'],'Club Med':['Club Med Punta Cana'],'St. Regis Cap Cana':['The Residences at The St. Regis Cap Cana'],'Margaritaville Cap Cana':['Margaritaville Island Reserve Cap Cana Hammock']}
-# Ya existían en la lista general pero no en la hoja del parque (revisado a mano: los demás están con otro nombre).
-FALTAN_PARQUE=['Radisson Blue','Jewel Palm Beach','Iberostar Grand','Meeting Point Riu','Palladium Royal','Alma Bayahibe','Secrets La Romana','Dreams La Romana','Sunscape Dominicus','Viva Palace','Meliá Zel','St. Regis Cap Cana','Margaritaville Cap Cana','Fishing Lodge Cap Cana','Casa Don Luis Cap Cana','Catalonia Royal La Romana','Palmera Bayahibe','Selectum Hacienda','Fiesta Americana Funeeq','Natura Park','Be Live Punta Cana','Bahía Príncipe Fantasía']
 CAPITAL=[[x.strip() for x in l.split('|')] for l in '''Renaissance Jaragua|Jaragua|Hotel Jaragua|Renaissance Santo Domingo Jaragua
 El Embajador|Embajador|Hotel El Embajador|El Embajador a Royal Hideaway Hotel
 Dominican Fiesta|Dominican Fiesta Hotel|Dominican Fiesta Hotel Santo Domingo
@@ -215,11 +214,8 @@ escribe('assets/hoteles.json',gen)
 # La hoja del parque junta hoteles del mismo complejo: comparten hora.
 for n,ex in {'Bahía Príncipe Leyend / Esmeralda':['Bahía Príncipe Esmeralda','Bahía Príncipe Legend'],'Bahía Príncipe Bávaro / Turquesa':['Bahía Príncipe Bávaro','Bahía Príncipe Turquesa'],'Bahía Príncipe Aquamarine / Ámbar':['Bahía Príncipe Aquamarina','Bahía Príncipe Ámbar']}.items():
  for x in ex:une(par,n,[x,*gen[x].get('aliases',[])])
-k=claves(par)
-for n in FALTAN_PARQUE+[x[0] for x in NUEVOS]:
- a=gen[n].get('aliases',[])
- if n in par or k&{limpio(x) for x in [n,*a]}:continue
- par[n]={'zone':gen[n]['zone'],'aliases':a};k|={limpio(x) for x in [n,*a]}
+# El parque solo recoge en los 96 hoteles de su hoja (propietario, 1/1/2027): aquí no se añade ninguno.
+assert len(par)==96 and all(v.get('turnos') for v in par.values()),'la lista del parque es la de su hoja'
 escribe('assets/parque/hoteles.json',par)
 # Delfines: las horas de la lista son solo la más temprana de la zona, para saber cuándo cierra; «pending» hace que nunca se muestren.
 TURNOS={'Bayahibe':{'B':['08:45']},'Uvero Alto':{'3':['09:00']},'Cabeza de Toro':{'1':['08:35'],'3':['10:35'],'5':['13:10']},'Cap Cana':{'1':['07:55'],'3':['09:55'],'5':['12:25']},'Punta Cana':{'1':['07:55'],'3':['09:55'],'5':['12:25']},

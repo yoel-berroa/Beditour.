@@ -11,14 +11,10 @@ const fare={Bayahibe:100,Miches:180};
 const zone=()=>{
  // Quien va directo al parque no usa transporte: sin suplemento y con todos los turnos, esté o no su hotel en la lista.
  if(window.btTransport?.()==='own')return 'Punta Cana';
- // Sitio fuera de la lista: precio sin transporte; el traslado se fija al coordinar la recogida (el catamarán privado no pasa por ahí).
- if(el('bt-panel').dataset.tour!=='adventure-park-privado'&&window.beditoursFree?.())return 'Punta Cana';
- const v=el('bt-pickup').value,known=window.beditoursHotelZone?.(v);
- if(known)return fare[known]?known:'Punta Cana';
- return /miches|esmeralda/i.test(v.normalize('NFD').replace(/[\u0300-\u036f]/g,''))&&!/leyend|pr[ií]ncipe/i.test(v)?'Miches':/bayah[ií]be|dominicus|la romana|viva (palace|beach)|iberostar hacienda/i.test(v)?'Bayahibe':'Punta Cana';
+ // Solo los hoteles de la hoja del parque tienen recogida; los de Bayahibe y Miches, con su suplemento.
+ const known=window.beditoursHotelZone?.(el('bt-pickup').value);
+ return fare[known]?known:'Punta Cana';
 };
-// Miches o Bayahibe escritos a mano: su suplemento ya es conocido y se cobra como siempre.
-window.btZoneKnown=()=>zone()!=='Punta Cana';
 function calc(){
  const p=chosen().dataset,solo=Number(p.solo),origin=zone(),usd=Number(p.usd);
  const single=solo?riding():0,trip=(fare[origin]||0)*Math.ceil(people/10);
@@ -58,8 +54,6 @@ function photos(){
 }
 // Quien va directo al parque: [llegada, inicio] de cada turno; el 4 es el de noche (propietario, 1/1/2027).
 window.btParkOwn={1:['8:30 AM','9:00 AM'],2:['11:30 AM','12:00 PM'],3:['1:30 PM','2:00 PM'],4:['5:30 PM','6:00 PM']};
-const luego=({"es":"La hora de recogida te la damos por WhatsApp","en":"We will send you the pickup time on WhatsApp","fr":"L’heure de prise en charge vous sera envoyée par WhatsApp","pt":"O horário da busca será enviado pelo WhatsApp","it":"L’orario del prelievo te lo inviamo su WhatsApp","de":"Die Abholzeit schicken wir per WhatsApp"})[document.documentElement.lang];
-const sinHora=()=>{const h=window.beditoursHotel?.(el('bt-pickup').value);return h?!h.turnos:!!window.beditoursOutside?.()||!!window.beditoursFree?.()};
 function shifts(){
  const max=Number(chosen().dataset.turnos),far=zone()!=='Punta Cana',times=window.beditoursHotel?.(el('bt-pickup').value)?.turnos;
  let open=0,exact='';
@@ -72,8 +66,7 @@ function shifts(){
   text.dataset.rango??=text.textContent;
   const t=times?.[n-1],[h,m]=(t||'').split(':');
   const hour=t?(h%12||12)+':'+m+(h<12?' AM':' PM'):'';
-  // Hotel sin hora en la hoja del parque, o fuera de la lista: elige el turno y la hora se le da después (propietario, 1/1/2027).
-  text.textContent=solo?llega.replace('{h}',btParkOwn[n][0]).replace('{s}',btParkOwn[n][1]):t?"Prise en charge à votre hôtel : "+hour:sinHora()?luego:text.dataset.rango;
+  text.textContent=solo?llega.replace('{h}',btParkOwn[n][0]).replace('{s}',btParkOwn[n][1]):t?"Prise en charge à votre hôtel : "+hour:text.dataset.rango;
   if(r.checked)exact=hour;
  });
  // Hotel en la lista del parque: la hora ya se sabe y se dice, igual que en delfines. Si no, se confirma por WhatsApp.
@@ -82,8 +75,8 @@ function shifts(){
  el('pq-turno').textContent=max===4?'':far?"Depuis votre hôtel, prise en charge uniquement au premier créneau.":max===1?"Le catamaran part uniquement au premier créneau.":max===2?"Le Full Access demande plus de temps : premier ou deuxième créneau uniquement.":'';
  const note=el('pq-zona'),trip=(fare[zone()]||0)*Math.ceil(people/10);
  note.hidden=!far;
- note.textContent=!far?'':max===4?"Pas de prise en charge depuis cette zone pour l’expérience nocturne. Écrivez-nous sur WhatsApp.":"Le transport depuis votre zone ajoute "+money(trip)+" pour le groupe.";
- el('bt-pickup').setCustomValidity(open?window.beditoursHotelError?.()||'':"Pas de prise en charge depuis cette zone pour l’expérience nocturne. Écrivez-nous sur WhatsApp.");
+ note.textContent=!far?'':max===4?"Il n’y a pas de prise en charge de nuit depuis votre hôtel. La seule option est de venir au parc par vos propres moyens.":"Le transport depuis votre zone ajoute "+money(trip)+" pour le groupe.";
+ el('bt-pickup').setCustomValidity(open?window.beditoursHotelError?.()||'':"Il n’y a pas de prise en charge de nuit depuis votre hôtel. La seule option est de venir au parc par vos propres moyens.");
 }
 // Cierre de reservas (salidas.js): desde Bayahibe o Miches y en el catamarán privado cierra la noche anterior; el resto, por turno.
 window.btDayBefore=()=>zone()!=='Punta Cana'||el('bt-panel').dataset.tour==='adventure-park-privado';
@@ -96,6 +89,6 @@ for(const type of ['input','change'])el('bt-pickup').addEventListener(type,refre
 // La hora del parque para ese hotel queda en la reserva, para el propietario.
 window.btTransportNote=()=>{
  const n=Number(document.querySelector('input[name="turno"]:checked')?.value),t=window.beditoursHotel?.(el('bt-pickup').value)?.turnos?.[n-1];
- return t?'\nHora de recogida según el parque: '+t:'\nHora de recogida: hotel fuera de la lista del parque, hay que consultarla.';
+ return t?'\nHora de recogida según el parque: '+t:'';
 };
 refresh();

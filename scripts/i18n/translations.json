@@ -19570,6 +19570,13 @@
       "pt": "Primeiro confirmamos a disponibilidade. Um sinal de 40% garante a data. A capacidade da embarcação inclui os bebês. Os 60% restantes são pagos logo antes do embarque.",
       "it": "Prima ti confermiamo la disponibilità. Un acconto del 40% blocca la data. La capienza dell’imbarcazione include i neonati. Il restante 60% si paga subito prima dell’imbarco.",
       "de": "Zuerst bestätigen wir die Verfügbarkeit. Eine Anzahlung von 40 % sichert den Termin. Die Kapazität des Bootes schließt Babys ein. Die restlichen 60 % zahlen Sie direkt vor dem Einsteigen."
+    },
+    "Hotel de recogida": {
+      "en": "Pick-up hotel",
+      "fr": "Hôtel de prise en charge",
+      "pt": "Hotel de busca",
+      "it": "Hotel di prelievo",
+      "de": "Abholhotel"
     }
   },
   "dynamic": {
@@ -22401,13 +22408,6 @@
       "it": "Il Full Access richiede più tempo: solo primo o secondo turno.",
       "de": "Full Access dauert länger: nur erster oder zweiter Turnus."
     },
-    "Desde esa zona no hay recogida para la experiencia de noche. Escríbenos por WhatsApp.": {
-      "en": "There is no pickup from that area for the night experience. Message us on WhatsApp.",
-      "fr": "Pas de prise en charge depuis cette zone pour l’expérience nocturne. Écrivez-nous sur WhatsApp.",
-      "pt": "Dessa região não há transporte para a experiência noturna. Fale conosco pelo WhatsApp.",
-      "it": "Da quella zona non è previsto il prelievo per l’esperienza notturna. Scrivici su WhatsApp.",
-      "de": "Aus dieser Gegend gibt es keine Abholung für das Nachterlebnis. Schreiben Sie uns auf WhatsApp."
-    },
     "El transporte desde tu zona suma ": {
       "en": "Transport from your area adds ",
       "fr": "Le transport depuis votre zone ajoute ",
@@ -22855,6 +22855,13 @@
       "pt": "Onde você está hospedado?",
       "it": "Dove alloggi?",
       "de": "Wo übernachten Sie?"
+    },
+    "Desde tu hotel no hay recogida de noche. La única opción es ir por tu cuenta al parque.": {
+      "en": "There is no night pick-up from your hotel. The only option is to get to the park on your own.",
+      "fr": "Il n’y a pas de prise en charge de nuit depuis votre hôtel. La seule option est de venir au parc par vos propres moyens.",
+      "pt": "Não há busca à noite no seu hotel. A única opção é ir ao parque por conta própria.",
+      "it": "Dal tuo hotel non c’è prelievo di notte. L’unica opzione è arrivare al parco per conto tuo.",
+      "de": "Ab Ihrem Hotel gibt es abends keine Abholung. Die einzige Möglichkeit ist, selbst zum Park zu kommen."
     }
   }
 }

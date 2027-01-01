@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-01 · Adventure Park: recogida solo en los 96 hoteles de la hoja del parque; con cualquier otro, la única opción es ir por su cuenta y se le enseñan las horas de llegada (6 idiomas, tests/parque-hoteles.py).
+
 - 2027-01-01 · Formulario (web de pruebas), revisión de las 27 reservas: «Recógeme / por mi cuenta» solo en el paso del hotel (también en delfines; mínimo de Santo Domingo avisado ahí); informaciones plegables y todo más compacto; delfines desde Bayahíbe con su precio desde el primer paso; simulador con el cierre por turno; texto viejo del barco privado.
 
 - 2027-01-01 · Formulario (web de pruebas): hotel, día y turno en pasos separados (5 pasos; 6 si hay turnos), siempre con «Continuar». Paradas del camino propias de cada excursión. Al volver atrás, late y brilla la figurita del paso donde se quedó. Números internos: 1 elegir, 2 hotel, 3 día, 4 turno, 5 datos, 6 pago, 7 listo.

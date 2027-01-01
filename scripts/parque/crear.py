@@ -139,7 +139,8 @@ def pagina(slug,p):
  b+='<div class="bf-total"><output id="total" aria-live="polite"></output><p id="units"></p><button id="bt-start" type="button" hidden>Reservar ahora</button><p id="bf-need" role="status" aria-live="polite"></p></div></div></section>\n'
  # Panel de reserva: el del jet ski, con hotel, fecha, turno, datos y pago en línea.
  f=s[s.index('<section class="bt-panel bf"'):s.index('<section class="jet-list"><h2>La excursión incluye')]
- f=f.replace('data-tour="jet-ski-punta-cana"',f'data-tour="adventure-park{"-noche" if night else "-privado" if mar else ""}" data-hoteles="/assets/parque/hoteles.json?v=3"').replace('jet-ski-punta-cana',slug)
+ f=f.replace('Hotel o dirección de recogida','Hotel de recogida')
+ f=f.replace('data-tour="jet-ski-punta-cana"',f'data-tour="adventure-park{"-noche" if night else "-privado" if mar else ""}" data-hoteles="/assets/parque/hoteles.json?v=4"').replace('jet-ski-punta-cana',slug)
  f=re.sub(r'(data-salidas=")[^"]+',lambda m:m[1]+('adventure-park-noche' if night else 'adventure-park'),f)
  i=f.index('<div class="bf-card"><h3 class="bf-step"><b>4.</b>');j=f.index('<div class="bf-card"><h3 class="bf-step"><b>5.</b>')
  turno=lambda v,t,r:f'<label class="bf-opt"><input type="radio" name="turno" value="{v}" required><span class="turno-txt"><strong>{t}</strong><span data-hora="{v}">{r}</span></span></label>'
@@ -194,7 +195,7 @@ def pagina(slug,p):
  b+='<section class="jet-list pq-faq"><h2>Preguntas frecuentes</h2>'+''.join(f'<h3>{x}</h3><p>{y}</p>' for x,y in q)+'</section>'
  tail=s[s.index('<section class="bt-reviews"'):]
  tail=re.sub(r'<strong>US\$190</strong><span>por jet ski</span>',f'<strong>{usd(u)}</strong><span>por persona</span>',tail)
- tail=re.sub(r'</footer><script>.*?</script>','</footer><script src="/parque.js?v=11"></script>',tail,count=1,flags=re.S)
+ tail=re.sub(r'</footer><script>.*?</script>','</footer><script src="/parque.js?v=12"></script>',tail,count=1,flags=re.S)
  tail=tail.replace('/salidas.js?v=18','/salidas.js?v=18').replace('/reservar.js?v=29','/reservar.js?v=30')
  from urllib.parse import quote
  tail=re.sub(r'text=Hola[^"]+',lambda m:'text='+quote('Hola, Beditours. Me gustaría saber más sobre: '+p['h1']+'.'),tail,count=1)

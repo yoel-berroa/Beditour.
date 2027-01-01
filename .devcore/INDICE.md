@@ -11,11 +11,21 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `acceso.js` — Verificación en dos pasos del panel (TOTP de Supabase Auth)
 - `admin-reservas.html` — Reservas | Beditours
 - `barco-privado.html` — Barco privado a Isla Saona o Catalina para grupos | Beditours
+- `barco-privado.html` — Barco privado a Isla Saona o Catalina para grupos | Beditours
+- `barco-privado.html` — Barco privado a Isla Saona o Catalina para grupos | Beditours
+- `bavaro-adventure-park-punta-cana.html` — Bávaro Adventure Park en Punta Cana · Full Access y precios
+- `bavaro-adventure-park-punta-cana.html` — Bávaro Adventure Park en Punta Cana · Full Access y precios
 - `bavaro-adventure-park-punta-cana.html` — Bávaro Adventure Park en Punta Cana · Full Access y precios
 - `botones.css` — Botones
 - `botones.js` — Botones
 - `buggy-vip-punta-cana.html` — Buggy VIP en Punta Cana con cenote y almuerzo | Beditours
+- `buggy-vip-punta-cana.html` — Buggy VIP en Punta Cana con cenote y almuerzo | Beditours
+- `buggy-vip-punta-cana.html` — Buggy VIP en Punta Cana con cenote y almuerzo | Beditours
 - `buggy.html` — Buggy en Punta Cana: Playa Macao y Cenote Taíno | Beditours
+- `buggy.html` — Buggy en Punta Cana: Playa Macao y Cenote Taíno | Beditours
+- `buggy.html` — Buggy en Punta Cana: Playa Macao y Cenote Taíno | Beditours
+- `catamaran-privado-punta-cana.html` — Catamarán privado en Punta Cana para grupos con snorkel | Beditours
+- `catamaran-privado-punta-cana.html` — Catamarán privado en Punta Cana para grupos con snorkel | Beditours
 - `catamaran-privado-punta-cana.html` — Catamarán privado en Punta Cana para grupos con snorkel | Beditours
 - `confirmar.html` — Confirma tu excursión | Beditours
 - `confirmar.js` — título, consultando, pregunta, botón, aviso de datos, guardando, listo, aún no, cerrado, enlace inválido, error, ubicación
@@ -66,12 +76,28 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `idiomas.js` — Cambio de idioma
 - `index.html` — Excursiones en República Dominicana desde Punta Cana | Beditours
 - `isla-catalina-desde-bayahibe.html` — Isla Catalina desde Bayahíbe con snorkeling | Beditours
+- `isla-catalina-desde-bayahibe.html` — Isla Catalina desde Bayahíbe con snorkeling | Beditours
+- `isla-catalina-desde-bayahibe.html` — Isla Catalina desde Bayahíbe con snorkeling | Beditours
+- `isla-catalina-desde-santo-domingo.html` — Isla Catalina desde Santo Domingo con snorkeling | Beditours
+- `isla-catalina-desde-santo-domingo.html` — Isla Catalina desde Santo Domingo con snorkeling | Beditours
 - `isla-catalina-desde-santo-domingo.html` — Isla Catalina desde Santo Domingo con snorkeling | Beditours
 - `isla-catalina.html` — Isla Catalina desde Punta Cana con snorkeling | Beditours
+- `isla-catalina.html` — Isla Catalina desde Punta Cana con snorkeling | Beditours
+- `isla-catalina.html` — Isla Catalina desde Punta Cana con snorkeling | Beditours
+- `isla-saona-desde-bayahibe.html` — Excursión a Isla Saona desde Bayahíbe | Beditours
+- `isla-saona-desde-bayahibe.html` — Excursión a Isla Saona desde Bayahíbe | Beditours
 - `isla-saona-desde-bayahibe.html` — Excursión a Isla Saona desde Bayahíbe | Beditours
 - `isla-saona-desde-santo-domingo.html` — Excursión a Isla Saona desde Santo Domingo | Beditours
+- `isla-saona-desde-santo-domingo.html` — Excursión a Isla Saona desde Santo Domingo | Beditours
+- `isla-saona-desde-santo-domingo.html` — Excursión a Isla Saona desde Santo Domingo | Beditours
+- `isla-saona.html` — Excursión a Isla Saona desde Punta Cana | Beditours
+- `isla-saona.html` — Excursión a Isla Saona desde Punta Cana | Beditours
 - `isla-saona.html` — Excursión a Isla Saona desde Punta Cana | Beditours
 - `jet-ski-punta-cana.html` — Jet ski en Cañitas desde Punta Cana, 2 horas en mar abierto
+- `jet-ski-punta-cana.html` — Jet ski en Cañitas desde Punta Cana, 2 horas en mar abierto
+- `jet-ski-punta-cana.html` — Jet ski en Cañitas desde Punta Cana, 2 horas en mar abierto
+- `lancha-privada.html` — Lancha privada a Saona o Catalina desde Punta Cana | Beditours
+- `lancha-privada.html` — Lancha privada a Saona o Catalina desde Punta Cana | Beditours
 - `lancha-privada.html` — Lancha privada a Saona o Catalina desde Punta Cana | Beditours
 - `medicion.js` — Estadísticas propias de visitas
 - `miches.css` — Tarjetas de /excursiones-desde-miches
@@ -82,7 +108,13 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `panel.js` — Panel por secciones
 - `parque.js` — Bávaro Adventure Park
 - `paseo-a-caballo-punta-cana.html` — Paseo a caballo en Punta Cana con cenote y almuerzo | Beditours
+- `paseo-a-caballo-punta-cana.html` — Paseo a caballo en Punta Cana con cenote y almuerzo | Beditours
+- `paseo-a-caballo-punta-cana.html` — Paseo a caballo en Punta Cana con cenote y almuerzo | Beditours
 - `polaris-de-noche-punta-cana.html` — Polaris de noche en Punta Cana con cena y barra libre | Beditours
+- `polaris-de-noche-punta-cana.html` — Polaris de noche en Punta Cana con cena y barra libre | Beditours
+- `polaris-de-noche-punta-cana.html` — Polaris de noche en Punta Cana con cena y barra libre | Beditours
+- `polaris-punta-cana.html` — Polaris en Punta Cana por la selva, con cenote y almuerzo
+- `polaris-punta-cana.html` — Polaris en Punta Cana por la selva, con cenote y almuerzo
 - `polaris-punta-cana.html` — Polaris en Punta Cana por la selva, con cenote y almuerzo
 - `reloj.js` — Cuenta regresiva hasta la fecha límite, con la hora del servidor para no depender del reloj del teléfono.
 - `resenas.css` — Estilo de las reseñas
@@ -91,15 +123,33 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `reservar.js` — Formulario de reserva de las excursiones
 - `robots.txt` — Permisos para buscadores e IAs
 - `sacred-river-de-noche-punta-cana.html` — Sacred River de noche en Punta Cana con cena incluida | Beditours
+- `sacred-river-de-noche-punta-cana.html` — Sacred River de noche en Punta Cana con cena incluida | Beditours
+- `sacred-river-de-noche-punta-cana.html` — Sacred River de noche en Punta Cana con cena incluida | Beditours
+- `sacred-river-punta-cana.html` — Sacred River en Punta Cana y Jungle River · Bávaro | Beditours
+- `sacred-river-punta-cana.html` — Sacred River en Punta Cana y Jungle River · Bávaro | Beditours
 - `sacred-river-punta-cana.html` — Sacred River en Punta Cana y Jungle River · Bávaro | Beditours
 - `salidas.css` — Estilo de salida y calendario
 - `salidas.js` — Lugar de salida y calendario del formulario
 - `samana-desde-bayahibe.html` — Samaná desde Bayahíbe: Cayo Levantado y El Limón | Beditours
+- `samana-desde-bayahibe.html` — Samaná desde Bayahíbe: Cayo Levantado y El Limón | Beditours
+- `samana-desde-bayahibe.html` — Samaná desde Bayahíbe: Cayo Levantado y El Limón | Beditours
+- `samana.html` — Samaná desde Punta Cana: Cayo Levantado y El Limón | Beditours
+- `samana.html` — Samaná desde Punta Cana: Cayo Levantado y El Limón | Beditours
 - `samana.html` — Samaná desde Punta Cana: Cayo Levantado y El Limón | Beditours
 - `santo-domingo-desde-bayahibe.html` — Santo Domingo desde Bayahíbe: Zona Colonial y Los Tres Ojos
+- `santo-domingo-desde-bayahibe.html` — Santo Domingo desde Bayahíbe: Zona Colonial y Los Tres Ojos
+- `santo-domingo-desde-bayahibe.html` — Santo Domingo desde Bayahíbe: Zona Colonial y Los Tres Ojos
+- `santo-domingo.html` — Santo Domingo desde Punta Cana: Zona Colonial y Los Tres Ojos
+- `santo-domingo.html` — Santo Domingo desde Punta Cana: Zona Colonial y Los Tres Ojos
 - `santo-domingo.html` — Santo Domingo desde Punta Cana: Zona Colonial y Los Tres Ojos
 - `saona-vip-4-playas.html` — Isla Saona VIP desde Punta Cana: 4 playas y snorkeling
+- `saona-vip-4-playas.html` — Isla Saona VIP desde Punta Cana: 4 playas y snorkeling
+- `saona-vip-4-playas.html` — Isla Saona VIP desde Punta Cana: 4 playas y snorkeling
 - `saona-vip-desde-bayahibe.html` — Isla Saona VIP desde Bayahíbe: 4 playas y snorkeling
+- `saona-vip-desde-bayahibe.html` — Isla Saona VIP desde Bayahíbe: 4 playas y snorkeling
+- `saona-vip-desde-bayahibe.html` — Isla Saona VIP desde Bayahíbe: 4 playas y snorkeling
+- `saona-vip-desde-santo-domingo.html` — Isla Saona VIP desde Santo Domingo: 4 playas y snorkeling
+- `saona-vip-desde-santo-domingo.html` — Isla Saona VIP desde Santo Domingo: 4 playas y snorkeling
 - `saona-vip-desde-santo-domingo.html` — Isla Saona VIP desde Santo Domingo: 4 playas y snorkeling
 - `sitemap.xml` — Mapa del sitio para buscadores
 - `social.css` — social summary{font-weight:800;color:#095e57;cursor:pointer}#social h3{margin:1.5rem 0 .65rem;color:#17413e}#social h4{font-size:1rem;margin:0 0 .45rem}#social textarea,#
@@ -108,6 +158,8 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `telefono.js` — Prefix and numbering patterns adapted from Google libphonenumber, PhoneNumberMetadata.xml
 - `verificar.html` — Confirma tu identidad | Beditours
 - `verificar.js` — t título, l cargando, h retenido, n sin retener, k consejos, p elegir, q cambiar, s enviar, w aviso, g enviando, d recibida, r repetir, a aprobada, c cobrada, x rechazada
+- `zip-line-punta-cana.html` — Zip line en Punta Cana con caída al agua · Mega Splash
+- `zip-line-punta-cana.html` — Zip line en Punta Cana con caída al agua · Mega Splash
 - `zip-line-punta-cana.html` — Zip line en Punta Cana con caída al agua · Mega Splash
 
 ## Bot de Telegram y avisos
@@ -338,9 +390,13 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/i18n/fotos.json`
 - `scripts/i18n/publicaciones.json` — Fecha en que salió cada guía
 - `scripts/i18n/translations.json` — Todas las traducciones, por texto en español
+- `scripts/i18n/translations.json` — Todas las traducciones, por texto en español
+- `scripts/i18n/translations.json` — Todas las traducciones, por texto en español
 - `scripts/i18n/videos.json`
 - `scripts/indice.py` — Índice de datos del negocio
 - `scripts/llaves.py` — Busca llaves y contraseñas que se hayan colado en el repositorio (público)
+- `scripts/parque/crear.py` — Crea las nueve páginas de Bávaro Adventure Park (español) a partir de la ficha del jet ski.
+- `scripts/parque/crear.py` — Crea las nueve páginas de Bávaro Adventure Park (español) a partir de la ficha del jet ski.
 - `scripts/parque/crear.py` — Crea las nueve páginas de Bávaro Adventure Park (español) a partir de la ficha del jet ski.
 - `scripts/parque/fotos.json`
 - `scripts/parque/videos.py` — Pone el video explicativo de cada actividad en su página del parque, sin regenerar la página.
@@ -375,19 +431,29 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `.devcore/ARCHITECTURE.md` — Arquitectura verificada (referencia inicial)
 - `.devcore/CHANGELOG.json`
 - `.devcore/CHANGELOG.md` — Historial DEV CORE
+- `.devcore/CHANGELOG.md` — Historial DEV CORE
+- `.devcore/CHANGELOG.md` — Historial DEV CORE
 - `.devcore/DATABASE_MAP.json`
 - `.devcore/DECISIONS.md` — Decisiones aprobadas — vigentes al 20/12/2026
 - `.devcore/DEPENDENCY_MAP.json`
 - `.devcore/DEVELOPMENT_RULES.md` — Reglas de desarrollo
 - `.devcore/GUIAS_SEMANA.md` — Guías de la semana
 - `.devcore/HANDOFF.md` — Continuidad DEV CORE
+- `.devcore/HANDOFF.md` — Continuidad DEV CORE
+- `.devcore/HANDOFF.md` — Continuidad DEV CORE
 - `.devcore/INTEGRATIONS.json`
 - `.devcore/KNOWN_ISSUES.json`
+- `.devcore/METRICS.json`
+- `.devcore/METRICS.json`
 - `.devcore/METRICS.json`
 - `.devcore/PREGUNTAS_GUIA.md` — Preguntas al propietario para la guía
 - `.devcore/PROJECT_MAP.json`
 - `.devcore/PROJECT_STATE.json`
+- `.devcore/PROJECT_STATE.json`
+- `.devcore/PROJECT_STATE.json`
 - `.devcore/REDES_LECCIONES.md` — Lecciones de las redes
+- `.devcore/START_HERE.md` — DEV CORE · Inicio rápido
+- `.devcore/START_HERE.md` — DEV CORE · Inicio rápido
 - `.devcore/START_HERE.md` — DEV CORE · Inicio rápido
 - `.devcore/TASKS.json`
 - `.devcore/TENDENCIAS_GOOGLE.md` — Tendencias de Google para las guías
@@ -414,7 +480,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 
 ## Pruebas
 
-aprobado.mjs · aviso-redes.py · aviso-redes.sql · avisos-rafaga.mjs · borrado-redes.py · borrado-redes.sql · botones.py · busquedas.mjs · canales.mjs · catalog.py · chofer.mjs · cierre-turnos.py · cierre-turnos.sql · como-nos-encontro.mjs · competencia.mjs · competencia.sql · control-browser.py · control-telegram.mjs · control-ui.mjs · copia.py · cuanto.mjs · deno-shim.mjs · devcore-sync.mjs · devcore-telegram.mjs · devcore-ui.mjs · devcore.py · devoluciones.mjs · dolphin-ui.py · dolphin.mjs · dolphin.sql · embudo.mjs · facebook-boton-video.sql · fecha.mjs · formulario.py · fotos-asistencia.py · freno-diseno.py · freno.mjs · freno.py · growth-controller.ts · growth-optimizer.ts · growth.sql · growth_ui.py · guia.mjs · guias_cola.py · guias_precios.py · hotel-autocomplete.mjs · hoteles-sin-hora.py · hoy.py · ia.mjs · indice.py · jetski.mjs · jetski.sql · llaves.py · maps.mjs · panel-permisos.mjs · parque.mjs · parque.py · parque.sql · partes-formulario.sql · paso-llegada.py · payments.mjs · plano.py · privadas-telegram.mjs · pruebas-dia.py · pruebas-servidor.mjs · recibo.mjs · recibo.sql · resenas.mjs · reservas.sql · revision-reservas.mjs · saldo.mjs · salidas-hotel.py · salidas.py · saona-seo.py · saona-vip-payment-e2e.mjs · saona-vip-quote.mjs · saona-vip.py · seguridad-audit.mjs · seguridad-fuzz.mjs · seo-ai-branding.py · social-boton.mjs · social-creative.mjs · social-delivery.mjs · social-fotos.py · social-telegram.mjs · social-video.mjs · social.mjs · studio-panel.mjs · studio-ui.py · tiktok.mjs · titular-bot.mjs · titular.mjs · titular.sql · ui.py · unicas.mjs · verificacion.mjs · verificacion.sql · videos_demanda.py · videos_fotos.py · visitas-cloudflare.mjs · visitas.py · youtube.mjs · zonas.py
+aprobado.mjs · aviso-redes.py · aviso-redes.sql · avisos-rafaga.mjs · borrado-redes.py · borrado-redes.sql · botones.py · busquedas.mjs · canales.mjs · catalog.py · chofer.mjs · cierre-turnos.py · cierre-turnos.sql · como-nos-encontro.mjs · competencia.mjs · competencia.sql · control-browser.py · control-telegram.mjs · control-ui.mjs · copia.py · cuanto.mjs · deno-shim.mjs · devcore-sync.mjs · devcore-telegram.mjs · devcore-ui.mjs · devcore.py · devoluciones.mjs · dolphin-ui.py · dolphin.mjs · dolphin.sql · embudo.mjs · facebook-boton-video.sql · fecha.mjs · formulario.py · fotos-asistencia.py · freno-diseno.py · freno.mjs · freno.py · growth-controller.ts · growth-optimizer.ts · growth.sql · growth_ui.py · guia.mjs · guias_cola.py · guias_precios.py · hotel-autocomplete.mjs · hoteles-sin-hora.py · hoy.py · ia.mjs · indice.py · jetski.mjs · jetski.sql · llaves.py · maps.mjs · panel-permisos.mjs · parque-hoteles.py · parque.mjs · parque.py · parque.py · parque.py · parque.sql · partes-formulario.sql · paso-llegada.py · payments.mjs · plano.py · privadas-telegram.mjs · pruebas-dia.py · pruebas-servidor.mjs · recibo.mjs · recibo.sql · resenas.mjs · reservas.sql · revision-reservas.mjs · saldo.mjs · salidas-hotel.py · salidas.py · saona-seo.py · saona-vip-payment-e2e.mjs · saona-vip-quote.mjs · saona-vip.py · seguridad-audit.mjs · seguridad-fuzz.mjs · seo-ai-branding.py · social-boton.mjs · social-creative.mjs · social-delivery.mjs · social-fotos.py · social-telegram.mjs · social-video.mjs · social.mjs · studio-panel.mjs · studio-ui.py · tiktok.mjs · titular-bot.mjs · titular.mjs · titular.sql · ui.py · unicas.mjs · verificacion.mjs · verificacion.sql · videos_demanda.py · videos_fotos.py · visitas-cloudflare.mjs · visitas.py · youtube.mjs · zonas.py
 
 ## Tablas de la base de datos
 
