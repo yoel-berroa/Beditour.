@@ -48,10 +48,10 @@ with sync_playwright() as pw:
   p.evaluate("h=>{const e=document.getElementById('bt-pickup');e.value=h;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}",h);p.wait_for_timeout(80)
   return p.evaluate("[...document.querySelectorAll('#turnos label:not([hidden]) [data-hora]')].map(x=>x.textContent)")
  a=turnos('Majestic Mirage Punta Cana');assert len(a)==3 and all(hora.search(x) for x in a),a
- for h in ['Cortecito Inn','Radisson Blue']:
-  a=turnos(h);assert len(a)==3 and not any(hora.search(x) for x in a),(h,a)
- p.evaluate("window.beditoursOutside(true)");a=turnos('Casa Pepe');assert len(a)==3 and not any(hora.search(x) for x in a),a
- assert p.evaluate("window.beditoursFree()") and 'fuera de la lista del parque' in p.evaluate("window.btTransportNote()")
+ # Solo los hoteles de la hoja del parque (propietario, 1/1/2027): los demás no se pueden enviar con recogida.
+ for h in ['Cortecito Inn','Radisson Blue','Villa Iguana','Casa Pepe','Hotel Bayahibe 2']:
+  turnos(h);assert p.evaluate("window.beditoursHotelError()") and not p.evaluate("window.beditoursFree()") and p.evaluate("!document.getElementById('bt-pickup').validity.valid"),h
+ a=turnos('Hilton La Romana');assert len(a)==1 and '7:40 AM' in a[0] and p.evaluate("calc().trip")==100 and not p.evaluate("window.beditoursHotelError()"),a
  # Directo al parque: llegada e inicio de cada turno, sin transporte, esté o no el hotel en la lista.
  for lang in ['','/en','/fr','/pt','/it','/de']:
   for page,n in [('zip-line-punta-cana',3),('polaris-de-noche-punta-cana',1)]:

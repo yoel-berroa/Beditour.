@@ -32,7 +32,7 @@ with sync_playwright() as pw:
  note=[]
  shifts=lambda:p.evaluate("[...document.querySelectorAll('input[name=turno]')].filter(r=>!r.disabled).map(r=>r.value).join('')")
  def book(t,code,hotel,shift,day='2027-01-06'):
-  go(t);abrir('Bayahíbe' if 'Dominicus' in hotel else 'Miches' if 'Miches' in hotel else 'Punta Cana');pick(code)
+  go(t);abrir('Bayahíbe' if 'Romana' in hotel else 'Miches' if hotel=='Secrets Miches' else 'Punta Cana');pick(code)
   assert p.evaluate("document.querySelector('input[name=pq-own]:checked').value")=='no'
   seguir();p.fill('#bt-pickup',hotel);p.wait_for_timeout(100);got=shifts()
   p.fill('[data-salidas] input[type=date]',day);p.wait_for_timeout(200)
@@ -49,8 +49,8 @@ with sync_playwright() as pw:
   ('buggy-vip-punta-cana','bzcs','Barceló Bávaro Palace',2,'12',338,'Punta Cana'),
   ('buggy-vip-punta-cana','bm','Barceló Bávaro Palace',1,'1',298,'Punta Cana'),
   ('zip-line-punta-cana','zc','Barceló Bávaro Palace',3,'123',278,'Punta Cana'),
-  ('polaris-punta-cana','p','Sunscape Dominicus',1,'1',398,'Bayahibe'),
-  ('sacred-river-punta-cana','s','Hotel en Miches',1,'1',378,'Miches'),
+  ('polaris-punta-cana','p','Hilton La Romana',1,'1',398,'Bayahibe'),
+  ('sacred-river-punta-cana','s','Secrets Miches',1,'1',378,'Miches'),
   ('polaris-de-noche-punta-cana','pn','Barceló Bávaro Palace',4,'4',358,'Punta Cana'),
   ('catamaran-privado-punta-cana','mr','Barceló Bávaro Palace',1,'1',1335,'Punta Cana')]:
   got,tt,c=book(t,code,hotel,s);assert got==want,(t,code,got);assert tt==f'Total: US${usd:,}',(t,tt)
@@ -60,11 +60,12 @@ with sync_playwright() as pw:
   h,m=(hour or '0:0').split(':');want=f'Te recogemos a las {int(h)%12 or 12}:{m} {"AM" if int(h)<12 else "PM"} · {hotel}' if hour else 'Te confirmamos la hora de recogida por WhatsApp.'
   assert note[-1]==want,(t,note[-1],want);print('  ',note[-1])
   print(t,code,'ok',c['notes'].split('\n')[-1] if c.get('notes') else '')
- # En la lista solo hay hoteles de la hoja del parque, todos con hora. Uno de Bayahibe escrito a mano conserva su suplemento.
+ # En la lista solo hay hoteles de la hoja del parque, todos con hora. Cualquier otro no se acepta con recogida.
  import json
  hotels=json.loads(next(root.glob('assets/parque/hoteles.json')).read_text());hotels={k:v for k,v in hotels.items() if 'turnos' in v};assert len(hotels)==96 and all(any(v['turnos']) for v in hotels.values())
- for h in ('Viva Palace','Viva Beach','Iberostar Hacienda','Dreams Dominicus','Secrets La Romana','Alma Bayahibe','Dreams La Romana','Catalonia Royal La Romana','Palmera Bayahibe','Sunscape Dominicus'):
-  assert h not in hotels;go('zip-line-punta-cana');abrir();seguir();p.fill('#bt-pickup',h);assert total()=='Total: US$298',(h,total());assert shifts()=='1'
+ go('zip-line-punta-cana');abrir();seguir()
+ for h in ('Viva Palace','Viva Beach','Iberostar Hacienda','Secrets La Romana','Palmera Bayahibe','Sunscape Dominicus','Hotel en Miches'):
+  assert h not in hotels;p.fill('#bt-pickup',h);assert p.evaluate("!document.getElementById('bt-pickup').validity.valid && !!window.beditoursHotelError()") and total()=='Total: US$198',(h,total())
  p.fill('#bt-pickup','Be Live Canoa');p.locator('label:has(input[name=turno][value="1"])').click();assert p.inner_text('#pq-recogida')=='Te recogemos a las 7:05 AM · Be Live Canoa'
  # Buggy y Polaris nunca se ofrecen en la misma página, y las fotos siguen al paquete.
  for t,no in [('buggy-vip-punta-cana','p'),('polaris-punta-cana','b')]:
