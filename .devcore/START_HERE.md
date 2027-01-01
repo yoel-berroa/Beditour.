@@ -2,16 +2,16 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2027-01-01T02:35:37-04:00
-- Último avance: la publicación diaria de foto (12:30) sale en carrusel de 5 en Instagram y Facebook (pedido y aprobado por el propietario): su tarjeta y 4 fotos de la misma excursión en assets/social/carrusel.
+- Memoria: 2027-01-01T07:23:08-04:00
+- Último avance: Guía del día publicada desde la cola: Excursiones desde Santo Domingo: Saona y Catalina en un día (/guia-excursiones-desde-santo-domingo). Búsqueda elegida: day trips from santo domingo. Quedan 2 preparadas.
 - Avances anteriores (detalle en CHANGELOG.md):
+  - 2026-12-31 · la publicación diaria de foto (12:30) sale en carrusel de 5 en Instagram y Facebook (pedido y aprobado por el…
   - 2026-12-31 · Guía del día publicada desde la cola: Cascadas cerca de Punta Cana: cuál visitar en un día (/guia-cascadas-ce…
   - 2026-12-31 · la comprobación de voz de los videos explicativos corre en seis partes a la vez.
   - 2026-12-31 · guardados los guiones en español de Saona desde Punta Cana y Bayahíbe (subtítulos de YouTube).
   - 2026-12-31 · los guiones en español se conservan como base de todos los idiomas (guardado el de Saona desde Santo Domingo).
   - 2026-12-31 · guiones de los 29 videos explicativos en portugués (voz pf_dora); sin subir nada hasta que el propietario los…
-  - 2026-12-31 · Yoel aprobó los 18 videos en inglés; en la rama videos-youtube y en cola (listo); subida programada 2, 3 y 4…
-- Base Git comprobada: `13021116898ed6ddb463862048aeeabafbfc1f1a` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `104557f0c7ce421d9597539ff5cf58c7ebc40ff2` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.

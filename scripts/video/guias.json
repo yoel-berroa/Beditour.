@@ -1030,5 +1030,84 @@
     }
    ]
   }
+ },
+ "guia-excursiones-desde-santo-domingo": {
+  "tour": "General",
+  "ruta": "/",
+  "tags": "#SantoDomingo #IslaSaona #IslaCatalina #RepublicaDominicana",
+  "es": {
+   "verifica": [
+    "hacen falta al menos 6 pasajeros de pago",
+    "allí se reserva desde 1 persona",
+    "no sale en fin de semana"
+   ],
+   "caption": "¿Estás en Santo Domingo? 🏝️ Estas islas se visitan en un día.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "¿Una isla en un día?",
+     "voz": "¡Hola! ¿Estás en Santo Domingo y quieres pasar un día en una isla? Tienes dos buenas opciones."
+    },
+    {
+     "escena": "playa",
+     "titulo": "Isla Saona",
+     "texto": "Playa y piscina natural",
+     "voz": "Isla Saona es para disfrutar de la playa y de la piscina natural."
+    },
+    {
+     "escena": "arrecife",
+     "titulo": "Isla Catalina",
+     "texto": "Snorkel, entre semana",
+     "voz": "Isla Catalina es la mejor si quieres hacer snorkel. No sale en fin de semana."
+    },
+    {
+     "escena": "calendario",
+     "titulo": "¿Son seis o más?",
+     "texto": "Te recogemos en la capital",
+     "voz": "Si son seis o más, te recogemos en la capital y al final te llevamos de regreso."
+    },
+    {
+     "escena": "lancha",
+     "titulo": "¿Son menos?",
+     "texto": "Lleguen por su cuenta",
+     "voz": "Si son menos, lleguen por su cuenta al muelle. Cuesta menos, y se puede reservar desde una persona."
+    }
+   ]
+  },
+  "en": {
+   "verifica": [],
+   "caption": "In Santo Domingo? 🏝️ These islands make a great day trip.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "An island in a day?",
+     "voz": "Hi! Are you in Santo Domingo and want to spend a day on an island? You have two good options."
+    },
+    {
+     "escena": "playa",
+     "titulo": "Saona Island",
+     "texto": "Beach and natural pool",
+     "voz": "Saona Island is for enjoying the beach and the natural pool."
+    },
+    {
+     "escena": "arrecife",
+     "titulo": "Catalina Island",
+     "texto": "Snorkeling, on weekdays",
+     "voz": "Catalina Island is the best one for snorkeling. It does not run on weekends."
+    },
+    {
+     "escena": "calendario",
+     "titulo": "Six or more of you?",
+     "texto": "We pick you up in the capital",
+     "voz": "If you are six or more, we pick you up in the capital and take you back at the end."
+    },
+    {
+     "escena": "lancha",
+     "titulo": "Fewer than six?",
+     "texto": "Make your own way",
+     "voz": "If you are fewer, make your own way to the pier. It costs less, and you can book from one person."
+    }
+   ]
+  }
  }
 }

@@ -211,5 +211,17 @@
   "precios": [
    "samana:Adulto (9+ años)"
   ]
+ },
+ "guia-excursiones-desde-santo-domingo": {
+  "precios": [
+   "isla-saona-desde-santo-domingo:Adulto (9+ años)",
+   "saona-vip-desde-santo-domingo:Adulto (9+ años)",
+   "isla-catalina-desde-santo-domingo:Adulto (9+ años)",
+   "isla-saona-desde-bayahibe:Adulto (9+ años)",
+   "saona-vip-desde-bayahibe:Adulto (9+ años)",
+   "isla-catalina-desde-bayahibe:Adulto (9+ años)",
+   "isla-saona-desde-bayahibe:Adulto (9+ años)*2",
+   "isla-saona-desde-santo-domingo:Adulto (9+ años)*6"
+  ]
  }
 }
