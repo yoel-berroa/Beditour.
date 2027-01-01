@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-01 · Formulario (web de pruebas): lo que falta se dice encima del campo, no con el globo del navegador, que tapaba la lista de hoteles. Zip line con cable, paradas y salpicón al final.
+
 - 2027-01-01 · Formulario (web de pruebas): cada paso con su figurita y cada excursión con su vehículo y destino: navegación → palmera (Samaná con ballenas → ballena), Santo Domingo → Los Tres Ojos, buggy y Polaris → pista, delfines → delfín, zip line → torre, caballo → cenote, Sacred River → río. Figuras nuevas: tresojos, pista, plataforma, jinete.
 
 - 2027-01-01 · Web de pruebas: el simulador no arrancaba al publicarse (Cloudflare envuelve las funciones con `__name`) y el calendario salía todo tachado. Ayuda añadida y prueba que imita el archivo publicado.

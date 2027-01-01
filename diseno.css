@@ -713,3 +713,16 @@ html.d-lee{overflow:hidden}
 .d .d-viaja{z-index:3;bottom:33px;left:calc(2px + var(--ancho)*var(--va,0))}
 .d .d-meta-fin{z-index:2;right:0;bottom:0;width:44px;height:44px}.d .d-meta-fin .d-fig{width:44px;height:44px}
 .d .d-res[data-paso="5"] .d-viaja{left:calc(var(--ancho) - 40px);bottom:33px}
+/* Zip line: cable inclinado, paradas con su poste y salpicón al llegar */
+.d .d-barras.d-tirolina{height:88px;--ruta:#1fa9bd}
+.d .d-cable{position:absolute;z-index:1;top:5px;left:18px;width:calc(100% - 42px);height:26px;overflow:visible}
+.d .d-cable path{stroke:#0d2b2f;stroke-width:2.2;vector-effect:non-scaling-stroke;fill:none}
+.d .d-tirolina .d-est::before{content:"";position:absolute;z-index:-1;left:50%;bottom:28px;width:3px;margin-left:-1.5px;height:calc(53px - 6.3px*var(--n));border-radius:2px;background:#c9a27e}
+.d .d-tirolina .d-viaja{bottom:auto;top:calc(1px + 25px*var(--va,0));left:calc(2px + var(--ancho)*var(--va,0));transition:left .75s cubic-bezier(.55,0,.25,1),top .75s cubic-bezier(.55,0,.25,1),opacity .15s .7s}
+.d .d-tirolina .d-viaja .d-fig{transform-origin:50% 8%}
+.d .d-tirolina .d-meta-fin{width:48px;height:48px;right:-2px;transition:none}.d .d-tirolina .d-meta-fin .d-fig{position:absolute;inset:0;width:48px;height:48px}
+.d .d-tirolina .d-meta-fin .d-fig+.d-fig{opacity:0;transform:scale(.4);transform-origin:50% 90%;transition:transform .35s .75s cubic-bezier(.2,1.6,.4,1),opacity .1s .75s}
+.d .d-res[data-paso="5"] .d-tirolina .d-viaja{left:calc(var(--ancho) + 4px);top:38px;opacity:0}
+.d .d-res[data-paso="5"] .d-tirolina .d-meta-fin .d-fig+.d-fig{opacity:1;transform:none}
+/* Aviso de lo que falta, encima del campo */
+.d .d-res .d-falta{margin:0 0 8px;padding:10px 14px;border-radius:12px;background:#fdeae5;color:#8f2b10;font-size:15px;line-height:1.35;font-weight:650;scroll-margin-top:36px}

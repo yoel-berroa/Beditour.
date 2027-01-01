@@ -28,7 +28,7 @@
 
  // Figuritas propias (figuras.svg): una por cada cosa que incluye la excursión.
  const EMOJI={'🚐':'bus','⛵':'cat','🏝':'estrella','🏖':'estrella','🍽':'plato','🥤':'vaso','🍹':'copa','🍷':'vino','🧭':'guia','🤿':'snorkel','🐢':'tortuga','🎟':'boleto','☕':'cafe','🚤':'lancha','🛻':'camion','🐴':'caballo','🏁':'buggy','⛑':'casco','💧':'cenote','🏊':'cascada','🐬':'delfin','🦜':'ave','🦭':'foca','🍪':'galleta','🪂':'zip','🎶':'nota','🎉':'fiesta'};
- const figure=k=>{const n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg'),u=document.createElementNS(n,'use');s.setAttribute('viewBox','0 0 48 48');s.setAttribute('aria-hidden','true');s.classList.add('d-fig');u.setAttribute('href','/figuras.svg?v=5#'+k);s.append(u);return s};
+ const figure=k=>{const n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg'),u=document.createElementNS(n,'use');s.setAttribute('viewBox','0 0 48 48');s.setAttribute('aria-hidden','true');s.classList.add('d-fig');u.setAttribute('href','/figuras.svg?v=6#'+k);s.append(u);return s};
  function figures(){
   $$('.bt-inc li').forEach(li=>{const e=$('span[aria-hidden]',li),k=EMOJI[Object.keys(EMOJI).find(x=>e?.textContent.startsWith(x))];if(k)e.replaceWith(figure(k))});
   // Cada texto con data-f (lo pone scripts/figuras.py) lleva su figurita delante; en las tarjetas, solo la figurita.
@@ -518,9 +518,18 @@
   title.append(name,where);bars.setAttribute('aria-hidden','true');for(let i=0;i<4;i++)bars.append(make('i'));
   // El camino de la reserva: cada paso tiene su figurita, y el vehículo de cada excursión va de una a otra hasta su destino.
   const slug=location.pathname.split('/').pop()||'',ride=/^santo-domingo/.test(slug)?'capital':(slug.match(/buggy|polaris|zip|caballo|river|delfin|jet|lancha|barco|samana|adventure/)||['saona'])[0];
-  const [lleva,meta,elige]={capital:['bus','tresojos'],buggy:['buggy','pista','casco'],polaris:['buggy','pista','casco'],zip:['zip','plataforma'],caballo:['jinete','cenote'],river:['bus','rio'],adventure:['bus','plataforma'],delfin:['bus','delfin'],jet:['jet','palmera','jet'],lancha:['lancha','palmera'],barco:['lancha','palmera'],samana:['lancha','palmera'],saona:['cat','palmera']}[ride];
+  const [lleva,meta,elige]={capital:['bus','tresojos'],buggy:['buggy','pista','casco'],polaris:['buggy','pista','casco'],zip:['tirolina','piscina'],caballo:['jinete','cenote'],river:['bus','rio'],adventure:['bus','plataforma'],delfin:['bus','delfin'],jet:['jet','palmera','jet'],lancha:['lancha','palmera'],barco:['lancha','palmera'],samana:['lancha','palmera'],saona:['cat','palmera']}[ride];
   const car=make('span','d-viaja'),fin=make('span','d-meta-fin'),est=[elige||'grupo','calendario','datos','billete'].map((f,n)=>{const s=make('span','d-est');s.style.setProperty('--n',n);s.append(figure(f));return s});
   car.append(figure(lleva));fin.append(figure(meta));bars.append(...est,car,fin);if(/cat|lancha|jet/.test(lleva))bars.classList.add('d-mar');
+  // Zip line: la persona se desliza por el cable, de parada en parada, y al final cae al agua.
+  if(ride==='zip'){
+   bars.classList.add('d-tirolina');fin.append(figure('splash'));
+   const n='http://www.w3.org/2000/svg',cable=document.createElementNS(n,'svg'),raya=document.createElementNS(n,'path');
+   cable.setAttribute('class','d-cable');cable.setAttribute('viewBox','0 0 100 100');cable.setAttribute('preserveAspectRatio','none');raya.setAttribute('d','M0 0L100 100');cable.append(raya);bars.prepend(cable);
+  }
+  const quieto=matchMedia('(prefers-reduced-motion:reduce)');
+  // Al pasar de paso el vehículo se mece un poco; en el zip line, la persona se balancea al frenar.
+  const mece=()=>{if(quieto.matches||!car.animate)return;const g=ride==='zip'?[0,26,-16,9,-4,0]:[0,-7,5,-3,0];car.firstChild.animate(g.map(x=>({transform:'rotate('+x+'deg)'})),{duration:ride==='zip'?1100:700,easing:'ease-in-out'})};
   // Samaná en temporada: el barquito va hacia la ballena.
   if(ride==='samana')main.addEventListener('change',()=>setTimeout(()=>fin.replaceChildren(figure($('input[name="sam-version"]:checked',main)?.value==='ballenas'?'ballena':'palmera'))));
   const photo=$('.d-portada img',main)||$('main figure img,main img'),thumb=make('span','d-mini');
@@ -605,6 +614,7 @@
    tira.scrollLeft=el&&(a<x||a+el.offsetWidth+18>x+tira.clientWidth)?a-tira.clientWidth/2+el.offsetWidth/2:x;
   }
   function show(k){
+   if(k!==step)mece();sinNota();
    step=k;wiz.dataset.paso=k;say.textContent='';if(zona)zona.hidden=k!==1;
    where.textContent=k>4?W.listo:W.paso.replace('#',k)+' · '+W['t'+k];bars.style.setProperty('--va',k>4?1:(k-1)/4);recap(k);if(k===2)verDias();
    $$('i',bars).forEach((b,i)=>b.classList.toggle('on',i<k));est.forEach((b,i)=>{b.classList.toggle('d-hecho',i<k-1);b.classList.toggle('d-aqui',i===k-1)});
@@ -612,12 +622,31 @@
    paint();body.scrollTop=0;
   }
   const seen=e=>e.offsetParent!==null&&!e.disabled;
+  // El aviso va encima del campo: el globo del navegador tapaba la lista de hoteles. Se dice también abajo, junto al botón.
+  const nota=make('p','d-falta');nota.setAttribute('role','alert');
+  const sinNota=()=>nota.remove();
+  form.addEventListener('input',sinNota);form.addEventListener('change',sinNota);
+  function falta(e){
+   const opcion=/radio|checkbox/.test(e.type),l=opcion?'':clean(e.closest('label')||(e.id&&$('label[for="'+e.id+'"]',form))).split('*')[0].trim();
+   nota.textContent=say.textContent=e.validity.customError?e.validationMessage:e.type==='radio'?{es:'Elige una opción.',en:'Choose an option.',fr:'Choisissez une option.',pt:'Escolha uma opção.',it:'Scegli un’opzione.',de:'Bitte wählen Sie eine Option.'}[lang]:{es:'Te falta completar',en:'Please fill in',fr:'Il manque',pt:'Falta preencher',it:'Manca',de:'Bitte ausfüllen'}[lang]+(l&&l.length<60?': '+l:'.');
+   let a=e;
+   if(opcion)a=e.closest('fieldset,[role=radiogroup],.bf-options,#slots')||e.closest('label')||e;
+   else while(a.parentElement&&!a.parentElement.matches('label,.bf-card,form')&&a.parentElement.children.length<4&&!$('label',a.parentElement))a=a.parentElement;
+   a.before(nota);
+   if(!opcion)e.focus({preventScroll:true});
+   nota.scrollIntoView({block:opcion?'center':'start'});
+  }
+  let enviando=false;
+  wiz.addEventListener('invalid',e=>{
+   e.preventDefault();if(!enviando)return;enviando=false;
+   const k=+e.target.closest('.bf-card')?.dataset.d;if(k&&k<4&&k!==step)show(k);falta(e.target);
+  },true);
   function valid(k){
+   sinNota();
    for(const e of $$(`.bf-card[data-d="${k}"] :is(input,select,textarea)`,form)){
     if(!seen(e))continue;
     if(e.type==='date'&&(!e.value||e.validity.customError)){say.textContent=e.validationMessage&&e.value?e.validationMessage:W.elige;e.scrollIntoView({block:'center'});return false}
-    // El aviso del navegador a veces no se ve en el teléfono: se dice también abajo, junto al botón.
-    if(!e.checkValidity()){const l=clean(e.closest('label')).split('*')[0].trim();say.textContent=e.validity.customError?e.validationMessage:{es:'Te falta completar',en:'Please fill in',fr:'Il manque',pt:'Falta preencher',it:'Manca',de:'Bitte ausfüllen'}[lang]+(l?': '+l:'.');e.scrollIntoView({block:'center'});e.reportValidity();return false}
+    if(!e.checkValidity()){falta(e);return false}
    }
    const bad=$('.bf-card[data-d="'+k+'"] #date-availability.error',form);
    if(bad&&clean(bad)){say.textContent=clean(bad);return false}
@@ -630,7 +659,7 @@
     const locked=panel.hidden||form.hidden;
     if(locked){say.textContent=clean($('#bf-need'))||clean($('#minimum'))||clean($('#df-need'))||'';return}
     show(2);
-   }else if(step===4)submit.click();
+   }else if(step===4){sinNota();enviando=true;submit.click();enviando=false}
    else if(valid(step))show(step+1);
   }
   let last=null;

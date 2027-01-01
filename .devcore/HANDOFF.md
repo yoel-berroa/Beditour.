@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2027-01-01T15:41:38-04:00
+- Fecha: 2027-01-01T15:51:23-04:00
 - Rama: main
-- Último commit base verificado: `67936b1307b5e0332e268c0c4fa9be6fc6100214` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Formulario (web de pruebas): cada paso con su figurita y cada excursión con su vehículo y destino: navegación → palmera (Samaná con ballenas → ballena), Santo Domingo → Los Tres Ojos, buggy y Polaris → pista, delfines → delfín, zip line → torre, caballo → cenote, Sacred River → río. Figuras nuevas: tresojos, pista, plataforma, jinete.
+- Último commit base verificado: `f9b144426a4ff5958cf4615b35d9b1808a96887e` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Formulario (web de pruebas): lo que falta se dice encima del campo, no con el globo del navegador, que tapaba la lista de hoteles. Zip line con cable, paradas y salpicón al final.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, … y 289 más
-- Avances anteriores: Web de pruebas: el simulador no arrancaba al publicarse (Cloudflare envuelve las funciones con `__name`) y el calendario salía todo tachado. Ayuda añadida y pr… | Formulario: tocar un día u otro botón mientras se escribe el hotel ya no pierde el toque (la pantalla se movía al cerrarse el teclado). Prueba en `tests/prueba… | Web de pruebas: la cinta ya no tapa el formulario; delfines avisa que primero va el hotel; Samaná solo ofrece los días de la temporada elegida; la hora del sim…
+- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 284 más
+- Avances anteriores: Formulario (web de pruebas): cada paso con su figurita y cada excursión con su vehículo y destino: navegación → palmera (Samaná con ballenas → ballena), Santo… | Web de pruebas: el simulador no arrancaba al publicarse (Cloudflare envuelve las funciones con `__name`) y el calendario salía todo tachado. Ayuda añadida y pr… | Formulario: tocar un día u otro botón mientras se escribe el hotel ya no pierde el toque (la pantalla se movía al cerrarse el teclado). Prueba en `tests/prueba…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
