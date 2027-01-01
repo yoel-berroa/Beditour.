@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-01 · Selector de zona: recuperar los datos ya no pisa lo que el cliente tocó en un teléfono lento (lo detectó la prueba de Safari en delfines).
+
 - 2027-01-01 · Selector de zona: siete mejoras (parque desde Bayahíbe, Santo Domingo fuera de la ciudad por coordinar, datos conservados al cambiar de zona, sección por su cuenta, aviso de mínimo 6, caducidad de 30 días y «Estoy o estaré en otro lugar» con WhatsApp). Prueba nueva tests/zonas.py.
 
 - 2027-01-01 · Guía del día publicada desde la cola: Excursiones desde Santo Domingo: Saona y Catalina en un día (/guia-excursiones-desde-santo-domingo). Búsqueda elegida: day trips from santo domingo. Quedan 2 preparadas.

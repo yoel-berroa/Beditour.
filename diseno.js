@@ -73,33 +73,44 @@
  const DATOS='d-datos',ruta=h=>new URL(h,location.href).pathname.replace(/\.html$/,''),campo=e=>e.id||e.name;
  const escritos=()=>$$('.d-res :is(input,select,textarea)').filter(e=>campo(e)&&e.id!=='origin'&&e.name!=='website'&&!/^(button|submit|hidden|file)$/.test(e.type)&&!/^(transport|bf-)/.test(e.name));
  const masDe=b=>Number((b.parentElement.textContent.match(/\d+/)||[])[0])||0;
+ // Lo que el cliente ya tocó en la página nueva manda: recuperar datos nunca lo pisa (en un teléfono lento llega después).
+ const tocados=new Set();let poniendo=false,falta=null,leido=false;
+ const marca=e=>{if(poniendo||!e.target.closest?.('.d-res')||!e.isTrusted&&e.target!==document.activeElement)return;const t=e.target.closest('button,input,select,textarea');if(!t)return;
+  if(e.type==='click'){if(t.matches('button[data-delta],.qty-btn'))[...t.parentElement.querySelectorAll('input,button')].forEach(x=>tocados.add(x))}else tocados.add(t.type==='radio'?t.name:t)};
+ for(const t of ['input','change','click'])document.addEventListener(t,marca,true);
+ const pone=f=>{poniendo=true;try{f()}finally{poniendo=false}};
+ const deFabrica=e=>e.tagName==='SELECT'?e.selectedIndex===Math.max(0,[...e.options].findIndex(o=>o.defaultSelected)):e.value===e.defaultValue;
  function guardaDatos(to){
+  // Si cambia otra vez de zona antes de recuperar lo anterior, se recupera ya.
+  if(!leido)traeDatos();falta?.();
   const d={at:Date.now(),to:ruta(to),de:location.pathname.replace(/\.html$/,''),v:{},r:{},n:{}};
-  escritos().forEach(e=>{if(e.type==='radio'){if(e.checked)d.r[e.name]=e.value}else if(e.type==='checkbox'){if(e.checked)d.v[campo(e)]=true}else if(e.value)d.v[campo(e)]=e.type==='tel'?window.beditoursPhone?.()||e.value:e.value});
+  escritos().forEach(e=>{if(e.type==='radio'){if(e.checked)d.r[e.name]=e.value}else if(e.type==='checkbox'){if(e.checked)d.v[campo(e)]=true}else if(e.value&&!deFabrica(e))d.v[campo(e)]=e.type==='tel'?window.beditoursPhone?.()||e.value:e.value});
   $$('.d-res .qty-btn[data-delta="1"]').forEach((b,i)=>{d.n[b.dataset.group||b.dataset.vehicle||i]=masDe(b)});
   d.fuera=!!window.beditoursOutside?.();
   try{sessionStorage.setItem(DATOS,JSON.stringify(d))}catch{}
  }
  function traeDatos(){
+  if(leido)return;leido=true;
   let d=null;try{d=JSON.parse(sessionStorage.getItem(DATOS));sessionStorage.removeItem(DATOS)}catch{}
   if(!d||d.to!==location.pathname.replace(/\.html$/,'')||Date.now()-d.at>600000)return;
   const avisa=(e,...t)=>t.forEach(x=>e.dispatchEvent(new Event(x,{bubbles:true})));
-  $$('.d-res .qty-btn[data-delta="1"]').forEach((b,i)=>{const k=b.dataset.group||b.dataset.vehicle||i,want=d.n[k];if(want===undefined)return;const less=$('[data-delta="-1"]',b.parentElement);for(let j=0;j<120&&masDe(b)!==want;j++){const was=masDe(b);(was<want?b:less)?.click();if(masDe(b)===was)break}});
+  pone(()=>$$('.d-res .qty-btn[data-delta="1"]').forEach((b,i)=>{const k=b.dataset.group||b.dataset.vehicle||i,want=d.n[k];if(want===undefined||tocados.has(b))return;const less=$('[data-delta="-1"]',b.parentElement);for(let j=0;j<120&&masDe(b)!==want;j++){const was=masDe(b);(was<want?b:less)?.click();if(masDe(b)===was)break}}));
   const pon=()=>escritos().forEach(e=>{
+   if(tocados.has(e.type==='radio'?e.name:e))return;
    if(e.type==='radio'){if(d.r[e.name]===e.value&&!e.checked&&!e.disabled){e.checked=true;avisa(e,'change')}return}
    const v=d.v[campo(e)];if(v===undefined||e.type!=='checkbox'&&e.value===v)return;
    if(e.type==='checkbox'){if(!e.checked)e.click();return}
    e.value=v;avisa(e,'input','change');
   });
   const hotel=$('#bt-pickup')||$('#customer-pickup')||$('#hotel');
-  const sigue=()=>{
+  const sigue=()=>pone(()=>{
    if(d.fuera)window.beditoursOutside?.(true);pon();
    // El hotel de la otra zona ya no sirve aquí.
-   if(hotel&&d.de!==d.to&&(window.btZoneBlock?.()||window.beditoursElsewhere?.(hotel.value))){hotel.value='';window.beditoursOutside?.(false);avisa(hotel,'input','change')}
+   if(hotel&&!tocados.has(hotel)&&d.de!==d.to&&(window.btZoneBlock?.()||window.beditoursElsewhere?.(hotel.value))){hotel.value='';window.beditoursOutside?.(false);avisa(hotel,'input','change')}
    // Tarjeta y PayPal se activan cuando carga el pago.
-   setTimeout(()=>{if(d.r.payment_method){const r=$('.d-res input[name=payment_method][value="'+d.r.payment_method+'"]');if(r&&!r.disabled&&!$('.d-res input[name=payment_method]:checked')){r.checked=true;avisa(r,'change')}}},2500);
-  };
-  let hecho=false;const una=()=>{if(!hecho){hecho=true;sigue()}};
+   setTimeout(()=>{if(d.r.payment_method&&!tocados.has('payment_method')){const r=$('.d-res input[name=payment_method][value="'+d.r.payment_method+'"]');if(r&&!r.disabled&&!$('.d-res input[name=payment_method]:checked')){r.checked=true;avisa(r,'change')}}},2500);
+  });
+  let hecho=false;const una=falta=()=>{if(!hecho){hecho=true;sigue()}};
   if(!hotel||window.beditoursHotelZone?.('Sunscape Dominicus'))una();else{addEventListener('bt-hoteles',una,{once:true});setTimeout(una,2500)}
  }
  // Solo en la web de pruebas: «?nuevo» olvida la zona para verla como un cliente que entra por primera vez.

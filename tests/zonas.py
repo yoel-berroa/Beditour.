@@ -36,6 +36,11 @@ with sync_playwright() as pw:
  p.locator('.d-res .d-mizona button').click();p.wait_for_timeout(1800);p.locator('.d-res .d-lugares button').nth(1).click();p.wait_for_timeout(3500)
  assert 'desde-bayahibe' in p.url,p.url
  assert [p.input_value(x) for x in('#bt-date','#bt-pickup','#bt-name')]==['2027-01-08','','Prueba Interna']
+ assert not p.errs,p.errs
+ # Teléfono lento: lo que el cliente toca antes de recuperar los datos no se pierde.
+ p=nueva(b);ir(p,'/delfines-punta-cana#reservar');p.locator('.d-res .d-lugares button').nth(0).click();p.wait_for_timeout(1200);p.wait_for_function("!document.getElementById('fields').disabled")
+ p.fill('#q0','1');p.fill('#q1','1');p.wait_for_timeout(3500);assert [p.input_value('#q0'),p.input_value('#q1')]==['1','1'],'no pisa lo elegido'
+ p.locator('.d-res .d-mizona button').click();p.wait_for_timeout(1500);p.locator('.d-res .d-lugares button').nth(0).click();p.wait_for_timeout(4500);assert [p.input_value('#q0'),p.input_value('#q1')]==['1','1'],'conserva lo elegido en delfines'
  assert not p.errs,p.errs;b.close()
 # La lista de pueblos fuera de la capital es la misma en la página y en el servidor.
 js=re.search(r"TOWNS = '([^']+)'",(R/'hotel-autocomplete.js').read_text())[1];ts=re.search(r'const towns="([^"]+)"',(R/'supabase/functions/create-reservation/index.ts').read_text())[1];assert js==ts
