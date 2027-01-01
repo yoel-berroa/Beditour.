@@ -123,13 +123,12 @@ Cuando su zona no tiene recogida, la ficha y la reserva dicen «Llegas por tu cu
 beditours.com/hoy enseña primero la excursión del día (la que más piezas lleva publicadas hoy) y después las de los días anteriores, hasta tres. Solo cuenta lo publicado: hasta la historia de las 8:00 sigue la del día anterior. Lo da public.beditour_hoy().
 
 ## Hoteles sin hora de recogida (1/1/2027)
-- **Parque (propietario, 1/1/2027, sustituye lo de abajo para Adventure Park):** solo hay recogida en los 96 hoteles de la hoja del parque (válida desde el 20/6/2026), con su hora. Un hotel que no está en ella no se puede elegir: se le dice que no está en la lista de recogidas y que la única opción es ir por su cuenta, con las horas de llegada. No añadir hoteles al parque en la revisión de los lunes. Transporte según el tarifario del parque (1/11/2026 al 31/10/2027): Bayahibe US$100 y Miches US$180, por grupo de 1 a 10.
-- La hora solo la tienen los hoteles de las hojas del parque (`turnos`) y de Dolphin Explorer (`slots` sin `pending`). Un hotel nuevo, o fuera de la lista, elige turno **sin hora** y el propietario se la da después; nunca inventar ni enseñar una hora.
-- Delfines: las horas de una ruta `pending` son la más temprana de su zona y solo sirven para cerrar a tiempo. `free` = fuera de la lista: no se puede pagar hasta que el propietario confirme.
-- Las listas se amplían en `scripts/hoteles/agregar.py` (general, parque, delfines y capital) y luego se cargan en la base `scripts/hoteles/delfines.sql` y `conocidos.sql`. Después hay que volver a construir las páginas.
+- **Parque (propietario, 1/1/2027, Adventure Park):** solo hay recogida en los 96 hoteles de la hoja del parque (válida desde el 20/6/2026), con su hora. Un hotel que no está en ella no se puede elegir: se le dice que no está en la lista de recogidas y que la única opción es ir por su cuenta, con las horas de llegada. Transporte según el tarifario del parque (1/11/2026 al 31/10/2027): Bayahibe US$100 y Miches US$180, por grupo de 1 a 10.
+- **Delfines (propietario, 1/1/2027):** la misma regla con los 90 hoteles de las hojas de Dolphin Explorer. Quien no está en ellas va por su cuenta y ve llegada e inicio: 8:30→9:30, 10:30→11:30 y 1:10→2:45 p. m. Bayahibe: US$15 por persona, lunes y jueves, un turno.
+- Nunca inventar una hora ni añadir hoteles a esas dos listas; un hotel nuevo solo entra en la lista general (`scripts/hoteles/agregar.py`) y en la capital, y luego se carga `conocidos.sql`. Después hay que volver a construir las páginas.
+- Las rutas `pending` y `free` de delfines quedan en la base solo para las reservas hechas antes de esta regla.
 - Los hoteles de la capital van en `assets/hoteles-capital.json`, aparte, porque la lista general decide zona y taxi.
 - Hotel que un cliente escribe y no se reconoce: `bt_notify.hoteles_nuevos` (un aviso de Telegram por nombre) y se añade en la revisión de los lunes.
-- Casa de Campo y los hoteles de la ciudad de La Romana no están en la lista a propósito: no tienen taxi fijado.
 
 ## Freno contra reservas falsas (1/1/2027)
 - La base decide (`beditour_brake`): se activa con 10 reservas en 15 minutos, 20 en una hora, 60 en un día o 60 correos enviados hoy; se apaga a los 30 minutos sin intentos sin comprobar. Avisa al propietario por Telegram.

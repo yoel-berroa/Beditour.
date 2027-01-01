@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-01 · Delfines: recogida solo en los 90 hoteles de las hojas de Dolphin Explorer; con cualquier otro, solo por su cuenta, con hora de llegada y de inicio (6 idiomas, tests/delfines-hoteles.py).
+
 - 2027-01-01 · Adventure Park: recogida solo en los 96 hoteles de la hoja del parque; con cualquier otro, la única opción es ir por su cuenta y se le enseñan las horas de llegada (6 idiomas, tests/parque-hoteles.py).
 
 - 2027-01-01 · Freno: la casilla también en los formularios de Isla Saona; prueba con el diseño real en los 16 formularios (tests/freno-diseno.py).

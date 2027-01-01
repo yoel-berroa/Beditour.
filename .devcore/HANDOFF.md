@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2027-01-01T18:15:42-04:00
+- Fecha: 2027-01-01T18:33:15-04:00
 - Rama: main
-- Último commit base verificado: `8cbac58f20b1ac8672ecf3473983291bc9d93ed2` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Adventure Park: recogida solo en los 96 hoteles de la hoja del parque; con cualquier otro, la única opción es ir por su cuenta y se le enseñan las horas de llegada (6 idiomas, tests/parque-hoteles.py).
+- Último commit base verificado: `c66217dc3628327c68ae7e626d90325e3de682c7` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Delfines: recogida solo en los 90 hoteles de las hojas de Dolphin Explorer; con cualquier otro, solo por su cuenta, con hora de llegada y de inicio (6 idiomas, tests/delfines-hoteles.py).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, .github/workflows/prueba-equipos.yml, assets/i18n/de/parque.js, assets/i18n/en/parque.js, assets/i18n/fr/parque.js, assets/i18n/it/parque.js, assets/i18n/pt/parque.js, assets/parque/hoteles.json, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, … y 158 más
-- Avances anteriores: Freno: la casilla también en los formularios de Isla Saona; prueba con el diseño real en los 16 formularios (tests/freno-diseno.py). | Freno automático contra reservas falsas con comprobación de persona, aviso por Telegram y reserva de correos. | Adventure Park: quien va directo ve la hora de llegada y de inicio de cada turno (web, correo, WhatsApp y aviso del propietario).
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, .github/workflows/prueba-equipos.yml, assets/delfines/hoteles.json, assets/i18n/de/delfines.js, assets/i18n/en/delfines.js, assets/i18n/fr/delfines.js, assets/i18n/it/delfines.js, assets/i18n/pt/delfines.js, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, delfines-explorer-punta-cana.html, delfines-funtastic-punta-cana.html, … y 23 más
+- Avances anteriores: Adventure Park: recogida solo en los 96 hoteles de la hoja del parque; con cualquier otro, la única opción es ir por su cuenta y se le enseñan las horas de lle… | Freno: la casilla también en los formularios de Isla Saona; prueba con el diseño real en los 16 formularios (tests/freno-diseno.py). | Freno automático contra reservas falsas con comprobación de persona, aviso por Telegram y reserva de correos.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

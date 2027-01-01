@@ -26,6 +26,7 @@ jobs:
       - run: mkdir salida && DISPOSITIVO=${{ matrix.equipo }} FOTOS=salida python -u scripts/revision_botones.py salida/${{ matrix.equipo }}.json
       - run: DISPOSITIVO=${{ matrix.equipo }} python -u tests/freno-diseno.py
       - run: DISPOSITIVO=${{ matrix.equipo }} python -u tests/parque-hoteles.py
+      - run: DISPOSITIVO=${{ matrix.equipo }} python -u tests/delfines-hoteles.py
       - uses: actions/upload-artifact@v4
         with: {name: 'equipo-${{ matrix.equipo }}', path: salida}
   publicar:
