@@ -168,7 +168,6 @@ html.d-abierto,html.d-abierto body{overflow:hidden}
 .d .d-res{grid-template-columns:minmax(0,1fr)}
 .d .d-res #date-availability{position:static!important;margin:10px 0!important}
 /* Desde Punta Cana el precio es el mismo: la llegada se pregunta una vez, junto al hotel. */
-.d .d-res.d-una #saona .bf-how{display:none}
 .d .d-res #reserva{padding:0;border:0;background:none;box-shadow:none}
 .d .d-coral{color:var(--tinta)!important}
 .d .d-res #date-availability:not(:empty){display:block}
@@ -639,7 +638,7 @@ html.d-lee{overflow:hidden}
 .d .d-res :is(p,small,span,strong){hyphens:manual}
 /* Las dos formas de llegar, iguales en todas las excursiones */
 .d .d-res .bf-how{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
-.d .d-res.d-una #saona .bf-how{display:none}
+.d .d-res #saona .bf-how,.d .d-res #minimum.d-luego{display:none!important}
 .d .d-res .bf-how:not(#_) label{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;min-height:118px;margin:0;padding:14px;font-size:16px;line-height:1.25}
 .d .d-res .bf-how:not(#_) label input{position:absolute;right:12px;top:12px;margin:0!important}
 .d .d-res .bf-card p.bf-note{margin-top:0}
@@ -732,3 +731,4 @@ html.d-lee{overflow:hidden}
 .d .d-est.d-quedo .d-fig{opacity:1;filter:none}
 @keyframes d-pop{0%,26%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,177,61,.6),0 0 0 0 rgba(255,177,61,0)}7%{transform:scale(1.32)}13%{transform:scale(1)}19%{transform:scale(1.32)}46%{transform:scale(1.06);box-shadow:0 0 0 6px rgba(255,192,77,.5),0 0 20px 7px rgba(255,177,61,.85);filter:brightness(1.12)}78%{box-shadow:0 0 0 11px rgba(255,192,77,0),0 0 6px 2px rgba(255,177,61,.2)}}
 @media(prefers-reduced-motion:reduce){.d .d-est.d-quedo{animation:none}}
+.d .d-res .d-minimo{margin:0 0 18px;padding:12px 14px;border-radius:14px;background:var(--arena);font-size:16px;line-height:1.45;font-weight:600;color:var(--tinta)}

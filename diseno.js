@@ -525,15 +525,15 @@
    polaris:noche?['buggy','pista','casco hotel luna cenote copa fiesta']:['buggy','pista','licencia hotel casco reloj laberinto cenote'],
    zip:['tirolina','piscina','zapato hotel casco reloj laberinto cascada'],
    caballo:['jinete','cenote','zapato hotel casco reloj laberinto plato'],
-   river:noche?['bus','rio','traje hotel luna cenote copa fiesta']:['bus','rio','traje hotel casco reloj laberinto cascada'],
+   river:noche?['bus','rio','ropa hotel luna cenote copa fiesta']:['bus','rio','ropa hotel casco reloj laberinto cascada'],
    adventure:['bus','cenote','casco hotel buggy zip caballo rio'],
-   catamaran:['cat','palmera','traje hotel sol snorkel nota copa'],
-   delfin:['bus','delfin','traje hotel sol reloj altura nadar'],
-   jet:['jet','palmera','traje hotel muelle guia ave estrella'],
-   lancha:['lancha','palmera','traje hotel snorkel - plato copa'],barco:['lancha','palmera','traje hotel snorkel - plato copa'],
+   catamaran:['cat','palmera','sombrero hotel sol snorkel nota copa'],
+   delfin:['bus','delfin','bolsa hotel sol reloj altura nadar'],
+   jet:['jet','palmera','bolsa hotel muelle guia ave estrella'],
+   lancha:['lancha','palmera','sombrero hotel snorkel - plato copa'],barco:['lancha','palmera','sombrero hotel snorkel - plato copa'],
    samana:['lancha','palmera','camara hotel muelle - camion cascada'],
-   vip:['cat','palmera','traje hotel snorkel - tortuga estrella'],catalina:['cat','palmera','traje hotel muelle - snorkel plato'],
-   saona:['cat','palmera','traje hotel faro - estrella plato']}[ride];
+   vip:['cat','palmera','sombrero hotel snorkel - tortuga estrella'],catalina:['cat','palmera','sombrero hotel muelle - snorkel plato'],
+   saona:['cat','palmera','sombrero hotel faro - estrella plato']}[ride];
   const car=make('span','d-viaja'),fin=make('span','d-meta-fin');let est=[];
   const camino=tot=>{
    if(est.length===tot)return;
@@ -667,7 +667,21 @@
    e.preventDefault();if(!enviando)return;enviando=false;
    const k=+e.target.closest('.bf-card')?.dataset.d;if(k&&k<6&&k!==step)show(k);falta(e.target);
   },true);
+  // Recógeme o voy por mi cuenta se pregunta solo en el paso del hotel. Desde Santo Domingo la recogida pide un mínimo de
+  // personas: se dice en ese paso, y quien va por su cuenta con menos personas puede seguir.
+  const minimo=$('#minimum',main),aviso=make('p','d-minimo'),recoge=()=>$('input[name=transport][value=pickup]',main),yo=()=>$('input[name=transport][value=own]',main);
+  aviso.setAttribute('role','status');
+  const pagan=()=>['adult','adults','child','children'].reduce((n,x)=>n+(Number($('#'+x,controls)?.value??$('#'+x,controls)?.textContent)||0),0);
+  const corto=()=>/-desde-santo-domingo$/.test(slug)&&!!recoge()&&!!yo()&&recoge().checked&&$('#quote',main)?.disabled&&pagan()>0;
+  const marca=e=>{e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))};
+  const abreCorto=()=>{const a=yo(),b=recoge();marca(a);start.click();marca(b);const n=$('#bf-need');if(n)n.textContent=''};
+  const verMinimo=()=>{
+   if(!minimo)return;const c=corto(),h=$('.bf-card[data-d="2"] .bf-how',form);minimo.classList.toggle('d-luego',c);
+   if(c&&h){if(!aviso.isConnected)h.after(aviso);write(aviso,clean(minimo)+' '+{es:'Agrega personas o elige ir por tu cuenta.',en:'Add people or choose to get there on your own.',fr:'Ajoutez des personnes ou choisissez de venir par vos propres moyens.',pt:'Adicione pessoas ou escolha ir por conta própria.',it:'Aggiungi persone o scegli di arrivare per conto tuo.',de:'Fügen Sie Personen hinzu oder reisen Sie selbst an.'}[lang])}else aviso.remove();
+  };
+  if(minimo){new MutationObserver(verMinimo).observe(minimo,{childList:true,characterData:true,subtree:true});main.addEventListener('change',()=>setTimeout(verMinimo));setTimeout(verMinimo)}
   function valid(k){
+   if(k===2&&corto()){verMinimo();say.textContent=clean(aviso);aviso.scrollIntoView({block:'center'});return false}
    sinNota();
    for(const e of $$(`.bf-card[data-d="${k}"] :is(input,select,textarea)`,form)){
     if(!seen(e))continue;
@@ -682,6 +696,7 @@
    if(step===1){
     if(zona&&!zona.dataset.ok){say.textContent=zona.classList.contains('d-nohay')?$('h2',zona).textContent:W.pideZona;body.scrollTop=0;return}
     start.click();
+    if((panel.hidden||form.hidden)&&corto())abreCorto();
     const locked=panel.hidden||form.hidden;
     if(locked){say.textContent=clean($('#bf-need'))||clean($('#minimum'))||clean($('#df-need'))||'';return}
     show(2);
