@@ -1,10 +1,14 @@
 """Elige el día en el formulario tal como lo sirve la web de pruebas (simulador incluido). DISPOSITIVO=iphone|android|…"""
-import os,sys,subprocess,time
+import os,sys,subprocess,time,socket
 from pathlib import Path
 R=Path(__file__).resolve().parents[1];sys.path.insert(0,str(R/'scripts'));os.environ.setdefault('LOCAL','1')
 from revision_botones import EQUIPOS,abrir,zona,tap
 from playwright.sync_api import sync_playwright
-srv=subprocess.Popen(['node',str(R/'tests/pruebas-servidor.mjs')]);time.sleep(1);mal=[]
+srv=subprocess.Popen(['node',str(R/'tests/pruebas-servidor.mjs')]);mal=[]
+# El servidor puede tardar en arrancar: se espera a que responda.
+for _ in range(100):
+ try:socket.create_connection(('localhost',8123),.3).close();break
+ except OSError:time.sleep(.2)
 V="()=>{const f=document.querySelector('.sal-field input[type=date]');return [f.value,f.validationMessage,document.querySelectorAll('.d-dias button').length]}"
 try:
  with sync_playwright() as pw:
