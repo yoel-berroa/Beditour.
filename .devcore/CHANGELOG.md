@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-01 · Web de pruebas: el simulador no arrancaba al publicarse (Cloudflare envuelve las funciones con `__name`) y el calendario salía todo tachado. Ayuda añadida y prueba que imita el archivo publicado.
+
 - 2027-01-01 · Formulario: tocar un día u otro botón mientras se escribe el hotel ya no pierde el toque (la pantalla se movía al cerrarse el teclado). Prueba en `tests/pruebas-dia.py`.
 
 - 2027-01-01 · Web de pruebas: la cinta ya no tapa el formulario; delfines avisa que primero va el hotel; Samaná solo ofrece los días de la temporada elegida; la hora del simulador no depende del navegador. `tests/pruebas-dia.py` elige el día en once excursiones y corre en iPhone, Android y computadora al subir a la rama pruebas.

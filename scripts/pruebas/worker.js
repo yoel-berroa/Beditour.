@@ -2,6 +2,9 @@
 // La política de contenido impide que el navegador hable con otro servidor; el simulador da la respuesta de ejemplo.
 const CSP = "default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self'; form-action 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com; frame-ancestors 'self'; base-uri 'self'";
 
+// Al publicar, Cloudflare envuelve las funciones con «__name», que no existe en el navegador: sin esto el simulador no arranca.
+const AYUDA = 'var __name=f=>f;';
+
 function simulador() {
   const real = window.fetch.bind(window), espera = ms => new Promise(r => setTimeout(r, ms));
   const uuid = () => crypto.randomUUID(), total = () => {
@@ -66,7 +69,7 @@ export default {
     const sale = new Response(r.body, { status: r.status, headers: h });
     if (!(h.get('Content-Type') || '').includes('text/html')) return sale;
     return new HTMLRewriter()
-      .on('head', { element(e) { e.prepend('<script>(' + simulador + ')()</script>', { html: true }); } })
+      .on('head', { element(e) { e.prepend('<script>' + AYUDA + '(' + simulador + ')()</script>', { html: true }); } })
       .on('body', { element(e) { e.prepend(cinta, { html: true }); } })
       .transform(sale);
   }
