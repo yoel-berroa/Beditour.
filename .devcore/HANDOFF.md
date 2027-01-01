@@ -1,7 +1,7 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-31T20:13:42-04:00
+- Fecha: 2026-12-31T20:17:44-04:00
 - Rama: main
-- Último commit base verificado: `ae41b57b51e89b61fb88831b23c867b98a5ad7e1` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `a9b484d034cf4d31dc9571e557be84aa0382c0b3` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: la publicación diaria de foto (12:30) sale en carrusel de 5 en Instagram y Facebook (pedido y aprobado por el propietario): su tarjeta y 4 fotos de la misma excursión en assets/social/carrusel.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
