@@ -9,6 +9,8 @@ const alone=el('pq-alone');
 // Bayahibe y Miches: transporte con suplemento por cada 10 personas, solo en el primer turno.
 const fare={Bayahibe:100,Miches:180};
 const zone=()=>{
+ // Quien va directo al parque no usa transporte: sin suplemento y con todos los turnos, esté o no su hotel en la lista.
+ if(window.btTransport?.()==='own')return 'Punta Cana';
  // Sitio fuera de la lista: precio sin transporte; el traslado se fija al coordinar la recogida (el catamarán privado no pasa por ahí).
  if(el('bt-panel').dataset.tour!=='adventure-park-privado'&&window.beditoursFree?.())return 'Punta Cana';
  const v=el('bt-pickup').value,known=window.beditoursHotelZone?.(v);
@@ -54,13 +56,15 @@ function photos(){
  const code=chosen().value;box.hidden=code.length<2;
  box.querySelectorAll('[data-act]').forEach(f=>{f.hidden=!code.includes(f.dataset.act)});
 }
+// Quien va directo al parque: [llegada, inicio] de cada turno; el 4 es el de noche (propietario, 1/1/2027).
+window.btParkOwn={1:['8:30 AM','9:00 AM'],2:['11:30 AM','12:00 PM'],3:['1:30 PM','2:00 PM'],4:['5:30 PM','6:00 PM']};
 const luego=({"es":"La hora de recogida te la damos por WhatsApp","en":"We will send you the pickup time on WhatsApp","fr":"L’heure de prise en charge vous sera envoyée par WhatsApp","pt":"O horário da busca será enviado pelo WhatsApp","it":"L’orario del prelievo te lo inviamo su WhatsApp","de":"Die Abholzeit schicken wir per WhatsApp"})[document.documentElement.lang];
 const sinHora=()=>{const h=window.beditoursHotel?.(el('bt-pickup').value);return h?!h.turnos:!!window.beditoursOutside?.()||!!window.beditoursFree?.()};
 function shifts(){
  const max=Number(chosen().dataset.turnos),far=zone()!=='Punta Cana',times=window.beditoursHotel?.(el('bt-pickup').value)?.turnos;
  let open=0,exact='';
- // Quien va por su cuenta no tiene hora de recogida: la de llegada se la damos por WhatsApp.
- const solo=window.btTransport?.()==='own',llegada=({"es":"Hora de llegada: te la damos por WhatsApp","en":"Arrival time: we will send it on WhatsApp","fr":"Heure d’arrivée : envoyée par WhatsApp","pt":"Horário de chegada: enviamos pelo WhatsApp","it":"Orario di arrivo: te lo inviamo su WhatsApp","de":"Ankunftszeit: kommt per WhatsApp"})[document.documentElement.lang];
+ // Quien va por su cuenta no tiene hora de recogida: ve la de estar en el parque, media hora antes de que empiece su turno.
+ const solo=window.btTransport?.()==='own',llega=({"es":"Llega a las {h} · empieza a las {s}","en":"Arrive at {h} · starts at {s}","fr":"Arrivée à {h} · début à {s}","pt":"Chegue às {h} · começa às {s}","it":"Arriva alle {h} · inizia alle {s}","de":"Ankunft um {h} · Beginn um {s}"})[document.documentElement.lang];
  document.querySelectorAll('input[name="turno"]').forEach(r=>{
   const n=Number(r.value),ok=max===4?!far:n<=(far?1:max);
   r.closest('label').hidden=!ok;r.disabled=!ok;if(!ok)r.checked=false;else open++;
@@ -69,7 +73,7 @@ function shifts(){
   const t=times?.[n-1],[h,m]=(t||'').split(':');
   const hour=t?(h%12||12)+':'+m+(h<12?' AM':' PM'):'';
   // Hotel sin hora en la hoja del parque, o fuera de la lista: elige el turno y la hora se le da después (propietario, 1/1/2027).
-  text.textContent=solo?llegada:t?"Abholung an Ihrem Hotel: "+hour:sinHora()?luego:text.dataset.rango;
+  text.textContent=solo?llega.replace('{h}',btParkOwn[n][0]).replace('{s}',btParkOwn[n][1]):t?"Abholung an Ihrem Hotel: "+hour:sinHora()?luego:text.dataset.rango;
   if(r.checked)exact=hour;
  });
  // Hotel en la lista del parque: la hora ya se sabe y se dice, igual que en delfines. Si no, se confirma por WhatsApp.

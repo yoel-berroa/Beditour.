@@ -52,6 +52,18 @@ with sync_playwright() as pw:
   a=turnos(h);assert len(a)==3 and not any(hora.search(x) for x in a),(h,a)
  p.evaluate("window.beditoursOutside(true)");a=turnos('Casa Pepe');assert len(a)==3 and not any(hora.search(x) for x in a),a
  assert p.evaluate("window.beditoursFree()") and 'fuera de la lista del parque' in p.evaluate("window.btTransportNote()")
+ # Directo al parque: llegada e inicio de cada turno, sin transporte, esté o no el hotel en la lista.
+ for lang in ['','/en','/fr','/pt','/it','/de']:
+  for page,n in [('zip-line-punta-cana',3),('polaris-de-noche-punta-cana',1)]:
+   p.goto('https://beditours.com'+lang+'/'+page);p.wait_for_selector('.bt-hotel-suggest',state='attached')
+   for h in ['','Casa Pepe','Villa Iguana']:
+    p.evaluate("h=>{const e=document.getElementById('bt-pickup');e.value=h;e.dispatchEvent(new Event('input',{bubbles:true}));const r=document.querySelector('input[name=transport][value=own]');r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}",h);p.wait_for_timeout(60)
+    a=p.evaluate("[...document.querySelectorAll('#turnos label:not([hidden]) [data-hora]')].map(x=>x.textContent)")
+    want=[('5:30 PM','6:00 PM')] if n==1 else [('8:30 AM','9:00 AM'),('11:30 AM','12:00 PM'),('1:30 PM','2:00 PM')]
+    assert len(a)==n and all(x in t and y in t for t,(x,y) in zip(a,want)),(lang,page,h,a)
+    assert p.evaluate("calc().trip")==0 if p.evaluate("typeof calc")=='function' else True
+    assert p.evaluate("document.querySelector('#pq-zona').hidden"),(lang,h)
+   if not lang:print(a,p.evaluate("document.querySelector('input[name=transport][value=own]').closest('.bf-card,fieldset,div').parentElement.innerText")[:400]);assert want[0][0] in p.evaluate("(document.querySelector('input[name=turno]').checked=true,window.btTransportNote())")
  # Capital: se sugieren sus hoteles y no obligan; las marcas de Punta Cana no se confunden.
  p.goto('https://beditours.com/isla-saona-desde-santo-domingo');p.wait_for_selector('.bt-hotel-suggest',state='attached');p.wait_for_timeout(300)
  els=lambda v:p.evaluate("v=>window.beditoursElsewhere(v)",v)

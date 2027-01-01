@@ -6,6 +6,7 @@ const {quote}=await import(join(dir,"q.mjs")),b=(s,a,c,o="Punta Cana")=>quote({t
 assert.equal(b(1,1,0).extra_usd,190);assert.equal(b(2,0,1).extra_usd,220);assert.deepEqual([b(1,0,5).extra_usd,b(1,0,5).group_size],[1100,10]);assert.deepEqual([b(1,2,3).extra_usd,b(1,2,3).group_size],[1040,8]);
 for(const bad of [b(1,3,3),b(1,0,0),b(3,1,0),b(1,6,0),b(1,-1,2),b(1,1,0,"Bayahibe"),b(1,1.5,0)])assert.equal(bad,null);
 writeFileSync(join(dir,"fecha.ts"),readFileSync(".github/beditours-notifications/fecha.ts","utf8"));
+writeFileSync(join(dir,"parque.ts"),readFileSync(".github/beditours-notifications/parque.ts","utf8"));
 writeFileSync(join(dir,"carta.ts"),readFileSync(".github/beditours-notifications/carta.ts","utf8"));
 writeFileSync(join(dir,"j.mjs"),stripTypeScriptTypes(readFileSync(".github/beditours-notifications/jetski.ts","utf8")));
 const {jetMeeting,jetAction,jetMail,jetWhatsapp,jetNote,jetName}=await import(join(dir,"j.mjs"));

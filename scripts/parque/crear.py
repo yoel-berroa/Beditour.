@@ -194,7 +194,7 @@ def pagina(slug,p):
  b+='<section class="jet-list pq-faq"><h2>Preguntas frecuentes</h2>'+''.join(f'<h3>{x}</h3><p>{y}</p>' for x,y in q)+'</section>'
  tail=s[s.index('<section class="bt-reviews"'):]
  tail=re.sub(r'<strong>US\$190</strong><span>por jet ski</span>',f'<strong>{usd(u)}</strong><span>por persona</span>',tail)
- tail=re.sub(r'</footer><script>.*?</script>','</footer><script src="/parque.js?v=10"></script>',tail,count=1,flags=re.S)
+ tail=re.sub(r'</footer><script>.*?</script>','</footer><script src="/parque.js?v=11"></script>',tail,count=1,flags=re.S)
  tail=tail.replace('/salidas.js?v=10','/salidas.js?v=11').replace('/reservar.js?v=29','/reservar.js?v=30')
  from urllib.parse import quote
  tail=re.sub(r'text=Hola[^"]+',lambda m:'text='+quote('Hola, Beditours. Me gustaría saber más sobre: '+p['h1']+'.'),tail,count=1)

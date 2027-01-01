@@ -19,6 +19,9 @@ const pick={
  pt:["Olá, {n}. Aqui é a Beditours. Escrevemos sobre sua reserva para {t} no dia {d}.","Buscamos você às {h}. Local: {p}."],
  it:["Ciao, {n}. Ti scriviamo da Beditours per la tua prenotazione per {t} del {d}.","Ti veniamo a prendere alle {h}. Luogo: {p}."],
  de:["Hallo, {n}. Hier ist Beditours zu deiner Buchung für {t} am {d}.","Wir holen dich um {h} ab. Ort: {p}."]};
+// Quien va directo al parque: [llegada, inicio] de cada turno; el 4 es el de noche (igual que btParkOwn en parque.js).
+export const parkOwn={1:["8:30 AM","9:00 AM"],2:["11:30 AM","12:00 PM"],3:["1:30 PM","2:00 PM"],4:["5:30 PM","6:00 PM"]};
+export const parkArrive={es:"Tienes que estar en el parque a las {h}. Tu turno empieza a las {s}.",en:"You need to be at the park at {h}. Your slot starts at {s}.",fr:"Vous devez être au parc à {h}. Votre créneau commence à {s}.",pt:"Você precisa estar no parque às {h}. Seu turno começa às {s}.",it:"Devi essere al parco alle {h}. Il tuo turno inizia alle {s}.",de:"Sie müssen um {h} im Park sein. Ihr Turnus beginnt um {s}."};
 // Saludo de WhatsApp sin prometer una hora: también lo usa delfines.
 export const waHello=lang=>pick[Object.hasOwn(pick,lang||"")?lang:"es"][0];
 export const parkPickup=x=>{

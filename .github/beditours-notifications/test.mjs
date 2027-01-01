@@ -95,6 +95,14 @@ for(const lang of ['es','en','fr','pt','it','de'])for(const [h,want] of [['8:10'
  for(const y of [{...x,notes:'Hora de recogida: hotel fuera de la lista del parque, hay que consultarla.'},{...x,tour:'Buggy'}])assert(parkPickup(y)===null&&envelope(y,false,y.email).text.includes(dictionaries[lang][19])&&!text(y).includes(line));
  if(h==='8:10')console.log(text(x));
 }
+// Directo al parque: correo y WhatsApp dicen a qué hora llegar y a qué hora empieza, sin hablar de recogida.
+for(const lang of ['es','en','fr','pt','it','de'])for(const [shift,h,s] of [[1,'8:30 AM','9:00 AM'],[2,'11:30 AM','12:00 PM'],[3,'1:30 PM','2:00 PM'],[4,'5:30 PM','6:00 PM']]){
+ const x={lang,tour:'Adventure Park · Zip Line',reference:'BED-AAAAAAAAAAAA',customer:'QA',consent:true,phone:'+18095550127',email:'t@example.invalid',date:'2027-02-10',method:'cash',status:'confirmed',total:198,received:0,paid:'pending',created:new Date(),people:2,size:2,origin:'Punta Cana',adults:0,children:0,infants:0,pickup:'Bávaro Adventure Park (llegada '+h+') · https://maps.google.com/?q=18.608065,-68.386690',notes:'',deposit:0,park:{shift,solo:0}};
+ const wa=new URL(whatsapp(x)).searchParams.get('text');
+ for(const m of [wa,envelope(x,false,x.email).text,envelope({...x,consent:false},false,x.email).text])assert(m.includes(h)&&m.includes(s)&&m.includes('?q=18.608065,-68.386690')&&!/[{}]|undefined/.test(m),m);
+ assert(envelope(x,true,'a@example.com').text.includes(h));if(lang==='es'&&shift===3)console.log(wa);
+}
+console.log('Directo al parque OK');
 // Delfines: el WhatsApp dice la hora del turno confirmado, pedido o propuesto; cerrado, no promete ninguna.
 for(const lang of ['es','en','fr','pt','it','de']){
  const x=(state,more={})=>({lang,reference:'BED-AAAAAAAAAAAA',tour:'Delfines en Punta Cana',pickup:'Majestic Mirage',date:'2027-01-10',phone:'+18095550101',consent:true,email:'t@example.invalid',customer:'Juan',people:2,total:240,track:'t',paid:'pending',dolphin:{state,requested:'1',offer:null,final:null,rev:0,cost:1,qty:[2,0,0,0,0],route:{meeting:'Recepción',slots:{1:['07:50'],3:['09:50'],5:['12:20']}},method:'cash',...more}});

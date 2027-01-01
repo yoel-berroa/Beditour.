@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2027-01-01T12:16:43-04:00
+- Fecha: 2027-01-01T12:54:29-04:00
 - Rama: main
-- Último commit base verificado: `665e0eeb4fa2f0af4ade9c94c0eacffb989844c8` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Lista de hoteles ampliada (general 204, capital 91); parque y delfines aceptan hoteles sin hora y fuera de la lista con turnos sin hora; aviso de hotel nuevo por Telegram.
+- Último commit base verificado: `da87445c5cfbcc04cea9605eabe5e4668ea109e8` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Adventure Park: quien va directo ve la hora de llegada y de inicio de cada turno (web, correo, WhatsApp y aviso del propietario).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, .github/beditours-notifications/dispatcher.ts, .github/beditours-notifications/operations.ts, admin-reservas.html, assets/delfines/hoteles.json, assets/hoteles.json, assets/i18n/de/delfines.js, assets/i18n/de/parque.js, assets/i18n/en/delfines.js, assets/i18n/en/parque.js, assets/i18n/fr/delfines.js, assets/i18n/fr/parque.js, assets/i18n/it/delfines.js, assets/i18n/it/parque.js, … y 196 más
-- Avances anteriores: Selector de zona: se vuelve a preguntar a los 7 días (antes 30). | Tarjetas desde Santo Domingo: el aviso del mínimo de 6 dice también que al muelle no hay mínimo. | /hoy: primero la excursión del día, según la programación; antes mandaba el último video.
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, .devcore/HANDOFF.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, .github/beditours-notifications/jetski.ts, .github/beditours-notifications/parque.ts, .github/beditours-notifications/test.mjs, assets/i18n/de/parque.js, assets/i18n/de/reservar.js, assets/i18n/en/parque.js, assets/i18n/en/reservar.js, assets/i18n/fr/parque.js, assets/i18n/fr/reservar.js, … y 150 más
+- Avances anteriores: Lista de hoteles ampliada (general 204, capital 91); parque y delfines aceptan hoteles sin hora y fuera de la lista con turnos sin hora; aviso de hotel nuevo p… | Selector de zona: se vuelve a preguntar a los 7 días (antes 30). | Tarjetas desde Santo Domingo: el aviso del mínimo de 6 dice también que al muelle no hay mínimo.
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

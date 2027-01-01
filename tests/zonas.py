@@ -51,7 +51,7 @@ with sync_playwright() as pw:
   assert punto in d and 'Te recogemos' not in d,(s,d);assert 'desde Punta Cana' not in p.inner_text('h1'),s
   assert p.evaluate("[...document.querySelectorAll('.d-res input[name=transport][value=pickup]')].every(r=>{const l=r.closest('label');return !l||!l.offsetParent})"),s
   if 'delfines' in s:assert 'US$135' not in p.locator('.d-res').inner_text()
-  if 'zip' in s:p.locator('.d-res-pie button.d-coral').click();p.wait_for_timeout(300);w=p.locator('.d-res').inner_text();assert 'Recogida 7' not in w and 'Hora de llegada' in w
+  if 'zip' in s:p.locator('.d-res-pie button.d-coral').click();p.wait_for_timeout(300);w=p.locator('.d-res').inner_text();assert 'Recogida 7' not in w and '8:30 AM' in w
   assert not p.errs,(s,p.errs)
  # Saona, Saona VIP y Catalina con un hotel de la capital: se ofrece la salida desde Santo Domingo y se conservan los datos.
  for s,q,f in(('isla-saona','#customer-pickup','#booking-date'),('saona-vip-4-playas','#bt-pickup','#bt-date'),('isla-catalina','#bt-pickup','#bt-date')):
