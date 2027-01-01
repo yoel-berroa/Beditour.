@@ -75,7 +75,7 @@ async function uploadFixture(path:string,b64:string,mime:string){
  return env("SUPABASE_URL")+"/storage/v1"+sign.signedURL;
 }
 async function graphWrite(path:string,params:Record<string,string>,token:string,method="POST"){
- if(!(/^\/\d{5,30}(?:\/(?:photos|photo_stories|videos|media|feed|media_publish))?$/.test(path)||method==="DELETE"&&/^\/\d{5,30}_\d{5,30}$/.test(path)))throw Error("route");
+ if(!(/^\/\d{5,30}(?:\/(?:photos|photo_stories|video_stories|videos|media|feed|media_publish))?$/.test(path)||method==="DELETE"&&/^\/\d{5,30}_\d{5,30}$/.test(path)))throw Error("route");
  const u=ROOT+path;
  const r=await fetch(u,{method,headers:{Authorization:"Bearer "+token,"Content-Type":"application/x-www-form-urlencoded"},body:method==="DELETE"?undefined:new URLSearchParams(params),redirect:"error",signal:AbortSignal.timeout(path.endsWith("/videos")?45000:12000)});
  let d;try{d=await r.json()}catch{throw new GraphError(r.status,null)}
@@ -383,7 +383,7 @@ function postLink(d:any){
  if(typeof d.route!=="string"||!/^\/[a-z0-9-]*$/.test(d.route)||!/^[0-9a-f-]{36}$/.test(d.id))return "";
  return "https://beditours.com"+d.route+"?utm_source="+d.platform+"&utm_medium=organic_social&utm_campaign=beditours_social&bt_post="+d.id;
 }
-const historia=(d:any)=>/^historia[1-6]$/.test(d.clase||"");
+const historia=(d:any)=>/^historia([1-6]|extra)$/.test(d.clase||"");
 // Carrusel (decisión del propietario, 31/12): la publicación diaria de foto lleva su tarjeta y 4 fotos más de la
 // misma excursión, ya compuestas en la web (scripts/social/carrusel.py). Sin lista para ese tema, sale una sola.
 const CARRUSEL="https://beditours.com/assets/social/carrusel/";
@@ -414,9 +414,38 @@ async function facebookPhotos(urls:string[],fb:string,token:string):Promise<stri
  catch{await deletePhotos(ids,token);return []}
 }
 async function deletePhotos(ids:string[],token:string){for(const pid of ids)try{await graphWrite("/"+pid,{},token,"DELETE")}catch{}}
+// Historia de video en Facebook: se sube sin publicar y solo «finish» la hace pública.
+async function subirHistoriaVideo(url:string,fb:string,token:string):Promise<string>{
+ const a=await graphWrite("/"+fb+"/video_stories",{upload_phase:"start"},token),vid=id(a.video_id);
+ const u=new URL(String(a.upload_url||"x:"));if(!vid||u.protocol!=="https:"||u.hostname!=="rupload.facebook.com")throw Error("story_start");
+ const r=await fetch(u,{method:"POST",headers:{Authorization:"OAuth "+token,file_url:url},redirect:"error",signal:AbortSignal.timeout(40000)});
+ const d=await r.json().catch(()=>null);if(!r.ok||d?.success!==true)throw new GraphError(r.status,d?.error);
+ for(let i=0;i<8;i++){const st=await graph("/"+vid,{fields:"status"},token).catch(()=>null);if(st?.status?.uploading_phase?.status==="complete")break;await new Promise(x=>setTimeout(x,2000))}
+ return vid;
+}
+const publicarHistoriaVideo=(vid:string,fb:string,token:string)=>graphWrite("/"+fb+"/video_stories",{video_id:vid,upload_phase:"finish"},token);
+// Video especial pedido por el propietario: lo guarda en el almacén y lo deja preparado en Meta SIN publicar. Solo con boleto de la base.
+async function prepararEspecial(x:any){
+ const token=env("META_PAGE_ACCESS_TOKEN"),fb=env("META_PAGE_ID"),ig=env("META_INSTAGRAM_ID"),out:any[]=[];
+ if(fb!==expectedFB||ig!==expectedIG||!/^[a-z0-9-]{3,80}\.mp4$/.test(x?.archivo||"")||!/^[0-9a-f]{64}$/.test(x?.sha256||"")||!UUID.test(x?.media||""))return [{test:"especial",status:"failed",failure:{error:"datos"}}];
+ let url="";
+ try{
+  const r=await fetch("https://github.com/yoel-berroa/Beditour./releases/download/videos-prueba/"+x.archivo,{signal:AbortSignal.timeout(30000)}),b=new Uint8Array(await r.arrayBuffer());
+  const h=[...new Uint8Array(await crypto.subtle.digest("SHA-256",b))].map(v=>v.toString(16).padStart(2,"0")).join("");if(!r.ok||h!==x.sha256)throw Error("digest");
+  await storage("/object/"+bucket+"/"+x.media+".mp4","POST",b,"video/mp4");url=await originalURL(x.media+".mp4");out.push({test:"especial_archivo",status:"passed",bytes:b.length});
+ }catch(e){return [{test:"especial_archivo",status:"failed",failure:safeErr(e)}]}
+ try{const c=id((await graphWrite("/"+ig+"/media",{video_url:url,media_type:"STORIES"},token)).id);if(!c)throw Error("container");const st=await checkContainer(c,token,14);out.push({test:"especial_instagram",status:st==="finished"?"passed":st==="processing"?"pending":"failed",id:c})}catch(e){out.push({test:"especial_instagram",status:"failed",failure:safeErr(e)})}
+ try{out.push({test:"especial_facebook",status:"passed",id:await subirHistoriaVideo(url,fb,token)})}catch(e){out.push({test:"especial_facebook",status:"failed",failure:safeErr(e)})}
+ return out;
+}
 const attached=(ids:string[])=>Object.fromEntries(ids.map((pid,i)=>["attached_media["+i+"]",JSON.stringify({media_fbid:pid})]));
 // Facebook: tarjeta con la foto de la excursión y botón «Reservar». Las fotos subidas por el propietario se publican tal cual.
 async function publishFacebook(d:any,url:string,fb:string,token:string){
+ if(historia(d)&&d.mime==="video/mp4"){
+  // Si ya estaba subido, basta con publicarlo; un rechazo claro (400) no publicó nada y se sube otra vez.
+  if(d.container_id)try{return await publicarHistoriaVideo(d.container_id,fb,token)}catch(e){if(!(e instanceof GraphError&&e.http===400))throw e}
+  return publicarHistoriaVideo(await subirHistoriaVideo(url,fb,token),fb,token);
+ }
  if(historia(d)){
   const foto=id((await graphWrite("/"+fb+"/photos",{url,published:"false"},token)).id);if(!foto)throw Error("story_photo");
   return graphWrite("/"+fb+"/photo_stories",{photo_id:foto},token);
@@ -471,7 +500,7 @@ async function publishDue(ticket:string){
      const url=await originalURL(d.path);
      if(!await permit()){await save("approved");continue;}
      const extras=isCarousel(d)?await carouselExtras(d.topic,d.language):[];
-     const a=(extras.length?await instagramCarousel([url,...extras],profileCaption(d),ig,token):null)||await graphWrite("/"+ig+"/media",historia(d)?{image_url:url,media_type:"STORIES"}:d.mime==="video/mp4"?{video_url:url,media_type:"REELS",caption:profileCaption(d)}:{image_url:url,caption:profileCaption(d)},token);
+     const a=(extras.length?await instagramCarousel([url,...extras],profileCaption(d),ig,token):null)||await graphWrite("/"+ig+"/media",historia(d)?{...(d.mime==="video/mp4"?{video_url:url}:{image_url:url}),media_type:"STORIES"}:d.mime==="video/mp4"?{video_url:url,media_type:"REELS",caption:profileCaption(d)}:{image_url:url,caption:profileCaption(d)},token);
      const cid=id(a.id);if(!cid)throw Error("container_id");
      await save("processing",{container_id:cid});
      // Casi siempre está listo en segundos: se publica en este turno. Si no, en el siguiente, 10 minutos después.
@@ -541,8 +570,8 @@ async function enviarWhatsApp(ticket:string){
   const r=await fetch(env("SUPABASE_URL")+"/rest/v1/rpc/beditour_social_whatsapp",{method:"POST",headers:{...serviceHeaders(),"Content-Type":"application/json"},body:JSON.stringify({p_ticket:ticket}),signal:AbortSignal.timeout(10000)});
   const m=r.ok?await r.json():null;if(!m||!/^[0-9a-f-]{36}\.(mp4|jpg)$/.test(m.path))return "idle";
   const f=await fetch(env("SUPABASE_URL")+"/storage/v1/object/authenticated/"+bucket+"/"+m.path,{headers:serviceHeaders(),signal:AbortSignal.timeout(30000),redirect:"error"});if(!f.ok)return "failed";
-  const video=m.clase==="video",espera=video&&!m.publicado;
-  const ok=await sendToOwner(new Uint8Array(await f.arrayBuffer()),video,String(m.caption||""),(video?"📲 PARA TU ESTADO DE WHATSAPP\n":"📲 PARA WHATSAPP Y TIKTOK\n")+m.pieza+"\n\n"+(video?"En Instagram, Facebook y TikTok sale solo a esa hora. El texto va abajo, listo para copiar.":"En Instagram y Facebook sale sola. El texto va abajo. Cuando la subas, toca «Ya la publiqué» y se borra de este chat."),espera?[[{text:"🚫 No publicarlo",callback_data:"stexclude:"+m.id}]]:undefined,video?"beditours-video.mp4":"beditours-estado.jpg",!video);
+  const video=m.clase==="video",cine=m.path.endsWith(".mp4"),espera=video&&!m.publicado;
+  const ok=await sendToOwner(new Uint8Array(await f.arrayBuffer()),cine,String(m.caption||""),(video?"📲 PARA TU ESTADO DE WHATSAPP\n":"📲 PARA WHATSAPP Y TIKTOK\n")+m.pieza+"\n\n"+(video?"En Instagram, Facebook y TikTok sale solo a esa hora. El texto va abajo, listo para copiar.":"En Instagram y Facebook sale sola. El texto va abajo. Cuando la subas, toca «Ya la publiqué» y se borra de este chat."),espera?[[{text:"🚫 No publicarlo",callback_data:"stexclude:"+m.id}]]:undefined,cine?"beditours-video.mp4":"beditours-estado.jpg",!video);
   if(!ok)return "failed";
   await cleanupRPC(ticket,{p_action:"sent",p_path:m.path});return "sent";
  }catch{return "failed"}
@@ -606,7 +635,7 @@ Deno.serve(async (req:Request)=>{
   const solo=input.solo===true; // turno a su hora: publica y no se entretiene en crear
   const qaCycle=input.qa!==true&&input.renderOnly!==true&&!solo?await dueQA(ticket):null;
   const connections=(claim.probe||input.qa===true||qaCycle)?await readProbe():[];
-  const tests=input.qa===true?(Array.isArray(input.copy)?await Promise.all(input.copy.slice(0,6).map(async(x:any)=>({test:"copyable_text",status:await sendCopyable(String(x.caption||""),String(x.title||"").slice(0,200)||undefined)?"passed":"failed"}))):input.button===true?await buttonTests(connections):typeof input.carrusel==="string"?await carouselTest(input.carrusel):typeof input.real==="string"?await realTests(input.real):input.pie?await corregirPie(input.pie):Array.isArray(input.medir)?await Promise.all(input.medir.slice(0,3).filter(providerID).map(async(x:string)=>{const detalle:any[]=[];return {test:"medir",status:"passed",id:x,m:await facebookMetrics(x,env("META_PAGE_ACCESS_TOKEN"),detalle),detalle}})):input.comentarios===true?await (async()=>{const errores:any[]=[],l=await readComments(errores);return [{test:"comentarios",status:errores.length?"failed":"passed",errores,total:l.length,muestra:l.filter((x:any,i:number)=>x.n>0||i%20===0).slice(0,12)}]})():input.creativeQa===true?await creativePrivateTests(connections,input.format,input.sample===true):await privateTests(connections)):qaCycle==="legacy"?await privateTests(connections):qaCycle?await creativePrivateTests(connections,qaCycle):[];
+  const tests=input.qa===true?(Array.isArray(input.copy)?await Promise.all(input.copy.slice(0,6).map(async(x:any)=>({test:"copyable_text",status:await sendCopyable(String(x.caption||""),String(x.title||"").slice(0,200)||undefined)?"passed":"failed"}))):input.button===true?await buttonTests(connections):typeof input.carrusel==="string"?await carouselTest(input.carrusel):typeof input.real==="string"?await realTests(input.real):input.pie?await corregirPie(input.pie):input.especial?await prepararEspecial(input.especial):Array.isArray(input.medir)?await Promise.all(input.medir.slice(0,3).filter(providerID).map(async(x:string)=>{const detalle:any[]=[];return {test:"medir",status:"passed",id:x,m:await facebookMetrics(x,env("META_PAGE_ACCESS_TOKEN"),detalle),detalle}})):input.comentarios===true?await (async()=>{const errores:any[]=[],l=await readComments(errores);return [{test:"comentarios",status:errores.length?"failed":"passed",errores,total:l.length,muestra:l.filter((x:any,i:number)=>x.n>0||i%20===0).slice(0,12)}]})():input.creativeQa===true?await creativePrivateTests(connections,input.format,input.sample===true):await privateTests(connections)):qaCycle==="legacy"?await privateTests(connections):qaCycle?await creativePrivateTests(connections,qaCycle):[];
   // Antes de crear, para liberar espacio.
   const purged=input.qa===true||solo?0:await cleanupPublished(ticket);
   let creative:any={status:"idle"};if(input.qa!==true&&!qaCycle&&!solo){try{await editorialRPC(ticket,"research");creative=await animatedVideo(ticket);if(creative.status==="idle")creative=await createNext(ticket);await collectPostInsights(ticket)}catch{creative={status:"review"}}}

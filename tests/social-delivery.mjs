@@ -63,4 +63,16 @@ assert.ok(sent("/feed")[0].get("attached_media[4]"));
 assert.equal(sent("/feed").length,1);
 calls.length=0;take={...foto,platform:"instagram",topic:"faq"};await handler(req(t));
 assert.equal(sent("/media").length,1);
+// Historia de video: se sube en privado y solo «finish» publica, una vez.
+const antes=globalThis.fetch;globalThis.fetch=async(u,o={})=>{const s=String(u);
+ if(s.endsWith("/video_stories")){calls.push([s,o.body,o.method]);return Response.json(o.body.get("upload_phase")==="start"?{video_id:"555555",upload_url:"https://rupload.facebook.com/video-upload/x"}:{success:true,post_id:"777777"})}
+ if(s.startsWith("https://rupload.facebook.com/")){calls.push([s,null,"POST"]);return Response.json({success:true})}
+ if(s.includes("fields=status")&&!s.includes("status_code"))return Response.json({status:{uploading_phase:{status:"complete"}}});return antes(u,o)};
+const esp={...foto,clase:"historiaextra",mime:"video/mp4",origin:"generated_reel",path:foto.path.replace("jpg","mp4"),route:"/"};
+calls.length=0;take={...esp,platform:"facebook"};await handler(req(t));
+assert.deepEqual(sent("/video_stories").map(x=>x.get("upload_phase")),["start","finish"]);assert.equal(sent("/videos").length,0);
+calls.length=0;take={...esp,platform:"facebook",container_id:"555555"};await handler(req(t));
+assert.deepEqual(sent("/video_stories").map(x=>x.get("upload_phase")),["finish"]);
+calls.length=0;take={...esp,platform:"instagram"};await handler(req(t));
+assert.equal(sent("/media")[0].get("media_type"),"STORIES");assert.ok(sent("/media")[0].get("video_url"));assert.equal(sent("/media_publish").length,1);
 console.log("Social delivery: carousel of 5 on Instagram and Facebook; single photo without a list");

@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2026-12-31 Redes: historias especiales con video en Instagram y Facebook (clase historiaextra), con aviso por Telegram 20 minutos antes; primera: saludo de Año Nuevo a las 12:00 de la noche.
+
 - 2026-12-31 Video especial de Año Nuevo de Bedi (scripts/video/saludos, flujo manual saludo.yml): se entrega para revisar, no entra en la cola de redes.
 
 - 2026-12-31 Videos: la voz ya no se corta en medidas con punto (1.30 metros → «un metro treinta», también en inglés y portugués), con prueba; video zipline-es rehecho.
