@@ -92,7 +92,7 @@ function whatsapp(x){
  const w=pal(x.lang),meet=jetMeeting(x),cab=taxiStop(x),park=riding(x)?null:parkPickup(x)||dolphinPickup(x),people=x.size||x.people;
  // Una idea por renglón y una línea en blanco entre bloques.
  const datos=["🏝️ *"+tour(x,l)+"*","📅 "+semana(x.date,x.lang)+" "+day(x.date,x.lang),...(people?["👥 "+l[5]+": "+people]:[]),...(meet||park||!x.pickup?[]:["📍 "+clean(x.pickup,200)]),"💵 "+l[7]+": "+money(x.total),"🔖 "+x.reference];
- const hora=park?["🕐 "+park.line]:meet?["📍 "+meet.line,...(meet.later?["🕐 "+meet.later]:[])]:["🕐 "+w[6]];
+ const hora=park?["🕐 "+park.line]:meet?["📍 "+meet.line,...(meet.later?["🕐 "+meet.later]:[])]:["🕐 "+(riding(x)?porCoordinar[x.lang]||porCoordinar.es:w[6])];
  const msg=[w[4].replace("{n}",()=>clean(x.customer)),w[5],datos.join("\n"),...hora,...(cab?["🚕 "+cab.line+(cab.url?"\n"+cab.url:"")]:[]),w[7]].join("\n\n");
  return "https://wa.me/"+x.phone.slice(1)+"?text="+encodeURIComponent(msg);
 }
@@ -117,6 +117,9 @@ const ride={
  pt:["Reserva recebida · Transporte a combinar","Transporte a combinar","Escreveremos pelo WhatsApp com o preço do traslado, se houver, e o horário. Você ainda não precisa pagar nada."],
  it:["Prenotazione ricevuta · Trasferimento da organizzare","Trasferimento da organizzare","Ti scriveremo su WhatsApp con il prezzo del trasferimento, se previsto, e l’orario. Non devi ancora pagare nulla."],
  de:["Buchung erhalten · Abholung noch zu vereinbaren","Abholung noch zu vereinbaren","Wir schreiben Ihnen per WhatsApp den Preis für den Transfer, falls einer anfällt, und die Abholzeit. Sie müssen noch nichts bezahlen."]};
+// Recogida por coordinar: la reserva se guarda como Punta Cana (sin traslado), pero el cliente eligió otra salida.
+const salida=x=>riding(x)&&/Salida elegida: ([^.\n]+)\./.exec(String(x.notes||""))?.[1]||x.origin;
+const porCoordinar={es:"Estamos coordinando tu recogida. Por aquí te confirmamos el precio del traslado, si lo hay, y la hora. Todavía no tienes que pagar nada.",en:"We are arranging your pickup. We will confirm the transfer price, if any, and the time here. You do not have to pay anything yet.",fr:"Nous organisons votre prise en charge. Nous vous confirmerons ici le prix du transfert, s’il y en a un, et l’heure. Vous n’avez encore rien à payer.",pt:"Estamos combinando sua busca. Confirmamos por aqui o preço do traslado, se houver, e o horário. Você ainda não precisa pagar nada.",it:"Stiamo organizzando il tuo trasferimento. Ti confermiamo qui il prezzo, se previsto, e l’orario. Non devi ancora pagare nulla.",de:"Wir organisieren Ihre Abholung. Hier bestätigen wir Ihnen den Transferpreis, falls einer anfällt, und die Uhrzeit. Sie müssen noch nichts bezahlen."};
 const riding=x=>x.transfer==="pending";
 const soon=x=>String(x.date)<=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santo_Domingo"}).format(new Date(Date.now()+864e5));
 const rideTitle=x=>(soon(x)?"🚨 URGENTE · ":"🚐 ")+"RECOGIDA POR COORDINAR"+(soon(x)?" · es para hoy o mañana":"");
@@ -150,7 +153,7 @@ function details(x,admin){
  const status=x.jet&&x.status==="pending"?14:x.status==="cancelled"||x.availability==="rejected"?17:x.status==="completed"?18:
  x.availability&&["requested","proposed"].includes(x.availability)?14:x.method==="online"&&x.paid!=="paid"&&!x.received?15:x.status==="confirmed"?16:28;
  const rows=[[l[1],x.reference],...(admin?[["Cliente",clean(x.customer)],["WhatsApp",x.phone],["Correo",clean(x.email,254)],["Idioma",x.lang],["Contacto",x.consent?"Por WhatsApp":"Solo por correo (no usa WhatsApp)"]]:[]),
- [l[2],tour(x,l)],...(jetMeeting(x)?.own?admin?[[l[22],"🚗 Va por su cuenta"]]:[]:[[l[22],x.origin]]),[l[3],day(x.date,admin?"es":x.lang)],[!admin&&jetMeeting(x)?.label||l[4],!admin&&jetMeeting(x)?.place||clean(x.pickup)],...roomRow(x,admin),...(admin&&x.zone?[["Zona",clean(x.zone)]]:[]),
+ [l[2],tour(x,l)],...(jetMeeting(x)?.own?[]:[[l[22],salida(x)]]),[l[3],day(x.date,admin?"es":x.lang)],[!admin&&jetMeeting(x)?.label||l[4],!admin&&jetMeeting(x)?.place||clean(x.pickup)],...roomRow(x,admin),...(admin&&x.zone?[["Zona",clean(x.zone)]]:[]),
  [l[5],x.size||x.people],...(admin&&!x.size?[["Adultos y niños de 9+",x.adults],["Niños 4–8",x.children],["Niños 0–3",x.infants]]:[]),
  ...(x.jet?[...jetUnits(x.jet,admin?"es":x.lang),[l[6],jetShift[x.jet.shift]+" · Las Cañitas"]]:[]),
  ...parkRows(x.park,admin||!dictionaries[x.lang]?"es":x.lang),
@@ -162,7 +165,10 @@ function details(x,admin){
 }
 const plain=rows=>rows.map(([k,v])=>k+": "+v).join("\n");
 // Reparte los datos de la reserva en bloques cortos: excursión, recogida, pago y, para el propietario, cliente y otros datos.
+// Quien llega por su cuenta: el bloque no se titula «Recogida». [al cliente, al titular]
+const porSuCuenta={es:["Llegas por tu cuenta","Va por su cuenta"],en:["You get there on your own"],fr:["Vous venez par vos propres moyens"],pt:["Você vai por conta própria"],it:["Arrivi per conto tuo"],de:["Sie reisen selbst an"]};
 function grupos(x,admin,{rows,l}){
+ const solo=!!(x.dolphin?.route.own||jetMeeting(x)?.own);
  const w=pal(admin?"es":x.lang),dw=dolphinText[admin?"es":x.lang]||dolphinText.es,own=dolphinOwn[admin?"es":x.lang]||dolphinOwn.es,g={e:[],r:[],p:[],c:[],m:[],x:[]};
  const de=(keys,k)=>keys.includes(k),priv=!!x.availability,parte=Number(x.received)>0;
  let estado="",codigo="";
@@ -183,7 +189,7 @@ function grupos(x,admin,{rows,l}){
   else if(admin&&de(["Cómo nos encontró","Registro (RD)","Horario"],k))g.x.push([k,v]);
   else g.e.push([k,k===l[3]?semana(x.date,admin?"es":x.lang)+" "+v:v]);
  }
- return {codigo,estado,lista:[...(admin?[["👤","Cliente",g.c]]:[]),["🏝️",admin?"Excursión":w[0],g.e],["📍",admin?"Recogida":w[1],g.r],["💵",admin?"Pago":w[2],g.p],...(admin?[["📊","Tus números",g.m],["📝","Otros datos",g.x]]:[])].filter(b=>b[2].length)};
+ return {codigo,estado,lista:[...(admin?[["👤","Cliente",g.c]]:[]),["🏝️",admin?"Excursión":w[0],g.e],[solo?"🚗":"📍",solo?porSuCuenta[admin?"es":x.lang]?.[admin?1:0]||porSuCuenta.es[0]:admin?"Recogida":w[1],g.r],["💵",admin?"Pago":w[2],g.p],...(admin?[["📊","Tus números",g.m],["📝","Otros datos",g.x]]:[])].filter(b=>b[2].length)};
 }
 function buttons(x){
  const ref=x.reference,wa=x.consent?whatsapp(x):null;
