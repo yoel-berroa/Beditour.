@@ -13,6 +13,7 @@ Cómo funciona:
 | Once fotos distintas al día: seis historias y cinco del carrusel. | `tests/social-fotos.py` |
 | No enseñar un lugar que la página de la excursión no diga que incluye (Polaris y caballo no llevan Jungle River; Polaris de noche no lleva Sacred River). | `tests/social-fotos.py` |
 | En los videos en español, «zip line» se dice «zip láin». | `tests/social-fotos.py` |
+| La voz no se corta en una medida con punto: 1.30 metros se dice «un metro treinta». | `tests/videos_fotos.py` |
 | Los videos no dicen precios. | `tests/videos_fotos.py` |
 | El video llega por Telegram desde las 8:00 con «No publicarlo», antes de salir a las 7:30 de la noche. | Botón probado en `tests/social-telegram.mjs` |
 

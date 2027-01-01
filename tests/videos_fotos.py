@@ -29,4 +29,10 @@ for k,g in G.items():
   if e['escena']!='cierre':
    for c,t in fotos.menciones(e['voz']):
     if fotos.busca(t,g['ruta'],[]) and not any(fotos.muestra(q['foto'],t) for q in e['tramos']) and e['tramos'][0]['motivo']!='indicada en el guion':mal.append(f'{k}: nombra {t} y no lo enseña')
+sys.modules.setdefault('numpy',__import__('types').ModuleType('numpy'))
+import re,voz
+for k,g in G.items():
+ for e in g['escenas']:
+  if re.search(r'\d[.,]\d',voz.hablado(e['voz'],g['idioma'])):mal.append(f"{k}: la voz se cortaría en un número con punto: {e['voz']}")
+assert voz.hablado('La estatura mínima es de 1.30 metros.','es')=='La estatura mínima es de un metro 30.'
 print(f'{len(G)} guiones, {n} fotos revisadas,',len(mal),'errores');print('\n'.join(mal));sys.exit(bool(mal))

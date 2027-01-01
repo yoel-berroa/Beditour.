@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-31T20:17:44-04:00
+- Fecha: 2026-12-31T20:37:18-04:00
 - Rama: main
-- Último commit base verificado: `a9b484d034cf4d31dc9571e557be84aa0382c0b3` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `6bfaac03034993d27ffe189de38b47ad0019cb18` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: la publicación diaria de foto (12:30) sale en carrusel de 5 en Instagram y Facebook (pedido y aprobado por el propietario): su tarjeta y 4 fotos de la misma excursión en assets/social/carrusel.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/REDES_LECCIONES.md, scripts/video/voz.py, tests/videos_fotos.py
 - Avances anteriores: Guía del día publicada desde la cola: Cascadas cerca de Punta Cana: cuál visitar en un día (/guia-cascadas-cerca-de-punta-cana). Búsqueda elegida: punta cana w… | la comprobación de voz de los videos explicativos corre en seis partes a la vez. | guardados los guiones en español de Saona desde Punta Cana y Bayahíbe (subtítulos de YouTube).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.

@@ -9,6 +9,8 @@ SUST={'es':[(r'Beditours\.com','Beditúrs punto com'),('Beditours','Beditúrs'),
 def hablado(s,l):
  """Convierte precios, horas y abreviaturas en palabras."""
  es=l=='es'
+ # Una medida como 1.30 no lleva pausa en el punto: «un metro treinta» (propietario, 31-dic-2026).
+ s=re.sub(r'\b(\d)[.,](\d\d) ?(?:metros|m)\b',lambda m:('un metro' if m[1]=='1' else m[1]+' metros')+' '+m[2],s) if es else re.sub(r'\b(\d)[.,](\d\d) ?(?:metros|m)\b',lambda m:('um metro' if m[1]=='1' else m[1]+' metros')+' e '+m[2],s) if l=='pt' else re.sub(r'\b(\d)\.(\d)0 ?meters?\b',r'\1 point \2 meters',s)
  if l=='pt':
   s=s.replace('–',' a ').replace('·',',').replace('(',', ').replace(')',',')
   s=re.sub(r'(\d)\s*%',r'\1 por cento',s)
