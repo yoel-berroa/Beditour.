@@ -2,16 +2,16 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2027-01-01T13:45:21-04:00
-- Último avance: Freno automático contra reservas falsas con comprobación de persona, aviso por Telegram y reserva de correos.
+- Memoria: 2027-01-01T14:03:51-04:00
+- Último avance: Freno: la casilla también en los formularios de Isla Saona; prueba con el diseño real en los 16 formularios (tests/freno-diseno.py).
 - Avances anteriores (detalle en CHANGELOG.md):
+  - 2027-01-01 · Freno automático contra reservas falsas con comprobación de persona, aviso por Telegram y reserva de correos.
   - 2027-01-01 · Adventure Park: quien va directo ve la hora de llegada y de inicio de cada turno (web, correo, WhatsApp y avi…
   - 2027-01-01 · Lista de hoteles ampliada (general 204, capital 91); parque y delfines aceptan hoteles sin hora y fuera de la…
   - 2027-01-01 · Selector de zona: se vuelve a preguntar a los 7 días (antes 30).
   - 2027-01-01 · Tarjetas desde Santo Domingo: el aviso del mínimo de 6 dice también que al muelle no hay mínimo.
   - 2027-01-01 · /hoy: primero la excursión del día, según la programación; antes mandaba el último video.
-  - 2027-01-01 · Avisos: el bloque de quien llega por su cuenta ya no se titula «Recogida»; la recogida por coordinar dice la…
-- Base Git comprobada: `54c14453d41398dcc3e5d89e54c92c61ab23d350` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `a309aa1ecd41b62229292f12f3560e3135e9a5ad` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.
