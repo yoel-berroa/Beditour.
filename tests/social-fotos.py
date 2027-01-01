@@ -4,7 +4,7 @@ import json, sys
 from pathlib import Path
 sys.dont_write_bytecode = True
 from unittest.mock import MagicMock
-for m in ("PIL", "PIL.Image", "playwright", "playwright.sync_api"):
+for m in ("PIL", "PIL.Image", "playwright", "playwright.sync_api", "numpy", "cv2", "retoque"):
     try: __import__(m)
     except ImportError: sys.modules[m] = MagicMock()  # aquí solo se leen las listas de fotos
 sys.path.insert(0, "scripts/social")
