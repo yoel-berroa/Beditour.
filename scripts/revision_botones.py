@@ -41,7 +41,7 @@ def need(ok,msg):
  if not ok:raise AssertionError(msg)
 def money(p,sel):
  m=re.search(r'\$\s?([\d.,]+)',p.inner_text(sel));need(m,'no muestra el precio total');return int(re.sub(r'\D','',m[1]))
-# El diseño reserva en cuatro pasos: «Reservar» abre la ventana y «Continuar» avanza, como lo toca un cliente.
+# El diseño reserva por pasos (1 elegir, 2 hotel, 3 día, 4 turno si lo hay, 5 datos, 6 pago): «Reservar» abre la ventana y «Continuar» avanza, como lo toca un cliente.
 def tap(p,sel):
  el=p.locator(sel).first
  el.tap() if p.evaluate("navigator.maxTouchPoints>0") else el.click()
@@ -95,14 +95,16 @@ def tour(p,slug,pay='cash',origin=None,lang='',pack=None,own=False):
  need(own or p.is_visible(hotel),'el botón «Reservar» no abre el formulario')
  if ownpick:p.check('input[name=transport][value=own]:visible')
  elif not own:p.fill(hotel,'Sunscape Dominicus' if origin=='Bayahibe' else 'Hotel Embajador' if slug.endswith('-desde-santo-domingo') else 'Majestic Mirage')
- calendar(p,'[data-salidas] button')
+ if slug=='isla-saona' and not lang:foto(p,'3-hotel')
+ paso(p,3);calendar(p,'[data-salidas] button')
+ if slug=='isla-saona' and not lang:foto(p,'3-fecha')
+ if park or slug in('buggy','jet-ski-punta-cana'):paso(p,4)
  if slug in('buggy','jet-ski-punta-cana'):p.check('input[name=turno][value="2"]')
  if park:p.locator('label:not([hidden]):has(input[name=turno])').first.click()
- if slug=='isla-saona' and not lang:foto(p,'3-hotel-fecha')
- paso(p,3)
+ paso(p,5)
  if boat or slug=='buggy':p.select_option('#bt-count','2')
  for s,v in zip(('#customer-name','#customer-whatsapp','#customer-email') if saona else ('#bt-name','#bt-phone','#bt-email'),('Prueba Interna','+18095550100','qa@example.invalid')):p.fill(s,v)
- paso(p,4)
+ paso(p,6)
  if boat or slug in('jet-ski-punta-cana','catamaran-privado-punta-cana'):p.check('#bt-policy')
  if not boat and slug!='catamaran-privado-punta-cana':
   p.wait_for_function(f"!document.querySelector('input[name=payment_method][value={pay}]').disabled");p.check(f'input[name=payment_method][value={pay}]')
@@ -124,11 +126,11 @@ def dolphin(p,pay,origin,solo=None):
  if origin=='own':
   if p.locator('input[value=own]:visible:not(:checked)').count():p.check('input[value=own]:visible')
  else:p.fill('#hotel','Sunscape Dominicus' if origin=='Bayahibe' else 'Majestic Mirage')
- calendar(p,'#day-open')
+ paso(p,3);calendar(p,'#day-open');paso(p,4)
  if origin!='Bayahibe':p.check('#slots input[value="3"]')
- paso(p,3)
+ paso(p,5)
  for s,v in (('#name','Prueba Interna'),('#email','qa@example.invalid'),('#bt-phone','+18095550100')):p.fill(s,v)
- paso(p,4);p.select_option('#method',pay);shown=money(p,'#sum');n=len(sent);tap(p,'.d-res-pie button.d-coral')
+ paso(p,6);p.select_option('#method',pay);shown=money(p,'#sum');n=len(sent);tap(p,'.d-res-pie button.d-coral')
  for _ in range(40):
   if len(sent)>n:break
   p.wait_for_timeout(200)

@@ -35,7 +35,7 @@ with sync_playwright() as pw:
   go(t);abrir('Bayahíbe' if 'Dominicus' in hotel else 'Miches' if 'Miches' in hotel else 'Punta Cana');pick(code)
   assert p.evaluate("document.querySelector('input[name=pq-own]:checked').value")=='no'
   seguir();p.fill('#bt-pickup',hotel);p.wait_for_timeout(100);got=shifts()
-  p.fill('[data-salidas] input[type=date]',day);p.wait_for_timeout(200)
+  seguir();p.locator('[data-salidas] input[type=date]').fill(day);p.wait_for_timeout(200);seguir()
   p.locator(f'label:has(input[name=turno][value="{shift}"])').click()
   note.append(p.inner_text('#pq-recogida'));seguir()
   p.fill('#bt-name','Prueba Interna');p.fill('#bt-phone','+18095550123');p.fill('#bt-email','qa@example.invalid');seguir()
@@ -65,7 +65,7 @@ with sync_playwright() as pw:
  hotels=json.loads(next(root.glob('assets/parque/hoteles.json')).read_text());hotels={k:v for k,v in hotels.items() if 'turnos' in v};assert len(hotels)==96 and all(any(v['turnos']) for v in hotels.values())
  for h in ('Viva Palace','Viva Beach','Iberostar Hacienda','Dreams Dominicus','Secrets La Romana','Alma Bayahibe','Dreams La Romana','Catalonia Royal La Romana','Palmera Bayahibe','Sunscape Dominicus'):
   assert h not in hotels;go('zip-line-punta-cana');abrir();seguir();p.fill('#bt-pickup',h);assert total()=='Total: US$298',(h,total());assert shifts()=='1'
- p.fill('#bt-pickup','Be Live Canoa');p.locator('label:has(input[name=turno][value="1"])').click();assert p.inner_text('#pq-recogida')=='Te recogemos a las 7:05 AM · Be Live Canoa'
+ p.fill('#bt-pickup','Be Live Canoa');seguir();p.locator('[data-salidas] input[type=date]').fill('2027-01-06');seguir();p.locator('label:has(input[name=turno][value="1"])').click();assert p.inner_text('#pq-recogida')=='Te recogemos a las 7:05 AM · Be Live Canoa'
  # Buggy y Polaris nunca se ofrecen en la misma página, y las fotos siguen al paquete.
  for t,no in [('buggy-vip-punta-cana','p'),('polaris-punta-cana','b')]:
   go(t);codes=p.evaluate("[...document.querySelectorAll('input[name=paquete]')].map(x=>x.value)");assert not any(no in c for c in codes),codes

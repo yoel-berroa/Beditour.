@@ -141,10 +141,10 @@ html.d-abierto,html.d-abierto body{overflow:hidden}
 .d .d-res .bf-total #bf-need{color:#a23417!important}
 .d .d-res :is(#bt-submit,#booking-submit,#send){position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:-1px!important;overflow:hidden;clip-path:inset(50%);border:0}
 .d .d-res .bf-card[data-d]{display:none}
-.d .d-res[data-paso="1"] .bf-card[data-d="1"],.d .d-res[data-paso="2"] .bf-card[data-d="2"],.d .d-res[data-paso="3"] .bf-card[data-d="3"],.d .d-res[data-paso="4"] .bf-card[data-d="4"]{display:block}
+.d .d-res[data-paso="1"] .bf-card[data-d="1"],.d .d-res[data-paso="2"] .bf-card[data-d="2"],.d .d-res[data-paso="3"] .bf-card[data-d="3"],.d .d-res[data-paso="4"] .bf-card[data-d="4"],.d .d-res[data-paso="5"] .bf-card[data-d="5"],.d .d-res[data-paso="6"] .bf-card[data-d="6"]{display:block}
 .d .d-res:not([data-paso="1"]) .bf-total,.d .d-res:not([data-paso="1"]) #saona>:not(.bf-card,form,section),.d .d-res:not([data-paso="1"]) #precios>p{display:none!important}
 .d .d-res[data-paso="1"] :is(#booking,#bt-panel,#df-rest){display:none!important}
-.d .d-res[data-paso="5"] :is(#saona,#precios){display:none!important}
+.d .d-res[data-paso="7"] :is(#saona,#precios){display:none!important}
 .d .d-res .qty-btn{width:46px;height:46px;border-radius:50%;font-size:22px}
 .d .d-res .quantity-control{border:0;background:none;gap:4px}
 .d .d-res-pie{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;background:#fff;border-top:1px solid var(--linea);padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(7,60,57,.1)}
@@ -578,14 +578,12 @@ html.d-lee{overflow:hidden}
 .d .d-res-tit{text-align:left}.d .d-res-tit strong{font-size:17px;letter-spacing:-.01em}
 /* El camino */
 .d .d-barras{position:relative;display:block;height:44px;margin:4px auto 0;padding:0;--ancho:calc(100% - 84px)}
-.d .d-barras i{position:absolute;bottom:9px;left:calc(20px + var(--ancho)*var(--n)/4);width:calc(var(--ancho)/4);height:4px;border-radius:0;background:radial-gradient(circle,#b9d1cb 2px,transparent 2.4px) 0 50%/11px 4px repeat-x}
-.d .d-barras i:nth-child(1){--n:0}.d .d-barras i:nth-child(2){--n:1}.d .d-barras i:nth-child(3){--n:2}.d .d-barras i:nth-child(4){--n:3}
-.d .d-barras i.on{background:radial-gradient(circle,#b9d1cb 2px,transparent 2.4px) 0 50%/11px 4px repeat-x}
+.d .d-barras i{position:absolute;bottom:9px;left:calc(20px + var(--ancho)*var(--n)/var(--tot,5));width:calc(var(--ancho)/var(--tot,5));height:4px;border-radius:0;background:radial-gradient(circle,#b9d1cb 2px,transparent 2.4px) 0 50%/11px 4px repeat-x}
 .d .d-barras::before{content:"";position:absolute;z-index:1;bottom:9px;left:20px;height:4px;border-radius:4px;background:var(--coral);width:calc(var(--ancho)*var(--va,0));transition:width .55s cubic-bezier(.3,.7,.2,1)}
 .d .d-viaja{position:absolute;z-index:2;bottom:5px;left:calc(2px + var(--ancho)*var(--va,0));width:36px;height:36px;transition:left .55s cubic-bezier(.3,.7,.2,1)}
 .d .d-meta-fin{position:absolute;right:8px;bottom:5px;width:36px;height:36px}
 .d :is(.d-viaja,.d-meta-fin) .d-fig{width:36px;height:36px}
-.d .d-res[data-paso="5"] .d-meta-fin{transform:scale(1.15);transition:transform .3s .45s}
+.d .d-res[data-paso="7"] .d-meta-fin{transform:scale(1.15);transition:transform .3s .45s}
 /* Lo elegido */
 .d .d-llevas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:none!important;margin:0 -18px 22px!important;padding:0 18px}
 @media(min-width:760px){.d .d-llevas{max-width:640px!important;margin:0 auto 22px!important;padding:0}}
@@ -595,7 +593,7 @@ html.d-lee{overflow:hidden}
 /* Superficies */
 .d .d-res-cuerpo{padding:18px 18px 32px}
 .d .d-res .bf-card{box-shadow:none;border-radius:0;padding:0;margin:0 0 26px}
-.d .d-res .bf-card[data-d="1"]+.bf-card[data-d="1"],.d .d-res .bf-card[data-d="2"]+.bf-card[data-d="2"],.d .d-res .bf-card[data-d="3"]+.bf-card[data-d="3"],.d .d-res .bf-card[data-d="4"]+.bf-card[data-d="4"]{padding-top:26px;border-top:1px solid var(--linea)}
+.d .d-res .bf-card[data-d="1"]+.bf-card[data-d="1"],.d .d-res .bf-card[data-d="2"]+.bf-card[data-d="2"],.d .d-res .bf-card[data-d="3"]+.bf-card[data-d="3"],.d .d-res .bf-card[data-d="4"]+.bf-card[data-d="4"],.d .d-res .bf-card[data-d="5"]+.bf-card[data-d="5"],.d .d-res .bf-card[data-d="6"]+.bf-card[data-d="6"]{padding-top:26px;border-top:1px solid var(--linea)}
 .d .d-res .bf-card .bf-step{font-size:23px;line-height:1.2;font-weight:800;letter-spacing:-.03em;margin-bottom:16px}
 .d .d-res .bf-step .d-fig{width:34px;height:34px}
 .d .d-res .d-mizona{margin-bottom:20px}
@@ -630,7 +628,7 @@ html.d-lee{overflow:hidden}
 .d .d-res .bf-note,.d .d-res #date-availability:not(:empty){border:0!important;border-radius:14px!important;background:var(--menta)!important;color:var(--tinta)}
 .d .d-res #date-availability.error:not(:empty){background:#fdeae5!important;color:#8a2f1d!important}
 /* Pago: primero el boleto, después cómo pagar */
-.d .d-res[data-paso="4"] .bf-card[data-d="4"]{display:flex;flex-direction:column}
+.d .d-res[data-paso="6"] .bf-card[data-d="6"]{display:flex;flex-direction:column}
 .d .d-res :is(#bt-summary,#booking-summary){order:0}
 .d .d-res :is(#bt-summary,#booking-summary,.booking-receipt,#bt-detail){position:relative;margin:0 0 22px!important;padding:18px!important;border:0!important;border-radius:18px!important;background:var(--arena)!important;color:var(--tinta)!important}
 .d .d-res-pie{border:0;box-shadow:0 -1px 0 var(--linea)}
@@ -668,7 +666,7 @@ html.d-lee{overflow:hidden}
 .d .d-res .tier-item{min-height:64px;margin:0 0 10px!important;border:2px solid transparent!important;border-radius:18px!important;background:var(--campo)!important;outline:0!important;box-shadow:none!important}
 .d .d-res .tier-item:has(input:checked){border-color:var(--verde)!important;background:#fff!important;box-shadow:0 6px 18px rgba(7,60,57,.1)!important}
 /* Boleto: lo primero en el pago y al terminar */
-.d .d-res .bf-card[data-d="4"]>:is(#bt-summary,.booking-summary){order:-1}
+.d .d-res .bf-card[data-d="6"]>:is(#bt-summary,.booking-summary){order:-1}
 .d .d-res :is(#bt-summary,.booking-summary,.booking-receipt,#bt-detail){margin:0 0 26px!important;padding:20px 24px!important;border:0!important;border-radius:18px!important;color:var(--tinta)!important;font-weight:500!important;line-height:1.55!important;text-align:left;
  background:radial-gradient(circle 10px at 0 50%,#fff 97%,transparent) 0 0/51% 100% no-repeat,radial-gradient(circle 10px at 100% 50%,#fff 97%,transparent) 100% 0/51% 100% no-repeat,var(--arena)!important}
 .d .d-res #bt-summary{font-weight:600!important}
@@ -704,7 +702,7 @@ html.d-lee{overflow:hidden}
 /* El camino: una figurita por paso, el vehículo encima del paso en que va y el destino al final */
 .d .d-barras{height:70px;margin:6px auto 0;--ancho:calc(100% - 50px);--ruta:var(--coral)}.d .d-barras.d-mar{--ruta:#1fa9bd}
 .d .d-barras i,.d .d-barras::before{bottom:14px}.d .d-barras::before{background:var(--ruta)}
-.d .d-est{position:absolute;z-index:2;bottom:0;left:calc(4px + var(--ancho)*var(--n)/4);display:grid;place-items:center;width:32px;height:32px;box-sizing:border-box;border:2px solid var(--linea);border-radius:50%;background:#fff;transition:border-color .3s .3s,background .3s .3s}
+.d .d-est{position:absolute;z-index:2;bottom:0;left:calc(4px + var(--ancho)*var(--n)/var(--tot,5));display:grid;place-items:center;width:32px;height:32px;box-sizing:border-box;border:2px solid var(--linea);border-radius:50%;background:#fff;transition:border-color .3s .3s,background .3s .3s}
 .d .d-est .d-fig{width:20px;height:20px;opacity:.45;filter:grayscale(1);transition:opacity .3s .3s,filter .3s .3s}
 .d .d-est:is(.d-aqui,.d-hecho) .d-fig{opacity:1;filter:none}
 .d .d-est.d-aqui{border-color:var(--ruta);box-shadow:0 0 0 3px color-mix(in srgb,var(--ruta) 22%,transparent)}
@@ -712,17 +710,25 @@ html.d-lee{overflow:hidden}
 .d .d-est.d-hecho::after{content:"";position:absolute;right:-5px;top:-4px;width:15px;height:15px;border-radius:50%;background:var(--verde) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 6.200l2 2 4-4.400' fill='none' stroke='%23fff' stroke-width='1.800' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat;box-shadow:0 0 0 2px #fff}
 .d .d-viaja{z-index:3;bottom:33px;left:calc(2px + var(--ancho)*var(--va,0))}
 .d .d-meta-fin{z-index:2;right:0;bottom:0;width:44px;height:44px}.d .d-meta-fin .d-fig{width:44px;height:44px}
-.d .d-res[data-paso="5"] .d-viaja{left:calc(var(--ancho) - 40px);bottom:33px}
+.d .d-res[data-paso="7"] .d-viaja{left:calc(var(--ancho) - 40px);bottom:33px}
 /* Zip line: cable inclinado, paradas con su poste y salpicón al llegar */
 .d .d-barras.d-tirolina{height:88px;--ruta:#1fa9bd}
 .d .d-cable{position:absolute;z-index:1;top:5px;left:18px;width:calc(100% - 42px);height:26px;overflow:visible}
 .d .d-cable path{stroke:#0d2b2f;stroke-width:2.2;vector-effect:non-scaling-stroke;fill:none}
-.d .d-tirolina .d-est::before{content:"";position:absolute;z-index:-1;left:50%;bottom:28px;width:3px;margin-left:-1.5px;height:calc(53px - 6.3px*var(--n));border-radius:2px;background:#c9a27e}
+.d .d-tirolina .d-est::before{content:"";position:absolute;z-index:-1;left:50%;bottom:28px;width:3px;margin-left:-1.5px;height:calc(53px - 25px*var(--n)/var(--tot,5));border-radius:2px;background:#c9a27e}
 .d .d-tirolina .d-viaja{bottom:auto;top:calc(1px + 25px*var(--va,0));left:calc(2px + var(--ancho)*var(--va,0));transition:left .75s cubic-bezier(.55,0,.25,1),top .75s cubic-bezier(.55,0,.25,1),opacity .15s .7s}
 .d .d-tirolina .d-viaja .d-fig{transform-origin:50% 8%}
 .d .d-tirolina .d-meta-fin{width:48px;height:48px;right:-2px;transition:none}.d .d-tirolina .d-meta-fin .d-fig{position:absolute;inset:0;width:48px;height:48px}
 .d .d-tirolina .d-meta-fin .d-fig+.d-fig{opacity:0;transform:scale(.4);transform-origin:50% 90%;transition:transform .35s .75s cubic-bezier(.2,1.6,.4,1),opacity .1s .75s}
-.d .d-res[data-paso="5"] .d-tirolina .d-viaja{left:calc(var(--ancho) + 4px);top:38px;opacity:0}
-.d .d-res[data-paso="5"] .d-tirolina .d-meta-fin .d-fig+.d-fig{opacity:1;transform:none}
+.d .d-res[data-paso="7"] .d-tirolina .d-viaja{left:calc(var(--ancho) + 4px);top:38px;opacity:0}
+.d .d-res[data-paso="7"] .d-tirolina .d-meta-fin .d-fig+.d-fig{opacity:1;transform:none}
 /* Aviso de lo que falta, encima del campo */
 .d .d-res .d-falta{margin:0 0 8px;padding:10px 14px;border-radius:12px;background:#fdeae5;color:#8f2b10;font-size:15px;line-height:1.35;font-weight:650;scroll-margin-top:36px}
+@media(max-width:400px){.d .d-est{width:30px;height:30px;left:calc(5px + var(--ancho)*var(--n)/var(--tot,5))}.d .d-est .d-fig{width:19px;height:19px}}
+.d .d-res .d-res-tit>span:not(.d-barras,.d-mini){font-size:15px;font-weight:650;color:var(--verde)}
+/* Donde se quedó el cliente: pop, pop y brilla */
+.d .d-barras i.on{border-radius:0;background:color-mix(in srgb,var(--ruta) 38%,#fff)}
+.d .d-est.d-quedo{z-index:4;border-color:#f2a516;background:#fff8e6;box-shadow:0 0 0 4px rgba(255,192,77,.4),0 0 14px 3px rgba(255,177,61,.55);animation:d-pop 1.9s ease-in-out infinite}
+.d .d-est.d-quedo .d-fig{opacity:1;filter:none}
+@keyframes d-pop{0%,26%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,177,61,.6),0 0 0 0 rgba(255,177,61,0)}7%{transform:scale(1.32)}13%{transform:scale(1)}19%{transform:scale(1.32)}46%{transform:scale(1.06);box-shadow:0 0 0 6px rgba(255,192,77,.5),0 0 20px 7px rgba(255,177,61,.85);filter:brightness(1.12)}78%{box-shadow:0 0 0 11px rgba(255,192,77,0),0 0 6px 2px rgba(255,177,61,.2)}}
+@media(prefers-reduced-motion:reduce){.d .d-est.d-quedo{animation:none}}

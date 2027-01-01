@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-01 · Formulario (web de pruebas): hotel, día y turno en pasos separados (5 pasos; 6 si hay turnos), siempre con «Continuar». Paradas del camino propias de cada excursión. Al volver atrás, late y brilla la figurita del paso donde se quedó. Números internos: 1 elegir, 2 hotel, 3 día, 4 turno, 5 datos, 6 pago, 7 listo.
+
 - 2027-01-01 · Formulario (web de pruebas): lo que falta se dice encima del campo, no con el globo del navegador, que tapaba la lista de hoteles. Zip line con cable, paradas y salpicón al final.
 
 - 2027-01-01 · Formulario (web de pruebas): cada paso con su figurita y cada excursión con su vehículo y destino: navegación → palmera (Samaná con ballenas → ballena), Santo Domingo → Los Tres Ojos, buggy y Polaris → pista, delfines → delfín, zip line → torre, caballo → cenote, Sacred River → río. Figuras nuevas: tresojos, pista, plataforma, jinete.

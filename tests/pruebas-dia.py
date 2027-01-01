@@ -20,18 +20,11 @@ try:
     elif s=='delfines-punta-cana':p.locator('.d-res-cuerpo button').filter(has_text='+').locator('visible=true').first.click()
     elif s=='samana':p.locator('.sam-versions label').first.click()
     p.locator('.d-res-pie button.d-coral').click();p.wait_for_selector('.d-res[data-paso="2"]')
-    if s=='delfines-punta-cana':
-     p.get_by_text('Primero elige tu hotel.').wait_for()
-     if os.getenv('FOTOS'):p.screenshot(path=f"{os.environ['FOTOS']}/dia-sin-hotel.png")
-     p.locator('#hotel').fill('Majestic Mirage');p.locator('.d-dias button').nth(1).wait_for(timeout=250)
-    p.wait_for_timeout(1500)
-    # Con el hotel a medio escribir y la lista abierta, el toque en el día también tiene que valer.
-    h=p.locator('#hotel,#bt-pickup,#customer-pickup').locator('visible=true').first
-    if h.count():
-     h.click();h.press_sequentially(' maj' if s=='delfines-punta-cana' else 'maj',delay=40) if s!='delfines-punta-cana' else None
-     p.wait_for_timeout(300);q=p.locator('.d-dias button').nth(4);v=q.get_attribute('data-v')
-     (q.tap if d.get('has_touch') else q.click)();p.wait_for_timeout(700)
-     if p.evaluate(V)[0]!=v:raise Exception('el toque con la lista de hoteles abierta no eligió el día: '+str(p.evaluate(V)))
+    # Hotel a medio escribir con la lista abierta: el aviso va encima del campo y la lista se ve entera.
+    h=p.locator('#hotel,#bt-pickup,#customer-pickup').locator('visible=true').first;h.click();h.press_sequentially('maj',delay=40);p.wait_for_timeout(300)
+    if os.getenv('FOTOS'):p.screenshot(path=f"{os.environ['FOTOS']}/dia-{s}-hotel.png")
+    h.fill('Majestic Mirage');h.evaluate('e=>e.blur()');p.wait_for_timeout(400)
+    p.locator('.d-res-pie button.d-coral').click();p.wait_for_selector('.d-res[data-paso="3"]');p.wait_for_timeout(1000)
     p.locator('.d-dias button').nth(2).click();p.wait_for_timeout(1300);a=p.evaluate(V)
     p.locator('.sal-input button').locator('visible=true').click();p.wait_for_selector('.salidas-modal[open],dialog[open]')
     p.locator('dialog[open] button:not([disabled]):not(.past)').filter(has_text='20').first.click();p.wait_for_timeout(1300);c=p.evaluate(V)
