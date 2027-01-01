@@ -4,7 +4,7 @@ set local timezone='Pacific/Auckland';
 do $$
 declare c record; gap timestamp; n int:=0;
 begin
- for c in select * from beditour_private.cutoffs loop
+ for c in select * from beditour_private.cutoffs k where k.tour<>'Delfines en Punta Cana' and not exists(select from beditour_private.shift_cutoffs s where s.tour=k.tour) loop
    gap:=date '2027-01-04'+c.closing;
    if beditour_private.reason(c.tour,'2027-01-05',gap-interval '1 second') is not null
    or beditour_private.reason(c.tour,'2027-01-05',gap) is distinct from 'cutoff'

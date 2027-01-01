@@ -23,6 +23,33 @@
   wa.textContent="Check last-minute availability on WhatsApp";
   wa.target='_blank';wa.rel='noopener noreferrer';wa.style.cssText='display:block;color:#075c57;font-size:14px;margin-top:6px;text-decoration:underline';
   root.append(deadline,wa);
+  // Excursiones con turnos: cada turno cierra a su hora del mismo día. Si no, el cierre es la noche anterior.
+  const turns=()=>{
+    if(!policy?.shifts||window.btDayBefore?.())return null;
+    const list=Object.entries(policy.shifts).filter(([n])=>Number(n)<=(window.btMaxShift?.()||9));
+    return list.length?list:null;
+  };
+  const radios=()=>Array.from(document.querySelectorAll('input[name="turno"]'));
+  function paintTurns(){
+    const list=turns(),time=policy?clock().toISOString().slice(11,16):'';
+    for(const r of radios()){
+      const label=r.closest('label'),limit=list?.find(([n])=>n===r.value)?.[1];
+      const shut=!!limit&&field.value===now()&&time>=limit&&!(waiver()&&field.value===policy.special);
+      if(!shut&&!label.classList.contains('sal-turno-cerrado'))continue;
+      let tag=label.querySelector('.sal-cerrado');
+      if(!tag){tag=document.createElement('small');tag.className='sal-cerrado';tag.textContent="Closed for today";label.append(tag)}
+      tag.hidden=!shut;label.classList.toggle('sal-turno-cerrado',shut);
+      r.disabled=shut||label.hidden;
+      if(shut&&r.checked){r.checked=false;r.dispatchEvent(new Event('change',{bubbles:true}))}
+    }
+  }
+  const hour=t=>{const [h,m]=t.split(':').map(Number);return (h%12||12)+':'+String(m).padStart(2,'0')+(h>=12?" p.m.":" a.m.")};
+  function tellDeadline(){
+    if(!policy)return;
+    const list=turns();
+    deadline.textContent=(list?"You can book the same day. Booking closes, by time slot, at: "+list.map(([,t])=>hour(t)).join(' · '):"Booking closes the day before at "+hour(policy.cutoff))+" (Dominican time)."+
+      (invite?(waiver()?" Last-minute invitation for "+new Date(policy.special+'T12:00').toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})+'.':" The invitation is unavailable."):'');
+  }
   function reason(s){
     if(!s)return '';
     if(!policy)return "Waiting for Beditours's calendar. Try again in a few seconds.";
@@ -35,7 +62,7 @@
     if(slug==='adventure-park-noche'&&(day===0||day===1))return "The night experience runs Tuesday to Saturday. Choose another day.";
     if(slug==='samana'&&day===0)return "Samaná has no Sunday departures. Choose another day.";
     if(waiver()&&s===policy.special)return '';
-    const limit=Date.parse(s+'T'+policy.cutoff+':00Z')-86400000;
+    const list=turns(),limit=list?Date.parse(s+'T'+list.map(([,t])=>t).sort().pop()+':00Z'):Date.parse(s+'T'+policy.cutoff+':00Z')-86400000;
     if(clock().getTime()>=limit)return "Booking closed for this date. Choose another or ask on WhatsApp.";
     return '';
   }
@@ -50,9 +77,7 @@
       anchor=Date.parse(result.clock+'Z');stamp=performance.now();policy=result;retries=0;
       if(initial&&waiver())field.value=policy.special;
       initial=false;
-      const [h,m]=policy.cutoff.split(':').map(Number);
-      deadline.textContent="Booking closes the day before at "+(h%12||12)+':'+String(m).padStart(2,'0')+(h>=12?" p.m.":" a.m.")+" (Dominican time)."+
-        (invite?(waiver()?" Last-minute invitation for "+new Date(policy.special+'T12:00').toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})+'.':" The invitation is unavailable."):'');
+      tellDeadline();
     }catch{
       policy=null;
       deadline.textContent="Unable to check the cutoff. Reopen the calendar or ask on WhatsApp.";
@@ -74,8 +99,11 @@
     field.setCustomValidity(problem);
     if(problem)field.setAttribute('aria-invalid','true');else field.removeAttribute('aria-invalid');
     if(notice)notice.textContent=problem;
+    tellDeadline();paintTurns();
     return problem;
   }
+  // Adventure Park: el paquete o el hotel pueden cambiar los turnos disponibles.
+  window.btCheckDay=validate;
   field.addEventListener('input',validate);
   field.addEventListener('change',validate);
   const form=field.form||document.getElementById('bt-form');
@@ -88,6 +116,7 @@
   setInterval(()=>{if(!document.hidden&&(field.value||document.querySelector('.salidas-modal[open]')))refresh()},60000);
   setInterval(()=>{
     if(document.hidden||!policy)return;
+    if(field.value===now())paintTurns();
     if(field.value&&reason(field.value)!==(field.validity.customError?field.validationMessage:'')){
       validate();field.dispatchEvent(new Event('change',{bubbles:true}));
     }

@@ -64,7 +64,7 @@
 <details data-tab="ajustes" id="copias" class="capacity-panel"><summary>Copia de seguridad</summary><p class="small">Cada semana llega a tu correo una copia cifrada de las reservas y los datos. Solo se abre con tu archivo de clave: guárdalo en tu teléfono o computadora y en otro sitio más, nunca en el correo.</p><button type="button" id="cp-crear">Crear mi clave de copias</button> <button type="button" class="secondary" id="cp-enviar" hidden>Enviarme una copia ahora</button><p role="status" class="notice" id="cp-estado"></p><details><summary>Abrir una copia</summary><label>La copia que llegó al correo<input type="file" id="cp-copia" accept=".json"></label><label>Tu archivo de clave<input type="file" id="cp-clave" accept=".json"></label><button type="button" class="secondary" id="cp-abrir">Abrir copia</button></details></details>
 <section data-tab="fechas" class="capacity-panel" id="rules">
 <h2>Horarios y fechas</h2>
-<p class="small">El cierre se aplica el día anterior, en hora de República Dominicana. Reabrir quita el bloqueo manual y mantiene los horarios, días de salida y cupos.</p>
+<p class="small">El cierre se aplica el día anterior, en hora de República Dominicana. Buggy, jet ski, delfines y Adventure Park cierran el mismo día, por turno; en Adventure Park la hora de aquí vale solo para Bayahibe, Miches y el catamarán privado. Reabrir quita el bloqueo manual y mantiene los horarios, días de salida y cupos.</p>
 <div class="capacity-grid"><label>Excursión<select id="rule-tour"></select></label>
 <label>Hora de cierre<input type="time" required id="rule-time"></label></div>
 <div class="edit-actions"><button class="primary" id="rule-save" type="button">Guardar hora de cierre</button></div>
@@ -198,7 +198,7 @@ function ruleState(){
  e('rule-state').textContent=blocked?'Fecha bloqueada':'Sin bloqueo manual';
  e('rule-blocks').textContent=days.length?'Bloqueos de esta excursión · '+days.map(dateLabel).join(', '):'';
 }
-function pickTour(){timeField.value=settings?.hours[tourField.value]||'';ruleState()}
+function pickTour(){timeField.value=settings?.hours[tourField.value]||'';e('rule-save').disabled=timeField.disabled=['Buggy','Jet ski en Cañitas','Delfines en Punta Cana'].includes(tourField.value);ruleState()}
 tourField.onchange=pickTour;dayField.onchange=ruleState;
 async function readRules(){
  const token=session;
@@ -207,7 +207,7 @@ async function readRules(){
    if(!token||session!==token)return;
    settings=state;
    dayField.min=todayCapacity();if(!dayField.value)dayField.value=dayField.min;
-   e('rule-summary').textContent='Hora de cierre actual:\n'+Object.keys(tours).map(k=>k+' · '+state.hours[k]).join('\n');
+   e('rule-summary').textContent='Hora de cierre actual:\n'+Object.keys(tours).map(k=>k+' · '+(k==='Delfines en Punta Cana'?'1 hora antes de cada recogida':state.shifts?.[k]?'por turno: '+state.shifts[k].join(', ')+(k==='Bávaro Adventure Park'?' · Bayahibe, Miches y catamarán privado: '+state.hours[k]:''):state.hours[k])).join('\n');
    pickTour();
  }catch(err){if(err.status===401)showLogin('Sesión vencida.');else notice('rule-status','No se pudo leer el calendario. Vuelve a iniciar sesión.',true)}
 }

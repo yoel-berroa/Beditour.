@@ -12,7 +12,7 @@ Taxi desde Bayahibe, ida y vuelta, por grupo de hasta 10 de pago (propietario, 2
 
 ## Reserva y pago
 - Regulares: reserva directa; efectivo/tarjeta/PayPal según configuración, opción tarjeta invitado habilitada sin exigir cuenta cuando PayPal la ofrece. Privadas: solicitud, disponibilidad confirmada por administrador, unidad asignada usando identificador estable, anticipo 40% solo después de aprobación. Se eliminó anticipo mínimo de 4 días del barco.
-- Saona: 999 cupos diarios para 365 días, cierre 23:59 día anterior. Catalina, Santo Domingo y buggies mantienen las 23:59. Samaná cierra a las 20:00 y las privadas a las 22:00. Zona America/Santo_Domingo. Excepciones 25/12 y 01/01; Catalina no sábados/domingo, Samaná no domingo. Última hora: WhatsApp y enlace especial, no abrir indiscriminadamente.
+- Saona: 999 cupos diarios para 365 días, cierre 23:59 día anterior. Catalina y Santo Domingo mantienen las 23:59; buggies, por turno (ver 1/1/2027). Samaná cierra a las 20:00 y las privadas a las 22:00. Zona America/Santo_Domingo. Excepciones 25/12 y 01/01; Catalina no sábados/domingo, Samaná no domingo. Última hora: WhatsApp y enlace especial, no abrir indiscriminadamente.
 - Datos necesarios: nombre, recogida, fecha, correo, WhatsApp, cantidades, método y estado. Prefijo internacional fácil. Mantener políticas de custodia privacidad.
 - Historial: se consideró ITBIS 18%, luego propietario ordenó olvidar impuesto y cobrar comisión de PayPal al cliente; precios base sin cambio. No modificar cobros ni asegurar condiciones del proveedor sin verificar normativa y contrato aplicables.
 
@@ -30,7 +30,7 @@ Nombre exacto; Punta Cana y Bayahibe; 0–3 gratis, 4–8 US$70, 9+ US$105. Todo
 
 ## Delfines en Punta Cana · 21 de diciembre de 2026
 
-Solo se ofrecen combinaciones de las dos hojas de Punta Cana. El turno corresponde a la llegada al parque y cada hotel tiene su propia recogida. Quedan fuera Bayahibe y el cuarto turno. Cierre a las 23:59 RD del día anterior. Se excluyen el 25 de diciembre y el 1 de enero de cada año.
+Solo se ofrecen combinaciones de las dos hojas de Punta Cana. El turno corresponde a la llegada al parque y cada hotel tiene su propia recogida. Quedan fuera Bayahibe y el cuarto turno. Cierre 1 hora antes de cada recogida (1/1/2027; antes, 23:59 del día anterior). Se excluyen el 25 de diciembre y el 1 de enero de cada año.
 
 Funtastic y Explorer cuestan US$110. Excellent cuesta US$199 y el acceso para observar US$35. Solo los menores de un metro en Funtastic participan gratis. Se solicita al menos una entrada pagada. El propietario confirmó los derechos de uso de las diez imágenes.
 
@@ -105,3 +105,7 @@ Desde el 1-ene: 6 historias (8:00, 10:30, 1:30, 5:00, 8:30, 10:00 RD), carrusel 
 
 ## 2026-12-31 — Redes: una sola excursión en las fotos y aprender de los errores (propietario)
 Si se habla de una excursión, todas las fotos (historias, carrusel y video) son de esa excursión o de lugares que incluye; nunca de otra actividad, aunque se pueda combinar. Ninguna foto se repite el mismo día. El video llega por Telegram por la mañana para corregirlo antes de publicarse. Los errores se anotan en `bt_social.lecciones`, se corrigen en su causa y llevan una prueba: .devcore/REDES_LECCIONES.md, que se lee antes de crear contenido.
+
+## 2027-01-01 — Reserva el mismo día, cierre por turno (propietario)
+Sustituye el cierre de las 23:59 en las excursiones con turnos. Buggy de Macao: 6:10, 9:10 y 12:10. Adventure Park de día: 6:00, 9:00 y 11:00 (Full Access, los dos primeros). Polaris y Sacred River de noche: 4:30 p. m. Delfines: 1 hora antes de la recogida de cada hotel, o de la hora de llegada si va por su cuenta. Jet ski: 2 horas antes de la actividad (6:00 y 10:00). Horas en `beditour_private.shift_cutoffs`; delfines sale de su hoja.
+Siguen con cierre la noche anterior: las demás excursiones, el catamarán privado y Adventure Park desde Bayahibe o Miches (sin hora de recogida fija). Una reserva ya hecha se puede pagar en línea hasta que empieza la recogida de su turno.

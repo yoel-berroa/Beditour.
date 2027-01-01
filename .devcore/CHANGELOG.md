@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-01 Reserva el mismo día por turno (orden del propietario): buggy, Adventure Park de día y de noche y delfines cierran 1 hora antes de la recogida; jet ski, 2 horas antes de la actividad. Migración `cierre_por_turno`, calendario, delfines, panel y textos en seis idiomas; pruebas `tests/cierre-turnos.py` y `.sql`.
+
 - 2027-01-01 Siete videos explicativos en inglés en YouTube y en sus páginas: Samaná, Saona VIP (tres salidas), Santo Domingo desde Bayahíbe, buggy a Macao y Catalina. Los demás siguen del 2 al 4 de enero.
 
 - 2026-12-31 Redes: historias especiales con video en Instagram y Facebook (clase historiaextra), con aviso por Telegram 20 minutos antes; primera: saludo de Año Nuevo a las 12:00 de la noche.

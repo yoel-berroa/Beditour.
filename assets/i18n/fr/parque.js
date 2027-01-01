@@ -76,7 +76,10 @@ function shifts(){
  note.textContent=!far?'':max===4?"Pas de prise en charge depuis cette zone pour l’expérience nocturne. Écrivez-nous sur WhatsApp.":"Le transport depuis votre zone ajoute "+money(trip)+" pour le groupe.";
  el('bt-pickup').setCustomValidity(open?window.beditoursHotelError?.()||'':"Pas de prise en charge depuis cette zone pour l’expérience nocturne. Écrivez-nous sur WhatsApp.");
 }
-function refresh(){vehicles();photos();shifts();calc()}
+// Cierre de reservas (salidas.js): desde Bayahibe o Miches y en el catamarán privado cierra la noche anterior; el resto, por turno.
+window.btDayBefore=()=>zone()!=='Punta Cana'||el('bt-panel').dataset.tour==='adventure-park-privado';
+window.btMaxShift=()=>Number(chosen().dataset.turnos);
+function refresh(){vehicles();photos();shifts();calc();window.btCheckDay?.()}
 document.querySelectorAll('.qty-btn').forEach(b=>b.addEventListener('click',()=>{people=Math.min(high,Math.max(low,people+Number(b.dataset.delta)));refresh()}));
 document.querySelectorAll('input[name="paquete"],input[name="turno"],input[name="pq-own"]').forEach(r=>r.addEventListener('change',refresh));
 alone.addEventListener('change',()=>{extra();calc()});

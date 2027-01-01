@@ -147,16 +147,26 @@
  });
  const rd=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Santo_Domingo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
  let closed=()=>false,offDay=()=>false;
+ // Cada turno cierra 1 hora antes de su recogida (o del check-in, si va por su cuenta). La base lo vuelve a comprobar.
+ const shutAt=n=>{const [h,m]=routes[current].slots[n][0].split(':');return String(h-1).padStart(2,'0')+':'+m};
  function checkDay(){
   const [day,clock]=rd.format(new Date()).split(' ');
-  date.min=new Date(Date.parse(day+'T00:00Z')+(clock>='23:59'?2:1)*86400000).toISOString().slice(0,10);
+  const openToday=!!current&&Object.keys(routes[current].slots).some(n=>clock<shutAt(n));
+  date.min=new Date(Date.parse(day+'T00:00Z')+(openToday?0:86400000)).toISOString().slice(0,10);
+  const shut=n=>date.value===day&&clock>=shutAt(n);
   const weekdays=routes[current]?.days;
   closed=d=>d<date.min||/(12-25|01-01)$/.test(d);offDay=d=>Array.isArray(weekdays)&&!weekdays.includes(new Date(d+'T00:00:00Z').getUTCDay());
   const wrongDay=!!date.value&&offDay(date.value),invalid=!!date.value&&(closed(date.value)||wrongDay);
-  for(const input of $('slots').querySelectorAll('input')){input.disabled=invalid;if(invalid)input.checked=false}
+  for(const input of $('slots').querySelectorAll('input')){
+   const late=!invalid&&shut(input.value),label=input.closest('label');let tag=label.querySelector('.sal-cerrado');
+   input.disabled=invalid||late;if(input.disabled)input.checked=false;
+   if(late&&!tag){tag=document.createElement('small');tag.className='sal-cerrado';tag.textContent="Chiuso per oggi";label.append(tag)}
+   if(tag)tag.hidden=!late;label.classList.toggle('sal-turno-cerrado',late);
+   if(late&&selected===input.value)selected='';
+  }
   if(invalid)selected='';
   // Un solo turno: se marca solo.
-  else{const only=$('slots').querySelectorAll('input');if(only.length===1){only[0].checked=true;selected=only[0].value}}
+  else{const only=$('slots').querySelectorAll('input');if(only.length===1&&!only[0].disabled){only[0].checked=true;selected=only[0].value}}
   pickNote();
   date.setCustomValidity(invalid?wrongDay?onlyDays.replace(/[^.]*:$/,'').trim():badDate:'');$('error').textContent='';
   // El aviso va junto a la fecha. Si el hotel no tiene salida ese día, se ofrecen las próximas fechas válidas.

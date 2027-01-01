@@ -114,7 +114,7 @@ begin
  assert beditour_private.reason('Delfines en Punta Cana','2090-12-25','2090-01-03')='schedule';
  assert beditour_private.reason('Delfines en Punta Cana','2091-01-01','2090-12-30')='schedule';
  assert beditour_private.reason('Delfines en Punta Cana','2090-04-10','2090-04-09 23:58:59') is null;
- assert beditour_private.reason('Delfines en Punta Cana','2090-04-10','2090-04-09 23:59')='cutoff';
+ assert beditour_private.reason('Delfines en Punta Cana','2090-04-10','2090-04-09 23:59') is null and beditour_private.reason('Delfines en Punta Cana','2090-04-10','2090-04-10 12:10')='cutoff';
 end $$;
 set local role authenticated;
 do $$begin

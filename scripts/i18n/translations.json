@@ -7242,13 +7242,6 @@
       "it": "Fino a quando posso prenotare i delfini?",
       "de": "Bis wann kann ich die Delfine buchen?"
     },
-    "Hasta las 11:59 PM del día anterior, hora dominicana.": {
-      "en": "Until 11:59 PM the day before, Dominican time.",
-      "fr": "Jusqu’à 11:59 PM la veille, heure dominicaine.",
-      "pt": "Até às 11:59 PM do dia anterior, hora dominicana.",
-      "it": "Fino alle 11:59 PM del giorno precedente, ora dominicana.",
-      "de": "Bis 11:59 PM am Vortag, dominikanische Zeit."
-    },
     "¿Cuándo se paga el nado con delfines?": {
       "en": "When do I pay for the dolphin swim?",
       "fr": "Quand paie-t-on la nage avec les dauphins ?",
@@ -12092,13 +12085,6 @@
       "pt": "Pode ser meio dia, o dia inteiro ou o tempo que preferirem.",
       "it": "Può essere mezza giornata, una giornata intera o il tempo che preferite.",
       "de": "Ein halber Tag, ein ganzer Tag oder so lange, wie Sie möchten."
-    },
-    "Recogida en Punta Cana y alrededores; Bayahibe solo lunes y jueves con turno único. Solicita antes de las 11:59 PM del día anterior, hora dominicana.": {
-      "en": "Pickup in Punta Cana and nearby areas; Bayahibe on Mondays and Thursdays only, one slot. Request before 11:59 PM the day before, Dominican time.",
-      "fr": "Prise en charge à Punta Cana et environs ; Bayahibe uniquement lundi et jeudi, un seul créneau. Demandez avant 11:59 PM la veille, heure dominicaine.",
-      "pt": "Recolha em Punta Cana e arredores; Bayahibe apenas às segundas e quintas, turno único. Peça até às 11:59 PM do dia anterior, hora dominicana.",
-      "it": "Prelievo a Punta Cana e dintorni; Bayahibe solo lunedì e giovedì, un turno. Richiedi entro le 11:59 PM del giorno precedente, ora dominicana.",
-      "de": "Abholung in Punta Cana und Umgebung; Bayahibe nur Montag und Donnerstag, ein Termin. Anfrage bis 11:59 PM am Vortag, dominikanische Zeit."
     },
     "3 horas de navegación, barra libre de bebidas nacionales, nachos y salsas.": {
       "en": "3 hours of sailing, open bar with local drinks, nachos and dips.",
@@ -19332,6 +19318,20 @@
       "pt": "Sim. Depois da cachoeira e do almoço, embarca-se de novo para aproveitar a praia.",
       "it": "Sì. Dopo la cascata e il pranzo si risale in barca per stare un po’ sulla sua spiaggia.",
       "de": "Ja. Nach Wasserfall und Mittagessen geht es wieder aufs Boot und an seinen Strand."
+    },
+    "Recogida en Punta Cana y alrededores; Bayahibe solo lunes y jueves con turno único. Puedes reservar el mismo día, hasta 1 hora antes de la recogida de cada turno, hora dominicana.": {
+      "en": "Pickup in Punta Cana and nearby areas; Bayahibe on Mondays and Thursdays only, one slot. You can book the same day, up to 1 hour before the pickup for each time slot, Dominican time.",
+      "fr": "Prise en charge à Punta Cana et environs ; Bayahibe uniquement lundi et jeudi, un seul créneau. Vous pouvez réserver le jour même, jusqu’à 1 heure avant la prise en charge de chaque créneau, heure dominicaine.",
+      "pt": "Recolha em Punta Cana e arredores; Bayahibe apenas às segundas e quintas, turno único. Você pode reservar no mesmo dia, até 1 hora antes da busca de cada turno, hora dominicana.",
+      "it": "Prelievo a Punta Cana e dintorni; Bayahibe solo lunedì e giovedì, un turno. Puoi prenotare il giorno stesso, fino a 1 ora prima del prelievo di ogni turno, ora dominicana.",
+      "de": "Abholung in Punta Cana und Umgebung; Bayahibe nur Montag und Donnerstag, ein Termin. Sie können am selben Tag buchen, bis 1 Stunde vor der Abholung des jeweiligen Termins, dominikanische Zeit."
+    },
+    "El mismo día, hasta 1 hora antes de la recogida de tu turno (hora dominicana). Si vas al parque por tu cuenta, hasta 1 hora antes de tu hora de llegada.": {
+      "en": "The same day, up to 1 hour before the pickup for your time slot (Dominican time). If you go to the park on your own, up to 1 hour before your arrival time.",
+      "fr": "Le jour même, jusqu’à 1 heure avant la prise en charge de votre créneau (heure dominicaine). Si vous allez au parc par vos propres moyens, jusqu’à 1 heure avant votre heure d’arrivée.",
+      "pt": "No mesmo dia, até 1 hora antes da busca do seu turno (hora dominicana). Se você for ao parque por conta própria, até 1 hora antes do seu horário de chegada.",
+      "it": "Il giorno stesso, fino a 1 ora prima del prelievo del tuo turno (ora dominicana). Se vai al parco per conto tuo, fino a 1 ora prima del tuo orario di arrivo.",
+      "de": "Am selben Tag, bis 1 Stunde vor der Abholung Ihres Termins (dominikanische Zeit). Wenn Sie selbst zum Park fahren, bis 1 Stunde vor Ihrer Ankunftszeit."
     }
   },
   "dynamic": {
@@ -22582,6 +22582,20 @@
       "pt": "Você ainda não precisa pagar nada. Escreveremos pelo WhatsApp para combinar seu transporte.",
       "it": "Non devi ancora pagare nulla. Ti scriveremo su WhatsApp per organizzare il trasferimento.",
       "de": "Sie müssen noch nichts bezahlen. Wir schreiben Ihnen per WhatsApp, um die Abholung zu vereinbaren."
+    },
+    "Puedes reservar el mismo día. Hora de cierre por turno: ": {
+      "en": "You can book the same day. Booking closes, by time slot, at: ",
+      "fr": "Vous pouvez réserver le jour même. Heure limite par créneau : ",
+      "pt": "Você pode reservar no mesmo dia. Horário limite por turno: ",
+      "it": "Puoi prenotare il giorno stesso. Orario limite per turno: ",
+      "de": "Sie können am selben Tag buchen. Buchungsschluss je Termin: "
+    },
+    "Cerrado para hoy": {
+      "en": "Closed for today",
+      "fr": "Fermé pour aujourd’hui",
+      "pt": "Fechado para hoje",
+      "it": "Chiuso per oggi",
+      "de": "Für heute geschlossen"
     }
   }
 }
