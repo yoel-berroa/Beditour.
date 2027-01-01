@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2027-01-01T18:40:59-04:00
+- Fecha: 2027-01-01T19:05:38-04:00
 - Rama: main
-- Último commit base verificado: `1e0923631b09a306e21782ef4faf49c14d467447` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Web de pruebas, reserva: cada parada lleva la figurita de lo que se llena (personas, hotel, calendario, reloj, carné y tarjeta), el cable del zip line es recto y más bajo, y el calendario completo aparece en su paso.
+- Último commit base verificado: `4f46b593300fc0339239c107a318cd03d7eb8149` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Web de pruebas, reserva: contador encima del total con figuritas (personas, unidades y capacidad máxima, taxi) en seis idiomas (tests/contador.py).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, .devcore/HANDOFF.md, .devcore/INDICE.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, .github/workflows/prueba-equipos.yml, assets/delfines/hoteles.json, assets/i18n/de/delfines.js, assets/i18n/en/delfines.js, assets/i18n/fr/delfines.js, assets/i18n/it/delfines.js, assets/i18n/pt/delfines.js, barco-privado.html, … y 303 más
-- Avances anteriores: Delfines: recogida solo en los 90 hoteles de las hojas de Dolphin Explorer; con cualquier otro, solo por su cuenta, con hora de llegada y de inicio (6 idiomas,… | Adventure Park: recogida solo en los 96 hoteles de la hoja del parque; con cualquier otro, la única opción es ir por su cuenta y se le enseñan las horas de lle… | Formulario (web de pruebas), revisión de las 27 reservas: «Recógeme / por mi cuenta» solo en el paso del hotel (también en delfines; mínimo de Santo Domingo av…
+- Archivos modificados: .devcore/CHANGELOG.md, .github/workflows/prueba-equipos.yml, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, … y 286 más
+- Avances anteriores: Web de pruebas, reserva: cada parada lleva la figurita de lo que se llena (personas, hotel, calendario, reloj, carné y tarjeta), el cable del zip line es recto… | Delfines: recogida solo en los 90 hoteles de las hojas de Dolphin Explorer; con cualquier otro, solo por su cuenta, con hora de llegada y de inicio (6 idiomas,… | Adventure Park: recogida solo en los 96 hoteles de la hoja del parque; con cualquier otro, la única opción es ir por su cuenta y se le enseñan las horas de lle…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

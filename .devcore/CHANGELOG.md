@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-01 · Web de pruebas, reserva: contador encima del total con figuritas (personas, unidades y capacidad máxima, taxi) en seis idiomas (tests/contador.py).
+
 - 2027-01-01 · Web de pruebas, reserva: cada parada lleva la figurita de lo que se llena (personas, hotel, calendario, reloj, carné y tarjeta), el cable del zip line es recto y más bajo, y el calendario completo aparece en su paso.
 
 - 2027-01-01 · Delfines: recogida solo en los 90 hoteles de las hojas de Dolphin Explorer; con cualquier otro, solo por su cuenta, con hora de llegada y de inicio (6 idiomas, tests/delfines-hoteles.py).

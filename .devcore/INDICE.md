@@ -26,16 +26,8 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `crecimiento.js` — Loaded only by the existing administrator page, using its in-memory session.
 - `delfines-admin.js` — Only called by the authenticated reservations panel
 - `delfines-explorer-punta-cana.html` — Nado con un delfín en Punta Cana, 50 minutos: Explorer
-- `delfines-explorer-punta-cana.html` — Nado con un delfín en Punta Cana, 50 minutos: Explorer
-- `delfines-explorer-punta-cana.html` — Nado con un delfín en Punta Cana, 50 minutos: Explorer
-- `delfines-funtastic-punta-cana.html` — Encuentro con delfines en Punta Cana sin saber nadar: Funtastic
-- `delfines-funtastic-punta-cana.html` — Encuentro con delfines en Punta Cana sin saber nadar: Funtastic
 - `delfines-funtastic-punta-cana.html` — Encuentro con delfines en Punta Cana sin saber nadar: Funtastic
 - `delfines-punta-cana.html` — Nadar con delfines en Punta Cana: programas y precios | Beditours
-- `delfines-punta-cana.html` — Nadar con delfines en Punta Cana: programas y precios | Beditours
-- `delfines-punta-cana.html` — Nadar con delfines en Punta Cana: programas y precios | Beditours
-- `delfines-royal-excellence-punta-cana.html` — Nadar con dos delfines en Punta Cana: Royal Excellence
-- `delfines-royal-excellence-punta-cana.html` — Nadar con dos delfines en Punta Cana: Royal Excellence
 - `delfines-royal-excellence-punta-cana.html` — Nadar con dos delfines en Punta Cana: Royal Excellence
 - `delfines.css` — Estilo de delfines
 - `delfines.js` — Formulario de delfines
@@ -388,21 +380,13 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `.devcore/DEVELOPMENT_RULES.md` — Reglas de desarrollo
 - `.devcore/GUIAS_SEMANA.md` — Guías de la semana
 - `.devcore/HANDOFF.md` — Continuidad DEV CORE
-- `.devcore/HANDOFF.md` — Continuidad DEV CORE
-- `.devcore/HANDOFF.md` — Continuidad DEV CORE
 - `.devcore/INTEGRATIONS.json`
 - `.devcore/KNOWN_ISSUES.json`
-- `.devcore/METRICS.json`
-- `.devcore/METRICS.json`
 - `.devcore/METRICS.json`
 - `.devcore/PREGUNTAS_GUIA.md` — Preguntas al propietario para la guía
 - `.devcore/PROJECT_MAP.json`
 - `.devcore/PROJECT_STATE.json`
-- `.devcore/PROJECT_STATE.json`
-- `.devcore/PROJECT_STATE.json`
 - `.devcore/REDES_LECCIONES.md` — Lecciones de las redes
-- `.devcore/START_HERE.md` — DEV CORE · Inicio rápido
-- `.devcore/START_HERE.md` — DEV CORE · Inicio rápido
 - `.devcore/START_HERE.md` — DEV CORE · Inicio rápido
 - `.devcore/TASKS.json`
 - `.devcore/TENDENCIAS_GOOGLE.md` — Tendencias de Google para las guías
@@ -429,7 +413,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 
 ## Pruebas
 
-aprobado.mjs · aviso-redes.py · aviso-redes.sql · avisos-rafaga.mjs · borrado-redes.py · borrado-redes.sql · botones.py · busquedas.mjs · canales.mjs · catalog.py · chofer.mjs · cierre-turnos.py · cierre-turnos.sql · como-nos-encontro.mjs · competencia.mjs · competencia.sql · control-browser.py · control-telegram.mjs · control-ui.mjs · copia.py · cuanto.mjs · delfines-hoteles.py · deno-shim.mjs · devcore-sync.mjs · devcore-telegram.mjs · devcore-ui.mjs · devcore.py · devoluciones.mjs · dolphin-ui.py · dolphin.mjs · dolphin.sql · embudo.mjs · facebook-boton-video.sql · fecha.mjs · formulario.py · fotos-asistencia.py · freno-diseno.py · freno.mjs · freno.py · growth-controller.ts · growth-optimizer.ts · growth.sql · growth_ui.py · guia.mjs · guias_cola.py · guias_precios.py · hotel-autocomplete.mjs · hoteles-sin-hora.py · hoy.py · ia.mjs · indice.py · jetski.mjs · jetski.sql · llaves.py · maps.mjs · panel-permisos.mjs · parque-hoteles.py · parque.mjs · parque.py · parque.sql · partes-formulario.sql · paso-llegada.py · payments.mjs · plano.py · privadas-telegram.mjs · pruebas-dia.py · pruebas-servidor.mjs · recibo.mjs · recibo.sql · resenas.mjs · reservas.sql · revision-reservas.mjs · saldo.mjs · salidas-hotel.py · salidas.py · saona-seo.py · saona-vip-payment-e2e.mjs · saona-vip-quote.mjs · saona-vip.py · seguridad-audit.mjs · seguridad-fuzz.mjs · seo-ai-branding.py · social-boton.mjs · social-creative.mjs · social-delivery.mjs · social-fotos.py · social-telegram.mjs · social-video.mjs · social.mjs · studio-panel.mjs · studio-ui.py · tiktok.mjs · titular-bot.mjs · titular.mjs · titular.sql · ui.py · unicas.mjs · verificacion.mjs · verificacion.sql · videos_demanda.py · videos_fotos.py · visitas-cloudflare.mjs · visitas.py · youtube.mjs · zonas.py
+aprobado.mjs · aviso-redes.py · aviso-redes.sql · avisos-rafaga.mjs · borrado-redes.py · borrado-redes.sql · botones.py · busquedas.mjs · canales.mjs · catalog.py · chofer.mjs · cierre-turnos.py · cierre-turnos.sql · como-nos-encontro.mjs · competencia.mjs · competencia.sql · contador.py · control-browser.py · control-telegram.mjs · control-ui.mjs · copia.py · cuanto.mjs · delfines-hoteles.py · deno-shim.mjs · devcore-sync.mjs · devcore-telegram.mjs · devcore-ui.mjs · devcore.py · devoluciones.mjs · dolphin-ui.py · dolphin.mjs · dolphin.sql · embudo.mjs · facebook-boton-video.sql · fecha.mjs · formulario.py · fotos-asistencia.py · freno-diseno.py · freno.mjs · freno.py · growth-controller.ts · growth-optimizer.ts · growth.sql · growth_ui.py · guia.mjs · guias_cola.py · guias_precios.py · hotel-autocomplete.mjs · hoteles-sin-hora.py · hoy.py · ia.mjs · indice.py · jetski.mjs · jetski.sql · llaves.py · maps.mjs · panel-permisos.mjs · parque-hoteles.py · parque.mjs · parque.py · parque.sql · partes-formulario.sql · paso-llegada.py · payments.mjs · plano.py · privadas-telegram.mjs · pruebas-dia.py · pruebas-servidor.mjs · recibo.mjs · recibo.sql · resenas.mjs · reservas.sql · revision-reservas.mjs · saldo.mjs · salidas-hotel.py · salidas.py · saona-seo.py · saona-vip-payment-e2e.mjs · saona-vip-quote.mjs · saona-vip.py · seguridad-audit.mjs · seguridad-fuzz.mjs · seo-ai-branding.py · social-boton.mjs · social-creative.mjs · social-delivery.mjs · social-fotos.py · social-telegram.mjs · social-video.mjs · social.mjs · studio-panel.mjs · studio-ui.py · tiktok.mjs · titular-bot.mjs · titular.mjs · titular.sql · ui.py · unicas.mjs · verificacion.mjs · verificacion.sql · videos_demanda.py · videos_fotos.py · visitas-cloudflare.mjs · visitas.py · youtube.mjs · zonas.py
 
 ## Tablas de la base de datos
 

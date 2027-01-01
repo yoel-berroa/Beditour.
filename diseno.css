@@ -808,3 +808,9 @@ html.d-lee{overflow:hidden}
 .d .d-tirolina .d-est::before{bottom:28px;height:22px}
 .d .d-tirolina .d-viaja{top:1px;width:27px;height:27px;left:calc(7px + var(--ancho)*var(--va,0))}.d .d-tirolina .d-viaja .d-fig{width:27px;height:27px}
 .d .d-res[data-paso="7"] .d-tirolina .d-viaja{top:18px}
+
+/* Contador encima del total: figurita y número de lo que va eligiendo */
+.d .d-cuenta{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:-2px 0 2px;color:var(--tinta)}.d .d-cuenta[hidden]{display:none}
+.d .d-cuenta .d-cu{display:inline-flex;align-items:center;gap:4px}.d .d-cuenta .d-fig{width:28px;height:28px}
+.d .d-cuenta b{font-size:19px;font-weight:800;line-height:1}.d .d-cuenta .d-cu-t{font-size:14.5px;font-weight:650;color:var(--verde)}
+.d .d-cuenta small{font-size:14px;font-weight:650;color:var(--suave)}

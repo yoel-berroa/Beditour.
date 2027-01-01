@@ -28,7 +28,7 @@
 
  // Figuritas propias (figuras.svg): una por cada cosa que incluye la excursión.
  const EMOJI={'🚐':'bus','⛵':'cat','🏝':'estrella','🏖':'estrella','🍽':'plato','🥤':'vaso','🍹':'copa','🍷':'vino','🧭':'guia','🤿':'snorkel','🐢':'tortuga','🎟':'boleto','☕':'cafe','🚤':'lancha','🛻':'camion','🐴':'caballo','🏁':'buggy','⛑':'casco','💧':'cenote','🏊':'cascada','🐬':'delfin','🦜':'ave','🦭':'foca','🍪':'galleta','🪂':'zip','🎶':'nota','🎉':'fiesta'};
- const figure=k=>{const n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg'),u=document.createElementNS(n,'use');s.setAttribute('viewBox','0 0 48 48');s.setAttribute('aria-hidden','true');s.classList.add('d-fig');u.setAttribute('href','/figuras.svg?v=6#'+k);s.append(u);return s};
+ const figure=k=>{const n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg'),u=document.createElementNS(n,'use');s.setAttribute('viewBox','0 0 48 48');s.setAttribute('aria-hidden','true');s.classList.add('d-fig');u.setAttribute('href','/figuras.svg?v=7#'+k);s.append(u);return s};
  function figures(){
   $$('.bt-inc li').forEach(li=>{const e=$('span[aria-hidden]',li),k=EMOJI[Object.keys(EMOJI).find(x=>e?.textContent.startsWith(x))];if(k)e.replaceWith(figure(k))});
   // Cada texto con data-f (lo pone scripts/figuras.py) lleva su figurita delante; en las tarjetas, solo la figurita.
@@ -595,7 +595,33 @@
   // Solo se reescribe lo que cambia: en iPhone, cambiar el texto del botón en mitad de un toque hacía que se perdiera.
   const write=(e,t)=>{if(e.textContent!==t)e.textContent=t};
   const paint=()=>{const a=amount();write(sumN,a);sum.style.visibility=a?'':'hidden';if(step===6){write(next,clean(submit));next.disabled=submit.disabled}else{write(next,W.seguir);next.disabled=false}};
-  const watch=new MutationObserver(paint);
+  // Contador, siempre encima del total: quiénes van o cuántas unidades, cuántas personas son en total o caben, y el taxi si se añade.
+  const cuenta=make('div','d-cuenta');cuenta.setAttribute('role','status');foot.insertBefore(cuenta,sum);
+  const CT={es:['Va 1 persona','Van # personas','Capacidad máxima: 1 persona','Capacidad máxima: # personas','Taxi incluido'],en:['1 person','# people in total','Maximum capacity: 1 person','Maximum capacity: # people','Taxi included'],fr:['1 personne','# personnes au total','Capacité maximale : 1 personne','Capacité maximale : # personnes','Taxi inclus'],pt:['Vai 1 pessoa','Vão # pessoas','Capacidade máxima: 1 pessoa','Capacidade máxima: # pessoas','Táxi incluído'],it:['1 persona','# persone in totale','Capienza massima: 1 persona','Capienza massima: # persone','Taxi incluso'],de:['1 Person','# Personen insgesamt','Maximal 1 Person','Maximal # Personen','Taxi inklusive']}[lang],cu=(n,i)=>CT[n===1?i:i+1].replace('#',n);
+  let contado='';
+  const contar=()=>{
+   const num=e=>Number(e?.value??e?.textContent)||0,figs=[];let texto='',van=0;
+   const unidades=$$('.buggy-unit',controls),grupos=$('input[name="group-size"]',controls),pq=$('#pq-people',controls);
+   if(unidades.length){
+    let n=0,caben=0;for(const u of unidades){const k=num($('.qty-value',u));n+=k;caben+=k*(parseInt(clean($('.buggy-unit-seats',u)))||0)}
+    if(n){figs.push([ride==='jet'?'jet':'buggy',n]);texto=cu(caben,2)}
+   }else if(grupos){
+    const g=$('input[name="group-size"]:checked',controls),n=g?Math.max(...(clean(g.closest('label').querySelector('.group-size')).match(/\d+/g)||[0])):0;if(n){figs.push(['grupo',0]);texto=cu(n,2)}
+   }else if(pq){van=num(pq);if(van)figs.push(['grupo',van])}
+   else if(dolphin){
+    const d=num($('#q0'))+num($('#q1'))+num($('#q2')),b=num($('#q4')),a=num($('#q3'));van=d+b+a;if(d)figs.push(['delfin',d]);if(b)figs.push(['nino',b]);if(a)figs.push(['adulto',a]);
+   }else for(const f of $$('.quote-row[data-f]',controls)){const k=num($('.qty-value',f));if(k){figs.push([f.dataset.f,k]);van+=k}}
+   if(van)texto=cu(van,0);
+   const pagan=num($('#adult',controls))+num($('#child',controls)),taxi=ride!=='samana'&&!!figs.length&&!window.btAway?.()&&window.btTaxi?.();
+   const key=JSON.stringify([figs,texto,!!taxi,pagan]);if(key===contado)return;contado=key;
+   cuenta.textContent='';cuenta.hidden=!figs.length;
+   const ficha=(f,n,l)=>{const s=make('span','d-cu');s.append(figure(f));if(n)s.append(make('b','',String(n)));if(l)s.title=l;return s};
+   for(const [f,n] of figs)cuenta.append(ficha(f,n));
+   cuenta.append(make('span','d-cu-t',texto));
+   if(taxi){const s=ficha('taxi',Math.max(1,Math.ceil(pagan/10)),CT[4]);s.classList.add('d-cu-taxi');s.append(make('small','',CT[4]));cuenta.append(s)}
+  };
+  for(const e of ['input','change','click'])wiz.addEventListener(e,()=>setTimeout(contar));
+  const watch=new MutationObserver(()=>{paint();contar()});
   watch.observe(total,{childList:true,characterData:true,subtree:true});
   watch.observe(submit,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['disabled']});
   let zona=preguntaZona(body,true);
@@ -605,11 +631,9 @@
   const fecha=(v,o)=>new Intl.DateTimeFormat(lang==='es'?'es-DO':lang,{timeZone:'UTC',...o}).format(new Date(v+'T00:00:00Z'));
   const dayField=()=>$('.sal-field input[type=date]',form);
   function recap(k){
-   chips.textContent='';chips.hidden=k<2||k>6;if(chips.hidden)return;
+   chips.textContent='';chips.hidden=k<3||k>6;if(chips.hidden)return;
    const chip=(fig,text,to)=>{if(!text)return;const b=button('',text,()=>{if(to<step)show(to)});b.prepend(figure(fig));b.disabled=to>=k;chips.append(b)};
-   const q=$$('.quantity-control :is(.qty-value,input)',controls).reduce((n,e)=>n+(Number(e.value??e.textContent)||0),0),people=Number(clean($('#pq-people')||$('#people')||document.createElement('i')))||0;
-   const units=$('.buggy-units',controls),n=people||q;
-   if(n)chip(units?ride==='jet'?'jet':'buggy':'grupo',String(n),1);
+   // Las personas o unidades van en el contador de abajo, junto al total.
    if(k>2){
     const own=$('input[name=transport][value=own]:checked,.bf-how input[value=own]:checked',form),h=hotels0();
     if(!own&&h?.value)chip('hotel',h.value.trim(),2);
@@ -676,7 +700,7 @@
    est.forEach((b,i)=>{b.classList.toggle('d-hecho',i<n||i<m&&i!==n);b.classList.toggle('d-aqui',i===n);b.classList.toggle('d-quedo',m>n&&i===m)});
    $$('i',bars).forEach((b,i)=>b.classList.toggle('on',i>=n&&i<m));
    foot.hidden=k>6;back.style.visibility=k>1&&k<7?'':'hidden';
-   paint();body.scrollTop=0;
+   paint();contar();body.scrollTop=0;
   }
   const seen=e=>e.offsetParent!==null&&!e.disabled;
   // El aviso va encima del campo: el globo del navegador tapaba la lista de hoteles. Se dice también abajo, junto al botón.
