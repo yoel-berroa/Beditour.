@@ -54,16 +54,106 @@
   },
   "samana": {
    "en": {
-    "id": "",
+    "id": "O6pUClIttt8",
     "lugar": "Punta Cana",
     "portada": "assets/samana/video-punta-cana-en.webp",
-    "subido": "",
+    "subido": "2027-01-01T01:36:00-04:00",
     "dura": "PT2M38S",
     "textos": {
      "reproducir": "Play the video: Samaná from {lugar}, step by step",
      "alt": "Cayo Levantado beach in Samaná, with Bedi, the Beditours parrot",
      "nombre": "Samaná from {lugar}: the full excursion, step by step",
      "cuenta": "Bedi, the Beditours parrot, explains the Samaná excursion from {lugar}: hotel pickup, breakfast at the pier, the boat ride, whale season, safari truck, colorful houses, El Limón waterfall, buffet lunch, Cayo Levantado, return, what is included and what to bring."
+    }
+   }
+  },
+  "saona-vip-4-playas": {
+   "en": {
+    "id": "vEQAFmPRfaY",
+    "lugar": "Punta Cana",
+    "portada": "assets/saona-vip/video-punta-cana-en.webp",
+    "subido": "2027-01-01T01:36:00-04:00",
+    "dura": "PT2M47S",
+    "textos": {
+     "reproducir": "Play the video: Saona VIP from {lugar}, step by step",
+     "alt": "Beach with palm trees on Saona Island, with Bedi, the Beditours parrot",
+     "nombre": "Saona VIP from {lugar}: the full excursion, step by step",
+     "cuenta": "Bedi, the Beditours parrot, explains Saona VIP from {lugar}: hotel pickup, the boat, Catuano, Canto de la Playa, Mano Juan and its turtle sanctuary, lunch, Playa El Toro, Playa Abanico, mangroves, natural pool, return, what is included and what to bring."
+    }
+   }
+  },
+  "saona-vip-desde-bayahibe": {
+   "en": {
+    "id": "9_Hb32YDpIY",
+    "lugar": "Bayahíbe",
+    "portada": "assets/saona-vip/video-bayahibe-en.webp",
+    "subido": "2027-01-01T01:36:00-04:00",
+    "dura": "PT2M49S",
+    "textos": {
+     "reproducir": "Play the video: Saona VIP from {lugar}, step by step",
+     "alt": "Beach with palm trees on Saona Island, with Bedi, the Beditours parrot",
+     "nombre": "Saona VIP from {lugar}: the full excursion, step by step",
+     "cuenta": "Bedi, the Beditours parrot, explains Saona VIP from {lugar}: taxi to the dock, the boat, Catuano, Canto de la Playa, Mano Juan and its turtle sanctuary, lunch, Playa El Toro, Playa Abanico, mangroves, natural pool, return, what is included and what to bring."
+    }
+   }
+  },
+  "saona-vip-desde-santo-domingo": {
+   "en": {
+    "id": "A5aALw4qgNc",
+    "lugar": "Santo Domingo",
+    "portada": "assets/saona-vip/video-santo-domingo-en.webp",
+    "subido": "2027-01-01T01:36:00-04:00",
+    "dura": "PT3M5S",
+    "textos": {
+     "reproducir": "Play the video: Saona VIP from {lugar}, step by step",
+     "alt": "Beach with palm trees on Saona Island, with Bedi, the Beditours parrot",
+     "nombre": "Saona VIP from {lugar}: the full excursion, step by step",
+     "cuenta": "Bedi, the Beditours parrot, explains Saona VIP from {lugar}: pickup, group size, the boat, Catuano, Canto de la Playa, Mano Juan and its turtle sanctuary, lunch, Playa El Toro, Playa Abanico, mangroves, natural pool, return, what is included and what to bring."
+    }
+   }
+  },
+  "santo-domingo-desde-bayahibe": {
+   "en": {
+    "id": "cB_xftmLxZQ",
+    "lugar": "Bayahíbe",
+    "portada": "assets/santo-domingo/video-bayahibe-en.webp",
+    "subido": "2027-01-01T01:36:00-04:00",
+    "dura": "PT2M46S",
+    "textos": {
+     "reproducir": "Play the video: Santo Domingo from {lugar}, step by step",
+     "alt": "Alcázar de Colón in Santo Domingo, with Bedi, the Beditours parrot",
+     "nombre": "Santo Domingo from {lugar}: the full excursion, step by step",
+     "cuenta": "Bedi, the Beditours parrot, explains the excursion to Santo Domingo from {lugar}: taxi and meeting point, Los Tres Ojos, Columbus Lighthouse, National Palace, Malecón, lunch, Colonial Zone, souvenir shops, return, what is included and what to bring."
+    }
+   }
+  },
+  "buggy": {
+   "en": {
+    "id": "opt-zfGA77A",
+    "lugar": "Punta Cana",
+    "portada": "assets/buggy/video-macao-en.webp",
+    "subido": "2027-01-01T01:36:00-04:00",
+    "dura": "PT2M27S",
+    "textos": {
+     "reproducir": "Play the video: Buggy to Macao Beach from {lugar}, step by step",
+     "alt": "Buggy on a muddy trail in Punta Cana, with Bedi, the Beditours parrot",
+     "nombre": "Buggy to Macao Beach from {lugar}: the full excursion, step by step",
+     "cuenta": "Bedi, the Beditours parrot, explains the buggy ride to Macao Beach from {lugar}: hotel pickup, safety briefing, the trails, Macao Beach, Cenote Taíno, time slots, vehicles, who can drive, what is included and what to bring."
+    }
+   }
+  },
+  "isla-catalina": {
+   "en": {
+    "id": "kUv74Os5GuU",
+    "lugar": "Punta Cana",
+    "portada": "assets/catalina/video-punta-cana-en.webp",
+    "subido": "2027-01-01T01:36:00-04:00",
+    "dura": "PT1M55S",
+    "textos": {
+     "reproducir": "Play the video: Catalina Island from {lugar}, step by step",
+     "alt": "Turquoise water and palm trees on Catalina Island, with Bedi, the Beditours parrot",
+     "nombre": "Catalina Island from {lugar}: the full excursion, step by step",
+     "cuenta": "Bedi, the Beditours parrot, explains Catalina Island from {lugar}: hotel pickup, the port of La Romana, snorkeling on the reefs, beach time, buffet lunch, return, what is included and what to bring."
     }
    }
   }

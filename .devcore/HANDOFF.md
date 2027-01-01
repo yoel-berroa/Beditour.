@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2026-12-31T22:01:06-04:00
+- Fecha: 2027-01-01T01:38:40-04:00
 - Rama: main
-- Último commit base verificado: `a7beca3bffd98272097ee1b878f90b0cb689b13f` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `e7b17401b147f9b37a74db7867a2558204658ea9` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: la publicación diaria de foto (12:30) sale en carrusel de 5 en Instagram y Facebook (pedido y aprobado por el propietario): su tarjeta y 4 fotos de la misma excursión en assets/social/carrusel.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, supabase/functions/social-cycle/index.ts, tests/social-delivery.mjs, supabase/migrations/20270101022000_beditours_historia_extra.sql
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, en/buggy.html, en/isla-catalina.html, en/samana.html, en/santo-domingo-desde-bayahibe.html, en/saona-vip-4-playas.html, en/saona-vip-desde-bayahibe.html, en/saona-vip-desde-santo-domingo.html, scripts/i18n/videos.json, scripts/video/explicativos/PENDIENTES.md, assets/buggy/video-macao-en.webp, … y 5 más
 - Avances anteriores: Guía del día publicada desde la cola: Cascadas cerca de Punta Cana: cuál visitar en un día (/guia-cascadas-cerca-de-punta-cana). Búsqueda elegida: punta cana w… | la comprobación de voz de los videos explicativos corre en seis partes a la vez. | guardados los guiones en español de Saona desde Punta Cana y Bayahíbe (subtítulos de YouTube).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.

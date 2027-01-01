@@ -16,7 +16,7 @@ Orden del propietario, 28-dic-2026: crear los de todas las excursiones que falta
    - [x] Bayahíbe · `santo-domingo-desde-bayahibe` — en YouTube y en su página (31-dic), `7caluKi0GSA`
 4. Samaná (explicar qué cambia en temporada de ballenas, con lo que diga su ficha)
    - [x] Punta Cana · `samana` — hecho, en la rama `videos-youtube` (`Samana-desde-Punta-Cana.mp4`), clave `samana-punta-cana-es`; subido el 30-dic y en su página: https://www.youtube.com/watch?v=fL0Lvv6XD_8
-   - [ ] Punta Cana, en inglés · `en/samana` — hecho el 29-dic (`Samana-from-Punta-Cana.mp4` en la rama `videos-youtube`), clave `samana-punta-cana-en`; aprobado por el propietario el 29-dic; subida reprogramada: 1-ene a la 1:35
+   - [x] Punta Cana, en inglés · `en/samana` — en YouTube y en su página (1-ene), `O6pUClIttt8`
    - [x] Bayahíbe · `samana-desde-bayahibe` — en YouTube y en su página (31-dic), `iZ3hyggAFR8`
 5. Buggy a Playa Macao
    - [x] Punta Cana · `buggy` — en YouTube y en su página (31-dic), `metyXy0_Nj4`
@@ -27,14 +27,14 @@ Orden del propietario, 28-dic-2026: crear los de todas las excursiones que falta
 8. Barco privado (Saona o Catalina)
    - [x] Embarque en Bayahíbe · `barco-privado` — en YouTube y en su página (31-dic), `gQzcpBjSP9s`
 
-## En inglés, tanda 1 (30-dic): aprobados por el propietario el 30-dic; en la lista de YouTube, subida reprogramada: 1-ene a la 1:35
+## En inglés, tanda 1 (30-dic): aprobados por el propietario el 30-dic; en YouTube y en sus páginas desde el 1-ene
 En la rama `videos-youtube` (mp4, jpg, webp y srt con el mismo nombre):
-- [ ] `saona-vip-punta-cana-en` · `Saona-VIP-from-Punta-Cana`
-- [ ] `saona-vip-bayahibe-en` · `Saona-VIP-from-Bayahibe`
-- [ ] `saona-vip-santo-domingo-en` · `Saona-VIP-from-Santo-Domingo`
-- [ ] `ciudad-bayahibe-en` · `Santo-Domingo-from-Bayahibe`
-- [ ] `macao-en` · `Buggy-Macao-Beach`
-- [ ] `catalina-punta-cana-en` · `Catalina-Island-from-Punta-Cana`
+- [x] `saona-vip-punta-cana-en` · `Saona-VIP-from-Punta-Cana` · `vEQAFmPRfaY`
+- [x] `saona-vip-bayahibe-en` · `Saona-VIP-from-Bayahibe` · `9_Hb32YDpIY`
+- [x] `saona-vip-santo-domingo-en` · `Saona-VIP-from-Santo-Domingo` · `A5aALw4qgNc`
+- [x] `ciudad-bayahibe-en` · `Santo-Domingo-from-Bayahibe` · `cB_xftmLxZQ`
+- [x] `macao-en` · `Buggy-Macao-Beach` · `opt-zfGA77A`
+- [x] `catalina-punta-cana-en` · `Catalina-Island-from-Punta-Cana` · `kUv74Os5GuU`
 
 ## Subida
 Las 14 filas ya están en `bt_social.youtube_videos` (estado `listo`). Con cada uno subido: `python3 scripts/salidas/video.py <página> <id de YouTube>`, que lo pone en su página y pasa las comprobaciones. No más de 7 por noche.
