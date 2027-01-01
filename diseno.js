@@ -39,7 +39,7 @@
    e.classList.add('d-con');e.prepend(figure(e.dataset.f));
   });
   // Las opciones que crea formulario.js no están en el HTML.
-  $$('.bf-how input').forEach(i=>i.after(figure(i.value==='own'?'muelle':'bus')));
+  $$('.bf-how input').forEach(i=>i.after(figure(i.value==='own'?(/saona|catalina|jet-ski|catamaran/.test(location.pathname)?'muelle':/domingo/.test(location.pathname)?'monumento':/samana/.test(location.pathname)?'ballena':'arbol'):'bus')));
   $$('h2[data-t]').forEach(h=>{const u=h.nextElementSibling?.matches('ul')?h.nextElementSibling:$('ul',h.closest('section')||h.parentElement);if(u&&!u.dataset.t&&(h.compareDocumentPosition(u)&4))u.dataset.t=h.dataset.t});
  }
 
@@ -516,7 +516,14 @@
   const shut=button('d-ico-b','',()=>close());shut.setAttribute('aria-label',W.cerrar);shut.append(icon(I.cerrar));
   const title=make('div','d-res-tit'),name=make('strong','',clean($('h1'))),where=make('span'),bars=make('div','d-barras');
   title.append(name,where);bars.setAttribute('aria-hidden','true');for(let i=0;i<4;i++)bars.append(make('i'));
-  const line=make('div','d-res-lin');line.append(back,title,shut);head.append(line,bars);
+  // El camino de la reserva: el vehículo de cada excursión avanza en cada paso hasta la palmera.
+  const slug=location.pathname.split('/').pop()||'',ride=(slug.match(/buggy|polaris|zip|caballo|river|delfin|jet|lancha|barco|samana|santo-domingo|adventure/)||['saona'])[0];
+  const car=make('span','d-viaja'),fin=make('span','d-meta-fin');
+  car.append(figure({buggy:'buggy',polaris:'buggy',adventure:'buggy',zip:'zip',caballo:'caballo',river:'rio',delfin:'delfin',jet:'jet',lancha:'lancha',barco:'lancha',samana:'ballena','santo-domingo':'bus',saona:'cat'}[/^santo-domingo/.test(slug)?'santo-domingo':ride]));
+  fin.append(figure(/^santo-domingo/.test(slug)?'monumento':'palmera'));bars.append(car,fin);
+  const photo=$('.d-portada img',main)||$('main figure img,main img'),thumb=make('span','d-mini');
+  if(photo){const i=new Image();i.alt='';i.src=photo.currentSrc||photo.src;thumb.append(i)}
+  const line=make('div','d-res-lin');line.append(back,thumb,title,shut);head.append(line,bars);
   const sum=make('div','d-total'),sumT=make('span','',W.total),sumN=make('strong'),next=button('d-coral',W.seguir,advance);
   sum.append(sumT,sumN);foot.append(sum,next);
   const say=make('p','d-aviso');say.setAttribute('role','status');foot.prepend(say);
@@ -538,10 +545,60 @@
   watch.observe(submit,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['disabled']});
   let zona=preguntaZona(body,true);
   if(!zona)sinRecogida(main,body).then(p=>{zona=p;if(p)p.hidden=step!==1});
+  // Lo elegido hasta ahora, siempre a la vista; tocarlo vuelve a ese paso.
+  const chips=make('div','d-llevas');body.prepend(chips);
+  const fecha=(v,o)=>new Intl.DateTimeFormat(lang==='es'?'es-DO':lang,{timeZone:'UTC',...o}).format(new Date(v+'T00:00:00Z'));
+  const dayField=()=>$('.sal-field input[type=date]',form);
+  function recap(k){
+   chips.textContent='';chips.hidden=k<2||k>4;if(chips.hidden)return;
+   const chip=(fig,text,to)=>{if(!text)return;const b=button('',text,()=>{if(to<step)show(to)});b.prepend(figure(fig));b.disabled=to>=k;chips.append(b)};
+   const q=$$('.quantity-control :is(.qty-value,input)',controls).reduce((n,e)=>n+(Number(e.value??e.textContent)||0),0),people=Number(clean($('#pq-people')||$('#people')||document.createElement('i')))||0;
+   const units=$('.buggy-units',controls),n=people||q;
+   if(n)chip(units?ride==='jet'?'jet':'buggy':'grupo',String(n),1);
+   if(k>2){
+    const d=dayField();if(d?.value)chip('calendario',fecha(d.value,{weekday:'short',day:'numeric',month:'short'}),2);
+    const own=$('input[name=transport][value=own]:checked,.bf-how input[value=own]:checked',form),h=hotels0();
+    if(!own&&h?.value)chip('hotel',h.value.trim(),2);
+   }
+  }
+  // Delfines trae la forma de pago en una lista: se enseña con las mismas opciones que las demás excursiones.
+  const lista=$('#method',form);
+  if(lista){
+   const box=make('div','d-forma');box.setAttribute('role','radiogroup');lista.closest('label').after(box);lista.closest('label').classList.add('d-tapada');
+   const ver=()=>{$$('button',box).forEach(b=>b.setAttribute('aria-checked',b.dataset.v===lista.value))};
+   for(const o of lista.options){if(!o.value)continue;const [a,c]=o.text.split(/\s*\(/),b=button('','',()=>{lista.value=o.value;for(const e of ['input','change'])lista.dispatchEvent(new Event(e,{bubbles:true}));ver()});
+    b.dataset.v=o.value;b.setAttribute('role','radio');const s=make('span');s.append(make('strong','',a));if(c)s.append(make('small','',c.replace(/\)$/,'').replace(/^./,x=>x.toUpperCase())));b.append(figure({cash:'billete',card:'tarjeta'}[o.value]||'cartera'),s);box.append(b)}
+   lista.addEventListener('change',ver);ver();
+  }
+  const hotels0=()=>$('#bt-pickup,#customer-pickup,#hotel',form);
+  // Los próximos días con salida, para elegir de un toque. Los demás meses siguen en el calendario.
+  const tira=make('div','d-dias');
+  function verDias(){
+   const field=dayField(),box=field?.closest('.sal-field');if(!box||!window.btDayProblem)return;
+   if(!tira.isConnected){tira.setAttribute('role','group');box.before(tira);
+    const b=$('.sal-input button',box);if(b&&!$('span',b))b.append(make('span','',{es:'Ver todo el calendario',en:'See the full calendar',fr:'Voir tout le calendrier',pt:'Ver o calendário completo',it:'Vedi tutto il calendario',de:'Ganzen Kalender ansehen'}[lang]));
+    form.addEventListener('change',()=>setTimeout(paintDays));setInterval(()=>{if(!wiz.hidden&&step===2)paintDays()},900)}
+   paintDays();
+  }
+  let pintado='';
+  function paintDays(){
+   const field=dayField(),t=new Date(Date.now()-4*36e5),list=[];
+   for(let i=0;i<75&&list.length<14;i++){const v=new Date(t.getTime()+i*864e5).toISOString().slice(0,10),p=window.btDayProblem(v);if(p===null)break;if(!p)list.push(v)}
+   if(field.value&&list.length&&!list.includes(field.value)&&!window.btDayProblem(field.value))list.unshift(field.value);
+   const key=list.join()+field.value;if(key===pintado)return;pintado=key;const x=tira.scrollLeft;
+   tira.hidden=!list.length;field.closest('.sal-field').classList.toggle('d-con-dias',!!list.length&&!$('.sal-input button',field.closest('.sal-field'))?.hidden);tira.textContent='';
+   for(const v of list){
+    const b=button('','',()=>{field.value=v;for(const e of ['input','change'])field.dispatchEvent(new Event(e,{bubbles:true}));paintDays()});
+    b.dataset.v=v;b.setAttribute('aria-pressed',field.value===v);b.setAttribute('aria-label',fecha(v,{dateStyle:'full'}));
+    b.append(make('span','',fecha(v,{weekday:'short'}).replace('.','')),make('strong','',String(+v.slice(8))),make('span','',fecha(v,{month:'short'}).replace('.','')));tira.append(b);
+   }
+   const el=$('[aria-pressed=true]',tira),a=el?el.offsetLeft-tira.offsetLeft:0;
+   tira.scrollLeft=el&&(a<x||a+el.offsetWidth+18>x+tira.clientWidth)?a-tira.clientWidth/2+el.offsetWidth/2:x;
+  }
   function show(k){
    step=k;wiz.dataset.paso=k;say.textContent='';if(zona)zona.hidden=k!==1;
-   where.textContent=k>4?W.listo:W.paso.replace('#',k)+' · '+W['t'+k];
-   [...bars.children].forEach((b,i)=>b.classList.toggle('on',i<k));
+   where.textContent=k>4?W.listo:W.paso.replace('#',k)+' · '+W['t'+k];bars.style.setProperty('--va',k>4?1:(k-1)/4);recap(k);if(k===2)verDias();
+   $$('i',bars).forEach((b,i)=>b.classList.toggle('on',i<k));
    foot.hidden=k>4;back.style.visibility=k>1&&k<5?'':'hidden';
    paint();body.scrollTop=0;
   }

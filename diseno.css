@@ -566,3 +566,133 @@ html.d-lee{overflow:hidden}
 .d .d-propia .d-cuenta{margin:0 0 4px}
 .d .d-propia>p{margin:0 0 14px;color:var(--suave);font-size:15px;line-height:1.45}
 .d .d-parque-r{display:block;margin-top:4px;font-size:14px;line-height:1.4}
+
+/* Formulario de reserva, versión «viaje» (enero de 2027): superficies planas, el camino arriba, días de un toque y boleto al final. */
+.d .d-res{background:#fff;--campo:#f1f7f5;--arena:#fff3e3}
+.d .d-res-cab{border:0;padding-bottom:6px;box-shadow:0 1px 0 var(--linea)}
+.d .d-res-lin{gap:10px}
+.d .d-mini{width:44px;height:44px;flex:none;border-radius:12px;overflow:hidden;background:var(--menta)}.d .d-mini:empty{display:none}
+.d .d-mini img{display:block;width:100%;height:100%;object-fit:cover}
+.d .d-res-lin .d-ico-b{width:44px;height:44px;background:var(--campo)}
+.d .d-res-lin .d-ico-b:first-child[style*=hidden]{display:none}
+.d .d-res-tit{text-align:left}.d .d-res-tit strong{font-size:17px;letter-spacing:-.01em}
+/* El camino */
+.d .d-barras{position:relative;display:block;height:44px;margin:4px auto 0;padding:0;--ancho:calc(100% - 84px)}
+.d .d-barras i{position:absolute;bottom:9px;left:calc(20px + var(--ancho)*var(--n)/4);width:calc(var(--ancho)/4);height:4px;border-radius:0;background:radial-gradient(circle,#b9d1cb 2px,transparent 2.4px) 0 50%/11px 4px repeat-x}
+.d .d-barras i:nth-child(1){--n:0}.d .d-barras i:nth-child(2){--n:1}.d .d-barras i:nth-child(3){--n:2}.d .d-barras i:nth-child(4){--n:3}
+.d .d-barras i.on{background:radial-gradient(circle,#b9d1cb 2px,transparent 2.4px) 0 50%/11px 4px repeat-x}
+.d .d-barras::before{content:"";position:absolute;z-index:1;bottom:9px;left:20px;height:4px;border-radius:4px;background:var(--coral);width:calc(var(--ancho)*var(--va,0));transition:width .55s cubic-bezier(.3,.7,.2,1)}
+.d .d-viaja{position:absolute;z-index:2;bottom:5px;left:calc(2px + var(--ancho)*var(--va,0));width:36px;height:36px;transition:left .55s cubic-bezier(.3,.7,.2,1)}
+.d .d-meta-fin{position:absolute;right:8px;bottom:5px;width:36px;height:36px}
+.d :is(.d-viaja,.d-meta-fin) .d-fig{width:36px;height:36px}
+.d .d-res[data-paso="5"] .d-meta-fin{transform:scale(1.15);transition:transform .3s .45s}
+/* Lo elegido */
+.d .d-llevas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;max-width:none!important;margin:0 -18px 22px!important;padding:0 18px}
+@media(min-width:760px){.d .d-llevas{max-width:640px!important;margin:0 auto 22px!important;padding:0}}
+.d .d-llevas::-webkit-scrollbar{display:none}.d .d-llevas[hidden]{display:none}
+.d .d-llevas button{flex:none;display:flex;align-items:center;gap:6px;max-width:210px;min-height:44px;padding:0 14px 0 8px;border:0;border-radius:22px;background:var(--campo);color:var(--tinta);font:650 15px/1.2 inherit;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.d .d-llevas .d-fig{width:26px;height:26px}
+/* Superficies */
+.d .d-res-cuerpo{padding:18px 18px 32px}
+.d .d-res .bf-card{box-shadow:none;border-radius:0;padding:0;margin:0 0 26px}
+.d .d-res .bf-card[data-d="1"]+.bf-card[data-d="1"],.d .d-res .bf-card[data-d="2"]+.bf-card[data-d="2"],.d .d-res .bf-card[data-d="3"]+.bf-card[data-d="3"],.d .d-res .bf-card[data-d="4"]+.bf-card[data-d="4"]{padding-top:26px;border-top:1px solid var(--linea)}
+.d .d-res .bf-card .bf-step{font-size:23px;line-height:1.2;font-weight:800;letter-spacing:-.03em;margin-bottom:16px}
+.d .d-res .bf-step .d-fig{width:34px;height:34px}
+.d .d-res .d-mizona{margin-bottom:20px}
+/* Campos */
+.d .d-res .bf-card label:not(.bf-opt,.payment-choice,.d-con,.bf-how label,.bt-dest label,.tier-item){font-size:15px;font-weight:650;color:var(--tinta)}
+.d .d-res .bf-card :is(input[type=text],input[type=tel],input[type=email],input[type=date],input:not([type]),select,textarea):not(.booking-honeypot){min-height:54px;margin-top:7px;padding:13px 16px;border:2px solid transparent;border-radius:14px;background:var(--campo);color:var(--tinta);font-size:17px;transition:background .15s,border-color .15s}
+.d .d-res .bf-card select{appearance:none;background:var(--campo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23075c57' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/22px;padding-right:46px}
+.d .d-res .bf-card :is(input,select,textarea):focus{outline:0;border-color:var(--verde)!important;background-color:#fff!important;box-shadow:none}
+.d .d-res .bf-card ::placeholder{color:#6a8481}
+.d .d-res .bt-dial-row>*{margin-top:0!important}.d .d-res .bt-dial-open{min-height:54px;border:0!important;border-radius:14px!important;background:var(--campo)!important}
+/* Opciones */
+.d .d-res :is(.bf-how,.bf-options):has(>:nth-child(2):last-child){display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0 0 18px}
+.d .d-res :is(.bf-how,.bf-options):has(>:nth-child(2):last-child)>label{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;min-height:118px;padding:14px;font-size:16px;line-height:1.25;text-align:left}
+.d .d-res .bf-how>legend{display:none}
+.d .d-res :is(.bf-how>label,.bf-opt,.payment-choice,.buggy-unit){border:2px solid transparent!important;border-radius:18px!important;background:var(--campo)!important;transition:background .15s,border-color .15s}
+.d .d-res :is(.bf-how>label,.bf-opt,.payment-choice):has(input:checked),.d .d-res .buggy-unit.on{border-color:var(--verde)!important;background:#fff!important;box-shadow:0 6px 18px rgba(7,60,57,.1)}
+.d .d-res :is(.bf-how>label,.bf-opt,.payment-choice) .d-fig{width:40px;height:40px}
+.d .d-res .pq-op small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.d .d-res .pq-op:has(input:checked) small{display:block}
+/* Cantidades */
+.d .d-res :is(.quote-row,.line){padding:14px 0!important;border-color:var(--linea)!important}
+.d .d-res :is(.qty-btn,.line button){width:46px!important;height:46px!important;border:0!important;border-radius:50%!important;background:var(--campo)!important;color:var(--verde)!important;font-size:24px!important;font-weight:500!important}
+.d .d-res :is(.qty-btn:last-of-type,.line button:last-of-type):not(:disabled){background:var(--verde)!important;color:#fff!important}
+.d .d-res :is(.qty-btn,.line button):disabled{opacity:.45}
+.d .d-res :is(.qty-value,.line input){font-size:20px!important;font-weight:800!important;min-width:34px;text-align:center}
+/* Días */
+.d .d-dias{display:flex;gap:8px;overflow-x:auto;margin:0 -18px 12px;padding:2px 18px 6px;scrollbar-width:none;scroll-padding:0 18px;scroll-snap-type:x proximity}
+.d .d-dias[hidden]{display:none}.d .d-dias::-webkit-scrollbar{display:none}
+.d .d-dias button{flex:0 0 62px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:88px;padding:8px 4px;border:0;border-radius:18px;background:var(--campo);color:var(--suave);font-family:inherit;font-size:14px;line-height:1.2;cursor:pointer}
+.d .d-dias strong{font-size:25px;line-height:1.1;font-weight:800;letter-spacing:-.03em;color:var(--tinta)}
+.d .d-dias button[aria-pressed=true]{background:var(--verde);color:#fff}.d .d-dias button[aria-pressed=true] strong{color:#fff}
+.d .d-dias button:focus-visible,.d .d-llevas button:focus-visible{outline:3px solid #168c82;outline-offset:2px}
+.d .d-res .bf-note,.d .d-res #date-availability:not(:empty){border:0!important;border-radius:14px!important;background:var(--menta)!important;color:var(--tinta)}
+.d .d-res #date-availability.error:not(:empty){background:#fdeae5!important;color:#8a2f1d!important}
+/* Pago: primero el boleto, después cómo pagar */
+.d .d-res[data-paso="4"] .bf-card[data-d="4"]{display:flex;flex-direction:column}
+.d .d-res :is(#bt-summary,#booking-summary){order:0}
+.d .d-res :is(#bt-summary,#booking-summary,.booking-receipt,#bt-detail){position:relative;margin:0 0 22px!important;padding:18px!important;border:0!important;border-radius:18px!important;background:var(--arena)!important;color:var(--tinta)!important}
+.d .d-res-pie{border:0;box-shadow:0 -1px 0 var(--linea)}
+.d .d-total strong{font-size:27px;font-weight:800;letter-spacing:-.03em;color:var(--tinta)}
+.d .d-res-pie .d-coral{border-radius:18px;min-height:58px;font-size:18px}
+
+.d .d-res{hyphens:manual}
+.d .d-res :is(p,small,span,strong){hyphens:manual}
+/* Las dos formas de llegar, iguales en todas las excursiones */
+.d .d-res .bf-how{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+.d .d-res.d-una #saona .bf-how{display:none}
+.d .d-res .bf-how:not(#_) label{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;min-height:118px;margin:0;padding:14px;font-size:16px;line-height:1.25}
+.d .d-res .bf-how:not(#_) label input{position:absolute;right:12px;top:12px;margin:0!important}
+.d .d-res .bf-card p.bf-note{margin-top:0}
+/* Días: la fecha escrita se guarda debajo; se elige tocando */
+.d .d-res .d-con-dias>label{display:none}
+.d .d-res .d-con-dias .sal-input{position:relative;display:block;min-height:52px}
+.d .d-res .d-con-dias .sal-input input{position:absolute!important;left:0;bottom:0;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:0!important;opacity:0;pointer-events:none}
+.d .d-res .d-con-dias .sal-input button{position:static!important;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:auto;min-height:52px;border:0!important;border-radius:16px!important;background:none!important;box-shadow:inset 0 0 0 2px var(--linea)!important;color:var(--verde)!important;font-family:inherit;font-size:16px;font-weight:700;transform:none}
+.d .d-res .sal-input button>span{display:none}.d .d-res .d-con-dias .sal-input button>span{display:inline}
+.d .d-res .sal-help{margin-top:8px}
+/* Delfines y privadas con los mismos campos y opciones */
+.d .d-res :is(#hotel,#name,#email,#day,#room,#bt-room){min-height:54px!important;padding:13px 16px!important;border:2px solid transparent!important;border-radius:14px!important;background:var(--campo)!important;font-size:17px!important;font-family:inherit!important}
+.d .d-res :is(#hotel,#name,#email,#room):focus{border-color:var(--verde)!important;background:#fff!important}
+.d .d-res #slots{display:grid;gap:10px}
+.d .d-res #slots label{display:flex;align-items:center;gap:12px;min-height:60px;margin:0;padding:12px 16px;border:2px solid transparent;border-radius:18px;background:var(--campo);font-size:17px;font-weight:650}
+.d .d-res #slots label:has(input:checked){border-color:var(--verde);background:#fff;box-shadow:0 6px 18px rgba(7,60,57,.1)}
+.d .d-res .notice{margin:18px 0 0;padding:0;border:0;background:none;font-size:15px;line-height:1.5;color:var(--suave)}
+.d .d-res .d-tapada{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.d .d-forma{display:grid;gap:10px}
+.d .d-forma button{display:flex;align-items:center;gap:14px;min-height:68px;padding:12px 16px;border:2px solid transparent;border-radius:18px;background:var(--campo);color:var(--tinta);font-family:inherit;text-align:left;cursor:pointer}
+.d .d-forma button::after{content:"";flex:none;width:12px;height:12px;margin-left:auto;border-radius:50%;box-shadow:0 0 0 4px #fff,0 0 0 6px #8aa5a0}
+.d .d-forma button[aria-checked=true]{border-color:var(--verde);background:#fff;box-shadow:0 6px 18px rgba(7,60,57,.1)}.d .d-forma button[aria-checked=true]::after{background:var(--verde);box-shadow:0 0 0 4px #fff,0 0 0 6px var(--verde)}
+.d .d-forma .d-fig{width:40px;height:40px}.d .d-forma strong{display:block;font-size:17px}.d .d-forma small{display:block;margin-top:2px;font-size:14px;color:var(--suave)}
+.d .d-res .tier-item{min-height:64px;margin:0 0 10px!important;border:2px solid transparent!important;border-radius:18px!important;background:var(--campo)!important;outline:0!important;box-shadow:none!important}
+.d .d-res .tier-item:has(input:checked){border-color:var(--verde)!important;background:#fff!important;box-shadow:0 6px 18px rgba(7,60,57,.1)!important}
+/* Boleto: lo primero en el pago y al terminar */
+.d .d-res .bf-card[data-d="4"]>:is(#bt-summary,.booking-summary){order:-1}
+.d .d-res :is(#bt-summary,.booking-summary,.booking-receipt,#bt-detail){margin:0 0 26px!important;padding:20px 24px!important;border:0!important;border-radius:18px!important;color:var(--tinta)!important;font-weight:500!important;line-height:1.55!important;text-align:left;
+ background:radial-gradient(circle 10px at 0 50%,#fff 97%,transparent) 0 0/51% 100% no-repeat,radial-gradient(circle 10px at 100% 50%,#fff 97%,transparent) 100% 0/51% 100% no-repeat,var(--arena)!important}
+.d .d-res #bt-summary{font-weight:600!important}
+.d .d-res .booking-summary .booking-total{border-color:#e6cfae!important;border-top-style:dashed!important}
+.d .d-res .booking-receipt>div{border-color:#eedabd!important;border-bottom-style:dashed!important}
+.d .d-res .bt-code{margin:0 0 12px;font-size:30px;font-weight:800;letter-spacing:.01em;color:var(--tinta)}
+.d .d-res .bt-panel.bf #bt-receipt{border:0;padding:0}
+.d .d-res #bt-receipt h3{font-size:25px;letter-spacing:-.03em}
+.d .d-res #bt-receipt>p:not(.bt-summary){font-weight:500}
+.d .d-res :is(.booking-primary,#bt-receipt .bt-action){min-height:56px;border-radius:18px!important;display:flex!important;align-items:center;justify-content:center}
+.d .d-res .booking-secondary{min-height:54px;border-radius:18px!important}
+.d .d-res[data-paso="5"] .d-viaja{left:calc(var(--ancho) - 8px)}
+.d .d-res .payment-choice .d-fig{flex:none}
+@media(max-width:350px){.d .d-dias button{flex-basis:56px}.d .d-res .bf-how:not(#_) label{padding:12px}}
+.d .d-res .tier-item{display:flex!important;align-items:center;gap:12px;padding:12px 16px!important}
+.d .d-res .tier-item input{order:9;margin:0!important;flex:none;width:22px;height:22px}
+.d .d-res .tier-item>:not(input,.d-fig){text-align:left}
+.d .d-res .tier-item>strong,.d .d-res .tier-item>b{margin-left:auto}
+.d .d-res .booking-receipt>div:last-child{border:0!important}
+.d .d-res #slots+*{margin-top:12px}
+.d .d-res .payment-choice{align-items:center!important}
+.d .d-res .payment-choice input{align-self:center!important}
+.d .d-res .d-res-tit>span:not(.d-barras,.d-mini){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d .d-res .bf-card{overflow:visible}
+.d .d-res .d-res-cuerpo{overflow-x:hidden}
+.d .d-res a[href*="wa.me"]:not(.booking-primary,.bt-action){border-radius:0}
+.d .d-res .d-res-cab{position:relative;z-index:6}

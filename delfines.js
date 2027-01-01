@@ -189,6 +189,8 @@
   }
  }
  date.oninput=date.onchange=checkDay;checkDay();price();
+ // La tira de días de la reserva (diseno.js) usa la misma regla que el calendario.
+ window.btDayProblem=d=>current?closed(d)||offDay(d)?'x':'':null;
  // Calendario propio: el del navegador no puede cerrar días sueltos. Solo se pueden tocar los días con salida del hotel elegido.
  if(window.HTMLDialogElement?.prototype.showModal){
   const dlg=document.createElement('dialog');dlg.className='salidas-modal';dlg.setAttribute('aria-labelledby','day-title');

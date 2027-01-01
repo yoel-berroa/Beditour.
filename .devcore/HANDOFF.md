@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2027-01-01T14:03:51-04:00
+- Fecha: 2027-01-01T14:28:39-04:00
 - Rama: main
-- Último commit base verificado: `a309aa1ecd41b62229292f12f3560e3135e9a5ad` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Freno: la casilla también en los formularios de Isla Saona; prueba con el diseño real en los 16 formularios (tests/freno-diseno.py).
+- Último commit base verificado: `8cbac58f20b1ac8672ecf3473983291bc9d93ed2` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Formulario de reserva con aspecto nuevo («el viaje»), en la web de pruebas hasta que Yoel lo apruebe: figura que avanza hacia la palmera, días de un toque, resumen de lo elegido, boleto primero en el pago y mismas opciones de pago en delfines. Sin cambios de precios ni reglas. Título de hotel de delfines traducido en los otros idiomas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, de/isla-saona-desde-bayahibe.html, de/isla-saona-desde-santo-domingo.html, de/isla-saona.html, en/isla-saona-desde-bayahibe.html, en/isla-saona-desde-santo-domingo.html, en/isla-saona.html, fr/isla-saona-desde-bayahibe.html, fr/isla-saona-desde-santo-domingo.html, fr/isla-saona.html, isla-saona-desde-bayahibe.html, isla-saona-desde-santo-domingo.html, isla-saona.html, it/isla-saona-desde-bayahibe.html, it/isla-saona-desde-santo-domingo.html, … y 5 más
-- Avances anteriores: Freno automático contra reservas falsas con comprobación de persona, aviso por Telegram y reserva de correos. | Adventure Park: quien va directo ve la hora de llegada y de inicio de cada turno (web, correo, WhatsApp y aviso del propietario). | Lista de hoteles ampliada (general 204, capital 91); parque y delfines aceptan hoteles sin hora y fuera de la lista con turnos sin hora; aviso de hotel nuevo p…
+- Archivos modificados: .devcore/CHANGELOG.md, assets/i18n/de/delfines.js, assets/i18n/de/salidas.js, assets/i18n/en/delfines.js, assets/i18n/en/salidas.js, assets/i18n/fr/delfines.js, assets/i18n/fr/salidas.js, assets/i18n/it/delfines.js, assets/i18n/it/salidas.js, assets/i18n/pt/delfines.js, assets/i18n/pt/salidas.js, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, … y 296 más
+- Avances anteriores: Freno: la casilla también en los formularios de Isla Saona; prueba con el diseño real en los 16 formularios (tests/freno-diseno.py). | Freno automático contra reservas falsas con comprobación de persona, aviso por Telegram y reserva de correos. | Adventure Park: quien va directo ve la hora de llegada y de inicio de cada turno (web, correo, WhatsApp y aviso del propietario).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

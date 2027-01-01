@@ -104,6 +104,8 @@
   }
   // Adventure Park: el paquete o el hotel pueden cambiar los turnos disponibles.
   window.btCheckDay=validate;
+  // La tira de días de la reserva (diseno.js) usa la misma regla que el calendario.
+  window.btDayProblem=s=>policy?reason(s):null;
   field.addEventListener('input',validate);
   field.addEventListener('change',validate);
   const form=field.form||document.getElementById('bt-form');

@@ -22848,6 +22848,13 @@
       "pt": "\\nLocalização: https://maps.google.com/?q=18.608065,-68.386690",
       "it": "\\nPosizione: https://maps.google.com/?q=18.608065,-68.386690",
       "de": "\\nStandort: https://maps.google.com/?q=18.608065,-68.386690"
+    },
+    "¿Dónde te hospedas?": {
+      "en": "Where are you staying?",
+      "fr": "Où logez-vous ?",
+      "pt": "Onde você está hospedado?",
+      "it": "Dove alloggi?",
+      "de": "Wo übernachten Sie?"
     }
   }
 }
