@@ -108,4 +108,5 @@ Si se habla de una excursión, todas las fotos (historias, carrusel y video) son
 
 ## 2027-01-01 — Reserva el mismo día, cierre por turno (propietario)
 Sustituye el cierre de las 23:59 en las excursiones con turnos. Buggy de Macao: 6:10, 9:10 y 12:10. Adventure Park de día: 6:00, 9:00 y 11:00 (Full Access, los dos primeros). Polaris y Sacred River de noche: 4:30 p. m. Delfines: 1 hora antes de la recogida de cada hotel, o de la hora de llegada si va por su cuenta. Jet ski: 2 horas antes de la actividad (6:00 y 10:00). Horas en `beditour_private.shift_cutoffs`; delfines sale de su hoja.
-Siguen con cierre la noche anterior: las demás excursiones, el catamarán privado y Adventure Park desde Bayahibe o Miches (sin hora de recogida fija). Una reserva ya hecha se puede pagar en línea hasta que empieza la recogida de su turno.
+Siguen con cierre la noche anterior: las demás excursiones, el catamarán privado y Adventure Park desde Bayahibe o Miches (sin hora de recogida fija). Una reserva ya hecha se puede pagar en línea hasta 30 minutos antes de la recogida de su turno (delfines, hasta la recogida, como antes).
+Pago retenido de una reserva para hoy: 2 horas para verificar, como máximo hasta 30 minutos antes de la recogida (propietario). En el jet ski la recogida se calcula 1 h 20 min antes de la actividad, salvo que ya tenga hora puesta.

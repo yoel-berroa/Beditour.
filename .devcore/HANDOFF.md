@@ -1,11 +1,11 @@
 # Continuidad DEV CORE
-- Fecha: 2027-01-01T02:27:15-04:00
+- Fecha: 2027-01-01T02:35:37-04:00
 - Rama: main
-- Último commit base verificado: `393bbb0e527394a533a16053163d9f4267fcf4e7` (la memoria se guarda después; no auto-referencia).
+- Último commit base verificado: `13021116898ed6ddb463862048aeeabafbfc1f1a` (la memoria se guarda después; no auto-referencia).
 - Última tarea/avance confirmado: la publicación diaria de foto (12:30) sale en carrusel de 5 en Instagram y Facebook (pedido y aprobado por el propietario): su tarjeta y 4 fotos de la misma excursión en assets/social/carrusel.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, admin-reservas.html, assets/i18n/de/delfines.js, assets/i18n/de/parque.js, assets/i18n/de/salidas.js, assets/i18n/en/delfines.js, assets/i18n/en/parque.js, assets/i18n/en/salidas.js, assets/i18n/fr/delfines.js, assets/i18n/fr/parque.js, assets/i18n/fr/salidas.js, assets/i18n/it/delfines.js, assets/i18n/it/parque.js, assets/i18n/it/salidas.js, … y 199 más
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, de/pago.html, en/pago.html, fr/pago.html, it/pago.html, pago.html, pt/pago.html, scripts/i18n/translations.json, tests/cierre-turnos.sql, supabase/migrations/20270101064000_beditours_verificar_mismo_dia.sql
 - Avances anteriores: Guía del día publicada desde la cola: Cascadas cerca de Punta Cana: cuál visitar en un día (/guia-cascadas-cerca-de-punta-cana). Búsqueda elegida: punta cana w… | la comprobación de voz de los videos explicativos corre en seis partes a la vez. | guardados los guiones en español de Saona desde Punta Cana y Bayahíbe (subtítulos de YouTube).
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.

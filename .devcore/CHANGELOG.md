@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-01 Pago retenido de una reserva para hoy: el plazo para verificar termina como máximo 30 minutos antes de la recogida (orden del propietario). Migración `verificar_mismo_dia` y aviso de la página de pago en seis idiomas.
+
 - 2027-01-01 Reserva el mismo día por turno (orden del propietario): buggy, Adventure Park de día y de noche y delfines cierran 1 hora antes de la recogida; jet ski, 2 horas antes de la actividad. Migración `cierre_por_turno`, calendario, delfines, panel y textos en seis idiomas; pruebas `tests/cierre-turnos.py` y `.sql`.
 
 - 2027-01-01 Siete videos explicativos en inglés en YouTube y en sus páginas: Samaná, Saona VIP (tres salidas), Santo Domingo desde Bayahíbe, buggy a Macao y Catalina. Los demás siguen del 2 al 4 de enero.
