@@ -567,6 +567,41 @@
   $$('.bf-card',wiz).forEach(c=>{const k=inside.indexOf(c);c.dataset.d=k<0?1:k===inside.length-1?6:k===inside.length-2?5:$('.sal-field',c)?3:$('input[name=turno],#slots',c)?4:2});
   // Hotel, día y turno van cada uno en su paso. Sin turnos, ese paso no existe.
   const deTurno=$('.bf-card[data-d="4"]',wiz),pasos=()=>deTurno&&!deTurno.hidden?[1,2,3,4,5,6]:[1,2,3,5,6];
+  // Delfines: la llegada se pregunta con el hotel, como en las demás. La zona ya se dijo al principio.
+  if(dolphin){
+   const ops=$$('input[name="bf-origin"]',wiz),card=ops[0]?.closest('.bf-card');
+   if(card){
+    card.dataset.d=2;const h=$('.bf-step',card);h.lastChild.textContent=' '+{es:'¿Cómo quieres llegar?',en:'How will you get there?',fr:'Comment souhaitez-vous venir ?',pt:'Como você quer chegar?',it:'Come vuoi arrivare?',de:'Wie möchten Sie anreisen?'}[lang];
+    const mi=()=>{try{return localStorage.getItem('d-lugar')==='bay'?'Bayahibe':'Punta Cana'}catch{return 'Punta Cana'}};
+    for(const o of ops)if(o.value!=='own')$('span',o.closest('label')).textContent={es:'Recógeme en mi hotel',en:'Pick me up at my hotel',fr:'Venez me chercher à mon hôtel',pt:'Buscar no meu hotel',it:'Venite a prendermi in hotel',de:'Holen Sie mich am Hotel ab'}[lang],$('.d-fig',o.closest('label'))?.replaceWith(figure('bus'));
+    const ver=()=>{const el=ops.find(o=>o.checked&&o.value!=='own')?.value||mi();ops.forEach(o=>o.closest('label').classList.toggle('d-luego',o.value!=='own'&&o.value!==el))};
+    // La zona elegida ya dice desde dónde sale: el precio es el suyo desde el primer paso.
+    const segunZona=()=>{const o=ops.find(x=>x.value===mi()),c=ops.find(x=>x.checked);if(o&&c&&c!==o&&c.value!=='own'&&!$('#hotel',form)?.value){o.checked=true;for(const e of ['input','change'])o.dispatchEvent(new Event(e,{bubbles:true}))}ver()};
+    for(const e of ['input','change'])form.addEventListener(e,()=>setTimeout(ver,60));
+    document.addEventListener('click',()=>setTimeout(segunZona,80));segunZona();setTimeout(segunZona,600);
+   }
+  }
+  // Lo que informa pero no hace falta para seguir va plegado, para que cada paso quepa en la pantalla.
+  const plega=(titulo,cosas,poner)=>{
+   cosas=cosas.filter(Boolean);if(!cosas.length)return;
+   const d=make('details','d-plega');d.append(make('summary','',titulo[lang]));poner(d);d.append(...cosas);return d;
+  };
+  const INFO={es:'Más información',en:'More information',fr:'Plus d’informations',pt:'Mais informações',it:'Altre informazioni',de:'Weitere Informationen'};
+  {
+   const s=$('#saona',wiz),sueltos=s?$$(':scope>p:not([role]):not([id])',s).filter(p=>clean(p)):[];
+   plega(INFO,sueltos,d=>s.append(d));
+   if(dolphin)plega({es:'Precios desde Bayahíbe',en:'Prices from Bayahíbe',fr:'Prix depuis Bayahíbe',pt:'Preços saindo de Bayahíbe',it:'Prezzi da Bayahíbe',de:'Preise ab Bayahíbe'},$$('.bf-card[data-d="1"] .bf-hint',wiz).filter(p=>/US\$/.test(p.textContent)),d=>$$('.bf-card[data-d="1"]',wiz).pop().append(d));
+   const sal=$('.sal-field',form),cierre=sal&&$$(':scope>.sal-help:not([id]),:scope>a',sal);
+   if(cierre?.length){
+    const d=plega({es:'¿Hasta qué hora puedo reservar?',en:'How late can I book?',fr:'Jusqu’à quelle heure puis-je réserver ?',pt:'Até que horas posso reservar?',it:'Fino a che ora posso prenotare?',de:'Bis wann kann ich buchen?'},cierre,d=>sal.append(d)),mal=()=>{if(cierre[0].classList.contains('sal-mal'))d.open=true};
+    new MutationObserver(mal).observe(cierre[0],{attributes:true});mal();
+   }
+   const extra=[...new Set($$('#customer-room,#bt-room,#room,#customer-notes,select[name=found_via]',form).map(e=>e.closest('label')))];
+   if(extra[0]){const sitio=extra[0].previousElementSibling;plega({es:'Habitación y otros datos (opcional)',en:'Room and other details (optional)',fr:'Chambre et autres détails (facultatif)',pt:'Quarto e outros dados (opcional)',it:'Camera e altri dati (facoltativo)',de:'Zimmer und weitere Angaben (optional)'},extra,d=>sitio.after(d))}
+   const pago=$('.bf-card[data-d="6"]',wiz),uso=$$(':scope>p:not([class]):not([id])',pago).filter(p=>!/%/.test(p.textContent));
+   plega({es:'Cómo funciona el pago',en:'How payment works',fr:'Comment fonctionne le paiement',pt:'Como funciona o pagamento',it:'Come funziona il pagamento',de:'So funktioniert die Zahlung'},[$('.notice',pago)],d=>$('.bt-policy',pago).before(d));
+   plega({es:'Foto de asistencia y uso de tus datos',en:'Attendance photo and use of your data',fr:'Photo de présence et utilisation de vos données',pt:'Foto de presença e uso dos seus dados',it:'Foto di presenza e uso dei tuoi dati',de:'Anwesenheitsfoto und Nutzung Ihrer Daten'},[$('.bt-foto',pago),...uso],d=>$('.bt-policy',pago).after(d));
+  }
   let step=1,lejos=1,done=false;
   const total=$('#total',controls)||$('#sum');
   const amount=()=>(clean(total).match(/US\$[\d.,]+/)||[''])[0];
@@ -591,6 +626,8 @@
    if(k>2){
     const own=$('input[name=transport][value=own]:checked,.bf-how input[value=own]:checked',form),h=hotels0();
     if(!own&&h?.value)chip('hotel',h.value.trim(),2);
+    // El hotel ya está arriba: no se repite al final, salvo que la recogida quede por coordinar.
+    $('.bf-resumen',form)?.classList.toggle('d-luego',!own&&!!h?.value&&!window.btAway?.());
     const d=dayField();if(k>3&&d?.value)chip('calendario',fecha(d.value,{weekday:'short',day:'numeric',month:'short'}),3);
     const tu=k>4&&$('input[name=turno]:checked,#slots input:checked',form)?.closest('label');if(tu)chip('reloj',(clean(tu).match(/\d{1,2}:\d\d(?:\s*[–-]\s*\d{1,2}:\d\d)?\s*(?:[AP]M)?/)||[clean($('strong',tu)||tu)])[0],4);
    }

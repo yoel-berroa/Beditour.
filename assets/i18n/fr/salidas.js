@@ -46,6 +46,7 @@
   const hour=t=>{const [h,m]=t.split(':').map(Number);return (h%12||12)+':'+String(m).padStart(2,'0')+(h>=12?" du soir":" du matin")};
   function tellDeadline(){
     if(!policy)return;
+    deadline.classList.remove('sal-mal');
     const list=turns();
     deadline.textContent=(list?"Vous pouvez réserver le jour même. Heure limite par créneau : "+list.map(([,t])=>hour(t)).join(' · '):"Clôture la veille à "+hour(policy.cutoff))+" (heure dominicaine)."+
       (invite?(waiver()?" Invitation de dernière minute pour "+policy.special.split('-').reverse().join('/')+'.':" L'invitation est indisponible."):'');
@@ -80,6 +81,7 @@
       tellDeadline();
     }catch{
       policy=null;
+      deadline.classList.add('sal-mal');
       deadline.textContent="Clôture non vérifiée. Rouvrez le calendrier ou demandez sur WhatsApp.";
       if(retries++<2)setTimeout(()=>{if(!policy)refresh()},3000);
     }

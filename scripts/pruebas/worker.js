@@ -15,13 +15,15 @@ function simulador() {
   // Hora dominicana sin depender del formato de cada navegador (Safari lo escribe distinto).
   const rd = () => new Date(Date.now() - 4 * 36e5).toISOString().slice(0, 19);
   let ultima = null;
+  // Hora de cierre de cada turno, igual que en beditour_private (20270101063000_beditours_cierre_por_turno).
+  const TURNOS = {'buggy': {'1': '06:10', '2': '09:10', '3': '12:10'}, 'adventure-park': {'1': '06:00', '2': '09:00', '3': '11:00'}, 'adventure-park-noche': {'4': '16:30'}, 'jet-ski-punta-cana': {'1': '06:00', '2': '10:00'}};
   window.fetch = async (url, op = {}) => {
     const u = new URL(typeof url === 'string' ? url : url.url || url, location.href);
     if (u.origin === location.origin) return real(url, op);
     let b = {}; try { b = JSON.parse(op.body || '{}'); } catch {}
     const f = u.pathname.split('/').pop();
     if (f === 'saona-availability') return b.calendar
-      ? da({ ok: true, clock: rd(), cutoff: '23:59', blocked: [], special: null, full: [] })
+      ? da({ ok: true, clock: rd(), cutoff: '23:59', shifts: TURNOS[b.tour], blocked: [], special: null, full: [] })
       : da({ ok: true, configured: true, sales_open: true, available: 60 });
     // Página del enlace de Instagram y TikTok: publicaciones de ejemplo.
     if (f === 'hoy') return da([{ ruta: '/isla-saona' }, { ruta: '/buggy' }, { ruta: '/guia-que-llevar-a-punta-cana' }]);

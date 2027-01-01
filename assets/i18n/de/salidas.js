@@ -46,6 +46,7 @@
   const hour=t=>{const [h,m]=t.split(':').map(Number);return (h%12||12)+':'+String(m).padStart(2,'0')+(h>=12?" Uhr nachmittags":" Uhr vormittags")};
   function tellDeadline(){
     if(!policy)return;
+    deadline.classList.remove('sal-mal');
     const list=turns();
     deadline.textContent=(list?"Sie können am selben Tag buchen. Buchungsschluss je Termin: "+list.map(([,t])=>hour(t)).join(' · '):"Buchungsschluss am Vortag um "+hour(policy.cutoff))+" (dominikanische Zeit)."+
       (invite?(waiver()?" Kurzfristige Einladung für "+policy.special.split('-').reverse().join('/')+'.':" Die Einladung ist nicht verfügbar."):'');
@@ -80,6 +81,7 @@
       tellDeadline();
     }catch{
       policy=null;
+      deadline.classList.add('sal-mal');
       deadline.textContent="Buchungsschluss nicht abrufbar. Kalender erneut öffnen oder WhatsApp fragen.";
       if(retries++<2)setTimeout(()=>{if(!policy)refresh()},3000);
     }

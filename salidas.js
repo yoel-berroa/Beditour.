@@ -46,6 +46,7 @@
   const hour=t=>{const [h,m]=t.split(':').map(Number);return (h%12||12)+':'+String(m).padStart(2,'0')+(h>=12?' p. m.':' a. m.')};
   function tellDeadline(){
     if(!policy)return;
+    deadline.classList.remove('sal-mal');
     const list=turns();
     deadline.textContent=(list?'Puedes reservar el mismo día. Hora de cierre por turno: '+list.map(([,t])=>hour(t)).join(' · '):'Cierre el día anterior a las '+hour(policy.cutoff))+' (hora dominicana).'+
       (invite?(waiver()?' Invitación de última hora para el '+policy.special.split('-').reverse().join('/')+'.':' La invitación no está disponible.'):'');
@@ -80,6 +81,7 @@
       tellDeadline();
     }catch{
       policy=null;
+      deadline.classList.add('sal-mal');
       deadline.textContent='No se pudo consultar el horario. Vuelve a abrir el calendario o consulta por WhatsApp.';
       if(retries++<2)setTimeout(()=>{if(!policy)refresh()},3000);
     }

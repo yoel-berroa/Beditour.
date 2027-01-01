@@ -10,6 +10,7 @@ ROOT=Path(__file__).resolve().parents[1];LOCAL=os.getenv('LOCAL')=='1';BREAK=os.
 H={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*','Access-Control-Allow-Methods':'*'}
 KEY,LINK='11111111-1111-4111-8111-111111111111','22222222-2222-4222-8222-222222222222'
 sent=[]
+CIERRES={'buggy': {'1': '06:10', '2': '09:10', '3': '12:10'}, 'adventure-park': {'1': '06:00', '2': '09:00', '3': '11:00'}, 'adventure-park-noche': {'4': '16:30'}, 'jet-ski-punta-cana': {'1': '06:00', '2': '10:00'}}
 def handle(route):
  q=route.request;u=urlparse(q.url);host=u.hostname or ''
  if host=='beditours.com':
@@ -33,7 +34,7 @@ def handle(route):
   return route.fulfill(headers=H,json=dict(ok=True,date='2030-01-08',reference='BED-PRUEBA',excursion='Isla Saona',amount=100,total=100,deposit=False,reservation='confirmed',payment='pending',can_pay=True))
  if u.path.endswith('/saona-availability'):   # Calendario real: solo lectura.
   if not LOCAL:return route.continue_()
-  if b.get('calendar'):return route.fulfill(headers=H,json=dict(ok=True,clock=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-4))).strftime('%Y-%m-%dT%H:%M:%S'),cutoff='23:59',blocked=[]))
+  if b.get('calendar'):return route.fulfill(headers=H,json=dict(ok=True,clock=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-4))).strftime('%Y-%m-%dT%H:%M:%S'),cutoff='23:59',shifts=CIERRES.get(b.get('tour')),blocked=[]))
   return route.fulfill(headers=H,json=dict(ok=True,configured=True,sales_open=True,available=999))
  route.abort()
 

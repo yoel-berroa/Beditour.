@@ -46,6 +46,7 @@
   const hour=t=>{const [h,m]=t.split(':').map(Number);return (h%12||12)+':'+String(m).padStart(2,'0')+(h>=12?" p.m.":" a.m.")};
   function tellDeadline(){
     if(!policy)return;
+    deadline.classList.remove('sal-mal');
     const list=turns();
     deadline.textContent=(list?"You can book the same day. Booking closes, by time slot, at: "+list.map(([,t])=>hour(t)).join(' · '):"Booking closes the day before at "+hour(policy.cutoff))+" (Dominican time)."+
       (invite?(waiver()?" Last-minute invitation for "+new Date(policy.special+'T12:00').toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})+'.':" The invitation is unavailable."):'');
@@ -80,6 +81,7 @@
       tellDeadline();
     }catch{
       policy=null;
+      deadline.classList.add('sal-mal');
       deadline.textContent="Unable to check the cutoff. Reopen the calendar or ask on WhatsApp.";
       if(retries++<2)setTimeout(()=>{if(!policy)refresh()},3000);
     }

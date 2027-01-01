@@ -732,3 +732,66 @@ html.d-lee{overflow:hidden}
 @keyframes d-pop{0%,26%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,177,61,.6),0 0 0 0 rgba(255,177,61,0)}7%{transform:scale(1.32)}13%{transform:scale(1)}19%{transform:scale(1.32)}46%{transform:scale(1.06);box-shadow:0 0 0 6px rgba(255,192,77,.5),0 0 20px 7px rgba(255,177,61,.85);filter:brightness(1.12)}78%{box-shadow:0 0 0 11px rgba(255,192,77,0),0 0 6px 2px rgba(255,177,61,.2)}}
 @media(prefers-reduced-motion:reduce){.d .d-est.d-quedo{animation:none}}
 .d .d-res .d-minimo{margin:0 0 18px;padding:12px 14px;border-radius:14px;background:var(--arena);font-size:16px;line-height:1.45;font-weight:600;color:var(--tinta)}
+/* Compacto: que cada paso quepa en una pantalla siempre que se pueda */
+.d .d-res .d-luego{display:none!important}
+.d .d-res-cab{padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px}
+.d .d-barras{height:60px;margin-top:2px}.d .d-barras.d-tirolina{height:78px}
+.d .d-viaja{bottom:29px;width:32px;height:32px;left:calc(4px + var(--ancho)*var(--va,0))}.d .d-viaja .d-fig{width:32px;height:32px}
+.d .d-tirolina .d-est::before{height:calc(43px - 20px*var(--n)/var(--tot,5))}.d .d-cable{height:21px}.d .d-tirolina .d-viaja{top:calc(1px + 20px*var(--va,0))}
+.d .d-res-cuerpo{padding:12px 18px 20px}
+.d .d-res .d-mizona{margin:0 0 10px}
+.d .d-llevas{margin-bottom:14px!important}.d .d-llevas button{min-height:38px;font-size:14.5px}.d .d-llevas .d-fig{width:22px;height:22px}
+.d .d-res .bf-card{margin-bottom:14px}
+.d .d-res .bf-card[data-d="1"]+.bf-card[data-d="1"],.d .d-res .bf-card[data-d="2"]+.bf-card[data-d="2"],.d .d-res .bf-card[data-d="3"]+.bf-card[data-d="3"],.d .d-res .bf-card[data-d="4"]+.bf-card[data-d="4"],.d .d-res .bf-card[data-d="5"]+.bf-card[data-d="5"],.d .d-res .bf-card[data-d="6"]+.bf-card[data-d="6"]{padding-top:14px}
+.d .d-res .bf-card .bf-step{font-size:21px;margin-bottom:10px}.d .d-res .bf-step .d-fig{width:30px;height:30px}
+.d .d-res:has(.d-mizona) #saona>.bf-card:has(>.bf-salidas){display:none!important}
+.d .d-res .bf-hint{margin:0 0 8px;font-size:14px;line-height:1.4}
+/* combos del parque: la explicación, solo en el que se elige */
+.d .d-res .pq-op.d-con{min-height:54px;padding:6px 12px!important;align-items:center}
+.d .d-res .pq-op.d-con>.d-fig{width:32px;height:32px;align-self:center}
+.d .d-res .pq-op:not(:has(input:checked)) .pq-txt small{display:none}
+.d .d-res #paquetes{gap:7px}.d .d-res .pq-h{margin:8px 0 2px;font-size:14px}
+/* buggies y jet ski en una línea */
+.d .d-res .buggy-unit{display:grid!important;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:7px 10px!important}
+.d .d-res .buggy-unit>a{flex:none;width:84px}.d .d-res .buggy-unit img{width:84px!important;height:64px!important;object-fit:cover}
+.d .d-res .buggy-unit-info{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;row-gap:1px}
+.d .d-res .buggy-unit-info>*{grid-column:1;margin:0}.d .d-res .buggy-unit .quantity-control{grid-column:2;grid-row:1/4;margin:0}
+.d .d-res .buggy-units{gap:8px!important}
+.d .d-res .buggy-unit .quantity-control{gap:0}.d .d-res .buggy-unit .qty-value{min-width:24px;text-align:center}
+.d .d-res :is(.qty-btn,.line button){width:44px!important;height:44px!important}
+.d .d-res :is(.quote-row,.line){padding:8px 0!important;min-height:0}
+.d .d-res .tier-item{min-height:52px;padding:6px 14px!important;margin-bottom:7px!important}.d .d-res .tier-item .d-fig{width:28px;height:28px}
+.d .d-res .bf-total{margin-top:6px}.d .d-res .bf-total p{margin:0 0 4px;font-size:14.5px;line-height:1.4}
+/* campos y pago */
+.d .d-res .bf-how:not(#_) label{min-height:96px;padding:12px;gap:8px}.d .d-res .bf-how .d-fig{width:34px;height:34px}
+.d .d-res :is(.bt-fields,.booking-fields){gap:10px}
+.d .d-res .bf-card :is(input:not([type=radio],[type=checkbox]),select){min-height:50px!important}
+.d .d-res .payment-choice{min-height:56px;padding:8px 14px!important;margin-bottom:7px}.d .d-res .payment-choice .d-fig{width:34px;height:34px}
+.d .d-res .payment-choice:not(:has(input:checked)) small{display:none}
+.d .d-forma button{min-height:56px;padding:8px 14px}.d .d-forma{gap:7px}.d .d-forma .d-fig{width:34px;height:34px}
+.d .d-res :is(#bt-summary,.booking-summary){margin-bottom:16px!important;padding:12px 22px!important}
+.d .d-res .bt-policy{margin:8px 0!important;opacity:1!important;font-size:14px!important;color:var(--suave)}
+.d .d-res .bf-card[data-d="6"]>p:empty{display:none}
+/* plegables */
+.d .d-res .d-plega{margin:8px 0 0;border-top:1px solid var(--linea)}
+.d .d-res .d-plega summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;font-size:15px;font-weight:650;color:var(--verde);cursor:pointer;list-style:none}
+.d .d-res .d-plega summary::-webkit-details-marker{display:none}
+.d .d-res .d-plega summary::after{content:"";flex:none;width:9px;height:9px;margin:0 6px 4px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s}
+.d .d-res .d-plega[open] summary::after{transform:translateY(4px) rotate(225deg)}
+.d .d-res .d-plega>:not(summary){margin-bottom:12px!important}.d .d-res .d-plega p{font-size:14.5px!important;line-height:1.5!important;opacity:1!important;color:var(--suave)}
+.d .d-res :is(.bt-fields,.booking-fields) .d-plega{grid-column:1/-1}
+.d .d-res:has(.d-mizona) #saona>.bf-card:has(>.bf-salidas)+.bf-card{border-top:0!important;padding-top:0!important}
+.d .d-res .buggy-unit{grid-template-columns:76px minmax(0,1fr);gap:10px}.d .d-res .buggy-unit>a,.d .d-res .buggy-unit img{width:76px!important}.d .d-res .buggy-unit img{height:60px!important}
+.d .d-res .buggy-unit :is(.buggy-unit-name,.quote-price){font-size:14.5px;line-height:1.25}.d .d-res .buggy-unit .quote-price{white-space:nowrap;letter-spacing:-.01em}.d .d-res .buggy-unit-seats{font-size:13.5px;line-height:1.3}
+.d .d-res .buggy-unit .qty-btn{width:42px!important;height:42px!important}
+.d .d-res[data-paso="1"] .bf-card:has(>.pq-n){display:flex!important;align-items:center;justify-content:space-between;gap:10px}.d .d-res .bf-card:has(>.pq-n) :is(.bf-step,.pq-n){margin:0}
+.d .d-res .pq-solo:has(input[name="pq-own"][value="no"]:checked) #pq-alone-note{display:none}
+.d .d-res .pq-solo{margin-top:12px}.d .d-res .pq-q{margin:0 0 6px;font-size:15px;line-height:1.35}.d .d-res .pq-yn .bf-opt{min-height:44px;padding:6px 12px!important}
+.d .d-res fieldset.bt-payment{gap:0}.d .d-res .bf-card[data-d="6"] .bf-note{margin:6px 0;padding:10px 14px}
+.d .d-res .bf-card[data-d="6"]>:is(p,label,fieldset){margin-top:6px;margin-bottom:6px}
+.d .d-res .bf-step{hyphens:manual}
+.d .d-res[data-paso="1"] .bf-card:has(>.pq-n){flex-wrap:wrap}.d .d-res .bf-card:has(>.pq-n) .bf-step{flex:1 1 170px;font-size:20px}
+.d .d-res .pq-n{flex-wrap:nowrap}.d .d-res .bf-card:has(>.pq-n>small),.d .d-res .bf-card:has(>.pq-n>:nth-child(2)){display:block!important}
+.d .d-res .bf-card:has(>.pq-n>small) .bf-step,.d .d-res .bf-card:has(>.pq-n>:nth-child(2)) .bf-step{margin-bottom:8px}
+.d .d-res .payment-options{margin-bottom:0;padding-bottom:0}.d .d-res .booking-small{margin:8px 0;font-size:14px;line-height:1.4}
+.d .d-res a[href*="wa.me"]{text-decoration-skip-ink:none}.d .d-res #bt-form>a{display:block;margin-top:4px;font-size:15px}

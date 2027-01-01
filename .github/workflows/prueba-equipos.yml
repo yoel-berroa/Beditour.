@@ -29,6 +29,7 @@ jobs:
       - run: mkdir salida && DISPOSITIVO=${{ matrix.equipo }} FOTOS=salida python -u tests/pruebas-dia.py
       - if: ${{ !cancelled() }}
         run: DISPOSITIVO=${{ matrix.equipo }} FOTOS=salida python -u scripts/revision_botones.py salida/${{ matrix.equipo }}.json
+      - run: DISPOSITIVO=${{ matrix.equipo }} python -u tests/paso-llegada.py
       - run: DISPOSITIVO=${{ matrix.equipo }} python -u tests/freno-diseno.py
       - uses: actions/upload-artifact@v4
         with: {name: 'equipo-${{ matrix.equipo }}', path: salida}
