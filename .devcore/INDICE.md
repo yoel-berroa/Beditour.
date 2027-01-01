@@ -315,6 +315,8 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/video/guiones.py` — Guiones de los videos: excursiones y preguntas frecuentes
 - `scripts/video/motor.js` — Dibujos animados y la cotorra Bedi
 - `scripts/video/musica.py` — Música y efectos originales, sintetizados aquí
+- `scripts/video/saludos/anio.js` — Saludo de Año Nuevo de Bedi
+- `scripts/video/saludos/crear.py` — Saludo especial de Bedi (Año Nuevo)
 - `scripts/video/voz.py` — Voz de la cotorra
 
 ## Guías, idiomas y herramientas
@@ -358,6 +360,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `.github/workflows/precios-guias.yml` — Precios de las guías: Cuando cambia el precio de una ficha, lo cambia solo en las guías que lo dicen, en los seis idiomas. Sin IA ni credenciales.
 - `.github/workflows/prueba-equipos.yml` — Prueba en iPhone, Android y computadora: Toca los botones de la web publicada en cinco equipos (motor de Safari en iPhone y Mac, Chrome en Android y PC).
 - `.github/workflows/revision-botones.yml` — Revisión diaria de botones: Recorre la web publicada como un cliente. Deja el resultado en la publicación «revision-diaria»;
+- `.github/workflows/saludo.yml` — Saludo especial de Bedi: Solo a mano. Deja el video en la publicación «videos-prueba»: no entra en la cola de las redes ni se publica.
 - `.github/workflows/seguridad.yml` — Seguridad · llaves a la vista: El repositorio es público: en cada cambio y cada lunes se busca si se coló alguna llave o contraseña.
 - `.github/workflows/videos.yml` — Videos animados: Crea un video cada día, con el tema más buscado que falte (scripts/video/demanda.json), y lo deja en la publicación «videos-animados».
 

@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2026-12-31 Video especial de Año Nuevo de Bedi (scripts/video/saludos, flujo manual saludo.yml): se entrega para revisar, no entra en la cola de redes.
+
 - 2026-12-31 Videos: la voz ya no se corta en medidas con punto (1.30 metros → «un metro treinta», también en inglés y portugués), con prueba; video zipline-es rehecho.
 
 - 2026-12-31 Redes: cada día, carrusel y video enseña solo su excursión y lugares incluidos (sin otras actividades ni fotos repetidas); 8 fotos nuevas del parque; «zip line» bien dicho en los videos; tabla `bt_social.lecciones` y .devcore/REDES_LECCIONES.md para aprender de los errores, con pruebas en cada cambio y antes de cada video. Hecho y comprobado: piezas del 1 al 5 de enero rehechas donde repetían o enseñaban otra actividad, y video zipline-es nuevo. Tarea semanal aprobada y creada: lunes 3:37 p. m. (RD), corrige las lecciones abiertas.
