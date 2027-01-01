@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-01 · City tour: textos de encuentro en Los Tres Ojos para la zona Santo Domingo y botón para hoteles de la capital.
+
 - 2027-01-01 · Selector de zona: recuperar los datos ya no pisa lo que el cliente tocó en un teléfono lento (lo detectó la prueba de Safari en delfines).
 
 - 2027-01-01 · Selector de zona: siete mejoras (parque desde Bayahíbe, Santo Domingo fuera de la ciudad por coordinar, datos conservados al cambiar de zona, sección por su cuenta, aviso de mínimo 6, caducidad de 30 días y «Estoy o estaré en otro lugar» con WhatsApp). Prueba nueva tests/zonas.py.

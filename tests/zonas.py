@@ -7,7 +7,7 @@ R=Path(__file__).resolve().parents[1];H={'Access-Control-Allow-Origin':'*','Acce
 def mock(route):
  u=urlparse(route.request.url)
  if u.hostname=='beditours.com':
-  p=u.path[1:] or 'index.html';f=R/(p+('' if '.' in p.split('/')[-1] else '.html'))
+  p=u.path[1:] or 'index.html';p=p+'index.html' if p.endswith('/') else p;f=R/(p+('' if '.' in p.split('/')[-1] else '.html'))
   return route.fulfill(path=str(f)) if f.is_file() else route.fulfill(status=204)
  if not (u.hostname or '').endswith('.supabase.co'):return route.abort()
  if route.request.method=='OPTIONS':return route.fulfill(json={},headers=H)
@@ -37,6 +37,14 @@ with sync_playwright() as pw:
  assert 'desde-bayahibe' in p.url,p.url
  assert [p.input_value(x) for x in('#bt-date','#bt-pickup','#bt-name')]==['2027-01-08','','Prueba Interna']
  assert not p.errs,p.errs
+ # City tour: a quien está en Santo Domingo no se le habla de salir de Punta Cana, y el hotel de la capital ofrece ir por su cuenta.
+ for l in('','/en','/fr','/pt','/it','/de'):
+  p=nueva(b,'sd');ir(p,l+'/santo-domingo#reservar');p.wait_for_timeout(600);p.locator('.d-res .d-nohay button[data-v=own]').click()
+  for q in('h1','.d-datos','.d-res','.bt-inc','.sd-step >> nth=0'):assert 'Punta Cana' not in p.locator(q).first.inner_text(),(l,q)
+  assert '10' in p.locator('.d-res').inner_text() and 'Tres Ojos' in p.locator('.d-datos').inner_text();assert not p.errs,p.errs
+ p=nueva(b,'pc');ir(p,'/santo-domingo#reservar');assert 'Punta Cana' in p.inner_text('h1');p.locator('.d-res-pie button.d-coral').click();p.fill('#bt-date','2027-01-08');p.fill('#bt-pickup','Hotel Jaragua');p.evaluate('document.activeElement.blur()')
+ p.locator('.d-res button:visible',has_text='Tres Ojos').click();p.wait_for_timeout(300)
+ assert p.evaluate("localStorage.getItem('d-lugar')")=='sd' and p.input_value('#bt-date')=='2027-01-08' and 'Punta Cana' not in p.inner_text('h1')
  # Teléfono lento: lo que el cliente toca antes de recuperar los datos no se pierde.
  p=nueva(b);ir(p,'/delfines-punta-cana#reservar');p.locator('.d-res .d-lugares button').nth(0).click();p.wait_for_timeout(1200);p.wait_for_function("!document.getElementById('fields').disabled")
  p.fill('#q0','1');p.fill('#q1','1');p.wait_for_timeout(3500);assert [p.input_value('#q0'),p.input_value('#q1')]==['1','1'],'no pisa lo elegido'

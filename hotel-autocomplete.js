@@ -99,12 +99,15 @@
   return window.beditoursHotel(input0.value) || window.beditoursFree() || anywhere() || window.btMeeting?.() || window.btZoneKnown?.() ? '' : w[6];
  };
  window.beditoursOutside = on => { if (on !== undefined) chosen = !!on; return chosen; };
+ // City tour: nombres de hoteles y zonas que solo existen en la capital. Los de cadenas que también están en Punta Cana van completos.
+ const CAPITAL = /santo domingo|zona colonial|el conde|distrito nacional|piantini|\bnaco\b|gazcue|malecon|\bjaragua\b|\bembajador\b|hodelpa|nicolas de ovando|\bbillini\b|casas del xvi|dominican fiesta|napolitano|intercontinental|jw marriott|sheraton|courtyard|homewood|embassy suites|crowne plaza|radisson|hotel frances|\bbarcelo santo|quinto centenario/;
+ const cityTour = /\/santo-domingo(-desde-bayahibe)?(\.html)?$/.test(location.pathname);
  // Lugar de salida que le toca al hotel escrito cuando no es el de esta página; '' si coincide o no se sabe.
  window.beditoursElsewhere = value => {
   const q = clean(value || '');
   if (!page || !q || own()) return '';
   const known = window.beditoursHotel(value);
-  let to = known ? place(known.zone) : /santo domingo/.test(q) ? 'Santo Domingo' : /bayahibe|dominicus|la romana/.test(q) ? 'Bayahibe' :
+  let to = known ? place(known.zone) : (cityTour ? CAPITAL : /santo domingo/).test(q) ? 'Santo Domingo' : /bayahibe|dominicus|la romana/.test(q) ? 'Bayahibe' :
    /bavaro|punta ?cana|cap ?cana|uvero alto|macao|cabeza de toro/.test(q) ? 'Punta Cana' : '';
   // Nombre a medias («majestic»): solo si ningún hotel de esta salida coincide. En Santo Domingo no, porque puede ser uno de allí.
   if (!to && page !== 'Santo Domingo' && q.length > 3) {

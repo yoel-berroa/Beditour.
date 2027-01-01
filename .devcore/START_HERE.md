@@ -2,16 +2,16 @@
 Beditours · https://beditours.com · yoel-berroa/Beditour. · main · español · US$0 adicionales.
 
 - Estado: En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.
-- Memoria: 2027-01-01T08:19:41-04:00
-- Último avance: Selector de zona: recuperar los datos ya no pisa lo que el cliente tocó en un teléfono lento (lo detectó la prueba de Safari en delfines).
+- Memoria: 2027-01-01T08:54:54-04:00
+- Último avance: City tour: textos de encuentro en Los Tres Ojos para la zona Santo Domingo y botón para hoteles de la capital.
 - Avances anteriores (detalle en CHANGELOG.md):
+  - 2027-01-01 · Selector de zona: recuperar los datos ya no pisa lo que el cliente tocó en un teléfono lento (lo detectó la p…
   - 2027-01-01 · Selector de zona: siete mejoras (parque desde Bayahíbe, Santo Domingo fuera de la ciudad por coordinar, datos…
   - 2027-01-01 · Guía del día publicada desde la cola: Excursiones desde Santo Domingo: Saona y Catalina en un día (/guia-excu…
   - 2026-12-31 · la publicación diaria de foto (12:30) sale en carrusel de 5 en Instagram y Facebook (pedido y aprobado por el…
   - 2026-12-31 · Guía del día publicada desde la cola: Cascadas cerca de Punta Cana: cuál visitar en un día (/guia-cascadas-ce…
   - 2026-12-31 · la comprobación de voz de los videos explicativos corre en seis partes a la vez.
-  - 2026-12-31 · guardados los guiones en español de Saona desde Punta Cana y Bayahíbe (subtítulos de YouTube).
-- Base Git comprobada: `82428f62573f2d54a14ae2d62c948760591f2756` (el commit de memoria es posterior, comprobar diff).
+- Base Git comprobada: `74565bf5e862467059c3c83d042a69fd3dd856a3` (el commit de memoria es posterior, comprobar diff).
 - Tarea activa: Ninguna resoluble registrada
 - Siguiente tarea: PARQUE-01 — Publicar Bávaro Adventure Park
 - Acción exacta: Comprobar la revisión diaria de las 6:00. Pendiente de que el propietario pregunte al parque: si Polaris de noche cobra US$50 por manejar solo (hoy se cobra), paintball y Wellness, descuento de niños y cenote de noche.

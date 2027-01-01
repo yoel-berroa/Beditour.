@@ -71,7 +71,7 @@
  const cityGo = document.createElement('button');
  cityGo.type = 'button'; cityGo.textContent = cityWords?.[1] || '';
  cityGo.style.cssText = 'margin-top:10px;padding:12px 18px;min-height:44px;border:0;border-radius:12px;background:#075c57;color:#fff;font:inherit;font-weight:650;cursor:pointer';
- cityGo.addEventListener('click', () => document.querySelector('input[name="transport"][value="own"]')?.click());
+ cityGo.addEventListener('click', () => { document.querySelector('input[name="transport"][value="own"]')?.click(); dispatchEvent(new Event('bt-ciudad')); });
  zoneBox.replaceChildren(zoneText, zoneGo, cityGo);
  const named = x => x.replace('Bayahibe', 'Bayahíbe');
  const target = to => Array.from(document.querySelectorAll('.bf-salidas a')).find(a => {
