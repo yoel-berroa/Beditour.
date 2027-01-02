@@ -279,7 +279,10 @@ def con_video(out,raw,path,lang):
   b,n=re.subn(patron,lambda m:m[1]+nuevo,b);assert n==1,(path,lang,patron)
  # La portada es otra: fuera las versiones pequeñas de la española.
  b=re.sub(r'<img [^>]*>',lambda m:re.sub(r'\s(?:srcset|sizes)="[^"]*"','',m[0]),b)
- b=b.replace(viejo,v['id']);g=re.findall(r'<section(?: class="[\w-]*gallery"[^>]*| aria-labelledby="jet-gallery-title")>',out);assert len(g)==1,path;k=g[0]
+ b=b.replace(viejo,v['id']);
+ if path.startswith('/delfines-'): # sin galería: va como en español, antes de «Qué harás con los delfines»
+  k=out.index('</ul><h2>',out.index('<section class="story">'))+5;return out[:k]+b+out[k:]
+ g=re.findall(r'<section(?: class="[\w-]*gallery"[^>]*| aria-labelledby="jet-gallery-title")>',out);assert len(g)==1,path;k=g[0]
  return out.replace(k,b+k)
 def diseno():
  # Toda página nueva (guía de la cola, excursión o salida) toma sola el diseño y sus figuritas.

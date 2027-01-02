@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-02 · Ocho videos explicativos en inglés en YouTube y en sus páginas: Catalina (Bayahíbe y Santo Domingo), Samaná desde Bayahíbe, jet ski, lancha, barco, catamarán y Delfines Explorer.
+
 - 2027-01-02 · Redes, segunda vuelta (19-ene a 5-feb): preguntas nuevas de las 18 excursiones en historias, carrusel y video, pedido del propietario. Samaná y barco privado vuelven a tener video (se descartaban por «bufé» y «40 %»; hay prueba). Falta escribir la tercera vuelta antes del 31-ene.
 
 - 2027-01-01 · Reserva revisada en doce tamaños de pantalla (tests/solapes-reserva.py): unidades de buggy y jet ski más claras, cabecera y total en una línea con el teléfono acostado, y nada repetido con el contador.

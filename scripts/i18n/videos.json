@@ -156,6 +156,134 @@
      "cuenta": "Bedi, the Beditours parrot, explains Catalina Island from {lugar}: hotel pickup, the port of La Romana, snorkeling on the reefs, beach time, buffet lunch, return, what is included and what to bring."
     }
    }
+  },
+  "isla-catalina-desde-bayahibe": {
+   "en": {
+    "id": "nXDZkhE-5pA",
+    "lugar": "Bayahíbe",
+    "portada": "assets/catalina/video-bayahibe-en.webp",
+    "subido": "2027-01-02T01:51:19-04:00",
+    "dura": "PT2M8S",
+    "textos": {
+     "bajada": "Bedi, our parrot guide, tells you everything in 2 minutes.",
+     "reproducir": "Play the video: Catalina Island from {lugar}, step by step",
+     "alt": "Catalina Island, with Bedi, the Beditours parrot",
+     "nombre": "Catalina Island from {lugar}: the full excursion, step by step",
+     "cuenta": "Bedi, the Beditours parrot, explains Catalina Island from {lugar}: taxi to the Benerito junction, the port of La Romana, snorkeling, beach time, buffet lunch, return, what is included and what to bring."
+    }
+   }
+  },
+  "isla-catalina-desde-santo-domingo": {
+   "en": {
+    "id": "cwr1FRCF8Ic",
+    "lugar": "Santo Domingo",
+    "portada": "assets/catalina/video-santo-domingo-en.webp",
+    "subido": "2027-01-02T01:52:53-04:00",
+    "dura": "PT2M10S",
+    "textos": {
+     "bajada": "Bedi, our parrot guide, tells you everything in 2 minutes.",
+     "reproducir": "Play the video: Catalina Island from {lugar}, step by step",
+     "alt": "Boat on the shore of Catalina Island, with Bedi, the Beditours parrot",
+     "nombre": "Catalina Island from {lugar}: the full excursion, step by step",
+     "cuenta": "Bedi, the Beditours parrot, explains Catalina Island from {lugar}: hotel pickup, the drive to La Romana, the boat, snorkeling on the reefs, beach time, buffet lunch, return, minimum group size, what is included and what to bring."
+    }
+   }
+  },
+  "samana-desde-bayahibe": {
+   "en": {
+    "id": "QUO9ISEYl-I",
+    "lugar": "Bayahíbe",
+    "portada": "assets/samana/video-bayahibe-en.webp",
+    "subido": "2027-01-02T01:52:54-04:00",
+    "dura": "PT2M39S",
+    "textos": {
+     "bajada": "Bedi, our parrot guide, tells you everything in 3 minutes.",
+     "reproducir": "Play the video: Samaná from {lugar}, step by step",
+     "alt": "Aerial view of Cayo Levantado in Samaná, with Bedi, the Beditours parrot",
+     "nombre": "Samaná from {lugar}: the full excursion, step by step",
+     "cuenta": "Bedi, the Beditours parrot, explains the Samaná excursion from {lugar}: transport to Punta Cana, the Cañitas dock, the boat ride across the bay, whale season, safari truck, El Limón waterfall, lunch, Cayo Levantado, return, what is included and what to bring."
+    }
+   }
+  },
+  "jet-ski-punta-cana": {
+   "en": {
+    "id": "4ILuaEmLFDs",
+    "lugar": "Punta Cana",
+    "portada": "assets/jet-ski/video-jetski-en.webp",
+    "subido": "2027-01-02T01:52:54-04:00",
+    "dura": "PT2M20S",
+    "textos": {
+     "bajada": "Bedi, our parrot guide, tells you everything in 2 minutes.",
+     "reproducir": "Play the video: Jet ski from {lugar}, step by step",
+     "alt": "Jet ski on the open sea, with Bedi, the Beditours parrot",
+     "nombre": "Jet ski from {lugar}, in Las Cañitas: step by step",
+     "cuenta": "Bedi, the Beditours parrot, explains the jet ski ride from {lugar}: hotel pickup, the drive to Las Cañitas, safety rules, Bird Cay, La Bocaina, natural pool, Catalina River, time slots, who can drive, what is included and what to bring."
+    }
+   }
+  },
+  "lancha-privada": {
+   "en": {
+    "id": "W2Wt4bnW-k0",
+    "lugar": "Bayahíbe",
+    "portada": "assets/lancha-privada/video-lancha-en.webp",
+    "subido": "2027-01-02T01:52:54-04:00",
+    "dura": "PT2M44S",
+    "textos": {
+     "bajada": "Bedi, our parrot guide, tells you everything in 3 minutes.",
+     "reproducir": "Play the video: Private speedboat to Saona or Catalina Island, step by step",
+     "alt": "Private speedboat in Bayahíbe, with Bedi, the Beditours parrot",
+     "nombre": "Private speedboat to Saona or Catalina Island: step by step",
+     "cuenta": "Bedi, the Beditours parrot, explains the private speedboat trip: choosing the island, private transport, boarding in Bayahíbe, natural pool or coral reefs, buffet lunch, drinks, photographer, schedule, group size, what is included, how to book and cancellation."
+    }
+   }
+  },
+  "barco-privado": {
+   "en": {
+    "id": "VRDruhQCvJQ",
+    "lugar": "Bayahíbe",
+    "portada": "assets/barco-privado/video-barco-en.webp",
+    "subido": "2027-01-02T01:52:54-04:00",
+    "dura": "PT2M44S",
+    "textos": {
+     "bajada": "Bedi, our parrot guide, tells you everything in 3 minutes.",
+     "reproducir": "Play the video: Private boat to Saona or Catalina Island, step by step",
+     "alt": "Group waving from the bow of a private boat, with Bedi, the Beditours parrot",
+     "nombre": "Private boat to Saona or Catalina Island: step by step",
+     "cuenta": "Bedi, the Beditours parrot, explains the private boat trip: choosing the island, private transport, boarding in Bayahíbe, natural pool or coral reefs, buffet lunch, drinks, photographer, schedule, group size, what is included, how to book and cancellation."
+    }
+   }
+  },
+  "catamaran-privado-punta-cana": {
+   "en": {
+    "id": "v2BrD-hIh4Q",
+    "lugar": "Punta Cana",
+    "portada": "assets/parque/video-catamaran-en.webp",
+    "subido": "2027-01-02T01:52:54-04:00",
+    "dura": "PT2M48S",
+    "textos": {
+     "bajada": "Bedi, our parrot guide, tells you everything in 3 minutes.",
+     "reproducir": "Play the video: Private catamaran in {lugar}, step by step",
+     "alt": "Green catamaran on turquoise water, with Bedi, the Beditours parrot",
+     "nombre": "Private catamaran in {lugar}: step by step",
+     "cuenta": "Bedi, the Beditours parrot, explains the private catamaran in {lugar}: hotel pickup, sailing along the coast, snorkeling, a semi-virgin beach, the open bar and the differences between regular and premium."
+    }
+   }
+  },
+  "delfines-explorer-punta-cana": {
+   "en": {
+    "id": "SkOgZfcMyAs",
+    "lugar": "Punta Cana",
+    "portada": "assets/delfines/video-explorer-en.webp",
+    "subido": "2027-01-02T01:52:54-04:00",
+    "dura": "PT3M0S",
+    "textos": {
+     "bajada": "Bedi, our parrot guide, tells you everything in 3 minutes.",
+     "reproducir": "Play the video: Swim with a dolphin in {lugar}, step by step",
+     "alt": "Smiling visitor in the water with a dolphin, with Bedi, the Beditours parrot",
+     "nombre": "Swim with a dolphin in {lugar}: Explorer, step by step",
+     "cuenta": "Bedi, the Beditours parrot, explains the Explorer program, the swim with a dolphin in {lugar}: hotel pickup, dance, kiss, leap, belly ride, who can take part, time slots, what is included and what to bring."
+    }
+   }
   }
  }
 }

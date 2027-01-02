@@ -36,6 +36,27 @@ En la rama `videos-youtube` (mp4, jpg, webp y srt con el mismo nombre):
 - [x] `macao-en` · `Buggy-Macao-Beach` · `opt-zfGA77A`
 - [x] `catalina-punta-cana-en` · `Catalina-Island-from-Punta-Cana` · `kUv74Os5GuU`
 
+## En inglés, tanda 2: aprobados por el propietario el 31-dic
+Ocho en YouTube y en sus páginas desde el 2-ene; los otros diez, el 3 y el 4:
+- [x] `catalina-bayahibe-en` · `Catalina-Island-from-Bayahibe` · `nXDZkhE-5pA`
+- [x] `catalina-santo-domingo-en` · `Catalina-Island-from-Santo-Domingo` · `cwr1FRCF8Ic`
+- [x] `samana-bayahibe-en` · `Samana-from-Bayahibe` · `QUO9ISEYl-I`
+- [x] `jetski-en` · `Jet-Ski-from-Punta-Cana` · `4ILuaEmLFDs`
+- [x] `lancha-en` · `Private-Speedboat-Saona-or-Catalina` · `W2Wt4bnW-k0`
+- [x] `barco-en` · `Private-Boat-Saona-or-Catalina` · `VRDruhQCvJQ`
+- [x] `catamaran-en` · `Private-Catamaran-Punta-Cana` · `v2BrD-hIh4Q`
+- [x] `delfines-explorer-en` · `Dolphin-Explorer-Punta-Cana` · `SkOgZfcMyAs`
+- [ ] `delfines-royal-en` · `Dolphin-Royal-Excellence-Punta-Cana`
+- [ ] `buggy-en` · `Buggy-in-Punta-Cana`
+- [ ] `polaris-en` · `Polaris-in-Punta-Cana`
+- [ ] `polaris-noche-en` · `Night-Polaris-Punta-Cana`
+- [ ] `rios-en` · `Sacred-River-Punta-Cana`
+- [ ] `rio-noche-en` · `Sacred-River-at-Night-Punta-Cana`
+- [ ] `caballo-en` · `Horseback-Riding-Punta-Cana`
+- [ ] `full-en` · `Full-Access-Bavaro-Adventure-Park`
+- [ ] `zipline-en` · `Zip-Line-Punta-Cana`
+- [ ] `delfines-funtastic-en` · `Dolphin-Funtastic-Punta-Cana`
+
 ## Subida
 Las 14 filas ya están en `bt_social.youtube_videos` (estado `listo`). Con cada uno subido: `python3 scripts/salidas/video.py <página> <id de YouTube>`, que lo pone en su página y pasa las comprobaciones. No más de 7 por noche.
 
