@@ -1,19 +1,19 @@
 .bt-language{position:relative;margin:0 0 0 auto;flex:none;font:600 15px/1.4 system-ui,sans-serif;text-align:left}
-.bt-language summary{display:flex;align-items:center;gap:6px;min-height:44px;box-sizing:border-box;padding:0 14px;border:1px solid #c9dfda;border-radius:22px;background:#f4faf8;color:#075c57;font-weight:700;white-space:nowrap;cursor:pointer;list-style:none}
+.bt-language summary{display:flex;align-items:center;gap:6px;min-height:44px;box-sizing:border-box;padding:0 14px;border:1px solid #c9dfda;border-radius:22px;background:#f1f7f5;color:#075c57;font-weight:700;white-space:nowrap;cursor:pointer;list-style:none}
 .bt-language summary::-webkit-details-marker{display:none}
 .bt-language summary:after{content:"";width:7px;height:7px;margin:-3px 0 0 3px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .bt-language[open] summary:after{transform:rotate(225deg);margin-top:4px}
 .bt-language nav{position:absolute;z-index:40;right:0;top:calc(100% + 6px);display:block;min-width:170px;margin:0;padding:6px;background:#fff;border:1px solid #c9dfda;border-radius:14px;box-shadow:0 10px 30px #143b4030}
 .bt-language nav a{display:flex;align-items:center;min-height:44px;margin:0;padding:0 14px;border:0;border-radius:9px;background:none;color:#075c57;font-size:16px;text-decoration:none!important}
-.bt-language nav a:hover{background:#edf5f2}
+.bt-language nav a:hover{background:#f1f7f5}
 .bt-language nav a[aria-current=page]{background:#075c57;color:#fff!important}
-.bt-language summary:focus-visible,.bt-language a:focus-visible{outline:2px solid #08786f;outline-offset:2px}
-.bt-top-review{box-sizing:border-box;margin:16px 0!important;padding:14px 18px;background:#fff;border:1px solid #dce8e5;border-radius:18px;overflow:visible;color:#143b40;max-width:720px}
+.bt-language summary:focus-visible,.bt-language a:focus-visible{outline:2px solid #075c57;outline-offset:2px}
+.bt-top-review{box-sizing:border-box;margin:16px 0!important;padding:14px 18px;background:#fff;border:1px solid #d5e4e0;border-radius:18px;overflow:visible;color:#0d2b2f;max-width:720px}
 .bt-top-review div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
 .bt-top-review a{color:#075c57;padding:8px 0}
 .bt-top-review .bt-stars{color:#e9a400;font-size:19px;letter-spacing:2px}
 .bt-top-review blockquote{margin:4px 0 6px;padding:0;border:0;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
-.bt-top-review figcaption{padding:0;font-size:14px;font-weight:700;color:#526b6b}
+.bt-top-review figcaption{padding:0;font-size:14px;font-weight:700;color:#486765}
 .bt-inc{margin:18px 0}
 .bt-inc h2{margin:0 0 10px;font-size:20px;line-height:1.25;letter-spacing:0}
 .bt-inc ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}

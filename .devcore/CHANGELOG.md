@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-02 · Paleta de la página ordenada, aprobada por el propietario y directa en la oficial: coral solo para reservar, avisos y reseñas en arena, marca en un verde con Bedi en todas las páginas, selector de zona turquesa y unos 20 tonos repetidos menos. Redes: el cierre de fotos, carrusel y videos nuevos va en coral y verde.
+
 - 2027-01-02 · Guía del día publicada desde la cola: Cenotes en Punta Cana: dónde bañarte y cómo visitarlos (/guia-cenotes-en-punta-cana). Búsqueda elegida: cenotes punta cana. Quedan 1 preparadas.
 - 2027-01-02 · YouTube: un video que ya está en el canal se puede pasar a público sin volver a subirlo (tests/youtube.mjs).
 

@@ -8,7 +8,7 @@ export type Raster={width:number;height:number;data:Uint8Array};
 type Glyph=[number,number,number,number,number,number];
 let atlas:Uint8Array|null=null;
 async function getAtlas(){if(!atlas){const b=Uint8Array.from(atob(atlasData),c=>c.charCodeAt(0));atlas=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer())}return atlas}
-const C={deep:[11,50,55] as Color,teal:[15,100,97] as Color,mint:[173,232,214] as Color,ivory:[250,249,240] as Color,ink:[17,57,60] as Color,gold:[253,193,109] as Color,white:[255,255,255] as Color};
+const C={deep:[11,50,55] as Color,teal:[15,100,97] as Color,mint:[173,232,214] as Color,ivory:[250,249,240] as Color,ink:[17,57,60] as Color,gold:[253,193,109] as Color,coral:[255,107,87] as Color,white:[255,255,255] as Color};
 const clamp=(x:number,min:number,max:number)=>Math.max(min,Math.min(max,x));
 function rect(r:Raster,x:number,y:number,w:number,h:number,c:Color){x=Math.max(0,Math.round(x));y=Math.max(0,Math.round(y));const right=Math.min(r.width,Math.round(x+w)),bottom=Math.min(r.height,Math.round(y+h));for(let j=y;j<bottom;j++){let i=(j*r.width+x)*4;for(let k=x;k<right;k++,i+=4){r.data[i]=c[0];r.data[i+1]=c[1];r.data[i+2]=c[2];r.data[i+3]=255}}}
 function blend(r:Raster,x:number,y:number,c:Color,k:number){const i=(y*r.width+x)*4;for(let v=0;v<3;v++)r.data[i+v]=Math.round(r.data[i+v]*(1-k)+c[v]*k);r.data[i+3]=255}
@@ -72,15 +72,17 @@ function photoDesign(r:Raster,a:Uint8Array,design:Design,photo:Uint8Array,vertic
   shade(r,0,H,0.7,0.7);
   const y0=z(vertical?196:96),mh=top-z(18)-y0,mw=W-z(48),q=Math.min(mw/d.width,mh/d.height),w=Math.round(d.width*q),h=Math.round(d.height*q),x=Math.round((W-w)/2),y=y0+Math.round((mh-h)/2);
   rounded(r,x-z(7),y-z(7),w+z(14),h+z(14),z(14),C.white);photoCrop(r,d,x,y,w,h);
-  shade(r,top,H,0.85,0.95);const o=vertical?z(100):0;rect(r,z(40),z(30)+o,z(86),z(6),C.gold);write(r,a,"BEDITOURS",z(40),z(74)+o,z(30),"bold",C.white);
+  shade(r,top,H,0.85,0.95);const o=vertical?z(100):0;rect(r,z(40),z(30)+o,z(86),z(6),C.coral);write(r,a,"BEDITOURS",z(40),z(74)+o,z(30),"bold",C.white);
  }
+ else rounded(r,z(40),z(vertical?693:573)-z(5),z(100),z(10),z(5),C.coral);
  let y=fitText(r,a,design.title,z(40),top+z(22),W-z(80),2,z(46),"bold",C.white)+z(14);
  // Una sola frase corta: la foto manda y lo demás va en la descripción (decisión del propietario).
  // Bedi está a la derecha de la franja: el resto del texto no pasa de ahí.
  const line=design.tips[slide%design.tips.length];
  y=fitText(r,a,line,z(40),y,z(470),2,z(28),"regular",C.white)+z(20);
  const cta=es?"Reserva en beditours.com":"Book at beditours.com",cw=Math.round(measure(cta,z(28),"bold"))+z(48);
- rounded(r,z(40),y,cw,z(62),z(18),C.gold);write(r,a,cta,z(64),y+z(41),z(28),"bold",C.ink);
+ // El cierre va siempre en el coral de la marca, el mismo del botón de reservar de la web.
+ rounded(r,z(40),y,cw,z(62),z(18),C.coral);write(r,a,cta,z(64),y+z(41),z(28),"bold",C.ink);
  if(y+z(112)<H)write(r,a,"WhatsApp +1 829 977 2410",z(42),y+z(100),z(25),"regular",C.mint);
 }
 export async function renderDesign(design:Design,vertical=false,photo?:Uint8Array,slide=0):Promise<Raster>{

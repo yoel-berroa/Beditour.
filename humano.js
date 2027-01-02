@@ -19,7 +19,7 @@ const load=()=>ready??=new Promise((ok,no)=>{
 export async function humano(after){
  document.getElementById('bt-humano')?.remove();
  const box=document.createElement('div'),say=document.createElement('p'),spot=document.createElement('div');
- box.id='bt-humano';box.setAttribute('role','status');box.style.cssText='background:#e7f4ee;color:#143b40;border-radius:12px;padding:14px;margin:12px 0;font-size:16px;line-height:1.5';
+ box.id='bt-humano';box.setAttribute('role','status');box.style.cssText='background:#e4f2ed;color:#0d2b2f;border-radius:12px;padding:14px;margin:12px 0;font-size:16px;line-height:1.5';
  say.style.margin='0 0 10px';say.textContent=w[0];box.append(say,spot);after.after(box);box.scrollIntoView({block:'center'});
  let id;
  try{

@@ -26,11 +26,11 @@
   'border:1px solid #c6dcd6;border-radius:12px;box-shadow:0 10px 30px #0b3b3b1f;max-height:280px;overflow:auto;padding:4px}' +
   '.bt-hotel-suggest[hidden]{display:none}' +
   '.bt-hotel-opt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;text-align:left;' +
-  'border:0;background:none;border-radius:8px;padding:10px 12px;cursor:pointer;color:#143b40;font:inherit}' +
-  '.bt-hotel-opt:hover,.bt-hotel-opt[aria-selected="true"]{background:#edf5f2}' +
-  '.bt-hotel-opt small{color:#52706b;font-size:12px;white-space:nowrap}' +
+  'border:0;background:none;border-radius:8px;padding:10px 12px;cursor:pointer;color:#0d2b2f;font:inherit}' +
+  '.bt-hotel-opt:hover,.bt-hotel-opt[aria-selected="true"]{background:#f1f7f5}' +
+  '.bt-hotel-opt small{color:#486765;font-size:12px;white-space:nowrap}' +
   '.bt-hotel-no{position:sticky;bottom:-4px;background:#fff;border-top:1px solid #c6dcd6;border-radius:0 0 8px 8px;color:#075c57;font-weight:650}' +
-  '.bt-hotel-help{grid-column:1/-1;background:#e7f4ee;border-radius:12px;padding:12px 14px;margin:8px 0 0;font-size:15px;font-weight:400;line-height:1.5;color:#143b40}' +
+  '.bt-hotel-help{grid-column:1/-1;background:#fff3e3;border-radius:12px;padding:12px 14px;margin:8px 0 0;font-size:15px;font-weight:400;line-height:1.5;color:#0d2b2f}' +
   '.bt-hotel-help[hidden]{display:none}' +
   '.bt-hotel-help button{display:block;min-height:44px;margin-top:6px;padding:0;border:0;background:none;color:#075c57;font:inherit;font-weight:650;text-align:left;text-decoration:underline;cursor:pointer}';
  document.head.appendChild(style);

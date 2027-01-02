@@ -1,9 +1,9 @@
-.bt-reviews{box-sizing:border-box;max-width:720px;margin:36px auto;padding:28px 20px;text-align:center;background:#eef7f5;border-radius:18px;color:#143c42}
-.bt-reviews h2{margin:0 0 8px;color:#143c42}
+.bt-reviews{box-sizing:border-box;max-width:720px;margin:36px auto;padding:28px 20px;text-align:center;background:#fff3e3;border-radius:18px;color:#0d2b2f}
+.bt-reviews h2{margin:0 0 8px;color:#0d2b2f}
 .bt-reviews p{margin:0 0 18px}
 .bt-reviews div{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.bt-reviews a{display:inline-block;padding:13px 20px;border-radius:10px;border:2px solid #087567;font-weight:700;text-decoration:none;color:#087567;background:#fff}
-.bt-reviews a.bt-review-write{background:#087567;color:#fff}
+.bt-reviews a{display:inline-block;padding:13px 20px;border-radius:10px;border:2px solid #075c57;font-weight:700;text-decoration:none;color:#075c57;background:#fff}
+.bt-reviews a.bt-review-write{background:#075c57;color:#fff}
 .bt-carousel{margin:0 0 20px}
 .bt-reviews .bt-track{display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .bt-track::-webkit-scrollbar{display:none}
@@ -12,5 +12,5 @@
 .bt-review figcaption{font-weight:700}
 .bt-stars{color:#e9a400;font-size:20px;letter-spacing:2px}
 .bt-reviews .bt-arrows{margin-top:10px}
-.bt-arrows button{width:44px;height:44px;border-radius:50%;border:2px solid #087567;background:#fff;color:#087567;font-size:20px;cursor:pointer}
+.bt-arrows button{width:44px;height:44px;border-radius:50%;border:2px solid #075c57;background:#fff;color:#075c57;font-size:20px;cursor:pointer}
 @media(min-width:700px){.bt-review{flex-basis:calc(50% - 7px)}}

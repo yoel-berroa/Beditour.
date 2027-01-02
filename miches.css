@@ -1,17 +1,17 @@
 /* Tarjetas de /excursiones-desde-miches: iguales a las del inicio. */
 #mi-tarjetas .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
-#mi-tarjetas .tour{background:white;border:1px solid #dce8e5;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+#mi-tarjetas .tour{background:white;border:1px solid #d5e4e0;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
 #mi-tarjetas .tour[hidden]{display:none}
 #mi-tarjetas .info{padding:22px;display:flex;flex-direction:column;flex:1}
-#mi-tarjetas .tag{font-size:12px;color:#08786f;font-weight:750;text-transform:uppercase;letter-spacing:.7px}
-#mi-tarjetas .info p{color:#526b6b;flex:1}
+#mi-tarjetas .tag{font-size:12px;color:#075c57;font-weight:750;text-transform:uppercase;letter-spacing:.7px}
+#mi-tarjetas .info p{color:#486765;flex:1}
 #mi-tarjetas .tour-price{margin:0 0 14px;line-height:1.2}
-#mi-tarjetas .price-from{display:block;color:#526b6b;font-size:13px;margin-bottom:4px;font-weight:500}
+#mi-tarjetas .price-from{display:block;color:#486765;font-size:13px;margin-bottom:4px;font-weight:500}
 #mi-tarjetas .price-line{display:flex;align-items:baseline;gap:5px 8px;flex-wrap:wrap}
-#mi-tarjetas .price-line strong{font-size:28px;letter-spacing:-.6px;color:#08786f;font-weight:800;font-variant-numeric:tabular-nums}
-#mi-tarjetas .price-line span{font-size:13px;color:#526b6b}
+#mi-tarjetas .price-line strong{font-size:28px;letter-spacing:-.6px;color:#075c57;font-weight:800;font-variant-numeric:tabular-nums}
+#mi-tarjetas .price-line span{font-size:13px;color:#486765}
 #mi-tarjetas .tour .sal-card{color:#075c57;font-size:14px;line-height:1.45;margin:0 0 14px;display:block}
-#mi-tarjetas .tour .sal-card small{display:block;color:#526b6b;font-size:13px}
+#mi-tarjetas .tour .sal-card small{display:block;color:#486765;font-size:13px}
 #mi-tarjetas .grid{grid-template-columns:minmax(0,1fr)}
 #mi-tarjetas .tour{min-width:0}
 #mi-tarjetas .tour>figure{width:100%;aspect-ratio:16/9;overflow:hidden;flex:none;position:relative}

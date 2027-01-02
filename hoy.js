@@ -73,7 +73,7 @@
  // La medición de siempre, en el idioma de la página.
  // Lee el nombre de la página al cargar: así cada perfil se cuenta aparte (/hoy-instagram, /hoy-tiktok) y después se deja la dirección real.
  const s=el('script'),real=location.pathname+location.search,vuelve=()=>{try{history.replaceState(null,'',real)}catch{}};
- s.src=(L==='es'?'':'/assets/i18n/'+L)+'/medicion.js?v=5';s.onload=s.onerror=vuelve;
+ s.src=(L==='es'?'':'/assets/i18n/'+L)+'/medicion.js?v=7';s.onload=s.onerror=vuelve;
  try{history.replaceState(null,'','/hoy-'+red+location.search)}catch{}
  document.body.append(s);setTimeout(vuelve,4000);
 })();

@@ -124,7 +124,7 @@ def pagina(slug,p):
  dias='De martes a sábado' if night else 'Todos los días';dur='Duración: 3.5 horas de actividad' if night else 'Duración: 3 o 4 horas de navegación' if mar else 'Duración: Full Access desde 6.5 horas' if full else 'Duración: desde 3.5 horas; combos desde 4.5 horas'
  b=s[s.index('<body>'):s.index('<main')]+'<main class="page">'
  w,h=S[cover]
- b+=f'<figure style="margin:0;background:#edf5f2;border-radius:20px;overflow:hidden"><img src="assets/parque/{cover}.webp" alt="{e(FOTO[cover][0])}" width="{w}" height="{h}" loading="eager" decoding="async" style="width:100%;height:auto;display:block" fetchpriority="high"></figure><h1 style="font-size:clamp(32px,6vw,52px)">{p["h1"]}</h1><p>{p["intro"]}</p>'
+ b+=f'<figure style="margin:0;background:#f1f7f5;border-radius:20px;overflow:hidden"><img src="assets/parque/{cover}.webp" alt="{e(FOTO[cover][0])}" width="{w}" height="{h}" loading="eager" decoding="async" style="width:100%;height:auto;display:block" fetchpriority="high"></figure><h1 style="font-size:clamp(32px,6vw,52px)">{p["h1"]}</h1><p>{p["intro"]}</p>'
  b+='<nav class="buggy-nav" aria-label="Navegación de la excursión"><a class="buggy-jump" href="#precios">Ver precios y reservar</a><a class="buggy-jump secondary" href="#itinerario">Ver itinerario</a></nav>'
  b+='<section aria-labelledby="jet-gallery-title"><h2 id="jet-gallery-title">Galería de la experiencia</h2><p class="tour-gallery-hint">Desliza para ver más fotografías.</p><div class="jet-grid" tabindex="0" aria-label="Galería horizontal">'+''.join(map(fig,fotos))+'</div></section>'
  if full:b+=todo(full=True)

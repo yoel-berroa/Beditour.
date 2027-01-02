@@ -34,7 +34,7 @@
  const box = document.createElement('div');
  box.id = id;
  box.setAttribute('role', 'status');
- box.style.cssText = 'grid-column:1/-1;background:#fff6e0;border:1px solid #ecd18b;border-radius:14px;padding:12px 14px;font-size:15px;font-weight:400;line-height:1.5;color:#143b40';
+ box.style.cssText = 'grid-column:1/-1;background:#fff3e3;border:1px solid #f0cf9f;border-radius:14px;padding:12px 14px;font-size:15px;font-weight:400;line-height:1.5;color:#0d2b2f';
  box.hidden = true;
  const a = document.createElement('a');
  a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = text[2];

@@ -3,9 +3,9 @@
 .bt-panel .bt-payment label{align-items:flex-start;gap:11px;padding:14px}
 .bt-panel .bt-payment label input{margin-top:2px}
 .bt-panel .bt-payment small{font-size:14px;font-weight:400}
-:is(#bt-paypal-option,#bt-card-option) strong{color:#143b40;font:700 16px/1.35 system-ui}
+:is(#bt-paypal-option,#bt-card-option) strong{color:#0d2b2f;font:700 16px/1.35 system-ui}
 :is(#bt-paypal-option,#bt-card-option) small{font-size:14px;line-height:1.45}
-:is(#bt-paypal-option,#bt-card-option):has(:checked){border-color:#08786f;background:#edf8f4}
+:is(#bt-paypal-option,#bt-card-option):has(:checked){border-color:#075c57;background:#e4f2ed}
 #bt-payment-state{color:#486764;font:400 14px/1.4 system-ui;margin:6px 0}
 #bt-payment-retry,#bt-copy-track,#bt-track{border:1px solid #a7ccc3;padding:11px 14px;text-align:center;background:white;color:#075c57;border-radius:12px;font:650 15px/1.4 system-ui;cursor:pointer}
 #bt-track{display:block;text-decoration:none;color:white;background:#075c57}

@@ -139,3 +139,10 @@ beditours.com/hoy enseña primero la excursión del día (la que más piezas lle
 
 ## 2027-01-01 — Formulario de reserva por pasos (propietario)
 Cada cosa en su paso: cuántos van, hotel, día, turno (si hay), datos y pago. La figurita de cada paso es lo que se llena en él; el vehículo y el destino son de la excursión. Siempre se toca «Continuar». El calendario se ve completo. Encima del total, un contador con personas, unidades y capacidad máxima, y el taxi cuando se añade. Nada se repite entre pasos y las informaciones largas van plegadas.
+
+## 2027-01-02 — Colores (propietario)
+- Coral `#ff6b57`: reservar y avanzar en la reserva. No se usa para adornos ni para reproducir videos.
+- Verde `#075c57`: marca, enlaces y demás botones. Turquesa `#128a99`: señalar (zona, foto elegida). Arena `#fff3e3` con borde `#f0cf9f` y texto oscuro: avisos importantes y reseñas. Errores: `#8f2b10` sobre `#fdeae5`.
+- Fondos claros: solo `#e4f2ed`, `#f1f7f5` y `#f6faf9`. Textos: `#0d2b2f` y `#486765`. No añadir tonos parecidos.
+- «Beditours» siempre en verde con el icono de Bedi al lado.
+- Redes y videos: el cierre siempre en coral y verde de la marca; lo demás de los videos no cambia. Los explicativos de YouTube ya aprobados se quedan como están.

@@ -15,7 +15,7 @@
   if(mark==='1'||mark==='0'){
    const note=document.createElement('p');note.id='bt-no-contar';note.setAttribute('role','status');
    note.textContent=own?'✅ Este dispositivo ya no se cuenta en las estadísticas.':'Este dispositivo vuelve a contarse en las estadísticas.';
-   note.style.cssText='position:sticky;top:0;z-index:9999;margin:0;padding:14px;text-align:center;font:700 16px system-ui;background:#087567;color:#fff';
+   note.style.cssText='position:sticky;top:0;z-index:9999;margin:0;padding:14px;text-align:center;font:700 16px system-ui;background:#075c57;color:#fff';
    document.body.prepend(note);setTimeout(()=>note.remove(),5000);
   }
   if(own){
@@ -182,7 +182,7 @@
  }
  const ctaEl=document.getElementById('guia-cta'),originalCTA=ctaEl?.textContent;
  const box=document.createElement('div'),notice=document.createElement('p'),options=document.createElement('div');
- box.style.cssText='font:14px/1.45 system-ui;max-width:760px;margin:14px auto;padding:12px;color:#143b40;background:#f2faf7;border-radius:12px;text-align:center';
+ box.style.cssText='font:14px/1.45 system-ui;max-width:760px;margin:14px auto;padding:12px;color:#0d2b2f;background:#f2faf7;border-radius:12px;text-align:center';
  const button=(text,cb)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=cb;
   b.style.cssText='display:inline-block;width:auto;min-height:40px;font:600 14px system-ui;padding:8px 14px;margin:4px;border-radius:10px;color:#075c57;background:white;border:1px solid #bfd5d0;cursor:pointer';options.append(b)};
  function render(){
@@ -212,7 +212,7 @@
  function ask(yes,no){
   const card=document.createElement('section'),text=document.createElement('p'),row=document.createElement('div');
   card.id='bt-aviso';card.setAttribute('aria-label',"Aviso de medição");
-  card.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:29;box-sizing:border-box;max-width:420px;padding:12px 14px;font:14px/1.4 system-ui;color:#143b40;background:white;border:1px solid #bfd5d0;border-radius:14px;box-shadow:0 4px 18px #032f3133';
+  card.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:29;box-sizing:border-box;max-width:420px;padding:12px 14px;font:14px/1.4 system-ui;color:#0d2b2f;background:white;border:1px solid #bfd5d0;border-radius:14px;box-shadow:0 4px 18px #032f3133';
   text.style.margin='0 0 8px';row.style.cssText='display:flex;gap:8px';
   text.textContent="Podemos guardar uma marca anônima de um dia neste dispositivo para não contar você duas vezes? Isso nos ajuda a melhorar o site. Ela não guarda seu nome nem seus dados.";
   for(const [label,act] of [["Aceitar",yes],["Não, obrigado",no]]){

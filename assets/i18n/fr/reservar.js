@@ -175,7 +175,7 @@
       // Freno contra reservas falsas: entran demasiadas de golpe y hay que comprobar que es una persona.
       if(saved?.code==='HUMAN'){
         note.textContent='';let human;
-        try{human=await(await import('/humano.js?v=1')).humano(note)}catch{return}
+        try{human=await(await import('/humano.js?v=2')).humano(note)}catch{return}
         note.textContent="Ne fermez pas et ne rechargez pas cette page.";
         response=await send(human);saved=await response.json().catch(()=>null);
       }
@@ -233,5 +233,5 @@
   start.hidden=false;update();
   // Prueba del propietario: enseña la casilla del freno y dice si funciona, sin reservar nada.
   if(location.hash==='#probar-freno'){const h=document.querySelector('h1'),p=document.createElement('p');h.after(p);
-   import('/humano.js?v=1').then(m=>m.humano(p)).then(human=>fetch(api,{method:'POST',headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},body:JSON.stringify({human_check:true,human})})).then(r=>r.json()).then(r=>{p.textContent=r.ok?'✅ La casilla funciona.':'❌ La casilla no funcionó.'}).catch(()=>{p.textContent='❌ La casilla no funcionó.'})}
+   import('/humano.js?v=2').then(m=>m.humano(p)).then(human=>fetch(api,{method:'POST',headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},body:JSON.stringify({human_check:true,human})})).then(r=>r.json()).then(r=>{p.textContent=r.ok?'✅ La casilla funciona.':'❌ La casilla no funcionó.'}).catch(()=>{p.textContent='❌ La casilla no funcionó.'})}
 })();

@@ -37,7 +37,7 @@
  let away=false;
  const outside=document.createElement('div'),why=document.createElement('strong'),hours=document.createElement('p'),solo=document.createElement('button'),back=document.createElement('button');
  outside.className='bf-note';outside.id='df-outside';outside.hidden=true;outside.setAttribute('role','status');
- why.textContent=F[1];why.style.color='#8a2f22';hours.style.cssText='white-space:pre-line;margin:8px 0 0;font-weight:600';
+ why.textContent=F[1];hours.style.cssText='white-space:pre-line;margin:8px 0 0;font-weight:600';
  solo.type=back.type='button';solo.textContent=F[8];solo.className='bt-hotel-solo';solo.style.cssText='display:block;width:100%;min-height:48px;margin:10px 0 0;padding:10px 14px;border:0;border-radius:12px;background:#075c57;color:#fff;font:inherit;font-weight:700;text-align:center;cursor:pointer';
  back.textContent=F[6];back.className='bt-hotel-back';back.style.cssText='display:block;min-height:44px;margin:4px 0 0;padding:0;border:0;background:none;box-shadow:none;color:#075c57;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer';outside.append(why,hours,solo,back);$('df-hotel').append(outside);
  back.onclick=()=>{away=false;hotel.value='';showHotel();hotel.focus()};
@@ -249,7 +249,7 @@
     // Freno contra reservas falsas: hay que comprobar que es una persona.
     if(err.message!=='HUMAN')throw err;
     $('error').textContent='';let human;
-    try{human=await(await import('/humano.js?v=1')).humano($('error'))}catch{$('fields').disabled=false;return}
+    try{human=await(await import('/humano.js?v=2')).humano($('error'))}catch{$('fields').disabled=false;return}
     result=await send(human);
    }
    if(!tokenRE.test(result.tracking)||!result.reference)throw Error();

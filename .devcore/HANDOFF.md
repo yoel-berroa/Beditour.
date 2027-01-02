@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2027-01-02T07:09:00-04:00
+- Fecha: 2027-01-02T10:50:54-04:00
 - Rama: main
-- Último commit base verificado: `d7a7e13c55ed619f77313490906585794260e436` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Guía del día publicada desde la cola: Cenotes en Punta Cana: dónde bañarte y cómo visitarlos (/guia-cenotes-en-punta-cana). Búsqueda elegida: cenotes punta cana. Quedan 1 preparadas.
+- Último commit base verificado: `9e897528ee1f5a32959cdbf5f9ec05295e9633eb` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Paleta de la página ordenada, aprobada por el propietario y directa en la oficial: coral solo para reservar, avisos y reseñas en arena, marca en un verde con Bedi en todas las páginas, selector de zona turquesa y unos 20 tonos repetidos menos. Redes: el cierre de fotos, carrusel y videos nuevos va en coral y verde.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/GUIAS_SEMANA.md, de/guias.html, en/guias.html, fr/guias.html, guias.html, it/guias.html, pt/guias.html, scripts/guias/cola/guia-cenotes-en-punta-cana.html, scripts/guias/cola/guia-cenotes-en-punta-cana.json, scripts/guias/precios.json, scripts/i18n/publicaciones.json, scripts/i18n/translations.json, scripts/video/guias.json, sitemap.xml, … y 6 más
-- Avances anteriores: YouTube: un video que ya está en el canal se puede pasar a público sin volver a subirlo (tests/youtube.mjs). | Ocho videos explicativos en inglés en YouTube y en sus páginas: Catalina (Bayahíbe y Santo Domingo), Samaná desde Bayahíbe, jet ski, lancha, barco, catamarán y… | Redes, segunda vuelta (19-ene a 5-feb): preguntas nuevas de las 18 excursiones en historias, carrusel y video, pedido del propietario. Samaná y barco privado v…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/DECISIONS.md, assets/i18n/de/delfines.js, assets/i18n/de/medicion.js, assets/i18n/de/reservar.js, assets/i18n/en/delfines.js, assets/i18n/en/medicion.js, assets/i18n/en/reservar.js, assets/i18n/fr/delfines.js, assets/i18n/fr/medicion.js, assets/i18n/fr/reservar.js, assets/i18n/it/delfines.js, assets/i18n/it/medicion.js, assets/i18n/it/reservar.js, assets/i18n/pt/delfines.js, … y 554 más
+- Avances anteriores: Guía del día publicada desde la cola: Cenotes en Punta Cana: dónde bañarte y cómo visitarlos (/guia-cenotes-en-punta-cana). Búsqueda elegida: cenotes punta can… | YouTube: un video que ya está en el canal se puede pasar a público sin volver a subirlo (tests/youtube.mjs). | Ocho videos explicativos en inglés en YouTube y en sus páginas: Catalina (Bayahíbe y Santo Domingo), Samaná desde Bayahíbe, jet ski, lancha, barco, catamarán y…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
