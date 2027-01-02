@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-02 · YouTube: un video que ya está en el canal se puede pasar a público sin volver a subirlo (tests/youtube.mjs).
+
 - 2027-01-02 · Ocho videos explicativos en inglés en YouTube y en sus páginas: Catalina (Bayahíbe y Santo Domingo), Samaná desde Bayahíbe, jet ski, lancha, barco, catamarán y Delfines Explorer.
 
 - 2027-01-02 · Redes, segunda vuelta (19-ene a 5-feb): preguntas nuevas de las 18 excursiones en historias, carrusel y video, pedido del propietario. Samaná y barco privado vuelven a tener video (se descartaban por «bufé» y «40 %»; hay prueba). Falta escribir la tercera vuelta antes del 31-ene.

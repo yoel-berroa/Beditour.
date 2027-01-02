@@ -72,6 +72,13 @@ async function portada(v:any,id:string,auth:{Authorization:string}){
  const r=await fetch(API+"upload/youtube/v3/thumbnails/set?uploadType=media&videoId="+id,{method:"POST",headers:{...auth,"Content-Type":"image/jpeg"},body:await i.arrayBuffer(),signal:espera(20000)});
  return r.ok?"ok":"error "+r.status+" "+await motivo(r);
 }
+// Un video que ya está en el canal nunca se vuelve a subir: solo se le cambia quién puede verlo.
+async function visibilidad(v:any,auth:{Authorization:string}){
+ const r=await fetch(API+"youtube/v3/videos?part=status",{method:"PUT",headers:{...auth,"Content-Type":"application/json; charset=UTF-8"},body:JSON.stringify({id:v.youtube_id,status:{privacyStatus:v.visibilidad,selfDeclaredMadeForKids:false,embeddable:true}}),signal:espera(15000)});
+ if(!r.ok)throw new Fallo("visibilidad",r.status,await motivo(r));
+ const ve=(await r.json().catch(()=>({})))?.status?.privacyStatus;if(ve!==v.visibilidad)throw new Fallo("visibilidad",200,/^[a-z]{1,20}$/.test(ve||"")?ve:"");
+ return ve as string;
+}
 export async function publicar(ticket:string){
  let c:any;try{c=await rpc({op:"claim",ticket})}catch{return}
  if(c.ok!==true)return;
@@ -81,6 +88,7 @@ export async function publicar(ticket:string){
   const t=await pedirToken({refresh_token:c.token||"",grant_type:"refresh_token"}),j=await t.json().catch(()=>({}));
   if(!t.ok||!j.access_token)throw new Fallo("permiso",t.status,/^[a-z_]{1,40}$/.test(j.error)?j.error:"");
   const auth={Authorization:"Bearer "+j.access_token};
+  if(c.video.youtube_id){await fin("subido",{visibilidad:await visibilidad(c.video,auth)});return}
   id=await subir(c.video,auth);
   const extra=async(f:()=>Promise<string>)=>{try{return await f()}catch{return "sin respuesta"}};
   await fin("subido",{subtitulos:await extra(()=>subtitulos(c.video,id,auth)),portada:await extra(()=>portada(c.video,id,auth))},id);

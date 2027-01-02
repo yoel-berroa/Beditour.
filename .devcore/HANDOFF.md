@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2027-01-02T01:54:43-04:00
+- Fecha: 2027-01-02T02:00:15-04:00
 - Rama: main
-- Último commit base verificado: `ef9d7726cf98419b8a0cfe296d8ae270b0c0bdbe` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Ocho videos explicativos en inglés en YouTube y en sus páginas: Catalina (Bayahíbe y Santo Domingo), Samaná desde Bayahíbe, jet ski, lancha, barco, catamarán y Delfines Explorer.
+- Último commit base verificado: `f86a95d8cd461f88eb645a7606d29bc9b8467392` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: YouTube: un video que ya está en el canal se puede pasar a público sin volver a subirlo (tests/youtube.mjs).
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .devcore/HANDOFF.md, .devcore/METRICS.json, .devcore/PROJECT_STATE.json, .devcore/START_HERE.md, en/barco-privado.html, en/catamaran-privado-punta-cana.html, en/delfines-explorer-punta-cana.html, en/isla-catalina-desde-bayahibe.html, en/isla-catalina-desde-santo-domingo.html, en/jet-ski-punta-cana.html, en/lancha-privada.html, en/samana-desde-bayahibe.html, scripts/i18n/build.py, scripts/i18n/videos.json, … y 9 más
-- Avances anteriores: Redes, segunda vuelta (19-ene a 5-feb): preguntas nuevas de las 18 excursiones en historias, carrusel y video, pedido del propietario. Samaná y barco privado v… | Reserva revisada en doce tamaños de pantalla (tests/solapes-reserva.py): unidades de buggy y jet ski más claras, cabecera y total en una línea con el teléfono… | Pasa a la oficial, aprobado por el propietario: formulario de reserva nuevo (un paso por cosa con su figurita, vehículo y destino de cada excursión, calendario…
+- Archivos modificados: .devcore/CHANGELOG.md, scripts/video/explicativos/LEEME.md, supabase/functions/youtube/index.ts, tests/youtube.mjs
+- Avances anteriores: Ocho videos explicativos en inglés en YouTube y en sus páginas: Catalina (Bayahíbe y Santo Domingo), Samaná desde Bayahíbe, jet ski, lancha, barco, catamarán y… | Redes, segunda vuelta (19-ene a 5-feb): preguntas nuevas de las 18 excursiones en historias, carrusel y video, pedido del propietario. Samaná y barco privado v… | Reserva revisada en doce tamaños de pantalla (tests/solapes-reserva.py): unidades de buggy y jet ski más claras, cabecera y total en una línea con el teléfono…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
