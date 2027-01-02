@@ -19577,6 +19577,384 @@
       "pt": "Hotel de busca",
       "it": "Hotel di prelievo",
       "de": "Abholhotel"
+    },
+    "Cenotes en Punta Cana: dónde bañarte y cómo visitarlos": {
+      "en": "Cenotes in Punta Cana: where to swim and how to visit",
+      "fr": "Cénotes à Punta Cana : où se baigner et comment les visiter",
+      "pt": "Cenotes em Punta Cana: onde tomar banho e como visitar",
+      "it": "Cenote a Punta Cana: dove fare il bagno e come visitarli",
+      "de": "Cenoten in Punta Cana: wo du baden kannst und wie du hinkommst"
+    },
+    "Cenote Taíno, Blue Lagoon, Hoyo Azul y Ojos Indígenas: cómo es cada uno, cómo se visita y cuál encaja con tu día.": {
+      "en": "Taíno cenote, Blue Lagoon, Hoyo Azul and Indigenous Eyes: what each one is like, how to visit and which fits your day.",
+      "fr": "Cénote Taíno, Blue Lagoon, Hoyo Azul et Ojos Indígenas : à quoi ressemble chacun, comment le visiter et lequel choisir.",
+      "pt": "Cenote Taíno, Blue Lagoon, Hoyo Azul e Ojos Indígenas: como é cada um, como visitar e qual combina com o seu dia.",
+      "it": "Cenote Taíno, Blue Lagoon, Hoyo Azul e Ojos Indígenas: com’è ciascuno, come si visita e quale si adatta alla tua giornata.",
+      "de": "Cenote Taíno, Blue Lagoon, Hoyo Azul und Ojos Indígenas: wie sie sind, wie du sie besuchst und welche zu deinem Tag passt."
+    },
+    "Cenotes en Punta Cana: dónde bañarte | Beditours": {
+      "en": "Cenotes in Punta Cana: where to swim | Beditours",
+      "fr": "Cénotes à Punta Cana : où se baigner | Beditours",
+      "pt": "Cenotes em Punta Cana: onde ir | Beditours",
+      "it": "Cenote a Punta Cana: dove andare | Beditours",
+      "de": "Cenoten in Punta Cana: wo baden? | Beditours"
+    },
+    "Con el buggy a Playa Macao te bañas en el Cenote Taíno, que está dentro de una cueva.": {
+      "en": "On the buggy tour to Macao Beach you swim in the Taíno cenote, which is inside a cave.",
+      "fr": "Avec le buggy vers la plage de Macao, vous vous baignez dans le cénote Taíno, situé dans une grotte.",
+      "pt": "No buggy à Praia de Macao você toma banho no Cenote Taíno, que fica dentro de uma caverna.",
+      "it": "Con il buggy alla spiaggia di Macao fai il bagno nel Cenote Taíno, che si trova in una grotta.",
+      "de": "Bei der Buggytour zum Macao-Strand badest du in der Cenote Taíno, die in einer Höhle liegt."
+    },
+    "Con cualquier actividad de día de Bávaro Adventure Park entras al Blue Lagoon, un cenote abierto al cielo.": {
+      "en": "Any daytime activity at Bávaro Adventure Park includes Blue Lagoon, an open-air cenote.",
+      "fr": "Toute activité de jour au Bávaro Adventure Park comprend le Blue Lagoon, un cénote à ciel ouvert.",
+      "pt": "Qualquer atividade diurna do Bávaro Adventure Park inclui o Blue Lagoon, um cenote a céu aberto.",
+      "it": "Qualsiasi attività diurna al Bávaro Adventure Park include il Blue Lagoon, un cenote a cielo aperto.",
+      "de": "Jede Tagesaktivität im Bávaro Adventure Park enthält die Blue Lagoon, eine Cenote unter freiem Himmel."
+    },
+    "Hoyo Azul y Ojos Indígenas se visitan por tu cuenta, con entrada propia.": {
+      "en": "Hoyo Azul and Indigenous Eyes are visited on your own, with their own ticket.",
+      "fr": "Hoyo Azul et Ojos Indígenas se visitent par vos moyens, avec leur propre entrée.",
+      "pt": "Hoyo Azul e Ojos Indígenas são visitados por conta própria, com ingresso próprio.",
+      "it": "Hoyo Azul e Ojos Indígenas si visitano per conto proprio, con il loro biglietto.",
+      "de": "Hoyo Azul und Ojos Indígenas besuchst du auf eigene Faust mit eigenem Eintritt."
+    },
+    "Sí hay cenotes en Punta Cana, y en varios te puedes bañar. Un cenote es una poza natural de agua dulce en la roca caliza; aquí los hay dentro de cuevas, a cielo abierto y en medio del bosque. Los más fáciles de sumar a tus vacaciones son dos: el Cenote Taíno, que es parada del buggy, y el Blue Lagoon, dentro de Bávaro Adventure Park.": {
+      "en": "Yes, there are cenotes in Punta Cana, and you can swim in several of them. A cenote is a natural freshwater pool in limestone rock; here you find them inside caves, open to the sky and in the middle of the forest. Two are the easiest to add to your vacation: the Taíno cenote, a stop on the buggy tour, and Blue Lagoon, inside Bávaro Adventure Park.",
+      "fr": "Oui, il y a des cénotes à Punta Cana, et on peut se baigner dans plusieurs d’entre eux. Un cénote est un bassin naturel d’eau douce dans la roche calcaire ; ici, on en trouve dans des grottes, à ciel ouvert et en pleine forêt. Les deux plus faciles à intégrer à vos vacances : le cénote Taíno, étape du buggy, et le Blue Lagoon, dans le Bávaro Adventure Park.",
+      "pt": "Sim, há cenotes em Punta Cana, e em vários dá para tomar banho. Um cenote é um poço natural de água doce na rocha calcária; aqui há cenotes dentro de cavernas, a céu aberto e no meio da mata. Os mais fáceis de encaixar nas férias são dois: o Cenote Taíno, parada do buggy, e o Blue Lagoon, dentro do Bávaro Adventure Park.",
+      "it": "Sì, a Punta Cana ci sono cenote, e in diversi si può fare il bagno. Un cenote è una pozza naturale d’acqua dolce nella roccia calcarea; qui se ne trovano dentro grotte, a cielo aperto e in mezzo al bosco. I più facili da aggiungere alla vacanza sono due: il Cenote Taíno, tappa del buggy, e il Blue Lagoon, dentro il Bávaro Adventure Park.",
+      "de": "Ja, in Punta Cana gibt es Cenoten, und in mehreren darfst du baden. Eine Cenote ist ein natürliches Süßwasserbecken im Kalkstein; hier findest du sie in Höhlen, unter freiem Himmel und mitten im Wald. Zwei lassen sich am leichtesten einbauen: die Cenote Taíno als Stopp der Buggytour und die Blue Lagoon im Bávaro Adventure Park."
+    },
+    "¿Qué cenotes puedes visitar en Punta Cana?": {
+      "en": "Which cenotes can you visit in Punta Cana?",
+      "fr": "Quels cénotes visiter à Punta Cana ?",
+      "pt": "Quais cenotes dá para visitar em Punta Cana?",
+      "it": "Quali cenote si possono visitare a Punta Cana?",
+      "de": "Welche Cenoten kannst du in Punta Cana besuchen?"
+    },
+    "Cuatro cenotes de la zona, comparados": {
+      "en": "Four cenotes in the area, compared",
+      "fr": "Quatre cénotes de la région comparés",
+      "pt": "Quatro cenotes da região, comparados",
+      "it": "Quattro cenote della zona a confronto",
+      "de": "Vier Cenoten der Gegend im Vergleich"
+    },
+    "Cenote": {
+      "en": "Cenote",
+      "fr": "Cénote",
+      "pt": "Cenote",
+      "it": "Cenote",
+      "de": "Cenote"
+    },
+    "Qué más haces ahí": {
+      "en": "What else you do",
+      "fr": "Que faire d’autre",
+      "pt": "O que mais você faz",
+      "it": "Cos’altro fai",
+      "de": "Was es noch gibt"
+    },
+    "Agua cristalina dentro de una cueva": {
+      "en": "Clear water inside a cave",
+      "fr": "Eau cristalline dans une grotte",
+      "pt": "Água cristalina dentro de uma caverna",
+      "it": "Acqua cristallina in una grotta",
+      "de": "Klares Wasser in einer Höhle"
+    },
+    "Parada del buggy a Playa Macao": {
+      "en": "Stop on the Macao Beach buggy tour",
+      "fr": "Étape du buggy vers la plage de Macao",
+      "pt": "Parada do buggy à Praia de Macao",
+      "it": "Tappa del buggy alla spiaggia di Macao",
+      "de": "Stopp der Buggytour zum Macao-Strand"
+    },
+    "Conducir por el barro y bañarte en el mar": {
+      "en": "Drive through the mud and swim in the sea",
+      "fr": "Rouler dans la boue et se baigner en mer",
+      "pt": "Dirigir na lama e tomar banho de mar",
+      "it": "Guidare nel fango e fare il bagno in mare",
+      "de": "Durch den Schlamm fahren und im Meer baden"
+    },
+    "Blue Lagoon": {
+      "en": "Blue Lagoon",
+      "fr": "Blue Lagoon",
+      "pt": "Blue Lagoon",
+      "it": "Blue Lagoon",
+      "de": "Blue Lagoon"
+    },
+    "Grande, turquesa y abierto al cielo": {
+      "en": "Large, turquoise and open to the sky",
+      "fr": "Grand, turquoise et à ciel ouvert",
+      "pt": "Grande, turquesa e a céu aberto",
+      "it": "Grande, turchese e a cielo aperto",
+      "de": "Groß, türkis und unter freiem Himmel"
+    },
+    "Incluido en las actividades de día de Bávaro Adventure Park": {
+      "en": "Included in the daytime activities at Bávaro Adventure Park",
+      "fr": "Compris dans les activités de jour du Bávaro Adventure Park",
+      "pt": "Incluído nas atividades diurnas do Bávaro Adventure Park",
+      "it": "Incluso nelle attività diurne del Bávaro Adventure Park",
+      "de": "In den Tagesaktivitäten des Bávaro Adventure Park enthalten"
+    },
+    "Buggy, zip line, caballo o ríos, y almuerzo": {
+      "en": "Buggy, zip line, horse or rivers, plus lunch",
+      "fr": "Buggy, tyrolienne, cheval ou rivières, et déjeuner",
+      "pt": "Buggy, tirolesa, cavalo ou rios, e almoço",
+      "it": "Buggy, zip line, cavallo o fiumi, e pranzo",
+      "de": "Buggy, Zipline, Reiten oder Flüsse, dazu Mittagessen"
+    },
+    "Hoyo Azul": {
+      "en": "Hoyo Azul",
+      "fr": "Hoyo Azul",
+      "pt": "Hoyo Azul",
+      "it": "Hoyo Azul",
+      "de": "Hoyo Azul"
+    },
+    "Unos 14 metros de profundidad, al pie de un farallón de 75 metros": {
+      "en": "About 14 meters (45 ft) deep, at the foot of a 75-meter (246 ft) cliff",
+      "fr": "Environ 14 mètres de profondeur, au pied d’une falaise de 75 mètres",
+      "pt": "Uns 14 metros de profundidade, ao pé de um paredão de 75 metros",
+      "it": "Circa 14 metri di profondità, ai piedi di una falesia di 75 metri",
+      "de": "Rund 14 Meter tief, am Fuß einer 75 Meter hohen Felswand"
+    },
+    "Por tu cuenta, en Scape Park, Cap Cana": {
+      "en": "On your own, at Scape Park, Cap Cana",
+      "fr": "Par vos moyens, à Scape Park, Cap Cana",
+      "pt": "Por conta própria, no Scape Park, Cap Cana",
+      "it": "Per conto tuo, a Scape Park, Cap Cana",
+      "de": "Auf eigene Faust, im Scape Park, Cap Cana"
+    },
+    "Caminar por un puente colgante y un sendero": {
+      "en": "Walk a suspension bridge and a trail",
+      "fr": "Marcher sur un pont suspendu et un sentier",
+      "pt": "Caminhar por uma ponte suspensa e uma trilha",
+      "it": "Camminare su un ponte sospeso e un sentiero",
+      "de": "Über eine Hängebrücke und einen Pfad gehen"
+    },
+    "Ojos Indígenas": {
+      "en": "Indigenous Eyes",
+      "fr": "Ojos Indígenas",
+      "pt": "Ojos Indígenas",
+      "it": "Ojos Indígenas",
+      "de": "Ojos Indígenas"
+    },
+    "Doce lagunas de agua dulce entre el bosque": {
+      "en": "Twelve freshwater lagoons in the forest",
+      "fr": "Douze lagunes d’eau douce en forêt",
+      "pt": "Doze lagoas de água doce na mata",
+      "it": "Dodici lagune d’acqua dolce nel bosco",
+      "de": "Zwölf Süßwasserlagunen im Wald"
+    },
+    "Por tu cuenta, en Puntacana Resort": {
+      "en": "On your own, at Puntacana Resort",
+      "fr": "Par vos moyens, au Puntacana Resort",
+      "pt": "Por conta própria, no Puntacana Resort",
+      "it": "Per conto tuo, al Puntacana Resort",
+      "de": "Auf eigene Faust, im Puntacana Resort"
+    },
+    "Senderos con sombra y aves": {
+      "en": "Shaded trails and birds",
+      "fr": "Sentiers ombragés et oiseaux",
+      "pt": "Trilhas com sombra e aves",
+      "it": "Sentieri ombreggiati e uccelli",
+      "de": "Schattige Wege und Vögel"
+    },
+    "Los datos de Hoyo Azul y de Ojos Indígenas son del portal oficial de Turismo:": {
+      "en": "The facts on Hoyo Azul and Indigenous Eyes come from the official tourism website:",
+      "fr": "Les données sur Hoyo Azul et Ojos Indígenas viennent du site officiel du tourisme :",
+      "pt": "Os dados de Hoyo Azul e Ojos Indígenas são do portal oficial de Turismo:",
+      "it": "I dati su Hoyo Azul e Ojos Indígenas vengono dal portale ufficiale del turismo:",
+      "de": "Die Angaben zu Hoyo Azul und Ojos Indígenas stammen vom offiziellen Tourismusportal:"
+    },
+    "parque Ojos Indígenas": {
+      "en": "Indigenous Eyes park",
+      "fr": "parc Ojos Indígenas",
+      "pt": "parque Ojos Indígenas",
+      "it": "parco Ojos Indígenas",
+      "de": "Park Ojos Indígenas"
+    },
+    ". Consulta horarios y entradas con cada parque, porque esas dos visitas no las organizamos nosotros.": {
+      "en": ". Check opening hours and tickets with each park, because we do not organize those two visits.",
+      "fr": ". Vérifiez horaires et billets auprès de chaque parc, car nous n’organisons pas ces deux visites.",
+      "pt": ". Consulte horários e ingressos com cada parque, porque essas duas visitas não são organizadas por nós.",
+      "it": ". Verifica orari e biglietti con ciascun parco, perché queste due visite non le organizziamo noi.",
+      "de": ". Öffnungszeiten und Tickets klärst du mit dem jeweiligen Park, denn diese beiden Besuche organisieren wir nicht."
+    },
+    "¿Cenote Taíno o Blue Lagoon?": {
+      "en": "Taíno cenote or Blue Lagoon?",
+      "fr": "Cénote Taíno ou Blue Lagoon ?",
+      "pt": "Cenote Taíno ou Blue Lagoon?",
+      "it": "Cenote Taíno o Blue Lagoon?",
+      "de": "Cenote Taíno oder Blue Lagoon?"
+    },
+    "Cenote Taíno, si te atrae la idea de bañarte en una cueva y quieres ver también el mar. Vas en buggy o en ATV, desde US$55 por vehículo de dos personas.": {
+      "en": "Taíno cenote, if you like the idea of swimming in a cave and want to see the sea too. You go by buggy or ATV, from US$55 per two-person vehicle.",
+      "fr": "Cénote Taíno, si l’idée de nager dans une grotte vous plaît et que vous voulez aussi voir la mer. On y va en buggy ou en quad, à partir de 55 US$ par véhicule de deux personnes.",
+      "pt": "Cenote Taíno, se você gosta da ideia de tomar banho em uma caverna e também quer ver o mar. Vai-se de buggy ou quadriciclo, a partir de US$55 por veículo de duas pessoas.",
+      "it": "Cenote Taíno, se ti attira l’idea di fare il bagno in una grotta e vuoi vedere anche il mare. Si va in buggy o in quad, da US$55 per veicolo da due persone.",
+      "de": "Cenote Taíno, wenn dich das Baden in einer Höhle reizt und du auch das Meer sehen willst. Du fährst mit Buggy oder ATV, ab 55 US$ pro Fahrzeug für zwei."
+    },
+    "Blue Lagoon, si prefieres luz natural y más espacio para nadar, con almuerzo incluido. Con el Buggy VIP cuesta US$99 por persona.": {
+      "en": "Blue Lagoon, if you prefer daylight and more room to swim, with lunch included. With Buggy VIP it costs US$99 per person.",
+      "fr": "Blue Lagoon, si vous préférez la lumière du jour et plus d’espace pour nager, déjeuner compris. Avec le Buggy VIP, comptez 99 US$ par personne.",
+      "pt": "Blue Lagoon, se você prefere luz natural e mais espaço para nadar, com almoço incluído. Com o Buggy VIP custa US$99 por pessoa.",
+      "it": "Blue Lagoon, se preferisci la luce naturale e più spazio per nuotare, pranzo incluso. Con il Buggy VIP costa US$99 a persona.",
+      "de": "Blue Lagoon, wenn du Tageslicht und mehr Platz zum Schwimmen willst, Mittagessen inklusive. Mit Buggy VIP kostet es 99 US$ pro Person."
+    },
+    "Si nadie quiere conducir, al Blue Lagoon también se va con la zip line, el paseo a caballo o el Sacred River.": {
+      "en": "If nobody wants to drive, you also get to Blue Lagoon with the zip line, horseback riding or Sacred River.",
+      "fr": "Si personne ne veut conduire, on accède aussi au Blue Lagoon avec la tyrolienne, la balade à cheval ou le Sacred River.",
+      "pt": "Se ninguém quer dirigir, também dá para ir ao Blue Lagoon com a tirolesa, o passeio a cavalo ou o Sacred River.",
+      "it": "Se nessuno vuole guidare, al Blue Lagoon si va anche con la zip line, la passeggiata a cavallo o il Sacred River.",
+      "de": "Will niemand fahren, kommst du auch mit Zipline, Ausritt oder Sacred River zur Blue Lagoon."
+    },
+    "Baño en el Cenote Taíno, dentro de una cueva": {
+      "en": "Swimming in the Taíno cenote, inside a cave",
+      "fr": "Baignade dans le cénote Taíno, au cœur d’une grotte",
+      "pt": "Banho no Cenote Taíno, dentro de uma caverna",
+      "it": "Bagno nel Cenote Taíno, dentro una grotta",
+      "de": "Baden in der Cenote Taíno in einer Höhle"
+    },
+    "¿En cuántas lagunas de Ojos Indígenas te puedes bañar?": {
+      "en": "How many Indigenous Eyes lagoons can you swim in?",
+      "fr": "Dans combien de lagunes d’Ojos Indígenas peut-on se baigner ?",
+      "pt": "Em quantas lagoas de Ojos Indígenas dá para tomar banho?",
+      "it": "In quante lagune di Ojos Indígenas si può fare il bagno?",
+      "de": "In wie vielen Lagunen von Ojos Indígenas darf man baden?"
+    },
+    "En cuatro, según la": {
+      "en": "Four, according to the",
+      "fr": "Quatre, selon la",
+      "pt": "Em quatro, segundo a",
+      "it": "In quattro, secondo la",
+      "de": "In vier, laut der"
+    },
+    "Fundación Puntacana": {
+      "en": "Puntacana Foundation",
+      "fr": "Fondation Puntacana",
+      "pt": "Fundação Puntacana",
+      "it": "Fondazione Puntacana",
+      "de": "Stiftung Puntacana"
+    },
+    ", que cuida la reserva. Por eso no es solo un sitio para nadar: es una reserva de 1,500 acres para caminar despacio y mirar aves. Si lo que quieres es un baño largo, te encajan mejor los otros tres.": {
+      "en": ", which looks after the reserve. So it is not only a place to swim: it is a 1,500-acre reserve for slow walks and birdwatching. If you want a long swim, the other three suit you better.",
+      "fr": ", qui veille sur la réserve. Ce n’est donc pas qu’un lieu de baignade : c’est une réserve d’environ 600 hectares où marcher tranquillement et observer les oiseaux. Pour une longue baignade, préférez les trois autres.",
+      "pt": ", que cuida da reserva. Por isso não é só um lugar para nadar: é uma reserva de uns 600 hectares para caminhar com calma e observar aves. Se você quer um banho demorado, os outros três combinam mais.",
+      "it": ", che cura la riserva. Quindi non è solo un posto per nuotare: è una riserva di circa 600 ettari per camminare con calma e osservare gli uccelli. Se vuoi un bagno lungo, sono più adatti gli altri tre.",
+      "de": ", die das Reservat betreut. Es ist also nicht nur ein Badeplatz, sondern ein rund 600 Hektar großes Reservat für ruhige Spaziergänge und Vogelbeobachtung. Für ein ausgiebiges Bad passen die anderen drei besser."
+    },
+    "¿Qué llevar a un cenote?": {
+      "en": "What should you bring to a cenote?",
+      "fr": "Que prendre pour un cénote ?",
+      "pt": "O que levar a um cenote?",
+      "it": "Cosa portare in un cenote?",
+      "de": "Was nimmst du zu einer Cenote mit?"
+    },
+    "El traje de baño ya puesto debajo de la ropa.": {
+      "en": "Your swimsuit, already on under your clothes.",
+      "fr": "Votre maillot, déjà enfilé sous vos vêtements.",
+      "pt": "A roupa de banho já vestida por baixo.",
+      "it": "Il costume già indossato sotto i vestiti.",
+      "de": "Die Badesachen schon unter der Kleidung."
+    },
+    "Calzado cerrado que se pueda mojar: cerca del agua la roca resbala.": {
+      "en": "Closed shoes that can get wet: the rock near the water is slippery.",
+      "fr": "Des chaussures fermées qui peuvent être mouillées : près de l’eau, la roche glisse.",
+      "pt": "Calçado fechado que possa molhar: perto da água a rocha escorrega.",
+      "it": "Scarpe chiuse che si possano bagnare: vicino all’acqua la roccia è scivolosa.",
+      "de": "Geschlossene Schuhe, die nass werden dürfen: Am Wasser ist der Fels rutschig."
+    },
+    "Toalla y una muda seca para la vuelta.": {
+      "en": "A towel and dry clothes for the way back.",
+      "fr": "Une serviette et des vêtements secs pour le retour.",
+      "pt": "Toalha e uma muda seca para a volta.",
+      "it": "Un asciugamano e un cambio asciutto per il ritorno.",
+      "de": "Ein Handtuch und trockene Kleidung für die Rückfahrt."
+    },
+    "El protector solar, mejor después del baño: así no lo dejas en el agua.": {
+      "en": "Sunscreen, preferably after your swim, so you do not leave it in the water.",
+      "fr": "La crème solaire, plutôt après la baignade : vous n’en laisserez pas dans l’eau.",
+      "pt": "O protetor solar, de preferência depois do banho: assim ele não fica na água.",
+      "it": "La crema solare, meglio dopo il bagno: così non la lasci nell’acqua.",
+      "de": "Sonnencreme besser erst nach dem Bad: So bleibt sie nicht im Wasser."
+    },
+    "Si viajas con niños, mira antes": {
+      "en": "If you travel with children, first check",
+      "fr": "Avec des enfants, voyez d’abord",
+      "pt": "Se viaja com crianças, veja antes",
+      "it": "Se viaggi con bambini, guarda prima",
+      "de": "Mit Kindern sieh zuerst nach,"
+    },
+    "qué excursión va mejor según la edad": {
+      "en": "which tour suits each age",
+      "fr": "quelle excursion selon l’âge",
+      "pt": "qual passeio combina com cada idade",
+      "it": "quale escursione in base all’età",
+      "de": "welcher Ausflug zu welchem Alter passt"
+    },
+    "; para repartir los días,": {
+      "en": "; to spread out your days,",
+      "fr": "; pour répartir vos journées,",
+      "pt": "; para dividir os dias,",
+      "it": "; per distribuire i giorni,",
+      "de": "; für die Tagesplanung hilft,"
+    },
+    "Ver el buggy con Cenote Taíno": {
+      "en": "See the buggy tour with the Taíno cenote",
+      "fr": "Voir le buggy avec le cénote Taíno",
+      "pt": "Ver o buggy com Cenote Taíno",
+      "it": "Vedi il buggy con il Cenote Taíno",
+      "de": "Buggy mit Cenote Taíno ansehen"
+    },
+    "Ver Buggy VIP con Blue Lagoon": {
+      "en": "See Buggy VIP with Blue Lagoon",
+      "fr": "Voir Buggy VIP avec Blue Lagoon",
+      "pt": "Ver Buggy VIP com Blue Lagoon",
+      "it": "Vedi Buggy VIP con Blue Lagoon",
+      "de": "Buggy VIP mit Blue Lagoon ansehen"
+    },
+    "¿Cuál es el cenote más bonito de Punta Cana?": {
+      "en": "Which is the prettiest cenote in Punta Cana?",
+      "fr": "Quel est le plus beau cénote de Punta Cana ?",
+      "pt": "Qual é o cenote mais bonito de Punta Cana?",
+      "it": "Qual è il cenote più bello di Punta Cana?",
+      "de": "Welche Cenote in Punta Cana ist die schönste?"
+    },
+    "Depende de lo que busques: el Taíno por la cueva, Hoyo Azul por el farallón, Blue Lagoon por lo amplio y Ojos Indígenas por el bosque.": {
+      "en": "It depends on what you are after: Taíno for the cave, Hoyo Azul for the cliff, Blue Lagoon for its size and Indigenous Eyes for the forest.",
+      "fr": "Tout dépend de ce que vous cherchez : Taíno pour la grotte, Hoyo Azul pour la falaise, Blue Lagoon pour l’espace et Ojos Indígenas pour la forêt.",
+      "pt": "Depende do que você procura: o Taíno pela caverna, Hoyo Azul pelo paredão, Blue Lagoon pelo tamanho e Ojos Indígenas pela mata.",
+      "it": "Dipende da cosa cerchi: il Taíno per la grotta, Hoyo Azul per la falesia, Blue Lagoon per l’ampiezza e Ojos Indígenas per il bosco.",
+      "de": "Je nachdem, was du suchst: Taíno wegen der Höhle, Hoyo Azul wegen der Felswand, Blue Lagoon wegen der Größe, Ojos Indígenas wegen des Waldes."
+    },
+    "¿Tengo que bañarme en el cenote si voy en buggy?": {
+      "en": "Do I have to swim in the cenote on the buggy tour?",
+      "fr": "Dois-je me baigner dans le cénote pendant l’excursion en buggy ?",
+      "pt": "Preciso entrar no cenote se vou de buggy?",
+      "it": "Devo per forza fare il bagno nel cenote con il buggy?",
+      "de": "Muss ich bei der Buggytour in der Cenote baden?"
+    },
+    "No, el baño es opcional. Puedes bajar solo a verlo y esperar al grupo.": {
+      "en": "No, the swim is optional. You can just go and see it, and wait for the group.",
+      "fr": "Non, la baignade est facultative. Vous pouvez simplement le voir et attendre le groupe.",
+      "pt": "Não, o banho é opcional. Você pode só ir ver e esperar o grupo.",
+      "it": "No, il bagno è facoltativo. Puoi anche solo vederlo e aspettare il gruppo.",
+      "de": "Nein, das Baden ist freiwillig. Du kannst sie auch nur ansehen und auf die Gruppe warten."
+    },
+    "¿Se puede ir a dos cenotes en el mismo viaje?": {
+      "en": "Can you visit two cenotes on the same trip?",
+      "fr": "Peut-on voir deux cénotes pendant le même séjour ?",
+      "pt": "Dá para ir a dois cenotes na mesma viagem?",
+      "it": "Si possono vedere due cenote nello stesso viaggio?",
+      "de": "Kann man auf einer Reise zwei Cenoten besuchen?"
+    },
+    "Sí, en días distintos: un turno de buggy para el Cenote Taíno y otro día en el parque para el Blue Lagoon.": {
+      "en": "Yes, on different days: one buggy slot for the Taíno cenote and another day at the park for Blue Lagoon.",
+      "fr": "Oui, à des jours différents : un créneau de buggy pour le cénote Taíno et un autre jour au parc pour le Blue Lagoon.",
+      "pt": "Sim, em dias diferentes: um turno de buggy para o Cenote Taíno e outro dia no parque para o Blue Lagoon.",
+      "it": "Sì, in giorni diversi: un turno di buggy per il Cenote Taíno e un altro giorno al parco per il Blue Lagoon.",
+      "de": "Ja, an verschiedenen Tagen: eine Buggytour zur Cenote Taíno und ein anderer Tag im Park für die Blue Lagoon."
     }
   },
   "dynamic": {

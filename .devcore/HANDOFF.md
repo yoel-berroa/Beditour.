@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2027-01-02T02:00:15-04:00
+- Fecha: 2027-01-02T07:09:00-04:00
 - Rama: main
-- Último commit base verificado: `f86a95d8cd461f88eb645a7606d29bc9b8467392` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: YouTube: un video que ya está en el canal se puede pasar a público sin volver a subirlo (tests/youtube.mjs).
+- Último commit base verificado: `d7a7e13c55ed619f77313490906585794260e436` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Guía del día publicada desde la cola: Cenotes en Punta Cana: dónde bañarte y cómo visitarlos (/guia-cenotes-en-punta-cana). Búsqueda elegida: cenotes punta cana. Quedan 1 preparadas.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, scripts/video/explicativos/LEEME.md, supabase/functions/youtube/index.ts, tests/youtube.mjs
-- Avances anteriores: Ocho videos explicativos en inglés en YouTube y en sus páginas: Catalina (Bayahíbe y Santo Domingo), Samaná desde Bayahíbe, jet ski, lancha, barco, catamarán y… | Redes, segunda vuelta (19-ene a 5-feb): preguntas nuevas de las 18 excursiones en historias, carrusel y video, pedido del propietario. Samaná y barco privado v… | Reserva revisada en doce tamaños de pantalla (tests/solapes-reserva.py): unidades de buggy y jet ski más claras, cabecera y total en una línea con el teléfono…
+- Archivos modificados: .devcore/CHANGELOG.md, .devcore/GUIAS_SEMANA.md, de/guias.html, en/guias.html, fr/guias.html, guias.html, it/guias.html, pt/guias.html, scripts/guias/cola/guia-cenotes-en-punta-cana.html, scripts/guias/cola/guia-cenotes-en-punta-cana.json, scripts/guias/precios.json, scripts/i18n/publicaciones.json, scripts/i18n/translations.json, scripts/video/guias.json, sitemap.xml, … y 6 más
+- Avances anteriores: YouTube: un video que ya está en el canal se puede pasar a público sin volver a subirlo (tests/youtube.mjs). | Ocho videos explicativos en inglés en YouTube y en sus páginas: Catalina (Bayahíbe y Santo Domingo), Samaná desde Bayahíbe, jet ski, lancha, barco, catamarán y… | Redes, segunda vuelta (19-ene a 5-feb): preguntas nuevas de las 18 excursiones en historias, carrusel y video, pedido del propietario. Samaná y barco privado v…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.

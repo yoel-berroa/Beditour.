@@ -1109,5 +1109,84 @@
     }
    ]
   }
+ },
+ "guia-cenotes-en-punta-cana": {
+  "tour": "General",
+  "ruta": "/",
+  "tags": "#Cenotes #PuntaCana #CenoteTaino #BlueLagoon",
+  "es": {
+   "verifica": [
+    "es parada del buggy",
+    "un cenote abierto al cielo",
+    "se visitan por tu cuenta"
+   ],
+   "caption": "¿Cenotes en Punta Cana? 💧 Así son y así se visitan.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "¿Hay cenotes en Punta Cana?",
+     "voz": "¡Hola! ¿Sabías que en Punta Cana hay cenotes, y que en varios te puedes bañar?"
+    },
+    {
+     "escena": "cueva",
+     "titulo": "Cenote Taíno",
+     "texto": "Dentro de una cueva",
+     "voz": "El Cenote Taíno está dentro de una cueva. Es una de las paradas del buggy a Playa Macao."
+    },
+    {
+     "escena": "piscina",
+     "titulo": "Blue Lagoon",
+     "texto": "Abierto al cielo",
+     "voz": "El cenote Blue Lagoon es grande y está abierto al cielo. Está en Bávaro Adventure Park."
+    },
+    {
+     "escena": "piscina",
+     "titulo": "Otros dos, por tu cuenta",
+     "texto": "Con entrada propia",
+     "voz": "Hoyo Azul y Ojos Indígenas se visitan por tu cuenta. Consulta antes sus horarios."
+    },
+    {
+     "escena": "maleta",
+     "titulo": "Qué llevar",
+     "texto": "Traje de baño puesto",
+     "voz": "Lleva el traje de baño puesto y calzado que se pueda mojar: cerca del agua, la roca resbala."
+    }
+   ]
+  },
+  "en": {
+   "verifica": [],
+   "caption": "Cenotes in Punta Cana? 💧 What they are like and how to visit.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Cenotes in Punta Cana?",
+     "voz": "Hi! Did you know there are cenotes in Punta Cana, and that you can swim in several of them?"
+    },
+    {
+     "escena": "cueva",
+     "titulo": "Taíno cenote",
+     "texto": "Inside a cave",
+     "voz": "The Taíno cenote is inside a cave. It is one of the stops on the buggy tour to Macao Beach."
+    },
+    {
+     "escena": "piscina",
+     "titulo": "Blue Lagoon",
+     "texto": "Open to the sky",
+     "voz": "The Blue Lagoon cenote is large and open to the sky. It is in Bávaro Adventure Park."
+    },
+    {
+     "escena": "piscina",
+     "titulo": "Two more, on your own",
+     "texto": "With their own ticket",
+     "voz": "You visit Hoyo Azul and Indigenous Eyes on your own. Check their opening hours first."
+    },
+    {
+     "escena": "maleta",
+     "titulo": "What to bring",
+     "texto": "Swimsuit on",
+     "voz": "Wear your swimsuit and shoes that can get wet: near the water, the rock is slippery."
+    }
+   ]
+  }
  }
 }

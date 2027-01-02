@@ -1,5 +1,6 @@
 # Historial DEV CORE
 
+- 2027-01-02 · Guía del día publicada desde la cola: Cenotes en Punta Cana: dónde bañarte y cómo visitarlos (/guia-cenotes-en-punta-cana). Búsqueda elegida: cenotes punta cana. Quedan 1 preparadas.
 - 2027-01-02 · YouTube: un video que ya está en el canal se puede pasar a público sin volver a subirlo (tests/youtube.mjs).
 
 - 2027-01-02 · Ocho videos explicativos en inglés en YouTube y en sus páginas: Catalina (Bayahíbe y Santo Domingo), Samaná desde Bayahíbe, jet ski, lancha, barco, catamarán y Delfines Explorer.

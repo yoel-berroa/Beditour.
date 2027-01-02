@@ -44,6 +44,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `guia-barco-privado-en-punta-cana.html` — Barco privado en Punta Cana: cuál elegir | Beditours
 - `guia-buggy-o-polaris-en-punta-cana.html` — Buggy en Punta Cana: Macao, VIP o Polaris | Beditours
 - `guia-cascadas-cerca-de-punta-cana.html` — Cascadas cerca de Punta Cana: cuál visitar | Beditours
+- `guia-cenotes-en-punta-cana.html` — Cenotes en Punta Cana: dónde bañarte | Beditours
 - `guia-excursion-isla-saona-clasica-vip-o-privada.html` — Excursión a Isla Saona: clásica, VIP o privada | Beditours
 - `guia-excursiones-desde-santo-domingo.html` — Excursiones desde Santo Domingo en un día | Beditours
 - `guia-excursiones-punta-cana-en-familia.html` — Cómo elegir excursiones desde Punta Cana en familia | Beditours
