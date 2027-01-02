@@ -835,11 +835,18 @@ html.d-lee{overflow:hidden}
 .d .tour .d-card-link,.d .d-card-link.d-reserva{background:var(--coral);color:var(--tinta)!important;font-weight:800}
 @media(hover:hover){.d .tour:hover .d-card-link,.d-home #excursiones .tour:hover .d-card-link{background:#ff8271}}
 /* Marca: el mismo verde en todas las páginas, con Bedi al lado */
-.d body>header>:is(strong,.brand){display:inline-flex;align-items:center;gap:8px;color:var(--verde)!important}
-.d body>header>:is(strong,.brand) a{color:inherit!important;font-weight:inherit;font-size:inherit}
-.d body>header>:is(strong,.brand)::before{content:"";flex:none;width:32px;height:32px;border-radius:9px;background:url(/icono.svg?v=2) center/cover}
-@media(max-width:380px){.d body>header>:is(strong,.brand){gap:6px}.d body>header>:is(strong,.brand)::before{width:26px;height:26px;border-radius:8px}}
+.d body>header>strong{color:var(--verde)}
+.d body>header :is(strong>a,a.brand){display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--verde)!important;text-decoration:none}
+.d body>header>strong>a{font-weight:inherit;font-size:inherit}
+.d body>header :is(strong>a,a.brand)::before{content:"";flex:none;width:32px;height:32px;border-radius:9px;background:url(/icono.svg?v=2) center/cover}
+@media(max-width:380px){.d body>header :is(strong>a,a.brand){gap:6px}.d body>header :is(strong>a,a.brand)::before{width:26px;height:26px;border-radius:8px}}
 /* Avisos importantes en arena, con el texto oscuro */
 .d :is(.bt-hotel-help,#df-outside){background:var(--arena)!important;border:1px solid #f0cf9f!important;color:var(--tinta)!important}
 .d #df-outside p{color:var(--tinta)!important}
 .d body>header>a:is([href$="#excursiones"],.seo-guide-link){color:var(--tinta)}
+/* La barra de arriba se esconde al bajar y vuelve apenas se sube un poco; con la reserva abierta no aparece */
+.d body>header{transition:transform .25s ease,visibility 0s}
+.d:is(.d-baja,.d-abierto) body>header{transform:translateY(-102%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+.d.d-baja :is(.d-caja,.d-articulo .d-lado){top:20px}
+@media(min-width:900px){.d :is(.d-caja,.d-articulo .d-lado){transition:top .25s ease}}
+@media(prefers-reduced-motion:reduce){.d body>header,.d:is(.d-baja,.d-abierto) body>header,.d :is(.d-caja,.d-articulo .d-lado){transition:none}}

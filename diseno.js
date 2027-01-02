@@ -354,6 +354,24 @@
   de:{exc:'Ausflüge',guias:'Reiseführer',preg:'Fragen',faq:'Häufige Fragen',lema:'Ausflüge in Punta Cana und der ganzen Dominikanischen Republik. Wir holen Sie an Ihrem Hotel ab.',ayuda:'Schreiben Sie uns auf WhatsApp',indice:'In diesem Reiseführer',busca:'Suchen Sie Ihre Frage',ej:'Beispiel: Kinder, Zahlung, Regen',nada:'Wir haben diese Frage nicht gefunden. Schreiben Sie uns auf WhatsApp, wir antworten Ihnen.',menu:'Menü'}
  }[lang];
  const base=lang==='es'?'':'/'+lang,RUTAS=[[M.exc,(base||'')+'/#excursiones','estrella'],[M.guias,base+'/guias','guia'],[M.preg,base+'/guia-preguntas-frecuentes','pregunta']];
+ // La barra de arriba se esconde al bajar y vuelve al subir un poco. Arriba del todo, con el menú de idiomas abierto o con el teclado en ella, se queda.
+ function barra(){
+  const head=$('body>header');if(!head)return;
+  let antes=scrollY,giro=scrollY,abajo=false,pide=false;
+  const pon=v=>root.classList.toggle('d-baja',v);
+  const mira=()=>{pide=false;
+   const y=Math.max(0,Math.min(scrollY,root.scrollHeight-innerHeight));if(y===antes)return;
+   if((y>antes)!==abajo){abajo=!abajo;giro=antes}
+   antes=y;
+   if(y<80)pon(false);
+   else if(abajo&&y-giro>10&&!$('details[open]',head)&&!$(':focus-visible',head))pon(true);
+   else if(!abajo&&giro-y>6)pon(false)};
+  addEventListener('scroll',()=>{if(!pide){pide=true;requestAnimationFrame(mira)}},{passive:true});
+  head.addEventListener('focusin',()=>pon(false));
+  // En el inicio, tocar el nombre sube al principio sin volver a cargar.
+  const casa=$('strong>a,a.brand',head);
+  if(casa&&root.classList.contains('d-home'))casa.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+ }
  function common(){
   const wa=$('body>.bt-whatsapp'),head=$('body>header'),tour=root.classList.contains('d-tour'),wide=matchMedia('(min-width:980px)');
   let tabs=null;
@@ -898,7 +916,7 @@
   const controls=$('#saona')||$('#reserva');
   if(controls&&main){tour(main,controls);preguntaZona(main);if(document.readyState==='complete')setTimeout(traeDatos);else addEventListener('load',()=>setTimeout(traeDatos))}else{root.classList.add('d-guia');const a=$(':scope>article',main);if(a)article(a)}
  }
- common();water();
+ common();water();barra();
  // La página siguiente empieza a bajar cuando el dedo o el ratón se acerca al enlace: abre casi al instante.
  if(HTMLScriptElement.supports?.('speculationrules')&&!navigator.connection?.saveData){const s=make('script');s.type='speculationrules';s.textContent=JSON.stringify({prefetch:[{where:{and:[{href_matches:'/*'},{not:{href_matches:'/(admin-reservas|pago|confirmar|foto|verificar)*'}}]},eagerness:'moderate'}]});document.head.append(s)}
  // Un enlace directo a una pregunta la abre.

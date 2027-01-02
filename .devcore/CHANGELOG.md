@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-02 · Barra de arriba: el logo y «Beditours» llevan al inicio en su idioma; se esconde al bajar, vuelve al subir un poco y no aparece con la reserva abierta, en todas las páginas (tests/barra.py).
+
 - 2027-01-02 · YouTube Shorts: el video diario de las 7:30 p. m. se sube también a YouTube, en público, cuando sale en Instagram o Facebook. Los explicativos bajan de 8 a 7 por día para dejarle sitio (tests/youtube.mjs).
 
 - 2027-01-02 · Paleta de la página ordenada, aprobada por el propietario y directa en la oficial: coral solo para reservar, avisos y reseñas en arena, marca en un verde con Bedi en todas las páginas, selector de zona turquesa y unos 20 tonos repetidos menos. Redes: el cierre de fotos, carrusel y videos nuevos va en coral y verde.
