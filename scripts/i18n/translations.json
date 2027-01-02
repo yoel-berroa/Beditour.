@@ -19955,6 +19955,430 @@
       "pt": "Sim, em dias diferentes: um turno de buggy para o Cenote Taíno e outro dia no parque para o Blue Lagoon.",
       "it": "Sì, in giorni diversi: un turno di buggy per il Cenote Taíno e un altro giorno al parco per il Blue Lagoon.",
       "de": "Ja, an verschiedenen Tagen: eine Buggytour zur Cenote Taíno und ein anderer Tag im Park für die Blue Lagoon."
+    },
+    "Playa, piscina natural y almuerzo": {
+      "es": "Playa, piscina natural y almuerzo",
+      "en": "Beach, natural pool and lunch",
+      "fr": "Plage, piscine naturelle et déjeuner",
+      "pt": "Praia, piscina natural e almoço",
+      "it": "Spiaggia, piscina naturale e pranzo",
+      "de": "Strand, Naturpool und Mittagessen"
+    },
+    "Cuatro playas, manglares y piscina natural": {
+      "es": "Cuatro playas, manglares y piscina natural",
+      "en": "Four beaches, mangroves and natural pool",
+      "fr": "Quatre plages, mangroves et piscine naturelle",
+      "pt": "Quatro praias, manguezais e piscina natural",
+      "it": "Quattro spiagge, mangrovie e piscina naturale",
+      "de": "Vier Strände, Mangroven und Naturpool"
+    },
+    "Arrecifes de coral, playa y almuerzo": {
+      "es": "Arrecifes de coral, playa y almuerzo",
+      "en": "Coral reefs, beach and lunch",
+      "fr": "Récifs coralliens, plage et déjeuner",
+      "pt": "Recifes de coral, praia e almoço",
+      "it": "Barriera corallina, spiaggia e pranzo",
+      "de": "Korallenriffe, Strand und Mittagessen"
+    },
+    "Historia y lagos bajo tierra en un día": {
+      "es": "Historia y lagos bajo tierra en un día",
+      "en": "History and underground lakes in one day",
+      "fr": "Histoire et lacs souterrains en un jour",
+      "pt": "História e lagos subterrâneos em um dia",
+      "it": "Storia e laghi sotterranei in un giorno",
+      "de": "Geschichte und unterirdische Seen an einem Tag"
+    },
+    "Bahía, playa y cascada en un día": {
+      "es": "Bahía, playa y cascada en un día",
+      "en": "Bay, beach and waterfall in one day",
+      "fr": "Baie, plage et cascade en un jour",
+      "pt": "Baía, praia e cachoeira em um dia",
+      "it": "Baia, spiaggia e cascata in un giorno",
+      "de": "Bucht, Strand und Wasserfall an einem Tag"
+    },
+    "Caminos de barro, playa y cueva": {
+      "es": "Caminos de barro, playa y cueva",
+      "en": "Muddy trails, beach and cave",
+      "fr": "Pistes de boue, plage et grotte",
+      "pt": "Trilhas de lama, praia e gruta",
+      "it": "Sentieri di fango, spiaggia e grotta",
+      "de": "Schlammpisten, Strand und Höhle"
+    },
+    "Tres programas para elegir": {
+      "es": "Tres programas para elegir",
+      "en": "Three programs to choose from",
+      "fr": "Trois programmes au choix",
+      "pt": "Três programas para escolher",
+      "it": "Tre programmi tra cui scegliere",
+      "de": "Drei Programme zur Auswahl"
+    },
+    "Mar abierto y piscina natural, desde 11 años": {
+      "es": "Mar abierto y piscina natural, desde 11 años",
+      "en": "Open sea and natural pool, from age 11",
+      "fr": "Pleine mer et piscine naturelle, dès 11 ans",
+      "pt": "Mar aberto e piscina natural, a partir de 11 anos",
+      "it": "Mare aperto e piscina naturale, dagli 11 anni",
+      "de": "Offenes Meer und Naturpool, ab 11 Jahren"
+    },
+    "Lo mejor del parque, con almuerzo": {
+      "es": "Lo mejor del parque, con almuerzo",
+      "en": "The best of the park, with lunch",
+      "fr": "Le meilleur du parc, avec déjeuner",
+      "pt": "O melhor do parque, com almoço",
+      "it": "Il meglio del parco, con pranzo",
+      "de": "Das Beste des Parks, mit Mittagessen"
+    },
+    "Ruta privada y pista de lodo": {
+      "es": "Ruta privada y pista de lodo",
+      "en": "Private trail and mud track",
+      "fr": "Piste privée et circuit de boue",
+      "pt": "Trilha privada e pista de lama",
+      "it": "Percorso privato e pista di fango",
+      "de": "Private Strecke und Schlammpiste"
+    },
+    "Todoterreno por la selva": {
+      "es": "Todoterreno por la selva",
+      "en": "Off-road through the jungle",
+      "fr": "Tout-terrain dans la jungle",
+      "pt": "Off-road pela selva",
+      "it": "Fuoristrada nella giungla",
+      "de": "Offroad durch den Dschungel"
+    },
+    "Seis líneas y un final en el agua": {
+      "es": "Seis líneas y un final en el agua",
+      "en": "Six lines and a splash finish",
+      "fr": "Six lignes et une arrivée dans l’eau",
+      "pt": "Seis linhas e um final na água",
+      "it": "Sei linee e un arrivo in acqua",
+      "de": "Sechs Seilbahnen und ein Finale im Wasser"
+    },
+    "Senderos naturales entre la selva": {
+      "es": "Senderos naturales entre la selva",
+      "en": "Nature trails through the jungle",
+      "fr": "Sentiers naturels dans la jungle",
+      "pt": "Trilhas naturais pela selva",
+      "it": "Sentieri naturali nella giungla",
+      "de": "Naturpfade durch den Dschungel"
+    },
+    "Un río entre paredes de roca": {
+      "es": "Un río entre paredes de roca",
+      "en": "A river between rock walls",
+      "fr": "Une rivière entre des parois rocheuses",
+      "pt": "Um rio entre paredões de rocha",
+      "it": "Un fiume tra pareti di roccia",
+      "de": "Ein Fluss zwischen Felswänden"
+    },
+    "La selva de noche, con cócteles y cena": {
+      "es": "La selva de noche, con cócteles y cena",
+      "en": "The jungle at night, with cocktails and dinner",
+      "fr": "La jungle de nuit, avec cocktails et dîner",
+      "pt": "A selva à noite, com coquetéis e jantar",
+      "it": "La giungla di notte, con cocktail e cena",
+      "de": "Der Dschungel bei Nacht, mit Cocktails und Abendessen"
+    },
+    "Río subterráneo con antorchas y cena": {
+      "es": "Río subterráneo con antorchas y cena",
+      "en": "Torch-lit underground river and dinner",
+      "fr": "Rivière souterraine aux flambeaux et dîner",
+      "pt": "Rio subterrâneo com tochas e jantar",
+      "it": "Fiume sotterraneo con torce e cena",
+      "de": "Unterirdischer Fluss mit Fackeln und Abendessen"
+    },
+    "Un catamarán solo para tu grupo": {
+      "es": "Un catamarán solo para tu grupo",
+      "en": "A catamaran just for your group",
+      "fr": "Un catamaran rien que pour votre groupe",
+      "pt": "Um catamarã só para o seu grupo",
+      "it": "Un catamarano solo per il tuo gruppo",
+      "de": "Ein Katamaran nur für Ihre Gruppe"
+    },
+    "Saona o Catalina, a tu ritmo": {
+      "es": "Saona o Catalina, a tu ritmo",
+      "en": "Saona or Catalina, at your own pace",
+      "fr": "Saona ou Catalina, à votre rythme",
+      "pt": "Saona ou Catalina, no seu ritmo",
+      "it": "Saona o Catalina, al tuo ritmo",
+      "de": "Saona oder Catalina, in Ihrem Tempo"
+    },
+    "Saona o Catalina para celebrar juntos": {
+      "es": "Saona o Catalina para celebrar juntos",
+      "en": "Saona or Catalina to celebrate together",
+      "fr": "Saona ou Catalina pour fêter ensemble",
+      "pt": "Saona ou Catalina para comemorar juntos",
+      "it": "Saona o Catalina per festeggiare insieme",
+      "de": "Saona oder Catalina, um gemeinsam zu feiern"
+    },
+    "2 horas": {
+      "es": "2 horas",
+      "en": "2 hours",
+      "fr": "2 heures",
+      "pt": "2 horas",
+      "it": "2 ore",
+      "de": "2 Stunden"
+    },
+    "3 horas": {
+      "es": "3 horas",
+      "en": "3 hours",
+      "fr": "3 heures",
+      "pt": "3 horas",
+      "it": "3 ore",
+      "de": "3 Stunden"
+    },
+    "3.5 horas": {
+      "es": "3.5 horas",
+      "en": "3.5 hours",
+      "fr": "3 h 30",
+      "pt": "3,5 horas",
+      "it": "3 ore e mezza",
+      "de": "3,5 Stunden"
+    },
+    "desde 3.5 horas": {
+      "es": "desde 3.5 horas",
+      "en": "from 3.5 hours",
+      "fr": "dès 3 h 30",
+      "pt": "a partir de 3,5 horas",
+      "it": "da 3 ore e mezza",
+      "de": "ab 3,5 Stunden"
+    },
+    "desde 6.5 horas": {
+      "es": "desde 6.5 horas",
+      "en": "from 6.5 hours",
+      "fr": "dès 6 h 30",
+      "pt": "a partir de 6,5 horas",
+      "it": "da 6 ore e mezza",
+      "de": "ab 6,5 Stunden"
+    },
+    "3 o 4 horas": {
+      "es": "3 o 4 horas",
+      "en": "3 or 4 hours",
+      "fr": "3 ou 4 heures",
+      "pt": "3 ou 4 horas",
+      "it": "3 o 4 ore",
+      "de": "3 oder 4 Stunden"
+    },
+    "Ballenas: 15 ene – 30 mar": {
+      "es": "Ballenas: 15 ene – 30 mar",
+      "en": "Whales: Jan 15 – Mar 30",
+      "fr": "Baleines : 15 janv. – 30 mars",
+      "pt": "Baleias: 15 jan – 30 mar",
+      "it": "Balene: 15 gen – 30 mar",
+      "de": "Wale: 15. Jan. – 30. März"
+    },
+    "3 programas": {
+      "es": "3 programas",
+      "en": "3 programs",
+      "fr": "3 programmes",
+      "pt": "3 programas",
+      "it": "3 programmi",
+      "de": "3 Programme"
+    },
+    "4 actividades en un día": {
+      "es": "4 actividades en un día",
+      "en": "4 activities in one day",
+      "fr": "4 activités en un jour",
+      "pt": "4 atividades em um dia",
+      "it": "4 attività in un giorno",
+      "de": "4 Aktivitäten an einem Tag"
+    },
+    "De noche": {
+      "es": "De noche",
+      "en": "At night",
+      "fr": "De nuit",
+      "pt": "À noite",
+      "it": "Di notte",
+      "de": "Bei Nacht"
+    },
+    "Mínimo 15 personas": {
+      "es": "Mínimo 15 personas",
+      "en": "Minimum 15 people",
+      "fr": "15 personnes minimum",
+      "pt": "Mínimo de 15 pessoas",
+      "it": "Minimo 15 persone",
+      "de": "Mindestens 15 Personen"
+    },
+    "Precio por grupo": {
+      "es": "Precio por grupo",
+      "en": "Price per group",
+      "fr": "Prix par groupe",
+      "pt": "Preço por grupo",
+      "it": "Prezzo per gruppo",
+      "de": "Preis pro Gruppe"
+    },
+    "/ vehículo (2 personas)": {
+      "es": "/ vehículo (2 personas)",
+      "en": "/ vehicle (2 people)",
+      "fr": "/ véhicule (2 personnes)",
+      "pt": "/ veículo (2 pessoas)",
+      "it": "/ veicolo (2 persone)",
+      "de": "/ Fahrzeug (2 Personen)"
+    },
+    "/ grupo (2 a 4 personas)": {
+      "es": "/ grupo (2 a 4 personas)",
+      "en": "/ group (2 to 4 people)",
+      "fr": "/ groupe (2 à 4 personnes)",
+      "pt": "/ grupo (2 a 4 pessoas)",
+      "it": "/ gruppo (da 2 a 4 persone)",
+      "de": "/ Gruppe (2 bis 4 Personen)"
+    },
+    "/ grupo (1 a 10 personas)": {
+      "es": "/ grupo (1 a 10 personas)",
+      "en": "/ group (1 to 10 people)",
+      "fr": "/ groupe (1 à 10 personnes)",
+      "pt": "/ grupo (1 a 10 pessoas)",
+      "it": "/ gruppo (da 1 a 10 persone)",
+      "de": "/ Gruppe (1 bis 10 Personen)"
+    },
+    "Transporte": {
+      "es": "Transporte",
+      "en": "Transport",
+      "fr": "Transport",
+      "pt": "Transporte",
+      "it": "Trasporto",
+      "de": "Transfer"
+    },
+    "En barco": {
+      "es": "En barco",
+      "en": "By boat",
+      "fr": "En bateau",
+      "pt": "De barco",
+      "it": "In barca",
+      "de": "Per Boot"
+    },
+    "Snorkel": {
+      "es": "Snorkel",
+      "en": "Snorkel",
+      "fr": "Snorkeling",
+      "pt": "Snorkel",
+      "it": "Snorkeling",
+      "de": "Schnorcheln"
+    },
+    "A caballo": {
+      "es": "A caballo",
+      "en": "On horseback",
+      "fr": "À cheval",
+      "pt": "A cavalo",
+      "it": "A cavallo",
+      "de": "Zu Pferd"
+    },
+    "Playa": {
+      "es": "Playa",
+      "en": "Beach",
+      "fr": "Plage",
+      "pt": "Praia",
+      "it": "Spiaggia",
+      "de": "Strand"
+    },
+    "Aves": {
+      "es": "Aves",
+      "en": "Birds",
+      "fr": "Oiseaux",
+      "pt": "Aves",
+      "it": "Uccelli",
+      "de": "Vögel"
+    },
+    "Foca": {
+      "es": "Foca",
+      "en": "Seal",
+      "fr": "Phoque",
+      "pt": "Foca",
+      "it": "Foca",
+      "de": "Robbe"
+    },
+    "Guía": {
+      "es": "Guía",
+      "en": "Guide",
+      "fr": "Guide",
+      "pt": "Guia",
+      "it": "Guida",
+      "de": "Guide"
+    },
+    "Caballo": {
+      "es": "Caballo",
+      "en": "Horse",
+      "fr": "Cheval",
+      "pt": "Cavalo",
+      "it": "Cavallo",
+      "de": "Pferd"
+    },
+    "Río": {
+      "es": "Río",
+      "en": "River",
+      "fr": "Rivière",
+      "pt": "Rio",
+      "it": "Fiume",
+      "de": "Fluss"
+    },
+    "6 líneas": {
+      "es": "6 líneas",
+      "en": "6 lines",
+      "fr": "6 lignes",
+      "pt": "6 linhas",
+      "it": "6 linee",
+      "de": "6 Seile"
+    },
+    "Buggy": {
+      "es": "Buggy",
+      "en": "Buggy",
+      "fr": "Buggy",
+      "pt": "Buggy",
+      "it": "Buggy",
+      "de": "Buggy"
+    },
+    "Cena": {
+      "es": "Cena",
+      "en": "Dinner",
+      "fr": "Dîner",
+      "pt": "Jantar",
+      "it": "Cena",
+      "de": "Abendessen"
+    },
+    "Música": {
+      "es": "Música",
+      "en": "Music",
+      "fr": "Musique",
+      "pt": "Música",
+      "it": "Musica",
+      "de": "Musik"
+    },
+    "Playa de arena blanca con palmeras y agua turquesa en Isla Saona": {
+      "es": "Playa de arena blanca con palmeras y agua turquesa en Isla Saona",
+      "en": "White sand beach with palm trees and turquoise water on Saona Island",
+      "fr": "Plage de sable blanc avec palmiers et eau turquoise à l’île Saona",
+      "pt": "Praia de areia branca com palmeiras e água turquesa na Ilha Saona",
+      "it": "Spiaggia di sabbia bianca con palme e acqua turchese all’Isola Saona",
+      "de": "Weißer Sandstrand mit Palmen und türkisfarbenem Wasser auf der Insel Saona"
+    },
+    "Pareja haciendo snorkel sobre el arrecife de Isla Catalina": {
+      "es": "Pareja haciendo snorkel sobre el arrecife de Isla Catalina",
+      "en": "Couple snorkeling over the reef at Catalina Island",
+      "fr": "Couple faisant du snorkeling au-dessus du récif de l’île Catalina",
+      "pt": "Casal fazendo snorkel sobre o recife da Ilha Catalina",
+      "it": "Coppia che fa snorkeling sulla barriera dell’Isola Catalina",
+      "de": "Paar beim Schnorcheln über dem Riff der Insel Catalina"
+    },
+    "Laguna dentro de la cueva de Los Tres Ojos, en Santo Domingo": {
+      "es": "Laguna dentro de la cueva de Los Tres Ojos, en Santo Domingo",
+      "en": "Lagoon inside Los Tres Ojos cave in Santo Domingo",
+      "fr": "Lagune dans la grotte de Los Tres Ojos, à Saint-Domingue",
+      "pt": "Lagoa dentro da caverna de Los Tres Ojos, em Santo Domingo",
+      "it": "Laguna nella grotta di Los Tres Ojos, a Santo Domingo",
+      "de": "Lagune in der Höhle Los Tres Ojos in Santo Domingo"
+    },
+    "Mujer volando en zip line sobre la selva en Bávaro Adventure Park": {
+      "es": "Mujer volando en zip line sobre la selva en Bávaro Adventure Park",
+      "en": "Woman on a zip line over the jungle at Bávaro Adventure Park",
+      "fr": "Femme en tyrolienne au-dessus de la jungle au Bávaro Adventure Park",
+      "pt": "Mulher na tirolesa sobre a selva no Bávaro Adventure Park",
+      "it": "Donna sulla zip line sopra la giungla al Bávaro Adventure Park",
+      "de": "Frau auf der Seilrutsche über dem Dschungel im Bávaro Adventure Park"
+    },
+    "Zip line": {
+      "es": "Zip line",
+      "en": "Zip line",
+      "fr": "Tyrolienne",
+      "pt": "Tirolesa",
+      "it": "Zip line",
+      "de": "Zipline"
     }
   },
   "dynamic": {

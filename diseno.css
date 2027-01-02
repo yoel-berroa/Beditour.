@@ -514,7 +514,7 @@ html.d-lee{overflow:hidden}
 @keyframes d-destello{0%,20%{translate:-170% 0}55%,100%{translate:250% 0}}
 @media(prefers-reduced-motion:reduce){.d-sin-lugar .d-lugar>.d-lugares button::after{display:none}}
 @media(prefers-reduced-motion:reduce){.d-sin-lugar .d-lugar>.d-lugares button{animation:none;box-shadow:0 0 0 3px var(--turquesa)}}
-.d-sin-lugar #excursiones .tour{opacity:.5;filter:saturate(.55);cursor:pointer}
+.d-sin-lugar #excursiones .tour{cursor:pointer}
 .d .d-pregunta{box-sizing:border-box;width:min(440px,calc(100% - 28px));max-height:calc(100dvh - 28px);border:0;border-radius:22px;padding:20px;color:var(--tinta)}
 .d .d-pregunta::backdrop{background:#062f33b3}
 .d .d-pregunta h2{margin:0 0 14px;font-size:24px;text-align:center}
@@ -850,3 +850,28 @@ html.d-lee{overflow:hidden}
 .d.d-baja :is(.d-caja,.d-articulo .d-lado){top:20px}
 @media(min-width:900px){.d :is(.d-caja,.d-articulo .d-lado){transition:top .25s ease}}
 @media(prefers-reduced-motion:reduce){.d body>header,.d:is(.d-baja,.d-abierto) body>header,.d :is(.d-caja,.d-articulo .d-lado){transition:none}}
+
+/* Tarjetas de excursión: la foto manda; debajo, una línea, lo esencial con su palabra, y precio con botón */
+.d-home #excursiones .tour{display:flex;flex-direction:column;padding:8px;border:0;border-radius:26px;box-shadow:0 1px 2px rgba(7,60,57,.08),0 12px 30px rgba(7,60,57,.1);transition:box-shadow .25s,transform .25s;-webkit-tap-highlight-color:transparent}
+.d-home #excursiones .tour[hidden]{display:none}
+.d-home #excursiones .tour figure{position:relative;flex:none;aspect-ratio:4/3;border-radius:19px}
+.d-home #excursiones .tour figure img{height:100%;aspect-ratio:auto}
+.d-home #excursiones .tour figure img[src*="catamaran-saona"]{object-position:50% 100%}
+.d-home #excursiones .tour .tag{left:18px;top:18px;padding:6px 10px;font-size:12px}
+.d-home #excursiones .tour .d-sello{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);box-sizing:border-box;padding:7px 11px;border-radius:999px;background:rgba(7,60,57,.9);color:#fff;font-size:13px;font-weight:700;line-height:1.1}
+.d-home #excursiones .tour .info{display:flex;flex:1;flex-direction:column;padding:16px 10px 8px}
+.d-home #excursiones .tour h3{margin:0 0 4px;font-size:20px}
+.d-home #excursiones .tour .info p:not(.d-nota-zona){flex:none;margin:0 0 12px;font-size:15px;line-height:1.4}
+.d-home #excursiones .tour .sal-card{flex-wrap:wrap;gap:4px 8px;margin:0 0 14px;font-size:14.5px}
+.d-home #excursiones .d-dura{color:var(--suave)}.d-home #excursiones .d-dura::before{content:"";display:inline-block;width:4px;height:4px;margin:0 8px 3px 0;border-radius:50%;background:var(--turquesa)}
+.d-home #excursiones .d-figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 16px}
+.d-home #excursiones .d-figs li{display:flex;flex-direction:column;align-items:center;gap:5px;width:auto;height:auto;padding:9px 2px 8px;border-radius:14px}
+.d-home #excursiones .d-figs li span{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:12.5px;font-weight:600;line-height:1.15;text-align:center;color:var(--tinta);overflow-wrap:anywhere;hyphens:auto}
+.d-home #excursiones .tour .d-card-pie{margin-top:auto;padding-top:12px}
+.d .tour .d-card-link::after{border-radius:26px}
+.d-home #excursiones .tour:active{transform:scale(.98);box-shadow:0 1px 2px rgba(7,60,57,.1),0 4px 12px rgba(7,60,57,.1);transition-duration:.08s}
+@media(prefers-reduced-motion:reduce){.d-home #excursiones .tour,.d-home #excursiones .tour:active,.d-home #excursiones .tour figure img{transition:none;transform:none}}
+.d-home #excursiones .tour .price-line strong{white-space:nowrap}
+.d-home #excursiones .d-card-pie .d-card-link{flex:0 1 auto;justify-content:center;text-align:center;line-height:1.2;padding:8px 16px}
+@media(max-width:359px){.d-home #excursiones .d-figs{gap:4px}.d-home #excursiones .d-figs li span{font-size:11.5px}.d-home #excursiones .d-card-pie .d-card-link{padding:8px 12px;font-size:14px}}
+.d-home #excursiones .tour .tour-price{min-width:min-content}

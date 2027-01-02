@@ -88,14 +88,40 @@ def ficha(p):
  cuerpo=re.sub(r'<ul[^>]*>(?:(?!<ul).)*?</ul>',lista2,cuerpo,flags=re.S);s=s[:i]+cuerpo+s[j:]
  if s!=o:p.write_text(s);return 1
  return 0
-# Las seis o siete figuritas de cada tarjeta del inicio salen de lo que dice «Todo esto está incluido» en su ficha.
+# Una tarjeta nueva que no esté en TARJETA: sus figuritas del inicio salen de lo que dice «Todo esto está incluido» en su ficha.
 EMOJI={'🚐':'bus','⛵':'cat','🏝':'estrella','🏖':'estrella','🍽':'plato','🥤':'vaso','🍹':'copa','🍷':'vino','🧭':'guia','🤿':'snorkel','🐢':'tortuga','🎟':'boleto','☕':'cafe','🚤':'lancha','🛻':'camion','🐴':'caballo','🏁':'buggy','⛑':'casco','💧':'cenote','🏊':'cascada','🐬':'delfin','🦜':'ave','🦭':'foca','🍪':'galleta','🪂':'zip','🎶':'nota','🎉':'fiesta'}
 PROPIA={'jet-ski':['jet'],'buggy-vip':['buggy'],'polaris-punta':['buggy'],'zip-line':['zip'],'paseo-a':['caballo'],'sacred-river-punta':['rio'],'polaris-de':['buggy','luna'],'sacred-river-de':['rio','luna']}
+# Lo esencial de cada tarjeta, con una palabra que se lee debajo. Cuatro como máximo; el detalle completo está en la ficha.
+TARJETA={
+ '/isla-saona':'bus:Transporte | cat:En barco | plato:Almuerzo | vaso:Bebidas',
+ '/saona-vip-4-playas':'bus:Transporte | snorkel:Snorkel | tortuga:Mano Juan | plato:Almuerzo',
+ '/isla-catalina':'bus:Transporte | lancha:En barco | snorkel:Snorkel | plato:Almuerzo',
+ '/santo-domingo':'bus:Transporte | boleto:Entradas | plato:Almuerzo',
+ '/samana':'bus:Transporte | lancha:En barco | caballo:A caballo | plato:Almuerzo',
+ '/buggy':'bus:Transporte | buggy:Buggy | estrella:Playa | cenote:Cenote',
+ '/delfines-funtastic-punta-cana':'bus:Transporte | delfin:Delfines | ave:Aves | foca:Foca',
+ '/jet-ski-punta-cana':'jet:Jet ski | bus:Transporte | galleta:Snack | guia:Guías',
+ '/bavaro-adventure-park-punta-cana':'buggy:Buggy o Polaris | zip:Zip line | caballo:Caballo | rio:Río',
+ '/buggy-vip-punta-cana':'buggy:Buggy | bus:Transporte | cenote:Cenote | plato:Almuerzo',
+ '/polaris-punta-cana':'buggy:Polaris | bus:Transporte | cenote:Cenote | plato:Almuerzo',
+ '/zip-line-punta-cana':'zip:6 líneas | bus:Transporte | cenote:Cenote | plato:Almuerzo',
+ '/paseo-a-caballo-punta-cana':'caballo:Caballo | bus:Transporte | cenote:Cenote | plato:Almuerzo',
+ '/sacred-river-punta-cana':'rio:Río | bus:Transporte | cenote:Cenote | plato:Almuerzo',
+ '/polaris-de-noche-punta-cana':'buggy:Polaris | bus:Transporte | plato:Cena | copa:Barra libre',
+ '/sacred-river-de-noche-punta-cana':'rio:Río | bus:Transporte | plato:Cena | copa:Barra libre',
+ '/catamaran-privado-punta-cana':'bus:Transporte | snorkel:Snorkel | copa:Barra libre | nota:Música',
+ '/lancha-privada':'bus:Transporte | guia:Guía | plato:Almuerzo | copa:Bebidas',
+ '/barco-privado':'bus:Transporte | guia:Guía | plato:Almuerzo | copa:Bebidas',
+}
 def inicio():
  p=R/'index.html';s=o=p.read_text();s=re.sub(r'<ul class="d-figs">.*?</ul>','',s,flags=re.S)
  def tarjeta(m):
   c=m[0];hs=re.findall(r'href="(/[^"]+)"',c)
   if not hs or 'data-category' not in c:return c
+  corta=next((TARJETA[x] for x in hs if x in TARJETA),None)
+  if corta:
+   L=[x.split(':') for x in corta.split(' | ')];assert len(L)<=4
+   return c.replace('<div class="tour-price">','<ul class="d-figs">'+''.join(f'<li data-f="{k}">{html.escape(w)}</li>' for k,w in L)+'</ul><div class="tour-price">',1)
   h=next((x for x in hs if 'delfines-punta-cana' in x),hs[0]);f=BeautifulSoup((R/(h.strip('/')+'.html')).read_text(),'html.parser');L=[]
   for li in f.select('.bt-inc li'):
    e,t=[x.get_text() for x in li.find_all('span')[:2]];k=next((v for q,v in EMOJI.items() if e.startswith(q)),None)

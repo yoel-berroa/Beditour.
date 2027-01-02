@@ -1,12 +1,12 @@
 # Continuidad DEV CORE
-- Fecha: 2027-01-02T11:37:50-04:00
+- Fecha: 2027-01-02T12:26:45-04:00
 - Rama: main
-- Último commit base verificado: `02240da5cf36f7668a74dbe83b282a737be08233` (la memoria se guarda después; no auto-referencia).
-- Última tarea/avance confirmado: Barra de arriba: el logo y «Beditours» llevan al inicio en su idioma; se esconde al bajar, vuelve al subir un poco y no aparece con la reserva abierta, en todas las páginas (tests/barra.py).
+- Último commit base verificado: `309d65552b981ad718be667f37df573c66666d26` (la memoria se guarda después; no auto-referencia).
+- Última tarea/avance confirmado: Web de pruebas, tarjetas del inicio: foto más grande, una línea de texto, hasta cuatro figuritas con su palabra (`TARJETA` en scripts/figuras.py), duración donde se conoce, sello en la foto y a todo color antes de elegir zona. Pendiente del visto bueno del propietario.
 - Tarea activa: Ninguna resoluble registrada
 - Objetivo: Publicar Bávaro Adventure Park
-- Archivos modificados: .devcore/CHANGELOG.md, .github/workflows/prueba-equipos.yml, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, … y 291 más
-- Avances anteriores: YouTube Shorts: el video diario de las 7:30 p. m. se sube también a YouTube, en público, cuando sale en Instagram o Facebook. Los explicativos bajan de 8 a 7 p… | Paleta de la página ordenada, aprobada por el propietario y directa en la oficial: coral solo para reservar, avisos y reseñas en arena, marca en un verde con B… | Guía del día publicada desde la cola: Cenotes en Punta Cana: dónde bañarte y cómo visitarlos (/guia-cenotes-en-punta-cana). Búsqueda elegida: cenotes punta can…
+- Archivos modificados: .devcore/CHANGELOG.md, barco-privado.html, bavaro-adventure-park-punta-cana.html, buggy-vip-punta-cana.html, buggy.html, catamaran-privado-punta-cana.html, de/barco-privado.html, de/bavaro-adventure-park-punta-cana.html, de/buggy-vip-punta-cana.html, de/buggy.html, de/catamaran-privado-punta-cana.html, de/delfines-explorer-punta-cana.html, de/delfines-funtastic-punta-cana.html, de/delfines-punta-cana.html, de/delfines-royal-excellence-punta-cana.html, … y 289 más
+- Avances anteriores: Barra de arriba: el logo y «Beditours» llevan al inicio en su idioma; se esconde al bajar, vuelve al subir un poco y no aparece con la reserva abierta, en toda… | YouTube Shorts: el video diario de las 7:30 p. m. se sube también a YouTube, en público, cuando sale en Instagram o Facebook. Los explicativos bajan de 8 a 7 p… | Paleta de la página ordenada, aprobada por el propietario y directa en la oficial: coral solo para reservar, avisos y reseñas en arena, marca en un verde con B…
 - Pruebas: TEST_STATUS.json (solo resultados observados).
 - Errores y operaciones pendientes: KNOWN_ISSUES.json y TASKS.json.
 - Despliegue: La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.
