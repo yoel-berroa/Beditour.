@@ -149,3 +149,4 @@ Cada cosa en su paso: cuántos van, hotel, día, turno (si hay), datos y pago. L
 
 ## 2027-01-02 — YouTube Shorts (propietario)
 El video de las 7:30 p. m. sale en Instagram, Facebook, TikTok y YouTube Shorts. YouTube acepta unas 8 subidas en 24 horas: una es del Short y los explicativos usan 7 como máximo (`youtube_subir` responde `cupo_del_dia`). Se apaga con `bt_social.youtube_config.cortos`. Las historias y los especiales no van a YouTube.
+- Tarjeta de Full Access (Bávaro Adventure Park): foto general del parque, el cenote desde el aire. Nunca la de una actividad suelta: cada una tiene su propia tarjeta y confundiría (propietario, 2-ene-2027).
