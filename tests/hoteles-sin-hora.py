@@ -28,14 +28,14 @@ with sync_playwright() as pw:
    p.fill('#hotel',h);assert not p.locator('#slots input').count() and not p.is_visible('#df-outside'),(lang,h)
    if h=='Casa Pepe':p.evaluate("document.getElementById('hotel').blur()");p.wait_for_timeout(400)
    else:p.locator('#matches button').last.click()
-   t=p.inner_text('#df-outside').replace('\u00a0',' ');assert all(x in t for x in ['8:30 AM','9:30 AM','10:30 AM','11:30 AM','1:10 PM','2:45 PM']),(lang,h,t)
+   t=p.inner_text('#df-outside').replace('\u00a0',' ');assert all(x in t for x in ['8:30 AM','9:30 AM','10:30 AM','11:30 AM','1:10 PM','2:10 PM']),(lang,h,t)
    assert not p.evaluate("document.getElementById('hotel').validity.valid")
   p.fill('#hotel','Majestic Mirage');assert len(hora.findall(p.inner_text('#slots')))==3 and not p.is_visible('#df-outside')
   p.fill('#hotel','Casa Pepe');p.evaluate("document.getElementById('hotel').blur()");p.wait_for_timeout(400)
   if not lang:p.locator('#df-hotel').screenshot(path='/tmp/df1.png')
   p.click('#df-outside .bt-hotel-solo');assert p.is_checked('input[name="bf-origin"][value=own]') and not p.is_visible('#hotel'),lang
   p.fill('#day','2090-04-10');p.dispatch_event('#day','change');t=p.inner_text('#slots').replace('\u00a0',' ');assert p.locator('#slots input').count()==3 and '8:30 AM' in t and '9:30 AM' in t,t
-  p.check('#slots input[value="5"]');assert '2:45 PM' in p.inner_text('#df-pick').replace('\u00a0',' ') and p.inner_text('#sum')=='US$120'
+  p.check('#slots input[value="5"]');assert '2:10 PM' in p.inner_text('#df-pick').replace('\u00a0',' ') and p.inner_text('#sum')=='US$120'
  p.evaluate("document.getElementById('method').value='card';window.beditoursPhone=()=>'+18095550101';for(const [i,v] of [['name','Prueba Interna'],['bt-phone','8095550101'],['email','qa@example.invalid']])document.getElementById(i).value=v;document.querySelectorAll('#bt-form input[type=checkbox]').forEach(c=>c.checked=true)")
  p.evaluate("document.getElementById('bt-form').onsubmit(new Event('submit',{cancelable:true}))");p.wait_for_timeout(600)
  r=[x for x in sent if not x.get('action')];assert len(r)==1 and 'va por su cuenta' in r[0]['pickup'] and r[0]['slot']=='5',(r,p.inner_text('#error'))

@@ -4,7 +4,7 @@ from pathlib import Path
 R=Path(__file__).resolve().parents[1];sys.path.insert(0,str(R/'scripts'));os.environ.setdefault('LOCAL','1')
 import revision_botones as r
 from playwright.sync_api import sync_playwright
-H=['8:30 AM','9:30 AM','10:30 AM','11:30 AM','1:10 PM','2:45 PM']
+H=['8:30 AM','9:30 AM','10:30 AM','11:30 AM','1:10 PM','2:10 PM']
 with sync_playwright() as pw:
  m,d=r.EQUIPOS.get(os.getenv('DISPOSITIVO',''),('chromium','Pixel 7'));b=getattr(pw,m).launch();o=dict(pw.devices[d]);o.pop('default_browser_type',None)
  for lang,s in [('','delfines-punta-cana'),('','delfines-explorer-punta-cana')]+[('/'+l,'delfines-punta-cana') for l in('en','fr','pt','it','de')]:

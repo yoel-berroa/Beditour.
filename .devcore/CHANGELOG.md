@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-01 · Delfines por su cuenta: la actividad empieza una hora después de la llegada (9:30, 11:30 y 2:10 p. m.), confirmado por el propietario.
+
 - 2027-01-01 · Web de pruebas, reserva: contador encima del total con figuritas (personas, unidades y capacidad máxima, taxi) en seis idiomas (tests/contador.py).
 
 - 2027-01-01 · Web de pruebas, reserva: cada parada lleva la figurita de lo que se llena (personas, hotel, calendario, reloj, carné y tarjeta), el cable del zip line es recto y más bajo, y el calendario completo aparece en su paso.

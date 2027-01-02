@@ -37,7 +37,7 @@ function simulador() {
       if (pide) r.availability = bote ? 'requested' : 'approved';
       if (Array.isArray(b.qty)) {
         const own = /cuenta/i.test(b.pickup || '') || b.origin !== 'Bayahibe' && !b.pickup;
-        const h = { 1: '09:30', 3: '11:30', 5: '14:45' };
+        const h = { 1: '09:30', 3: '11:30', 5: '14:10' };
         r.passenger_count = b.qty.reduce((a, n) => a + n, 0);
         ultima = { reference: r.reference, date: b.excursion_date, hotel: b.pickup, total: r.total_usd, link: linea ? r.paypal_link : '',
           details: { state: 'requested', method: b.payment_method, qty: b.qty, requested: b.slot, final: null, offer: null, route: { own, zone: b.origin, meeting: own ? 'Cabeza de Toro, Punta Cana' : 'Recepción del hotel', starts: h, slots: { 1: ['08:30'], 3: ['10:30'], 5: ['13:10'], B: ['08:00'] } } } };
