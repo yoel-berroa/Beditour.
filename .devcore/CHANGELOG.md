@@ -1,6 +1,6 @@
 # Historial DEV CORE
 
-- 2027-01-02 · Web de pruebas, tarjetas del inicio: foto más grande, una línea de texto, hasta cuatro figuritas con su palabra (`TARJETA` en scripts/figuras.py), duración donde se conoce, sello en la foto y a todo color antes de elegir zona. Pendiente del visto bueno del propietario.
+- 2027-01-02 · Tarjetas del inicio, aprobadas por el propietario y en la oficial: foto más grande, una línea de texto, hasta cuatro figuritas con su palabra (`TARJETA` en scripts/figuras.py), duración donde se conoce, sello en la foto y a todo color antes de elegir zona.
 
 - 2027-01-02 · Barra de arriba: el logo y «Beditours» llevan al inicio en su idioma; se esconde al bajar, vuelve al subir un poco y no aparece con la reserva abierta, en todas las páginas (tests/barra.py).
 
