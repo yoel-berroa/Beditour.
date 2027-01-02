@@ -10,6 +10,7 @@ ROOT=Path(__file__).resolve().parents[1];LOCAL=os.getenv('LOCAL')=='1';BREAK=os.
 H={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*','Access-Control-Allow-Methods':'*'}
 KEY,LINK='11111111-1111-4111-8111-111111111111','22222222-2222-4222-8222-222222222222'
 sent=[]
+CIERRES={'buggy': {'1': '06:10', '2': '09:10', '3': '12:10'}, 'adventure-park': {'1': '06:00', '2': '09:00', '3': '11:00'}, 'adventure-park-noche': {'4': '16:30'}, 'jet-ski-punta-cana': {'1': '06:00', '2': '10:00'}}
 def handle(route):
  q=route.request;u=urlparse(q.url);host=u.hostname or ''
  if host=='beditours.com':
@@ -33,7 +34,7 @@ def handle(route):
   return route.fulfill(headers=H,json=dict(ok=True,date='2030-01-08',reference='BED-PRUEBA',excursion='Isla Saona',amount=100,total=100,deposit=False,reservation='confirmed',payment='pending',can_pay=True))
  if u.path.endswith('/saona-availability'):   # Calendario real: solo lectura.
   if not LOCAL:return route.continue_()
-  if b.get('calendar'):return route.fulfill(headers=H,json=dict(ok=True,clock=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-4))).strftime('%Y-%m-%dT%H:%M:%S'),cutoff='23:59',blocked=[]))
+  if b.get('calendar'):return route.fulfill(headers=H,json=dict(ok=True,clock=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-4))).strftime('%Y-%m-%dT%H:%M:%S'),cutoff='23:59',shifts=CIERRES.get(b.get('tour')),blocked=[]))
   return route.fulfill(headers=H,json=dict(ok=True,configured=True,sales_open=True,available=999))
  route.abort()
 
@@ -41,7 +42,7 @@ def need(ok,msg):
  if not ok:raise AssertionError(msg)
 def money(p,sel):
  m=re.search(r'\$\s?([\d.,]+)',p.inner_text(sel));need(m,'no muestra el precio total');return int(re.sub(r'\D','',m[1]))
-# El diseño reserva en cuatro pasos: «Reservar» abre la ventana y «Continuar» avanza, como lo toca un cliente.
+# El diseño reserva por pasos (1 elegir, 2 hotel, 3 día, 4 turno si lo hay, 5 datos, 6 pago): «Reservar» abre la ventana y «Continuar» avanza, como lo toca un cliente.
 def tap(p,sel):
  el=p.locator(sel).first
  el.tap() if p.evaluate("navigator.maxTouchPoints>0") else el.click()
@@ -62,6 +63,14 @@ def zona(p,k):
 def foto(p,name):
  if os.getenv('FOTOS'):p.wait_for_timeout(700);p.screenshot(path=f"{os.environ['FOTOS']}/{os.getenv('DISPOSITIVO','telefono')}-{name}.jpg",type='jpeg',quality=60)
 def calendar(p,trigger):
+ soon=(datetime.date.today()+datetime.timedelta(days=5)).isoformat()
+ if p.locator('.d-mes').count():
+  p.wait_for_selector('.d-mes:not([hidden])')
+  for _ in range(4):
+   p.wait_for_timeout(700);ok=[d for d in p.locator('.d-mes button[data-v]:enabled').evaluate_all('b=>b.map(x=>x.dataset.v)') if d>=soon]
+   if ok:tap(p,f'.d-mes [data-v="{ok[0]}"]');return
+   tap(p,'.d-mes-cab button:last-child')
+  raise AssertionError('el calendario no ofrece fechas')
  p.click(trigger);days=p.locator('.salidas-modal .sal-days button:enabled')
  p.wait_for_selector('.salidas-modal[open]')
  for _ in range(4):
@@ -95,14 +104,16 @@ def tour(p,slug,pay='cash',origin=None,lang='',pack=None,own=False):
  need(own or p.is_visible(hotel),'el botón «Reservar» no abre el formulario')
  if ownpick:p.check('input[name=transport][value=own]:visible')
  elif not own:p.fill(hotel,'Sunscape Dominicus' if origin=='Bayahibe' else 'Hotel Embajador' if slug.endswith('-desde-santo-domingo') else 'Majestic Mirage')
- calendar(p,'[data-salidas] button')
+ if slug=='isla-saona' and not lang:foto(p,'3-hotel')
+ paso(p,3);calendar(p,'[data-salidas] button')
+ if slug=='isla-saona' and not lang:foto(p,'3-fecha')
+ if park or slug in('buggy','jet-ski-punta-cana'):paso(p,4)
  if slug in('buggy','jet-ski-punta-cana'):p.check('input[name=turno][value="2"]')
  if park:p.locator('label:not([hidden]):has(input[name=turno])').first.click()
- if slug=='isla-saona' and not lang:foto(p,'3-hotel-fecha')
- paso(p,3)
+ paso(p,5)
  if boat or slug=='buggy':p.select_option('#bt-count','2')
  for s,v in zip(('#customer-name','#customer-whatsapp','#customer-email') if saona else ('#bt-name','#bt-phone','#bt-email'),('Prueba Interna','+18095550100','qa@example.invalid')):p.fill(s,v)
- paso(p,4)
+ paso(p,6)
  if boat or slug in('jet-ski-punta-cana','catamaran-privado-punta-cana'):p.check('#bt-policy')
  if not boat and slug!='catamaran-privado-punta-cana':
   p.wait_for_function(f"!document.querySelector('input[name=payment_method][value={pay}]').disabled");p.check(f'input[name=payment_method][value={pay}]')
@@ -124,11 +135,11 @@ def dolphin(p,pay,origin,solo=None):
  if origin=='own':
   if p.locator('input[value=own]:visible:not(:checked)').count():p.check('input[value=own]:visible')
  else:p.fill('#hotel','Sunscape Dominicus' if origin=='Bayahibe' else 'Majestic Mirage')
- calendar(p,'#day-open')
+ paso(p,3);calendar(p,'#day-open');paso(p,4)
  if origin!='Bayahibe':p.check('#slots input[value="3"]')
- paso(p,3)
+ paso(p,5)
  for s,v in (('#name','Prueba Interna'),('#email','qa@example.invalid'),('#bt-phone','+18095550100')):p.fill(s,v)
- paso(p,4);p.select_option('#method',pay);shown=money(p,'#sum');n=len(sent);tap(p,'.d-res-pie button.d-coral')
+ paso(p,6);p.select_option('#method',pay);shown=money(p,'#sum');n=len(sent);tap(p,'.d-res-pie button.d-coral')
  for _ in range(40):
   if len(sent)>n:break
   p.wait_for_timeout(200)

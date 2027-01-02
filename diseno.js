@@ -3,12 +3,12 @@
 (()=>{
  const root=document.documentElement,lang=['en','fr','pt','it','de'].includes(root.lang)?root.lang:'es';
  const W={
-  es:{empieza:'Empieza aquí: elige tu zona',porCuenta:'Desde otro lugar',soloRecogida:'Coordinemos tu recogida',voySolo:'Voy por mi cuenta',escribir:'Escribir por WhatsApp',mensaje:'Hola, estoy en otro lugar y quiero cuadrar la recogida',sales:'¿Desde dónde sales?',pideZona:'Elige dónde te hospedas para ver tus precios.',noSale:'Esta excursión no tiene recogida en ',verSi:'Ver las que sí salen de ',otra:'Elegir otra zona',cierra:'Cerrar',donde:'¿Dónde te hospedas o te vas a hospedar?',desde:'Desde',verMiches:'Todo sobre excursiones desde Miches',miches:'Desde Miches: solo en el primer turno, con US$180 de transporte por cada grupo de hasta 10 personas. Recogida: Secrets Miches 7:00, Dreams Miches 7:05, Club Med Miches 7:25.',aviso:'Los precios son saliendo desde ahí.',taxi:'En algunas, el taxi o transporte se suma aparte.',que:'¿Qué te gustaría hacer?',todas:'Ver las # excursiones',ver:'Ver y reservar',facil:'Reservar es sencillo',p1:'Elige la excursión, el día y cuántos van.',p2:'Paga en línea o en efectivo el mismo día.',p3:'Te escribimos por WhatsApp con la hora de recogida.',nota:'En las privadas se paga un adelanto del 40 %, que no se devuelve si cancelas.',recoge:'Te recogemos',hotel:'En tu hotel',otro:'En tu hotel, o llegas por tu cuenta',suma:'El transporte se suma al total',cancela:'Cancela a tiempo',h24:'Hasta 24 horas antes',adelanto:'Adelanto del 40 %',resto:'El resto, el día de la excursión',precios:'Precios',reservar:'Reservar',paso:'Paso # de 4',t1:'Elige',t2:'El día',t3:'Tus datos',t4:'El pago',listo:'Listo',seguir:'Continuar',atras:'Atrás',cerrar:'Cerrar',dia:'Ver los # pasos del día',menos:'Ver menos',antes:'Antes de reservar',total:'Total',foto:'Fotos',elige:'Elige un día para continuar.'},
-  en:{empieza:'Start here: choose your area',porCuenta:'From somewhere else',soloRecogida:'Let’s arrange your pick-up',voySolo:'I’ll get there on my own',escribir:'Message us on WhatsApp',mensaje:'Hi, I am staying somewhere else and would like to arrange pick-up',sales:'Where are you leaving from?',pideZona:'Choose where you are staying to see your prices.',noSale:'This excursion has no pick-up in ',verSi:'See the ones leaving from ',otra:'Choose another area',cierra:'Close',donde:'Where are you staying, or where will you stay?',desde:'From',verMiches:'All about excursions from Miches',miches:'From Miches: first time slot only, plus US$180 for transport per group of up to 10 people. Pick-up: Secrets Miches 7:00, Dreams Miches 7:05, Club Med Miches 7:25.',aviso:'Prices are for departures from there.',taxi:'On some, the taxi or transport is added separately.',que:'What would you like to do?',todas:'See all # excursions',ver:'See and book',facil:'Booking is easy',p1:'Choose the excursion, the day and how many are going.',p2:'Pay online or in cash on the day.',p3:'We message you on WhatsApp with your pickup time.',nota:'Private tours require a 40% deposit, which is not refunded if you cancel.',recoge:'We pick you up',hotel:'At your hotel',otro:'At your hotel, or make your own way',suma:'Transport is added to the total',cancela:'Cancel in time',h24:'Up to 24 hours before',adelanto:'40% deposit',resto:'The rest on the day of the excursion',precios:'Prices',reservar:'Book',paso:'Step # of 4',t1:'Choose',t2:'The day',t3:'Your details',t4:'Payment',listo:'Done',seguir:'Continue',atras:'Back',cerrar:'Close',dia:'See all # steps of the day',menos:'See less',antes:'Before you book',total:'Total',foto:'Photos',elige:'Choose a day to continue.'},
-  fr:{empieza:'Commencez ici : choisissez votre zone',porCuenta:'Depuis un autre endroit',soloRecogida:'Organisons votre prise en charge',voySolo:'J’y vais par mes propres moyens',escribir:'Écrire sur WhatsApp',mensaje:'Bonjour, je loge ailleurs et je voudrais organiser la prise en charge',sales:'D’où partez-vous ?',pideZona:'Choisissez où vous logez pour voir vos prix.',noSale:'Cette excursion n’a pas de prise en charge à ',verSi:'Voir celles au départ de ',otra:'Choisir une autre zone',cierra:'Fermer',donde:'Où logez-vous ou allez-vous loger ?',desde:'De',verMiches:'Tout sur les excursions depuis Miches',miches:'Depuis Miches : premier créneau uniquement, avec US$180 de transport par groupe de 10 personnes maximum. Prise en charge : Secrets Miches 7:00, Dreams Miches 7:05, Club Med Miches 7:25.',aviso:'Les prix sont au départ de cet endroit.',taxi:'Pour certaines, le taxi ou le transport s’ajoute.',que:'Que souhaitez-vous faire ?',todas:'Voir les # excursions',ver:'Voir et réserver',facil:'Réserver est simple',p1:'Choisissez l’excursion, le jour et le nombre de personnes.',p2:'Payez en ligne ou en espèces le jour même.',p3:'Nous vous écrivons sur WhatsApp avec l’heure de prise en charge.',nota:'Les excursions privées demandent un acompte de 40 %, non remboursé si vous annulez.',recoge:'Nous venons vous chercher',hotel:'À votre hôtel',otro:'À votre hôtel, ou venez par vos propres moyens',suma:'Le transport s’ajoute au total',cancela:'Annulez à temps',h24:'Jusqu’à 24 heures avant',adelanto:'Acompte de 40 %',resto:'Le reste, le jour de l’excursion',precios:'Prix',reservar:'Réserver',paso:'Étape # sur 4',t1:'Choisir',t2:'Le jour',t3:'Vos coordonnées',t4:'Le paiement',listo:'Terminé',seguir:'Continuer',atras:'Retour',cerrar:'Fermer',dia:'Voir les # étapes de la journée',menos:'Voir moins',antes:'Avant de réserver',total:'Total',foto:'Photos',elige:'Choisissez un jour pour continuer.'},
-  pt:{empieza:'Comece aqui: escolha sua região',porCuenta:'De outro lugar',soloRecogida:'Vamos combinar sua busca',voySolo:'Vou por conta própria',escribir:'Escrever no WhatsApp',mensaje:'Olá, estou em outro lugar e quero combinar a busca',sales:'De onde você sai?',pideZona:'Escolha onde está hospedado para ver seus preços.',noSale:'Este passeio não busca em ',verSi:'Ver os que saem de ',otra:'Escolher outra zona',cierra:'Fechar',donde:'Onde você está ou vai ficar hospedado?',desde:'De',verMiches:'Tudo sobre passeios saindo de Miches',miches:'Saindo de Miches: só no primeiro turno, com US$180 de transporte por grupo de até 10 pessoas. Busca: Secrets Miches 7:00, Dreams Miches 7:05, Club Med Miches 7:25.',aviso:'Os preços são saindo desse lugar.',taxi:'Em alguns, o táxi ou transporte é somado à parte.',que:'O que você gostaria de fazer?',todas:'Ver os # passeios',ver:'Ver e reservar',facil:'Reservar é simples',p1:'Escolha o passeio, o dia e quantas pessoas vão.',p2:'Pague on-line ou em dinheiro no mesmo dia.',p3:'Escrevemos pelo WhatsApp com o horário de busca.',nota:'Nos privativos, paga-se um sinal de 40 %, que não é devolvido se você cancelar.',recoge:'Buscamos você',hotel:'No seu hotel',otro:'No seu hotel, ou vá por conta própria',suma:'O transporte é somado ao total',cancela:'Cancele a tempo',h24:'Até 24 horas antes',adelanto:'Sinal de 40 %',resto:'O restante, no dia do passeio',precios:'Preços',reservar:'Reservar',paso:'Passo # de 4',t1:'Escolha',t2:'O dia',t3:'Seus dados',t4:'O pagamento',listo:'Pronto',seguir:'Continuar',atras:'Voltar',cerrar:'Fechar',dia:'Ver os # passos do dia',menos:'Ver menos',antes:'Antes de reservar',total:'Total',foto:'Fotos',elige:'Escolha um dia para continuar.'},
-  it:{empieza:'Inizia qui: scegli la tua zona',porCuenta:'Da un altro posto',soloRecogida:'Organizziamo il tuo prelievo',voySolo:'Arrivo per conto mio',escribir:'Scrivici su WhatsApp',mensaje:'Ciao, alloggio altrove e vorrei organizzare il prelievo',sales:'Da dove parti?',pideZona:'Scegli dove alloggi per vedere i tuoi prezzi.',noSale:'Questa escursione non prevede il ritiro a ',verSi:'Vedi quelle in partenza da ',otra:'Scegli un’altra zona',cierra:'Chiudi',donde:'Dove alloggi o alloggerai?',desde:'Da',verMiches:'Tutto sulle escursioni da Miches',miches:'Da Miches: solo nel primo turno, con US$180 di trasporto per gruppo fino a 10 persone. Ritiro: Secrets Miches 7:00, Dreams Miches 7:05, Club Med Miches 7:25.',aviso:'I prezzi sono con partenza da lì.',taxi:'In alcune, il taxi o il trasporto si aggiunge a parte.',que:'Che cosa ti piacerebbe fare?',todas:'Vedi le # escursioni',ver:'Vedi e prenota',facil:'Prenotare è semplice',p1:'Scegli l’escursione, il giorno e quanti siete.',p2:'Paga online o in contanti il giorno stesso.',p3:'Ti scriviamo su WhatsApp con l’orario di ritiro.',nota:'Per le private si paga un acconto del 40 %, che non viene rimborsato se cancelli.',recoge:'Veniamo a prenderti',hotel:'Al tuo hotel',otro:'Al tuo hotel, oppure arrivi per conto tuo',suma:'Il trasporto si aggiunge al totale',cancela:'Cancella in tempo',h24:'Fino a 24 ore prima',adelanto:'Acconto del 40 %',resto:'Il resto, il giorno dell’escursione',precios:'Prezzi',reservar:'Prenota',paso:'Passo # di 4',t1:'Scegli',t2:'Il giorno',t3:'I tuoi dati',t4:'Il pagamento',listo:'Fatto',seguir:'Continua',atras:'Indietro',cerrar:'Chiudi',dia:'Vedi le # tappe della giornata',menos:'Vedi meno',antes:'Prima di prenotare',total:'Totale',foto:'Foto',elige:'Scegli un giorno per continuare.'},
-  de:{empieza:'Hier starten: Wählen Sie Ihre Gegend',porCuenta:'Von einem anderen Ort',soloRecogida:'Klären wir Ihre Abholung',voySolo:'Ich reise selbst an',escribir:'Per WhatsApp schreiben',mensaje:'Hallo, ich wohne woanders und möchte die Abholung klären',sales:'Von wo starten Sie?',pideZona:'Wählen Sie Ihre Unterkunft, um Ihre Preise zu sehen.',noSale:'Für diesen Ausflug gibt es keine Abholung in ',verSi:'Ausflüge ansehen ab ',otra:'Andere Gegend wählen',cierra:'Schließen',donde:'Wo übernachten Sie, jetzt oder auf der Reise?',desde:'Ab',verMiches:'Alles über Ausflüge ab Miches',miches:'Ab Miches: nur im ersten Zeitfenster, zzgl. US$180 Transport pro Gruppe bis 10 Personen. Abholung: Secrets Miches 7:00, Dreams Miches 7:05, Club Med Miches 7:25.',aviso:'Die Preise gelten für die Abfahrt von dort.',taxi:'Bei einigen kommt das Taxi oder der Transport hinzu.',que:'Was möchten Sie erleben?',todas:'Alle # Ausflüge ansehen',ver:'Ansehen und buchen',facil:'Buchen ist einfach',p1:'Wählen Sie den Ausflug, den Tag und die Personenzahl.',p2:'Zahlen Sie online oder am selben Tag bar.',p3:'Wir schreiben Ihnen per WhatsApp die Abholzeit.',nota:'Bei privaten Ausflügen zahlen Sie 40 % an; bei Stornierung wird die Anzahlung nicht erstattet.',recoge:'Wir holen Sie ab',hotel:'An Ihrem Hotel',otro:'An Ihrem Hotel, oder Sie reisen selbst an',suma:'Der Transport kommt zum Gesamtpreis hinzu',cancela:'Rechtzeitig stornieren',h24:'Bis 24 Stunden vorher',adelanto:'40 % Anzahlung',resto:'Der Rest am Tag des Ausflugs',precios:'Preise',reservar:'Buchen',paso:'Schritt # von 4',t1:'Auswahl',t2:'Der Tag',t3:'Ihre Daten',t4:'Zahlung',listo:'Fertig',seguir:'Weiter',atras:'Zurück',cerrar:'Schließen',dia:'Alle # Stationen des Tages',menos:'Weniger anzeigen',antes:'Vor der Buchung',total:'Gesamt',foto:'Fotos',elige:'Wählen Sie einen Tag, um fortzufahren.'}
+  es:{empieza:'Empieza aquí: elige tu zona',porCuenta:'Desde otro lugar',soloRecogida:'Coordinemos tu recogida',voySolo:'Voy por mi cuenta',escribir:'Escribir por WhatsApp',mensaje:'Hola, estoy en otro lugar y quiero cuadrar la recogida',sales:'¿Desde dónde sales?',pideZona:'Elige dónde te hospedas para ver tus precios.',noSale:'Esta excursión no tiene recogida en ',verSi:'Ver las que sí salen de ',otra:'Elegir otra zona',cierra:'Cerrar',donde:'¿Dónde te hospedas o te vas a hospedar?',desde:'Desde',verMiches:'Todo sobre excursiones desde Miches',miches:'Desde Miches: solo en el primer turno, con US$180 de transporte por cada grupo de hasta 10 personas. Recogida: Secrets Miches 7:00, Dreams Miches 7:05, Club Med Miches 7:25.',aviso:'Los precios son saliendo desde ahí.',taxi:'En algunas, el taxi o transporte se suma aparte.',que:'¿Qué te gustaría hacer?',todas:'Ver las # excursiones',ver:'Ver y reservar',facil:'Reservar es sencillo',p1:'Elige la excursión, el día y cuántos van.',p2:'Paga en línea o en efectivo el mismo día.',p3:'Te escribimos por WhatsApp con la hora de recogida.',nota:'En las privadas se paga un adelanto del 40 %, que no se devuelve si cancelas.',recoge:'Te recogemos',hotel:'En tu hotel',otro:'En tu hotel, o llegas por tu cuenta',suma:'El transporte se suma al total',cancela:'Cancela a tiempo',h24:'Hasta 24 horas antes',adelanto:'Adelanto del 40 %',resto:'El resto, el día de la excursión',precios:'Precios',reservar:'Reservar',paso:'Paso # de @',t1:'Elige',t2:'Tu hotel',t3:'El día',t4:'Tu turno',t5:'Tus datos',t6:'El pago',listo:'Listo',seguir:'Continuar',atras:'Atrás',cerrar:'Cerrar',dia:'Ver los # pasos del día',menos:'Ver menos',antes:'Antes de reservar',total:'Total',foto:'Fotos',elige:'Elige un día para continuar.'},
+  en:{empieza:'Start here: choose your area',porCuenta:'From somewhere else',soloRecogida:'Let’s arrange your pick-up',voySolo:'I’ll get there on my own',escribir:'Message us on WhatsApp',mensaje:'Hi, I am staying somewhere else and would like to arrange pick-up',sales:'Where are you leaving from?',pideZona:'Choose where you are staying to see your prices.',noSale:'This excursion has no pick-up in ',verSi:'See the ones leaving from ',otra:'Choose another area',cierra:'Close',donde:'Where are you staying, or where will you stay?',desde:'From',verMiches:'All about excursions from Miches',miches:'From Miches: first time slot only, plus US$180 for transport per group of up to 10 people. Pick-up: Secrets Miches 7:00, Dreams Miches 7:05, Club Med Miches 7:25.',aviso:'Prices are for departures from there.',taxi:'On some, the taxi or transport is added separately.',que:'What would you like to do?',todas:'See all # excursions',ver:'See and book',facil:'Booking is easy',p1:'Choose the excursion, the day and how many are going.',p2:'Pay online or in cash on the day.',p3:'We message you on WhatsApp with your pickup time.',nota:'Private tours require a 40% deposit, which is not refunded if you cancel.',recoge:'We pick you up',hotel:'At your hotel',otro:'At your hotel, or make your own way',suma:'Transport is added to the total',cancela:'Cancel in time',h24:'Up to 24 hours before',adelanto:'40% deposit',resto:'The rest on the day of the excursion',precios:'Prices',reservar:'Book',paso:'Step # of @',t1:'Choose',t2:'Your hotel',t3:'The day',t4:'Your time slot',t5:'Your details',t6:'Payment',listo:'Done',seguir:'Continue',atras:'Back',cerrar:'Close',dia:'See all # steps of the day',menos:'See less',antes:'Before you book',total:'Total',foto:'Photos',elige:'Choose a day to continue.'},
+  fr:{empieza:'Commencez ici : choisissez votre zone',porCuenta:'Depuis un autre endroit',soloRecogida:'Organisons votre prise en charge',voySolo:'J’y vais par mes propres moyens',escribir:'Écrire sur WhatsApp',mensaje:'Bonjour, je loge ailleurs et je voudrais organiser la prise en charge',sales:'D’où partez-vous ?',pideZona:'Choisissez où vous logez pour voir vos prix.',noSale:'Cette excursion n’a pas de prise en charge à ',verSi:'Voir celles au départ de ',otra:'Choisir une autre zone',cierra:'Fermer',donde:'Où logez-vous ou allez-vous loger ?',desde:'De',verMiches:'Tout sur les excursions depuis Miches',miches:'Depuis Miches : premier créneau uniquement, avec US$180 de transport par groupe de 10 personnes maximum. Prise en charge : Secrets Miches 7:00, Dreams Miches 7:05, Club Med Miches 7:25.',aviso:'Les prix sont au départ de cet endroit.',taxi:'Pour certaines, le taxi ou le transport s’ajoute.',que:'Que souhaitez-vous faire ?',todas:'Voir les # excursions',ver:'Voir et réserver',facil:'Réserver est simple',p1:'Choisissez l’excursion, le jour et le nombre de personnes.',p2:'Payez en ligne ou en espèces le jour même.',p3:'Nous vous écrivons sur WhatsApp avec l’heure de prise en charge.',nota:'Les excursions privées demandent un acompte de 40 %, non remboursé si vous annulez.',recoge:'Nous venons vous chercher',hotel:'À votre hôtel',otro:'À votre hôtel, ou venez par vos propres moyens',suma:'Le transport s’ajoute au total',cancela:'Annulez à temps',h24:'Jusqu’à 24 heures avant',adelanto:'Acompte de 40 %',resto:'Le reste, le jour de l’excursion',precios:'Prix',reservar:'Réserver',paso:'Étape # sur @',t1:'Choisir',t2:'Votre hôtel',t3:'Le jour',t4:'Votre horaire',t5:'Vos coordonnées',t6:'Le paiement',listo:'Terminé',seguir:'Continuer',atras:'Retour',cerrar:'Fermer',dia:'Voir les # étapes de la journée',menos:'Voir moins',antes:'Avant de réserver',total:'Total',foto:'Photos',elige:'Choisissez un jour pour continuer.'},
+  pt:{empieza:'Comece aqui: escolha sua região',porCuenta:'De outro lugar',soloRecogida:'Vamos combinar sua busca',voySolo:'Vou por conta própria',escribir:'Escrever no WhatsApp',mensaje:'Olá, estou em outro lugar e quero combinar a busca',sales:'De onde você sai?',pideZona:'Escolha onde está hospedado para ver seus preços.',noSale:'Este passeio não busca em ',verSi:'Ver os que saem de ',otra:'Escolher outra zona',cierra:'Fechar',donde:'Onde você está ou vai ficar hospedado?',desde:'De',verMiches:'Tudo sobre passeios saindo de Miches',miches:'Saindo de Miches: só no primeiro turno, com US$180 de transporte por grupo de até 10 pessoas. Busca: Secrets Miches 7:00, Dreams Miches 7:05, Club Med Miches 7:25.',aviso:'Os preços são saindo desse lugar.',taxi:'Em alguns, o táxi ou transporte é somado à parte.',que:'O que você gostaria de fazer?',todas:'Ver os # passeios',ver:'Ver e reservar',facil:'Reservar é simples',p1:'Escolha o passeio, o dia e quantas pessoas vão.',p2:'Pague on-line ou em dinheiro no mesmo dia.',p3:'Escrevemos pelo WhatsApp com o horário de busca.',nota:'Nos privativos, paga-se um sinal de 40 %, que não é devolvido se você cancelar.',recoge:'Buscamos você',hotel:'No seu hotel',otro:'No seu hotel, ou vá por conta própria',suma:'O transporte é somado ao total',cancela:'Cancele a tempo',h24:'Até 24 horas antes',adelanto:'Sinal de 40 %',resto:'O restante, no dia do passeio',precios:'Preços',reservar:'Reservar',paso:'Passo # de @',t1:'Escolha',t2:'Seu hotel',t3:'O dia',t4:'Seu horário',t5:'Seus dados',t6:'O pagamento',listo:'Pronto',seguir:'Continuar',atras:'Voltar',cerrar:'Fechar',dia:'Ver os # passos do dia',menos:'Ver menos',antes:'Antes de reservar',total:'Total',foto:'Fotos',elige:'Escolha um dia para continuar.'},
+  it:{empieza:'Inizia qui: scegli la tua zona',porCuenta:'Da un altro posto',soloRecogida:'Organizziamo il tuo prelievo',voySolo:'Arrivo per conto mio',escribir:'Scrivici su WhatsApp',mensaje:'Ciao, alloggio altrove e vorrei organizzare il prelievo',sales:'Da dove parti?',pideZona:'Scegli dove alloggi per vedere i tuoi prezzi.',noSale:'Questa escursione non prevede il ritiro a ',verSi:'Vedi quelle in partenza da ',otra:'Scegli un’altra zona',cierra:'Chiudi',donde:'Dove alloggi o alloggerai?',desde:'Da',verMiches:'Tutto sulle escursioni da Miches',miches:'Da Miches: solo nel primo turno, con US$180 di trasporto per gruppo fino a 10 persone. Ritiro: Secrets Miches 7:00, Dreams Miches 7:05, Club Med Miches 7:25.',aviso:'I prezzi sono con partenza da lì.',taxi:'In alcune, il taxi o il trasporto si aggiunge a parte.',que:'Che cosa ti piacerebbe fare?',todas:'Vedi le # escursioni',ver:'Vedi e prenota',facil:'Prenotare è semplice',p1:'Scegli l’escursione, il giorno e quanti siete.',p2:'Paga online o in contanti il giorno stesso.',p3:'Ti scriviamo su WhatsApp con l’orario di ritiro.',nota:'Per le private si paga un acconto del 40 %, che non viene rimborsato se cancelli.',recoge:'Veniamo a prenderti',hotel:'Al tuo hotel',otro:'Al tuo hotel, oppure arrivi per conto tuo',suma:'Il trasporto si aggiunge al totale',cancela:'Cancella in tempo',h24:'Fino a 24 ore prima',adelanto:'Acconto del 40 %',resto:'Il resto, il giorno dell’escursione',precios:'Prezzi',reservar:'Prenota',paso:'Passo # di @',t1:'Scegli',t2:'Il tuo hotel',t3:'Il giorno',t4:'Il tuo turno',t5:'I tuoi dati',t6:'Il pagamento',listo:'Fatto',seguir:'Continua',atras:'Indietro',cerrar:'Chiudi',dia:'Vedi le # tappe della giornata',menos:'Vedi meno',antes:'Prima di prenotare',total:'Totale',foto:'Foto',elige:'Scegli un giorno per continuare.'},
+  de:{empieza:'Hier starten: Wählen Sie Ihre Gegend',porCuenta:'Von einem anderen Ort',soloRecogida:'Klären wir Ihre Abholung',voySolo:'Ich reise selbst an',escribir:'Per WhatsApp schreiben',mensaje:'Hallo, ich wohne woanders und möchte die Abholung klären',sales:'Von wo starten Sie?',pideZona:'Wählen Sie Ihre Unterkunft, um Ihre Preise zu sehen.',noSale:'Für diesen Ausflug gibt es keine Abholung in ',verSi:'Ausflüge ansehen ab ',otra:'Andere Gegend wählen',cierra:'Schließen',donde:'Wo übernachten Sie, jetzt oder auf der Reise?',desde:'Ab',verMiches:'Alles über Ausflüge ab Miches',miches:'Ab Miches: nur im ersten Zeitfenster, zzgl. US$180 Transport pro Gruppe bis 10 Personen. Abholung: Secrets Miches 7:00, Dreams Miches 7:05, Club Med Miches 7:25.',aviso:'Die Preise gelten für die Abfahrt von dort.',taxi:'Bei einigen kommt das Taxi oder der Transport hinzu.',que:'Was möchten Sie erleben?',todas:'Alle # Ausflüge ansehen',ver:'Ansehen und buchen',facil:'Buchen ist einfach',p1:'Wählen Sie den Ausflug, den Tag und die Personenzahl.',p2:'Zahlen Sie online oder am selben Tag bar.',p3:'Wir schreiben Ihnen per WhatsApp die Abholzeit.',nota:'Bei privaten Ausflügen zahlen Sie 40 % an; bei Stornierung wird die Anzahlung nicht erstattet.',recoge:'Wir holen Sie ab',hotel:'An Ihrem Hotel',otro:'An Ihrem Hotel, oder Sie reisen selbst an',suma:'Der Transport kommt zum Gesamtpreis hinzu',cancela:'Rechtzeitig stornieren',h24:'Bis 24 Stunden vorher',adelanto:'40 % Anzahlung',resto:'Der Rest am Tag des Ausflugs',precios:'Preise',reservar:'Buchen',paso:'Schritt # von @',t1:'Auswahl',t2:'Ihr Hotel',t3:'Der Tag',t4:'Ihre Uhrzeit',t5:'Ihre Daten',t6:'Zahlung',listo:'Fertig',seguir:'Weiter',atras:'Zurück',cerrar:'Schließen',dia:'Alle # Stationen des Tages',menos:'Weniger anzeigen',antes:'Vor der Buchung',total:'Gesamt',foto:'Fotos',elige:'Wählen Sie einen Tag, um fortzufahren.'}
  }[lang];
  // Zonas: «otro lugar» (abre WhatsApp, no reserva), las que se hacen por cuenta propia y los avisos de cada salida (propietario, 1/1/2027).
  const V={
@@ -28,7 +28,7 @@
 
  // Figuritas propias (figuras.svg): una por cada cosa que incluye la excursión.
  const EMOJI={'🚐':'bus','⛵':'cat','🏝':'estrella','🏖':'estrella','🍽':'plato','🥤':'vaso','🍹':'copa','🍷':'vino','🧭':'guia','🤿':'snorkel','🐢':'tortuga','🎟':'boleto','☕':'cafe','🚤':'lancha','🛻':'camion','🐴':'caballo','🏁':'buggy','⛑':'casco','💧':'cenote','🏊':'cascada','🐬':'delfin','🦜':'ave','🦭':'foca','🍪':'galleta','🪂':'zip','🎶':'nota','🎉':'fiesta'};
- const figure=k=>{const n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg'),u=document.createElementNS(n,'use');s.setAttribute('viewBox','0 0 48 48');s.setAttribute('aria-hidden','true');s.classList.add('d-fig');u.setAttribute('href','/figuras.svg?v=4#'+k);s.append(u);return s};
+ const figure=k=>{const n='http://www.w3.org/2000/svg',s=document.createElementNS(n,'svg'),u=document.createElementNS(n,'use');s.setAttribute('viewBox','0 0 48 48');s.setAttribute('aria-hidden','true');s.classList.add('d-fig');u.setAttribute('href','/figuras.svg?v=7#'+k);s.append(u);return s};
  function figures(){
   $$('.bt-inc li').forEach(li=>{const e=$('span[aria-hidden]',li),k=EMOJI[Object.keys(EMOJI).find(x=>e?.textContent.startsWith(x))];if(k)e.replaceWith(figure(k))});
   // Cada texto con data-f (lo pone scripts/figuras.py) lleva su figurita delante; en las tarjetas, solo la figurita.
@@ -39,7 +39,7 @@
    e.classList.add('d-con');e.prepend(figure(e.dataset.f));
   });
   // Las opciones que crea formulario.js no están en el HTML.
-  $$('.bf-how input').forEach(i=>i.after(figure(i.value==='own'?'muelle':'bus')));
+  $$('.bf-how input').forEach(i=>i.after(figure(i.value==='own'?(/saona|catalina|jet-ski|catamaran/.test(location.pathname)?'muelle':/domingo/.test(location.pathname)?'monumento':/samana/.test(location.pathname)?'ballena':'arbol'):'bus')));
   $$('h2[data-t]').forEach(h=>{const u=h.nextElementSibling?.matches('ul')?h.nextElementSibling:$('ul',h.closest('section')||h.parentElement);if(u&&!u.dataset.t&&(h.compareDocumentPosition(u)&4))u.dataset.t=h.dataset.t});
  }
 
@@ -512,11 +512,36 @@
   loose.forEach(e=>e.remove());
   body.append(block);if(!block.contains(panel))body.append(panel);
   $$('.quote-note',main).filter(e=>!wiz.contains(e)&&!e.closest('.buggy-units')).forEach(e=>body.append(e));
-  const back=button('d-ico-b','',()=>step>1&&step<5?show(step-1):close());back.setAttribute('aria-label',W.atras);back.append(icon(I.atras));
+  const back=button('d-ico-b','',()=>step>1&&step<7?show(pasos()[pasos().indexOf(step)-1]||1):close());back.setAttribute('aria-label',W.atras);back.append(icon(I.atras));
   const shut=button('d-ico-b','',()=>close());shut.setAttribute('aria-label',W.cerrar);shut.append(icon(I.cerrar));
   const title=make('div','d-res-tit'),name=make('strong','',clean($('h1'))),where=make('span'),bars=make('div','d-barras');
-  title.append(name,where);bars.setAttribute('aria-hidden','true');for(let i=0;i<4;i++)bars.append(make('i'));
-  const line=make('div','d-res-lin');line.append(back,title,shut);head.append(line,bars);
+  title.append(name,where);bars.setAttribute('aria-hidden','true');
+  // El camino de la reserva: cada paso tiene su figurita, y el vehículo de cada excursión va de una a otra hasta su destino.
+  const slug=location.pathname.split('/').pop()||'',ride=/^santo-domingo/.test(slug)?'capital':(slug.match(/buggy|polaris|zip|caballo|river|delfin|jet|lancha|barco|samana|adventure|catamaran|vip|catalina/)||['saona'])[0];
+  // Vehículo y destino son de la excursión. Cada parada enseña lo que se llena en ese paso: personas, hotel, día, turno, datos y pago.
+  const noche=/noche/.test(slug),[lleva,meta]={capital:['bus','tresojos'],buggy:['buggy','pista'],polaris:['buggy','pista'],zip:['tirolina','piscina'],caballo:['jinete','cenote'],river:['bus','rio'],adventure:['bus','cenote'],
+   catamaran:['cat','palmera'],delfin:['bus','delfin'],jet:['jet','palmera'],lancha:['lancha','palmera'],barco:['lancha','palmera'],samana:['lancha','palmera'],vip:['cat','palmera'],catalina:['cat','palmera'],saona:['cat','palmera']}[ride],paradas=['grupo','hotel','calendario','reloj','licencia','tarjeta'];
+  const car=make('span','d-viaja'),fin=make('span','d-meta-fin');let est=[];
+  const camino=tot=>{
+   if(est.length===tot)return;
+   est.forEach(e=>e.remove());$$('i',bars).forEach(e=>e.remove());bars.style.setProperty('--tot',tot);
+   est=paradas.filter((f,n)=>tot>5||n!==3).map((f,n)=>{const s=make('span','d-est'),i=make('i');for(const e of [s,i])e.style.setProperty('--n',n);s.append(figure(f));bars.append(i,s);return s});
+  };
+  car.append(figure(lleva));fin.append(figure(meta));bars.append(car,fin);if(/cat|lancha|jet/.test(lleva))bars.classList.add('d-mar');
+  // Zip line: la persona se desliza por el cable, de parada en parada, y al final cae al agua.
+  if(ride==='zip'){
+   bars.classList.add('d-tirolina');fin.append(figure('splash'));
+   const n='http://www.w3.org/2000/svg',cable=document.createElementNS(n,'svg'),raya=document.createElementNS(n,'path');
+   cable.setAttribute('class','d-cable');cable.setAttribute('viewBox','0 0 100 100');cable.setAttribute('preserveAspectRatio','none');raya.setAttribute('d','M0 50H100');cable.append(raya);bars.prepend(cable);
+  }
+  const quieto=matchMedia('(prefers-reduced-motion:reduce)');
+  // Al pasar de paso el vehículo se mece un poco; en el zip line, la persona se balancea al frenar.
+  const mece=()=>{if(quieto.matches||!car.animate)return;const g=ride==='zip'?[0,26,-16,9,-4,0]:[0,-7,5,-3,0];car.firstChild.animate(g.map(x=>({transform:'rotate('+x+'deg)'})),{duration:ride==='zip'?1100:700,easing:'ease-in-out'})};
+  // Samaná en temporada: el barquito va hacia la ballena.
+  if(ride==='samana')main.addEventListener('change',()=>setTimeout(()=>fin.replaceChildren(figure($('input[name="sam-version"]:checked',main)?.value==='ballenas'?'ballena':'palmera'))));
+  const photo=$('.d-portada img',main)||$('main figure img,main img'),thumb=make('span','d-mini');
+  if(photo){const i=new Image();i.alt='';i.src=photo.currentSrc||photo.src;thumb.append(i)}
+  const line=make('div','d-res-lin');line.append(back,thumb,title,shut);head.append(line,bars);
   const sum=make('div','d-total'),sumT=make('span','',W.total),sumN=make('strong'),next=button('d-coral',W.seguir,advance);
   sum.append(sumT,sumN);foot.append(sum,next);
   const say=make('p','d-aviso');say.setAttribute('role','status');foot.prepend(say);
@@ -526,32 +551,198 @@
   wiz.append(head,body,foot);wiz.hidden=true;($('#shop')||main).append(wiz);
 
   const inside=$$('.bf-card',$('#df-rest')||form);
-  $$('.bf-card',wiz).forEach(c=>{const k=inside.indexOf(c);c.dataset.d=k<0?1:k===inside.length-1?4:k===inside.length-2?3:2});
-  let step=1,done=false;
+  $$('.bf-card',wiz).forEach(c=>{const k=inside.indexOf(c);c.dataset.d=k<0?1:k===inside.length-1?6:k===inside.length-2?5:$('.sal-field',c)?3:$('input[name=turno],#slots',c)?4:2});
+  // Hotel, día y turno van cada uno en su paso. Sin turnos, ese paso no existe.
+  const deTurno=$('.bf-card[data-d="4"]',wiz),pasos=()=>deTurno&&!deTurno.hidden?[1,2,3,4,5,6]:[1,2,3,5,6];
+  // Delfines: la llegada se pregunta con el hotel, como en las demás. La zona ya se dijo al principio.
+  if(dolphin){
+   const ops=$$('input[name="bf-origin"]',wiz),card=ops[0]?.closest('.bf-card');
+   if(card){
+    card.dataset.d=2;const h=$('.bf-step',card);h.lastChild.textContent=' '+{es:'¿Cómo quieres llegar?',en:'How will you get there?',fr:'Comment souhaitez-vous venir ?',pt:'Como você quer chegar?',it:'Come vuoi arrivare?',de:'Wie möchten Sie anreisen?'}[lang];
+    const mi=()=>{try{return localStorage.getItem('d-lugar')==='bay'?'Bayahibe':'Punta Cana'}catch{return 'Punta Cana'}};
+    for(const o of ops)if(o.value!=='own')$('span',o.closest('label')).textContent={es:'Recógeme en mi hotel',en:'Pick me up at my hotel',fr:'Venez me chercher à mon hôtel',pt:'Buscar no meu hotel',it:'Venite a prendermi in hotel',de:'Holen Sie mich am Hotel ab'}[lang],$('.d-fig',o.closest('label'))?.replaceWith(figure('bus'));
+    const ver=()=>{const el=ops.find(o=>o.checked&&o.value!=='own')?.value||mi();ops.forEach(o=>o.closest('label').classList.toggle('d-luego',o.value!=='own'&&o.value!==el))};
+    // La zona elegida ya dice desde dónde sale: el precio es el suyo desde el primer paso.
+    const segunZona=()=>{const o=ops.find(x=>x.value===mi()),c=ops.find(x=>x.checked);if(o&&c&&c!==o&&c.value!=='own'&&!$('#hotel',form)?.value){o.checked=true;for(const e of ['input','change'])o.dispatchEvent(new Event(e,{bubbles:true}))}ver()};
+    for(const e of ['input','change'])form.addEventListener(e,()=>setTimeout(ver,60));
+    document.addEventListener('click',()=>setTimeout(segunZona,80));segunZona();setTimeout(segunZona,600);
+   }
+  }
+  // Lo que informa pero no hace falta para seguir va plegado, para que cada paso quepa en la pantalla.
+  const plega=(titulo,cosas,poner)=>{
+   cosas=cosas.filter(Boolean);if(!cosas.length)return;
+   const d=make('details','d-plega');d.append(make('summary','',titulo[lang]));poner(d);d.append(...cosas);return d;
+  };
+  const INFO={es:'Más información',en:'More information',fr:'Plus d’informations',pt:'Mais informações',it:'Altre informazioni',de:'Weitere Informationen'};
+  {
+   const s=$('#saona',wiz),sueltos=s?$$(':scope>p:not([role]):not([id])',s).filter(p=>clean(p)):[];
+   plega(INFO,sueltos,d=>s.append(d));
+   if(dolphin)plega({es:'Precios desde Bayahíbe',en:'Prices from Bayahíbe',fr:'Prix depuis Bayahíbe',pt:'Preços saindo de Bayahíbe',it:'Prezzi da Bayahíbe',de:'Preise ab Bayahíbe'},$$('.bf-card[data-d="1"] .bf-hint',wiz).filter(p=>/US\$/.test(p.textContent)),d=>$$('.bf-card[data-d="1"]',wiz).pop().append(d));
+   const sal=$('.sal-field',form),cierre=sal&&$$(':scope>.sal-help:not([id]),:scope>a',sal);
+   if(cierre?.length){
+    const d=plega({es:'¿Hasta qué hora puedo reservar?',en:'How late can I book?',fr:'Jusqu’à quelle heure puis-je réserver ?',pt:'Até que horas posso reservar?',it:'Fino a che ora posso prenotare?',de:'Bis wann kann ich buchen?'},cierre,d=>sal.append(d)),mal=()=>{if(cierre[0].classList.contains('sal-mal'))d.open=true};
+    new MutationObserver(mal).observe(cierre[0],{attributes:true});mal();
+   }
+   const extra=[...new Set($$('#customer-room,#bt-room,#room,#customer-notes,select[name=found_via]',form).map(e=>e.closest('label')))];
+   if(extra[0]){const sitio=extra[0].previousElementSibling;plega({es:'Habitación y otros datos (opcional)',en:'Room and other details (optional)',fr:'Chambre et autres détails (facultatif)',pt:'Quarto e outros dados (opcional)',it:'Camera e altri dati (facoltativo)',de:'Zimmer und weitere Angaben (optional)'},extra,d=>sitio.after(d))}
+   const pago=$('.bf-card[data-d="6"]',wiz),uso=$$(':scope>p:not([class]):not([id])',pago).filter(p=>!/%/.test(p.textContent));
+   plega({es:'Cómo funciona el pago',en:'How payment works',fr:'Comment fonctionne le paiement',pt:'Como funciona o pagamento',it:'Come funziona il pagamento',de:'So funktioniert die Zahlung'},[$('.notice',pago)],d=>$('.bt-policy',pago).before(d));
+   plega({es:'Foto de asistencia y uso de tus datos',en:'Attendance photo and use of your data',fr:'Photo de présence et utilisation de vos données',pt:'Foto de presença e uso dos seus dados',it:'Foto di presenza e uso dei tuoi dati',de:'Anwesenheitsfoto und Nutzung Ihrer Daten'},[$('.bt-foto',pago),...uso],d=>$('.bt-policy',pago).after(d));
+  }
+  let step=1,lejos=1,done=false;
   const total=$('#total',controls)||$('#sum');
   const amount=()=>(clean(total).match(/US\$[\d.,]+/)||[''])[0];
   // Solo se reescribe lo que cambia: en iPhone, cambiar el texto del botón en mitad de un toque hacía que se perdiera.
   const write=(e,t)=>{if(e.textContent!==t)e.textContent=t};
-  const paint=()=>{const a=amount();write(sumN,a);sum.style.visibility=a?'':'hidden';if(step===4){write(next,clean(submit));next.disabled=submit.disabled}else{write(next,W.seguir);next.disabled=false}};
-  const watch=new MutationObserver(paint);
+  const paint=()=>{const a=amount();write(sumN,a);sum.style.visibility=a?'':'hidden';if(step===6){write(next,clean(submit));next.disabled=submit.disabled}else{write(next,W.seguir);next.disabled=false}};
+  // Contador, siempre encima del total: quiénes van o cuántas unidades, cuántas personas son en total o caben, y el taxi si se añade.
+  const cuenta=make('div','d-cuenta');cuenta.setAttribute('role','status');foot.insertBefore(cuenta,sum);
+  const CT={es:['Va 1 persona','Van # personas','Capacidad máxima: 1 persona','Capacidad máxima: # personas','Taxi incluido'],en:['1 person','# people in total','Maximum capacity: 1 person','Maximum capacity: # people','Taxi included'],fr:['1 personne','# personnes au total','Capacité maximale : 1 personne','Capacité maximale : # personnes','Taxi inclus'],pt:['Vai 1 pessoa','Vão # pessoas','Capacidade máxima: 1 pessoa','Capacidade máxima: # pessoas','Táxi incluído'],it:['1 persona','# persone in totale','Capienza massima: 1 persona','Capienza massima: # persone','Taxi incluso'],de:['1 Person','# Personen insgesamt','Maximal 1 Person','Maximal # Personen','Taxi inklusive']}[lang],cu=(n,i)=>CT[n===1?i:i+1].replace('#',n);
+  let contado='';
+  const contar=()=>{
+   const num=e=>Number(e?.value??e?.textContent)||0,figs=[];let texto='',van=0;
+   const unidades=$$('.buggy-unit',controls),grupos=$('input[name="group-size"]',controls),pq=$('#pq-people',controls);
+   if(unidades.length){
+    let n=0,caben=0;for(const u of unidades){const k=num($('.qty-value',u));n+=k;caben+=k*(parseInt(clean($('.buggy-unit-seats',u)))||0)}
+    if(n){figs.push([ride==='jet'?'jet':'buggy',n]);texto=cu(caben,2)}
+   }else if(grupos){
+    const g=$('input[name="group-size"]:checked',controls),n=g?Math.max(...(clean(g.closest('label').querySelector('.group-size')).match(/\d+/g)||[0])):0;if(n){figs.push(['grupo',0]);texto=cu(n,2)}
+   }else if(pq){van=num(pq);if(van)figs.push(['grupo',van])}
+   else if(dolphin){
+    const d=num($('#q0'))+num($('#q1'))+num($('#q2')),b=num($('#q4')),a=num($('#q3'));van=d+b+a;if(d)figs.push(['delfin',d]);if(b)figs.push(['nino',b]);if(a)figs.push(['adulto',a]);
+   }else for(const f of $$('.quote-row[data-f]',controls)){const k=num($('.qty-value',f));if(k){figs.push([f.dataset.f,k]);van+=k}}
+   if(van)texto=cu(van,0);
+   const pagan=num($('#adult',controls))+num($('#child',controls)),taxi=ride!=='samana'&&!!figs.length&&!window.btAway?.()&&window.btTaxi?.();
+   const key=JSON.stringify([figs,texto,!!taxi,pagan]);if(key===contado)return;contado=key;
+   cuenta.textContent='';cuenta.hidden=!figs.length;
+   const ficha=(f,n,l)=>{const s=make('span','d-cu');s.append(figure(f));if(n)s.append(make('b','',String(n)));if(l)s.title=l;return s};
+   for(const [f,n] of figs)cuenta.append(ficha(f,n));
+   cuenta.append(make('span','d-cu-t',texto));
+   if(taxi){const s=ficha('taxi',Math.max(1,Math.ceil(pagan/10)),CT[4]);s.classList.add('d-cu-taxi');s.append(make('small','',CT[4]));cuenta.append(s)}
+  };
+  for(const e of ['input','change','click'])wiz.addEventListener(e,()=>setTimeout(contar));
+  const watch=new MutationObserver(()=>{paint();contar()});
   watch.observe(total,{childList:true,characterData:true,subtree:true});
   watch.observe(submit,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['disabled']});
   let zona=preguntaZona(body,true);
   if(!zona)sinRecogida(main,body).then(p=>{zona=p;if(p)p.hidden=step!==1});
+  // Lo elegido hasta ahora, siempre a la vista; tocarlo vuelve a ese paso.
+  const chips=make('div','d-llevas');body.prepend(chips);
+  const fecha=(v,o)=>new Intl.DateTimeFormat(lang==='es'?'es-DO':lang,{timeZone:'UTC',...o}).format(new Date(v+'T00:00:00Z'));
+  const dayField=()=>$('.sal-field input[type=date]',form);
+  function recap(k){
+   chips.textContent='';chips.hidden=k<3||k>6;if(chips.hidden)return;
+   const chip=(fig,text,to)=>{if(!text)return;const b=button('',text,()=>{if(to<step)show(to)});b.prepend(figure(fig));b.disabled=to>=k;chips.append(b)};
+   // Las personas o unidades van en el contador de abajo, junto al total.
+   if(k>2){
+    const own=$('input[name=transport][value=own]:checked,.bf-how input[value=own]:checked',form),h=hotels0();
+    if(!own&&h?.value)chip('hotel',h.value.trim(),2);
+    // El hotel ya está arriba: no se repite al final, salvo que la recogida quede por coordinar.
+    $('.bf-resumen',form)?.classList.toggle('d-luego',!own&&!!h?.value&&!window.btAway?.());
+    const d=dayField();if(k>3&&d?.value)chip('calendario',fecha(d.value,{weekday:'short',day:'numeric',month:'short'}),3);
+    const tu=k>4&&$('input[name=turno]:checked,#slots input:checked',form)?.closest('label');if(tu)chip('reloj',(clean(tu).match(/\d{1,2}:\d\d(?:\s*[–-]\s*\d{1,2}:\d\d)?\s*(?:[AP]M)?/)||[clean($('strong',tu)||tu)])[0],4);
+   }
+  }
+  // Delfines trae la forma de pago en una lista: se enseña con las mismas opciones que las demás excursiones.
+  const lista=$('#method',form);
+  if(lista){
+   const box=make('div','d-forma');box.setAttribute('role','radiogroup');lista.closest('label').after(box);lista.closest('label').classList.add('d-tapada');
+   const ver=()=>{$$('button',box).forEach(b=>b.setAttribute('aria-checked',b.dataset.v===lista.value))};
+   for(const o of lista.options){if(!o.value)continue;const [a,c]=o.text.split(/\s*\(/),b=button('','',()=>{lista.value=o.value;for(const e of ['input','change'])lista.dispatchEvent(new Event(e,{bubbles:true}));ver()});
+    b.dataset.v=o.value;b.setAttribute('role','radio');const s=make('span');s.append(make('strong','',a));if(c)s.append(make('small','',c.replace(/\)$/,'').replace(/^./,x=>x.toUpperCase())));b.append(figure({cash:'billete',card:'tarjeta'}[o.value]||'cartera'),s);box.append(b)}
+   lista.addEventListener('change',ver);ver();
+  }
+  // Tocar un día u otro botón mientras se escribe: primero vale el toque y después se cierra el teclado.
+  // Si el campo se cierra antes, la pantalla se mueve debajo del dedo y el toque se pierde.
+  body.addEventListener('mousedown',e=>{
+   const a=document.activeElement,b=e.target.closest('button,a[href],label');
+   if(!b||!body.contains(a)||!a.matches('input:not([type=radio],[type=checkbox]),textarea')||b.contains(a)||b.closest('.bt-hotel-suggest,#matches')||b.matches('label')&&!$('input[type=radio],input[type=checkbox]',b))return;
+   e.preventDefault();b.addEventListener('click',()=>setTimeout(()=>{if(document.activeElement===a)a.blur()}),{once:true});
+  });
+  const hotels0=()=>$('#bt-pickup,#customer-pickup,#hotel',form);
+  // El calendario completo, abierto en su paso. Los días sin salida no se pueden tocar.
+  const cal=make('div','d-mes'),dias=make('div','d-mes-dias'),mesT=make('strong');let mes='',pintado='';
+  const hoyRD=()=>new Date(Date.now()-4*36e5).toISOString().slice(0,10),sumaMes=n=>{const d=new Date(mes+'-01T00:00:00Z');d.setUTCMonth(d.getUTCMonth()+n);return d.toISOString().slice(0,7)};
+  const mueve=n=>{mes=sumaMes(n);paintDays()},antes=button('','‹',()=>mueve(-1)),luego=button('','›',()=>mueve(1));
+  const cierra=v=>{const sam=$('input[name="sam-version"]:checked',document)?.value,m=v.slice(5),p=window.btDayProblem(v);return p===null?null:p||(!!sam&&(m>='01-15'&&m<='03-30')!==(sam==='ballenas')?'-':'')};
+  function verDias(){
+   const field=dayField(),box=field?.closest('.sal-field');if(!box||!window.btDayProblem)return;
+   if(!cal.isConnected){
+    const cab=make('div','d-mes-cab'),sem=make('div','d-mes-sem');mesT.setAttribute('aria-live','polite');sem.setAttribute('aria-hidden','true');cal.setAttribute('role','group');cal.setAttribute('aria-label',{es:'Calendario',en:'Calendar',fr:'Calendrier',pt:'Calendário',it:'Calendario',de:'Kalender'}[lang]);
+    antes.setAttribute('aria-label',{es:'Mes anterior',en:'Previous month',fr:'Mois précédent',pt:'Mês anterior',it:'Mese precedente',de:'Vorheriger Monat'}[lang]);luego.setAttribute('aria-label',{es:'Mes siguiente',en:'Next month',fr:'Mois suivant',pt:'Próximo mês',it:'Mese successivo',de:'Nächster Monat'}[lang]);
+    for(let i=0;i<7;i++)sem.append(make('span','',fecha('2024-01-0'+(i+1),{weekday:'short'}).replace('.','')));
+    cab.append(antes,mesT,luego);cal.append(cab,sem,dias);box.before(cal);
+    for(const e of ['input','change'])form.addEventListener(e,()=>{if(!wiz.hidden&&step===3)queueMicrotask(paintDays)});setInterval(()=>{if(!wiz.hidden&&step===3)paintDays()},900);
+   }
+   mes=field.value.slice(0,7);paintDays();
+  }
+  function paintDays(){
+   const field=dayField(),hoy=hoyRD(),listo=window.btDayProblem(hoy)!==null;
+   cal.hidden=!listo;field.closest('.sal-field').classList.toggle('d-con-dias',listo);if(!listo){pintado='';return}
+   // Se abre en el mes del primer día con salida.
+   if(!mes){mes=hoy.slice(0,7);for(let i=0,t=Date.parse(hoy);i<366;i++){const v=new Date(t+i*864e5).toISOString().slice(0,10);if(!cierra(v)){mes=v.slice(0,7);break}}}
+   const list=[];for(let d=new Date(mes+'-01T00:00:00Z');d.toISOString().slice(0,7)===mes;d.setUTCDate(d.getUTCDate()+1)){const v=d.toISOString().slice(0,10);list.push([v,!!cierra(v)])}
+   const key=mes+list.map(x=>+x[1]).join('')+field.value;if(key===pintado)return;pintado=key;
+   const foco=dias.contains(document.activeElement)&&document.activeElement.dataset.v;
+   mesT.textContent=fecha(mes+'-01',{month:'long',year:'numeric'});antes.disabled=mes<=hoy.slice(0,7);luego.disabled=mes>=String(+hoy.slice(0,4)+2)+hoy.slice(4,7);dias.textContent='';
+   for(const [v,no] of list){
+    const b=button('',String(+v.slice(8)),()=>{field.value=v;for(const e of ['input','change'])field.dispatchEvent(new Event(e,{bubbles:true}));paintDays()});
+    b.dataset.v=v;b.disabled=no;b.setAttribute('aria-pressed',String(field.value===v&&!no));b.setAttribute('aria-label',fecha(v,{dateStyle:'full'}));if(v===hoy)b.setAttribute('aria-current','date');
+    if(v.slice(8)==='01')b.style.gridColumnStart=(new Date(v+'T00:00:00Z').getUTCDay()+6)%7+1;dias.append(b);if(foco===v)b.focus({preventScroll:true});
+   }
+  }
   function show(k){
+   if(k!==step)mece();sinNota();
    step=k;wiz.dataset.paso=k;say.textContent='';if(zona)zona.hidden=k!==1;
-   where.textContent=k>4?W.listo:W.paso.replace('#',k)+' · '+W['t'+k];
-   [...bars.children].forEach((b,i)=>b.classList.toggle('on',i<k));
-   foot.hidden=k>4;back.style.visibility=k>1&&k<5?'':'hidden';
-   paint();body.scrollTop=0;
+   const P=pasos(),n=k>6?P.length:P.indexOf(k);camino(P.length);where.textContent=k>6?W.listo:W.paso.replace('#',n+1).replace('@',P.length)+' · '+W['t'+k];bars.style.setProperty('--va',n/P.length);recap(k);if(k===3)verDias();
+   // Al volver a un paso ya lleno, la figurita donde se quedó late y brilla hasta que regresa a ella.
+   if(k>lejos)lejos=k;const m=k>6?n:P.indexOf(lejos);
+   est.forEach((b,i)=>{b.classList.toggle('d-hecho',i<n||i<m&&i!==n);b.classList.toggle('d-aqui',i===n);b.classList.toggle('d-quedo',m>n&&i===m)});
+   $$('i',bars).forEach((b,i)=>b.classList.toggle('on',i>=n&&i<m));
+   foot.hidden=k>6;back.style.visibility=k>1&&k<7?'':'hidden';
+   paint();contar();body.scrollTop=0;
   }
   const seen=e=>e.offsetParent!==null&&!e.disabled;
+  // El aviso va encima del campo: el globo del navegador tapaba la lista de hoteles. Se dice también abajo, junto al botón.
+  const nota=make('p','d-falta');nota.setAttribute('role','alert');
+  const sinNota=()=>nota.remove();
+  form.addEventListener('input',sinNota);form.addEventListener('change',sinNota);
+  function falta(e){
+   const opcion=/radio|checkbox/.test(e.type),l=opcion?'':clean(e.closest('label')||(e.id&&$('label[for="'+e.id+'"]',form))).split('*')[0].trim();
+   nota.textContent=say.textContent=e.validity.customError?e.validationMessage:e.type==='radio'?{es:'Elige una opción.',en:'Choose an option.',fr:'Choisissez une option.',pt:'Escolha uma opção.',it:'Scegli un’opzione.',de:'Bitte wählen Sie eine Option.'}[lang]:{es:'Te falta completar',en:'Please fill in',fr:'Il manque',pt:'Falta preencher',it:'Manca',de:'Bitte ausfüllen'}[lang]+(l&&l.length<60?': '+l:'.');
+   let a=e;
+   if(opcion)a=e.closest('fieldset,[role=radiogroup],.bf-options,#slots')||e.closest('label')||e;
+   else while(a.parentElement&&!a.parentElement.matches('label,.bf-card,form')&&a.parentElement.children.length<4&&!$('label',a.parentElement))a=a.parentElement;
+   if(e===dayField()&&cal.isConnected&&!cal.hidden)a=cal;
+   a.before(nota);
+   if(!opcion)e.focus({preventScroll:true});
+   nota.scrollIntoView({block:opcion?'center':'start'});
+  }
+  let enviando=false;
+  wiz.addEventListener('invalid',e=>{
+   e.preventDefault();if(!enviando)return;enviando=false;
+   const k=+e.target.closest('.bf-card')?.dataset.d;if(k&&k<6&&k!==step)show(k);falta(e.target);
+  },true);
+  // Recógeme o voy por mi cuenta se pregunta solo en el paso del hotel. Desde Santo Domingo la recogida pide un mínimo de
+  // personas: se dice en ese paso, y quien va por su cuenta con menos personas puede seguir.
+  const minimo=$('#minimum',main),aviso=make('p','d-minimo'),recoge=()=>$('input[name=transport][value=pickup]',main),yo=()=>$('input[name=transport][value=own]',main);
+  aviso.setAttribute('role','status');
+  const pagan=()=>['adult','adults','child','children'].reduce((n,x)=>n+(Number($('#'+x,controls)?.value??$('#'+x,controls)?.textContent)||0),0);
+  const corto=()=>/-desde-santo-domingo$/.test(slug)&&!!recoge()&&!!yo()&&recoge().checked&&$('#quote',main)?.disabled&&pagan()>0;
+  const marca=e=>{e.checked=true;e.dispatchEvent(new Event('change',{bubbles:true}))};
+  const abreCorto=()=>{const a=yo(),b=recoge();marca(a);start.click();marca(b);const n=$('#bf-need');if(n)n.textContent=''};
+  const verMinimo=()=>{
+   if(!minimo)return;const c=corto(),h=$('.bf-card[data-d="2"] .bf-how',form);minimo.classList.toggle('d-luego',c);
+   if(c&&h){if(!aviso.isConnected)h.after(aviso);write(aviso,clean(minimo)+' '+{es:'Agrega personas o elige ir por tu cuenta.',en:'Add people or choose to get there on your own.',fr:'Ajoutez des personnes ou choisissez de venir par vos propres moyens.',pt:'Adicione pessoas ou escolha ir por conta própria.',it:'Aggiungi persone o scegli di arrivare per conto tuo.',de:'Fügen Sie Personen hinzu oder reisen Sie selbst an.'}[lang])}else aviso.remove();
+  };
+  if(minimo){new MutationObserver(verMinimo).observe(minimo,{childList:true,characterData:true,subtree:true});main.addEventListener('change',()=>setTimeout(verMinimo));setTimeout(verMinimo)}
   function valid(k){
+   if(k===2&&corto()){verMinimo();say.textContent=clean(aviso);aviso.scrollIntoView({block:'center'});return false}
+   sinNota();
    for(const e of $$(`.bf-card[data-d="${k}"] :is(input,select,textarea)`,form)){
     if(!seen(e))continue;
-    if(e.type==='date'&&(!e.value||e.validity.customError)){say.textContent=e.validationMessage&&e.value?e.validationMessage:W.elige;e.scrollIntoView({block:'center'});return false}
-    // El aviso del navegador a veces no se ve en el teléfono: se dice también abajo, junto al botón.
-    if(!e.checkValidity()){const l=clean(e.closest('label')).split('*')[0].trim();say.textContent=e.validity.customError?e.validationMessage:{es:'Te falta completar',en:'Please fill in',fr:'Il manque',pt:'Falta preencher',it:'Manca',de:'Bitte ausfüllen'}[lang]+(l?': '+l:'.');e.scrollIntoView({block:'center'});e.reportValidity();return false}
+    if(e.type==='date'&&(!e.value||e.validity.customError)){say.textContent=e.validationMessage&&e.value?e.validationMessage:W.elige;(cal.isConnected&&!cal.hidden?cal:e).scrollIntoView({block:cal.hidden?'center':'nearest'});return false}
+    if(!e.checkValidity()){falta(e);return false}
    }
    const bad=$('.bf-card[data-d="'+k+'"] #date-availability.error',form);
    if(bad&&clean(bad)){say.textContent=clean(bad);return false}
@@ -561,16 +752,17 @@
    if(step===1){
     if(zona&&!zona.dataset.ok){say.textContent=zona.classList.contains('d-nohay')?$('h2',zona).textContent:W.pideZona;body.scrollTop=0;return}
     start.click();
+    if((panel.hidden||form.hidden)&&corto())abreCorto();
     const locked=panel.hidden||form.hidden;
     if(locked){say.textContent=clean($('#bf-need'))||clean($('#minimum'))||clean($('#df-need'))||'';return}
     show(2);
-   }else if(step===4)submit.click();
-   else if(valid(step))show(step+1);
+   }else if(step===6){sinNota();enviando=true;submit.click();enviando=false}
+   else if(valid(step))show(pasos()[pasos().indexOf(step)+1]);
   }
   let last=null;
   function open(){
    if(!wiz.hidden)return;
-   last=document.activeElement;wiz.hidden=false;root.classList.add('d-abierto');if(!done)show(step>4?1:step);
+   last=document.activeElement;wiz.hidden=false;root.classList.add('d-abierto');if(!done)show(step>6?1:step);
    try{history.pushState({d:1},'')}catch{}
    back.style.visibility==='hidden'?shut.focus({preventScroll:true}):back.focus({preventScroll:true});
   }
@@ -581,7 +773,7 @@
   }
   addEventListener('popstate',()=>close(true));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]'))close()});
-  window.addEventListener('bt-registered',()=>{done=true;if(dolphin){step=1;setTimeout(()=>close(),0)}else show(5)});
+  window.addEventListener('bt-registered',()=>{done=true;if(dolphin){step=1;setTimeout(()=>close(),0)}else show(7)});
   document.addEventListener('click',e=>{
    const a=e.target.closest('a[href]');
    if(a&&!wiz.contains(a)&&(/^#(precios|saona|reserva|reservar|booking)$/.test(a.getAttribute('href')||'')||a.closest('.tour-fixed'))){e.preventDefault();open()}

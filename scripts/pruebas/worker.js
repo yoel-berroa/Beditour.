@@ -2,6 +2,9 @@
 // La política de contenido impide que el navegador hable con otro servidor; el simulador da la respuesta de ejemplo.
 const CSP = "default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self'; form-action 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com; frame-ancestors 'self'; base-uri 'self'";
 
+// Al publicar, Cloudflare envuelve las funciones con «__name», que no existe en el navegador: sin esto el simulador no arranca.
+const AYUDA = 'var __name=f=>f;';
+
 function simulador() {
   const real = window.fetch.bind(window), espera = ms => new Promise(r => setTimeout(r, ms));
   const uuid = () => crypto.randomUUID(), total = () => {
@@ -9,15 +12,18 @@ function simulador() {
     return Number((e?.textContent || '').replace(/[^\d]/g, '')) || 0;
   };
   const da = async o => { await espera(450); return new Response(JSON.stringify(o), { status: 200, headers: { 'Content-Type': 'application/json' } }); };
-  const rd = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Santo_Domingo', dateStyle: 'short', timeStyle: 'medium' }).format(new Date()).replace(' ', 'T');
+  // Hora dominicana sin depender del formato de cada navegador (Safari lo escribe distinto).
+  const rd = () => new Date(Date.now() - 4 * 36e5).toISOString().slice(0, 19);
   let ultima = null;
+  // Hora de cierre de cada turno, igual que en beditour_private (20270101063000_beditours_cierre_por_turno).
+  const TURNOS = {'buggy': {'1': '06:10', '2': '09:10', '3': '12:10'}, 'adventure-park': {'1': '06:00', '2': '09:00', '3': '11:00'}, 'adventure-park-noche': {'4': '16:30'}, 'jet-ski-punta-cana': {'1': '06:00', '2': '10:00'}};
   window.fetch = async (url, op = {}) => {
     const u = new URL(typeof url === 'string' ? url : url.url || url, location.href);
     if (u.origin === location.origin) return real(url, op);
     let b = {}; try { b = JSON.parse(op.body || '{}'); } catch {}
     const f = u.pathname.split('/').pop();
     if (f === 'saona-availability') return b.calendar
-      ? da({ ok: true, clock: rd(), cutoff: '23:59', blocked: [], special: null, full: [] })
+      ? da({ ok: true, clock: rd(), cutoff: '23:59', shifts: TURNOS[b.tour], blocked: [], special: null, full: [] })
       : da({ ok: true, configured: true, sales_open: true, available: 60 });
     // Página del enlace de Instagram y TikTok: publicaciones de ejemplo.
     if (f === 'hoy') return da([{ ruta: '/isla-saona' }, { ruta: '/buggy' }, { ruta: '/guia-que-llevar-a-punta-cana' }]);
@@ -48,7 +54,7 @@ function simulador() {
   }, true);
 }
 
-const cinta = '<div id="web-pruebas" role="note" style="position:relative;z-index:99999;background:#0d2b2f;color:#fff;font:600 13px/1.35 system-ui,sans-serif;text-align:center;padding:7px 12px">Web de pruebas · aquí nada se reserva ni se cobra</div>';
+const cinta = '<div id="web-pruebas" role="note" style="background:#0d2b2f;color:#fff;font:600 13px/1.35 system-ui,sans-serif;text-align:center;padding:7px 12px">Web de pruebas · aquí nada se reserva ni se cobra</div>';
 const pago = '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pago de prueba</title><body style="margin:0;font:17px/1.5 system-ui,sans-serif;color:#0d2b2f;background:#f6faf9">' + cinta + '<main style="max-width:480px;margin:0 auto;padding:48px 20px"><h1 style="font-size:28px;line-height:1.15">Hasta aquí llega la prueba</h1><p>En la web real, ahora el cliente paga con PayPal o tarjeta. En la web de pruebas no se cobra nada.</p><p><a href="/" style="display:inline-block;background:#075c57;color:#fff;text-decoration:none;font-weight:700;padding:14px 20px;border-radius:14px">Volver al inicio</a></p></main>';
 
 export default {
@@ -65,7 +71,7 @@ export default {
     const sale = new Response(r.body, { status: r.status, headers: h });
     if (!(h.get('Content-Type') || '').includes('text/html')) return sale;
     return new HTMLRewriter()
-      .on('head', { element(e) { e.prepend('<script>(' + simulador + ')()</script>', { html: true }); } })
+      .on('head', { element(e) { e.prepend('<script>' + AYUDA + '(' + simulador + ')()</script>', { html: true }); } })
       .on('body', { element(e) { e.prepend(cinta, { html: true }); } })
       .transform(sale);
   }

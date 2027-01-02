@@ -136,3 +136,6 @@ beditours.com/hoy enseña primero la excursión del día (la que más piezas lle
 - La clave secreta vive solo en un programa de Cloudflare (`scripts/humano/worker.js`); su dirección está en `bt_notify.freno.url`, no en el repositorio. Con `url` vacía, el freno queda apagado.
 - Correos: con 60 enviados y el freno activado ese día, lo que queda es para quien se comprobó o pagó.
 - Prueba sin reservar: cualquier ficha con reserva general, con `#probar-freno`.
+
+## 2027-01-01 — Formulario de reserva por pasos (propietario)
+Cada cosa en su paso: cuántos van, hotel, día, turno (si hay), datos y pago. La figurita de cada paso es lo que se llena en él; el vehículo y el destino son de la excursión. Siempre se toca «Continuar». El calendario se ve completo. Encima del total, un contador con personas, unidades y capacidad máxima, y el taxi cuando se añade. Nada se repite entre pasos y las informaciones largas van plegadas.

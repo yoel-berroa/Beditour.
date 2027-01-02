@@ -1,10 +1,32 @@
 # Historial DEV CORE
 
+- 2027-01-01 · Pasa a la oficial, aprobado por el propietario: formulario de reserva nuevo (un paso por cosa con su figurita, vehículo y destino de cada excursión, calendario completo, contador con personas, unidades, capacidad y taxi). Para volver atrás: revertir esta fusión.
+
 - 2027-01-01 · Delfines por su cuenta: la actividad empieza una hora después de la llegada (9:30, 11:30 y 2:10 p. m.), confirmado por el propietario.
+
+- 2027-01-01 · Web de pruebas, reserva: contador encima del total con figuritas (personas, unidades y capacidad máxima, taxi) en seis idiomas (tests/contador.py).
+
+- 2027-01-01 · Web de pruebas, reserva: cada parada lleva la figurita de lo que se llena (personas, hotel, calendario, reloj, carné y tarjeta), el cable del zip line es recto y más bajo, y el calendario completo aparece en su paso.
 
 - 2027-01-01 · Delfines: recogida solo en los 90 hoteles de las hojas de Dolphin Explorer; con cualquier otro, solo por su cuenta, con hora de llegada y de inicio (6 idiomas, tests/delfines-hoteles.py).
 
 - 2027-01-01 · Adventure Park: recogida solo en los 96 hoteles de la hoja del parque; con cualquier otro, la única opción es ir por su cuenta y se le enseñan las horas de llegada (6 idiomas, tests/parque-hoteles.py).
+
+- 2027-01-01 · Formulario (web de pruebas), revisión de las 27 reservas: «Recógeme / por mi cuenta» solo en el paso del hotel (también en delfines; mínimo de Santo Domingo avisado ahí); informaciones plegables y todo más compacto; delfines desde Bayahíbe con su precio desde el primer paso; simulador con el cierre por turno; texto viejo del barco privado.
+
+- 2027-01-01 · Formulario (web de pruebas): hotel, día y turno en pasos separados (5 pasos; 6 si hay turnos), siempre con «Continuar». Paradas del camino propias de cada excursión. Al volver atrás, late y brilla la figurita del paso donde se quedó. Números internos: 1 elegir, 2 hotel, 3 día, 4 turno, 5 datos, 6 pago, 7 listo.
+
+- 2027-01-01 · Formulario (web de pruebas): lo que falta se dice encima del campo, no con el globo del navegador, que tapaba la lista de hoteles. Zip line con cable, paradas y salpicón al final.
+
+- 2027-01-01 · Formulario (web de pruebas): cada paso con su figurita y cada excursión con su vehículo y destino: navegación → palmera (Samaná con ballenas → ballena), Santo Domingo → Los Tres Ojos, buggy y Polaris → pista, delfines → delfín, zip line → torre, caballo → cenote, Sacred River → río. Figuras nuevas: tresojos, pista, plataforma, jinete.
+
+- 2027-01-01 · Web de pruebas: el simulador no arrancaba al publicarse (Cloudflare envuelve las funciones con `__name`) y el calendario salía todo tachado. Ayuda añadida y prueba que imita el archivo publicado.
+
+- 2027-01-01 · Formulario: tocar un día u otro botón mientras se escribe el hotel ya no pierde el toque (la pantalla se movía al cerrarse el teclado). Prueba en `tests/pruebas-dia.py`.
+
+- 2027-01-01 · Web de pruebas: la cinta ya no tapa el formulario; delfines avisa que primero va el hotel; Samaná solo ofrece los días de la temporada elegida; la hora del simulador no depende del navegador. `tests/pruebas-dia.py` elige el día en once excursiones y corre en iPhone, Android y computadora al subir a la rama pruebas.
+
+- 2027-01-01 · Formulario de reserva con aspecto nuevo («el viaje»), en la web de pruebas hasta que Yoel lo apruebe: figura que avanza hacia la palmera, días de un toque, resumen de lo elegido, boleto primero en el pago y mismas opciones de pago en delfines. Sin cambios de precios ni reglas. Título de hotel de delfines traducido en los otros idiomas.
 
 - 2027-01-01 · Freno: la casilla también en los formularios de Isla Saona; prueba con el diseño real en los 16 formularios (tests/freno-diseno.py).
 

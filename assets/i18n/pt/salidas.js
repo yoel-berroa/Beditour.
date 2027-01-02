@@ -46,6 +46,7 @@
   const hour=t=>{const [h,m]=t.split(':').map(Number);return (h%12||12)+':'+String(m).padStart(2,'0')+(h>=12?" p. m.":" a. m.")};
   function tellDeadline(){
     if(!policy)return;
+    deadline.classList.remove('sal-mal');
     const list=turns();
     deadline.textContent=(list?"Você pode reservar no mesmo dia. Horário limite por turno: "+list.map(([,t])=>hour(t)).join(' · '):"Fechamento no dia anterior às "+hour(policy.cutoff))+" (horário dominicano)."+
       (invite?(waiver()?" Convite de última hora para "+policy.special.split('-').reverse().join('/')+'.':" O convite não está disponível."):'');
@@ -80,6 +81,7 @@
       tellDeadline();
     }catch{
       policy=null;
+      deadline.classList.add('sal-mal');
       deadline.textContent="Não foi possível consultar o horário. Reabra o calendário ou consulte WhatsApp.";
       if(retries++<2)setTimeout(()=>{if(!policy)refresh()},3000);
     }
@@ -104,6 +106,8 @@
   }
   // Adventure Park: el paquete o el hotel pueden cambiar los turnos disponibles.
   window.btCheckDay=validate;
+  // La tira de días de la reserva (diseno.js) usa la misma regla que el calendario.
+  window.btDayProblem=s=>policy?reason(s):null;
   field.addEventListener('input',validate);
   field.addEventListener('change',validate);
   const form=field.form||document.getElementById('bt-form');

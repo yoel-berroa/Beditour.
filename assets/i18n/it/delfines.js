@@ -110,7 +110,7 @@
  };
  function showHotel(){
   const own=isOwn(),query=clean(hotel.value),names=Object.keys(routes).filter(h=>h!==OWN),listed=names.find(h=>[h,...(routes[h].aliases||[])].some(a=>clean(a)===query)),name=own?OWN:listed;
-  hotel.disabled=$('room').disabled=own;$('df-hotel').hidden=$('room').closest('label').hidden=own;$('df-own').hidden=!own;$('df-where').textContent=own?"Come arrivare al parco":'¿Dónde te hospedas?';
+  hotel.disabled=$('room').disabled=own;$('df-hotel').hidden=$('room').closest('label').hidden=own;$('df-own').hidden=!own;$('df-where').textContent=own?"Come arrivare al parco":"Dove alloggi?";
   $('matches').replaceChildren();if(own||listed)away=false;outside.hidden=own||!away||!!listed;if(!outside.hidden)hours.textContent=F[7]+'\n'+Object.keys(routes[OWN].slots).map(n=>ownTimes(routes[OWN],n)).join('\n');hotel.setCustomValidity(name?'':choose);
   if(!name&&!away&&query)for(const h of names.filter(h=>query.split(' ').every(k=>clean(h+' '+routes[h].zone+' '+(routes[h].aliases||[]).join(' ')).includes(k))).slice(0,6)){
    const b=document.createElement('button');b.type='button';b.textContent=h+' · '+routes[h].zone;
@@ -194,6 +194,8 @@
   }
  }
  date.oninput=date.onchange=checkDay;checkDay();price();
+ // La tira de días de la reserva (diseno.js) usa la misma regla que el calendario.
+ window.btDayProblem=d=>current?closed(d)||offDay(d)?'x':'':null;
  // Calendario propio: el del navegador no puede cerrar días sueltos. Solo se pueden tocar los días con salida del hotel elegido.
  if(window.HTMLDialogElement?.prototype.showModal){
   const dlg=document.createElement('dialog');dlg.className='salidas-modal';dlg.setAttribute('aria-labelledby','day-title');

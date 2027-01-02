@@ -30,7 +30,7 @@
   if(x.foto){const i=el('img');i.src=x.foto;i.alt=x.alt||'';i.decoding='async';if(!grande)i.loading='lazy';a.append(i)}
   const s=el('span');s.append(el('b',x.nombre));
   // Las figuritas de lo que incluye, las mismas del inicio; solo en la tarjeta grande.
-  if(grande&&x.figs?.length){const f=el('span');f.className='figs';f.append(...x.figs.map(([k,t])=>{const c=el('span'),n='http://www.w3.org/2000/svg',v=document.createElementNS(n,'svg'),u=document.createElementNS(n,'use');c.title=t;v.setAttribute('viewBox','0 0 48 48');v.setAttribute('role','img');v.setAttribute('aria-label',t);u.setAttribute('href','/figuras.svg?v=4#'+k);v.append(u);c.append(v);return c}));s.append(f)}
+  if(grande&&x.figs?.length){const f=el('span');f.className='figs';f.append(...x.figs.map(([k,t])=>{const c=el('span'),n='http://www.w3.org/2000/svg',v=document.createElementNS(n,'svg'),u=document.createElementNS(n,'use');c.title=t;v.setAttribute('viewBox','0 0 48 48');v.setAttribute('role','img');v.setAttribute('aria-label',t);u.setAttribute('href','/figuras.svg?v=7#'+k);v.append(u);c.append(v);return c}));s.append(f)}
   if(x.dias)s.append(el('small',x.dias));
   if(x.precio)s.append(el('i',x.precio));
   if(grande)s.append(el('em',x.guia?T[L][6]:T[L][5]));
