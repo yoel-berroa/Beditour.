@@ -1,7 +1,8 @@
 """Fotos 2 a 5 del carrusel de la publicación diaria. La foto 1 es la tarjeta de siempre (la pone social-cycle).
 Mismo estilo que las tarjetas (photos.py) y el mismo texto que escribe el publicador (creative.ts). Fotos reales, sin precios.
 Salida: assets/social/carrusel/<tema>-<es|en>-<2..5>.jpg y lista.json (tema de redes -> archivos).
-Uso: python3 scripts/social/carrusel.py [temas...]   (sin temas, todos)"""
+Segunda vuelta (vuelta2.json): las mismas fotos con preguntas nuevas, <tema>-<idioma>-<6..9>.jpg. lista.json la escribe vueltas.py.
+Uso: python3 scripts/social/carrusel.py [--vuelta2] [temas...]   (sin temas, todos)"""
 import json, subprocess, sys, tempfile
 from pathlib import Path
 from PIL import Image
@@ -116,23 +117,25 @@ for(const [base,out,title,tip,language] of JSON.parse(fs.readFileSync(process.ar
 
 
 def main():
-    solo = sys.argv[1:]
+    solo = [a for a in sys.argv[1:] if a != "--vuelta2"]
     temas = {t: v for t, v in TEMAS.items() if not solo or t in solo}
+    v2 = json.loads((Path(__file__).parent / "vuelta2.json").read_text()) if "--vuelta2" in sys.argv else None
     out = Path("assets/social/carrusel"); out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         # La primera posición es solo un relleno: así las fotos 2 a 5 quedan con la numeración del carrusel.
         photos.SOURCES = {t: [(f + ".webp", 0.5, 0.2) for f in [x[0][0]] + [y[0] for y in x]] for t, (_, x) in temas.items()}
         photos.main([str(tmp)])
-        pedidos = [[str(tmp / f"{t}-{i}-p.jpg"), str(tmp / f"{t}-{lang}-{i}.jpg"), y[1 if lang == "es" else 3], y[2 if lang == "es" else 4], lang]
-                   for t, (_, x) in temas.items() for i, y in enumerate(x, 2) for lang in ("es", "en")]
+        if v2:
+            pedidos = [[str(tmp / f"{t}-{i}-p.jpg"), str(tmp / f"{t}-{v2[t]['idioma']}-{i + 4}.jpg"), *y, v2[t]["idioma"]] for t in temas for i, y in enumerate(v2[t]["carrusel"], 2)]
+        else:
+            pedidos = [[str(tmp / f"{t}-{i}-p.jpg"), str(tmp / f"{t}-{lang}-{i}.jpg"), y[1 if lang == "es" else 3], y[2 if lang == "es" else 4], lang]
+                       for t, (_, x) in temas.items() for i, y in enumerate(x, 2) for lang in ("es", "en")]
         (tmp / "p.mjs").write_text(PINTA); (tmp / "p.json").write_text(json.dumps(pedidos))
         creative = Path("supabase/functions/social-cycle/creative.ts").resolve().as_uri()
         subprocess.run(["node", "--experimental-strip-types", str(tmp / "p.mjs"), creative, str(tmp / "p.json")], check=True)
         for _, salida, *_resto in pedidos:
             Image.open(salida).save(out / Path(salida).name, quality=84, optimize=True)
-    lista = {t: {lang: [f"{t}-{lang}-{i}.jpg" for i in range(2, 2 + len(x))] for lang in ("es", "en")} for t, (_, x) in TEMAS.items()}
-    (out / "lista.json").write_text(json.dumps(lista, separators=(",", ":")) + "\n")
 
 
 if __name__ == "__main__":

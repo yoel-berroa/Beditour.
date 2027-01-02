@@ -29,5 +29,24 @@ for t, v in historias.TEMAS.items():
     for n in [*range(1, 7), "portada"]: assert Path(f"assets/social/historias/{t}-{n}.jpg").exists(), (t, n)
 print("Redes:", len(historias.TEMAS), "temas con 11 fotos distintas al día")
 
+# Segunda vuelta: preguntas nuevas (propietario, 2-ene-2027), sin precios y sin repetir nada del mismo día ni de la primera.
+import datetime, re, vueltas
+V2 = json.loads(Path("scripts/social/vuelta2.json").read_text())
+assert set(vueltas.ROTACION) <= set(V2) and len(vueltas.ROTACION) == 18
+for t in vueltas.ROTACION:
+    v = V2[t]; i = 1 if v["idioma"] == "es" else 3; q = v["historias"] + v["carrusel"] + [v["portada"]]
+    assert v["idioma"] == ("es", "en")[vueltas.ROTACION.index(t) % 2], t
+    assert len(v["historias"]) == 6 and len(v["carrusel"]) == 4 and len({x[0] for x in q}) == 11, t
+    viejos = {x[i] for x in historias.TEMAS[t]} | {x[i] for x in carrusel.TEMAS[t][1]}
+    assert not viejos & {x[0] for x in q}, t
+    assert all("?" in x[0] and len(x[0]) <= 32 and len(x[1]) <= 62 for x in q), (t, [x for x in q if len(x[0]) > 32 or len(x[1]) > 62 or "?" not in x[0]])
+    assert not re.search(r"US\$|RD\$|\$\s*\d", json.dumps(v, ensure_ascii=False)), t
+    for n in range(6, 10): assert Path(f"assets/social/carrusel/{t}-{v['idioma']}-{n}.jpg").exists(), (t, n)
+dia = lambda s: vueltas.listas(datetime.date.fromisoformat(s), historias.TEMAS, carrusel.TEMAS, V2)
+for n in range(54):  # el tema del día: vuelta 1 y 3, los de siempre; vuelta 2, los nuevos
+    d = datetime.date(2027, 1, 1) + datetime.timedelta(n); t = vueltas.ROTACION[n % 18]; h, c = dia(d.isoformat())
+    nuevo = h[t][0][V2[t]["idioma"]] == V2[t]["historias"][0]
+    assert nuevo == (n // 18 == 1) and c[t][V2[t]["idioma"]][0].endswith("-6.jpg") == nuevo, (d, t)
+
 voz = Path("scripts/video/voz.py").read_text()
 assert "zip láin" in voz, "La voz en español debe decir zip láin"

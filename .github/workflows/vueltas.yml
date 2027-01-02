@@ -1,0 +1,38 @@
+name: Preguntas de cada vuelta
+# Al día siguiente de salir una excursión, deja puestas las preguntas de su próxima vuelta en las historias y el carrusel
+# (scripts/social/vueltas.py). Se revisa cada lunes: entre una vuelta y otra pasan 18 días. Sin credenciales.
+on:
+  schedule:
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: vueltas
+jobs:
+  poner:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: 1
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install -q pillow playwright
+      - name: Poner las preguntas que tocan
+        run: |
+          git config user.name 'Beditours redes'; git config user.email 'beditours-redes@users.noreply.github.com'
+          for intento in 1 2 3; do
+            git fetch -q origin main; git reset -q --hard origin/main
+            python scripts/social/vueltas.py
+            git diff --quiet && { echo 'Nada que cambiar'; exit 0; }
+            python tests/social-fotos.py
+            git commit -qam 'Redes: preguntas nuevas para la próxima vuelta'
+            git push -q origin HEAD:main && { gh workflow run devcore-sync.yml --ref main || true; exit 0; }
+            sleep 10
+          done
+          exit 1

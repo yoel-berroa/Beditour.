@@ -186,6 +186,8 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `scripts/social/music.py` — Música original de Beditours (sintetizada aquí; sin samples ni obras de terceros).
 - `scripts/social/photos.py` — Fotos para redes
 - `scripts/social/sello.js` — Tarjeta completa para publicación (1080x1350) o vertical (1080x1920)
+- `scripts/social/vuelta2.json`
+- `scripts/social/vueltas.py` — Textos de las historias y fotos del carrusel según la vuelta de la rotación (propietario, 2-ene-2027
 - `scripts/video/ESTILO` — «auto» = la temática del video decide entre los estilos nuevos (activado por el propietario el 26-dic-2026)
 - `scripts/video/SOLICITUD` — Escribe una clave, súbela a main y se crea ese video (vacía = el siguiente de la lista)
 - `scripts/video/crear.py` — Crea el video animado siguiente (o el indicado).
@@ -368,6 +370,7 @@ Lo escribe `python3 scripts/devcore.py refresh`; no se edita a mano.
 - `.github/workflows/saludo.yml` — Saludo especial de Bedi: Solo a mano. Deja el video en la publicación «videos-prueba»: no entra en la cola de las redes ni se publica.
 - `.github/workflows/seguridad.yml` — Seguridad · llaves a la vista: El repositorio es público: en cada cambio y cada lunes se busca si se coló alguna llave o contraseña.
 - `.github/workflows/videos.yml` — Videos animados: Crea un video cada día, con el tema más buscado que falte (scripts/video/demanda.json), y lo deja en la publicación «videos-animados».
+- `.github/workflows/vueltas.yml` — Preguntas de cada vuelta: Al día siguiente de salir una excursión, deja puestas las preguntas de su próxima vuelta en las historias y el carrusel
 
 ## Memoria y reglas
 
@@ -421,5 +424,5 @@ aprobado.mjs · aviso-redes.py · aviso-redes.sql · avisos-rafaga.mjs · borrad
 - **bt_devcore**: snapshot
 - **bt_growth**: attribution, checkpoints, config, form_steps, google_keywords, gsc_links, hits, index_history, keywords, log, observations, pages, readings, rival_gaps, rival_reports, rivals, runs, sessions, tasks, usage
 - **bt_notify**: approved_orders, booking_checks, checkins, consents, disputes, freno, freno_pasos, guide_links, guide_pulls, guide_reports, hoteles_conocidos, hoteles_nuevos, humanos, payer_checks, private_intents, rate_notices, refunds, reviews, trip_photo_bookings, trip_photos
-- **bt_social**: aprendizaje, audit, comentarios, config, connections, creative_jobs, delivery_claims, drafts, editorial_config, editorial_topics, lecciones, media, metrics, post_attribution, post_metrics, research_snapshots, runs, telegram_intents, tiktok_config, tiktok_posts, youtube_links, youtube_videos
+- **bt_social**: aprendizaje, audit, comentarios, config, connections, creative_jobs, delivery_claims, drafts, editorial_config, editorial_topics, lecciones, media, metrics, post_attribution, post_metrics, research_snapshots, runs, telegram_intents, textos_vuelta, tiktok_config, tiktok_posts, youtube_links, youtube_videos
 - **public**: beditour_balances

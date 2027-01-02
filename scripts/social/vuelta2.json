@@ -1,0 +1,1616 @@
+{
+ "_": "Segunda vuelta (19-ene a 5-feb-2027): preguntas nuevas de la misma excursión. historias: en el orden de las seis fotos de historias.py; carrusel: fotos 2 a 5 de carrusel.py. Datos de la web o dichos por el propietario. Sin precios. «idioma» es el que toca ese día (guiones.rotacion).",
+ "zipline": {
+  "clave": "zipline",
+  "idioma": "es",
+  "portada": [
+   "¿Primera vez en zip line?",
+   "Desliza y te respondo"
+  ],
+  "caption": "¿Primera vez en zip line? 🌿 Aquí tienes lo que todos preguntan: cuánto dura, qué llevar, dónde se queda el celular y qué incluye.",
+  "historias": [
+   [
+    "¿Se termina en el agua?",
+    "Sí, en el último cable: el Mega Splash"
+   ],
+   [
+    "¿Pueden ir niños?",
+    "Sí, desde 1.30 m y con un adulto"
+   ],
+   [
+    "¿Qué se ve desde arriba?",
+    "El verde del parque y el cenote Blue Lagoon"
+   ],
+   [
+    "¿Hay peso máximo?",
+    "127 kg (280 lb) por persona"
+   ],
+   [
+    "¿Me explican cómo se hace?",
+    "Sí, con equipo y charla de seguridad"
+   ],
+   [
+    "¿Qué me pongo?",
+    "Traje de baño, ropa ligera y calzado cerrado"
+   ]
+  ],
+  "carrusel": [
+   [
+    "¿Llevo toalla?",
+    "Sí, porque terminas en el agua"
+   ],
+   [
+    "¿Cuánto dura?",
+    "Desde 3.5 horas"
+   ],
+   [
+    "¿Puedo llevar el celular?",
+    "En la actividad no: se guarda en un casillero"
+   ],
+   [
+    "¿Incluye almuerzo?",
+    "Sí, típico dominicano, sin bebidas"
+   ]
+  ],
+  "video": {
+   "titulo": "¿Primera vez en zip line?",
+   "caption": "¿Primera vez en zip line? 🌿 Te respondo lo que todos preguntan antes de subir.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "¿Primera vez en zip line?",
+     "voz": "¡Hola! ¿Es tu primera vez en zip line? Te respondo lo que todos preguntan."
+    },
+    {
+     "escena": "cascada",
+     "titulo": "¿Me explican cómo?",
+     "voz": "¿Te explican cómo se hace? Sí. Antes de empezar te dan el equipo y una charla de seguridad."
+    },
+    {
+     "escena": "cascada",
+     "titulo": "¿Quién puede subir?",
+     "voz": "Puedes subir desde 1.30 metros de estatura, y hasta 127 kilos de peso."
+    },
+    {
+     "escena": "maleta",
+     "titulo": "¿Qué me pongo?",
+     "voz": "¿Qué te pones? Ropa ligera, calzado cerrado y traje de baño."
+    },
+    {
+     "escena": "cascada",
+     "titulo": "¿De verdad me mojo?",
+     "voz": "¿De verdad te mojas? Sí: el último cable, el Mega Splash, termina en el agua."
+    },
+    {
+     "escena": "cascada",
+     "titulo": "¿Y el celular?",
+     "voz": "El celular no sube contigo. Se queda guardado en un casillero."
+    },
+    {
+     "escena": "cierre",
+     "titulo": "¿Te animas?",
+     "voz": "El almuerzo y la recogida están incluidos. ¿Te animas? Reserva en Beditours.com."
+    }
+   ]
+  }
+ },
+ "saona": {
+  "clave": "saona",
+  "idioma": "en",
+  "portada": [
+   "Going to Saona?",
+   "Swipe for the answers"
+  ],
+  "caption": "Going to Saona Island? 🌴 Quick answers: what to bring, how long it takes, which boat you ride and what you eat.",
+  "historias": [
+   [
+    "Can I hold a starfish?",
+    "No. Look, but leave them in the water"
+   ],
+   [
+    "Where do we board?",
+    "In Bayahíbe, about 1 hour from Punta Cana"
+   ],
+   [
+    "Do I pay a park fee?",
+    "No, the national park entrance is included"
+   ],
+   [
+    "What if I can't swim?",
+    "You can still come. Everyone gets a life jacket"
+   ],
+   [
+    "What time are we back?",
+    "In Bayahíbe between 4:30 and 5:30 PM"
+   ],
+   [
+    "Can I bring my baby?",
+    "Yes, there are life jackets for babies too"
+   ]
+  ],
+  "carrusel": [
+   [
+    "What should I bring?",
+    "Swimsuit, towel and sunscreen"
+   ],
+   [
+    "How long is the trip?",
+    "It is a full day out"
+   ],
+   [
+    "Which boat do I take?",
+    "Catamaran one way, motorized the other"
+   ],
+   [
+    "Is there vegetarian food?",
+    "Yes, the buffet has plenty to choose from"
+   ]
+  ],
+  "video": {
+   "titulo": "Saona Island: quick answers",
+   "caption": "Saona Island, your questions answered 🏝️ Swimming, babies, park fees and starfish.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Saona Island: quick answers",
+     "voz": "Hi! Going to Saona Island? Here are the answers everyone asks for."
+    },
+    {
+     "escena": "piscina",
+     "titulo": "What if I can't swim?",
+     "voz": "What if you can't swim? You can still come. There are life jackets for everyone, babies too."
+    },
+    {
+     "escena": "piscina",
+     "titulo": "Can I touch a starfish?",
+     "voz": "Can you touch a starfish? No. Look at them, but leave them in the water."
+    },
+    {
+     "escena": "playa",
+     "titulo": "Is the park fee extra?",
+     "voz": "Is the park fee extra? No. The national park entrance is included."
+    },
+    {
+     "escena": "playa",
+     "titulo": "And the food?",
+     "voz": "The buffet lunch and the drinks are included, and there are vegetarian options."
+    },
+    {
+     "escena": "cierre",
+     "titulo": "More questions?",
+     "voz": "More questions? Message us on WhatsApp, or book at Beditours.com."
+    }
+   ]
+  }
+ },
+ "buggy": {
+  "clave": "buggy",
+  "idioma": "es",
+  "portada": [
+   "¿Qué saber antes del buggy?",
+   "Desliza y te respondo"
+  ],
+  "caption": "Antes de subirte al buggy 🚙 Te respondo qué calzado llevar, si te enseñan a manejar y dónde te puedes bañar.",
+  "historias": [
+   [
+    "¿Cuántos turnos hay?",
+    "Tres turnos cada día"
+   ],
+   [
+    "¿Y el polvo del camino?",
+    "Lleva gafas y un pañuelo"
+   ],
+   [
+    "¿Pago por persona?",
+    "No, pagas por vehículo"
+   ],
+   [
+    "¿Puedo ir directo al rancho?",
+    "Sí, al reservar te damos la ubicación"
+   ],
+   [
+    "¿Me baño en el cenote?",
+    "Sí, es una de las paradas"
+   ],
+   [
+    "¿Pueden ir bebés?",
+    "Sí, en un buggy de 4 asientos, atrás y con un adulto"
+   ]
+  ],
+  "carrusel": [
+   [
+    "¿Llevo otra ropa?",
+    "Sí, una muda y una toalla"
+   ],
+   [
+    "¿Qué calzado llevo?",
+    "Cerrado, y traje de baño debajo de la ropa"
+   ],
+   [
+    "¿Paramos en la playa?",
+    "Sí, en Macao te das un chapuzón"
+   ],
+   [
+    "¿Me enseñan a manejarlo?",
+    "Sí, te lo explican antes de salir"
+   ]
+  ],
+  "video": {
+   "titulo": "Buggy: 5 dudas resueltas",
+   "caption": "Cinco dudas antes de subirte al buggy 🚙💨 Bebés, polvo, ropa y cómo llegar.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Buggy: 5 dudas resueltas",
+     "voz": "¡Hola! ¿Dudas antes de subirte al buggy? Te resuelvo cinco."
+    },
+    {
+     "escena": "buggy",
+     "titulo": "¿Me enseñan?",
+     "voz": "¿Te enseñan a manejar el buggy? Sí, el equipo te lo explica antes de salir."
+    },
+    {
+     "escena": "buggy",
+     "titulo": "¿Pueden ir bebés?",
+     "voz": "¿Pueden ir bebés? Sí, en un buggy de cuatro asientos, en la parte de atrás y con un adulto."
+    },
+    {
+     "escena": "maleta",
+     "titulo": "¿Y el polvo?",
+     "voz": "¿Y el polvo? Lleva gafas, un pañuelo y ropa que no te importe ensuciar."
+    },
+    {
+     "escena": "playa",
+     "titulo": "¿Dónde me baño?",
+     "voz": "¿Dónde te bañas? Primero en Playa Macao, y después en el Cenote Taíno."
+    },
+    {
+     "escena": "buggy",
+     "titulo": "¿Puedo ir por mi cuenta?",
+     "voz": "¿Prefieres llegar por tu cuenta? También puedes ir directo al rancho."
+    },
+    {
+     "escena": "cierre",
+     "titulo": "¿Listo?",
+     "voz": "Para manejar hay que ser mayor de edad y tener licencia. Reserva en Beditours.com."
+    }
+   ]
+  }
+ },
+ "city": {
+  "clave": "ciudad",
+  "idioma": "en",
+  "portada": [
+   "Santo Domingo in one day?",
+   "Swipe for the answers"
+  ],
+  "caption": "Santo Domingo in one day? 🏛️ See what you walk into, what to wear and who lived in the Alcázar.",
+  "historias": [
+   [
+    "How far is it?",
+    "About 2 hours by road from Punta Cana"
+   ],
+   [
+    "Is there much walking?",
+    "We explore the old town on foot. Wear comfy shoes"
+   ],
+   [
+    "Who is on the statue?",
+    "Christopher Columbus, by the Cathedral"
+   ],
+   [
+    "Do we stop here?",
+    "Yes, for photos of the monument and gardens"
+   ],
+   [
+    "What is this building?",
+    "The National Palace, with its big dome"
+   ],
+   [
+    "Is there time for a photo?",
+    "Yes, we stop by the Malecón sign"
+   ]
+  ],
+  "carrusel": [
+   [
+    "Do we go into the cave?",
+    "Yes, we walk down the steps to the water"
+   ],
+   [
+    "Is there a dress code?",
+    "No, comfortable clothes are fine"
+   ],
+   [
+    "What is the Pantheon?",
+    "It honors the heroes of Dominican history"
+   ],
+   [
+    "Who lived here?",
+    "Diego Columbus and María de Toledo"
+   ]
+  ],
+  "video": {
+   "titulo": "Santo Domingo: what to know",
+   "caption": "Santo Domingo, before you go 🏛️ The drive, the walking, the clothes and the tickets.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Santo Domingo: what to know",
+     "voz": "Hi! Thinking about Santo Domingo? Here is what to know before you go."
+    },
+    {
+     "escena": "camino",
+     "titulo": "How long is the drive?",
+     "voz": "How long is the drive? About 2 hours from Punta Cana."
+    },
+    {
+     "escena": "cueva",
+     "titulo": "First stop?",
+     "voz": "The first stop is Los Tres Ojos. You walk down the steps and see the water change color."
+    },
+    {
+     "escena": "ciudad",
+     "titulo": "Do I walk a lot?",
+     "voz": "Do you walk a lot? You explore the Colonial Zone on foot, so wear comfortable shoes."
+    },
+    {
+     "escena": "ciudad",
+     "titulo": "Do I pay for tickets?",
+     "voz": "Do you pay for tickets? No. The entrance fees are included, and so is lunch."
+    },
+    {
+     "escena": "cierre",
+     "titulo": "Ready for the capital?",
+     "voz": "Ready for the capital? It runs every day. Book at Beditours.com."
+    }
+   ]
+  }
+ },
+ "delfines": {
+  "clave": "delfines",
+  "idioma": "es",
+  "portada": [
+   "¿Dudas antes de ir?",
+   "Desliza y te respondo"
+  ],
+  "caption": "¿Dudas antes de nadar con delfines? 🐬 Embarazo, programas, recogida y turnos, explicado fácil.",
+  "historias": [
+   [
+    "¿Tengo que saber nadar?",
+    "En Funtastic, no. En los otros dos, sí"
+   ],
+   [
+    "¿Cuánto tiempo dura?",
+    "De 40 a 60 minutos, según el programa"
+   ],
+   [
+    "¿Cuántos delfines son?",
+    "Uno; en Royal Excellence, dos"
+   ],
+   [
+    "¿Hay otros animales?",
+    "Sí, el lobo marino, según el programa"
+   ],
+   [
+    "¿Puedo ir por mi cuenta?",
+    "Sí, cualquier día y al mismo precio"
+   ],
+   [
+    "¿Qué días hay?",
+    "Todos los días, según disponibilidad"
+   ]
+  ],
+  "carrusel": [
+   [
+    "¿Puede ir una embarazada?",
+    "Solo en Funtastic, hasta los 6 meses"
+   ],
+   [
+    "¿Cuál programa elijo?",
+    "Si sabes nadar, Explorer o Royal Excellence"
+   ],
+   [
+    "¿Me recogen en el hotel?",
+    "Sí, en Punta Cana. En Bayahíbe, lunes y jueves"
+   ],
+   [
+    "¿Y si mi turno está lleno?",
+    "Te proponemos otro"
+   ]
+  ],
+  "video": {
+   "titulo": "Delfines: ¿y si no sé nadar?",
+   "caption": "¿Y si no sé nadar? 🐬 Te digo qué programa con delfines es para ti.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Delfines: ¿y si no sé nadar?",
+     "voz": "¡Hola! ¿Quieres estar con delfines, pero no sabes nadar? Te ayudo."
+    },
+    {
+     "escena": "delfin",
+     "titulo": "Si no sabes nadar",
+     "voz": "Si no sabes nadar, tu programa es Funtastic: cuarenta minutos con un delfín."
+    },
+    {
+     "escena": "delfin",
+     "titulo": "Si sabes nadar",
+     "voz": "Si sabes nadar, elige Explorer: cincuenta minutos de nado con un delfín."
+    },
+    {
+     "escena": "delfin",
+     "titulo": "¿Quieres dos?",
+     "voz": "¿Quieres dos delfines? Entonces es Royal Excellence, una hora completa."
+    },
+    {
+     "escena": "delfin",
+     "titulo": "¿Y las embarazadas?",
+     "voz": "¿Y las embarazadas? Solo en Funtastic, y hasta los seis meses."
+    },
+    {
+     "escena": "cierre",
+     "titulo": "¿Ya elegiste?",
+     "voz": "El transporte está incluido. ¿Ya elegiste? Reserva en Beditours.com."
+    }
+   ]
+  }
+ },
+ "samana": {
+  "clave": "samana",
+  "idioma": "en",
+  "portada": [
+   "Is Samaná worth the trip?",
+   "Swipe for the answers"
+  ],
+  "caption": "Is Samaná worth the trip? 💦 Beach, waterfall, lunch and departure time, answered. Whale season runs from January 15 to March 30; sightings are not guaranteed.",
+  "historias": [
+   [
+    "What is Bacardi Island?",
+    "Another name for Cayo Levantado"
+   ],
+   [
+    "How long at the waterfall?",
+    "About 25 minutes"
+   ],
+   [
+    "Will I see whales?",
+    "January 15 to March 30, but not guaranteed"
+   ],
+   [
+    "Do I have to ride a horse?",
+    "No, you can walk to the waterfall instead"
+   ],
+   [
+    "How do we see the town?",
+    "In a safari-style truck"
+   ],
+   [
+    "Is breakfast included?",
+    "Yes, before boarding at Cañitas"
+   ]
+  ],
+  "carrusel": [
+   [
+    "Do we get beach time?",
+    "Yes, at Cayo Levantado after lunch"
+   ],
+   [
+    "Should I bring a swimsuit?",
+    "Yes, for the waterfall and the beach"
+   ],
+   [
+    "What time do we leave?",
+    "Around 6:30 to 6:45 AM"
+   ],
+   [
+    "Is lunch included?",
+    "Yes, a buffet lunch"
+   ]
+  ],
+  "video": {
+   "titulo": "Samaná: is it worth it?",
+   "caption": "Is a day in Samaná worth it? 💦 Early start, waterfall, beach and, in season, whales (sightings are not guaranteed).",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Samaná: is it worth it?",
+     "voz": "Hi! Is a day in Samaná worth the early start? You decide."
+    },
+    {
+     "escena": "muelle",
+     "titulo": "How early?",
+     "voz": "How early? You leave around 6:30 in the morning. Breakfast is included at the Cañitas dock."
+    },
+    {
+     "escena": "cascada",
+     "titulo": "Do I have to ride?",
+     "voz": "Do you have to ride a horse to the waterfall? No. You can walk if you prefer."
+    },
+    {
+     "escena": "ballena",
+     "titulo": "And the whales?",
+     "voz": "And the whales? From January 15 to March 30 we go looking for them. Sightings are not guaranteed."
+    },
+    {
+     "escena": "playa",
+     "titulo": "Is there beach time?",
+     "voz": "Is there beach time? Yes, at Cayo Levantado, after lunch."
+    },
+    {
+     "escena": "cierre",
+     "titulo": "So, are you in?",
+     "voz": "So, are you in? Book at Beditours.com."
+    }
+   ]
+  }
+ },
+ "sacred": {
+  "clave": "sacred",
+  "idioma": "es",
+  "portada": [
+   "¿Un río dentro de la roca?",
+   "Desliza y te respondo"
+  ],
+  "caption": "¿Un río dentro de la roca? 💧 Te respondo si pueden ir niños, qué equipo te dan y dónde te bañas.",
+  "historias": [
+   [
+    "¿Qué es este rostro?",
+    "Una figura de piedra en el Sacred River"
+   ],
+   [
+    "¿Qué es el Jungle River?",
+    "Un paseo en flotador entre cortinas de agua"
+   ],
+   [
+    "¿Cuánto dura?",
+    "Desde 3.5 horas"
+   ],
+   [
+    "¿Qué llevo?",
+    "Traje de baño, toalla y protector solar"
+   ],
+   [
+    "¿Qué es la mamajuana?",
+    "Una bebida dominicana. Aquí la pruebas"
+   ],
+   [
+    "¿Hay algo más que agua?",
+    "Sí: este laberinto y el pueblo dominicano"
+   ]
+  ],
+  "carrusel": [
+   [
+    "¿Se nada entre rocas?",
+    "Sí, en el Sacred River"
+   ],
+   [
+    "¿Me dan equipo?",
+    "Sí, y una charla de seguridad"
+   ],
+   [
+    "¿Pueden ir niños?",
+    "Sí, acompañados por un adulto"
+   ],
+   [
+    "¿El cenote está incluido?",
+    "Sí, con tiempo para bañarte"
+   ]
+  ],
+  "video": {
+   "titulo": "Sacred River: ¿qué se hace?",
+   "caption": "¿Qué se hace en el Sacred River? 💧 Dos ríos, un cenote y nada de prisa.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Sacred River: ¿qué se hace?",
+     "voz": "¡Hola! Muchos preguntan qué se hace en este río. Te lo cuento."
+    },
+    {
+     "escena": "cueva",
+     "titulo": "¿Se nada?",
+     "voz": "¿Se nada? Sí. Avanzas por el Sacred River, entre paredes de roca."
+    },
+    {
+     "escena": "cascada",
+     "titulo": "¿Y si quiero descansar?",
+     "voz": "¿Quieres ir más tranquilo? En el Jungle River te lleva un flotador."
+    },
+    {
+     "escena": "maleta",
+     "titulo": "¿Qué llevo?",
+     "voz": "¿Qué llevas? Traje de baño, toalla y protector solar."
+    },
+    {
+     "escena": "cueva",
+     "titulo": "¿Pueden ir niños?",
+     "voz": "¿Pueden ir niños? Sí, siempre con un adulto."
+    },
+    {
+     "escena": "cierre",
+     "titulo": "¿Te gusta el agua?",
+     "voz": "El almuerzo y la recogida están incluidos. ¿Te gusta el agua? Reserva en Beditours.com."
+    }
+   ]
+  }
+ },
+ "private": {
+  "clave": "privada",
+  "idioma": "en",
+  "portada": [
+   "How does a private boat work?",
+   "Swipe for the answers"
+  ],
+  "caption": "How does a private boat day work? 🚤 Group size, islands and food, explained.",
+  "historias": [
+   [
+    "Is snorkeling included?",
+    "Yes, at Saona or at Catalina"
+   ],
+   [
+    "Where do we leave from?",
+    "From Bayahíbe, and pickup is included"
+   ],
+   [
+    "Do babies count?",
+    "Yes, count everyone in your group"
+   ],
+   [
+    "Who sets the pace?",
+    "You do. You choose how long we stay"
+   ],
+   [
+    "What time do we leave?",
+    "We suggest a time and agree it on WhatsApp"
+   ],
+   [
+    "Do we stop here?",
+    "Yes, if you choose Saona"
+   ]
+  ],
+  "carrusel": [
+   [
+    "How many people fit?",
+    "From 2 to 16 people"
+   ],
+   [
+    "Why choose Saona?",
+    "Natural pool and snorkeling in Catuano"
+   ],
+   [
+    "Why choose Catalina?",
+    "Snorkeling over its coral reefs"
+   ],
+   [
+    "What about food?",
+    "A buffet lunch and drinks are included"
+   ]
+  ],
+  "video": {
+   "titulo": "Private boat: how it works",
+   "caption": "A boat just for your group 🚤 Saona or Catalina? Here is how it works.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Private boat: how it works",
+     "voz": "Hi! A boat just for your group? Here is how it works."
+    },
+    {
+     "escena": "lancha",
+     "titulo": "How many people?",
+     "voz": "How many people? From two to sixteen, and nobody else on board."
+    },
+    {
+     "escena": "lancha",
+     "titulo": "Saona or Catalina?",
+     "voz": "Where do you go? You choose Saona or Catalina."
+    },
+    {
+     "escena": "lancha",
+     "titulo": "Who decides?",
+     "voz": "Who decides how long to stay? You do, at every stop."
+    },
+    {
+     "escena": "lancha",
+     "titulo": "Is snorkeling extra?",
+     "voz": "Is snorkeling extra? No, it is included, with a buffet lunch and drinks."
+    },
+    {
+     "escena": "cierre",
+     "titulo": "Your boat is waiting",
+     "voz": "Your boat is waiting. Book at Beditours.com."
+    }
+   ]
+  }
+ },
+ "polaris": {
+  "clave": "polaris",
+  "idioma": "es",
+  "portada": [
+   "¿Dudas sobre el Polaris?",
+   "Desliza y te respondo"
+  ],
+  "caption": "¿Dudas sobre el Polaris? 🌿 Cuánto dura, qué llevar, cuántos turnos hay y si se come allí.",
+  "historias": [
+   [
+    "¿Quién puede manejar?",
+    "Mayores de 18 años con licencia"
+   ],
+   [
+    "¿Me voy a mojar?",
+    "Sí, y a embarrar. Es parte de la ruta"
+   ],
+   [
+    "¿Por dónde se va?",
+    "Por la selva y por una antigua mina"
+   ],
+   [
+    "¿Hay tiempo para bañarse?",
+    "Sí, en el cenote Blue Lagoon"
+   ],
+   [
+    "¿Y si no quiero manejar?",
+    "Vas de pasajero. Estatura mínima: 1.30 m"
+   ],
+   [
+    "¿Cuántos vamos en cada uno?",
+    "Hasta 4 personas"
+   ]
+  ],
+  "carrusel": [
+   [
+    "¿Cuánto dura?",
+    "Desde 3.5 horas"
+   ],
+   [
+    "¿Qué llevo?",
+    "Traje de baño, toalla y calzado cerrado"
+   ],
+   [
+    "¿Cuántos turnos hay?",
+    "Tres turnos cada día"
+   ],
+   [
+    "¿Se come allí?",
+    "Sí, almuerzo típico, sin bebidas"
+   ]
+  ],
+  "video": {
+   "titulo": "¿Quién maneja el Polaris?",
+   "caption": "¿Quién maneja el Polaris? 🌿 Edad, licencia, estatura y qué llevar.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "¿Quién maneja el Polaris?",
+     "voz": "¡Hola! En el grupo siempre preguntan lo mismo: ¿quién maneja el Polaris?"
+    },
+    {
+     "escena": "buggy",
+     "titulo": "¿Quién puede?",
+     "voz": "Cualquiera con 18 años cumplidos y licencia de conducir."
+    },
+    {
+     "escena": "buggy",
+     "titulo": "¿Y los demás?",
+     "voz": "Los demás van de pasajeros en el Polaris, desde 1.30 metros de estatura."
+    },
+    {
+     "escena": "maleta",
+     "titulo": "¿Qué llevo?",
+     "voz": "¿Qué llevas? Calzado cerrado, traje de baño y toalla."
+    },
+    {
+     "escena": "cueva",
+     "titulo": "¿Y el lodo?",
+     "voz": "¿Y el lodo? Te lo quitas en el cenote."
+    },
+    {
+     "escena": "cierre",
+     "titulo": "¿Quién maneja?",
+     "voz": "Ahora decidan quién maneja, y reserven en Beditours.com."
+    }
+   ]
+  }
+ },
+ "catalina": {
+  "clave": "catalina",
+  "idioma": "en",
+  "portada": [
+   "Never been to Catalina?",
+   "Swipe for the answers"
+  ],
+  "caption": "Never been to Catalina Island? 🐠 How far it is, what kids pay, what to bring and what you eat.",
+  "historias": [
+   [
+    "How long on the island?",
+    "About 2 hours"
+   ],
+   [
+    "Will I see a turtle?",
+    "Maybe, with a little luck"
+   ],
+   [
+    "What lives down there?",
+    "Tropical fish, all around the reef"
+   ],
+   [
+    "Where does the boat leave?",
+    "From La Romana"
+   ],
+   [
+    "Do we stop at the reef?",
+    "Yes, to go snorkeling"
+   ],
+   [
+    "When do we get back?",
+    "On land between 4:00 and 4:30 PM"
+   ]
+  ],
+  "carrusel": [
+   [
+    "Is it far?",
+    "La Romana is about 1 hour from Punta Cana"
+   ],
+   [
+    "Do children pay?",
+    "Ages 0 to 3 go free. Ages 4 to 8 pay less"
+   ],
+   [
+    "What should I bring?",
+    "Swimsuit, towel and sunscreen"
+   ],
+   [
+    "Is there vegetarian food?",
+    "Yes, there are options for you"
+   ]
+  ],
+  "video": {
+   "titulo": "Catalina: reef or beach?",
+   "caption": "Reef or beach? 🐠 On Catalina Island you get both in one day.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Catalina: reef or beach?",
+     "voz": "Hi! Do you want a reef or a beach? On Catalina Island you get both."
+    },
+    {
+     "escena": "arrecife",
+     "titulo": "Where do we snorkel?",
+     "voz": "Where do you snorkel? At the reef, with tropical fish around you."
+    },
+    {
+     "escena": "playa",
+     "titulo": "How long on the beach?",
+     "voz": "How long on the island? About two hours, to swim and rest on the beach."
+    },
+    {
+     "escena": "playa",
+     "titulo": "Do we eat there?",
+     "voz": "Do you eat there? Yes, a buffet lunch is included."
+    },
+    {
+     "escena": "regreso",
+     "titulo": "What time is it over?",
+     "voz": "What time is it over? You are back on land between 4:00 and 4:30."
+    },
+    {
+     "escena": "cierre",
+     "titulo": "Reef and beach?",
+     "voz": "Reef and beach in one day? Book at Beditours.com."
+    }
+   ]
+  }
+ },
+ "caballo": {
+  "clave": "caballo",
+  "idioma": "es",
+  "portada": [
+   "¿Cómo es el paseo?",
+   "Desliza y te respondo"
+  ],
+  "caption": "¿Cómo es el paseo a caballo? 🐎 Cuánto dura, qué llevar y qué haces después.",
+  "historias": [
+   [
+    "¿Vamos solos?",
+    "No, sigues al guía por los senderos"
+   ],
+   [
+    "¿Un dinosaurio?",
+    "Sí, de tamaño real, en medio del paseo"
+   ],
+   [
+    "¿Se usa casco?",
+    "Sí, sales con el casco puesto"
+   ],
+   [
+    "¿Y después del paseo?",
+    "Un baño en el cenote Blue Lagoon"
+   ],
+   [
+    "¿Qué se prueba aquí?",
+    "Café, chocolate y mamajuana"
+   ],
+   [
+    "¿Hay peso máximo?",
+    "127 kg (280 lb) por persona"
+   ]
+  ],
+  "carrusel": [
+   [
+    "¿Cuánto dura?",
+    "Desde 3.5 horas"
+   ],
+   [
+    "¿Llevo traje de baño?",
+    "Sí, y toalla para después del paseo"
+   ],
+   [
+    "¿Cuántos turnos hay?",
+    "Tres turnos cada día"
+   ],
+   [
+    "¿Hay almuerzo?",
+    "Sí, típico dominicano, sin bebidas"
+   ]
+  ],
+  "video": {
+   "titulo": "¿Quién puede montar?",
+   "caption": "¿Quién puede montar a caballo? 🐎 Estatura, peso, casco y guía.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "¿Quién puede montar?",
+     "voz": "¡Hola! ¿Te gustaría montar a caballo, pero tienes dudas? Mira."
+    },
+    {
+     "escena": "caballo",
+     "titulo": "¿Voy solo?",
+     "voz": "¿Vas solo? No. Un guía va contigo a caballo por los senderos."
+    },
+    {
+     "escena": "caballo",
+     "titulo": "¿Hay casco?",
+     "voz": "¿Hay casco? Sí, te lo pones antes de salir."
+    },
+    {
+     "escena": "caballo",
+     "titulo": "¿Quién puede?",
+     "voz": "¿Quién puede ir? Desde 1.30 metros de estatura, y hasta 127 kilos."
+    },
+    {
+     "escena": "caballo",
+     "titulo": "¿Alguna sorpresa?",
+     "voz": "¿Alguna sorpresa? Sí: en el camino hay un dinosaurio de tamaño real.",
+     "foto": "assets/parque/caballo-dinosaurio.webp"
+    },
+    {
+     "escena": "cierre",
+     "titulo": "¿Damos un paseo?",
+     "voz": "¿Damos un paseo? Reserva en Beditours.com."
+    }
+   ]
+  }
+ },
+ "barco": {
+  "clave": "barco",
+  "idioma": "en",
+  "portada": [
+   "Planning a party at sea?",
+   "Swipe for the answers"
+  ],
+  "caption": "Planning a party at sea? 🎉 How to book, who decides the stops and what you eat on board.",
+  "historias": [
+   [
+    "How many people fit?",
+    "Up to 60, and only your group"
+   ],
+   [
+    "Where can we go?",
+    "Saona or Catalina. You choose"
+   ],
+   [
+    "Can we bring a baby?",
+    "Yes. Count everyone in your group"
+   ],
+   [
+    "Can we celebrate on board?",
+    "Yes, it is your own private boat"
+   ],
+   [
+    "Where do we snorkel?",
+    "In Catuano, or over Catalina's reefs"
+   ],
+   [
+    "Is transport included?",
+    "Yes, we pick you up and take you to Bayahíbe"
+   ]
+  ],
+  "carrusel": [
+   [
+    "Who decides the stops?",
+    "You do, and how long we stay"
+   ],
+   [
+    "How do I book?",
+    "Send your date and we confirm it first"
+   ],
+   [
+    "Is there a guide?",
+    "Yes, a guide comes with your group"
+   ],
+   [
+    "What about food?",
+    "Buffet lunch and drinks are included"
+   ]
+  ],
+  "video": {
+   "titulo": "A party boat for your group?",
+   "caption": "Your own boat for up to 60 people 🎉 Here is how to book it.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "A party boat for your group?",
+     "voz": "Hi! A birthday, a wedding, a big family? Take a private boat."
+    },
+    {
+     "escena": "lancha",
+     "titulo": "How many people?",
+     "voz": "How many people? Up to sixty, and the private boat is only for you."
+    },
+    {
+     "escena": "lancha",
+     "titulo": "Where does it go?",
+     "voz": "Where does it go? You choose Saona or Catalina."
+    },
+    {
+     "escena": "pago",
+     "titulo": "How do I book it?",
+     "voz": "How do you book? Send us your date. We confirm it, and then you pay a 40% deposit."
+    },
+    {
+     "escena": "lancha",
+     "titulo": "What is included?",
+     "voz": "What is included? Pickup, a guide, buffet lunch, drinks and snorkeling."
+    },
+    {
+     "escena": "cierre",
+     "titulo": "Who is coming?",
+     "voz": "So, who is coming? Ask for your date at Beditours.com."
+    }
+   ]
+  }
+ },
+ "sacrednoche": {
+  "clave": "sacrednoche",
+  "idioma": "es",
+  "portada": [
+   "¿Un río de noche?",
+   "Desliza y te respondo"
+  ],
+  "caption": "¿Un río de noche? 🔥 Te digo si dan chaleco, qué ropa llevar y qué se cena. De martes a sábado.",
+  "historias": [
+   [
+    "¿Desde qué edad se puede ir?",
+    "Desde los 3 años"
+   ],
+   [
+    "¿Es un plan para parejas?",
+    "Sí: río, cócteles y cena en una noche"
+   ],
+   [
+    "¿Qué pasa en el cenote?",
+    "Es una sorpresa. Te espera de noche"
+   ],
+   [
+    "¿Hay bebidas incluidas?",
+    "Sí, barra libre y vino"
+   ],
+   [
+    "¿A qué hora termina?",
+    "A las 10:00 p. m."
+   ],
+   [
+    "¿También se puede de día?",
+    "Sí, así se ve con luz"
+   ]
+  ],
+  "carrusel": [
+   [
+    "¿Me dan chaleco?",
+    "Sí, chaleco salvavidas"
+   ],
+   [
+    "¿Está muy oscuro?",
+    "No, lo iluminan las antorchas"
+   ],
+   [
+    "¿Llevo ropa seca?",
+    "Sí, una muda para la cena"
+   ],
+   [
+    "¿Qué se cena?",
+    "Mar y tierra, en tres tiempos"
+   ]
+  ],
+  "video": {
+   "titulo": "¿Da miedo el río de noche?",
+   "caption": "¿Da miedo un río de noche? 🔥 Mira cómo es antes de decidir.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "¿Da miedo el río de noche?",
+     "voz": "¡Hola! ¿Da miedo un río de noche? Mira cómo es."
+    },
+    {
+     "escena": "cueva",
+     "titulo": "¿Está oscuro?",
+     "voz": "¿Está oscuro? No. El Sacred River se ilumina con antorchas."
+    },
+    {
+     "escena": "cueva",
+     "titulo": "¿Hay seguridad?",
+     "voz": "¿Hay seguridad? Sí, vas con chaleco salvavidas, y antes te dan una charla."
+    },
+    {
+     "escena": "maleta",
+     "titulo": "¿Qué llevo?",
+     "voz": "¿Qué llevas? Traje de baño, toalla y una muda de ropa seca."
+    },
+    {
+     "escena": "playa",
+     "titulo": "¿Y después?",
+     "voz": "¿Y después? Cócteles, y una cena de tres tiempos con barra libre."
+    },
+    {
+     "escena": "cierre",
+     "titulo": "¿Te atreves?",
+     "voz": "Vamos de martes a sábado, desde los 3 años. ¿Te atreves? Reserva en Beditours.com."
+    }
+   ]
+  }
+ },
+ "vip": {
+  "clave": "vip",
+  "idioma": "en",
+  "portada": [
+   "Why choose Saona VIP?",
+   "Swipe for the answers"
+  ],
+  "caption": "Why choose Saona VIP? 🏝️ Snorkeling, lunch in a fishing village, a turtle sanctuary and unlimited drinks.",
+  "historias": [
+   [
+    "Which beaches?",
+    "Canto de la Playa, El Toro, Abanico and more"
+   ],
+   [
+    "What are these trees?",
+    "Mangroves, in the Catuano channel"
+   ],
+   [
+    "Is it deep here?",
+    "No, the natural pool is shallow"
+   ],
+   [
+    "What is this place?",
+    "Mano Juan, a village on Saona Island"
+   ],
+   [
+    "Which days does it run?",
+    "Every day"
+   ],
+   [
+    "How is it different?",
+    "More stops than the classic Saona trip"
+   ]
+  ],
+  "carrusel": [
+   [
+    "Do we go snorkeling?",
+    "Yes, the first stop is Catuano"
+   ],
+   [
+    "Where do we have lunch?",
+    "In Mano Juan, with Dominican food"
+   ],
+   [
+    "Can I see turtles?",
+    "You visit their sanctuary in Mano Juan"
+   ],
+   [
+    "Are drinks included?",
+    "Yes, unlimited drinks"
+   ]
+  ],
+  "video": {
+   "titulo": "Saona VIP: what's different?",
+   "caption": "What makes Saona VIP different? 🏝️ More beaches, turtles and mangroves.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Saona VIP: what's different?",
+     "voz": "Hi! What makes Saona VIP different? Let me show you."
+    },
+    {
+     "escena": "arrecife",
+     "titulo": "First stop?",
+     "voz": "The first stop is snorkeling in Catuano."
+    },
+    {
+     "escena": "playa",
+     "titulo": "A real village?",
+     "voz": "Then you visit Mano Juan, the village where you have lunch."
+    },
+    {
+     "escena": "playa",
+     "titulo": "Are there turtles?",
+     "voz": "Are there turtles? You visit their sanctuary."
+    },
+    {
+     "escena": "playa",
+     "titulo": "How many beaches?",
+     "voz": "Four beaches in one day, and Playa El Toro and Playa Abanico are two of them."
+    },
+    {
+     "escena": "cierre",
+     "titulo": "Which one is yours?",
+     "voz": "Lunch and unlimited drinks are included. Book at Beditours.com."
+    }
+   ]
+  }
+ },
+ "jetski": {
+  "clave": "jetski",
+  "idioma": "es",
+  "portada": [
+   "¿Primera vez en jet ski?",
+   "Desliza y te respondo"
+  ],
+  "caption": "¿Primera vez en jet ski? 🌊 Qué llevar, adónde se va y dónde se para. Reserva y te confirmamos la disponibilidad.",
+  "historias": [
+   [
+    "¿Podemos ir dos?",
+    "Sí, hasta 125 kg en total"
+   ],
+   [
+    "¿Vamos con guías?",
+    "Sí, durante todo el recorrido"
+   ],
+   [
+    "¿Desde qué edad?",
+    "11 años con un adulto; para manejar, 16"
+   ],
+   [
+    "¿Me dan instrucciones?",
+    "Sí, antes de salir al agua"
+   ],
+   [
+    "¿Dónde queda?",
+    "A 1 hora y 20 minutos de Punta Cana"
+   ],
+   [
+    "¿A qué hora es?",
+    "A las 8:00 a. m. o a las 12:00 p. m."
+   ]
+  ],
+  "carrusel": [
+   [
+    "¿Qué llevo?",
+    "Traje de baño, toalla y una muda"
+   ],
+   [
+    "¿Adónde vamos?",
+    "A Cayo de los Pájaros y La Bocaina"
+   ],
+   [
+    "¿Hay alguna parada?",
+    "Sí, para bañarte en la piscina natural"
+   ],
+   [
+    "¿Dan algo de comer?",
+    "Sí, un snack"
+   ]
+  ],
+  "video": {
+   "titulo": "Jet ski: ¿puedo manejar yo?",
+   "caption": "¿Puedo manejar yo el jet ski? 🌊 Edad, peso y cómo se reserva.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Jet ski: ¿puedo manejar yo?",
+     "voz": "¡Hola! ¿Puedes manejar tú el jet ski? Depende de tu edad."
+    },
+    {
+     "escena": "lancha",
+     "titulo": "Desde los 16",
+     "voz": "Desde los 16 años puedes manejar el jet ski. Si eres menor de edad, tu tutor firma un permiso."
+    },
+    {
+     "escena": "lancha",
+     "titulo": "¿Y los más jóvenes?",
+     "voz": "Desde los 11 años puedes ir en el jet ski con un adulto."
+    },
+    {
+     "escena": "lancha",
+     "titulo": "¿Vamos dos?",
+     "voz": "¿Van dos en el jet ski? Pueden pesar hasta 125 kilos entre los dos."
+    },
+    {
+     "escena": "calendario",
+     "titulo": "¿Cómo reservo?",
+     "voz": "Mandas la solicitud con tu fecha, sin pagar, y te confirmamos si hay cupo."
+    },
+    {
+     "escena": "cierre",
+     "titulo": "¿Manejas tú?",
+     "voz": "El transporte y los guías están incluidos. ¿Manejas tú? Reserva en Beditours.com."
+    }
+   ]
+  }
+ },
+ "park": {
+  "clave": "parque",
+  "idioma": "en",
+  "portada": [
+   "The whole park in one day?",
+   "Swipe for the answers"
+  ],
+  "caption": "The whole park in one day? 🌴 How long it takes, height and weight limits, and which time slot to pick.",
+  "historias": [
+   [
+    "Is one day enough?",
+    "Yes, Full Access fits it all in"
+   ],
+   [
+    "What is the Mega Splash?",
+    "The last zip line cable. It ends in the water"
+   ],
+   [
+    "Buggy or Polaris?",
+    "You choose one for your Full Access"
+   ],
+   [
+    "Who can drive?",
+    "Anyone 18 or older with a licence"
+   ],
+   [
+    "Anything calmer?",
+    "Yes, find your way out of this maze"
+   ],
+   [
+    "What can I taste here?",
+    "Coffee, chocolate and mamajuana"
+   ]
+  ],
+  "carrusel": [
+   [
+    "How long does it take?",
+    "From 6.5 hours"
+   ],
+   [
+    "Is there a minimum height?",
+    "1.30 m (4.26 ft) for the zip line, buggy and horses"
+   ],
+   [
+    "Is there a weight limit?",
+    "280 lb (127 kg) for zip line and horses"
+   ],
+   [
+    "Morning or afternoon?",
+    "Full Access runs in the first two slots"
+   ]
+  ],
+  "video": {
+   "titulo": "Full Access: is it too much?",
+   "caption": "The whole park in one day: is it too much? 🌴 See how the day flows.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "Full Access: is it too much?",
+     "voz": "Hi! The whole park in one day. Is it too much? Take a look."
+    },
+    {
+     "escena": "buggy",
+     "titulo": "How do I start?",
+     "voz": "You choose a buggy or a Polaris, and you ride through the jungle."
+    },
+    {
+     "escena": "cascada",
+     "titulo": "Is there a rest?",
+     "voz": "Need a rest? Float down the Jungle River on a tube."
+    },
+    {
+     "escena": "caballo",
+     "titulo": "What else?",
+     "voz": "Then there is a zip line, and a quiet horseback ride."
+    },
+    {
+     "escena": "cueva",
+     "titulo": "How long is it?",
+     "voz": "How long is it? From six and a half hours, with time for the cenote."
+    },
+    {
+     "escena": "cierre",
+     "titulo": "Ready for all of it?",
+     "voz": "Lunch and pickup are included. Ready for all of it? Book at Beditours.com."
+    }
+   ]
+  }
+ },
+ "buggyvip": {
+  "clave": "buggyvip",
+  "idioma": "es",
+  "portada": [
+   "¿Dudas sobre el Buggy VIP?",
+   "Desliza y te respondo"
+  ],
+  "caption": "¿Dudas sobre el Buggy VIP? 🚙 Niños, duración, traje de baño y qué más puedes sumar.",
+  "historias": [
+   [
+    "¿Me voy a ensuciar?",
+    "Sí, bastante. El lodo es la gracia"
+   ],
+   [
+    "¿Me dan equipo?",
+    "Sí, y una charla de seguridad"
+   ],
+   [
+    "¿Cuántos caben?",
+    "Hasta 4 personas por buggy"
+   ],
+   [
+    "¿Qué calzado llevo?",
+    "Deportivo y cerrado. Chanclas, no"
+   ],
+   [
+    "¿Qué se prueba aquí?",
+    "Café, chocolate y mamajuana"
+   ],
+   [
+    "¿Qué tiene de VIP?",
+    "Ruta privada y baño en el cenote"
+   ]
+  ],
+  "carrusel": [
+   [
+    "¿Llevo traje de baño?",
+    "Sí, y toalla para el cenote"
+   ],
+   [
+    "¿Cuánto dura?",
+    "Desde 3.5 horas"
+   ],
+   [
+    "¿Pueden ir niños?",
+    "Sí, desde 1.30 m y con un adulto"
+   ],
+   [
+    "¿Puedo sumar otra actividad?",
+    "Sí, arma tu combo al reservar"
+   ]
+  ],
+  "video": {
+   "titulo": "¿Qué tiene de VIP este buggy?",
+   "caption": "¿Qué tiene de VIP este buggy? 🚙 Ruta privada, pista y cenote.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "¿Qué tiene de VIP este buggy?",
+     "voz": "¡Hola! Todos preguntan qué tiene de VIP este buggy. Mira."
+    },
+    {
+     "escena": "buggy",
+     "titulo": "¿Por dónde va?",
+     "voz": "El buggy va por una ruta privada, entre bosque y vegetación."
+    },
+    {
+     "escena": "buggy",
+     "titulo": "¿Solo bosque?",
+     "voz": "¿Solo bosque? No. También hay una pista todoterreno en una antigua mina."
+    },
+    {
+     "escena": "buggy",
+     "titulo": "¿Cuántos caben?",
+     "voz": "¿Cuántos caben en cada buggy? Hasta cuatro personas."
+    },
+    {
+     "escena": "cueva",
+     "titulo": "¿Y al final?",
+     "voz": "¿Y para quitarte el lodo? Un baño en el cenote."
+    },
+    {
+     "escena": "cierre",
+     "titulo": "¿Te ensucias?",
+     "voz": "Para manejar: 18 años y licencia. El almuerzo está incluido. Reserva en Beditours.com."
+    }
+   ]
+  }
+ },
+ "polarisnoche": {
+  "clave": "polarisnoche",
+  "idioma": "en",
+  "portada": [
+   "A night in the jungle?",
+   "Swipe for the answers"
+  ],
+  "caption": "A night in the jungle? 🌙 What to wear, where it is, when it ends and what happens to your phone. Tuesday to Saturday.",
+  "historias": [
+   [
+    "Can you see at night?",
+    "Yes, the Polaris has its lights on"
+   ],
+   [
+    "What is the surprise?",
+    "It waits at the cenote. We won't tell!"
+   ],
+   [
+    "Are drinks included?",
+    "Yes, cocktails, wine and an open bar"
+   ],
+   [
+    "What is for dinner?",
+    "Surf and turf, in three courses"
+   ],
+   [
+    "Who can drive?",
+    "Anyone 18 or older with a licence"
+   ],
+   [
+    "Is there a minimum height?",
+    "Yes, 1.30 m (4.26 ft)"
+   ]
+  ],
+  "carrusel": [
+   [
+    "Do I need a swimsuit?",
+    "Yes, plus a towel and dry clothes"
+   ],
+   [
+    "What time does it end?",
+    "At 10:00 PM"
+   ],
+   [
+    "Where is it?",
+    "At Bávaro Adventure Park, with hotel pickup"
+   ],
+   [
+    "Can I take my phone?",
+    "Not on the ride. It stays in a locker"
+   ]
+  ],
+  "video": {
+   "titulo": "What to do at night?",
+   "caption": "What to do at night in Punta Cana? 🌙 Swap the disco for the jungle.",
+   "escenas": [
+    {
+     "escena": "inicio",
+     "titulo": "What to do at night?",
+     "voz": "Hi! Looking for something to do at night in Punta Cana? Try the jungle."
+    },
+    {
+     "escena": "buggy",
+     "titulo": "In the dark?",
+     "voz": "In the dark? Yes, in a Polaris with the lights on."
+    },
+    {
+     "escena": "buggy",
+     "titulo": "Who can drive?",
+     "voz": "Who can drive the Polaris? Anyone over eighteen with a licence."
+    },
+    {
+     "escena": "piscina",
+     "titulo": "Then what?",
+     "voz": "Then what? Cocktail time by the pool."
+    },
+    {
+     "escena": "playa",
+     "titulo": "Are you hungry?",
+     "voz": "Hungry? Dinner is surf and turf, with an open bar."
+    },
+    {
+     "escena": "cierre",
+     "titulo": "Tuesday to Saturday",
+     "voz": "It runs from Tuesday to Saturday. Book at Beditours.com."
+    }
+   ]
+  }
+ }
+}

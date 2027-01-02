@@ -96,7 +96,18 @@ def todos(cola=False):
    k='p-'+re.sub('[^a-z0-9]+','-',q.lower().translate(str.maketrans('áéíóúñ','aeioun'))).strip('-')[:60]+'-'+l
    G[k]=dict(tipo='pregunta',idioma=l,tour=tema[3],ruta=tema[2],titulo=Q,caption='❓ '+Q+'\n'+A,tags=et.get(tema[3],TAGS['General'] if l=='es' else '#PuntaCana #TravelTips #DominicanRepublic'),
     escenas=[dict(escena='pregunta',titulo=Q,tema=chip,voz=voz)]+[dict(escena=tema[1],parrafo=t,voz=t,horas=0) for t in trozos(A)]+[dict(escena='cierre',titulo='¿Tienes otra pregunta?' if l=='es' else 'Any other questions?',precio='Escríbenos' if l=='es' else 'Message us',voz='Si tienes otra pregunta, escríbenos por WhatsApp. O reserva en Beditours.com.' if l=='es' else 'If you have another question, message us on WhatsApp. Or book at Beditours.com.')])
+ # Segunda vuelta: preguntas nuevas de la misma excursión, las mismas que llevan ese día las historias y el carrusel (propietario, 2-ene-2027).
+ for v in vuelta2().values():
+  g=v['video'];l=v['idioma'];x=E[v['clave']];n=0;esc=[]
+  for e in g['escenas']:
+   e=dict(e)
+   if e['escena'] not in ('inicio','cierre'):n+=1;e['n']=n
+   if e['escena']=='cierre':e['precio']='Reserva' if l=='es' else 'Book'
+   esc.append(e)
+  G[f"v2-{v['clave']}-{l}"]=dict(tipo='vuelta',idioma=l,tour=x['tour'],ruta=x['ruta'],titulo=g['titulo'],caption=g['caption'],tags=x['tags'],escenas=esc)
  return {k:g for k,g in G.items() if not con_precio(g)}
+def vuelta2():
+ return {k:v for k,v in json.loads((web/'scripts/social/vuelta2.json').read_text()).items() if k!='_'}
 def orden(G):
  """Excursión, guía, pregunta, alternando español e inglés. El mismo tema no sale seguido en los dos idiomas."""
  T=('excursion','guia','pregunta');cola={}
@@ -137,11 +148,19 @@ def interes(clave,g,D=None):
  return round(exacta+.5*general+(.6 if g['tipo']!='pregunta' else 0),3)
 # Orden de excursiones por día, igual que bt_social.tema_rotacion (propietario, 31-dic-2026).
 ROTACION=['zipline','saona','buggy','ciudad','delfines','samana','sacred','privada','polaris','catalina','caballo','barco','sacrednoche','vip','jetski','parque','buggyvip','polarisnoche']
-def rotacion(hoy=None):
- """Clave del video de la excursión que toca dentro de 6 días: lo que ya está en cola va delante."""
+def rotacion(hoy=None,usados=(),G=None):
+ """Clave del video de la excursión que toca dentro de 6 días: lo que ya está en cola va delante.
+ Primera vuelta, el guion de siempre; segunda, preguntas nuevas (vuelta2.json); después, el guion menos usado de esa excursión."""
  import datetime
  n=((hoy or datetime.date.today())+datetime.timedelta(6)-datetime.date(2027,1,1)).days
- return ROTACION[n%len(ROTACION)]+('-es' if n%2==0 else '-en')
+ b=ROTACION[n%len(ROTACION)];l=('es','en')[n%2];v=n//len(ROTACION);G=G or todos()
+ if v>1:
+  r=json.loads((aqui/'excursiones.json').read_text())[b]['ruta'];op=[k for k,g in G.items() if g['ruta']==r and g['idioma']==l]
+  if op:return min(op,key=lambda k:(list(usados).count(k),g_orden(G[k]),k))
+ # Si falta en un idioma, sale en el otro: nunca un video de otra cosa.
+ op=[q+b+'-'+i for q in (('v2-','') if v==1 else ('',)) for i in (l,'en' if l=='es' else 'es')]
+ return next((k for k in op if k in G),op[0])
+def g_orden(g):return ('pregunta','guia','vuelta','excursion').index(g['tipo'])
 def siguiente(usados):
  """El tema más buscado entre los que faltan. Alterna idioma, no repite excursión al día siguiente y reparte las que ya salieron hace poco."""
  G=todos();o=orden(G);libres=[k for k in o if k not in usados]

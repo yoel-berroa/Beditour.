@@ -63,7 +63,7 @@ def entendible(wav,dicho,l):
 def main():
  his=Path(arg('--historial') or 'historial.json');usados=json.loads(his.read_text()) if his.exists() else []
  clave=arg('--clave')
- G=guiones.todos();clave=clave or guiones.rotacion()
+ G=guiones.todos();clave=clave or guiones.rotacion(usados=usados,G=G)
  if clave not in G:clave,G=guiones.siguiente(usados)
  g=G[clave];l=g['idioma'];spec={'escenas':[dict(e) for e in g['escenas']]}
  est=estilo_pedido()

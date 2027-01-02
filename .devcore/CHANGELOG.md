@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-02 · Redes, segunda vuelta (19-ene a 5-feb): preguntas nuevas de las 18 excursiones en historias, carrusel y video, pedido del propietario. Samaná y barco privado vuelven a tener video (se descartaban por «bufé» y «40 %»; hay prueba). Falta escribir la tercera vuelta antes del 31-ene.
+
 - 2027-01-01 · Reserva revisada en doce tamaños de pantalla (tests/solapes-reserva.py): unidades de buggy y jet ski más claras, cabecera y total en una línea con el teléfono acostado, y nada repetido con el contador.
 
 - 2027-01-01 · Pasa a la oficial, aprobado por el propietario: formulario de reserva nuevo (un paso por cosa con su figurita, vehículo y destino de cada excursión, calendario completo, contador con personas, unidades, capacidad y taxi). Para volver atrás: revertir esta fusión.

@@ -33,7 +33,7 @@
  "ruta":"/samana",
  "tags":"#Samana #CayoLevantado #ElLimon #RepublicaDominicana",
  "es":{
-  "verifica":["Del 15 de enero al 30 de marzo", "6:30 y las 7:30", "lunes a sábado", "a caballo o a pie", "Muelle turístico de Cañitas", "El desayuno está incluido", "camión estilo safari", "almorzamos estilo buffet"],
+  "verifica":["Del 15 de enero al 30 de marzo", "6:30 y las 7:30", "lunes a sábado", "a caballo o a pie", "Muelle turístico de Cañitas", "El desayuno está incluido", "camión estilo safari", "almorzamos estilo bufé"],
   "caption":"Así es un día en Samaná 💦 Desayuno en Cañitas, paseo en motomarán, camión safari por el pueblo y las casitas de colores, Salto El Limón a caballo o a pie, almuerzo en el rancho y el resto del día en Cayo Levantado 🏝️\nDel 15 de enero al 30 de marzo, con avistamiento de ballenas 🐋 (no se garantiza verlas).",
   "escenas":[
    {"escena": "inicio", "titulo": "Así es un día en Samaná", "voz": "¡Hola! Ven, que te cuento cómo es un día en Samaná."},
@@ -555,7 +555,7 @@
  "ruta":"/barco-privado",
  "tags":"#BarcoPrivado #IslaSaona #ViajesEnGrupo #RepublicaDominicana",
  "es":{
-  "verifica":["51 a 60 personas", "adelanto del 40%", "justo antes de embarcar", "almuerzo bufé privado"],
+  "verifica":["51 a 60 personas", "adelanto del 40 %", "justo antes de embarcar", "almuerzo bufé privado"],
   "caption":"Un barco entero para tu grupo 🛥️ Hasta 60 personas, a Isla Saona o Isla Catalina, con transporte privado, guía, almuerzo, bebidas y frutas. La fecha se aparta con el 40 %, que no se devuelve si cancelas.",
   "escenas":[
    {"escena": "inicio", "titulo": "Un barco solo para tu grupo", "voz": "¡Hola! ¿Cumpleaños, familia grande o viaje de empresa? Este barco privado puede ser solo para ustedes."},

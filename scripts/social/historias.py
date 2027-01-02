@@ -1,6 +1,6 @@
 """Seis historias al día de la misma excursión (decisión del propietario, 31-dic-2026), cada una con foto e idea distintas.
 Aquí solo se compone la tarjeta vertical (mismo estilo de siempre, photos.py); el texto lo escribe el publicador.
-Salida: assets/social/historias/<tema>-<1..6>.jpg y lista.json. El número es el orden del día:
+Salida: assets/social/historias/<tema>-<1..6>.jpg. Los textos (lista.json) los pone vueltas.py según la vuelta. El número es el orden del día:
 1 8:00 · 2 10:30 · 3 1:30 · 4 5:00 · 5 8:30 · 6 10:00. Sin precios.
 Uso: python3 scripts/social/historias.py [temas...]   (sin temas, todos)"""
 import json, sys, tempfile
@@ -161,8 +161,6 @@ def main():
             for n in range(1, len(v) + 1):
                 Image.open(tmp / f"{t}-{n}-v.jpg").save(out / f"{t}-{n}.jpg", quality=82, optimize=True)
             Image.open(tmp / f"{t}-{len(v) + 1}-p.jpg").save(out / f"{t}-portada.jpg", quality=84, optimize=True)
-    lista = {t: [{"f": f"{t}-{n}.jpg", "es": [x[1], x[2]], "en": [x[3], x[4]]} for n, x in enumerate(v, 1)] for t, v in TEMAS.items()}
-    (out / "lista.json").write_text(json.dumps(lista, ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
 if __name__ == "__main__":

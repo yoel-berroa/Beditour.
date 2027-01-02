@@ -29,6 +29,17 @@ for k,g in G.items():
   if e['escena']!='cierre':
    for c,t in fotos.menciones(e['voz']):
     if fotos.busca(t,g['ruta'],[]) and not any(fotos.muestra(q['foto'],t) for q in e['tramos']) and e['tramos'][0]['motivo']!='indicada en el guion':mal.append(f'{k}: nombra {t} y no lo enseña')
+# Un dato que cambia de ortografía en la web descartaba el guion y ese día salía un video de otra cosa (Samaná, 6-ene-2027).
+import datetime
+for q in guiones.ROTACION:
+ for l in ('es','en'):
+  if f'{q}-{l}' not in G:mal.append(f'{q}-{l}: guion descartado, revisar «verifica» en excursiones.json')
+ if not any(k.startswith(f'v2-{q}-') for k in G):mal.append(f'{q}: sin preguntas de segunda vuelta')
+E_=json.loads((R/'scripts/video/excursiones.json').read_text())
+for j in range(5,90):
+ d=datetime.date(2027,1,1)+datetime.timedelta(j);k=guiones.rotacion(d-datetime.timedelta(6),['zipline-es'],G)
+ if k not in G or G[k]['ruta']!=E_[guiones.ROTACION[j%18]]['ruta']:mal.append(f'{d}: {k} no es de la excursión del día')
+ if 18<=j<36 and not k.startswith('v2-'):mal.append(f'{d}: {k} repite el video de la primera vuelta')
 sys.modules.setdefault('numpy',__import__('types').ModuleType('numpy'))
 import re,voz
 for k,g in G.items():
