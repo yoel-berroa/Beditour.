@@ -14,7 +14,7 @@ with sync_playwright() as pw:
   if p.input_value(q)=='0':p.locator(q).evaluate("e=>{e.value=1;e.dispatchEvent(new Event('input',{bubbles:true}))}")
   r.paso(p,2);h=p.locator('#hotel');a=p.locator('#df-outside')
   for modo in('boton','boton','boton','escrito'):
-   h.click();h.fill('Casa Pepe')
+   h.click();h.fill('Casa Pepe');p.wait_for_timeout(600)
    if modo=='boton':r.tap(p,'#matches button:last-child')
    else:h.evaluate('e=>e.blur()')
    p.wait_for_timeout(600);assert a.is_visible(),(lang,s,modo);t=a.inner_text().replace('\u00a0',' ');assert all(z in t for z in H),t
