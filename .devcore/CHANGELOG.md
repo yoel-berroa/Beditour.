@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-01 · Delfines por su cuenta: la actividad empieza una hora después de la llegada (9:30, 11:30 y 2:10 p. m.), confirmado por el propietario.
+
 - 2027-01-01 · Delfines: recogida solo en los 90 hoteles de las hojas de Dolphin Explorer; con cualquier otro, solo por su cuenta, con hora de llegada y de inicio (6 idiomas, tests/delfines-hoteles.py).
 
 - 2027-01-01 · Adventure Park: recogida solo en los 96 hoteles de la hoja del parque; con cualquier otro, la única opción es ir por su cuenta y se le enseñan las horas de llegada (6 idiomas, tests/parque-hoteles.py).

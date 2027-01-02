@@ -262,7 +262,7 @@
  };
  fetch('/assets/delfines/hoteles.json?v=5',{cache:'no-store'}).then(r=>r.json()).then(data=>{
   routes=data;
-  routes[OWN]={own:true,zone:'Va por su cuenta',meeting:'Cabeza de Toro, Punta Cana',starts:{1:'09:30',3:'11:30',5:'14:45'},slots:{1:['08:30'],3:['10:30'],5:['13:10']}};
+  routes[OWN]={own:true,zone:'Va por su cuenta',meeting:'Cabeza de Toro, Punta Cana',starts:{1:'09:30',3:'11:30',5:'14:10'},slots:{1:['08:30'],3:['10:30'],5:['13:10']}};
   $('fields').disabled=false;showHotel();
   // Si en la portada eligió ir por su cuenta, ya viene marcado.
  }).catch(()=>{$('error').textContent=again});

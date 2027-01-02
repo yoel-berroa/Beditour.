@@ -124,7 +124,7 @@ beditours.com/hoy enseña primero la excursión del día (la que más piezas lle
 
 ## Hoteles sin hora de recogida (1/1/2027)
 - **Parque (propietario, 1/1/2027, Adventure Park):** solo hay recogida en los 96 hoteles de la hoja del parque (válida desde el 20/6/2026), con su hora. Un hotel que no está en ella no se puede elegir: se le dice que no está en la lista de recogidas y que la única opción es ir por su cuenta, con las horas de llegada. Transporte según el tarifario del parque (1/11/2026 al 31/10/2027): Bayahibe US$100 y Miches US$180, por grupo de 1 a 10.
-- **Delfines (propietario, 1/1/2027):** la misma regla con los 90 hoteles de las hojas de Dolphin Explorer. Quien no está en ellas va por su cuenta y ve llegada e inicio: 8:30→9:30, 10:30→11:30 y 1:10→2:45 p. m. Bayahibe: US$15 por persona, lunes y jueves, un turno.
+- **Delfines (propietario, 1/1/2027):** la misma regla con los 90 hoteles de las hojas de Dolphin Explorer. Quien no está en ellas va por su cuenta y ve llegada e inicio: 8:30→9:30, 10:30→11:30 y 1:10→2:10 p. m. (el inicio es siempre una hora después de la llegada) Bayahibe: US$15 por persona, lunes y jueves, un turno.
 - Nunca inventar una hora ni añadir hoteles a esas dos listas; un hotel nuevo solo entra en la lista general (`scripts/hoteles/agregar.py`) y en la capital, y luego se carga `conocidos.sql`. Después hay que volver a construir las páginas.
 - Las rutas `pending` y `free` de delfines quedan en la base solo para las reservas hechas antes de esta regla.
 - Los hoteles de la capital van en `assets/hoteles-capital.json`, aparte, porque la lista general decide zona y taxi.

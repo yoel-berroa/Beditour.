@@ -1,14 +1,12 @@
 {
   "estado": "En producción: web con reservas y pagos en seis idiomas, bot de Telegram, redes automáticas y AI 4.0 en marcha.",
-  "updated_at": "2027-01-01T18:33:15-04:00",
+  "updated_at": "2027-01-01T20:03:40-04:00",
   "rama": "main",
-  "baseline_commit": "c66217dc3628327c68ae7e626d90325e3de682c7",
-  "ultimo_avance": "Delfines: recogida solo en los 90 hoteles de las hojas de Dolphin Explorer; con cualquier otro, solo por su cuenta, con hora de llegada y de inicio (6 idiomas, tests/delfines-hoteles.py).",
+  "baseline_commit": "519eec3e8f390d690ddb9ce8b0f9a4d68ba8c484",
+  "ultimo_avance": "Delfines por su cuenta: la actividad empieza una hora después de la llegada (9:30, 11:30 y 2:10 p. m.), confirmado por el propietario.",
   "archivos_modificados": [
     ".devcore/CHANGELOG.md",
     ".devcore/DECISIONS.md",
-    ".github/workflows/prueba-equipos.yml",
-    "assets/delfines/hoteles.json",
     "assets/i18n/de/delfines.js",
     "assets/i18n/en/delfines.js",
     "assets/i18n/fr/delfines.js",
@@ -20,9 +18,11 @@
     "de/delfines-royal-excellence-punta-cana.html",
     "delfines-explorer-punta-cana.html",
     "delfines-funtastic-punta-cana.html",
-    "… y 23 más"
+    "delfines-punta-cana.html",
+    "delfines-royal-excellence-punta-cana.html",
+    "… y 20 más"
   ],
-  "cambios": "Adventure Park: recogida solo en los 96 hoteles de la hoja del parque; con cualquier otro, la única opción es ir por su cuenta y se le enseñan las horas de lle… | Freno: la casilla también en los formularios de Isla Saona; prueba con el diseño real en los 16 formularios (tests/freno-diseno.py). | Freno automático contra reservas falsas con comprobación de persona, aviso por Telegram y reserva de correos.",
+  "cambios": "Delfines: recogida solo en los 90 hoteles de las hojas de Dolphin Explorer; con cualquier otro, solo por su cuenta, con hora de llegada y de inicio (6 idiomas,… | Adventure Park: recogida solo en los 96 hoteles de la hoja del parque; con cualquier otro, la única opción es ir por su cuenta y se le enseñan las horas de lle… | Freno: la casilla también en los formularios de Isla Saona; prueba con el diseño real en los 16 formularios (tests/freno-diseno.py).",
   "despliegue": "La web se publica sola con cada cambio en main (Cloudflare). Las funciones Edge van aparte, fijadas a un commit: al cambiarlas hay que redesplegarlas en Supabase.",
   "tarea_activa": null,
   "tarea_siguiente": "PARQUE-01"
