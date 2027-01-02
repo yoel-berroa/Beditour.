@@ -594,7 +594,7 @@
   const amount=()=>(clean(total).match(/US\$[\d.,]+/)||[''])[0];
   // Solo se reescribe lo que cambia: en iPhone, cambiar el texto del botón en mitad de un toque hacía que se perdiera.
   const write=(e,t)=>{if(e.textContent!==t)e.textContent=t};
-  const paint=()=>{const a=amount();write(sumN,a);sum.style.visibility=a?'':'hidden';if(step===6){write(next,clean(submit));next.disabled=submit.disabled}else{write(next,W.seguir);next.disabled=false}};
+  const paint=()=>{const a=amount();write(sumN,a);sum.style.visibility=a?'':'hidden';if(step===6){write(next,clean(submit).replace(/ %/g,'\u00a0%'));next.disabled=submit.disabled}else{write(next,W.seguir);next.disabled=false}};
   // Contador, siempre encima del total: quiénes van o cuántas unidades, cuántas personas son en total o caben, y el taxi si se añade.
   const cuenta=make('div','d-cuenta');cuenta.setAttribute('role','status');foot.insertBefore(cuenta,sum);
   const CT={es:['Va 1 persona','Van # personas','Capacidad máxima: 1 persona','Capacidad máxima: # personas','Taxi incluido'],en:['1 person','# people in total','Maximum capacity: 1 person','Maximum capacity: # people','Taxi included'],fr:['1 personne','# personnes au total','Capacité maximale : 1 personne','Capacité maximale : # personnes','Taxi inclus'],pt:['Vai 1 pessoa','Vão # pessoas','Capacidade máxima: 1 pessoa','Capacidade máxima: # pessoas','Táxi incluído'],it:['1 persona','# persone in totale','Capienza massima: 1 persona','Capienza massima: # persone','Taxi incluso'],de:['1 Person','# Personen insgesamt','Maximal 1 Person','Maximal # Personen','Taxi inklusive']}[lang],cu=(n,i)=>CT[n===1?i:i+1].replace('#',n);

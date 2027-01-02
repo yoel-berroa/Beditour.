@@ -1,5 +1,7 @@
 # Historial DEV CORE
 
+- 2027-01-01 · Reserva revisada en doce tamaños de pantalla (tests/solapes-reserva.py): unidades de buggy y jet ski más claras, cabecera y total en una línea con el teléfono acostado, y nada repetido con el contador.
+
 - 2027-01-01 · Pasa a la oficial, aprobado por el propietario: formulario de reserva nuevo (un paso por cosa con su figurita, vehículo y destino de cada excursión, calendario completo, contador con personas, unidades, capacidad y taxi). Para volver atrás: revertir esta fusión.
 
 - 2027-01-01 · Delfines por su cuenta: la actividad empieza una hora después de la llegada (9:30, 11:30 y 2:10 p. m.), confirmado por el propietario.
