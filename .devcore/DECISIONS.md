@@ -146,3 +146,6 @@ Cada cosa en su paso: cuántos van, hotel, día, turno (si hay), datos y pago. L
 - Fondos claros: solo `#e4f2ed`, `#f1f7f5` y `#f6faf9`. Textos: `#0d2b2f` y `#486765`. No añadir tonos parecidos.
 - «Beditours» siempre en verde con el icono de Bedi al lado.
 - Redes y videos: el cierre siempre en coral y verde de la marca; lo demás de los videos no cambia. Los explicativos de YouTube ya aprobados se quedan como están.
+
+## 2027-01-02 — YouTube Shorts (propietario)
+El video de las 7:30 p. m. sale en Instagram, Facebook, TikTok y YouTube Shorts. YouTube acepta unas 8 subidas en 24 horas: una es del Short y los explicativos usan 7 como máximo (`youtube_subir` responde `cupo_del_dia`). Se apaga con `bt_social.youtube_config.cortos`. Las historias y los especiales no van a YouTube.

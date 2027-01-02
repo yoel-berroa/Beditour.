@@ -36,9 +36,19 @@ async function conectar(req:Request){
  }catch{return say("No se pudo completar. Abre el enlace otra vez en un minuto.",502)}
 }
 
+// El Short del día está en el almacén privado: se lee con un enlace temporal que no se guarda ni se muestra.
+async function origen(a:string){
+ if(a.startsWith("https://"))return a;
+ if(!/^beditours-originals\/[0-9a-f-]{36}\.mp4$/.test(a))throw new Fallo("archivo");
+ const key=env("SUPABASE_SERVICE_ROLE_KEY"),base=env("SUPABASE_URL")+"/storage/v1";
+ const r=await fetch(base+"/object/sign/"+a,{method:"POST",headers:{apikey:key,Authorization:"Bearer "+key,"Content-Type":"application/json"},body:'{"expiresIn":3600}',signal:espera(8000)});
+ const s=(await r.json().catch(()=>({})))?.signedURL;
+ if(!r.ok||typeof s!=="string"||!s.startsWith("/object/sign/"+a))throw new Fallo("archivo",r.status);
+ return base+s;
+}
 // El video se copia por trozos (de GitHub a YouTube) para no cargarlo entero en memoria.
 async function subir(v:any,auth:{Authorization:string}){
- const cabeza=await fetch(v.archivo,{headers:{Range:"bytes=0-0"},signal:espera(15000)});await cabeza.body?.cancel();
+ const archivo=await origen(v.archivo),cabeza=await fetch(archivo,{headers:{Range:"bytes=0-0"},signal:espera(15000)});await cabeza.body?.cancel();
  const total=Number((cabeza.headers.get("content-range")||"").split("/")[1]);
  if(cabeza.status!==206||!Number.isSafeInteger(total)||total<1000||total>MAX)throw new Fallo("archivo",cabeza.status);
  const ini=await fetch(API+"upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",{method:"POST",headers:{...auth,"Content-Type":"application/json; charset=UTF-8","X-Upload-Content-Length":String(total),"X-Upload-Content-Type":"video/mp4"},
@@ -47,7 +57,7 @@ async function subir(v:any,auth:{Authorization:string}){
  await ini.body?.cancel();
  const sesion=ini.headers.get("location")||"";if(new URL(sesion).hostname.endsWith(".googleapis.com")!==true)throw new Fallo("sesion");
  for(let a=0;a<total;){
-  const b=Math.min(a+TROZO,total)-1,g=await fetch(v.archivo,{headers:{Range:`bytes=${a}-${b}`},signal:espera(30000)});
+  const b=Math.min(a+TROZO,total)-1,g=await fetch(archivo,{headers:{Range:`bytes=${a}-${b}`},signal:espera(30000)});
   if(g.status!==206)throw new Fallo("archivo",g.status);
   const datos=await g.arrayBuffer();if(datos.byteLength!==b-a+1)throw new Fallo("trozo");
   const ultimo=b===total-1;let r:Response;

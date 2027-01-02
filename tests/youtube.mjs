@@ -11,7 +11,8 @@ globalThis.fetch=async(u,o={})=>{u=String(u);const h=o.headers||{};
  if(u.includes('/rpc/')){const p=JSON.parse(o.body).p;rp.push(p);return J(p.op==='claim'?(S.vale?{ok:true,video,token:'rt'}:{ok:false}):{ok:S.vale})}
  if(u.includes('oauth2'))return S.permiso?J({error:'invalid_grant'},400):J({access_token:'at',refresh_token:'rt-largo-de-prueba-123'});
  if(u.includes('/channels'))return J({items:[{id:S.canal}]});
- if(u.startsWith('https://github.com')){const [,a,b]=/bytes=(\d+)-(\d+)/.exec(h.Range);return new Response(new Uint8Array(b-a+1),{status:S.rango,headers:{'content-range':`bytes ${a}-${b}/${total}`}})}
+ if(u.includes('/object/sign/')&&o.method==='POST'){assert.equal(h.Authorization,'Bearer srv');return J(S.firma?{}:{signedURL:'/object/sign/'+video.archivo+'?token=t'},S.firma||200)}
+ if(u.startsWith('https://github.com')||u.startsWith('https://x.supabase.co/storage/v1/object/sign/')){const [,a,b]=/bytes=(\d+)-(\d+)/.exec(h.Range);return new Response(new Uint8Array(b-a+1),{status:S.rango,headers:{'content-range':`bytes ${a}-${b}/${total}`}})}
  if(u.includes('/videos?')&&o.method==='PUT'){S.cambio=JSON.parse(o.body);return J({status:{privacyStatus:S.queda||S.cambio.status.privacyStatus}},S.put||200)}
  if(u.includes('/videos?')){S.meta=JSON.parse(o.body);return new Response('',{status:200,headers:{location:'https://www.googleapis.com/sesion'}})}
  if(u.endsWith('/sesion')){const [,a,b]=/bytes (\d+)-(\d+)/.exec(h['Content-Range']);assert.equal(+a,recibido);recibido=+b+1;if(recibido<total)return new Response(null,{status:308,headers:{range:'bytes=0-'+b}});return S.final===200?J({id:'abcdefghijk'},201):J({},S.final)}
@@ -34,4 +35,9 @@ base();S.vale=false;await post({ticket:N});assert.equal(rp.length,1);
 // Ya está en el canal: cambia quién lo ve y nunca sube otra copia.
 base();Object.assign(video,{youtube_id:'abcdefghijk',visibilidad:'public'});await post({ticket:N});f=rp.at(-1);assert.deepEqual([f.estado,f.resultado.visibilidad,recibido,S.meta],['subido','public',0,undefined]);assert.equal(S.cambio.id,'abcdefghijk');
 base();S.queda='private';Object.assign(video,{youtube_id:'abcdefghijk',visibilidad:'public'});await post({ticket:N});assert.deepEqual([rp.at(-1).estado,recibido],['error',0]);
+// Short del día: sale del almacén privado con enlace temporal; sin enlace, no llega a YouTube.
+const corto='beditours-originals/22222222-2222-4222-8222-222222222222.mp4';
+base();Object.assign(video,{archivo:corto,visibilidad:'public',subtitulos:null});await post({ticket:N});f=rp.at(-1);assert.deepEqual([f.estado,recibido,S.meta.status.privacyStatus],['subido',total,'public']);assert(!JSON.stringify(rp).includes('token=t'));
+base();S.firma=400;Object.assign(video,{archivo:corto});await post({ticket:N});assert.deepEqual([rp.at(-1).estado,rp.at(-1).resultado.paso,S.meta],['error','archivo',undefined]);
+base();video.archivo='otro-cubo/x.mp4';await post({ticket:N});assert.equal(rp.at(-1).estado,'error');
 console.log('YouTube OK');

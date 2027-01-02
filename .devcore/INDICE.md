@@ -425,5 +425,5 @@ aprobado.mjs · aviso-redes.py · aviso-redes.sql · avisos-rafaga.mjs · borrad
 - **bt_devcore**: snapshot
 - **bt_growth**: attribution, checkpoints, config, form_steps, google_keywords, gsc_links, hits, index_history, keywords, log, observations, pages, readings, rival_gaps, rival_reports, rivals, runs, sessions, tasks, usage
 - **bt_notify**: approved_orders, booking_checks, checkins, consents, disputes, freno, freno_pasos, guide_links, guide_pulls, guide_reports, hoteles_conocidos, hoteles_nuevos, humanos, payer_checks, private_intents, rate_notices, refunds, reviews, trip_photo_bookings, trip_photos
-- **bt_social**: aprendizaje, audit, comentarios, config, connections, creative_jobs, delivery_claims, drafts, editorial_config, editorial_topics, lecciones, media, metrics, post_attribution, post_metrics, research_snapshots, runs, telegram_intents, textos_vuelta, tiktok_config, tiktok_posts, youtube_links, youtube_videos
+- **bt_social**: aprendizaje, audit, comentarios, config, connections, creative_jobs, delivery_claims, drafts, editorial_config, editorial_topics, lecciones, media, metrics, post_attribution, post_metrics, research_snapshots, runs, telegram_intents, textos_vuelta, tiktok_config, tiktok_posts, youtube_config, youtube_links, youtube_videos
 - **public**: beditour_balances
